@@ -25,7 +25,7 @@
    TYPE Noto Serif KR(제목·질문·뿌리) + Noto Sans KR(본문)
    LAYOUT 넓은 화면: 네 칸 띠 아래 그림 왼쪽 고정, 글 오른쪽 / 휴대폰: 2×2 띠, 그림, 글 */
 :root{color-scheme:light dark;
---bg:light-dark(#F8F7F4,#151311);--surface:light-dark(#FFFFFF,#1E1B18);--ink:light-dark(#1C1A17,#F1ECE4);--ink2:light-dark(#3D3A35,#D9D2C7);
+--bg:light-dark(#F6F3EC,#151311);--surface:light-dark(#FBF9F5,#1E1B18);--ink:light-dark(#1C1A17,#F1ECE4);--ink2:light-dark(#3D3A35,#D9D2C7);
 --muted:light-dark(#5F584F,#B3AA9E);--line:light-dark(#E6E1D9,#36312B);--accent:light-dark(#5B3E8C,#C2AEEB);--soft:light-dark(#F1ECF8,#2B2339);
 --deep:#2D2342;--flame:#E9B44C;--warn:light-dark(#8A4B12,#F0C38E);--warn-soft:light-dark(#FBF1E6,#33261A);
 --sand:light-dark(#F3EDE3,#25201A);--earth:light-dark(#7A4E26,#E3B98C);
@@ -41,7 +41,7 @@ h1,h2,h3{font-family:var(--serif);margin:0;line-height:1.2;letter-spacing:-.02em
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
 .top{background:var(--deep);color:#F3EEE6;padding:28px 0 30px}
 .top .brand{font-size:14px;opacity:.82}
-.top h1{font-size:clamp(32px,5vw,46px);margin:8px 0 10px;color:#fff}
+.top h1{font-size:clamp(32px,5vw,46px);margin:8px 0 10px;color:#FBF9F5}
 .top .sub{font-size:17px;max-width:46em;color:#E6DEF3}
 .howto{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:#E6DEF3}
 .howto b{color:var(--flame);font-weight:700}
@@ -49,7 +49,7 @@ h1,h2,h3{font-family:var(--serif);margin:0;line-height:1.2;letter-spacing:-.02em
 .top a.back:hover{text-decoration:underline}
 .top a.back:focus-visible{outline:3px solid var(--flame);outline-offset:2px;border-radius:4px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.lang{flex:none;min-height:36px;padding:6px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.42);background:transparent;color:#fff;font:700 14px/1.2 var(--sans);cursor:pointer}
+.lang{flex:none;min-height:36px;padding:6px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.42);background:transparent;color:#FBF9F5;font:700 14px/1.2 var(--sans);cursor:pointer}
 .lang:hover{background:rgba(255,255,255,.12)}
 .lang:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
 .draft{margin-top:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 14px;font-size:14px;color:#F3EEE6}
@@ -96,10 +96,10 @@ h1,h2,h3{font-family:var(--serif);margin:0;line-height:1.2;letter-spacing:-.02em
 .ph img{width:100%;border-radius:12px;background:#0f0d0c}
 .ph figcaption{font-size:14.5px;line-height:1.65;color:var(--ink2)}
 .ph figcaption b{font-family:var(--serif);font-size:15.5px;color:var(--ink)}
-.imagine{margin:0;border-left:3px solid var(--flame);padding:4px 0 4px 14px;font-family:var(--serif);font-size:16.5px;font-weight:600;line-height:1.75}
+.imagine{margin:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 4px 12px 28px;position:relative;font-family:var(--serif);font-size:16.5px;font-weight:600;line-height:1.75}
 .imagine small{display:block;font-family:var(--sans);font-size:13px;font-weight:700;color:var(--earth);margin-bottom:2px}
 .go{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 16px 12px 44px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;line-height:1.5}
-.go::before{content:"";position:absolute;left:17px;top:50%;margin-top:-7px;border-left:12px solid var(--earth);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.go::before{content:"→";position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--earth);font-weight:700;font-size:16px}
 .go small{font-weight:400;font-size:13px;color:var(--muted)}
 .go:hover{border-color:var(--earth)}
 .go:focus-visible{outline:3px solid var(--earth);outline-offset:2px}
@@ -108,9 +108,9 @@ h1,h2,h3{font-family:var(--serif);margin:0;line-height:1.2;letter-spacing:-.02em
 /* 가상 복원 보기 */
 .phw{position:relative}
 .ph[data-color] .phw{cursor:pointer}
-.tint{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 13px 6px 10px;border:0;border-radius:999px;background:rgba(16,14,12,.80);color:#fff;font:700 13px/1.2 var(--sans);cursor:pointer}
+.tint{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 13px 6px 10px;border:0;border-radius:999px;background:rgba(16,14,12,.80);color:#FBF9F5;font:700 13px/1.2 var(--sans);cursor:pointer}
 .tint::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:conic-gradient(#E9B44C,#D2553F,#5B8C5A,#4A78B5,#E9B44C)}
-.tint[aria-pressed=true]::before{background:linear-gradient(90deg,#fff 50%,#333 50%);box-shadow:0 0 0 1px rgba(255,255,255,.6)}
+.tint[aria-pressed=true]::before{background:linear-gradient(90deg,#FBF9F5 50%,#333 50%);box-shadow:0 0 0 1px rgba(255,255,255,.6)}
 .tint:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
 .vr-note{display:block;margin-top:4px;font-size:12.5px;color:var(--muted)}
 .vr-note[hidden]{display:none}
@@ -121,7 +121,7 @@ h1,h2,h3{font-family:var(--serif);margin:0;line-height:1.2;letter-spacing:-.02em
 /* 아이에게 보여 주기 */
 .showbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:12px 16px;border:0;border-radius:14px;background:var(--deep);color:#F3EEE6;font:700 16px/1.45 var(--sans);text-align:left;cursor:pointer}
 .showbtn b{display:flex;align-items:center;gap:9px}
-.showbtn b::before{content:"";border-left:11px solid var(--flame);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.showbtn b::before{content:"▸";color:var(--flame);font-size:15px;line-height:1}
 .showbtn span{font-weight:400;font-size:13px;color:#D8CFE9}
 .showbtn:hover{background:#3A2E55}
 .showbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -168,8 +168,9 @@ details.src ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:colu
 @media (max-width:600px){.weeks{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wk .q{font-size:15px}.top .sub{font-size:16px}.line{font-size:17.5px}}
 @media (prefers-reduced-motion:reduce){.wk{transition:none}.wk:hover{transform:none}}
 </style>
+<link rel="stylesheet" href="editorial-theme.css">
 </head>
-<body>
+<body data-season-course="advent">
 <div class="L" lang="ko">
 <header class="top">
  <div class="wrap">

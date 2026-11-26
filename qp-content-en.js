@@ -173,7 +173,7 @@ Object.assign(QP_EN.data.SCEN, {
     key: "Loving science doesn't mean you have to give up your faith.",
     next: [
       "Next week, watch BibleProject's 'Genesis 1–11' overview together and talk about what Genesis is trying to say",
-      "Introduce Minjun, who loves science, to a book by a Christian scientist"
+      "Check your church's and Minjun's family background first, then talk with your pastor or minister to pick an age-appropriate read"
     ],
     positions: [
       ["Young-earth creationism", "Reads the six days of Genesis as literal days. Sees the earth as several thousand to ten thousand years old."],
@@ -1200,14 +1200,14 @@ Object.assign(QP_EN.data.SCEN, {
 QP_EN.data.TRANS = QP_EN.data.TRANS || {};
 Object.assign(QP_EN.data.TRANS, {
   creation: {
-    reason: { entry: "Loving science is a good thing. There are lots of Christian scientists.",
-      say: "Science studies 'how' the world works, and Genesis tells us 'who' made the world and 'why.' That's why many Christian scientists accept what science has found while believing in the Creator. Some people even say the more deeply they understand science, the more amazed they are at how finely the world is made.",
+    reason: { entry: "When you heard that in science class, what thought came to your mind first?",
+      say: "Exploring the physical laws and processes by which nature works, and confessing where our world and lives find their origin and meaning, are questions on two distinct levels. They don't compete with or replace each other—which is why many Christians, across history and today, accept scientific findings honestly while holding fast to faith in the Creator.",
       miss: "It's easy to end with just 'Genesis has nothing to do with science.' Also pass on the confession that God is Creator, that the world is good, and that we bear God's image." },
-    word: { entry: "From its very first sentence, the Bible says God made the heavens and the earth (Gen 1:1).",
-      say: "That confession doesn't change whichever interpretation you take. People who read Genesis literally and people who read it differently all agree that God is the Creator, that the world is good, and that people bear God's image (Gen 1:27, 31). Augustine, a church father in the fifth century, also thought about the 'days' of Genesis in several ways.",
+    word: { entry: "When you read Genesis 1, which verse made you wonder or pause the most?",
+      say: "The central confession Genesis makes from its very first line doesn't change whichever interpretation you take (Gen 1:1). People who read Genesis literally and people who read it differently all agree that God is the Creator, that the world is good, and that people bear God's image (Gen 1:27, 31). Augustine, a church father in the fifth century, also thought about the 'days' of Genesis in several ways.",
       miss: "It's easy to treat one interpretation as if it were the Bible itself. Let them know that Christians who interpret it differently hold on to the same Scripture." },
-    spirit: { entry: "Have you ever been moved by the world God made?",
-      say: "Sometimes when you look at the night sky or the ocean, you sense God, right? A psalmist also confessed that the heavens declare God's glory (Ps 19:1). The more science shows us that world in detail, the greater that wonder can become. A heart that worships the Creator grows deeper as we learn.",
+    spirit: { entry: "Have you ever felt deeply moved looking up at the night sky or nature?",
+      say: "Sometimes when you look at the night sky or the ocean, a quiet sense of wonder rises up. A psalmist also confessed that the heavens declare God's glory (Ps 19:1). Learning through science how nature works and worshiping the Creator before that world don't fight each other—they can grow deeper side by side.",
       miss: "Staying with feelings and experiences makes it easy to avoid questions about science. Also tell them that asking questions won't make faith collapse." },
     life: { entry: "Who should take care of this earth?",
       say: "Genesis says people were made in God's image and called to care for the world (Gen 1:27–28; 2:15). So believing in creation is less about guessing the earth's age and more about living in a way that cherishes the world and the people God entrusted to us. The confession that every person bears God's image is also a reason not to discriminate against anyone.",
@@ -1228,7 +1228,7 @@ Object.assign(QP_EN.data.TRANS, {
       miss: "It's easy to drift toward the conclusion 'The Bible is violent too.' Also show the peace the whole Bible moves toward, and the cross of Jesus." }
   },
   inerrancy: {
-    reason: { entry: "Good catch. The numbers in the two passages really are different.",
+    reason: { entry: "Did you spot that while reading, or come across it somewhere? The numbers in the two passages really are different.",
       say: "Scholars have known about and studied differences like this for a long time. The Bible was copied by hand for thousands of years, and there is a whole field that compares the manuscripts. There are several ways of explaining these differences. What matters is dealing with them honestly instead of hiding them.",
       miss: "If it ends with 'There are mistakes in it too,' it's easy to take the whole Bible lightly. Also say what the Bible was given for (2 Tim 3:15)." },
     word: { entry: "Shall we look at what the Bible says it's for?",
@@ -1242,7 +1242,7 @@ Object.assign(QP_EN.data.TRANS, {
       miss: "Seeing the Bible only as life lessons can blur the confession that it is God's word." }
   },
   hell: {
-    reason: { entry: "Good question. Christians have wrestled with it for a long time too.",
+    reason: { entry: "That thought must have weighed heavily on you. Christians have wrestled with this question for a long time too.",
       say: "Church history has several understandings of hell. The majority view is eternal punishment, but there is also a view that sees it as annihilation, and a minority view that everyone will be restored in the end. What every view has in common is that judgment belongs to God, not to people.",
       miss: "It's easy to end with a survey of views. First ask whether there is worry about a loved one behind the question." },
     word: { entry: "Shall we look at what the Bible says about God's heart?",
@@ -1256,7 +1256,7 @@ Object.assign(QP_EN.data.TRANS, {
       miss: "Using only the language of justice can blur God's mercy and invitation to salvation." }
   },
   pet: {
-    reason: { entry: "You wanted to know why Kongi died.",
+    reason: { entry: "When you think of your time with Kongi, what moment comes to mind the most?",
       say: "Every living thing dies someday. Dogs grow up and grow old much faster than people, so our time together is short. But Kongi happily greeting you and you loving Kongi were real. God knows all about that love.",
       miss: "If it ends with 'Death is natural,' the child's question 'Can I see Kongi again?' is left as it was. Also share the confession that God doesn't forget even small lives." },
     word: { entry: "Did you know there are lots of animal stories in the Bible?",
@@ -1284,7 +1284,7 @@ Object.assign(QP_EN.data.TRANS, {
       miss: "Going only to caring can leave the child's question about prayer unanswered. Also say that God hears him." }
   },
   loaves: {
-    reason: { entry: "That question is worth thinking about seriously. Scholars see it in several ways too.",
+    reason: { entry: "When your friend said that, what went through your own mind?",
       say: "Scholars disagree about exactly how this happened. Many see it as a sign that really happened, and some see it differently. But whichever way you see it, what the Gospels mean to say is clear: Jesus didn't turn away from hungry people. Mark places this story right after King Herod's banquet (Mark 6:14–29), and some scholars read the ruler's feast and the table in the wilderness side by side.",
       miss: "It's easy to keep only the meaning and drift into 'whether it happened doesn't matter.' Also share your own faith, and that the church has read this story as a sign showing who Jesus is." },
     word: { entry: "This story is in all four Gospels.",
@@ -1346,13 +1346,13 @@ Object.assign(QP_EN.data.TRANS, {
       miss: "If you stay with talk of church reform, the child's faith question may remain. Also share why we follow Jesus." }
   },
   women: {
-    reason: { entry: "Churches answer that question differently.",
+    reason: { entry: "What stood out to you at the retreat that brought that question to mind?",
       say: "Whether women can be pastors is something churches decide differently, depending on how they read a few Bible passages. In Korea there are denominations that ordain women pastors and ones that don't. People on both sides are trying to read the Bible seriously.",
       miss: "Explaining it only with 'times have changed' hides the reasons of churches that read the Bible seriously." },
     word: { entry: "There are many women in the Bible who did God's work.",
       say: "Deborah led Israel (Judg 4), and Priscilla taught Apollos together with her husband (Acts 18:26). The first people to tell of Jesus' resurrection were women too (John 20:18). But about the pastoral office, churches read passages like 1 Timothy 2 differently, so the answer differs. Our church teaches (our church's teaching).",
       miss: "If you quote only one side's passages, a child who knows the other stories in the Bible can easily feel that the Bible contradicts itself." },
-    spirit: { entry: "God put that dream in your heart.",
+    spirit: { entry: "While listening to that sermon, what kind of dream stirred in your heart?",
       say: "The desire to share God is a precious heart the Holy Spirit gives. The Spirit gives gifts to every believer, men and women alike (1 Cor 12:7). Let's pray together as we look for how to grow that dream.",
       miss: "If it goes to 'Since the Spirit gave you the dream, anything is possible,' the question about church offices remains. Check our church's teaching together too." },
     life: { entry: "What kind of pastor do you dream of being?",
@@ -1388,7 +1388,7 @@ Object.assign(QP_EN.data.TRANS, {
       miss: "If you use only the language of justice, the child's question about the church's teaching remains. Also honestly share our church's teaching." }
   },
   tongues: {
-    reason: { entry: "You wanted to know what that experience was.",
+    reason: { entry: "While you were there at the retreat, how did it feel for you?",
       say: "Churches understand tongues differently. Some see it as a sign of receiving the Spirit, some as one gift among many, and some as belonging to the time of the early church. Paul said that not everyone speaks in tongues (1 Cor 12:30).",
       miss: "If you stay with analyzing the phenomenon, it can easily sound like putting down her friend's church." },
     word: { entry: "Shall we read 1 Corinthians 12 together?",
@@ -1408,10 +1408,10 @@ Object.assign(QP_EN.data.TRANS, {
 /* '같은 핵심, 다른 언어' 영어판 (3): catholic, interfaith, cult, parent, fade, canaan */
 Object.assign(QP_EN.data.TRANS, {
   catholic: {
-    reason: { entry: "You want to understand the differences exactly.",
+    reason: { entry: "Between the Catholic church and our church, which difference made you most curious?",
       say: "Catholics explain praying to Mary not as worshiping her like God, but as asking her to pray with them (intercession). Protestants stress that there is one mediator between God and people, Jesus (1 Tim 2:5). In 1977, Catholic and Protestant scholars in Korea even translated the Bible together.",
       miss: "If you stay with explaining differences, it can easily sound as if her mom's faith is being graded." },
-    word: { entry: "There's something your mom and dad confess together. The Apostles' Creed.",
+    word: { entry: "Have you ever noticed words that sound the same in your mom's Mass and our church's worship?",
       say: "Catholic and Protestant churches both confess the Apostles' Creed and the Nicene Creed. They read the same Bible and believe in the same triune God. There are clear differences too, but we can't carelessly judge someone who confesses Christ as Lord.",
       miss: "If you talk only about common ground, the child's curiosity about the real differences can easily remain." },
     spirit: { entry: "Have you ever seen your mom pray?",
@@ -1422,7 +1422,7 @@ Object.assign(QP_EN.data.TRANS, {
       miss: "If you talk only about shared work, it's easy to miss the chance to talk about the differences in faith." }
   },
   interfaith: {
-    reason: { entry: "You take your friend's faith seriously.",
+    reason: { entry: "Watching your friend keep Ramadan up close, what thoughts came to you?",
       say: "Islam regards Abraham as a forefather of faith and honors Jesus as a prophet, but doesn't believe he is the Son of God. There are both similarities and differences. Even among Christians, people think a little differently about what happens to those who don't know Jesus.",
       miss: "If you stay with comparisons, the friend can easily become a 'subject of study.' Encourage the child to ask her friend directly." },
     word: { entry: "How does the Bible tell us to see every person?",
@@ -1431,12 +1431,12 @@ Object.assign(QP_EN.data.TRANS, {
     spirit: { entry: "Have you ever prayed for your friend?",
       say: "Praying for your friend isn't about changing her. It's about entrusting her to God and asking for a loving heart. The Holy Spirit will give you a heart that respects your friend, and also the courage to share your faith naturally.",
       miss: "It can easily turn into the pressure of 'I have to evangelize.' Help her treasure the friendship itself." },
-    life: { entry: "The way you respect your friend is really good.",
+    life: { entry: "What do you and your friend usually enjoy talking about the most?",
       say: "Living with mutual respect alongside people of other faiths is peacemaking. Jesus said blessed are the peacemakers (Matt 5:9). You can trust what you've seen of your friend in person more than the words 'it's dangerous' you heard at church.",
       miss: "If it drifts to 'They're all the same,' the child can easily lose the words to talk about her own faith." }
   },
   cult: {
-    reason: { entry: "Of course you're curious about Revelation.",
+    reason: { entry: "Which part of Revelation made you the most curious?",
       say: "Revelation is a book with many interpretations. Some read it as about the future, some as a letter to churches persecuted in the first century, and some as a symbolic picture of the battle between good and evil. But the claim 'only we can unlock the secrets' isn't accepted by any orthodox church. It's okay to doubt claims you can't check.",
       miss: "If you try to win with logic, the child can easily get defensive. Protect the relationship first." },
     word: { entry: "Shall we read Revelation 1:3 together?",
@@ -1445,7 +1445,7 @@ Object.assign(QP_EN.data.TRANS, {
     spirit: { entry: "Did you feel like you were receiving grace while studying with the older student?",
       say: "It can feel good. But the Bible says not to believe every spirit, but to test them (1 John 4:1). What the Holy Spirit does doesn't need to be hidden. If it's a group that tells you not to let your family or church know, let's stop once, pray, and check it together.",
       miss: "A 'spiritual experience' can easily become a reason to keep going to the group. Discernment is done with the community, not alone." },
-    life: { entry: "It's kind of the older student to be nice to you.",
+    life: { entry: "How did you first get close with that older student?",
       say: "But a group that truly cares about people doesn't pull them away from their families. If it asks you to hide things, demands too much of your time and money, or makes it hard to leave, it isn't a healthy place. Let's check it together with people who care about you.",
       miss: "If you talk only about the group's problems, it's easy to miss the child's loneliness or desire to be recognized. Also consider whether the church is meeting that need." }
   },
@@ -1520,7 +1520,7 @@ QP_EN.data.CORE_MSG = {
 };
 
 QP_EN.data.TOPIC_STATE = {
-  creation: { shaken: { line: "First show that Christian scientists also hold on to science and faith together." }, curious: { line: "Look together at what Genesis was originally trying to say." }, skeptical: { line: "Acknowledge what science has found, and honestly introduce the different Christian understandings." }, hurt: { line: "If the child was told off for asking before, listen to that first. Resources come later." } },
+  creation: { shaken: { line: "Calmly reassure them first that studying science and believing in the Creator are not an either-or battle." }, curious: { line: "Look together at what Genesis was originally trying to say." }, skeptical: { line: "Acknowledge what science has found, and honestly introduce the different Christian understandings." }, hurt: { line: "If the child was told off for asking before, listen to that first. Resources come later." } },
   war: { shaken: { line: "First receive the feeling that 'God has become frightening,' and let the child know it isn't a question they ask alone." }, curious: { line: "Read it together within the whole story of Joshua." }, skeptical: { line: "Admit that the passage is hard, and fairly introduce scholars' different interpretations." }, hurt: { line: "The question may be tied to experiences of violence or hurt. Listen first." } },
   inerrancy: { shaken: { line: "First say that everything doesn't collapse because of one number." }, curious: { line: "Open the two passages side by side and check them together." }, skeptical: { line: "Watch the video the child saw together, and sort out what is a record and what is an interpretation." }, hurt: { line: "The child may have been hurt by 'You mustn't doubt.' Start by saying it's okay to ask questions." } },
   hell: { shaken: { line: "Say that people can't decide who goes to hell, and that judgment belongs to God." }, curious: { line: "Slowly introduce the different understandings in church history." }, skeptical: { line: "Look together at resources that take seriously the question 'How can a loving God send people to hell?'" }, hurt: { line: "If it's grief over losing a family member, grief comes before doctrine. Read the book below yourself first." } },
@@ -1558,8 +1558,8 @@ QP_EN.data.TR_RULES = [
 
 QP_EN.data.STATES = [
   { name: "Shaken", signs: "Brings it up carefully: \"So is ~ wrong?\", \"Do I have to give up my faith?\"", need: "Reassurance that they can hold on to both, and that they're not alone", first: "That question must have really shaken you. It's okay to ask questions like that.", avoid: "Handing over one answer as the only right one, scaring them, rushing to a conclusion" },
-  { name: "Curious", signs: "\"What did it originally mean?\", \"I want to know more.\" Their face is bright.", need: "Easy introductory resources, and someone to explore with", first: "Good question. Let's find out together.", avoid: "Pouring out information all at once, resources that are too hard, \"You don't need to know that\"" },
-  { name: "Wanting to argue", signs: "\"The church can't answer this.\" Mentions critical articles or videos.", need: "An attitude that takes them seriously, honesty that admits what should be admitted, in-depth resources", first: "Good point. I'll admit what should be admitted. But here's how Christians have also thought about it.", avoid: "Getting angry, \"Don't watch things like that,\" being vague" },
+  { name: "Curious", signs: "\"What did it originally mean?\", \"I want to know more.\" Their face is bright.", need: "Easy introductory resources, and someone to explore with", first: "Which part made you most curious? Let's look into it together.", avoid: "Pouring out information all at once, resources that are too hard, \"You don't need to know that\"" },
+  { name: "Wanting to argue", signs: "\"The church can't answer this.\" Mentions critical articles or videos.", need: "An attitude that takes them seriously, honesty that admits what should be admitted, in-depth resources", first: "Tell me more about where you saw that—let's admit what's fair and look into it together.", avoid: "Getting angry, \"Don't watch things like that,\" being vague" },
   { name: "Hurt", signs: "Being told off at church, grief over losing family, pain in relationships. Their voice gets quiet.", need: "A person more than resources. Listening first", first: "That must have been really hard for you. Will you tell me about it?", avoid: "Handing over doctrine or resources right away, excuses like \"But the church…\"" }
 ];
 
@@ -2176,7 +2176,7 @@ QP_EN.re.push([/^질문 (\d+)개$/, "$1 questions"]);
     "말하지 않음": "Prefer not to say", "장로교": "Presbyterian", "감리교": "Methodist", "침례교": "Baptist", "성결교": "Holiness", "오순절·순복음": "Pentecostal · Full Gospel", "성공회·루터교": "Anglican · Lutheran", "가톨릭": "Catholic", "그 밖의 교단": "Another denomination", "교회에 다니지 않음": "Don't attend church",
     "역할": "Role", "전통·교단": "Tradition or denomination", "(여러 전통의 의견을 고루 듣기 위해 여쭙니다)": "(We ask so we can hear evenly from many traditions)", "써 본 기능": "Features you tried",
     "좋았던 점": "What was good", "걱정되는 점 · 악용될 수 있는 부분": "Concerns · ways it could be misused", "고쳤으면 하는 점": "What should be fixed", "보낼 내용 미리 보기": "Preview of what you'll send",
-    "메일 쓰기": "Write an email", "복사하기": "Copy", "[그림과 질문 노트 체험 의견]": "[Art & Question Notes feedback]",
+    "메일 쓰기": "Write an email", "복사하기": "Copy", "링크 복사": "Copy link", "링크 복사됨 ✓": "Link copied ✓", "함께 볼 그림과 자료": "Art & resources to explore together", "[그림과 질문 노트 체험 의견]": "[Art & Question Notes feedback]",
     "아래를 채우고 '복사하기'를 누르신 뒤, 이 도구를 보내 드린 분께 메일이나 메시지로 붙여 보내 주세요.": "Fill in the form below, tap 'Copy,' and paste it into an email or message to the person who sent you this tool.",
     "이 페이지에는 아무것도 저장되지 않습니다.": "Nothing is saved on this page.",
     "의견이 길어서 메일에 다 담기지 않습니다. '복사하기'를 누른 뒤 메일 본문에 붙여 넣어 주세요.": "Your feedback is too long to fit in an email link. Tap 'Copy' and paste it into the body of your email.",

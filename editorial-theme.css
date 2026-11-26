@@ -1,0 +1,1252 @@
+/* ==========================================================================
+   그림과 질문 노트 · 통합 에디토리얼 디자인 시스템 (editorial-theme.css)
+   --------------------------------------------------------------------------
+   - 영감: Wellcome Collection Stories & 박물관 전시 도록 (Exhibition Catalogue)
+   - 물성 팔레트: 코튼 판화지(#F6F3EC) · 자연 미색지(#FBF9F5) · 보조 음영면(#EDE8DD)
+                 고대비 먹색(#1B1A17) · 보태니컬 포레스트(#1E3830) · 앤티크 브라스(#8F6838)
+   - 원칙: 색깔 세로줄(border-left) 인용구 금지 · 가짜 선 아이콘 금지 · 중첩 카드/알약 배지 금지
+   - 접근성: 40~60대 교회 봉사자 기준 모든 조작 버튼 최소 높이 48px 이상 보장
+   ========================================================================== */
+
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+
+:root {
+  --paper: #F6F3EC;
+  --sheet: #FBF9F5;
+  --shade: #EDE8DD;
+  --ink-strong: #1B1A17;
+  --ink-mid: #302E29;
+  --ink-muted: #524E46;
+  --ink-faint: #767065;
+  --hairline: rgba(27, 26, 23, 0.12);
+  --hairline-strong: rgba(27, 26, 23, 0.24);
+  --forest: #1E3830;
+  --forest-hover: #152922;
+  --forest-ink: #FBF9F5;
+  --brass: #8F6838;
+  --brass-soft: rgba(143, 104, 56, 0.14);
+  --study-bg: #17191E;
+  --study-surface: #1F2229;
+  --study-ink: #F4F0E6;
+  --study-muted: #B8B2A4;
+  --study-line: rgba(244, 240, 230, 0.14);
+
+  /* 기존 페이지 변수 통합 매핑 (순백·민트 완전 배제) */
+  --bg: #F6F3EC;
+  --surface: #FBF9F5;
+  --ink: #1B1A17;
+  --ink2: #302E29;
+  --muted: #524E46;
+  --faint: #767065;
+  --line: rgba(27, 26, 23, 0.12);
+  --line2: rgba(27, 26, 23, 0.08);
+  --chip: #EDE8DD;
+  --sand: #EDE8DD;
+  --accent: #1E3830;
+  --accent-ink: #FBF9F5;
+  --on-accent: #FBF9F5;
+  --accent-soft: #EDE8DD;
+  --soft: #EDE8DD;
+  --practice: #1E3830;
+  --practice-soft: #EDE8DD;
+  --kid: #EDE8DD;
+  --me: #F4EFE2;
+  --me-line: rgba(143, 104, 56, 0.34);
+  --warm: #7A5424;
+  --earth: #7A5424;
+  --good: #1E4735;
+  --good-soft: #E5EBE5;
+  --mid: #7B531E;
+  --mid-soft: #F2E9D8;
+  --low: #8A2E22;
+  --low-soft: #F2E3DE;
+  --warn: #7B531E;
+  --warn-soft: #F2E9D8;
+  --danger: #8A2E22;
+
+  --font-body: "Pretendard Variable", "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-head: "Noto Serif KR", "AppleMyungjo", "Batang", Georgia, serif;
+  --sans: var(--font-body);
+  --serif: var(--font-head);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #141518;
+    --sheet: #1C1E23;
+    --shade: #252830;
+    --ink-strong: #F2EFE7;
+    --ink-mid: #DBD6CA;
+    --ink-muted: #B2ACA0;
+    --ink-faint: #8C867B;
+    --hairline: rgba(242, 239, 231, 0.14);
+    --hairline-strong: rgba(242, 239, 231, 0.28);
+    --forest: #95BDAE;
+    --forest-hover: #ABD0C2;
+    --forest-ink: #121816;
+    --brass: #CFA56E;
+    --brass-soft: rgba(207, 165, 110, 0.18);
+
+    --bg: #141518;
+    --surface: #1C1E23;
+    --ink: #F2EFE7;
+    --ink2: #DBD6CA;
+    --muted: #B2ACA0;
+    --faint: #8C867B;
+    --line: rgba(242, 239, 231, 0.14);
+    --line2: rgba(242, 239, 231, 0.09);
+    --chip: #252830;
+    --sand: #23252C;
+    --accent: #95BDAE;
+    --accent-ink: #121816;
+    --on-accent: #121816;
+    --accent-soft: #252B29;
+    --soft: #252830;
+    --practice: #95BDAE;
+    --practice-soft: #252B29;
+    --kid: #23272E;
+    --me: #2C271D;
+    --me-line: rgba(207, 165, 110, 0.36);
+    --warm: #DAB47E;
+    --earth: #DAB47E;
+    --good: #96CEAC;
+    --good-soft: #1D2E24;
+    --mid: #E2B874;
+    --mid-soft: #2E2619;
+    --low: #E89E92;
+    --low-soft: #321F1C;
+    --warn: #E2B874;
+    --warn-soft: #2E2619;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #141518;
+  --sheet: #1C1E23;
+  --shade: #252830;
+  --ink-strong: #F2EFE7;
+  --ink-mid: #DBD6CA;
+  --ink-muted: #B2ACA0;
+  --ink-faint: #8C867B;
+  --hairline: rgba(242, 239, 231, 0.14);
+  --hairline-strong: rgba(242, 239, 231, 0.28);
+  --forest: #95BDAE;
+  --forest-hover: #ABD0C2;
+  --forest-ink: #121816;
+  --brass: #CFA56E;
+  --bg: #141518;
+  --surface: #1C1E23;
+  --ink: #F2EFE7;
+  --ink2: #DBD6CA;
+  --muted: #B2ACA0;
+  --faint: #8C867B;
+  --line: rgba(242, 239, 231, 0.14);
+  --line2: rgba(242, 239, 231, 0.09);
+  --chip: #252830;
+  --sand: #23252C;
+  --accent: #95BDAE;
+  --accent-ink: #121816;
+  --on-accent: #121816;
+  --accent-soft: #252B29;
+  --soft: #252830;
+  --practice: #95BDAE;
+  --practice-soft: #252B29;
+  --kid: #23272E;
+  --me: #2C271D;
+  --me-line: rgba(207, 165, 110, 0.36);
+  --warm: #DAB47E;
+  --earth: #DAB47E;
+  --good: #96CEAC;
+  --good-soft: #1D2E24;
+  --mid: #E2B874;
+  --mid-soft: #2E2619;
+  --low: #E89E92;
+  --low-soft: #321F1C;
+  --warn: #E2B874;
+  --warn-soft: #2E2619;
+  color-scheme: dark;
+}
+
+/* ---------- 절기 전통 안료 조화 (코튼 판화지 물성 위 전통 안료) ---------- */
+.s-advent, [data-season-course="advent"] { --accent: #3E305E; --soft: #EAE6F0; --deep: #231C35; --flame: #D4A24C; }
+.s-christmas, [data-season-course="christmas"] { --accent: #7A561C; --soft: #F1EBDD; --deep: #261E13; --flame: #DBA94E; }
+.s-ordinary, [data-season-course="epiphany"], [data-season-course="pentecost-after"] { --accent: #1E3830; --soft: #E7EBE7; --deep: #172822; --flame: #D4A24C; }
+.s-lent, [data-season-course="lent"] { --accent: #4C3049; --soft: #EDE7EC; --deep: #251924; --flame: #CFA052; }
+.s-easter, [data-season-course="easter"] { --accent: #765818; --soft: #F2ECDB; --deep: #262012; --flame: #E0AF4E; }
+.s-pentecost { --accent: #822923; --soft: #F1E4E1; --deep: #2E1614; --flame: #DDA74C; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .s-advent, :root:not([data-theme="light"]) [data-season-course="advent"] { --accent: #C5B4E8; --soft: #262134; }
+  :root:not([data-theme="light"]) .s-christmas, :root:not([data-theme="light"]) [data-season-course="christmas"] { --accent: #E2C070; --soft: #2B2418; }
+  :root:not([data-theme="light"]) .s-ordinary, :root:not([data-theme="light"]) [data-season-course="epiphany"], :root:not([data-theme="light"]) [data-season-course="pentecost-after"] { --accent: #95BDAE; --soft: #202B27; }
+  :root:not([data-theme="light"]) .s-lent, :root:not([data-theme="light"]) [data-season-course="lent"] { --accent: #D1B3CF; --soft: #2A2029; }
+  :root:not([data-theme="light"]) .s-easter, :root:not([data-theme="light"]) [data-season-course="easter"] { --accent: #E6C66D; --soft: #2C2617; }
+  :root:not([data-theme="light"]) .s-pentecost { --accent: #EAA29A; --soft: #311E1C; }
+}
+
+/* ---------- 기본 활자 및 레이아웃 위계 ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, .serif {
+  font-family: var(--font-head);
+  letter-spacing: -0.018em;
+}
+
+/* index.html 대화 준비 노트 밀도 최적화 (2~3스크롤 내 핵심 파악) */
+body[data-page="dialogue"] .wrap {
+  max-width: 54rem;
+  padding-left: max(20px, 4vw, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, 4vw, env(safe-area-inset-right, 0px));
+  padding-block: 0.9rem 2.8rem;
+}
+
+body[data-page="dialogue"] .stack-lg {
+  gap: 0.95rem;
+}
+
+body[data-page="dialogue"] .card {
+  padding: 0.88rem 1.05rem;
+  gap: 0.55rem;
+}
+
+body[data-page="dialogue"] .quote {
+  padding: 0.58rem 0.25rem 0.58rem 1.65rem;
+}
+
+@media (min-width: 640px) {
+  body[data-page="dialogue"] ul.pos:not(.avoid) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem 1.35rem;
+  }
+  body[data-page="dialogue"] ul.pos:not(.avoid) li:nth-child(2) {
+    border-top: 0;
+    padding-top: 0.15rem;
+  }
+}
+
+.q-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.qpb-top-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.4rem 0.95rem;
+  border-radius: 6px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--sheet);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.qpb-top-copy:hover {
+  border-color: var(--accent);
+  background: var(--shade);
+}
+
+.qpb-top-copy.copied {
+  border-color: var(--good);
+  color: var(--good);
+  font-weight: 700;
+}
+
+/* feel.html 에디토리얼 컬럼 확장 */
+body[data-page="seasons"] .page {
+  max-width: 44rem;
+  padding-left: max(20px, 4vw, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, 4vw, env(safe-area-inset-right, 0px));
+  gap: 2.25rem;
+}
+
+/* ---------- 상단 마스트헤드 & 48px+ 접근성 도구 모음 ---------- */
+body[data-page="dialogue"] .top,
+body[data-page="seasons"] .top {
+  padding-block: 0.35rem 1.05rem;
+  border-bottom: 1px solid var(--hairline-strong);
+  gap: 0.65rem 0.85rem;
+  flex-wrap: wrap;
+}
+
+body[data-page="dialogue"] .brand,
+body[data-page="seasons"] .brand {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+
+@media (max-width: 430px) {
+  body[data-page="dialogue"] .brand,
+  body[data-page="seasons"] .brand {
+    font-size: 1.04rem;
+  }
+  body[data-page="dialogue"] .top .size-btn,
+  body[data-page="seasons"] .tools .pill {
+    padding: 0.35rem 0.7rem !important;
+    font-size: 0.84rem !important;
+  }
+}
+
+/* 모든 상단·핵심 전환 버튼 최소 48px 보장, 알약 대신 정갈한 도록 버튼(6px 모서리) */
+.size-btn,
+.lang-btn,
+body[data-page="seasons"] .tools .pill,
+header.top .lang {
+  min-height: 48px !important;
+  height: auto !important;
+  padding: 0.45rem 1rem !important;
+  border-radius: 6px !important;
+  border: 1px solid var(--hairline-strong) !important;
+  background: var(--sheet) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.92rem !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-decoration: none !important;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+header.top .lang {
+  background: rgba(251, 249, 245, 0.1) !important;
+  border-color: rgba(251, 249, 245, 0.36) !important;
+  color: #FBF9F5 !important;
+}
+
+.size-btn:hover,
+.lang-btn:hover,
+body[data-page="seasons"] .tools .pill:hover {
+  border-color: var(--accent) !important;
+  background: var(--shade) !important;
+}
+
+header.top .lang:hover {
+  background: rgba(251, 249, 245, 0.2) !important;
+  border-color: #FBF9F5 !important;
+}
+
+.size-btn[aria-pressed="true"],
+body[data-page="seasons"] .tools .pill[aria-pressed="true"] {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--on-accent) !important;
+  font-weight: 700 !important;
+}
+
+header.top .lang[aria-pressed="true"] {
+  background: var(--flame, #D4A24C) !important;
+  border-color: var(--flame, #D4A24C) !important;
+  color: #17191E !important;
+  font-weight: 700 !important;
+}
+
+/* 상단 2탭 네비게이션 ('질문과 대화' / '절기와 그림') */
+.rooms {
+  background: var(--shade) !important;
+  border: 1px solid var(--hairline) !important;
+  border-radius: 8px !important;
+  padding: 4px !important;
+  gap: 4px !important;
+}
+
+.rooms a {
+  min-height: 48px !important;
+  border-radius: 5px !important;
+  font-weight: 600 !important;
+  color: var(--ink-mid) !important;
+  letter-spacing: -0.01em;
+}
+
+.rooms a[aria-current] {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+  font-weight: 700 !important;
+}
+
+/* 알약 '새 코스' 배지 제거 → 정갈한 앤티크 브라스 활자 표시 */
+.rooms .new {
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em;
+  color: var(--brass) !important;
+}
+
+.rooms a[aria-current] .new {
+  color: inherit !important;
+  opacity: 0.9;
+}
+
+/* ---------- AI 슬롭 제거: 알약 배지·중첩 상자·border-left 전면 해체 ---------- */
+
+/* 1. 첫 화면 원칙 선언문: 민트 상자 대신 상단 1px 미세선 에디토리얼 콜로폰 */
+.promise {
+  background: transparent !important;
+  border-radius: 0 !important;
+  border-top: 1px solid var(--hairline-strong) !important;
+  border-bottom: 0 !important;
+  padding: 1.05rem 0 0.25rem !important;
+}
+
+/* 2. 기본 시트(.card)와 선택 카드(.mode, .kid-btn, .opt) */
+body[data-page="dialogue"] .card {
+  background: var(--sheet);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 1.4rem 1.5rem;
+  gap: 0.95rem;
+}
+
+/* 상자 속 상자(Nested Cards) 완전 평탄화 */
+body[data-page="dialogue"] .card .card,
+body[data-page="dialogue"] .card .check,
+body[data-page="dialogue"] .card .coach,
+body[data-page="dialogue"] .card .notice,
+body[data-page="dialogue"] details.card .qpb-box {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--hairline) !important;
+  border-radius: 0 !important;
+  padding: 1.1rem 0 0 !important;
+  box-shadow: none !important;
+}
+
+body[data-page="dialogue"] .card > .check:first-child {
+  border-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.mode,
+.kid-btn,
+.opt {
+  background: var(--sheet) !important;
+  border: 1px solid var(--hairline-strong) !important;
+  border-radius: 8px !important;
+  min-height: 56px;
+  padding: 1.1rem 1.25rem !important;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.mode:hover:not(:disabled),
+.kid-btn:hover,
+.opt:hover {
+  border-color: var(--accent) !important;
+  background: var(--shade) !important;
+}
+
+/* 3. 알약 배지(.tag, .pill, .lv, .kind) → 에디토리얼 아이브로우 / 각진 도록 인장 */
+body[data-page="dialogue"] .tag,
+body[data-page="seasons"] .kind,
+.L .tag .chip {
+  display: inline-block !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin-right: 0.55rem !important;
+  font-family: var(--font-body);
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase;
+  color: var(--brass) !important;
+}
+
+body[data-page="dialogue"] .tag.warn { color: var(--low) !important; }
+body[data-page="dialogue"] .tag.mid { color: var(--mid) !important; }
+
+.pill.good,
+.pill.mid,
+.pill.low,
+.lv {
+  border-radius: 3px !important;
+  padding: 0.14rem 0.55rem !important;
+  background: transparent !important;
+  border: 1px solid currentColor !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.03em;
+}
+
+/* 4. 인용구(.quote, .imagine) — border-left 완전 폐지, 중복 따옴표 없이 상하 1px 미세선 & 세리프 활자 */
+.quote,
+.imagine {
+  position: relative;
+  border: 0 !important;
+  border-top: 1px solid var(--hairline-strong) !important;
+  border-bottom: 1px solid var(--hairline) !important;
+  padding: 1rem 0.2rem !important;
+  margin: 0.2rem 0 !important;
+  font-family: var(--font-head);
+  font-size: 1.04rem;
+  line-height: 1.78;
+}
+
+.quote::before,
+.imagine::before {
+  content: none !important;
+}
+
+/* 5. 목록(.pos li) — border-left 완전 폐지 → 상단 1px 미세선 목록 */
+.pos li {
+  border: 0 !important;
+  border-top: 1px solid var(--hairline) !important;
+  padding: 0.75rem 0 0.15rem !important;
+}
+
+.pos li:first-child {
+  border-top: 0 !important;
+  padding-top: 0.15rem !important;
+}
+
+.pos.core li b { color: var(--brass); }
+.pos.avoid li b { color: var(--low); }
+
+/* 6. 비교 그리드(.compare) — 중첩 색깔 상자 대신 세로·가로 1px 구분선 */
+.compare {
+  gap: 0 !important;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.compare > div {
+  background: transparent !important;
+  border-radius: 0 !important;
+  padding: 1rem 1.1rem !important;
+}
+
+@media (min-width: 621px) {
+  .compare > div + div {
+    box-shadow: -1px 0 0 0 var(--hairline);
+  }
+}
+
+@media (max-width: 620px) {
+  .compare > div { padding: 0.9rem 0 !important; }
+  .compare > div + div { border-top: 1px solid var(--hairline); }
+}
+
+.compare .closed b:first-child { color: var(--low); }
+.compare .open b:first-child { color: var(--good); }
+
+/* ---------- 모든 조작 버튼 48px+ 터치 보장 ---------- */
+.btn,
+body[data-page="seasons"] .btn,
+.fchip,
+.chip,
+.choice3 button,
+.tabs button,
+.mini,
+.back,
+body[data-page="seasons"] .pick,
+body[data-page="seasons"] .row,
+.read,
+.showbtn,
+.go,
+.tint,
+.foot-link {
+  min-height: 48px !important;
+}
+
+.foot-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.65rem !important;
+}
+
+.btn {
+  border-radius: 6px !important;
+  border-width: 1.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+}
+
+body[data-page="seasons"] .btn {
+  border-radius: 6px !important;
+  padding: 0.55rem 1.15rem !important;
+}
+
+.fchip,
+body[data-page="dialogue"] .chip,
+body[data-page="seasons"] .chip,
+body[data-page="seasons"] .pick,
+body[data-page="seasons"] .mini {
+  border-radius: 6px !important;
+  border: 1px solid var(--hairline-strong) !important;
+  background: var(--sheet) !important;
+  padding: 0.45rem 0.95rem !important;
+}
+
+.fchip[aria-pressed="true"],
+body[data-page="seasons"] .chip[aria-pressed="true"],
+body[data-page="seasons"] .pick[aria-pressed="true"] {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--on-accent) !important;
+}
+
+textarea,
+select,
+input[type="text"] {
+  min-height: 48px;
+  border-radius: 6px !important;
+  border: 1px solid var(--hairline-strong) !important;
+  background: var(--sheet) !important;
+}
+
+/* ---------- 절기 페이지(feel.html & 6개 절기 코스) 보태니컬 스테이셔너리 & 에디토리얼 정돈 ---------- */
+body[data-page="seasons"] .hero,
+body[data-page="seasons"] .scene,
+body[data-page="seasons"] .post,
+body[data-page="seasons"] .planbox,
+body[data-page="seasons"] .row.course-link {
+  border-radius: 14px !important;
+}
+
+body[data-page="seasons"] details.fold {
+  border-radius: 14px !important;
+  border: 1px solid rgba(168, 152, 122, 0.28) !important;
+  background: var(--sheet) !important;
+  box-shadow: 0 4px 16px rgba(42, 36, 24, 0.04);
+}
+
+body[data-page="seasons"] details.fold > summary {
+  min-height: 58px;
+  padding: 16px 22px !important;
+  font-size: 16.5px;
+  font-weight: 700;
+}
+
+body[data-page="seasons"] details.fold > summary::after {
+  display: inline-flex;
+  align-items: center;
+  padding-right: 19px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--muted);
+  background: url("img/ico-chevron.svg") right center / 14px 14px no-repeat;
+}
+
+body[data-page="seasons"] details.fold[open] > summary::after {
+  background-image: none;
+  padding-right: 0;
+}
+
+body[data-page="seasons"] details.fold[open] > summary {
+  border-bottom: 1px solid var(--hairline);
+}
+
+body[data-page="seasons"] details.fold[open] .fold-in {
+  padding-top: 14px;
+}
+
+body[data-page="seasons"] dialog.sheet {
+  border-radius: 10px !important;
+  border: 1px solid var(--hairline-strong) !important;
+}
+
+body[data-page="seasons"] .sh-top .wide-btn,
+body[data-page="seasons"] .sh-top .x,
+.sw-x {
+  min-height: 48px !important;
+  min-width: 48px !important;
+  height: 48px !important;
+  border-radius: 6px !important;
+  border: 1px solid var(--hairline-strong) !important;
+  background: var(--sheet) !important;
+  color: var(--ink) !important;
+  font-weight: 600 !important;
+}
+
+.sw-x {
+  background: rgba(251, 249, 245, 0.1) !important;
+  border-color: rgba(251, 249, 245, 0.34) !important;
+  color: #FBF9F5 !important;
+}
+
+body[data-page="seasons"] .reel .nav {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 6px !important;
+  top: calc(50% - 24px) !important;
+}
+
+body[data-page="seasons"] .sh-body .root,
+body[data-page="seasons"] .ask-ok {
+  background: transparent !important;
+  border-radius: 0 !important;
+  border-top: 1px solid var(--hairline) !important;
+  border-bottom: 1px solid var(--hairline) !important;
+  padding: 0.9rem 0 !important;
+  font-family: var(--font-head);
+}
+
+body[data-page="seasons"] .btn.prac {
+  background: var(--sheet) !important;
+  border: 1.5px solid var(--accent) !important;
+  color: var(--accent) !important;
+  border-radius: 6px !important;
+}
+
+body[data-page="seasons"] .btn.prac:hover {
+  background: var(--shade) !important;
+}
+
+body[data-page="seasons"] .ask,
+.L .opener,
+.L .ask,
+.L .aha,
+.L .care {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--hairline) !important;
+  border-bottom: 1px solid var(--hairline) !important;
+  border-radius: 0 !important;
+  padding: 1rem 0 !important;
+}
+
+.L .era {
+  background: var(--shade) !important;
+  border-radius: 10px !important;
+  padding: 1.35rem 1.4rem !important;
+}
+
+.L .wk {
+  border-radius: 8px !important;
+}
+
+@media (max-width: 430px) {
+  .L[lang="en"] .wk .when,
+  html[lang="en"] .L .wk .when {
+    font-size: 12px;
+    gap: 3px 5px;
+  }
+}
+
+.L .fig img {
+  border-radius: 8px !important;
+}
+
+.L .read,
+.L .showbtn,
+.L .go,
+.L .tint {
+  border-radius: 6px !important;
+}
+
+.L .root {
+  background: transparent !important;
+  color: var(--ink) !important;
+  border-radius: 0 !important;
+  border-top: 1px solid var(--hairline-strong) !important;
+  border-bottom: 1px solid var(--hairline) !important;
+  padding: 0.95rem 0 !important;
+}
+
+.L header.top .bar {
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.L header.top .bar-tools {
+  flex-wrap: nowrap;
+}
+
+.L header.top .draft {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(251, 249, 245, 0.22) !important;
+  border-radius: 0 !important;
+  padding: 12px 0 0 !important;
+}
+
+.L details.src summary {
+  min-height: 48px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px;
+}
+
+.L .txt .qpb-plate-bd {
+  padding: 14px 15px 16px;
+}
+
+.L .txt .qpb-btn {
+  padding: 0.45rem 0.82rem;
+  font-size: 0.84rem;
+}
+
+/* 절기 달력 원형 링 (CSS conic-gradient 천문 다이얼 스타일) */
+.ed-ring {
+  position: relative;
+  flex: 0 0 116px;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 1px var(--hairline-strong);
+}
+
+.ed-ring-in {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4px;
+  line-height: 1.2;
+}
+
+.ed-ring-in small {
+  font-size: 10.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.ed-ring-in b {
+  font-family: var(--font-head);
+  font-size: 19px;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+.ed-ring-dot {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--sheet);
+  border: 2.5px solid var(--ink);
+  transform: translate(-50%, -50%);
+}
+
+/* ---------- 우리 반 순례 수첩: 보태니컬 리프 & 빈티지 복선 인장 디자인 ---------- */
+body[data-page="seasons"] #book {
+  position: relative;
+  z-index: 0;
+  padding-top: 18px;
+}
+
+body[data-page="seasons"] #book::before,
+body[data-page="seasons"] #book::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+body[data-page="seasons"] #book::before {
+  left: -56px;
+  top: -8px;
+  width: 188px;
+  height: 204px;
+  background-image: url("img/botanical-left.svg");
+}
+
+body[data-page="seasons"] #book::after {
+  right: -58px;
+  top: -12px;
+  width: 200px;
+  height: 214px;
+  background-image: url("img/botanical-right.svg");
+}
+
+@media (max-width: 820px) {
+  body[data-page="seasons"] #book::before {
+    left: -26px;
+    top: -6px;
+    width: 128px;
+    height: 138px;
+  }
+  body[data-page="seasons"] #book::after {
+    right: -28px;
+    top: -8px;
+    width: 136px;
+    height: 146px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body[data-page="seasons"] #book::before,
+  :root:not([data-theme="light"]) body[data-page="seasons"] #book::after {
+    opacity: 0.42;
+  }
+}
+
+body[data-page="seasons"] .book {
+  position: relative;
+  z-index: 1;
+  background: var(--sheet) !important;
+  border: 1px solid rgba(168, 152, 122, 0.28) !important;
+  border-radius: 18px !important;
+  padding: clamp(22px, 3.8vw, 32px) !important;
+  gap: 18px !important;
+  box-shadow: 0 12px 32px rgba(42, 36, 24, 0.065), 0 2px 6px rgba(42, 36, 24, 0.03);
+}
+
+.book-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.book-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.book-title-wrap h2 {
+  font-family: var(--font-head);
+  font-size: clamp(22px, 3vw, 27px) !important;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.book-emblem {
+  width: 34px;
+  height: 27px;
+  flex: 0 0 34px;
+  display: block;
+}
+
+.book-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.book-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #223B31;
+  color: #F7F4EC;
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+.book-bar {
+  width: 128px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(168, 152, 122, 0.24);
+  overflow: hidden;
+  display: block;
+}
+
+.book-bar i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: #223B31;
+  border-radius: 999px;
+  transition: width 0.24s ease;
+}
+
+.book-desc {
+  font-size: 14.8px !important;
+  line-height: 1.65 !important;
+  color: var(--ink2) !important;
+  margin-top: -4px;
+}
+
+body[data-page="seasons"] .stamps {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px 12px !important;
+  padding: 6px 0 4px;
+}
+
+body[data-page="seasons"] .stamp {
+  gap: 8px !important;
+  color: var(--ink) !important;
+  font-size: 13px !important;
+  font-weight: 600;
+  line-height: 1.36 !important;
+  word-break: keep-all;
+}
+
+.stamp .rg {
+  width: 78px !important;
+  height: 78px !important;
+  border-radius: 50% !important;
+  border: 0 !important;
+  background: url("img/seal-ring.svg") center / contain no-repeat !important;
+  font-family: var(--font-head);
+  font-size: 19px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em;
+  color: #8B7857 !important;
+  box-shadow: 0 2px 6px rgba(62, 50, 30, 0.05);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.stamp:hover .rg {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(62, 50, 30, 0.1);
+}
+
+.stamp[aria-pressed="true"] {
+  color: #1E362C !important;
+  font-weight: 700 !important;
+}
+
+.stamp[aria-pressed="true"] .rg {
+  border: 0 !important;
+  background: url("img/seal-ring-stamped.svg") center / contain no-repeat !important;
+  color: #223B31 !important;
+  font-weight: 700 !important;
+  transform: rotate(-4deg) !important;
+}
+
+@media (max-width: 480px) {
+  body[data-page="seasons"] .stamps {
+    gap: 16px 10px !important;
+  }
+  .stamp .rg {
+    width: 64px !important;
+    height: 64px !important;
+    font-size: 16px !important;
+  }
+  body[data-page="seasons"] .stamp {
+    font-size: 11.4px !important;
+    letter-spacing: -0.02em;
+    padding-inline: 2px;
+  }
+}
+
+@media (max-width: 560px) {
+  html.big body[data-page="seasons"] .stamps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.book-btns {
+  gap: 12px !important;
+  padding-top: 6px;
+}
+
+.book-btns #printBtn {
+  border-radius: 999px !important;
+  min-height: 50px !important;
+  padding: 0 24px !important;
+  background: #223B31 !important;
+  border: 1.5px solid #223B31 !important;
+  color: #F7F4EC !important;
+  font-size: 15px !important;
+  gap: 8px;
+  box-shadow: 0 6px 16px rgba(34, 59, 49, 0.22);
+}
+
+.book-btns #printBtn:hover {
+  background: #2C4B3E !important;
+  border-color: #2C4B3E !important;
+}
+
+.book-btns #printBtn::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  background: url("img/ico-print.svg") center / contain no-repeat;
+}
+
+.book-btns #clearBtn {
+  border-radius: 999px !important;
+  min-height: 50px !important;
+  padding: 0 24px !important;
+  background: #F4F0E7 !important;
+  border: 1.5px solid #C2B49B !important;
+  color: #24221E !important;
+  font-size: 15px !important;
+  gap: 8px;
+}
+
+.book-btns #clearBtn:hover {
+  background: #EBE5D8 !important;
+}
+
+.book-btns #clearBtn::after {
+  content: "";
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  background: url("img/ico-reset.svg") center / contain no-repeat;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .book-badge,
+  :root:not([data-theme="light"]) .book-bar i {
+    background: #95BDAE;
+    color: #121816;
+  }
+  :root:not([data-theme="light"]) .book-btns #clearBtn {
+    background: #252830 !important;
+    border-color: rgba(242, 239, 231, 0.24) !important;
+    color: #F2EFE7 !important;
+  }
+  :root:not([data-theme="light"]) .stamp .rg {
+    filter: brightness(0.92);
+  }
+}
+
+/* 글자 크게(html.big / html.course-big) 레이아웃 깨짐 방지 */
+html.big .top,
+html.course-big .bar {
+  flex-wrap: wrap;
+}
+
+html.big .choice3 {
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+}
+
+html.big .tabs {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 560px) {
+  html.big .tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 인쇄 · PDF 출력 레이아웃 정비 (페이지 경계 잘림 방지 & 불필요 버튼 숨김) ---------- */
+@media print {
+  @page {
+    margin: 14mm 12mm;
+  }
+
+  html, body {
+    background: #FBF9F5 !important;
+    color: #1B1A17 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.55 !important;
+    overflow: visible !important;
+  }
+
+  body[data-page="dialogue"] .wrap {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .top-tools,
+  .rooms,
+  .back,
+  .qpb-top-copy,
+  .btn-row,
+  .qpb-acts,
+  .qpt-acts,
+  .foot-link,
+  .composer {
+    display: none !important;
+  }
+
+  h1, h2, h3, .qpb-tier-hd, .qpt-strip-hd {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .card,
+  .promise,
+  .compare,
+  .qpb-plate,
+  .qpb-idx-row,
+  .qpt-strip,
+  .qpt-row,
+  .pos li,
+  .quote,
+  .check,
+  .bubble,
+  .res,
+  details.qpb-modern {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .qpb-plates {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10pt !important;
+  }
+
+  .qpb-plate-media {
+    height: 125pt !important;
+    background: #EFEAE0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .qpt-strip {
+    background: #F6F3EC !important;
+    color: #1B1A17 !important;
+    border: 1px solid #BEB6A6 !important;
+  }
+
+  .qpt-strip-t,
+  .qpt-nm {
+    color: #1B1A17 !important;
+  }
+
+  .qpt-era {
+    color: #7A5424 !important;
+  }
+
+  .qpt-desc,
+  .qpt-strip-s {
+    color: #46423A !important;
+  }
+
+  .qpt-row {
+    border-top-color: rgba(27, 26, 23, 0.14) !important;
+  }
+}

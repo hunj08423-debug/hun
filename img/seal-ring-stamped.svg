@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Stamped botanical forest ink seal -->
+  <circle cx="50" cy="50" r="47.5" fill="#E8EFEA"/>
+  <circle cx="50" cy="50" r="47.2" stroke="#223B31" stroke-width="2"/>
+  <circle cx="50" cy="50" r="44.6" stroke="#223B31" stroke-width="0.75" stroke-opacity="0.55"/>
+  <circle cx="50" cy="50" r="38.2" stroke="#223B31" stroke-width="1.4"/>
+  <circle cx="50" cy="50" r="35.6" stroke="#223B31" stroke-width="0.65" stroke-dasharray="2 2" stroke-opacity="0.6"/>
+
+  <!-- Stamped filigree band -->
+  <g stroke="#223B31" stroke-width="0.95" stroke-linecap="round" stroke-opacity="0.78" fill="none">
+    <g>
+      <path d="M44 8.6 C46.8 6.8, 48.5 8.8, 50 7.2 C51.5 8.8, 53.2 6.8, 56 8.6"/>
+      <circle cx="50" cy="8.3" r="1.1" fill="#223B31" stroke="none"/>
+    </g>
+    <g transform="rotate(45 50 50)"><path d="M44 8.6 C46.8 6.8, 48.5 8.8, 50 7.2 C51.5 8.8, 53.2 6.8, 56 8.6"/><circle cx="50" cy="8.3" r="1.1" fill="#223B31" stroke="none"/></g>
+    <g transform="rotate(90 50 50)"><path d="M44 8.6 C46.8 6.8, 48.5 8.8, 50 7.2 C51.5 8.8, 53.2 6.8, 56 8.6"/><circle cx="50" cy="8.3" r="1.1" fill="#223B31" stroke="none"/></g>
+    <g transform="rotate(135 50 50)"><path d="M44 8.6 C46.8 6.8, 48.5 8.8, 50 7.2 C51.5 8.8, 53.2 6.8, 56 8.6"/><circle cx="50" cy="8.3" r="1.1" fill="#223B31" stroke="none"/></g>
+    <g transform="rotate(180 50 50)"><path d="M44 8.6 C46.8 6.8, 48.5 8.8, 50 7.2 C51.5 8.8, 53.2 6.8, 56 8.6"/><circle cx="50" cy="8.3" r="1.1" fill="#223B31" stroke="none"/></g>
+    <g transform="rotate(225 50 50)"><path d="M44 8.6 C46.8 6.8, 48.5 8.8, 50 7.2 C51.5 8.8, 53.2 6.8, 56 8.6"/><circle cx="50" cy="8.3" r="1.1" fill="#223B31" stroke="none"/></g>
+    <g transform="rotate(270 50 50)"><path d="M44 8.6 C46.8 6.8, 48.5 8.8, 50 7.2 C51.5 8.8, 53.2 6.8, 56 8.6"/><circle cx="50" cy="8.3" r="1.1" fill="#223B31" stroke="none"/></g>
+    <g transform="rotate(315 50 50)"><path d="M44 8.6 C46.8 6.8, 48.5 8.8, 50 7.2 C51.5 8.8, 53.2 6.8, 56 8.6"/><circle cx="50" cy="8.3" r="1.1" fill="#223B31" stroke="none"/></g>
+  </g>
+
+  <!-- Subtle check flourish at bottom inside ring -->
+  <path d="M45.5 75.5 L48.8 78.6 L55 72.4" stroke="#223B31" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
