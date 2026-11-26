@@ -1,8 +1,8 @@
-/* 질문 받기 연습실 영어판 내용과 번역 엔진 — 직접 고치지 말고 i18n/qp-en/ 의 파일을 고친 뒤 node tools/build-qp-en.cjs 로 다시 만드세요.
+/* 그림과 질문 노트 영어판 내용과 번역 엔진 (Art & Question Notes · qp-content-en.js)
    만든 날: 2026-11-16 · 묶은 파일: 00-engine.js, 10-scen-a.js, 11-scen-b.js, 12-scen-c.js, 13-scen-d.js, 14-scen-e.js, 15-scen-f.js, 16-scen-g.js, 20-trans-a.js, 21-trans-b.js, 22-trans-c.js, 23-topic.js, 24-course.js, 25-res.js, 26-sits.js, 90-ui-a.js, 90-ui-b.js, 95-prompts.js, 99-start.js */
 
 /* ===== 00-engine.js ===== */
-/* 질문 받기 연습실 영어판 (practice/qp-content-en.js) — tools/build-qp-en.cjs가 i18n/qp-en/*.js를 합쳐 만듭니다.
+/* 그림과 질문 노트 영어판 (qp-content-en.js)
    qp-en.js가 주소에 ?lang=en 이 있을 때만 이 파일을 불러옵니다. 한국어 화면에는 아무 영향이 없습니다.
    차례: qp-content.js(한국어 내용) → qp-en.js(불러오기) → 이 파일(내용을 영어로 덮기) → 본문 스크립트(화면).
    원칙:
@@ -1896,35 +1896,47 @@ QP_EN.data.SITS = {
 /* ===== 90-ui-a.js ===== */
 /* 화면 사전 (1): 첫 화면 · 질문 고르기 · 이용 안내 (1단계에서 옮김) */
 Object.assign(QP_EN.ui, {
- "질문 받기 연습실": "Question Practice Room",
+ "질문 받기 연습실": "Art & Question Notes",
+ "그림과 질문 노트": "Art & Question Notes",
  "글자 크게": "Larger text",
  "글자 보통": "Normal text",
- "연습하기": "Practice",
- "함께 느끼기": "Experience Together",
- "새 방": "New room",
- "방 고르기": "Choose a room",
+ "연습하기": "Questions & Dialogue",
+ "질문과 대화": "Questions & Dialogue",
+ "함께 느끼기": "Seasons & Art",
+ "절기와 그림": "Seasons & Art",
+ "새 방": "New",
+ "방 고르기": "Choose a tab",
  "← 처음으로": "← Home",
- "3분 신학 도서관 · 체험판 · 감수 전입니다. 쓰신 대답과 대화는 이 사이트에 저장되지 않으며, 화면을 닫으면 사라집니다. AI 기능을 쓰면 답을 만들기 위해 쓰신 글이 Claude(Anthropic의 AI)로 보내지며, 이 사이트는 그 글을 저장하지 않습니다. 아이를 알아볼 수 있는 정보(이름, 학교 등)는 넣지 마세요.": "3-Minute Theology Library · Trial version · Not yet reviewed. Your answers and conversations are not saved on this site and disappear when you close the page. When you use the AI features, what you write is sent to Claude (Anthropic's AI) to generate a reply, and this site does not save it. Do not include information that could identify a child (name, school, and so on).",
+ "이 노트는 그림과 질문으로 대화의 물꼬를 트는 작은 참고 자료이며, 신앙 지도의 중심과 기준은 언제나 각 교회의 목회자와 공동체에 있습니다. · 쓰신 대답과 대화는 이 사이트에 저장되지 않으며, 화면을 닫으면 사라집니다. AI 기능을 쓰면 답을 만들기 위해 쓰신 글이 Claude(Anthropic의 AI)로 보내지며, 이 사이트는 그 글을 저장하지 않습니다. 아이를 알아볼 수 있는 정보(이름, 학교 등)는 넣지 마세요.": "These notes are a small reference to help start conversations through art and questions; the heart and standard of faith guidance always rest with each church's pastor and community. · Your answers and conversations are not saved on this site and disappear when you close the page. When you use the AI features, what you write is sent to Claude (Anthropic's AI) to generate a reply, and this site does not save it. Do not include information that could identify a child (name, school, and so on).",
+ "3분 신학 도서관 · 체험판 · 감수 전입니다. 쓰신 대답과 대화는 이 사이트에 저장되지 않으며, 화면을 닫으면 사라집니다. AI 기능을 쓰면 답을 만들기 위해 쓰신 글이 Claude(Anthropic의 AI)로 보내지며, 이 사이트는 그 글을 저장하지 않습니다. 아이를 알아볼 수 있는 정보(이름, 학교 등)는 넣지 마세요.": "Art & Question Notes · Your answers and conversations are not saved on this site and disappear when you close the page. When you use the AI features, what you write is sent to Claude (Anthropic's AI) to generate a reply, and this site does not save it. Do not include information that could identify a child (name, school, and so on).",
  "글자 크기와 '우리 교회 목록'만 이 기기에 저장됩니다.": "Only your text size and 'Our church's list' are saved on this device.",
  "운영: 홍지훈 (개인 기획)": "Run by Hong Jihoon (personal project)",
  "이용 안내": "About this site",
  "의견 정리하기": "Organize your feedback",
- "아이가 어려운 질문을 할 때,": "When a child asks a hard question,",
- "대화를 이어 가는 연습": "practice keeping the conversation going",
- "모든 것을 알 필요는 없습니다. 아이의 질문 뒤에 있는 마음을 읽고, 정직하게 말하고, 더 넓은 세상으로 안내하는 길잡이가 되는 연습입니다.": "You don't need to know everything. This is practice in reading the heart behind a child's question, speaking honestly, and becoming a guide who points them to a wider world.",
- "이 연습은 선생님의 신앙이 맞는지 채점하지 않습니다.": "This practice does not grade whether your faith is right.",
+ "아이가 어려운 질문을 할 때,": "When a hard question comes up,",
+ "대화를 이어 가는 연습": "notes for keeping the conversation open",
+ "대화를 이어 가는 노트": "notes for keeping the conversation open",
+ "모든 것을 알 필요는 없습니다. 아이의 질문 뒤에 있는 마음을 읽고, 정직하게 말하고, 더 넓은 세상으로 안내하는 길잡이가 되는 연습입니다.": "You don't need to know everything. These notes help you notice the heart behind a question, speak honestly, and open the next conversation through art and trusted resources.",
+ "모든 것을 알 필요는 없습니다. 질문 뒤에 있는 마음을 살피고, 정직하게 말하고, 좋은 그림과 자료로 다음 대화의 물꼬를 트는 참고 노트입니다.": "You don't need to know everything. These notes help you notice the heart behind a question, speak honestly, and open the next conversation through art and trusted resources.",
+ "이 연습은 선생님의 신앙이 맞는지 채점하지 않습니다.": "This note does not grade whether your faith is right.",
  "어떤 입장을 믿으셔도 괜찮습니다. 대답하는 태도만 함께 돌아봅니다.": "Whatever position you hold is fine. We look back only at how you answer.",
- "1. 연습하기": "1. Practice",
- "처음이시면 '장면 연습'부터 해 보세요.": "If you're new, start with 'Scene practice.'",
+ "이 노트는 그림과 질문으로 대화의 물꼬를 트는 작은 참고 자료이며, 신앙 지도의 중심과 기준은 언제나 각 교회의 목회자와 공동체에 있습니다.": "These notes are a small reference to help start conversations through art and questions; the heart and standard of faith guidance always rest with each church's pastor and community.",
+ "1. 연습하기": "1. Questions & Dialogue",
+ "1. 질문과 대화": "1. Questions & Dialogue",
+ "처음이시면 '장면 연습'부터 해 보세요.": "If you're new, start gently with 'Preview Through Scenes.'",
+ "처음이시면 '장면으로 미리 보기'부터 가볍게 펼쳐 보세요.": "If you're new, start gently with 'Preview Through Scenes.'",
  "누구나 · AI 없이": "For everyone · No AI",
- "장면 연습": "Scene practice",
- "아이의 질문에 세 가지 대답 가운데 하나를 골라 봅니다. 대답마다 아이의 반응과 그 이유를 바로 볼 수 있습니다.": "Choose one of three answers to a child's question. For each answer, you see the child's reaction and the reason right away.",
+ "장면 연습": "Preview Through Scenes",
+ "장면으로 미리 보기": "Preview Through Scenes",
+ "아이의 질문에 세 가지 대답 가운데 하나를 골라 봅니다. 대답마다 아이의 반응과 그 이유를 바로 볼 수 있습니다.": "Choose one of three answers to a question and see right away how the student responds and why.",
  "AI 사용 가능": "Uses AI",
- "직접 대답 연습": "Answer in your own words",
- "AI가 아이 역할을 합니다. 평소처럼 대답하면 아이가 반응하고, 끝나면 대답하는 태도를 함께 돌아봅니다.": "AI plays the child. Answer as you normally would, the child responds, and at the end you look back together at how you answered.",
- "2. 아이와 나를 이해하기": "2. Understanding the child and yourself",
- "대답하기 전에 아이의 상태와 언어, 그리고 내 마음을 살핍니다.": "Before you answer, consider the child's state and language, and your own heart.",
- "아이의 상태 읽기": "Reading the child's state",
+ "직접 대답 연습": "Try a Live Dialogue",
+ "대화 주고받아 보기": "Try a Live Dialogue",
+ "AI가 아이 역할을 합니다. 평소처럼 대답하면 아이가 반응하고, 끝나면 대답하는 태도를 함께 돌아봅니다.": "AI plays the conversation partner. Answer in your own words, see the response, and reflect gently on your posture.",
+ "2. 아이와 나를 이해하기": "2. Understanding the heart and language",
+ "대답하기 전에 아이의 상태와 언어, 그리고 내 마음을 살핍니다.": "Before answering, check their heart, their familiar language, and your own posture.",
+ "아이의 상태 읽기": "Check Their Heart & State",
+ "마음 상태 살피기": "Check Their Heart & State",
  "흔들리는지, 궁금한지, 반박하고 싶은지, 상처받았는지에 따라 첫마디와 건넬 자료가 달라집니다.": "Your first words and the resources you offer depend on whether the child is wavering, curious, wanting to argue, or hurt.",
  "같은 핵심, 다른 언어": "Same core, different languages",
  "같은 핵심을 과학·이성, 말씀·교리, 성령·체험, 삶·정의의 언어로 옮겨 봅니다.": "Put the same core message into the languages of science and reason, Scripture and doctrine, the Spirit and experience, and life and justice.",
@@ -2164,7 +2176,7 @@ QP_EN.re.push([/^질문 (\d+)개$/, "$1 questions"]);
     "말하지 않음": "Prefer not to say", "장로교": "Presbyterian", "감리교": "Methodist", "침례교": "Baptist", "성결교": "Holiness", "오순절·순복음": "Pentecostal · Full Gospel", "성공회·루터교": "Anglican · Lutheran", "가톨릭": "Catholic", "그 밖의 교단": "Another denomination", "교회에 다니지 않음": "Don't attend church",
     "역할": "Role", "전통·교단": "Tradition or denomination", "(여러 전통의 의견을 고루 듣기 위해 여쭙니다)": "(We ask so we can hear evenly from many traditions)", "써 본 기능": "Features you tried",
     "좋았던 점": "What was good", "걱정되는 점 · 악용될 수 있는 부분": "Concerns · ways it could be misused", "고쳤으면 하는 점": "What should be fixed", "보낼 내용 미리 보기": "Preview of what you'll send",
-    "메일 쓰기": "Write an email", "복사하기": "Copy", "[질문 받기 연습실 체험 의견]": "[Question Practice Room trial feedback]",
+    "메일 쓰기": "Write an email", "복사하기": "Copy", "[그림과 질문 노트 체험 의견]": "[Art & Question Notes feedback]",
     "아래를 채우고 '복사하기'를 누르신 뒤, 이 도구를 보내 드린 분께 메일이나 메시지로 붙여 보내 주세요.": "Fill in the form below, tap 'Copy,' and paste it into an email or message to the person who sent you this tool.",
     "이 페이지에는 아무것도 저장되지 않습니다.": "Nothing is saved on this page.",
     "의견이 길어서 메일에 다 담기지 않습니다. '복사하기'를 누른 뒤 메일 본문에 붙여 넣어 주세요.": "Your feedback is too long to fit in an email link. Tap 'Copy' and paste it into the body of your email.",
@@ -2175,7 +2187,7 @@ QP_EN.re.push([/^질문 (\d+)개$/, "$1 questions"]);
     "복사했습니다. 메일이나 메시지에 붙여 넣어 보내 주세요.": "Copied. Paste it into an email or message to send.",
     "자동 복사가 되지 않아 내용을 선택해 두었습니다. 길게 누르거나 Ctrl+C로 복사해 주세요.": "Automatic copying didn't work, so the text has been selected. Long-press or press Ctrl+C to copy it.",
     "AI 사용 가능": "Uses AI", "AI 확인 중…": "Checking AI…", "이 화면에서는 AI를 쓸 수 없음": "AI not available on this screen",
-    "질문 받기 연습실 · 감수 전 체험판": "Question Practice Room · trial version, not yet reviewed", "감수 전 체험판": "Trial version, not yet reviewed",
+    "그림과 질문 노트 · 감수 전 체험판": "Art & Question Notes · trial version, not yet reviewed", "감수 전 체험판": "Trial version, not yet reviewed",
     "AI 기능은 Claude에 로그인한 상태에서 이 페이지를 열면 쓸 수 있습니다. 로그인하지 않아도 'AI 없이' 표시가 있는 기능은 모두 그대로 쓸 수 있습니다.": "AI features work when you open this page while signed in to Claude. Even without signing in, every feature marked 'No AI' works as usual.",
     "이 주소에서는 AI 기능을 쓸 수 없습니다.": "AI features aren't available at this address.",
     "이 주소에서는 AI 기능을 쓸 수 없습니다. AI로 연습하려면": "AI features aren't available at this address. To practice with AI, open",
@@ -2200,8 +2212,8 @@ QP_EN.re.push([/^질문 (\d+)개$/, "$1 questions"]);
     "돌아보기를 아직 받지 못했습니다.": "The review hasn't come in yet.", "돌아보기 다시 받기": "Get the review again",
     "이 연습실은 아이나 부모님 같은 대화 상대와의 대화 준비만 돕습니다. 상대가 한 말이나 질문을 적어 주세요.": "This practice room only helps you prepare for conversations with someone like a child or a parent. Please write down what they said or asked.",
     "아이가 한 말이나 질문을 적어 주세요.": "Please write down what the child said or asked.",
-    /* 장면 연습 */
-    "장면 연습": "Scene practice", "직접 대답 연습": "Answer in your own words",
+    /* 장면으로 미리 보기 */
+    "장면으로 미리 보기": "Preview Through Scenes", "대화 주고받아 보기": "Try a Live Dialogue",
     "선생님이라면 어떻게 대답하시겠어요?": "How would you answer?", "선생님 (나)": "Teacher (you)", "선생님:": "Teacher:",
     "다른 대답을 했다면? 나머지 두 대답도 보기": "What if you'd answered differently? See the other two answers",
     "다음 장면으로": "Next scene", "정리 보기": "See the summary",
@@ -2340,9 +2352,9 @@ QP_EN.re.push([/^질문 (\d+)개$/, "$1 questions"]);
     "확인 1단계 · 실제로 있음": "Verified level 1 · confirmed to exist", "목록에 담기": "Add to list", "목록에 담음 ✓": "Added to list ✓",
     "처음 쓰는 법과 까다로운 점": "How to start and tricky points", "처음 이렇게": "Start like this", "까다로운 점": "Tricky points", "번역하는 법": "How to translate",
     "건넬 때 이렇게 (자료 주소와 함께 복사됩니다)": "When you pass it on (copied together with the link)", "보낼 말 복사하기": "Copy the message", "안내 복사하기 (교사용)": "Copy the guide (for teachers)", "인쇄·PDF로 저장": "Print or save as PDF",
-    "질문 받기 연습실 · 자료 길잡이 · 처음 쓰는 법": "Question Practice Room · Resource Guide · How to start",
-    "질문 받기 연습실 '자료 길잡이'에서 정리했습니다.": "Put together in the Question Practice Room's 'Resource Guide.'",
-    "질문 받기 연습실에서 정리했습니다. 실제로 있는지까지만 확인한 자료이니, 아이에게 건네기 전에 내용을 먼저 살펴 주세요.": "Put together in the Question Practice Room. These resources have only been checked to exist, so please look over the content before passing them on to a child.",
+    "그림과 질문 노트 · 자료 길잡이 · 처음 쓰는 법": "Art & Question Notes · Resource Guide · How to start",
+    "그림과 질문 노트 '자료 길잡이'에서 정리했습니다.": "Put together in Art & Question Notes · Resource Guide.",
+    "그림과 질문 노트에서 정리했습니다. 실제로 있는지까지만 확인한 자료이니, 아이에게 건네기 전에 내용을 먼저 살펴 주세요.": "Put together in Art & Question Notes. These resources have only been checked to exist, so please look over the content before passing them on to a child.",
     "영어 · 번역해서 보기": "In Korean · view with translation", "회원가입 필요": "Sign-up required",
     "영어 자료는 이렇게 보세요": "How to view resources in Korean",
     "영어로 된 자료에는": "Resources in Korean are marked",
@@ -2387,7 +2399,8 @@ QP_EN.re.push(
 );
 Object.assign(QP_EN.ui, {
   "문의:": "Contact:",
-  "3분 신학 도서관 · 체험판 · 감수 전입니다.": "3-Minute Theology Library · Trial version · Not yet reviewed.",
+  "쓰신 대답과 대화는 이 사이트에 저장되지 않으며, 화면을 닫으면 사라집니다.": "Your answers and conversations are not saved on this site and disappear when you close the page.",
+  "3분 신학 도서관 · 체험판 · 감수 전입니다.": "Art & Question Notes.",
   "쓰신 대답과 대화는 이 페이지에 저장되지 않으며, 화면을 닫으면 사라집니다.": "Your answers and conversations are not saved on this page and disappear when you close it.",
   "AI 기능을 쓰면 답을 만들기 위해 쓰신 글이 Claude로 보내집니다.": "When you use the AI features, what you write is sent to Claude to generate a reply.",
   "AI 기능을 쓰면 답을 만들기 위해 쓰신 글이 Claude(Anthropic의 AI)로 보내지며, 이 사이트는 그 글을 저장하지 않습니다.": "When you use the AI features, what you write is sent to Claude (Anthropic's AI) to generate a reply, and this site does not save it.",
@@ -2407,8 +2420,34 @@ Object.assign(QP_EN.ui, {
 });
 Object.assign(QP_EN.ui, {
   "최근 바뀐 점 (2026년 11월 15일)": "Recent changes (November 15, 2026)",
+  "최근 바뀐 점 (2026년 11월)": "Recent updates (November 2026)",
   "영어판을 열었습니다.": "We opened the English version.",
-  "맨 위의 'English'를 누르면 연습하기 방 전체(장면 20개, 자료 길잡이, AI 연습)를 영어로 볼 수 있습니다. 영어판의 위기 상담 안내는 사는 곳의 창구로 바꿨습니다.": "The whole Practice room (20 scenes, the Resource Guide, and AI practice) is now available in English. In the English version, crisis and helpline information points to services where you live, and some resources link to English originals. Use the language button at the top to switch back to Korean."
+  "맨 위의 'English'를 누르면 연습하기 방 전체(장면 20개, 자료 길잡이, AI 연습)를 영어로 볼 수 있습니다. 영어판의 위기 상담 안내는 사는 곳의 창구로 바꿨습니다.": "Tap 'English' at the top to view all of 'Questions & Dialogue' (20 scenes, Resource Guide, and AI dialogue) in English, with crisis guidance adapted for local services.",
+  "맨 위의 'English'를 누르면 '질문과 대화' 전체(장면 20개, 자료 길잡이, AI 대화)를 영어로 볼 수 있습니다. 영어판의 위기 상담 안내는 사는 곳의 창구로 바꿨습니다.": "Tap 'English' at the top to view all of 'Questions & Dialogue' (20 scenes, Resource Guide, and AI dialogue) in English, with crisis guidance adapted for local services.",
+  "'절기와 그림' 탭을 함께 두었습니다.": "Added the 'Seasons & Art' tab alongside 'Questions & Dialogue.'",
+  "교회 달력을 따라 색이 바뀌고, 그림으로 여는 질문, 절기 전통 28가지, 함께 가 볼 곳 12곳, 순례 수첩과 6개 절기 코스가 이어집니다.": "Colors shift with the church calendar, connecting paintings, 28 seasonal traditions, 12 places to visit, a pilgrim stamp book, and 6 seasonal courses.",
+  "대화 주고받아 보기에서 아이를 위험하게 할 수 있는 말(연락처·사진 묻기, 둘이서만 만나기, 비밀로 하자는 말, 성적인 말, 욕설·위협)은 아이에게 보내지 않고 이유를 알려 드립니다.": "In 'Try a Live Dialogue,' messages that could put a child at risk (asking for contact details or photos, meeting one-on-one, asking to keep secrets, sexual remarks, swearing or threats) are held back with an explanation.",
+  "전문가 감수 전 체험판이라 부족한 내용이 있을 수 있습니다.": "This is a pre-review trial edition, so some parts may still need refinement.",
+  "'장면으로 미리 보기'에서는 대답을 '여는 대답', '아쉬운 대답', '닫는 대답'으로 나눕니다. 여는 대답은 답을 주지 않는 대답이 아니라, 답을 준 뒤에도 아이가 다시 물을 수 있게 남겨 두는 대답입니다.": "In 'Preview Through Scenes,' answers are sorted into 'opening answers,' 'near-miss answers,' and 'closing answers.' An opening answer doesn't withhold an answer—it leaves room for the student to ask again.",
+  "'대화 주고받아 보기', '코치에게 귀띔 받기', AI로 받는 '돌아보기', '대화 준비'는 생성형 AI(Anthropic의 Claude)가 만든 내용을 보여 줍니다. 'AI 없이' 표시가 있는 기능은 AI를 쓰지 않고 미리 써 둔 내용만 보여 줍니다.": "'Try a Live Dialogue,' 'Get a hint from the coach,' the AI 'Look back,' and 'Conversation prep' show content made by generative AI (Anthropic's Claude). Features marked 'No AI' show only pre-written content.",
+  "'대화 주고받아 보기'에서 아이를 위험하게 할 수 있는 말(연락처·사진 묻기, 둘이서만 만나기, 비밀로 하자는 말, 성적인 말, 욕설·위협 등)은 아이에게 보내지 않고 이유를 알려 드립니다. 정해 둔 규칙으로 먼저 보고, 규칙에 없는 돌려 말하기는 AI가 대화 흐름과 함께 봅니다.": "In 'Try a Live Dialogue,' messages that could put a child at risk (asking for contact details or photos, meeting one-on-one, asking to keep secrets, sexual remarks, swearing or threats) are not sent, and we explain why.",
+  "같은 질문이라도 상대가 어디에 있느냐에 따라 필요한 것이 다릅니다. 대답하기 전에 먼저 물어서 확인하세요.": "Even with the same question, what's needed depends on where the other person is. Ask and listen first before answering.",
+  "이 아이 장면으로 미리 보기": "Preview this child's scene",
+  "이 청년 장면으로 미리 보기": "Preview this young adult's scene",
+  "이 부모님 장면으로 미리 보기": "Preview this parent's scene",
+  "이분 장면으로 미리 보기": "Preview this scene",
+  "이 상황 장면으로 미리 보기": "Preview this situation",
+  "10분 · 장면으로 미리 보기": "10 min · Preview Through Scenes",
+  "이 화면에서는 AI 기능을 쓸 수 없습니다. AI 없이 하는 '장면으로 미리 보기'를 이용해 주세요.": "AI features aren't available on this screen. Please use 'Preview Through Scenes,' which works without AI.",
+  "이 노트는 아이나 부모님 같은 대화 상대와의 대화 준비만 돕습니다. 상대가 한 말이나 질문을 적어 주세요.": "These notes help prepare for conversations with a student, young adult, or parent. Please write down what they said or asked.",
+  "[그림과 질문 노트 체험 의견]": "[Art & Question Notes feedback]",
+  "그림과 질문 노트 · 감수 전 체험판": "Art & Question Notes · trial version, not yet reviewed",
+  "그림과 질문 노트 · 자료 길잡이 · 처음 쓰는 법": "Art & Question Notes · Resource Guide · How to start",
+  "그림과 질문 노트 '자료 길잡이'에서 정리했습니다.": "Put together in Art & Question Notes · Resource Guide.",
+  "그림과 질문 노트에서 정리했습니다. 실제로 있는지까지만 확인한 자료이니, 아이에게 건네기 전에 내용을 먼저 살펴 주세요.": "Put together in Art & Question Notes. Please look over the content before sharing with a student.",
+  "교사가 아이에게 \"목사님께도 같이 여쭤보자\"라고 말할 수 있으려면 그 길이 열려 있어야 합니다. 교사들이 어려운 질문을 들고 오면 반겨 주세요. 교사 모임에서는 한 분이 이 노트를 띄우고 아래 순서로 함께 해 보세요.": "For a teacher to comfortably say, \"Let's ask our pastor together too,\" that path needs to stay open. Welcome hard questions from teachers, and try walking through the steps below together with these notes on screen.",
+  "진행자 준비, 마음 상태 살피기, 테이블 진행 요령, 위험 신호 대응, 부모님 안내문, 효과 확인까지 담은 진행 안내서 전체는": "The full leader's guide—covering leader prep, checking their heart and state, table talk tips, warning signs, parent notices, and follow-up—is available as a",
+  "의견이 길어서 자동으로 다 담지 못했습니다. 노트의 '의견 정리하기'에서 '복사하기'를 누른 뒤 여기에 붙여 넣어 주세요.": "Your feedback was too long to include automatically. Tap 'Copy' in 'Organize your feedback' and paste it here."
 });
 
 
@@ -2716,6 +2755,11 @@ Object.assign(QP_EN.ui, {
 
 
 /* ===== 99-start.js ===== */
+Object.assign(QP_EN.ui, {
+  "제목·저자 복사": "Copy title & author",
+  "독립 홈페이지 없이 카카오톡 채널 '이음상담소'로 상담 연결": "Operates via KakaoTalk channel (‘이음상담소’) without a separate website",
+  "문서가 열리지 않을 때 바로 보기:": "Open directly here if the external doc won’t load:"
+});
 /* 영어판 시작: 내용 덮기 → 위험 신호 → 화면 번역 시작 → (본문 스크립트가 끝나면) 함수 바꿔 끼우기 */
 (function () {
   var D = QP_EN.data, M = QP_EN.merge;

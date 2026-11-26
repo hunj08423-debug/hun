@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>함께 느끼는 방 · 질문 받기 연습실</title>
-<meta name="description" content="교회 달력을 따라 아이들과 함께 보고, 만들고, 가 보는 신앙. 그림으로 여는 질문, 절기 전통 만들기, 함께 가 볼 곳, 순례 수첩.">
+<title>절기와 그림 · 그림과 질문 노트</title>
+<meta name="description" content="교회 달력을 따라 아이들과 함께 보고, 만들고, 가 보는 절기와 그림 노트. 그림으로 여는 질문, 절기 전통, 함께 가 볼 곳, 순례 수첩.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="함께 느끼는 방 · 질문 받기 연습실">
-<meta property="og:description" content="교회 달력을 따라 아이들과 함께 보고, 만들고, 가 보는 신앙. 그림으로 여는 질문, 절기 전통 만들기, 함께 가 볼 곳, 순례 수첩.">
+<meta property="og:title" content="절기와 그림 · 그림과 질문 노트">
+<meta property="og:description" content="교회 달력을 따라 아이들과 함께 보고, 만들고, 가 보는 절기와 그림 노트. 그림으로 여는 질문, 절기 전통, 함께 가 볼 곳, 순례 수첩.">
 <meta property="og:url" content="https://hunj08423-debug.github.io/hun/feel.html">
 <meta property="og:image" content="https://hunj08423-debug.github.io/hun/og-feel.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="theme-color" content="#F8F7F4">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap">
@@ -310,8 +311,8 @@ dialog.show::backdrop{background:#000}
 </svg>
 
 <div class="page" id="page">
-  <header class="top"><span class="brand" data-t>질문 받기 연습실</span><span class="tools"><a class="pill" id="langBtn" href="#en" hreflang="en" lang="en">English</a><button class="pill" id="sizeBtn" type="button" aria-pressed="false">글자 크게</button></span></header>
-  <nav class="rooms" aria-label="방 고르기" data-ta><a href="./" data-practice data-t>연습하기</a><a aria-current="page" data-t>함께 느끼기</a></nav>
+  <header class="top"><span class="brand" data-t>그림과 질문 노트</span><span class="tools"><a class="pill" id="langBtn" href="#en" hreflang="en" lang="en">English</a><button class="pill" id="sizeBtn" type="button" aria-pressed="false">글자 크게</button></span></header>
+  <nav class="rooms" aria-label="탭 고르기" data-ta><a href="./" data-practice data-t>질문과 대화</a><a aria-current="page" data-t>절기와 그림</a></nav>
 
   <section class="stage" id="stage" aria-live="polite"></section>
 
@@ -328,7 +329,7 @@ dialog.show::backdrop{background:#000}
   <section class="sec" id="plan">
     <div><h2 data-t>취향대로 고르는 한 해 행사</h2><p class="small muted" data-t>만들기, 굽기, 노래, 나들이… 좋아하는 것부터 골라 보세요. ＋를 누르면 아래 계획표에 날짜순으로 모여요. 다른 나라 교회의 전통은 그대로 따라 하기보다 뜻을 빌려 오세요. 그런 활동의 노트에는 '우리 교회식으로 빌려 오기'가 있어요.</p></div>
     <div class="chips" id="tasteChips" role="group" aria-label="취향으로 고르기" data-ta></div>
-    <details class="fold" id="planFold"><summary id="planSum"></summary><div class="fold-in"><p class="small muted" data-t>정교회, 가톨릭, 루터교, 유대 전통에도 아름다운 것이 많아요. 흉내 내기보다 "이런 이야기가 있대" 하고 들려주는 데서 시작하세요. 우리 교회에서 해도 될지는 목사님과 먼저 이야기해 보세요.</p><a class="btn prac" data-practice-scene="catholic" target="_blank" rel="noopener" style="justify-content:flex-start;border-radius:14px;min-height:52px;padding:10px 16px" data-t>아이가 “엄마는 성당에 다니세요. 그럼 엄마는 구원 못 받아요?” 하고 물으면 · 연습하기 방에서 연습하기</a><div id="planList"></div></div></details>
+    <details class="fold" id="planFold"><summary id="planSum"></summary><div class="fold-in"><p class="small muted" data-t>정교회, 가톨릭, 루터교, 유대 전통에도 아름다운 것이 많아요. 흉내 내기보다 "이런 이야기가 있대" 하고 들려주는 데서 시작하세요. 우리 교회에서 해도 될지는 목사님과 먼저 이야기해 보세요.</p><a class="btn prac" data-practice-scene="catholic" target="_blank" rel="noopener" style="justify-content:flex-start;border-radius:14px;min-height:52px;padding:10px 16px" data-t>아이가 “엄마는 성당에 다니세요. 그럼 엄마는 구원 못 받아요?” 하고 물으면 · 질문과 대화에서 보기</a><div id="planList"></div></div></details>
     <div class="planbox" id="planBox" aria-live="polite"></div>
   </section>
 
@@ -352,7 +353,7 @@ dialog.show::backdrop{background:#000}
   </section>
 
   <footer class="foot">
-    <b style="color:var(--ink2)" data-t>이 방의 약속</b>
+    <b style="color:var(--ink2)" data-t>이 노트의 약속</b>
     <ul>
       <li data-t>그림은 창문입니다. 예배의 대상이 아니라 이야기를 여는 창으로 보여 줍니다.</li>
       <li data-t>전통마다 어디서 왔는지 밝히고, 신앙의 무엇을 보여 주는지 한 줄을 붙입니다.</li>
@@ -360,8 +361,9 @@ dialog.show::backdrop{background:#000}
       <li data-t>구약의 절기나 다른 교회의 전통은 이야기로 배웁니다. 지켜야 구원받는 규칙으로 가르치지 않습니다.</li>
       <li data-t>교회마다 절기의 이름과 색이 조금씩 다릅니다. 우리 교회 방식이 먼저입니다.</li>
     </ul>
-    <p style="background:var(--practice-soft);color:var(--ink);border-radius:14px;padding:12px 14px" data-t><b style="color:var(--practice)">두 방은 한 쌍입니다.</b> 아름다운 경험은 질문을 열고, 연습하기 방은 그 질문을 정직하게 받는 법을 돕습니다.</p>
-    <a class="btn prac" href="./" data-practice style="align-self:flex-start" data-t>아이가 어려운 질문을 할 때 · 질문 받기 연습실</a>
+    <p style="background:var(--practice-soft);color:var(--ink);border-radius:14px;padding:12px 14px" data-t><b style="color:var(--practice)">두 탭은 한 쌍입니다.</b> 아름다운 경험은 질문을 열고, ‘질문과 대화’는 그 질문을 정직하게 받는 법을 돕습니다.</p>
+    <a class="btn prac" href="./" data-practice style="align-self:flex-start" data-t>어려운 질문을 만났을 때 · 질문과 대화 열기</a>
+    <p data-t>이 노트는 그림과 질문으로 대화의 물꼬를 트는 작은 참고 자료이며, 신앙 지도의 중심과 기준은 언제나 각 교회의 목회자와 공동체에 있습니다.</p>
     <p data-t><b>감수 전 체험판입니다.</b> 이야기와 해설은 전문가 검토 전이에요. 교회에서 쓰기 전에 목사님과 함께 살펴봐 주세요.</p>
     <p style="font-size:12px" data-t>그림은 모두 저작권이 끝난 작품입니다. 장면 사진은 Unsplash 무료 사진과 위키미디어 공용 사진으로, 분위기를 보여 주는 예시일 뿐 우리 교회 행사 사진이 아닙니다. 장소 사진은 한국관광공사(공공누리)와 위키미디어 공용 사진입니다. 위키미디어 공용 사진의 저작자와 이용 조건은 각 사진 아래 출처 링크에서 볼 수 있습니다.</p>
   </footer>
@@ -373,14 +375,16 @@ dialog.show::backdrop{background:#000}
 <input type="file" id="ownFile" accept="image/*" multiple hidden>
 <input type="file" id="ownImport" accept=".json,application/json" hidden>
 
+<script src="site-config.js"></script>
 <script src="feel-en.js"></script>
+<script src="qp-bridge.js"></script>
 <script>
 const PRACTICE_URL = "./";
 /* 영어판: feel-en.html이 feel-en.js(FEEL_EN)를 먼저 불러오면 화면 글과 내용이 영어로 바뀝니다. */
 const EN = (typeof location !== "undefined" && location.hash === "#en" && window.FEEL_EN) || null;
 function t(ko, v){ let s = (EN && EN.ui && EN.ui[ko]) || ko; if (v) for (const k in v) s = s.split("{"+k+"}").join(v[k]); return s; }
 const ART = [
- {id:"thomas",scene:"",img:"img/thomas.jpg",pos:"50% 45%",alt:"카라바조의 그림. 도마가 몸을 숙여 예수의 옆구리 상처에 손가락을 대고, 예수가 도마의 손을 잡아 이끈다.",
+ {id:"thomas",scene:"fade",img:"img/thomas.jpg",pos:"50% 45%",alt:"카라바조의 그림. 도마가 몸을 숙여 예수의 옆구리 상처에 손가락을 대고, 예수가 도마의 손을 잡아 이끈다.",
   title:"의심하는 도마",artist:"카라바조",year:"1601~1602년",where:"독일 포츠담, 상수시 궁전 회화관",
   line:"확인하고 싶었던 제자에게 예수님은 먼저 손을 내미셨습니다.",q:"하나님이 진짜 있는지 모르겠어요.",
   story:["부활하신 예수님이 제자들을 찾아오셨을 때, 도마는 그 자리에 없었어요.","도마는 내 눈으로 보고 손으로 만져 보기 전에는 믿을 수 없다고 말했지요.","여드레 뒤 다시 오신 예수님은 도마를 꾸짖지 않고, 손을 내밀어 확인해 보라고 먼저 말씀하셨어요."],
@@ -389,7 +393,7 @@ const ART = [
   root:"의심하는 제자를 꾸짖지 않고 먼저 다가오신 예수님. 의심은 믿음에서 멀어지는 길이 아니라 더 가까이 가는 길이 될 수 있습니다.",
   care:"손가락이 상처에 닿는 장면이 사실적이에요. 어린아이에게는 미리 말해 주세요. 성경에는 도마가 실제로 만졌다는 말이 없어요. 화가가 상상한 장면이라는 것도 알려 주면 그림을 읽는 눈이 자랍니다.",
   credit:"카라바조, 「의심하는 도마」, 1601~1602년경, 포츠담 상수시 궁전 회화관. 사진: 위키미디어 공용(저작권 만료)."},
- {id:"prodigal",scene:"",img:"img/prodigal.jpg",pos:"30% 52%",alt:"렘브란트의 그림. 무릎 꿇은 아들의 등을 늙은 아버지가 두 손으로 감싸 안고, 오른쪽에서 형이 내려다본다.",
+ {id:"prodigal",scene:"canaan",img:"img/prodigal.jpg",pos:"30% 52%",alt:"렘브란트의 그림. 무릎 꿇은 아들의 등을 늙은 아버지가 두 손으로 감싸 안고, 오른쪽에서 형이 내려다본다.",
   title:"탕자의 귀향",artist:"렘브란트",year:"1660년대 후반",where:"러시아 상트페테르부르크, 에르미타주 미술관",
   line:"돌아온 아들을 감싼 아버지의 두 손을 보세요. 두 손이 서로 달라 보이지 않나요?",q:"교회 안 가면 하나님이 싫어하세요?",
   story:["아버지의 재산을 미리 받아 떠난 작은아들이 모든 것을 잃고 돌아왔어요.","종으로라도 받아 달라고 빌려 했는데, 아버지는 멀리서 알아보고 달려와 끌어안았지요.","렘브란트가 세상을 떠나기 얼마 전에 그린 그림이에요."],
@@ -875,7 +879,7 @@ const use = id => `<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#e-${i
 const lb = (emb, cls="") => `<div class="lb ${cls}" aria-hidden="true">${use(emb)}</div>`;
 const store = {get(k,v){try{const x=localStorage.getItem(k);return x==null?v:JSON.parse(x);}catch(e){return v;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
 const findArt = id => ART.find(a => a.id === id), findMake = id => MAKE.find(m => m.id === id), findPlace = id => PLACES.find(p => p.id === id);
-const practiceHref = a => { const q = [a && a.scene ? `scene=${a.scene}` : "", EN ? "lang=en" : ""].filter(Boolean).join("&"); return PRACTICE_URL + (q ? `?${q}` : ""); }; /* 영어판이면 연습하기 방도 영어판으로 */
+const practiceHref = a => { const ls = /(?:^|[?&])localSisters=1(?:&|$)/.test(location.search) ? "localSisters=1" : ""; const q = [a && a.scene ? `scene=${a.scene}` : (a && a.q ? `view=prep&q=${encodeURIComponent(a.q)}` : ""), EN ? "lang=en" : "", ls].filter(Boolean).join("&"); return PRACTICE_URL + (q ? `?${q}` : ""); }; /* 영어판이면 연습하기 방도 영어판으로 */
 function toast(msg){const el=document.createElement("div");el.className="toast";el.setAttribute("role","status");el.textContent=msg;document.body.appendChild(el);setTimeout(()=>el.remove(),2200);}
 function guardImgs(root){root.querySelectorAll("img[data-emb]:not([data-lazy])").forEach(i=>{const swap=()=>{const d=document.createElement("div");d.innerHTML=lb(i.dataset.emb,i.className);i.replaceWith(d.firstChild);};if(i.complete&&i.naturalWidth===0)swap();else i.addEventListener("error",swap,{once:true});});}
 async function copy(text){try{await navigator.clipboard.writeText(text);toast(t("복사했어요. 단톡방이나 문서에 붙여 넣으세요."));}catch(e){openSheet(t("복사할 내용"),`<p class="small muted">${t("자동 복사가 막혀 있어요. 아래 글을 길게 눌러 모두 선택한 뒤 복사해 주세요.")}</p><textarea readonly style="min-height:260px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink)">${esc(text)}</textarea>`);}}
@@ -916,7 +920,7 @@ const COURSES={
 /* 평상 절기는 어느 쪽(주현절 후·성령강림절 후)인지에 따라 코스가 달라요 */
 const ordCourse=z=>z&&z.after==="성령강림절 후"?"afterPentecost":"afterEpiphany";
 const courseOf=k=>COURSES[k==="pentecost"?"easter":k];
-function courseLink(k){const c=courseOf(k);if(!c)return "";return `<a class="row course-link" href="${c.href}${EN?"#en":""}"><img class="th" src="${c.img}" alt=""><span class="tx"><span class="n">${t(c.n)}</span><span class="s">${t(c.s)}</span></span><span class="chev" aria-hidden="true">›</span></a>`;}
+function courseLink(k){const c=courseOf(k);if(!c)return "";const ls=/(?:^|[?&])localSisters=1(?:&|$)/.test(location.search)?"&localSisters=1":"";return `<a class="row course-link" href="${c.href}?lang=${EN?"en":"ko"}${ls}${EN?"#en":""}"><img class="th" src="${c.img}" alt=""><span class="tx"><span class="n">${t(c.n)}</span><span class="s">${t(c.s)}</span></span><span class="chev" aria-hidden="true">›</span></a>`;}
 function stageCourses(cur,z){
   if(view!=="ordinary")return [view];
   const k=ordCourse(z);
@@ -1029,7 +1033,7 @@ function planText(){
   const range = ds.length ? (ds.length>1 ? `${ymd(ds[0])} ~ ${ymd(ds[ds.length-1])}` : ymd(ds[0])) : "";
   return [`${t("[우리 교회 한 해 행사 계획]")} ${range}`.trim(), "",
     ...items.map(({m,d})=>`${d?dayLabel(d):t("언제든")} ${planName(m)}${planFrom(m)?` (${planFrom(m)})`:""}${who(m.id)?` · ${who(m.id)}`:""} · ${whenNote(m)?whenNote(m)+" · ":""}${m.time} · ${t("손에 남는 것")}: ${m.keep}`),
-    "", t("다른 나라 교회의 전통은 뜻을 빌려 우리 교회에 맞게 바꿔 하세요."), t("함께 느끼는 방에서 옮김")].join("\n");
+    "", t("다른 나라 교회의 전통은 뜻을 빌려 우리 교회에 맞게 바꿔 하세요."), t("절기와 그림 · 그림과 질문 노트에서 옮김")].join("\n");
 }
 function setPlan(next){ plan = next; store.set("feel-plan", plan); renderPlan(); refreshSheet(); }
 const STAMPS = [...Object.values(SEASONS).flatMap(s=>[s.hand,s.together]).map(id=>{const m=findMake(id);return {id:"m-"+id,emb:m.emb,name:(FEEL[id]||[m.name])[0]};}), ...FRONT_PLACES.map(id=>{const p=findPlace(id);return {id:"p-"+id,emb:p.emb,name:p.name.replace("대한성공회 ","").replace("외국인선교사묘원"," 선교사묘원")};})];
@@ -1069,13 +1073,14 @@ function artHtml(a,open){
    ${blk(t("그림 속에서 찾아보기"),ol(a.look))}
    <div class="ask"><b>${t("아이에게 물어볼 것")}</b><p>“${esc(a.ask)}”</p></div>
    <div class="root">${esc(a.root)}</div>
-   <a class="btn prac" href="${practiceHref(a)}" target="_blank" rel="noopener" style="justify-content:flex-start;border-radius:14px;min-height:52px;padding:10px 16px">${t("아이가 “{q}” 하고 물으면 · 연습하기 방에서 연습하기",{q:esc(a.q)})}</a>
+   <a class="btn prac" href="${practiceHref(a)}" target="_blank" rel="noopener" style="justify-content:flex-start;border-radius:14px;min-height:52px;padding:10px 16px">${t("아이가 “{q}” 하고 물으면 · 질문과 대화에서 보기",{q:esc(a.q)})}</a>
+   ${window.QPBridge ? QPBridge.feelLinksHtml("art", a.id, !!EN) : ""}
    ${a.care?blk(t("조심할 점"),`<div class="care">${esc(a.care)}</div>`):""}
    ${a.more?blk(t("선생님이 더 읽을 것"),`<p>${esc(a.more)}</p>`):""}
    <p class="src">${esc(a.credit)}</p>
    <div class="btns"><button class="btn" type="button" data-show="${a.id}">${t("아이에게 보여 주기")}</button></div>`;
 }
-function makeText(m){const b=BORROW[m.id];return [`${t("[교회학교 활동]")} ${b?b[0]+" · ":""}${m.name} · ${(FEEL[m.id]||[m.title])[0]}`,`${t("어디서 온 전통")}: ${m.origin}`,...(b?[`${t("우리 교회식으로")}: ${b[0]}`,`${t("가져올 것")}: ${b[1]}`,`${t("덜어 낼 것")}: ${b[2]}`,`${t("이렇게")}: ${b[3]}`]:[]),`${t("언제")}: ${m.when}`,`${t("걸리는 시간")}: ${m.time}`,"",t("준비물"),...m.need.map(x=>`- ${x}`),"",t("순서"),...m.steps.map((x,i)=>`${i+1}. ${x}`),"",`${t("아이가 가져갈 것")}: ${m.keep}`,`${t("담긴 뜻")}: ${m.root}`,m.home?`${t("가정에 보내는 한 줄")}: ${m.home}`:"",m.care?`${t("조심할 것")}: ${m.care}`:"","",t("함께 느끼는 방에서 옮김")].filter((x,i,a)=>!(x===""&&a[i-1]==="")).join("\n").trim();}
+function makeText(m){const b=BORROW[m.id];return [`${t("[교회학교 활동]")} ${b?b[0]+" · ":""}${m.name} · ${(FEEL[m.id]||[m.title])[0]}`,`${t("어디서 온 전통")}: ${m.origin}`,...(b?[`${t("우리 교회식으로")}: ${b[0]}`,`${t("가져올 것")}: ${b[1]}`,`${t("덜어 낼 것")}: ${b[2]}`,`${t("이렇게")}: ${b[3]}`]:[]),`${t("언제")}: ${m.when}`,`${t("걸리는 시간")}: ${m.time}`,"",t("준비물"),...m.need.map(x=>`- ${x}`),"",t("순서"),...m.steps.map((x,i)=>`${i+1}. ${x}`),"",`${t("아이가 가져갈 것")}: ${m.keep}`,`${t("담긴 뜻")}: ${m.root}`,m.home?`${t("가정에 보내는 한 줄")}: ${m.home}`:"",m.care?`${t("조심할 것")}: ${m.care}`:"","",t("절기와 그림 · 그림과 질문 노트에서 옮김")].filter((x,i,a)=>!(x===""&&a[i-1]==="")).join("\n").trim();}
 const LIC={"CC BY 2.0":"https://creativecommons.org/licenses/by/2.0/","CC BY-SA 3.0":"https://creativecommons.org/licenses/by-sa/3.0/","CC BY-SA 3.0 GR":"https://creativecommons.org/licenses/by-sa/3.0/gr/","CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/","CC0":"https://creativecommons.org/publicdomain/zero/1.0/"};
 function galleryCredit(g, intro){
   const wm=g.filter(p=>p.credit), parts=[];
@@ -1113,7 +1118,8 @@ function makeHtml(m){
    <p>${m.story.map(esc).join(" ")}</p>
    <div class="root">${esc(m.root)}</div>
    ${borrowHtml(m)}
-   ${m.scene?`<a class="btn prac" href="${practiceHref(m)}" target="_blank" rel="noopener" style="justify-content:flex-start;border-radius:14px;min-height:52px;padding:10px 16px">${t("아이가 “{q}” 하고 물으면 · 연습하기 방에서 연습하기",{q:esc(m.q)})}</a>`:""}
+   ${m.scene?`<a class="btn prac" href="${practiceHref(m)}" target="_blank" rel="noopener" style="justify-content:flex-start;border-radius:14px;min-height:52px;padding:10px 16px">${t("아이가 “{q}” 하고 물으면 · 질문과 대화에서 보기",{q:esc(m.q)})}</a>`:""}
+   ${window.QPBridge ? QPBridge.feelLinksHtml("make", m.id, !!EN) : ""}
    <div class="note"><h4>${t("선생님 준비 노트")}</h4>
      <dl class="facts"><dt>${t("언제")}</dt><dd>${esc(m.when)}${d?` · ${t("다음은 {date}",{date:ymd(d)})}`:""}</dd><dt>${t("시간")}</dt><dd>${esc(m.time)}</dd><dt>${t("손에 남는 것")}</dt><dd>${esc(m.keep)}</dd></dl>
      ${blk(t("준비물"),ul(m.need))}${blk(t("이렇게 해요"),ol(m.steps))}${blk(t("우리 교회에서 할 때"),`<p>${esc(m.church)}</p>`)}${m.home?blk(t("집에서 이어 가기"),`<p>${esc(m.home)}</p>`):""}
@@ -1128,7 +1134,8 @@ function goHtml(p){
    <div><p class="small muted">${esc(p.area)}</p><p class="serif" style="font-size:21px;font-weight:700;line-height:1.4;margin-top:4px">${esc(p.line)}</p></div>
    <p class="sh-feel">${esc(p.feel)}</p>
    ${p.kids?blk(t("아이들이 좋아할 것"),`<p>${esc(p.kids)}</p>`):""}
-   ${p.scene?`<a class="btn prac" href="${practiceHref(p)}" target="_blank" rel="noopener" style="justify-content:flex-start;border-radius:14px;min-height:52px;padding:10px 16px">${t("아이가 “{q}” 하고 물으면 · 연습하기 방에서 연습하기",{q:esc(p.q)})}</a>`:""}
+   ${p.scene?`<a class="btn prac" href="${practiceHref(p)}" target="_blank" rel="noopener" style="justify-content:flex-start;border-radius:14px;min-height:52px;padding:10px 16px">${t("아이가 “{q}” 하고 물으면 · 질문과 대화에서 보기",{q:esc(p.q)})}</a>`:""}
+   ${window.QPBridge ? QPBridge.feelLinksHtml("place", p.id, !!EN) : ""}
    <div class="note"><h4>${t("선생님 준비 노트")}</h4>
      ${blk(t("가는 법"),`<p>${esc(p.how)}</p>${p.addr?`<p class="small muted">${esc(p.addr)}</p>`:""}`)}
      ${p.with?blk(t("함께 들를 곳"),`<p>${esc(p.with)}</p>`):""}${p.keep?blk(t("손에 남길 것"),`<p>${esc(p.keep)}</p>`):""}${p.care?blk(t("조심할 점"),`<div class="care">${esc(p.care)}</div>`):""}
@@ -1285,7 +1292,7 @@ const sizeBtn=$("#sizeBtn");
 function applySize(big){document.documentElement.classList.toggle("big",big);sizeBtn.setAttribute("aria-pressed",big?"true":"false");sizeBtn.textContent=big?t("글자 작게"):t("글자 크게");}
 applySize(String(store.get("qp-big","0"))==="1");
 sizeBtn.addEventListener("click",()=>{const big=!document.documentElement.classList.contains("big");applySize(big);try{localStorage.setItem("qp-big",big?"1":"0");}catch(e){}});
-if(EN){document.documentElement.lang="en";document.querySelectorAll("[data-t]").forEach(el=>{const k=el.innerHTML.trim();if(EN.ui[k])el.innerHTML=EN.ui[k];});document.querySelectorAll("[data-ta]").forEach(el=>el.setAttribute("aria-label",t(el.getAttribute("aria-label"))));const rs=document.documentElement.style;rs.setProperty("--l-open",JSON.stringify(t("펼치기")));rs.setProperty("--l-close",JSON.stringify(t("접기")));const lb_=$("#langBtn");lb_.setAttribute("href","#ko");lb_.hreflang="ko";lb_.lang="ko";lb_.textContent="한국어";document.title=t("함께 느끼는 방");}
+if(EN){document.documentElement.lang="en";document.querySelectorAll("[data-t]").forEach(el=>{const k=el.innerHTML.trim();if(EN.ui[k])el.innerHTML=EN.ui[k];});document.querySelectorAll("[data-ta]").forEach(el=>el.setAttribute("aria-label",t(el.getAttribute("aria-label"))));const rs=document.documentElement.style;rs.setProperty("--l-open",JSON.stringify(t("펼치기")));rs.setProperty("--l-close",JSON.stringify(t("접기")));const lb_=$("#langBtn");lb_.setAttribute("href","#ko");lb_.hreflang="ko";lb_.lang="ko";lb_.textContent="한국어";document.title=t("절기와 그림 · 그림과 질문 노트");}
 addEventListener("hashchange",()=>{if(/^#(en|ko)?$/.test(location.hash))location.reload();});
 document.querySelectorAll("[data-practice]").forEach(a=>a.setAttribute("href",practiceHref(null)));
 document.querySelectorAll("[data-practice-scene]").forEach(a=>a.setAttribute("href",practiceHref({scene:a.dataset.practiceScene})));
