@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Soft warm ivory seal face -->
+  <circle cx="50" cy="50" r="47.5" fill="#FAF7F0"/>
+  <!-- Outer vintage bronze-gold double rim -->
+  <circle cx="50" cy="50" r="47.2" stroke="#A39273" stroke-width="1.5"/>
+  <circle cx="50" cy="50" r="45.1" stroke="#C7B99D" stroke-width="0.65"/>
+  <!-- Inner vintage bronze-gold rim -->
+  <circle cx="50" cy="50" r="38.2" stroke="#AD9C7E" stroke-width="1.2"/>
+  <circle cx="50" cy="50" r="36.4" stroke="#D2C5AC" stroke-width="0.5" stroke-dasharray="1.5 2"/>
+
+  <!-- Delicate filigree scroll motifs & pearls around the 8 compass points -->
+  <g stroke="#B3A385" stroke-width="0.85" stroke-linecap="round" fill="none">
+    <g>
+      <path d="M44 8.6 C46.8 6.8, 48.5 8.8, 50 7.2 C51.5 8.8, 53.2 6.8, 56 8.6"/>
+      <circle cx="50" cy="8.3" r="0.95" fill="#A39273" stroke="none"/>
+      <circle cx="39.5" cy="9.8" r="0.75" fill="#B9AA8D" stroke="none"/>
+      <circle cx="60.5" cy="9.8" r="0.75" fill="#B9AA8D" stroke="none"/>
+    </g>
+    <g transform="rotate(45 50 50)">
+      <path d="M44 8.6 C46.8 6.8, 48.5 8.8, 50 7.2 C51.5 8.8, 53.2 6.8, 56 8.6"/>
+      <circle cx="50" cy="8.3" r="0.95" fill="#A39273" stroke="none"/>
+      <circle cx="39.5" cy="9.8" r="0.75" fill="#B9AA8D" stroke="none"/>
+      <circle cx="60.5" cy="9.8" r="0.75" fill="#B9AA8D" stroke="none"/>
+    </g>
+    <g transform="rotate(90 50 50)">
+      <path d="M44 8.6 C46.8 6.8, 48.5 8.8, 50 7.2 C51.5 8.8, 53.2 6.8, 56 8.6"/>
+      <circle cx="50" cy="8.3" r="0.95" fill="#A39273" stroke="none"/>
+      <circle cx="39.5" cy="9.8" r="0.75" fill="#B9AA8D" stroke="none"/>
+      <circle cx="60.5" cy="9.8" r="0.75" fill="#B9AA8D" stroke="none"/>
+    </g>
+    <g transform="rotate(135 50 50)">
+      <path d="M44 8.6 C46.8 6.8, 48.5 8.8, 50 7.2 C51.5 8.8, 53.2 6.8, 56 8.6"/>
+      <circle cx="50" cy="8.3" r="0.95" fill="#A39273" stroke="none"/>
+      <circle cx="39.5" cy="9.8" r="0.75" fill="#B9AA8D" stroke="none"/>
+      <circle cx="60.5" cy="9.8" r="0.75" fill="#B9AA8D" stroke="none"/>
+    </g>
+    <g transform="rotate(180 50 50)">
+      <path d="M44 8.6 C46.8 6.8, 48.5 8.8, 50 7.2 C51.5 8.8, 53.2 6.8, 56 8.6"/>
+      <circle cx="50" cy="8.3" r="0.95" fill="#A39273" stroke="none"/>
+      <circle cx="39.5" cy="9.8" r="0.75" fill="#B9AA8D" stroke="none"/>
+      <circle cx="60.5" cy="9.8" r="0.75" fill="#B9AA8D" stroke="none"/>
+    </g>
+    <g transform="rotate(225 50 50)">
+      <path d="M44 8.6 C46.8 6.8, 48.5 8.8, 50 7.2 C51.5 8.8, 53.2 6.8, 56 8.6"/>
+      <circle cx="50" cy="8.3" r="0.95" fill="#A39273" stroke="none"/>
+      <circle cx="39.5" cy="9.8" r="0.75" fill="#B9AA8D" stroke="none"/>
+      <circle cx="60.5" cy="9.8" r="0.75" fill="#B9AA8D" stroke="none"/>
+    </g>
+    <g transform="rotate(270 50 50)">
+      <path d="M44 8.6 C46.8 6.8, 48.5 8.8, 50 7.2 C51.5 8.8, 53.2 6.8, 56 8.6"/>
+      <circle cx="50" cy="8.3" r="0.95" fill="#A39273" stroke="none"/>
+      <circle cx="39.5" cy="9.8" r="0.75" fill="#B9AA8D" stroke="none"/>
+      <circle cx="60.5" cy="9.8" r="0.75" fill="#B9AA8D" stroke="none"/>
+    </g>
+    <g transform="rotate(315 50 50)">
+      <path d="M44 8.6 C46.8 6.8, 48.5 8.8, 50 7.2 C51.5 8.8, 53.2 6.8, 56 8.6"/>
+      <circle cx="50" cy="8.3" r="0.95" fill="#A39273" stroke="none"/>
+      <circle cx="39.5" cy="9.8" r="0.75" fill="#B9AA8D" stroke="none"/>
+      <circle cx="60.5" cy="9.8" r="0.75" fill="#B9AA8D" stroke="none"/>
+    </g>
+  </g>
+</svg>

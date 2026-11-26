@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 280" fill="none">
+  <defs>
+    <linearGradient id="leafDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#354C3C"/>
+      <stop offset="100%" stop-color="#4F6954"/>
+    </linearGradient>
+    <linearGradient id="leafMid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#58705B"/>
+      <stop offset="100%" stop-color="#768C75"/>
+    </linearGradient>
+    <linearGradient id="leafGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9A8B6B"/>
+      <stop offset="100%" stop-color="#BEB092"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Warm golden-taupe rosemary sprig behind top edge -->
+  <g opacity="0.88">
+    <path d="M158 76 C176 54, 196 34, 218 18" stroke="#9D8E6E" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M172 60 C169 47, 174 37, 182 32 C180 44, 177 53, 172 60 Z" fill="url(#leafGold)"/>
+    <path d="M185 47 C183 34, 189 24, 198 20 C195 32, 191 41, 185 47 Z" fill="url(#leafGold)"/>
+    <path d="M198 34 C199 23, 206 15, 215 12 C211 22, 205 29, 198 34 Z" fill="url(#leafGold)"/>
+    <path d="M178 55 C189 53, 199 48, 207 41 C196 42, 186 47, 178 55 Z" fill="url(#leafGold)"/>
+    <path d="M191 41 C202 39, 212 34, 220 27 C209 28, 199 33, 191 41 Z" fill="url(#leafGold)"/>
+  </g>
+
+  <!-- Main sweeping olive branch from left margin up over top-left corner -->
+  <path d="M8 228 C28 178, 56 120, 108 62 C126 42, 145 25, 166 12" stroke="#465847" stroke-width="2" stroke-linecap="round"/>
+  <path d="M44 156 C28 142, 16 126, 8 106" stroke="#536653" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- Lower left draping leaves -->
+  <g>
+    <path d="M24 196 C4 188, -4 168, 4 148 C18 158, 26 176, 24 196 Z" fill="url(#leafMid)"/>
+    <path d="M23 194 C14 178, 9 164, 5 151" stroke="#EAE5D9" stroke-width="0.8" stroke-opacity="0.55" stroke-linecap="round"/>
+
+    <path d="M36 172 C52 182, 62 198, 58 218 C42 208, 34 190, 36 172 Z" fill="url(#leafDark)"/>
+    <path d="M37 174 C45 188, 51 201, 56 214" stroke="#EAE5D9" stroke-width="0.8" stroke-opacity="0.45" stroke-linecap="round"/>
+
+    <path d="M48 148 C24 134, 14 108, 22 80 C42 96, 52 122, 48 148 Z" fill="url(#leafDark)"/>
+    <path d="M47 145 C36 124, 29 104, 24 84" stroke="#EAE5D9" stroke-width="0.9" stroke-opacity="0.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Upper corner bold botanical leaves -->
+  <g>
+    <path d="M74 106 C54 84, 52 50, 68 20 C88 42, 90 78, 74 106 Z" fill="url(#leafDark)"/>
+    <path d="M73 103 C68 76, 67 50, 68 24" stroke="#EAE5D9" stroke-width="1" stroke-opacity="0.5" stroke-linecap="round"/>
+
+    <path d="M84 92 C108 94, 130 82, 146 60 C122 58, 98 70, 84 92 Z" fill="url(#leafMid)"/>
+    <path d="M86 91 C106 82, 125 72, 142 62" stroke="#EAE5D9" stroke-width="0.9" stroke-opacity="0.55" stroke-linecap="round"/>
+
+    <path d="M108 64 C96 42, 102 18, 122 2 C134 22, 128 46, 108 64 Z" fill="url(#leafMid)"/>
+    <path d="M109 61 C113 42, 117 23, 121 6" stroke="#EAE5D9" stroke-width="0.9" stroke-opacity="0.55" stroke-linecap="round"/>
+
+    <path d="M128 44 C148 46, 168 38, 182 22 C162 20, 142 28, 128 44 Z" fill="url(#leafDark)"/>
+    <path d="M130 43 C147 37, 164 30, 179 23" stroke="#EAE5D9" stroke-width="0.85" stroke-opacity="0.48" stroke-linecap="round"/>
+  </g>
+</svg>

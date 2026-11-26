@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 300" fill="none">
+  <defs>
+    <linearGradient id="sageA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6F8268"/>
+      <stop offset="100%" stop-color="#8FA086"/>
+    </linearGradient>
+    <linearGradient id="sageB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9BA489"/>
+      <stop offset="100%" stop-color="#BCB89E"/>
+    </linearGradient>
+    <linearGradient id="taupeLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A89B7E"/>
+      <stop offset="100%" stop-color="#C8BC9F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Delicate wildflower / berry twigs on top-left of cluster -->
+  <g opacity="0.88">
+    <path d="M72 82 C62 56, 48 34, 30 14" stroke="#8C836E" stroke-width="1.25" stroke-linecap="round"/>
+    <path d="M56 54 C64 40, 74 28, 86 18" stroke="#8C836E" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M46 38 C34 36, 22 32, 12 26" stroke="#8C836E" stroke-width="1.05" stroke-linecap="round"/>
+    <circle cx="28" cy="12" r="3.4" fill="#8C8570"/>
+    <circle cx="40" cy="20" r="2.8" fill="#A59D87"/>
+    <circle cx="88" cy="16" r="3.2" fill="#88927B"/>
+    <circle cx="76" cy="25" r="2.6" fill="#ABA38D"/>
+    <circle cx="10" cy="25" r="3.1" fill="#9A937E"/>
+    <circle cx="22" cy="34" r="2.6" fill="#B4AC96"/>
+    <circle cx="52" cy="30" r="2.9" fill="#858F78"/>
+
+    <path d="M112 78 C118 54, 128 32, 142 14" stroke="#8C836E" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M124 46 C114 36, 106 26, 100 14" stroke="#8C836E" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="143" cy="12" r="3.2" fill="#9D957F"/>
+    <circle cx="133" cy="24" r="2.6" fill="#B5AD97"/>
+    <circle cx="99" cy="12" r="3" fill="#87907A"/>
+  </g>
+
+  <!-- Graceful sage & champagne-olive branch curving over top-right and down right edge -->
+  <path d="M150 78 C184 56, 214 40, 248 22" stroke="#78846D" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M196 68 C222 108, 244 162, 264 238" stroke="#858B75" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Upper sage leaves -->
+  <g>
+    <path d="M168 68 C162 42, 172 18, 194 4 C200 28, 190 52, 168 68 Z" fill="url(#sageA)"/>
+    <path d="M170 65 C178 45, 186 25, 192 8" stroke="#F4F0E6" stroke-width="0.9" stroke-opacity="0.58" stroke-linecap="round"/>
+
+    <path d="M194 54 C210 32, 232 18, 258 14 C244 36, 220 50, 194 54 Z" fill="url(#sageB)"/>
+    <path d="M197 53 C217 40, 236 28, 254 16" stroke="#F4F0E6" stroke-width="0.9" stroke-opacity="0.55" stroke-linecap="round"/>
+
+    <path d="M210 88 C232 76, 256 76, 276 88 C256 100, 232 100, 210 88 Z" fill="url(#taupeLeaf)"/>
+    <path d="M213 88 C233 88, 253 88, 272 88" stroke="#F4F0E6" stroke-width="0.85" stroke-opacity="0.55" stroke-linecap="round"/>
+  </g>
+
+  <!-- Right-margin trailing leaves -->
+  <g>
+    <path d="M224 118 C246 114, 266 124, 276 146 C254 148, 234 138, 224 118 Z" fill="url(#sageA)"/>
+    <path d="M226 119 C243 128, 259 137, 273 144" stroke="#F4F0E6" stroke-width="0.85" stroke-opacity="0.52" stroke-linecap="round"/>
+
+    <path d="M238 156 C222 172, 218 194, 228 214 C244 198, 248 176, 238 156 Z" fill="url(#taupeLeaf)"/>
+    <path d="M237 159 C233 177, 230 194, 229 210" stroke="#F4F0E6" stroke-width="0.8" stroke-opacity="0.52" stroke-linecap="round"/>
+
+    <path d="M248 182 C266 186, 278 202, 278 224 C260 218, 248 202, 248 182 Z" fill="url(#sageB)"/>
+    <path d="M250 185 C260 198, 269 210, 276 221" stroke="#F4F0E6" stroke-width="0.8" stroke-opacity="0.52" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,9 +1,9 @@
 /* =====================================================================
-   그림과 질문 노트 · 징검다리 자료함 & 나눔 카드 & 자매 사이트 브리지 (qp-bridge.js)
+   그림과 질문 노트 · 통합 그림·자료 섹션 & 자매 사이트 브리지 (qp-bridge.js)
    ---------------------------------------------------------------------
    - cardbook / vcs-ko / bible-journey (읽기 전용 자매 사이트) 경로·썸네일·메타데이터 연결
-   - 질문과 대화: 갤러리형 2열 '징검다리 자료함', 접이식 '선생님 참고 팁', 하단 플로팅 나눔 바, '?pack=' 대상별 분리 뷰
-   - 절기와 그림 & 6개 절기 코스: 절기·명화·장소별 자매 사이트 갤러리 카드, 글자 크기·한영 동기화
+   - 질문과 대화: 중복 없는 단일 '함께 볼 그림과 자료'(매트 프레임 원화 + 보편 자료 + 지성사 연결 + 현대 자료 접힘 서랍)
+   - 원클릭 '링크 복사' 지원 및 구 '?pack=' 공유 주소 읽기 호환 유지
    ===================================================================== */
 (function () {
   "use strict";
@@ -96,38 +96,7 @@
     return "./" + (p.length ? "?" + p.join("&") : "");
   }
 
-  /* ---------- 세이지·골드 미니멀 SVG 일러스트 엠블럼 & 오프라인 폴백 ---------- */
-  var EMBLEMS = {
-    art: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#EEF4F2"/><path d="M18 48V27a14 14 0 0 1 28 0v21Z" fill="#FAF7F0" stroke="#0F5E55" stroke-width="1.8"/><path d="M22 48c4-7 9-10 14-6 3-3 7-2 10 6" fill="none" stroke="#0F5E55" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="24" r="3.2" fill="#B58B3B"/><path d="M32 17v2.2M32 28.8V31M25 24h2.2M36.8 24H39" stroke="#B58B3B" stroke-width="1.4" stroke-linecap="round"/></svg>',
-    bible: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#EEF4F2"/><path d="M14 20c6-2 13-1.5 18 2v24c-5-3.2-12-3.6-18-1.8V20Zm36 0c-6-2-13-1.5-18 2v24c5-3.2 12-3.6 18-1.8V20Z" fill="#FAF7F0" stroke="#0F5E55" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 22v24" stroke="#0F5E55" stroke-width="1.6"/><path d="M39 20v12l3-2.4 3 2.4V20" fill="#B58B3B" opacity=".9"/><path d="M19 27h8M19 32h8M19 37h6" stroke="#0F5E55" stroke-width="1.3" stroke-linecap="round" opacity=".65"/></svg>',
-    stars: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#EBF2F0"/><circle cx="32" cy="32" r="18" fill="#FAF7F0" stroke="#0F5E55" stroke-width="1.6" stroke-dasharray="3 3"/><ellipse cx="32" cy="32" rx="21" ry="9" transform="rotate(-24 32 32)" fill="none" stroke="#0F5E55" stroke-width="1.5"/><path d="M32 17l2.3 5.7 5.7 2.3-5.7 2.3L32 33l-2.3-5.7L24 25l5.7-2.3Z" fill="#B58B3B"/><circle cx="21" cy="40" r="1.8" fill="#0F5E55"/><circle cx="43" cy="22" r="1.6" fill="#0F5E55"/></svg>',
-    columns: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#EEF4F2"/><path d="M15 24l17-9 17 9H15Z" fill="#FAF7F0" stroke="#0F5E55" stroke-width="1.8" stroke-linejoin="round"/><path d="M17 46h30M14 49.5h36" stroke="#0F5E55" stroke-width="1.8" stroke-linecap="round"/><path d="M22 26v18M32 26v18M42 26v18" stroke="#0F5E55" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="20" r="2" fill="#B58B3B"/></svg>',
-    magnifier: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#EEF4F2"/><circle cx="29" cy="28" r="12.5" fill="#FAF7F0" stroke="#0F5E55" stroke-width="2"/><path d="M38 37l10 10" stroke="#0F5E55" stroke-width="2.6" stroke-linecap="round"/><path d="M25 31c2-5 6-7 9-7-1 5-3 8-9 7Z" fill="#B58B3B" opacity=".88"/><path d="M24 32c3-2 6-4 9-7" stroke="#0F5E55" stroke-width="1.3" stroke-linecap="round"/></svg>',
-    landscape: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#EEF4F2"/><rect x="13" y="14" width="38" height="36" rx="8" fill="#FAF7F0" stroke="#0F5E55" stroke-width="1.7"/><path d="M14 41c7-5 14-5 21 0s10 4 15-1" fill="none" stroke="#0F5E55" stroke-width="1.6" stroke-linecap="round"/><path d="M27 49c1-5 5-8 9-11 3-2.5 3-5 0-7" fill="none" stroke="#B58B3B" stroke-width="1.7" stroke-linecap="round"/><path d="M40 21l1.5 3.5L45 26l-3.5 1.5L40 31l-1.5-3.5L35 26l3.5-1.5Z" fill="#B58B3B"/></svg>',
-    care: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#EEF4F2"/><circle cx="32" cy="31" r="16" fill="#FAF7F0" stroke="#0F5E55" stroke-width="1.6"/><path d="M32 40s-9.5-5.8-9.5-12a5.4 5.4 0 0 1 9.5-3.4A5.4 5.4 0 0 1 41.5 28c0 6.2-9.5 12-9.5 12Z" fill="#B58B3B" opacity=".28" stroke="#0F5E55" stroke-width="1.7" stroke-linejoin="round"/><circle cx="32" cy="21" r="1.8" fill="#B58B3B"/></svg>',
-    dialogue: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#EEF4F2"/><path d="M16 21h22a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H25l-7 5v-5h-2a5 5 0 0 1-5-5V26a5 5 0 0 1 5-5Z" fill="#FAF7F0" stroke="#0F5E55" stroke-width="1.7" stroke-linejoin="round"/><circle cx="23" cy="31" r="1.7" fill="#0F5E55"/><circle cx="29" cy="31" r="1.7" fill="#B58B3B"/><circle cx="35" cy="31" r="1.7" fill="#0F5E55"/></svg>'
-  };
-
-  function thumbHtml(item) {
-    var svg = EMBLEMS[item.emblem || "art"] || EMBLEMS.art;
-    var pos = item.pos || "50% 50%";
-    var fbAttr = item.fallbackUrl ? ' data-fallback="' + esc(item.fallbackUrl) + '"' : "";
-    var imgTag = item.thumbUrl
-      ? '<img class="qpb-img" loading="lazy" decoding="async" src="' + esc(item.thumbUrl) + '"' + fbAttr + ' alt="" style="object-position:' + esc(pos) + '">'
-      : "";
-    return '<span class="qpb-thumb" aria-hidden="true">' + svg + imgTag + '</span>';
-  }
-
-  /* 16:9 전시 초대장 쇼케이스용 와이드 캔버스 배경 & 로컬 명화 폴백 */
-  var WIDE_BACKDROP_SVG = '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-    '<defs><linearGradient id="qpbWg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0E1726"/><stop offset="55%" stop-color="#172A3A"/><stop offset="100%" stop-color="#19332D"/></linearGradient></defs>' +
-    '<rect width="320" height="180" fill="url(#qpbWg)"/>' +
-    '<circle cx="248" cy="44" r="34" fill="#F0C777" opacity=".12"/>' +
-    '<circle cx="248" cy="44" r="3.2" fill="#F3D48E" opacity=".85"/>' +
-    '<circle cx="76" cy="38" r="1.6" fill="#DCE8F5" opacity=".65"/><circle cx="132" cy="26" r="1.3" fill="#DCE8F5" opacity=".5"/><circle cx="196" cy="58" r="1.5" fill="#F3D48E" opacity=".6"/>' +
-    '<path d="M0 144 Q82 114 164 136 T320 126 L320 180 L0 180 Z" fill="#0B131E" opacity=".55"/>' +
-  '</svg>';
-
+  /* ---------- 로컬 명화 도판 오프라인 폴백 매핑 (가짜 선 아이콘 완전 배제) ---------- */
   var LOCAL_CB_FALLBACK = {
     "adv-annunciation": "img/angelico.jpg", "ren-annunciation": "img/angelico.jpg", "hl-nazareth": "img/era1-nazareth-spring.jpg",
     "adv-calendar": "img/wreath-2.jpg", "adv-nicholas": "img/nicholas-1.jpg", "lig-wreath": "img/wreath-1.jpg",
@@ -149,22 +118,12 @@
     "eg-redeggs": "img/eggs-1.jpg", "ev-candle": "img/alleluia-1.jpg", "read-martin": "img/lentbox-3.jpg"
   };
 
-  function bjShowcaseImg(passage) {
-    var s = String(passage || "");
-    if (s.indexOf("GEN.") === 0) return "img/creation-1.jpg";
-    if (s.indexOf("LUK.1.") === 0) return "img/era1-nazareth-spring.jpg";
-    if (s.indexOf("LUK.2.") === 0 || s.indexOf("MAT.2.") === 0) return "img/color-w4-bethlehem.jpg";
-    if (s.indexOf("LUK.15.") === 0) return "img/prodigal.jpg";
-    if (s.indexOf("JHN.20.") === 0 || s.indexOf("LUK.24.") === 0 || s.indexOf("MRK.16.") === 0) return "img/evr1-rolling-stone.jpg";
-    if (s.indexOf("PSA.") === 0 || s.indexOf("ISA.") === 0) return "img/xcomet-halley-1986.jpg";
-    return "img/ecolor4-tiberias-boat.jpg";
-  }
-
-  function extShowcaseImg(id) {
-    var s = String(id || "");
-    if (/nasa|faraday|biologos|cosmos|science/i.test(s)) return "img/xcomet-halley-1986.jpg";
-    if (/bskorea|sbl|odyssey|bible|manuscript/i.test(s)) return "img/illum-2.jpg";
-    return "img/pt2-rembrandt.jpg";
+  function plateMediaHtml(item) {
+    var imgSrc = item.wideUrl || item.thumbUrl || item.fallbackUrl || "img/illum-2.jpg";
+    var fbAttr = (item.fallbackUrl && item.fallbackUrl !== imgSrc) ? ' data-fallback="' + esc(item.fallbackUrl) + '"' : "";
+    return '<a class="qpb-plate-media" href="' + esc(item.primaryUrl) + '" target="_blank" rel="noopener">' +
+      '<img class="qpb-img" decoding="async" src="' + esc(imgSrc) + '"' + fbAttr + ' alt="' + esc(item.title) + '">' +
+    '</a>';
   }
 
   /* ---------- 1. cardbook 검증 카드 레지스트리 (실물 WebP 썸네일 초점 좌표 + 열린 질문) ---------- */
@@ -492,7 +451,7 @@
     }
   };
 
-  /* ---------- 4. 질문과 대화 20개 주제별 징검다리 매핑 ---------- */
+  /* ---------- 4. 질문과 대화 20개 주제별 그림·본문·자료 매핑 ---------- */
   var TOPIC_BRIDGE = {
     creation:   { cb: ["il-moralisee", "or-creation", "hand-adam"], vcs: [], ext: ["ext-science", "ext-kasi"], bj: ["GEN.1.1-31", "창세기 1장 · 창조의 노래", "Genesis 1 · Song of Creation"] },
     war:        { cb: ["hw-palm", "sil-truce", "bal-decani"], vcs: [], ext: ["ext-bodyssey", "ext-bskorea"], bj: ["MAT.5.43-48", "마태복음 5장 · 원수 사랑과 평화", "Matthew 5:43–48 · Peace & Enemies"] },
@@ -643,126 +602,90 @@
     "place:sagrada":    { cb: ["sf-sagrada"] }
   };
 
-  /* ---------- 6. 갤러리형 컴팩트 그리드 & 플로팅 바 스타일 주입 ---------- */
+  /* ---------- 6. 통합 '함께 볼 그림과 자료' 컴팩트 스타일 (매트지 원화 무절단 + 인쇄 최적화) ---------- */
   function injectStyles() {
     if (document.getElementById("qp-bridge-css")) return;
     var st = document.createElement("style");
     st.id = "qp-bridge-css";
     st.textContent = [
-      ".qpb-box{background:var(--surface,#fff);border:1px solid var(--line,#CFDCD8);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;margin-top:4px}",
-      ".qpb-box.has-float{padding-bottom:22px;margin-bottom:56px}",
-      ".qpb-head{display:flex;flex-direction:column;gap:4px}",
-      ".qpb-eyebrow{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--accent,#0F5E55)}",
-      ".qpb-head h3,.qpb-head h2{margin:0;line-height:1.35}",
-      ".qpb-sub{font-size:13.8px;color:var(--muted,#4B5D58);line-height:1.58;margin:0}",
-      ".qpb-grid{display:grid;grid-template-columns:1fr;gap:11px}",
-      "@media (min-width:620px){.qpb-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}",
-      ".qpb-item{border:1px solid var(--line,#CFDCD8);border-radius:14px;padding:12px;background:var(--bg,#F4F7F6);display:flex;flex-direction:column;gap:9px;min-width:0;transition:border-color .18s,background-color .18s}",
-      ".qpb-item.picked{border-color:var(--accent,#0F5E55);background:color-mix(in srgb,var(--accent-soft,var(--soft,#E1F0ED)) 42%,var(--surface,#fff))}",
-      ".qpb-card-hd{display:grid;grid-template-columns:66px minmax(0,1fr);gap:11px;align-items:start}",
-      ".qpb-thumb{position:relative;width:66px;height:66px;border-radius:11px;overflow:hidden;background:#EEF4F2;border:1px solid rgba(15,94,85,.13);display:block;flex-shrink:0}",
-      ".qpb-thumb svg{width:100%;height:100%;display:block}",
-      ".qpb-thumb .qpb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}",
-      ".qpb-meta{display:flex;flex-direction:column;gap:4px;min-width:0}",
-      ".qpb-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}",
-      ".qpb-badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent-soft,var(--soft,#E1F0ED));color:var(--accent,#0F5E55);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-      ".qpb-pick{display:inline-flex;align-items:center;justify-content:center;min-height:27px;padding:2px 9px;border-radius:999px;border:1px solid var(--line,#CFDCD8);background:var(--surface,#fff);color:var(--muted,#4B5D58);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}",
-      ".qpb-pick:hover{border-color:var(--accent,#0F5E55);color:var(--accent,#0F5E55)}",
-      ".qpb-pick[aria-pressed='true']{border-color:var(--accent,#0F5E55);background:var(--accent-soft,var(--soft,#E1F0ED));color:var(--accent,#0F5E55);font-weight:700}",
-      ".qpb-ttl{font-weight:700;font-size:15px;line-height:1.36;color:var(--ink,#14231F)}",
-      ".qpb-desc{font-size:13px;color:var(--muted,#4B5D58);line-height:1.48;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
-      ".qpb-q{background:var(--surface,#fff);border:1px solid color-mix(in srgb,var(--line,#CFDCD8) 72%,transparent);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.52}",
-      ".qpb-ql{font-size:11.5px;font-weight:700;color:var(--accent,#0F5E55)}",
-      ".qpb-qt{color:var(--ink,#14231F)}",
+      ".qpb-box{background:var(--surface,#FBF9F5);border:1px solid var(--line,rgba(27,26,23,.12));border-radius:10px;padding:15px 18px;display:flex;flex-direction:column;gap:15px}",
+      ".qpb-box-hd{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}",
+      ".qpb-box-hd h2,.qpb-box-hd h3{margin:0;font-family:var(--font-head,serif);font-size:1.18rem;line-height:1.32;color:var(--ink,#1B1A17)}",
+
+      /* 소단원 구분 */
+      ".qpb-tier{display:flex;flex-direction:column;gap:8px}",
+      ".qpb-tier-hd{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding-bottom:5px;border-bottom:1px solid var(--line,rgba(27,26,23,.12))}",
+      ".qpb-tier-t{font-family:var(--font-head,serif);font-size:1rem;font-weight:700;color:var(--ink,#1B1A17);margin:0}",
+      ".qpb-tier-s{font-size:0.78rem;color:var(--muted,#524E46)}",
+
+      /* 1) '함께 펼쳐 볼 그림' — 따뜻한 매트지(#EFEAE0) 위 원화 비례 무절단(contain) 2열 그리드 */
+      ".qpb-plates{display:grid;grid-template-columns:1fr;gap:12px}",
+      "@media (min-width:620px){.qpb-plates{grid-template-columns:repeat(2,minmax(0,1fr))}}",
+      "@media (max-width:1060px){.L .txt .qpb-plates{grid-template-columns:1fr}}",
+      "dialog.sheet:not(.wide) .qpb-plates{grid-template-columns:1fr}",
+      "html.big .qpb-plates{grid-template-columns:1fr}",
+      "@media (min-width:860px){html.big .qpb-plates{grid-template-columns:repeat(2,minmax(0,1fr))}}",
+      ".qpb-plate{background:var(--bg,#F6F3EC);border:1px solid var(--line,rgba(27,26,23,.12));border-radius:8px;overflow:hidden;display:flex;flex-direction:column;min-width:0}",
+      ".qpb-plate-media{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:176px;padding:8px 12px;background:#EFEAE0;border-bottom:1px solid rgba(27,26,23,.08);overflow:hidden;text-decoration:none}",
+      ".qpb-plate-media .qpb-img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:3px;box-shadow:0 2px 8px rgba(27,26,23,.12);transition:transform .28s ease}",
+      ".qpb-plate:hover .qpb-plate-media .qpb-img{transform:scale(1.02)}",
+      ".qpb-plate-bd{padding:10px 13px 12px;display:flex;flex-direction:column;gap:5px;flex:1}",
+      ".qpb-kicker{font-size:0.72rem;font-weight:700;letter-spacing:.04em;color:var(--brass,#8F6838)}",
+      ".qpb-ttl{font-family:var(--font-head,serif);font-weight:700;font-size:0.97rem;line-height:1.32;color:var(--ink,#1B1A17);margin:0}",
+      ".qpb-desc{font-size:0.84rem;color:var(--muted,#524E46);line-height:1.45;margin:0}",
+      ".qpb-open-q{margin:2px 0 0;padding-top:5px;border-top:1px solid var(--line,rgba(27,26,23,.1));font-family:var(--font-head,serif);font-size:0.86rem;line-height:1.5;color:var(--ink,#1B1A17)}",
+
+      /* 2) '더 찾아볼 자료' — 간결한 1단 행 목록 */
+      ".qpb-idx{display:flex;flex-direction:column}",
+      ".qpb-idx-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:8px 0;border-top:1px solid var(--line,rgba(27,26,23,.1))}",
+      ".qpb-idx-row:first-child{border-top:0;padding-top:2px}",
+      "@media (max-width:680px){.qpb-idx-row{grid-template-columns:1fr;gap:8px}}",
+      ".qpb-idx-main{display:flex;flex-direction:column;gap:2px;min-width:0}",
+      ".qpb-idx-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}",
+      ".qpb-caution{font-size:0.81rem;line-height:1.48;color:var(--low,#8A2E22);margin-top:2px}",
+
+      /* 접이식 교사 참고 한 줄 */
       "details.qpb-tip{border:none;padding:0;margin:0;background:transparent}",
-      "details.qpb-tip>summary{list-style:none;cursor:pointer;font-size:12.2px;font-weight:600;color:var(--muted,#4B5D58);display:inline-flex;align-items:center;gap:4px;padding:2px 0}",
+      "details.qpb-tip>summary{list-style:none;cursor:pointer;min-height:36px;font-size:0.8rem;font-weight:600;color:var(--muted,#524E46);display:inline-flex;align-items:center;gap:4px;padding:2px 0}",
       "details.qpb-tip>summary::-webkit-details-marker{display:none}",
-      "details.qpb-tip>summary::after{content:'▾';font-size:11px;color:var(--accent,#0F5E55)}",
+      "details.qpb-tip>summary::after{content:'▾';font-size:11px;color:var(--brass,#8F6838)}",
       "details.qpb-tip[open]>summary::after{content:'▴'}",
-      "details.qpb-tip .qpb-tip-body{margin-top:5px;padding:7px 10px;border-radius:8px;background:var(--surface,#fff);border-left:2.5px solid var(--accent,#0F5E55);font-size:12.5px;line-height:1.52;color:var(--muted,#4B5D58)}",
-      ".qpb-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto;padding-top:2px}",
-      ".qpb-btn{display:inline-flex;align-items:center;justify-content:center;min-height:33px;padding:4px 11px;border-radius:9px;border:1px solid color-mix(in srgb,var(--accent,#0F5E55) 42%,var(--line,#CFDCD8));background:var(--surface,#fff);color:var(--accent,#0F5E55);font-size:12.8px;font-weight:700;text-decoration:none;cursor:pointer}",
-      ".qpb-btn:hover{background:var(--accent-soft,var(--soft,#E1F0ED));border-color:var(--accent,#0F5E55)}",
-      ".qpb-btn.sub{border-color:var(--line,#CFDCD8);background:transparent;color:var(--muted,#4B5D58);font-weight:600}",
-      ".qpb-btn.sub:hover{color:var(--accent,#0F5E55);border-color:var(--accent,#0F5E55)}",
-      ".qpb-btn.solid{background:var(--accent,#0F5E55);border-color:var(--accent,#0F5E55);color:var(--accent-ink,var(--on-accent,#fff))}",
-      ".qpb-btn.solid:hover{filter:brightness(1.06)}",
-      ".qpb-float{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom,14px));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;padding:7px 9px 7px 15px;border-radius:999px;background:var(--ink,#14231F);color:#F7FAF9;box-shadow:0 12px 28px rgba(14,32,28,.28);max-width:calc(100vw - 24px);animation:qpbFloatIn .22s ease-out}",
-      "@keyframes qpbFloatIn{from{transform:translate(-50%,12px);opacity:0}to{transform:translate(-50%,0);opacity:1}}",
-      ".qpb-float-cnt{font-size:13.5px;font-weight:700;white-space:nowrap}",
-      ".qpb-float-clear{border:1px solid rgba(255,255,255,.26);background:transparent;color:rgba(247,250,249,.86);border-radius:999px;padding:5px 10px;font-size:12px;cursor:pointer;white-space:nowrap}",
-      ".qpb-float-cta{border:none;border-radius:999px;padding:8px 15px;background:var(--accent,#0F5E55);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 0 0 1px rgba(255,255,255,.16) inset}",
-      ".qpb-pack{border:1px solid var(--accent,#0F5E55);border-radius:14px;padding:15px;background:color-mix(in srgb,var(--accent-soft,var(--soft,#E1F0ED)) 32%,var(--surface,#fff));display:flex;flex-direction:column;gap:10px;scroll-margin-top:18px}",
-      ".qpb-pack-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}",
-      ".qpb-presets{display:flex;flex-wrap:wrap;gap:6px}",
-      ".qpb-chip{min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#CFDCD8);background:var(--surface,#fff);color:var(--ink,#14231F);font-size:12.8px;cursor:pointer;text-align:left}",
-      ".qpb-chip[aria-pressed='true']{border-color:var(--accent,#0F5E55);background:var(--accent-soft,var(--soft,#E1F0ED));color:var(--accent,#0F5E55);font-weight:700}",
-      ".qpb-row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,12.5rem);gap:8px}",
-      "@media (max-width:560px){.qpb-row2{grid-template-columns:1fr}}",
-      ".qpb-sister{background:var(--soft,var(--accent-soft,#F1ECF8));border:1px solid var(--line,#E6E1D9);border-radius:16px;padding:15px 16px;display:flex;flex-direction:column;gap:11px}",
-      ".qpb-sister h3,.qpb-sister h4{margin:0;font-size:14.5px;font-weight:700;color:var(--accent,#5B3E8C);font-family:var(--sans,inherit)}",
-      ".qpb-sgrid{display:grid;grid-template-columns:1fr;gap:10px}",
-      "@media (min-width:620px){.qpb-sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}",
-      ".qpb-scard{display:flex;flex-direction:column;gap:8px;background:var(--surface,#fff);border:1px solid var(--line,#E6E1D9);border-radius:13px;padding:11px 12px;min-width:0}",
-      ".qpb-scard-hd{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:start}",
-      ".qpb-scard .qpb-thumb{width:56px;height:56px;border-radius:10px}",
-      ".qpb-scard .st{font-size:11.5px;font-weight:700;color:var(--accent,#5B3E8C)}",
-      ".qpb-scard .sn{font-weight:700;font-size:14.5px;color:var(--ink,#1C1A17);line-height:1.35}",
-      ".qpb-scard .sd{font-size:12.8px;color:var(--muted,#5F584F);line-height:1.48;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
-      ".qpb-sbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}",
-      ".qpb-sbtn{display:inline-flex;align-items:center;min-height:31px;padding:3px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--accent,#5B3E8C) 42%,var(--line,#E6E1D9));background:var(--surface,#fff);color:var(--accent,#5B3E8C);font-size:12.2px;font-weight:700;text-decoration:none}",
-      ".qpb-sbtn:hover{background:var(--soft,var(--accent-soft,#F1ECF8));border-color:var(--accent,#5B3E8C)}",
-      ".qpb-sbtn.sub{border-color:var(--line,#E6E1D9);background:transparent;color:var(--muted,#5F584F);font-weight:600}",
-      ".qpb-postcard{background:var(--surface,#fff);border:1px solid var(--line,#CFDCD8);border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:16px;box-shadow:0 10px 28px -20px rgba(15,40,35,.2)}",
-      ".qpb-greeting{background:color-mix(in srgb,var(--accent-soft,#E1F0ED) 48%,var(--surface,#fff));border-radius:13px;padding:14px 16px;font-size:1.02rem;line-height:1.68;color:var(--ink,#14231F)}",
-      ".qpb-inv{display:flex;flex-direction:column;gap:22px}",
-      ".qpb-inv-top{display:flex;flex-direction:column}",
-      ".qpb-inv-hero{position:relative;overflow:hidden;border-radius:22px;padding:34px 24px 44px;color:#F7F3EA;background:radial-gradient(120% 95% at 84% 16%,rgba(240,192,108,.24),transparent 56%),radial-gradient(90% 80% at 14% 86%,rgba(99,199,184,.16),transparent 58%),linear-gradient(155deg,#0B1220 0%,#142336 54%,#162D28 100%);box-shadow:0 20px 42px -24px rgba(8,14,24,.62)}",
-      ".qpb-inv-hero.has-no-letter{padding-bottom:32px}",
-      ".qpb-inv-bg{position:absolute;inset:0;background:url('img/xcomet-halley-1986.jpg') center 36%/cover no-repeat;opacity:.22;mix-blend-mode:screen;pointer-events:none}",
-      ".qpb-motes{position:absolute;inset:0;pointer-events:none;overflow:hidden}",
-      ".qpb-mote{position:absolute;border-radius:50%;background:radial-gradient(circle,#FFF6DC 0%,rgba(243,204,126,.55) 55%,transparent 100%);opacity:.55;animation:qpbMoteFloat 7.5s ease-in-out infinite}",
-      "@keyframes qpbMoteFloat{0%,100%{transform:translate3d(0,0,0) scale(.92);opacity:.32}50%{transform:translate3d(5px,-14px,0) scale(1.18);opacity:.82}}",
-      "@media (prefers-reduced-motion:reduce){.qpb-mote{animation:none}}",
-      ".qpb-inv-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:9px}",
-      ".qpb-inv-kicker{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(242,199,120,.14);border:1px solid rgba(242,199,120,.34);color:#F4D390;font-size:11.8px;font-weight:700;letter-spacing:.04em}",
-      ".qpb-inv-title{font-family:var(--font-head,serif);font-size:clamp(1.35rem,3.6vw,1.8rem);line-height:1.36;color:#FCF9F2;margin:2px 0 0;text-shadow:0 2px 14px rgba(0,0,0,.42)}",
-      ".qpb-inv-sub{font-size:14px;line-height:1.62;color:rgba(238,233,222,.84);max-width:36rem;margin:0}",
-      ".qpb-letter{position:relative;z-index:3;margin:-24px 14px 0;padding:18px 20px 16px;border-radius:18px;background:#FCF9F2;border:1px solid #E5DCC6;color:#221E18;box-shadow:0 14px 30px -18px rgba(12,20,30,.28)}",
-      ".qpb-letter::before{content:'';position:absolute;top:-7px;left:28px;width:13px;height:13px;background:#FCF9F2;border-top:1px solid #E5DCC6;border-left:1px solid #E5DCC6;transform:rotate(45deg)}",
-      "@media (prefers-color-scheme:dark){:root:not([data-theme='light']) .qpb-letter{background:#1B2422;border-color:#354641;color:#F0EDE5}:root:not([data-theme='light']) .qpb-letter::before{background:#1B2422;border-color:#354641}}",
-      ":root[data-theme='dark'] .qpb-letter{background:#1B2422;border-color:#354641;color:#F0EDE5}",
-      ":root[data-theme='dark'] .qpb-letter::before{background:#1B2422;border-color:#354641}",
-      ".qpb-letter-mark{font-size:11.8px;font-weight:700;color:#9A6D24;letter-spacing:.02em;display:inline-flex;align-items:center;gap:5px}",
-      "@media (prefers-color-scheme:dark){:root:not([data-theme='light']) .qpb-letter-mark{color:#E6C075}}",
-      ":root[data-theme='dark'] .qpb-letter-mark{color:#E6C075}",
-      ".qpb-letter-txt{font-family:var(--font-head,serif);font-size:1.03rem;line-height:1.72;margin:6px 0 0;word-break:keep-all}",
-      ".qpb-letter-from{margin:8px 0 0;text-align:right;font-size:13px;font-weight:600;color:var(--muted,#5A6662)}",
-      ".qpb-showcase-list{display:grid;grid-template-columns:1fr;gap:16px}",
-      "@media (min-width:660px){.qpb-showcase-list.multi{grid-template-columns:repeat(2,minmax(0,1fr))}.qpb-showcase-list.odd>.qpb-showcase:first-child{grid-column:1/-1}.qpb-showcase-list.odd>.qpb-showcase:first-child .qpb-sc-media{max-height:340px}}",
-      ".qpb-showcase{border-radius:18px;overflow:hidden;background:var(--surface,#fff);border:1px solid var(--line,#CFDCD8);display:flex;flex-direction:column;box-shadow:0 12px 28px -20px rgba(12,24,32,.26);transition:transform .22s ease,box-shadow .22s ease}",
-      ".qpb-showcase:hover{transform:translateY(-2px);box-shadow:0 16px 34px -18px rgba(12,24,32,.34)}",
-      ".qpb-sc-media{position:relative;width:100%;aspect-ratio:16/9;max-height:360px;overflow:hidden;background:#101926;display:block;text-decoration:none}",
-      ".qpb-sc-media>svg{position:absolute;inset:0;width:100%;height:100%;display:block}",
-      ".qpb-sc-media .qpb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s ease}",
-      ".qpb-showcase:hover .qpb-sc-media .qpb-img{transform:scale(1.035)}",
-      ".qpb-sc-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,13,22,.24) 0%,rgba(8,13,22,.12) 34%,rgba(8,13,22,.78) 73%,rgba(8,13,22,.95) 100%);pointer-events:none}",
-      ".qpb-sc-badge{position:absolute;top:12px;left:12px;z-index:2;padding:3px 10px;border-radius:999px;background:rgba(12,20,30,.66);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);color:#F3DFB5;font-size:11.5px;font-weight:700;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-      ".qpb-sc-over{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;display:flex;flex-direction:column;gap:4px}",
-      ".qpb-sc-ttl{font-family:var(--font-head,serif);font-weight:700;font-size:clamp(1.05rem,2.3vw,1.26rem);line-height:1.34;color:#FCF9F2;text-shadow:0 2px 10px rgba(0,0,0,.55)}",
-      ".qpb-sc-desc{font-size:13px;line-height:1.46;color:rgba(239,234,224,.88);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
-      ".qpb-sc-body{padding:14px 16px 15px;display:flex;flex-direction:column;gap:10px;flex:1}",
-      ".qpb-sc-q{font-size:13.6px;line-height:1.58;color:var(--ink,#14231F);padding:10px 12px;border-radius:11px;background:color-mix(in srgb,var(--accent-soft,#E1F0ED) 38%,var(--surface,#fff))}",
-      ".qpb-sc-ql{font-weight:700;color:var(--accent,#0F5E55);margin-right:3px}",
-      ".qpb-inv-sec{display:flex;flex-direction:column;gap:12px}",
-      ".qpb-inv-sec-k{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--accent,#0F5E55);margin:0}",
+      "details.qpb-tip .qpb-tip-body{margin-top:2px;padding:6px 0 2px;border-top:1px solid var(--line,rgba(27,26,23,.1));font-size:0.83rem;line-height:1.55;color:var(--muted,#524E46)}",
+
+      /* 4) 하단 접힘 서랍: '교단과 가정 배경을 살피며 더 찾아볼 현대 자료' */
+      "details.qpb-modern{border:1px solid var(--line,rgba(27,26,23,.16));border-radius:8px;background:var(--bg,#F6F3EC);padding:0}",
+      "details.qpb-modern>summary{list-style:none;cursor:pointer;min-height:48px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:0.92rem;color:var(--ink,#1B1A17)}",
+      "details.qpb-modern>summary::-webkit-details-marker{display:none}",
+      "details.qpb-modern>summary::after{content:'▾';font-size:13px;color:var(--muted,#524E46);flex-shrink:0}",
+      "details.qpb-modern[open]>summary{border-bottom:1px solid var(--line,rgba(27,26,23,.12))}",
+      "details.qpb-modern[open]>summary::after{content:'▴'}",
+      ".qpb-modern-bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}",
+      ".qpb-modern-note{margin:0;font-size:0.84rem;line-height:1.56;color:var(--muted,#524E46);padding-bottom:6px;border-bottom:1px solid var(--line,rgba(27,26,23,.1))}",
+
+      /* 조작 버튼 & 원클릭 링크 복사 (모두 최소 48px 터치 영역) */
+      ".qpb-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto;padding-top:4px}",
+      ".qpb-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0.4rem 0.85rem;border-radius:6px;border:1px solid var(--hairline-strong,rgba(27,26,23,.24));background:var(--surface,#FBF9F5);color:var(--ink,#1B1A17);font-family:var(--font-body,sans-serif);font-size:0.84rem;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap;transition:border-color .15s,background-color .15s}",
+      ".qpb-btn:hover{border-color:var(--accent,#1E3830);background:var(--shade,#EDE8DD)}",
+      ".qpb-btn.primary{border-color:var(--accent,#1E3830);color:var(--accent,#1E3830);font-weight:700}",
+      ".qpb-btn.sub{background:transparent;color:var(--muted,#524E46)}",
+      ".qpb-btn.copied{border-color:var(--good,#1E4735);color:var(--good,#1E4735);font-weight:700}",
+
+      /* 절기 코스 & feel.html 연동 블록 */
+      ".qpb-sister{padding-top:16px;margin-top:6px;border-top:1px solid var(--line,rgba(27,26,23,.12));display:flex;flex-direction:column;gap:14px}",
+      ".qpb-sister>h3{margin:0;font-family:var(--font-head,serif);font-size:1.08rem;color:var(--ink,#1B1A17)}",
+
+      /* 구 '?pack=' 읽기 호환 뷰 */
+      ".qpb-post{display:flex;flex-direction:column;gap:20px}",
+      ".qpb-post-hd{padding-bottom:12px;border-bottom:1px solid var(--line,rgba(27,26,23,.14));display:flex;flex-direction:column;gap:6px}",
+      ".qpb-post-note{position:relative;background:var(--surface,#FBF9F5);border-top:1px solid var(--brass,#8F6838);border-bottom:1px solid var(--brass,#8F6838);padding:16px 16px 16px 38px}",
+      ".qpb-post-note::before{content:'“';position:absolute;left:10px;top:8px;font-family:var(--font-head,serif);font-size:2.2rem;line-height:1;color:var(--brass,#8F6838);font-weight:700}",
       "html.course-big{font-size:114%}",
-      ".bar-tools{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap}"
+      ".bar-tools{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}"
     ].join("\n");
     document.head.appendChild(st);
   }
 
-  /* ---------- 7. 서버리스 URL 나눔 카드('?pack=QP2....') 직렬화 / 복원 ---------- */
+  /* ---------- 7. 구 '?pack=QP2....' 읽기 전용 호환 디코더 ---------- */
   function toB64Url(str) {
     var bytes = new TextEncoder().encode(str), bin = "";
     for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
@@ -785,23 +708,22 @@
     if (kind === "vcs") return !!VCS[id];
     if (kind === "ext") return !!EXT[id];
     if (kind === "bj") return /^[A-Z0-9]+\.\d+/.test(id);
-    if (kind === "res") return typeof RES !== "undefined" && !!RES[id] && !!RES[id].url;
+    if (kind === "res") return typeof RES !== "undefined" && !!RES[id];
     if (kind === "th") return typeof window.QPThinkers !== "undefined" && !!window.QPThinkers.byId(id);
     return false;
   }
 
   function encodePack(data) {
-    var items = (data.items || []).filter(validToken).slice(0, 5);
+    var items = (data && data.items || []).filter(validToken).slice(0, 5);
     if (!items.length) return "";
-    var payload = {
+    return "QP2." + toB64Url(JSON.stringify({
       v: 2,
       t: String(data.topic || "").slice(0, 24),
       a: data.aud === "parent" ? "p" : "k",
       m: String(data.msg || "").trim().slice(0, 160),
       f: String(data.from || "").trim().slice(0, 30),
       i: items
-    };
-    return "QP2." + toB64Url(JSON.stringify(payload));
+    }));
   }
 
   function decodePack(raw) {
@@ -823,30 +745,21 @@
     } catch (e) { return null; }
   }
 
-  /* 토큰 하나를 갤러리 카드용 객체로 변환 (코드/연령 슬러그 무노출) */
+  /* 토큰 하나를 표시용 객체로 변환 */
   function resolveToken(tok, en) {
     var m = /^(cb|vcs|ext|bj|res):([A-Za-z0-9._-]+)$/.exec(String(tok || ""));
     if (!m) return null;
     var kind = m[1], id = m[2];
-  var CB_WIDE_POS = {
-    "il-moralisee": "56% 24%", "nat-latour": "55% 34%", "adv-annunciation": "55% 36%",
-    "ren-annunciation": "58% 36%", "hand-prodigal": "34% 30%", "bq-thomas": "45% 34%",
-    "bq-elgreco": "50% 32%", "mad-vladimir": "50% 28%", "orth-trinity": "48% 36%"
-  };
 
-  if (kind === "cb" && CB[id]) {
+    if (kind === "cb" && CB[id]) {
       var c = CB[id], tx = en ? c.en : c.ko;
-      var cv = CB_CV[id] || [50, 50];
       var tip = CB_TIP[id] ? (en ? CB_TIP[id][1] : CB_TIP[id][0]) : "";
       var fb = LOCAL_CB_FALLBACK[id] || "img/illum-2.jpg";
       return {
-        token: tok, kind: "cb",
-        emblem: "art",
+        token: tok, kind: "cb", id: id,
         thumbUrl: cardbookThumbUrl(id),
         fallbackUrl: fb,
         wideUrl: cardbookThumbUrl(id),
-        pos: cv[0] + "% " + cv[1] + "%",
-        widePos: CB_WIDE_POS[id] || (cv[0] + "% " + Math.max(24, cv[1] - 8) + "%"),
         badge: en ? "Culture Cardbook" : "기독교 문화 카드북",
         title: tx[0], desc: tx[1],
         question: tx[2],
@@ -854,347 +767,347 @@
         primaryUrl: cardbookUrl(id, c.deep, true),
         primaryLabel: en ? "Easy Read ↗" : "쉽게 읽기 ↗",
         secondaryUrl: cardbookUrl(id, c.deep, false),
-        secondaryLabel: en ? "Deep Read ↗" : "깊이 읽기 ↗"
+        secondaryLabel: en ? "Deep Read ↗" : "깊이 읽기 ↗",
+        copyUrl: cardbookUrl(id, c.deep, false)
       };
     }
     if (kind === "vcs" && VCS[id]) {
       var v = VCS[id], vt = en ? v.en : v.ko;
       return {
-        token: tok, kind: "vcs",
-        emblem: "art",
+        token: tok, kind: "vcs", id: id,
         thumbUrl: vcsThumbUrl(v.img),
         fallbackUrl: "img/advent1-martini.jpg",
         wideUrl: vcsThumbUrl(v.img),
-        pos: v.pos || "50% 45%",
-        badge: en ? "Biblical Art Commentary" : "성경 미술 해설",
+        badge: en ? "Biblical Art Guide" : "성경 미술 해설",
         title: vt[0], desc: vt[1],
         question: vt[2],
         caution: vt[3] || "",
         primaryUrl: vcsKoUrl(v.path),
-        primaryLabel: en ? "Open Art Guide ↗" : "미술 해설 열기 ↗"
+        primaryLabel: en ? "Art Guide ↗" : "그림 해설 보기 ↗",
+        copyUrl: vcsKoUrl(v.path)
       };
     }
     if (kind === "ext" && EXT[id]) {
       var ex = EXT[id], et = en ? ex.en : ex.ko;
       return {
-        token: tok, kind: "ext",
-        emblem: ex.emblem || "columns",
-        thumbUrl: "",
-        wideUrl: extShowcaseImg(id),
-        pos: "50% 42%",
+        token: tok, kind: "ext", id: id,
         badge: et.badge,
         title: et.title, desc: et.note,
-        question: et.talk,
         caution: et.caution || "",
         primaryUrl: ex.url,
-        primaryLabel: en ? "Open Resource ↗" : "자료 열기 ↗"
+        primaryLabel: en ? "Open ↗" : "바로 보기 ↗",
+        copyUrl: ex.url
       };
     }
     if (kind === "bj") {
       var tb = Object.values(TOPIC_BRIDGE).find(function (x) { return x.bj && x.bj[0] === id; });
       var label = tb ? (en ? tb.bj[2] : tb.bj[1]) : id;
       return {
-        token: tok, kind: "bj",
-        emblem: "landscape",
-        thumbUrl: "",
-        wideUrl: bjShowcaseImg(id),
-        pos: "50% 48%",
-        badge: en ? "Scenes of Scripture" : "성경 속 그날의 풍경",
+        token: tok, kind: "bj", id: id,
+        badge: en ? "Scripture Passage" : "성경 본문",
         title: label,
-        desc: en ? "Walk through the setting and surrounding verses of this passage." : "질문과 맞닿은 본문을 그날의 배경과 앞뒤 흐름 속에서 따라 읽습니다.",
-        question: en ? "Reading this story from start to finish, which single line stays on your mind?" : "앞뒤 이야기를 쭉 이어 읽었을 때 제일 마음에 남거나 낯설었던 한 문장은 어디야?",
-        caution: en ? "Read a few verses before and after together rather than quoting one line as a quick verdict." : "한 구절만 떼어 결론처럼 건네기보다 앞뒤 이야기를 함께 읽을 때 대화가 자연스럽게 열립니다.",
+        desc: en ? "Read this passage alongside its surrounding context." : "질문과 맞닿은 성경 본문을 앞뒤 맥락과 함께 천천히 읽어 봅니다.",
         primaryUrl: bibleJourneyUrl(id),
-        primaryLabel: en ? "Open Scene Journey ↗" : "풍경 여정 열기 ↗",
+        primaryLabel: en ? "Passage Context ↗" : "본문 배경 보기 ↗",
         secondaryUrl: en ? webBibleUrl(id) : bskoreaBookUrl(id),
-        secondaryLabel: en ? "Read Text ↗" : "성서공회 본문 ↗"
+        secondaryLabel: en ? "Read Bible ↗" : "성서공회 본문 ↗",
+        copyUrl: bibleJourneyUrl(id)
       };
     }
-    if (kind === "res" && typeof RES !== "undefined" && RES[id] && RES[id].url) {
+    if (kind === "res" && typeof RES !== "undefined" && RES[id]) {
       var r = RES[id], meta = (typeof META !== "undefined" && META[id]) || {};
       var tr = en && window.QP_T ? window.QP_T : function (x) { return x; };
+      var titleStr = tr(r.title || "");
+      var byStr = tr(r.by || "");
       return {
-        token: tok, kind: "res",
-        emblem: "bible",
-        thumbUrl: "",
-        wideUrl: extShowcaseImg(id),
-        pos: "50% 45%",
-        badge: (en ? "Recommended · " : "추천 자료 · ") + tr(r.kind || ""),
-        title: r.title,
-        desc: r.note || "",
-        question: en ? "After looking through this, what part matched—or differed from—what you expected?" : "가볍게 둘러보니까 원래 생각했던 것과 비슷해, 아니면 다르게 느껴지는 부분이 있어?",
-        caution: meta.c || meta.v || r.by || "",
-        primaryUrl: r.url,
-        primaryLabel: en ? "Open Resource ↗" : "자료 열기 ↗"
+        token: tok, kind: "res", id: id,
+        badge: tr(r.kind || "") + (byStr ? " · " + byStr : ""),
+        title: titleStr,
+        desc: tr(r.note || ""),
+        caution: meta.c ? tr(meta.c) : "",
+        viewNote: meta.v ? tr(meta.v) : "",
+        primaryUrl: r.url || "",
+        primaryLabel: en ? "Open ↗" : "바로 보기 ↗",
+        copyUrl: r.url || "",
+        copyTextVal: !r.url ? (r.title + (r.by ? " (" + r.by + ")" : "")) : ""
       };
     }
     return null;
   }
 
-  /* 상태·대상별 따뜻한 인사말 프리셋 */
-  function openerPresets(stateId, aud, en) {
-    if (aud === "parent") {
-      return en ? [
-        "Thank you for sharing your concern. Here are a few gentle resources to look over together at home without any rush.",
-        "Many families walk through this exact question. Asking ‘Which scene caught your eye?’ keeps the conversation warm.",
-        "You don’t have to carry every answer alone at home—our church community walks alongside your family."
-      ] : [
-        "이야기 나눠 주셔서 감사합니다. 가정에서 편한 시간에 부담 없이 함께 펼쳐 보실 만한 그림과 자료를 골라 보았습니다.",
-        "이 시기에 자연스럽게 찾아오는 질문입니다. 정답 확인보다 ‘어느 장면이 제일 눈에 들어왔어?’ 하고 가볍게 물어봐 주세요.",
-        "가정에서 혼자 애쓰지 않으시도록 교회 공동체도 곁에서 함께 마음을 모으겠습니다."
-      ];
-    }
-    if (stateId === "shaken") {
-      return en ? [
-        "Thanks for bringing this up honestly. Feeling shaken is nothing to hide—take a look whenever you feel like it.",
-        "Many thoughtful people have wondered about the very same thing. Browse lightly and tell me what you think later.",
-        "No need to rush to a conclusion right now. Let’s talk again whenever you’re ready."
-      ] : [
-        "솔직하게 이야기해 줘서 고마워. 마음이 흔들리는 건 이상한 일이 아니니까 편할 때 가볍게 펼쳐 봐.",
-        "오래전부터 많은 사람들이 똑같이 고민했던 질문이야. 부담 갖지 말고 눈길 가는 카드만 둘러봐.",
-        "당장 결론 내리지 않아도 괜찮아. 보고 나서 든 생각 있으면 다음에 편하게 들려줘."
-      ];
-    }
-    if (stateId === "skeptical") {
-      return en ? [
-        "That was a sharp, honest question. Here are resources that don’t dodge the hard parts—curious what you’ll think.",
-        "Rather than brushing it off with an easy cliché, I wanted to share materials we can examine fairly.",
-        "It’s totally fine if you still see it differently after reading. Let’s talk about it next time."
-      ] : [
-        "지난번에 짚어 준 질문이 참 좋았어. 쉬운 말로 얼버무리지 않고 다룬 자료들이라 네 생각도 궁금해.",
-        "정답을 정해 놓고 보내는 게 아니라 같이 살펴보고 싶어서 골라 봤어.",
-        "읽고 나서 생각이 달라도 전혀 괜찮아. 어디가 고개 끄덕여지고 어디가 걸리는지 다음에 들려줘."
-      ];
-    }
-    if (stateId === "hurt") {
-      return en ? [
-        "Your heart matters way more than any explanation. Rest first, and only open this if you ever feel like a quiet picture.",
-        "Zero homework here—just a gentle story to keep you company whenever you want.",
-        "Whenever you feel like talking again, take all the time you need."
-      ] : [
-        "어떤 설명보다 네 마음이 먼저야. 지금은 푹 쉬고, 나중에 마음 편할 때 그림 한 장만 가볍게 열어 봐.",
-        "숙제도 대답도 필요 없는 카드야. 혼자가 아니라는 것만 기억해 줬으면 해서 보낸다.",
-        "이야기하고 싶어질 때 언제든 천천히 말해 줘."
-      ];
-    }
-    return en ? [
-      "Loved your question! Here are a few interesting pictures and stories connected to what you asked.",
-      "Not a quiz at all—just see if one detail surprises you, and let’s chat next time!",
-      "Good questions open great conversations. Take a look whenever you’re curious!"
-    ] : [
-      "물어봐 줘서 반가웠어! 네가 궁금해하던 이야기랑 이어지는 그림과 자료를 몇 개 골라 봤어.",
-      "숙제 아니니까 가볍게 넘겨 보고, 제일 신기했던 장면 하나만 다음에 알려 줘!",
-      "궁금한 거 생기면 언제든 또 편하게 물어봐."
-    ];
+  /* ---------- 8. 중복 제거 및 보편 유산 / 현대 자료 자동 분류 ---------- */
+  /* EXT와 RES 사이에 같은 기관을 가리키는 ID 매핑 (중복 원천 차단) */
+  var EXT_RES_ALIAS = {
+    "ext-bskorea": "web-bskorea",
+    "ext-bodyssey": "web-bodyssey",
+    "ext-fno": "org-faithorder",
+    "ext-mhdata": "org-mhdata",
+    "ext-kmooc": "web-kmooc",
+    "ext-cult": "org-cult"
+  };
+
+  /* 교단·가정별 신학 스펙트럼 차이가 있을 수 있어 하단 접힘 서랍으로 내릴 현대 도서·모임 판별 */
+  function isModernPerspectiveRes(resId) {
+    if (!resId) return false;
+    if (/^(book-|yt-|news-)/.test(resId)) return true;
+    var modernSet = {
+      "org-kacr": 1, "web-pressian-dialog": 1, "web-tgck": 1, "web-veritas": 1,
+      "fuller-doubt": 1, "bp-canaan": 1, "art-jesa": 1, "art-bridge": 1,
+      "media-hd": 1, "web-thetorah": 1, "web-riss": 1
+    };
+    return !!modernSet[resId];
   }
 
-  /* ---------- 8. '징검다리 자료함' 갤러리 그리드 & 플로팅 바 렌더링 ---------- */
-  var BOX_STATE = {};
-
-  function buildCandidateTokens(topicId, extraResIds) {
-    var b = TOPIC_BRIDGE[topicId] || TOPIC_BRIDGE.fade;
-    var out = [];
-    (b.cb || []).forEach(function (id) { if (CB[id]) out.push("cb:" + id); });
-    (b.vcs || []).forEach(function (id) { if (VCS[id]) out.push("vcs:" + id); });
-    (b.ext || []).forEach(function (id) { if (EXT[id]) out.push("ext:" + id); });
-    if (b.bj && b.bj[0]) out.push("bj:" + b.bj[0]);
-    (extraResIds || []).forEach(function (id) {
-      if (typeof RES !== "undefined" && RES[id] && RES[id].url && out.indexOf("res:" + id) < 0 && out.length < 8) out.push("res:" + id);
-    });
-    return out;
+  function normUrl(u) {
+    return String(u || "").trim().replace(/\/+$/, "").toLowerCase();
   }
 
-  function ensureBoxState(key, topicId, stateId, roleHint) {
-    if (!BOX_STATE[key] || BOX_STATE[key].topicId !== topicId) {
-      var aud = roleHint === "parent" ? "parent" : "kid";
-      var presets = openerPresets(stateId, aud, isEn());
-      BOX_STATE[key] = {
-        topicId: topicId,
-        stateId: stateId || "curious",
-        aud: aud,
-        picked: [],
-        openPack: false,
-        openThinkers: false,
-        msg: presets[0],
-        from: isEn() ? (aud === "parent" ? "Sunday School" : "") : (aud === "parent" ? "교회학교 드림" : ""),
-        copied: ""
-      };
-    } else if (stateId && BOX_STATE[key].stateId !== stateId) {
-      BOX_STATE[key].stateId = stateId;
-      BOX_STATE[key].msg = openerPresets(stateId, BOX_STATE[key].aud, isEn())[0];
-    }
-    return BOX_STATE[key];
-  }
-
-  function packShareUrl(code) {
-    try {
-      var u = new URL(location.href);
-      u.search = "";
-      u.hash = "";
-      u.searchParams.set("pack", code);
-      if (isEn()) u.searchParams.set("lang", "en");
-      if (new URLSearchParams(location.search).get("localSisters") === "1") u.searchParams.set("localSisters", "1");
-      return u.href;
-    } catch (e) {
-      return "./?pack=" + encodeURIComponent(code) + (isEn() ? "&lang=en" : "");
-    }
-  }
-
-  function galleryCardHtml(item, opts) {
+  /* 1) 그림 카드 렌더링 (매트지 원화 무절단 + 원클릭 링크 복사) */
+  function artPlateHtml(item, opts) {
     opts = opts || {};
     var en = !!opts.en;
-    var pickKey = opts.boxKey || "";
-    var picked = !!opts.picked;
     var showTip = opts.showTip !== false && !!item.caution;
-    var tipLabel = opts.tipLabel || (en ? "Teacher’s Note" : "선생님 참고 팁");
+    var tipLabel = opts.tipLabel || (en ? "Teacher’s Note" : "선생님 참고");
 
-    return '<article class="qpb-item' + (picked ? " picked" : "") + '">' +
-      '<div class="qpb-card-hd">' +
-        thumbHtml(item) +
-        '<div class="qpb-meta">' +
-          '<div class="qpb-top">' +
-            '<span class="qpb-badge">' + esc(item.badge) + '</span>' +
-            (pickKey
-              ? '<button type="button" class="qpb-pick" data-qpb-pick="' + esc(item.token) + '" data-qpb-key="' + esc(pickKey) + '" aria-pressed="' + (picked ? "true" : "false") + '">' +
-                  esc(picked ? (en ? "Added ✓" : "담김 ✓") : (en ? "+ Add" : "+ 담기")) +
-                '</button>'
-              : '') +
-          '</div>' +
-          '<div class="qpb-ttl">' + esc(item.title) + '</div>' +
-          '<div class="qpb-desc">' + esc(item.desc) + '</div>' +
+    return '<article class="qpb-plate">' +
+      plateMediaHtml(item) +
+      '<div class="qpb-plate-bd">' +
+        '<span class="qpb-kicker">' + esc(item.badge) + '</span>' +
+        '<h4 class="qpb-ttl">' + esc(item.title) + '</h4>' +
+        (item.desc ? '<p class="qpb-desc">' + esc(item.desc) + '</p>' : '') +
+        (item.question ? '<p class="qpb-open-q">“' + esc(item.question) + '”</p>' : '') +
+        (showTip
+          ? '<details class="qpb-tip"><summary>' + esc(tipLabel) + '</summary>' +
+              '<div class="qpb-tip-body">' + esc(item.caution) + '</div>' +
+            '</details>'
+          : '') +
+        '<div class="qpb-acts">' +
+          '<a class="qpb-btn primary" href="' + esc(item.primaryUrl) + '" target="_blank" rel="noopener">' + esc(item.primaryLabel) + '</a>' +
+          (item.secondaryUrl ? '<a class="qpb-btn sub" href="' + esc(item.secondaryUrl) + '" target="_blank" rel="noopener">' + esc(item.secondaryLabel) + '</a>' : '') +
+          (item.copyUrl ? '<button type="button" class="qpb-btn sub" data-copy-url="' + esc(item.copyUrl) + '">' + esc(en ? "Copy Link" : "링크 복사") + '</button>' : '') +
         '</div>' +
-      '</div>' +
-      (item.question
-        ? '<div class="qpb-q">' +
-            '<span class="qpb-ql">' + esc(en ? "💬 Question to Share" : "💬 함께 나눌 질문") + '</span>' +
-            '<span class="qpb-qt">“' + esc(item.question) + '”</span>' +
-          '</div>'
-        : '') +
-      (showTip
-        ? '<details class="qpb-tip"><summary>' + esc(tipLabel) + '</summary>' +
-            '<div class="qpb-tip-body">' + esc(item.caution) + '</div>' +
-          '</details>'
-        : '') +
-      '<div class="qpb-acts">' +
-        '<a class="qpb-btn" href="' + esc(item.primaryUrl) + '" target="_blank" rel="noopener">' + esc(item.primaryLabel) + '</a>' +
-        (item.secondaryUrl ? '<a class="qpb-btn sub" href="' + esc(item.secondaryUrl) + '" target="_blank" rel="noopener">' + esc(item.secondaryLabel) + '</a>' : '') +
       '</div>' +
     '</article>';
   }
 
+  /* 2) 자료 행 렌더링 (더 찾아볼 자료 & 현대 자료 서랍 공용) */
+  function archiveRowHtml(item, opts) {
+    opts = opts || {};
+    var en = !!opts.en;
+    var sameTab = !!opts.sameTab;
+    var targetAttr = sameTab ? '' : ' target="_blank" rel="noopener"';
+    var inlineCaution = !!opts.inlineCaution;
+    var showTip = !inlineCaution && opts.showTip !== false && !!item.caution;
+    var tipLabel = opts.tipLabel || (en ? "Note" : "참고 안내");
+
+    return '<div class="qpb-idx-row">' +
+      '<div class="qpb-idx-main">' +
+        '<div class="qpb-idx-top">' +
+          '<span class="qpb-kicker">' + esc(item.badge) + '</span>' +
+          (item.viewNote && inlineCaution ? '<span class="small muted">· ' + esc(item.viewNote) + '</span>' : '') +
+        '</div>' +
+        '<h4 class="qpb-ttl">' + esc(item.title) + '</h4>' +
+        (item.desc ? '<p class="qpb-desc">' + esc(item.desc) + '</p>' : '') +
+        (inlineCaution && item.caution ? '<p class="qpb-caution">' + esc((en ? "Note · " : "참고 · ") + item.caution) + '</p>' : '') +
+        (showTip
+          ? '<details class="qpb-tip"><summary>' + esc(tipLabel) + '</summary>' +
+              '<div class="qpb-tip-body">' + esc(item.caution) + '</div>' +
+            '</details>'
+          : '') +
+      '</div>' +
+      '<div class="qpb-acts">' +
+        (item.primaryUrl ? '<a class="qpb-btn primary" href="' + esc(item.primaryUrl) + '"' + targetAttr + '>' + esc(item.primaryLabel) + '</a>' : '') +
+        (item.secondaryUrl ? '<a class="qpb-btn sub" href="' + esc(item.secondaryUrl) + '" target="_blank" rel="noopener">' + esc(item.secondaryLabel) + '</a>' : '') +
+        (item.copyUrl ? '<button type="button" class="qpb-btn sub" data-copy-url="' + esc(item.copyUrl) + '">' + esc(en ? "Copy Link" : "링크 복사") + '</button>' : '') +
+        (item.copyTextVal ? '<button type="button" class="qpb-btn sub" data-copy-text="' + esc(item.copyTextVal) + '">' + esc(en ? "Copy Title" : "제목·저자 복사") + '</button>' : '') +
+      '</div>' +
+    '</div>';
+  }
+
+  /* 통합 '함께 볼 그림과 자료' 렌더링 (중복 0건, 2~3스크롤 밀도) */
   function steppingBoxHtml(opts) {
     injectStyles();
     opts = opts || {};
     var en = isEn();
     var topicId = opts.topicId && TOPIC_BRIDGE[opts.topicId] ? opts.topicId : guessTopicFromText(opts.customText || "");
-    var stateId = opts.stateId || "curious";
-    var boxKey = opts.key || ("box-" + topicId);
-    var tokens = buildCandidateTokens(topicId, opts.resIds || []);
-    if (!tokens.length) return "";
-    var st = ensureBoxState(boxKey, topicId, stateId, opts.role);
-    var presets = openerPresets(stateId, st.aud, en);
-    var count = st.picked.length;
-    var code = encodePack({ topic: topicId, aud: st.aud, msg: st.msg, from: st.from, items: st.picked });
-    var shareHref = code ? packShareUrl(code) : "";
+    var b = TOPIC_BRIDGE[topicId] || TOPIC_BRIDGE.fade;
+    var extraResIds = Array.isArray(opts.resIds) ? opts.resIds : [];
 
-    var cardsHtml = tokens.map(function (tok) {
-      var item = resolveToken(tok, en);
-      if (!item) return "";
-      return galleryCardHtml(item, {
-        en: en,
-        boxKey: boxKey,
-        picked: st.picked.indexOf(tok) >= 0,
-        showTip: true
+    var seenUrls = {};
+    var seenResIds = {};
+    function markItem(it) {
+      if (!it) return false;
+      var u = normUrl(it.primaryUrl);
+      if (u && seenUrls[u]) return false;
+      if (it.kind === "res" && seenResIds[it.id]) return false;
+      if (it.kind === "ext" && EXT_RES_ALIAS[it.id] && seenResIds[EXT_RES_ALIAS[it.id]]) return false;
+      if (u) seenUrls[u] = 1;
+      if (it.kind === "res") seenResIds[it.id] = 1;
+      if (it.kind === "ext" && EXT_RES_ALIAS[it.id]) seenResIds[EXT_RES_ALIAS[it.id]] = 1;
+      return true;
+    }
+
+    /* 1) 함께 펼쳐 볼 그림 (최대 2점으로 1행 압축) */
+    var artItems = [];
+    (b.cb || []).concat([]).forEach(function (id) {
+      if (artItems.length >= 2) return;
+      var it = resolveToken("cb:" + id, en);
+      if (it && markItem(it)) artItems.push(it);
+    });
+    if (artItems.length < 2) {
+      (b.vcs || []).forEach(function (id) {
+        if (artItems.length >= 2) return;
+        var it = resolveToken("vcs:" + id, en);
+        if (it && markItem(it)) artItems.push(it);
       });
-    }).join("");
+    }
 
-    var composerHtml = (count > 0 && st.openPack)
-      ? '<div class="qpb-pack" id="qpb-pack-' + esc(boxKey) + '">' +
-          '<div class="qpb-pack-top">' +
-            '<div class="qpb-head">' +
-              '<h3>' + esc(en ? "Create a Share Card (" + count + " selected)" : "나눔 카드 만들기 (담은 자료 " + count + "개)") + '</h3>' +
-              '<p class="qpb-sub">' + esc(en
-                ? "Student mode sends a clean postcard without teacher notes; Parent mode includes home conversation tips. Avoid typing real student names or phone numbers."
-                : "‘학생에게 건네기’는 교사용 팁을 모두 숨기고 그림·질문 엽서만 보여 주며, ‘학부모님께 공유하기’에만 가정 대화 가이드가 담깁니다. 실명·연락처는 적지 마세요.") + '</p>' +
-            '</div>' +
-            '<button type="button" class="qpb-btn sub" data-qpb-closepack="1" data-qpb-key="' + esc(boxKey) + '">' + esc(en ? "Fold" : "접기") + '</button>' +
+    /* 2) 더 찾아볼 자료 (보편 유산·성경 본문·공공기관 먼저) & 4) 현대 자료 접힘 서랍 분리 */
+    var commonItems = [];
+    var modernItems = [];
+
+    /* 위기 상담·보호 창구가 extraResIds에 있으면 최우선 배치 */
+    extraResIds.forEach(function (rid) {
+      if (!/^(org-109|org-1388|org-112|art-disclose|edu-gatekeeper|org-cult|org-ieum)$/.test(rid)) return;
+      var it = resolveToken("res:" + rid, en);
+      if (it && markItem(it)) commonItems.push(it);
+    });
+
+    /* 성경 본문 여정 + 성서공회 본문 */
+    if (b.bj && b.bj[0]) {
+      var bjIt = resolveToken("bj:" + b.bj[0], en);
+      if (bjIt && markItem(bjIt)) commonItems.push(bjIt);
+    }
+
+    /* 공공기관·학회·성서공회 */
+    (b.ext || []).forEach(function (eid) {
+      var it = resolveToken("ext:" + eid, en);
+      if (it && markItem(it)) commonItems.push(it);
+    });
+
+    /* extraResIds 분류: 보편 입문 영상(최대 1건)·성서공회 등은 위로, 현대 단행본·모임은 하단 접힘 서랍으로 */
+    var bpAdded = 0;
+    extraResIds.forEach(function (rid) {
+      if (seenResIds[rid]) return;
+      var it = resolveToken("res:" + rid, en);
+      if (!it) return;
+      if (isModernPerspectiveRes(rid)) {
+        if (markItem(it)) modernItems.push(it);
+      } else if (/^bp-/.test(rid)) {
+        if (bpAdded < 1 && commonItems.length < 4) {
+          if (markItem(it)) { commonItems.push(it); bpAdded++; }
+        } else {
+          if (markItem(it)) modernItems.push(it);
+        }
+      } else {
+        if (commonItems.length < 4) {
+          if (markItem(it)) commonItems.push(it);
+        } else {
+          if (markItem(it)) modernItems.push(it);
+        }
+      }
+    });
+
+    var artSectionHtml = artItems.length
+      ? '<div class="qpb-tier">' +
+          '<div class="qpb-tier-hd">' +
+            '<h3 class="qpb-tier-t">' + esc(en ? "Art to Look At Together" : "함께 펼쳐 볼 그림") + '</h3>' +
+            '<span class="qpb-tier-s">' + esc(en ? "Uncropped museum plates" : "원화 전체 보기") + '</span>' +
           '</div>' +
-          '<div class="qpb-presets" role="group" aria-label="' + esc(en ? "Recipient" : "받는 대상") + '">' +
-            '<button type="button" class="qpb-chip" data-qpb-aud="kid" data-qpb-key="' + esc(boxKey) + '" aria-pressed="' + (st.aud === "kid" ? "true" : "false") + '">' + esc(en ? "For Student / Youth" : "학생에게 건네기") + '</button>' +
-            '<button type="button" class="qpb-chip" data-qpb-aud="parent" data-qpb-key="' + esc(boxKey) + '" aria-pressed="' + (st.aud === "parent" ? "true" : "false") + '">' + esc(en ? "For Parents / Home" : "학부모님께 공유하기") + '</button>' +
+          '<div class="qpb-plates">' +
+            artItems.map(function (it) { return artPlateHtml(it, { en: en, showTip: true }); }).join("") +
           '</div>' +
-          '<div class="qpb-presets" role="group" aria-label="' + esc(en ? "Greeting presets" : "인사말 문구 고르기") + '">' +
-            presets.map(function (p, idx) {
-              return '<button type="button" class="qpb-chip" data-qpb-preset="' + idx + '" data-qpb-key="' + esc(boxKey) + '" aria-pressed="' + (st.msg === p ? "true" : "false") + '">' + esc((en ? "Greeting " : "인사말 ") + (idx + 1)) + '</button>';
-            }).join("") +
-          '</div>' +
-          '<div class="qpb-row2">' +
-            '<div class="field"><label class="small">' + esc(en ? "Opening greeting" : "짧은 인사말 (직접 고쳐 쓰실 수 있어요)") + '</label>' +
-              '<input type="text" maxlength="160" data-qpb-msg="' + esc(boxKey) + '" value="' + esc(st.msg) + '" placeholder="' + esc(en ? "A short, warm note…" : "부담 없이 건네는 짧은 인사말") + '">' +
-            '</div>' +
-            '<div class="field"><label class="small">' + esc(en ? "From (optional)" : "보내는 이 (선택)") + '</label>' +
-              '<input type="text" maxlength="30" data-qpb-from="' + esc(boxKey) + '" value="' + esc(st.from) + '" placeholder="' + esc(en ? "e.g., Youth Group" : "예: 고등부에서") + '">' +
-            '</div>' +
-          '</div>' +
-          '<div class="qpb-acts">' +
-            '<button type="button" class="qpb-btn solid" data-qpb-copy="url" data-qpb-key="' + esc(boxKey) + '">' + esc(en ? "Copy Share Link" : "나눔 카드 링크 복사") + '</button>' +
-            '<button type="button" class="qpb-btn" data-qpb-copy="msg" data-qpb-key="' + esc(boxKey) + '">' + esc(en ? "Copy Greeting + Link" : "인사말+링크 함께 복사") + '</button>' +
-            '<a class="qpb-btn sub" data-qpb-preview="' + esc(boxKey) + '" href="' + esc(shareHref) + '" target="_blank" rel="noopener">' + esc(en ? "Preview Card ↗" : "받는 화면 미리 보기 ↗") + '</a>' +
-          '</div>' +
-          (st.copied ? '<p class="small muted" data-qpb-status="' + esc(boxKey) + '" aria-live="polite">' + esc(st.copied) + '</p>' : '<p class="small muted" data-qpb-status="' + esc(boxKey) + '" aria-live="polite"></p>') +
         '</div>'
       : '';
 
-    var floatBarHtml = count > 0
-      ? '<div class="qpb-float" role="region" aria-label="' + esc(en ? "Selected resources bar" : "담은 자료 나눔 바") + '">' +
-          '<span class="qpb-float-cnt">' + esc(en ? "Selected " + count : "담은 자료 " + count + "개") + '</span>' +
-          '<button type="button" class="qpb-float-clear" data-qpb-clear="1" data-qpb-key="' + esc(boxKey) + '">' + esc(en ? "Clear" : "비우기") + '</button>' +
-          '<button type="button" class="qpb-float-cta" data-qpb-openpack="1" data-qpb-key="' + esc(boxKey) + '">' +
-            esc(st.openPack ? (en ? "Copy Link ↓" : "나눔 카드 작성 중 ↓") : (en ? "Create Share Card →" : "나눔 카드 만들기 →")) +
-          '</button>' +
+    var commonSectionHtml = commonItems.length
+      ? '<div class="qpb-tier">' +
+          '<div class="qpb-tier-hd">' +
+            '<h3 class="qpb-tier-t">' + esc(en ? "Further Reading & Passages" : "더 찾아볼 자료") + '</h3>' +
+          '</div>' +
+          '<div class="qpb-idx">' +
+            commonItems.map(function (it) { return archiveRowHtml(it, { en: en, showTip: true }); }).join("") +
+          '</div>' +
         '</div>'
       : '';
 
+    /* 3) 같은 질문을 고민한 사람들 (슬림 차콜 연결 행 → cardbook/study/*.html) */
     var thinkersHtml = (window.QPThinkers && window.QPThinkers.shouldShow(topicId, opts.langId))
       ? window.QPThinkers.drawerHtml({
-          boxKey: boxKey,
           topicId: topicId,
           langId: opts.langId || "",
-          picked: st.picked,
-          open: !!st.openThinkers,
           en: en
         })
       : "";
 
-    var inner = '<section class="qpb-box' + (count > 0 ? " has-float" : "") + '" data-no-tr data-qpb-box="' + esc(boxKey) + '">' +
-      '<div class="qpb-head">' +
-        '<span class="qpb-eyebrow">' + esc(en ? "STEPPING-STONE GALLERY" : "징검다리 자료함") + '</span>' +
-        '<h2>' + esc(en ? "Art & Resources to Keep the Conversation Open" : "대화를 이어 주는 그림과 자료") + '</h2>' +
-        '<p class="qpb-sub">' + esc(en
-          ? "Pick 1–5 cards with ‘+ Add’ that fit your church community. Added resources can be handed straight to a student or family with a single link."
-          : "교회의 방향과 상대의 마음에 맞는 카드를 ‘+ 담기’로 골라 보세요. 골라 담은 자료는 링크 하나로 학생이나 가정에 바로 건넬 수 있습니다.") + '</p>' +
-      '</div>' +
-      (st.copied && !st.openPack ? '<p class="small muted" aria-live="polite">' + esc(st.copied) + '</p>' : '') +
-      '<div class="qpb-grid">' + cardsHtml + '</div>' +
+    /* 4) 교단과 가정 배경을 살피며 더 찾아볼 현대 자료 (하단 접힘 서랍) */
+    var modernDrawerHtml = modernItems.length
+      ? '<details class="qpb-modern">' +
+          '<summary>' +
+            esc(en
+              ? "Modern Books & Groups — Check Church & Family Context First (" + modernItems.length + ")"
+              : "교단과 가정 배경을 살피며 더 찾아볼 현대 자료 (" + modernItems.length + "건)") +
+          '</summary>' +
+          '<div class="qpb-modern-bd">' +
+            '<p class="qpb-modern-note">' +
+              esc(en
+                ? "Modern books, lectures, and groups below reflect particular theological perspectives. Preview them yourself and consult your pastor before handing them directly to a student."
+                : "교회와 가정마다 신학적 강조점이 다를 수 있는 현대 단행본·강연·모임입니다. 학생에게 바로 건네기보다 선생님이 먼저 살펴보시고 담당 교역자와 상의해 활용하세요.") +
+            '</p>' +
+            '<div class="qpb-idx">' +
+              modernItems.map(function (it) { return archiveRowHtml(it, { en: en, inlineCaution: true }); }).join("") +
+            '</div>' +
+          '</div>' +
+        '</details>'
+      : '';
+
+    if (!artSectionHtml && !commonSectionHtml && !thinkersHtml && !modernDrawerHtml) return "";
+
+    var headingTag = opts.headingLevel === 3 ? "h3" : "h2";
+    var boxTitle = opts.title || (en ? "Art & Resources to Explore Together" : "함께 볼 그림과 자료");
+
+    var inner = '<section class="qpb-box" data-no-tr>' +
+      (opts.hideBoxTitle ? '' : '<div class="qpb-box-hd"><' + headingTag + '>' + esc(boxTitle) + '</' + headingTag + '></div>') +
+      artSectionHtml +
+      commonSectionHtml +
       thinkersHtml +
-      composerHtml +
-      floatBarHtml +
+      modernDrawerHtml +
     '</section>';
 
     if (opts.collapsedHurt) {
       return '<details class="card" data-no-tr><summary>' +
-        esc(en ? "For a Later Visit · Quiet Art & Stepping-Stone Cards" : "마음이 조금 가라앉은 뒤 · 다음 만남에 건넬 그림과 자료") +
+        esc(en ? "For a Later Visit · Art & Further Reading" : "마음이 조금 가라앉은 뒤 · 다음 만남에 함께 볼 그림과 자료") +
         '</summary><div>' + inner + '</div></details>';
     }
     return inner;
   }
 
-  /* 자료함 이벤트 위임 및 이미지 오프라인 폴백 */
+  /* 원클릭 링크 복사 & 이미지 오프라인 폴백 이벤트 */
+  function copyStr(val, btn, copiedLabel) {
+    var orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    function markDone() {
+      btn.classList.add("copied");
+      btn.textContent = copiedLabel;
+      clearTimeout(btn.__cpTimer);
+      btn.__cpTimer = setTimeout(function () {
+        btn.classList.remove("copied");
+        btn.textContent = orig;
+      }, 1800);
+    }
+    try {
+      navigator.clipboard.writeText(val).then(markDone, function () {
+        window.prompt(isEn() ? "Copy link:" : "아래 내용을 복사하세요:", val);
+      });
+    } catch (err) {
+      window.prompt(isEn() ? "Copy link:" : "아래 내용을 복사하세요:", val);
+    }
+  }
+
   function bindPracticeEvents() {
     if (window.__qpbBound) return;
     window.__qpbBound = true;
 
-    /* 오프라인·미배포 환경에서 썸네일이 열리지 않으면 로컬 명화 폴백 시도 후 세이지·골드 SVG 엠블럼 노출 */
     document.addEventListener("error", function (e) {
       var t = e.target;
       if (t && t.classList && t.classList.contains("qpb-img")) {
@@ -1204,183 +1117,44 @@
           t.src = fb;
           return;
         }
-        t.style.display = "none";
+        t.style.opacity = "0";
       }
     }, true);
-
-    /* 지성사 서랍('<details>') 열림 상태 유지 */
-    document.addEventListener("toggle", function (e) {
-      var d = e.target;
-      if (d && d.dataset && d.dataset.qpbThinkers) {
-        var k = d.dataset.qpbThinkers;
-        if (BOX_STATE[k]) BOX_STATE[k].openThinkers = !!d.open;
-      }
-    }, true);
-
-    function refreshPackControls(box, key) {
-      var st = BOX_STATE[key];
-      if (!box || !st) return;
-      var code = encodePack({ topic: st.topicId, aud: st.aud, msg: st.msg, from: st.from, items: st.picked });
-      var href = code ? packShareUrl(code) : "";
-      var prev = box.querySelector("[data-qpb-preview]");
-      if (prev && href) prev.setAttribute("href", href);
-    }
-
-    document.addEventListener("input", function (e) {
-      var el = e.target;
-      if (!el || !el.dataset) return;
-      if (el.dataset.qpbMsg) {
-        var k = el.dataset.qpbMsg;
-        if (BOX_STATE[k]) { BOX_STATE[k].msg = el.value.slice(0, 160); BOX_STATE[k].copied = ""; refreshPackControls(el.closest("[data-qpb-box]"), k); }
-      } else if (el.dataset.qpbFrom) {
-        var k2 = el.dataset.qpbFrom;
-        if (BOX_STATE[k2]) { BOX_STATE[k2].from = el.value.slice(0, 30); BOX_STATE[k2].copied = ""; refreshPackControls(el.closest("[data-qpb-box]"), k2); }
-      }
-    });
 
     document.addEventListener("click", function (e) {
-      var btn = e.target.closest("[data-qpb-pick],[data-qpb-openpack],[data-qpb-closepack],[data-qpb-clear],[data-qpb-aud],[data-qpb-preset],[data-qpb-copy]");
+      var btn = e.target.closest("[data-copy-url],[data-copy-text],[data-copy-scene]");
       if (!btn) return;
-      var key = btn.dataset.qpbKey, st = BOX_STATE[key];
-      if (!st) return;
       var en = isEn();
-
-      if (btn.dataset.qpbPick) {
-        var tok = btn.dataset.qpbPick, idx = st.picked.indexOf(tok);
-        if (idx >= 0) {
-          st.picked.splice(idx, 1);
-          if (!st.picked.length) st.openPack = false;
-          st.copied = "";
-        } else {
-          if (st.picked.length >= 5) {
-            st.copied = en ? "Up to 5 cards can be added so the postcard stays light." : "받는 분이 한눈에 볼 수 있도록 최대 5개까지 담을 수 있습니다.";
-          } else {
-            st.picked.push(tok);
-            st.copied = "";
-          }
-        }
-        if (typeof window.render === "function") window.render();
-        if (window.QPThinkers && window.QPThinkers.syncModalPicked) window.QPThinkers.syncModalPicked();
-        return;
-      }
-
-      if (btn.dataset.qpbClear) {
-        st.picked = [];
-        st.openPack = false;
-        st.copied = "";
-        if (typeof window.render === "function") window.render();
-        if (window.QPThinkers && window.QPThinkers.syncModalPicked) window.QPThinkers.syncModalPicked();
-        return;
-      }
-
-      if (btn.dataset.qpbOpenpack) {
-        st.openPack = true;
-        if (typeof window.render === "function") window.render();
-        setTimeout(function () {
-          var packEl = document.getElementById("qpb-pack-" + key);
-          if (packEl && packEl.scrollIntoView) packEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }, 30);
-        return;
-      }
-
-      if (btn.dataset.qpbClosepack) {
-        st.openPack = false;
-        if (typeof window.render === "function") window.render();
-        return;
-      }
-
-      if (btn.dataset.qpbAud) {
-        st.aud = btn.dataset.qpbAud === "parent" ? "parent" : "kid";
-        st.msg = openerPresets(st.stateId, st.aud, en)[0];
-        st.from = en ? (st.aud === "parent" ? "Sunday School" : "") : (st.aud === "parent" ? "교회학교 드림" : "");
-        st.copied = "";
-        if (typeof window.render === "function") window.render();
-        return;
-      }
-
-      if (btn.dataset.qpbPreset != null) {
-        var ps = openerPresets(st.stateId, st.aud, en);
-        var p = ps[+btn.dataset.qpbPreset];
-        if (p) st.msg = p;
-        st.copied = "";
-        if (typeof window.render === "function") window.render();
-        return;
-      }
-
-      if (btn.dataset.qpbCopy) {
-        var code = encodePack({ topic: st.topicId, aud: st.aud, msg: st.msg, from: st.from, items: st.picked });
-        if (!code) return;
-        var url = packShareUrl(code);
-        var text = btn.dataset.qpbCopy === "msg"
-          ? [st.msg, url].filter(Boolean).join("\n\n")
-          : url;
-        var statusEl = document.querySelector('[data-qpb-status="' + key + '"]');
-        var doneMsg = en
-          ? "Copied! Paste it into a chat or text message."
-          : "복사했습니다. 메신저나 문자에 그대로 붙여 건네 보세요.";
+      if (btn.hasAttribute("data-copy-scene")) {
+        var scId = btn.getAttribute("data-copy-scene");
+        var shareUrl = location.href;
         try {
-          navigator.clipboard.writeText(text).then(function () {
-            st.copied = doneMsg;
-            if (statusEl) statusEl.textContent = doneMsg;
-          }, function () {
-            window.prompt(en ? "Copy this link:" : "아래 주소를 복사해 보내 주세요:", text);
-          });
-        } catch (err) {
-          window.prompt(en ? "Copy this link:" : "아래 주소를 복사해 보내 주세요:", text);
-        }
+          var u = new URL(location.href);
+          if (scId && !u.searchParams.get("scene") && !u.searchParams.get("view")) {
+            u.searchParams.set("scene", scId);
+          }
+          shareUrl = u.href;
+        } catch (err) {}
+        copyStr(shareUrl, btn, en ? "Link copied ✓" : "링크 복사됨 ✓");
+        return;
+      }
+      if (btn.dataset.copyUrl) {
+        copyStr(btn.dataset.copyUrl, btn, en ? "Copied ✓" : "복사됨 ✓");
+        return;
+      }
+      if (btn.dataset.copyText) {
+        copyStr(btn.dataset.copyText, btn, en ? "Copied ✓" : "복사됨 ✓");
       }
     });
   }
 
-  /* ---------- 9. 대상별 분리 '전시 초대장' 뷰 ('?pack=...') ----------
-     - 어두운 별밤/절기 빛 입자 커버 헤더 + 선생님의 손편지 말풍선 카드
-     - 16:9 와이드 아트 쇼케이스 카드 (어두운 그라데이션 오버레이 위에 제목 노출)
-     - 지성사 카드가 담긴 경우 5컷 '밤의 서재 극장' 인터랙티브 스테이지 인라인 재생
-  */
-  function showcaseCardHtml(item, opts) {
-    opts = opts || {};
-    var en = !!opts.en;
-    var showTip = !!opts.showTip && !!item.caution;
-    var tipLabel = opts.tipLabel || (en ? "Home Conversation Note" : "가정 대화 참고");
-    var imgSrc = item.wideUrl || item.thumbUrl || "";
-    var fbAttr = (item.fallbackUrl && item.fallbackUrl !== imgSrc) ? ' data-fallback="' + esc(item.fallbackUrl) + '"' : "";
-    var pos = item.widePos || item.pos || "50% 42%";
-
-    return '<article class="qpb-showcase">' +
-      '<a class="qpb-sc-media" href="' + esc(item.primaryUrl) + '" target="_blank" rel="noopener">' +
-        WIDE_BACKDROP_SVG +
-        (imgSrc ? '<img class="qpb-img" decoding="async" src="' + esc(imgSrc) + '"' + fbAttr + ' alt="" style="object-position:' + esc(pos) + '">' : '') +
-        '<span class="qpb-sc-scrim" aria-hidden="true"></span>' +
-        '<span class="qpb-sc-badge">' + esc(item.badge) + '</span>' +
-        '<span class="qpb-sc-over">' +
-          '<span class="qpb-sc-ttl">' + esc(item.title) + '</span>' +
-          (item.desc ? '<span class="qpb-sc-desc">' + esc(item.desc) + '</span>' : '') +
-        '</span>' +
-      '</a>' +
-      '<div class="qpb-sc-body">' +
-        (item.question
-          ? '<div class="qpb-sc-q">' +
-              '<span class="qpb-sc-ql">💬</span>“' + esc(item.question) + '”' +
-            '</div>'
-          : '') +
-        (showTip
-          ? '<details class="qpb-tip"><summary>' + esc(tipLabel) + '</summary>' +
-              '<div class="qpb-tip-body">' + esc(item.caution) + '</div>' +
-            '</details>'
-          : '') +
-        '<div class="qpb-acts">' +
-          '<a class="qpb-btn" href="' + esc(item.primaryUrl) + '" target="_blank" rel="noopener">' + esc(item.primaryLabel) + '</a>' +
-          (item.secondaryUrl ? '<a class="qpb-btn sub" href="' + esc(item.secondaryUrl) + '" target="_blank" rel="noopener">' + esc(item.secondaryLabel) + '</a>' : '') +
-        '</div>' +
-      '</div>' +
-    '</article>';
-  }
-
+  /* ---------- 9. 구 '?pack=...' 공유 링크 읽기 전용 호환 뷰 ---------- */
   function renderPackView(packData, mountEl, onExitToHome) {
     injectStyles();
     var en = isEn();
     var isParent = packData.aud === "parent";
-    var regularItems = [];
+    var artItems = [];
+    var archiveItems = [];
     var thinkerCards = [];
 
     packData.items.forEach(function (tok) {
@@ -1389,181 +1163,113 @@
         if (thHtml) thinkerCards.push(thHtml);
       } else {
         var resolved = resolveToken(tok, en);
-        if (resolved) regularItems.push(resolved);
+        if (!resolved) return;
+        if (resolved.kind === "cb" || resolved.kind === "vcs") artItems.push(resolved);
+        else archiveItems.push(resolved);
       }
     });
 
-    var gridCls = "qpb-showcase-list" +
-      (regularItems.length >= 2 ? " multi" : "") +
-      (regularItems.length >= 3 && regularItems.length % 2 === 1 ? " odd" : "");
-
-    var cardsHtml = regularItems.map(function (item) {
-      return showcaseCardHtml(item, {
-        en: en,
-        showTip: isParent,
-        tipLabel: en ? "Home Conversation Note" : "가정 대화 참고"
-      });
-    }).join("");
-
-    var thinkersBlock = thinkerCards.length
-      ? '<section class="qpb-inv-sec">' +
-          (regularItems.length
-            ? '<p class="qpb-inv-sec-k">' + esc(en ? "🕯️ NIGHT STUDY REEL · TAP THROUGH AT YOUR PACE" : "🕯️ 밤의 서재 극장 · 탭해서 한 장면씩 넘겨 보세요") + '</p>'
-            : '') +
-          '<div class="stack">' + thinkerCards.join("") + '</div>' +
+    var noteHtml = (packData.msg || packData.from)
+      ? '<section class="qpb-post-note">' +
+          (packData.msg ? '<p style="margin:0;font-family:var(--font-head,serif)">' + esc(packData.msg) + '”</p>' : '') +
+          (packData.from ? '<p class="small muted" style="margin:8px 0 0;text-align:right">— ' + esc(packData.from) + '</p>' : '') +
         '</section>'
       : '';
 
-    var motesHtml = [
-      [12, 22, 5, 0], [28, 68, 4, 1.4], [46, 28, 6, 2.6], [64, 74, 4.5, 0.8],
-      [78, 24, 5.5, 3.2], [88, 62, 4, 1.9], [20, 48, 3.5, 4.1], [56, 52, 3.5, 2.1]
-    ].map(function (m) {
-      return '<span class="qpb-mote" style="left:' + m[0] + '%;top:' + m[1] + '%;width:' + m[2] + 'px;height:' + m[2] + 'px;animation-delay:' + m[3] + 's"></span>';
-    }).join("");
-
-    var hasLetter = !!(packData.msg || packData.from);
-    var letterHtml = hasLetter
-      ? '<div class="qpb-letter">' +
-          '<div class="qpb-letter-mark">' + esc(isParent ? (en ? "✉ A Warm Note for Home" : "✉ 가정에 전하는 인사") : (en ? "✉ A Handwritten Note for You" : "✉ 건네는 손편지")) + '</div>' +
-          (packData.msg ? '<p class="qpb-letter-txt">“' + esc(packData.msg) + '”</p>' : '') +
-          (packData.from ? '<p class="qpb-letter-from">— ' + esc(packData.from) + '</p>' : '') +
-        '</div>'
+    var artBlock = artItems.length
+      ? '<section class="qpb-tier">' +
+          '<div class="qpb-tier-hd"><h2 class="qpb-tier-t">' + esc(en ? "Art to Look At Together" : "함께 펼쳐 볼 그림") + '</h2></div>' +
+          '<div class="qpb-plates">' +
+            artItems.map(function (it) { return artPlateHtml(it, { en: en, showTip: isParent }); }).join("") +
+          '</div>' +
+        '</section>'
       : '';
 
-    var parentGuideHtml = isParent
-      ? '<section class="notice small" style="line-height:1.65">' +
-          '<b>' + esc(en ? "Home Conversation Guide" : "가정에서 대화 나누실 때") + '</b><br>' +
-          esc(en
-            ? "You don’t need to explain every theological detail at once. Open one picture or story together, ask the question beneath it, and listen comfortably to your child’s thoughts."
-            : "가정에서 모든 신학적 설명을 다 해 주시지 않아도 괜찮습니다. 그림이나 이야기 하나를 함께 펼쳐 보신 뒤 아래에 적힌 질문으로 아이의 생각만 편안히 들어 주세요.") +
+    var thinkersBlock = thinkerCards.length
+      ? '<section class="qpb-tier">' +
+          '<div class="qpb-tier-hd"><h2 class="qpb-tier-t">' + esc(en ? "People Who Wrestled with the Same Question" : "같은 질문을 고민한 사람들") + '</h2></div>' +
+          '<div class="stack-sm">' + thinkerCards.join("") + '</div>' +
+        '</section>'
+      : '';
+
+    var archiveBlock = archiveItems.length
+      ? '<section class="qpb-tier">' +
+          '<div class="qpb-tier-hd"><h2 class="qpb-tier-t">' + esc(en ? "Further Reading & Passages" : "더 찾아볼 자료") + '</h2></div>' +
+          '<div class="qpb-idx">' +
+            archiveItems.map(function (it) { return archiveRowHtml(it, { en: en, showTip: isParent }); }).join("") +
+          '</div>' +
         '</section>'
       : '';
 
     mountEl.innerHTML =
-      '<div class="qpb-inv" data-no-tr>' +
-        '<div class="qpb-inv-top">' +
-          '<header class="qpb-inv-hero' + (hasLetter ? '' : ' has-no-letter') + '">' +
-            '<div class="qpb-inv-bg" aria-hidden="true"></div>' +
-            '<div class="qpb-motes" aria-hidden="true">' + motesHtml + '</div>' +
-            '<div class="qpb-inv-inner">' +
-              '<span class="qpb-inv-kicker">' + esc(isParent ? (en ? "✦ EXHIBITION FOR HOME CONVERSATION" : "✦ 가정으로 보내는 작은 전시 초대장") : (en ? "✦ ART & STORY INVITATION" : "✦ 밤에 여는 그림과 이야기 초대장")) + '</span>' +
-              '<h1 class="qpb-inv-title">' + esc(isParent ? (en ? "Pictures & Stories to Unfold Together at Home" : "가정에서 함께 펼쳐 볼 그림과 이야기") : (en ? "A Quiet Gallery Picked Just for Your Question" : "천천히 걸으며 펼쳐 보는 작은 그림 전시")) + '</h1>' +
-              '<p class="qpb-inv-sub">' + esc(isParent
-                ? (en ? "Browse whichever artwork catches your eye first and chat without hurry." : "눈길 가는 작품부터 가볍게 열어 보시고 부담 없이 대화를 시작해 보세요.")
-                : (en ? "Zero homework and zero right-or-wrong grading—just tap whichever scene draws your eye." : "숙제도 정답 맞히기도 없습니다. 시선이 머무는 장면 하나만 편하게 눌러 보세요.")) + '</p>' +
-            '</div>' +
-          '</header>' +
-          letterHtml +
-        '</div>' +
-        (cardsHtml ? '<div class="' + gridCls + '">' + cardsHtml + '</div>' : '') +
+      '<div class="qpb-post" data-no-tr>' +
+        '<header class="qpb-post-hd">' +
+          '<h1>' + esc(en ? "Shared Art & Resources" : "함께 볼 그림과 자료") + '</h1>' +
+          '<p class="muted small">' + esc(en ? "Open whichever artwork or passage catches your eye." : "눈길이 머무는 그림이나 본문부터 편하게 열어 보세요.") + '</p>' +
+        '</header>' +
+        noteHtml +
+        artBlock +
         thinkersBlock +
-        parentGuideHtml +
-        '<div class="btn-row"><button class="btn ghost" type="button" id="qpbExitPack">' + esc(en ? "Explore Art & Question Notes" : "그림과 질문 노트 둘러보기") + '</button></div>' +
+        archiveBlock +
+        '<div class="btn-row"><button class="btn ghost" type="button" id="qpbExitPack">' + esc(en ? "Browse Art & Question Notes" : "그림과 질문 노트 전체 보기") + '</button></div>' +
       '</div>';
 
     var exitBtn = document.getElementById("qpbExitPack");
     if (exitBtn && typeof onExitToHome === "function") exitBtn.onclick = onExitToHome;
   }
 
-  /* ---------- 10. 절기와 그림(feel.html) & 6개 절기 코스용 자매 사이트 갤러리 카드 ---------- */
+  /* ---------- 10. 절기와 그림(feel.html) & 6개 절기 코스용 연동 블록 ---------- */
   function sisterCardsBlockHtml(spec, en, headingKo, headingEn) {
     if (!spec) return "";
     injectStyles();
-    var rows = [];
+    var artPlates = [];
+    var idxRows = [];
 
-    (spec.cb || []).forEach(function (id) {
+    (spec.cb || []).slice(0, 2).forEach(function (id) {
       var item = resolveToken("cb:" + id, en);
-      if (!item) return;
-      rows.push(
-        '<div class="qpb-scard">' +
-          '<div class="qpb-scard-hd">' +
-            thumbHtml(item) +
-            '<div class="qpb-meta">' +
-              '<span class="st">' + esc(item.badge) + '</span>' +
-              '<span class="sn">' + esc(item.title) + '</span>' +
-              '<span class="sd">' + esc(item.desc) + '</span>' +
-            '</div>' +
-          '</div>' +
-          '<div class="qpb-sbtns">' +
-            '<a class="qpb-sbtn" href="' + esc(item.primaryUrl) + '" target="_blank" rel="noopener">' + esc(item.primaryLabel) + '</a>' +
-            '<a class="qpb-sbtn sub" href="' + esc(item.secondaryUrl) + '" target="_blank" rel="noopener">' + esc(item.secondaryLabel) + '</a>' +
-          '</div>' +
-        '</div>'
-      );
+      if (item) artPlates.push(artPlateHtml(item, { en: en, showTip: false }));
     });
 
-    (spec.vcs || []).forEach(function (id) {
-      var item = resolveToken("vcs:" + id, en);
-      if (!item) return;
-      rows.push(
-        '<div class="qpb-scard">' +
-          '<div class="qpb-scard-hd">' +
-            thumbHtml(item) +
-            '<div class="qpb-meta">' +
-              '<span class="st">' + esc(item.badge) + '</span>' +
-              '<span class="sn">' + esc(item.title) + '</span>' +
-              '<span class="sd">' + esc(item.desc) + '</span>' +
-            '</div>' +
-          '</div>' +
-          '<div class="qpb-sbtns">' +
-            '<a class="qpb-sbtn" href="' + esc(item.primaryUrl) + '" target="_blank" rel="noopener">' + esc(item.primaryLabel) + '</a>' +
-          '</div>' +
-        '</div>'
-      );
-    });
+    if (artPlates.length < 2) {
+      (spec.vcs || []).forEach(function (id) {
+        if (artPlates.length >= 2) return;
+        var item = resolveToken("vcs:" + id, en);
+        if (item) artPlates.push(artPlateHtml(item, { en: en, showTip: false }));
+      });
+    }
 
     if (spec.bj && spec.bj[0]) {
-      var code = spec.bj[0], ref = en ? spec.bj[2] : spec.bj[1];
-      var bjThumb = thumbHtml({ emblem: "landscape" });
-      rows.push(
-        '<div class="qpb-scard">' +
-          '<div class="qpb-scard-hd">' +
-            bjThumb +
-            '<div class="qpb-meta">' +
-              '<span class="st">' + esc(en ? "Scenes of Scripture" : "성경 속 그날의 풍경") + '</span>' +
-              '<span class="sn">' + esc(ref) + '</span>' +
-              '<span class="sd">' + esc(en ? "Follow the passage through its landscape and surrounding chapters." : "그림과 맞닿은 성경 본문을 그날의 풍경과 맥락 속에서 따라 읽습니다.") + '</span>' +
-            '</div>' +
-          '</div>' +
-          '<div class="qpb-sbtns">' +
-            '<a class="qpb-sbtn" href="' + esc(bibleJourneyUrl(code)) + '" target="_blank" rel="noopener">' + esc(en ? "Open Scene Journey ↗" : "풍경 여정 열기 ↗") + '</a>' +
-            '<a class="qpb-sbtn sub" href="' + esc(en ? webBibleUrl(code) : bskoreaBookUrl(code)) + '" target="_blank" rel="noopener">' + esc(en ? "Read Text ↗" : "성서공회 본문 ↗") + '</a>' +
-          '</div>' +
-        '</div>'
-      );
+      var bjItem = resolveToken("bj:" + spec.bj[0], en);
+      if (bjItem) {
+        if (spec.bj[1] && !en) bjItem.title = spec.bj[1];
+        if (spec.bj[2] && en) bjItem.title = spec.bj[2];
+        idxRows.push(archiveRowHtml(bjItem, { en: en, showTip: false }));
+      }
     }
 
     if (spec.prac) {
       var pHref = practiceLink({ scene: spec.prac.scene, q: spec.prac.scene ? "" : (en ? spec.prac.qEn : spec.prac.qKo) }, en);
       var qLabel = en ? spec.prac.qEn : spec.prac.qKo;
-      var prThumb = thumbHtml({ emblem: "dialogue" });
-      rows.push(
-        '<div class="qpb-scard">' +
-          '<div class="qpb-scard-hd">' +
-            prThumb +
-            '<div class="qpb-meta">' +
-              '<span class="st">' + esc(en ? "Questions & Dialogue" : "질문과 대화") + '</span>' +
-              '<span class="sn">' + esc("“" + qLabel + "”") + '</span>' +
-              '<span class="sd">' + esc(en ? "Explore gentle ways to keep this question open." : "이 질문에서 대화를 자연스럽게 이어 가는 길잡이를 살펴봅니다.") + '</span>' +
-            '</div>' +
-          '</div>' +
-          '<div class="qpb-sbtns">' +
-            '<a class="qpb-sbtn" href="' + esc(pHref) + '">' + esc(en ? "Open in Questions & Dialogue ›" : "질문과 대화에서 보기 ›") + '</a>' +
-          '</div>' +
-        '</div>'
-      );
+      idxRows.push(archiveRowHtml({
+        badge: en ? "Questions & Dialogue" : "질문과 대화",
+        title: "“" + qLabel + "”",
+        desc: en ? "Explore gentle ways to keep this question open." : "이 질문에서 대화를 자연스럽게 이어 가는 길잡이를 살펴봅니다.",
+        primaryUrl: pHref,
+        primaryLabel: en ? "Open in Questions & Dialogue ›" : "질문과 대화에서 보기 ›"
+      }, { en: en, showTip: false, sameTab: true }));
     }
 
-    if (!rows.length) return "";
+    if (!artPlates.length && !idxRows.length) return "";
     return '<section class="qpb-sister" data-no-tr>' +
-      '<h3>' + esc(en ? (headingEn || "Explore Related Art & Scripture") : (headingKo || "함께 펼쳐 보기 · 그림·카드·성경 풍경")) + '</h3>' +
-      '<div class="qpb-sgrid">' + rows.join("") + '</div>' +
+      '<h3>' + esc(en ? (headingEn || "Related Art & Passages") : (headingKo || "함께 펼쳐 볼 그림과 본문")) + '</h3>' +
+      (artPlates.length ? '<div class="qpb-plates">' + artPlates.join("") + '</div>' : '') +
+      (idxRows.length ? '<div class="qpb-idx">' + idxRows.join("") + '</div>' : '') +
     '</section>';
   }
 
   function feelLinksHtml(kind, id, en) {
     var spec = FEEL_BRIDGE[kind + ":" + id];
-    return sisterCardsBlockHtml(spec, !!en, "함께 펼쳐 보기 · 카드북 · 성경 미술 · 그날의 풍경", "Explore Further · Cardbook · Art · Scenes of Scripture");
+    return sisterCardsBlockHtml(spec, !!en, "함께 펼쳐 볼 그림과 본문", "Related Art & Passages");
   }
 
   /* ---------- 11. 6개 절기 코스 페이지 자동 보강 (글자 크기 + 한영 동기화 + 28장면 연결 카드) ---------- */
@@ -1628,7 +1334,7 @@
         var txtCol = card.querySelector(".txt");
         if (!txtCol) return;
         var moreSec = txtCol.querySelector(".more") || txtCol.querySelector("details.src");
-        var html = sisterCardsBlockHtml(spec, en, "함께 펼쳐 보기 · 카드북 · 성경 미술 · 그날의 풍경", "Explore Related Art · Cardbook · Scenes of Scripture");
+        var html = sisterCardsBlockHtml(spec, en, "함께 펼쳐 볼 그림과 본문", "Related Art & Passages");
         if (!html) return;
         if (moreSec) moreSec.insertAdjacentHTML("beforebegin", html);
         else txtCol.insertAdjacentHTML("beforeend", html);
@@ -1654,9 +1360,6 @@
     encodePack: encodePack,
     decodePack: decodePack,
     renderPackView: renderPackView,
-    guessTopicFromText: guessTopicFromText,
-    _peekPicked: function (boxKey, tok) {
-      return !!(BOX_STATE[boxKey] && BOX_STATE[boxKey].picked.indexOf(tok) >= 0);
-    }
+    guessTopicFromText: guessTopicFromText
   };
 })();
