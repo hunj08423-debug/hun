@@ -37,6 +37,7 @@
 
 ## 장면 사진 (Unsplash. 무료로 쓸 수 있고 출처 표기 의무는 없음. 분위기를 보여 주는 예시이며 우리 교회 행사 사진이 아님)
 2026년 11월 14일 Unsplash에서 고른 사진. iStock·Unsplash+ 같은 유료 사진은 쓰지 않음.
+- 11월 30일 다시 확인해 보니 이 목록에 유료 사진 8장이 섞여 있었고, 4장은 출처를 찾지 못함. 12장 모두 페이지에서 내림(아래 '11월 30일 내린 사진'). 출처를 찾은 무료 사진 12장은 아래 '11월 30일 출처를 찾은 사진'에 적음
 - christingle-1.jpg, christingle-2.jpg — 오렌지 촛불 예배 (크리스팅글, 촛불 든 아이들)
 - wreath-1.jpg, wreath-2.jpg, wreath-3.jpg — 대림절 화환 (성냥으로 켜는 초, 빨간 초, 식탁 위 네 개의 초)
 - nativity-1.jpg, nativity-2.jpg — 살아 있는 구유 (성가족 조각, 짚 지붕 구유). nativity-3.jpg(구유를 들여다보는 아이)는 11월 30일 AI로 만든 그림으로 바꿈(맨 아래 목록)
@@ -437,6 +438,32 @@ Unsplash (무료로 쓸 수 있고 출처 표기 의무는 없음. 찍은 사람
 
 ## 11월 30일 내린 사진
 - nativity-3.jpg — 구유를 들여다보는 아이 — 확인해 보니 Unsplash+(유료) 사진(Roberta Sant'Anna, https://unsplash.com/photos/Au5QEpT6MwU)이라 '살아 있는 구유' 장면에서 내림. 같은 날 아래 AI 그림으로 바꿈
+- 아래 12장은 11월 14일 목록에서 온 사진. TinEye로 원본을 찾고 Unsplash 사진 페이지 제목('Unsplash+의 사진')으로 유료인지 확인함. 그림끼리 견주어 같은 사진임도 확인함. 페이지에서는 내렸지만 파일은 아직 img 폴더에 남아 있음. AI 그림으로 같은 이름에 덮어쓰거나, 쓰지 않는 파일은 지워야 함
+- lentbox-1.jpg — 동전을 세는 아이 — Unsplash+(유료) https://unsplash.com/photos/94ujaSlEd5c
+- lentbox-2.jpg — 저금통 앞의 가족 — 유료 사진 판매처에서만 나오고 Unsplash에는 없음(유료 스톡)
+- eggs-7.jpg — 바구니를 든 아이 — Unsplash+(유료, Yunus Tuğ) https://unsplash.com/photos/hwqjzYF_Ngk
+- sukkot-1.jpg — 모닥불 둘레의 사람들 — Unsplash+(유료) https://unsplash.com/photos/xhWMlXJBAdQ
+- tongues-3.jpg — 세계 지도 색칠 — Unsplash+(유료) https://unsplash.com/photos/NWIXUYT6NUY (같은 사진 I0s4cZ3bLio)
+- pretzel-1.jpg — 여러 프레첼 — Unsplash+(유료, Slashio Photography) https://unsplash.com/photos/Cv8NOnI7mfw
+- honey-2.jpg — 꿀 과자 — Unsplash+(유료) https://unsplash.com/photos/U9_L2i2H04A
+- animals-3.jpg — 마당에 둘러앉은 모임 — Unsplash+(유료) https://unsplash.com/photos/d8YlRJ7Ogso
+- eggs-4.jpg(화환 걸린 나무 문), creation-2.jpg(단풍가지를 든 사람들), creation-3.jpg(가을 나무와 하늘), star-3.jpg(나무 꼭대기 별) — TinEye와 Bing 이미지 검색 모두에서 원본을 찾지 못함. 같은 날 고른 사진에 유료가 섞여 있어 믿기 어려워 내림
+- 내리면서 문장이 끊기지 않도록 eggs-6(달걀 숨기기)과 pretzel-4(작은 프레첼) 자막을 고침
+
+## 11월 30일 출처를 찾은 사진 (Unsplash 무료)
+11월 14일 목록에서 출처가 비어 있던 사진. TinEye로 원본을 찾고, 페이지 제목이 'Unsplash의 무료 사진'인지와 그림이 같은지 확인함. 찍은 사람은 Unsplash에 적힌 이름(@아이디). 대부분 가로나 세로가 600px인 작은 판이라, 원본을 받으면 1600px로 바꿀 수 있음
+- wreath-2.jpg — Nataliya Melnychuk (@natinati) — https://unsplash.com/photos/KvxNr9wz_Nc
+- handwash-1.jpg — Nathan Dumlao (@nate_dumlao) — https://unsplash.com/photos/sECD-Edp6wM
+- illum-4.jpg — camera obscura (@cameraobscura2000) — https://unsplash.com/photos/rvVhr2LngP4
+- nicholas-3.jpg — Earl Wilcox (@earl_plannerzone) — https://unsplash.com/photos/XMZopxzy4vI
+- palm-4.jpg — Kamil Szumotalski (@kamilszumotalski) — https://unsplash.com/photos/Szn8Ka37TW8 (자막의 버들강아지가 아니라 초록 잎 가지라 바꿀 예정)
+- treasure-2.jpg — Jainath Ponnala (@jainath) — https://unsplash.com/photos/RJ9aOkag6lI
+- treasure-3.jpg — James Coleman (@jhc) — https://unsplash.com/photos/SfRV6Sq02gA
+- treasure-5.jpg — David Weber (@davidernstweber) — https://unsplash.com/photos/VUI9L2dPBwA
+- manger-1.jpg — Quilia (@heyquilia) — https://unsplash.com/photos/LmcPCp92KFo
+- manger-2.jpg — Tadeusz Zachwieja (@haiku_ted) — https://unsplash.com/photos/2duOI-T-fNg
+- manger-3.jpg — Carnet de Voyage d'Alex (@alexisribeyrecarnetdevoyage) — https://unsplash.com/photos/p5BQ55hFnrA
+- creation-4.jpg — Edgar Cavazos (@edgar_cape) — https://unsplash.com/photos/_5B7hiT3cD8
 
 ## AI로 만든 그림 (Google Flow)
 실제 사람이나 장소를 찍은 사진이 아님. 페이지의 사진 출처 줄에 'AI로 만든 그림(Google Flow)'이라고 밝힘.
