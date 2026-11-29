@@ -115,7 +115,7 @@
     "kor-hulbert": "img/yanghwajin-1.jpg", "km-bskorea": "img/treasure-1.jpg", "kl-seoseopyeong": "img/yangnim-1.jpg",
     "kch-cheongna": "img/cheongna-1.jpg", "kch-geumsan": "img/geumsan-1.jpg", "kor-kwon": "img/kwon-1.jpg",
     "ms-macau": "img/macau-1.jpg", "hw-palm": "img/palm-1.jpg", "sh-pretzel": "img/pretzel-2.jpg",
-    "eg-redeggs": "img/eggs-1.jpg", "ev-candle": "img/alleluia-1.jpg", "read-martin": "img/lentbox-3.jpg"
+    "eg-redeggs": "img/eggs-1.jpg", "ev-candle": "img/sunrise-3.jpg", "read-martin": "img/lentbox-3.jpg"
   };
 
   function plateMediaHtml(item) {
