@@ -453,17 +453,17 @@ Unsplash (무료로 쓸 수 있고 출처 표기 의무는 없음. 찍은 사람
 
 ## 11월 30일 출처를 찾은 사진 (Unsplash 무료)
 11월 14일 목록에서 출처가 비어 있던 사진. TinEye로 원본을 찾고, 페이지 제목이 'Unsplash의 무료 사진'인지와 그림이 같은지 확인함. 찍은 사람은 Unsplash에 적힌 이름(@아이디). 대부분 가로나 세로가 600px인 작은 판이라, 원본을 받으면 1600px로 바꿀 수 있음
-- wreath-2.jpg — Nataliya Melnychuk (@natinati) — https://unsplash.com/photos/KvxNr9wz_Nc
-- handwash-1.jpg — Nathan Dumlao (@nate_dumlao) — https://unsplash.com/photos/sECD-Edp6wM
+- wreath-2.jpg — Nataliya Melnychuk (@natinati) — https://unsplash.com/photos/KvxNr9wz_Nc (11월 30일 원본으로 바꿈: 큰 그림 긴 쪽 1600px, 목록용 -s.jpg 640px)
+- handwash-1.jpg — Nathan Dumlao (@nate_dumlao) — https://unsplash.com/photos/sECD-Edp6wM (11월 30일 원본으로 바꿈: 큰 그림 긴 쪽 1600px, 목록용 -s.jpg 640px)
 - illum-4.jpg — camera obscura (@cameraobscura2000) — https://unsplash.com/photos/rvVhr2LngP4 — 11월 30일 AI 그림으로 바꿔 지금은 쓰지 않음
-- nicholas-3.jpg — Earl Wilcox (@earl_plannerzone) — https://unsplash.com/photos/XMZopxzy4vI
+- nicholas-3.jpg — Earl Wilcox (@earl_plannerzone) — https://unsplash.com/photos/XMZopxzy4vI (11월 30일 원본으로 바꿈: 큰 그림 긴 쪽 1600px, 목록용 -s.jpg 640px)
 - palm-4.jpg — Kamil Szumotalski (@kamilszumotalski) — https://unsplash.com/photos/Szn8Ka37TW8 (자막의 버들강아지가 아니라 초록 잎 가지여서 11월 30일 AI 그림으로 바꿈)
 - treasure-2.jpg — Jainath Ponnala (@jainath) — https://unsplash.com/photos/RJ9aOkag6lI — 11월 30일 AI 그림으로 바꿔 지금은 쓰지 않음
 - treasure-3.jpg — James Coleman (@jhc) — https://unsplash.com/photos/SfRV6Sq02gA — 11월 30일 AI 그림으로 바꿔 지금은 쓰지 않음
 - treasure-5.jpg — David Weber (@davidernstweber) — https://unsplash.com/photos/VUI9L2dPBwA — 11월 30일 AI 그림으로 바꿔 지금은 쓰지 않음
-- manger-1.jpg — Quilia (@heyquilia) — https://unsplash.com/photos/LmcPCp92KFo
-- manger-2.jpg — Tadeusz Zachwieja (@haiku_ted) — https://unsplash.com/photos/2duOI-T-fNg
-- manger-3.jpg — Carnet de Voyage d'Alex (@alexisribeyrecarnetdevoyage) — https://unsplash.com/photos/p5BQ55hFnrA
+- manger-1.jpg — Quilia (@heyquilia) — https://unsplash.com/photos/LmcPCp92KFo (11월 30일 원본으로 바꿈: 큰 그림 가로 1600px, 목록용 -s.jpg 640px)
+- manger-2.jpg — Tadeusz Zachwieja (@haiku_ted) — https://unsplash.com/photos/2duOI-T-fNg (11월 30일 원본으로 바꿈: 큰 그림 가로 1600px, 목록용 -s.jpg 640px)
+- manger-3.jpg — Carnet de Voyage d'Alex (@alexisribeyrecarnetdevoyage) — https://unsplash.com/photos/p5BQ55hFnrA (11월 30일 원본으로 바꿈: 큰 그림 가로 1600px, 목록용 -s.jpg 640px)
 - creation-4.jpg — Edgar Cavazos (@edgar_cape) — https://unsplash.com/photos/_5B7hiT3cD8 — 11월 30일 AI 그림으로 바꿔 지금은 쓰지 않음
 
 ## AI로 만든 그림 (Google Flow)
