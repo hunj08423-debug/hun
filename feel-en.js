@@ -875,7 +875,7 @@ Object.assign(FEEL_EN.captions, {
 });
 Object.assign(FEEL_EN.captions, {
   "eggs-5": "Eggs dyed red, as in the Orthodox Church. Tap them together and share the Easter greeting.",
-  "eggs-6": "Hide eggs all through the grass,",
+  "eggs-6": "Hide eggs all through the grass, and children with baskets set out to find them.",
   "eggs-7": "and children with baskets set out to find them.",
   "handwash-2": "Water runs between the fingers. Everyone grows quiet while washing each other's hands.",
   "tongues-1": "Spin the globe and choose which language to read 'God loves you' in.",
@@ -1076,7 +1076,7 @@ Object.assign(FEEL_EN.captions, {
   "creation-5": "Crunch, crunch. The sound of leaves underfoot makes us laugh.",
   "creation-6": "Get down low, and you can see the color and pattern of every leaf.",
   "creation-7": "Armfuls of leaves tossed into the sky! We feel God's autumn with our whole bodies.",
-  "pretzel-4": "Even little pretzel snacks have the same shape. Each time you pick one up, think of arms folded in prayer.",
+  "pretzel-4": "Look at the middle. Can you see arms folded across the chest? Each time you pick one up, think of arms folded in prayer.",
   "pretzel-5": "Freshly baked pretzels piled high on a plate.",
   "pretzel-6": "A bakery case full of pretzels. They were a favorite bread during Lent.",
   "palm-5": "Waving branches high, we shout: Hosanna!",
