@@ -39,7 +39,7 @@
 2026년 11월 14일 Unsplash에서 고른 사진. iStock·Unsplash+ 같은 유료 사진은 쓰지 않음.
 - christingle-1.jpg, christingle-2.jpg — 오렌지 촛불 예배 (크리스팅글, 촛불 든 아이들)
 - wreath-1.jpg, wreath-2.jpg, wreath-3.jpg — 대림절 화환 (성냥으로 켜는 초, 빨간 초, 식탁 위 네 개의 초)
-- nativity-1.jpg, nativity-2.jpg, nativity-3.jpg — 살아 있는 구유 (성가족 조각, 짚 지붕 구유, 구유를 들여다보는 아이)
+- nativity-1.jpg, nativity-2.jpg — 살아 있는 구유 (성가족 조각, 짚 지붕 구유). nativity-3.jpg(구유를 들여다보는 아이)는 11월 30일 내림(맨 아래 목록)
 - carol-1.jpg ~ carol-3.jpg — 새벽송 (거리 캐럴, 촛불 들고 부르는 캐럴, 화환 걸린 현관문). carol-4.jpg는 christingle-2.jpg와 같은 사진이라 지움(11월 14일).
 - sunrise-1.jpg, sunrise-2.jpg, sunrise-3.jpg — 부활절 해돋이 예배 (바닷가 새벽, 떠오르는 해, 빛 앞의 십자가)
 - eggs-1.jpg ~ eggs-7.jpg — 부활절 달걀 (튤립과 달걀, 무늬 달걀, 플라스틱 달걀, 봄 화환 걸린 나무 문, 빨간 달걀, 풀숲의 달걀, 바구니 든 아이)
@@ -434,3 +434,6 @@ Unsplash (무료로 쓸 수 있고 출처 표기 의무는 없음. 찍은 사람
 
 ### AI 가상 복원 (ptvr*.jpg)
 - ptvr*.jpg — 위 흑백 사진에 AI 컬러화 모델 DDColor(알리바바 연구진, ICCV 2023)로 색을 입힌 것. 허깅페이스의 gudada/DDColor 앱을 씀. 같은 번호의 ptera*.jpg는 이 결과를 흑백으로 바꾼 판(밝기만 남김)이라 두 사진이 꼭 겹쳐요. 타브가 모자이크(ptera4)는 색을 짐작해 입히지 않았어요
+
+## 11월 30일 내린 사진
+- nativity-3.jpg — 구유를 들여다보는 아이 — 확인해 보니 Unsplash+(유료) 사진(Roberta Sant'Anna, https://unsplash.com/photos/Au5QEpT6MwU)이라 '살아 있는 구유' 장면에서 내림. 같은 자리에는 AI로 만든 그림(Google Flow)을 넣을 예정
