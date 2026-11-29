@@ -49,7 +49,7 @@ h1,h2,h3{font-family:var(--serif);margin:0;line-height:1.2;letter-spacing:-.02em
 .top a.back:hover{text-decoration:underline}
 .top a.back:focus-visible{outline:3px solid var(--flame);outline-offset:2px;border-radius:4px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.lang{flex:none;min-height:36px;padding:6px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.42);background:transparent;color:#FBF9F5;font:700 14px/1.2 var(--sans);cursor:pointer}
+.lang{flex:none;min-height:48px;padding:6px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.42);background:transparent;color:#FBF9F5;font:700 14px/1.2 var(--sans);cursor:pointer}
 .lang:hover{background:rgba(255,255,255,.12)}
 .lang:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
 .draft{margin-top:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 14px;font-size:14px;color:#F3EEE6}
@@ -103,11 +103,11 @@ h1,h2,h3{font-family:var(--serif);margin:0;line-height:1.2;letter-spacing:-.02em
 .go:hover{border-color:var(--earth)}
 .go:focus-visible{outline:3px solid var(--earth);outline-offset:2px}
 .old{margin:0;font-size:13px;color:var(--muted)}
-.orig{font-size:13px;color:var(--muted);white-space:nowrap}
+.orig{font-size:13px;color:var(--muted);white-space:normal;overflow-wrap:anywhere}
 /* 가상 복원 보기 */
 .phw{position:relative}
 .ph[data-color] .phw{cursor:pointer}
-.tint{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 13px 6px 10px;border:0;border-radius:999px;background:rgba(16,14,12,.80);color:#FBF9F5;font:700 13px/1.2 var(--sans);cursor:pointer}
+.tint{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:7px;min-height:48px;padding:6px 13px 6px 10px;border:0;border-radius:999px;background:rgba(16,14,12,.80);color:#FBF9F5;font:700 13px/1.2 var(--sans);cursor:pointer}
 .tint::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:conic-gradient(#E9B44C,#D2553F,#5B8C5A,#4A78B5,#E9B44C)}
 .tint[aria-pressed=true]::before{background:linear-gradient(90deg,#FBF9F5 50%,#333 50%);box-shadow:0 0 0 1px rgba(255,255,255,.6)}
 .tint:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
@@ -116,7 +116,7 @@ h1,h2,h3{font-family:var(--serif);margin:0;line-height:1.2;letter-spacing:-.02em
 .ph.is-color .phw::after{content:"AI 가상 복원";position:absolute;right:10px;top:10px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.9);color:#1C1A17;font:700 12px/1.3 var(--sans)}
 .L[lang=en] .ph.is-color .phw::after{content:"AI colorized"}
 .sw-pic{position:relative;width:100%;height:100%}
-.sw-pic .tint{left:50%;transform:translateX(-50%);bottom:12px;font-size:14px;min-height:40px}
+.sw-pic .tint{left:50%;transform:translateX(-50%);bottom:12px;font-size:14px;min-height:48px}
 /* 아이에게 보여 주기 */
 .showbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:12px 16px;border:0;border-radius:14px;background:var(--deep);color:#F3EEE6;font:700 16px/1.45 var(--sans);text-align:left;cursor:pointer}
 .showbtn b{display:flex;align-items:center;gap:9px}
@@ -130,7 +130,7 @@ dialog.show{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;pa
 dialog.show::backdrop{background:#000}
 .sw{height:100%;display:flex;flex-direction:column;gap:12px;padding:12px max(14px,3vw) max(14px,env(safe-area-inset-bottom))}
 .sw-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:#BDB4A8}
-.sw-x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:transparent;color:#F3EEE6;font-size:24px;line-height:1;cursor:pointer}
+.sw-x{flex:none;min-width:48px;min-height:48px;width:48px;height:auto;aspect-ratio:1/1;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:transparent;color:#F3EEE6;font-size:24px;line-height:1;cursor:pointer}
 .sw-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
 .sw-stage img{width:100%;height:100%;object-fit:contain}
 .sw-dark{width:100%;height:100%;border-radius:14px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 46%,rgba(233,180,76,.30),rgba(233,180,76,0) 34%),#07060A}
@@ -159,7 +159,7 @@ dialog.show::backdrop{background:#000}
 .more li{font-size:15px}
 .more .note{color:var(--muted);font-size:13.5px}
 details.src{border-top:1px dashed var(--line);padding-top:12px;font-size:13.5px;color:var(--muted)}
-details.src summary{cursor:pointer;font-weight:700;color:var(--ink2);min-height:32px}
+details.src summary{cursor:pointer;font-weight:700;color:var(--ink2);min-height:48px;display:inline-flex;align-items:center}
 details.src ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
 .foot{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--muted)}
 .foot p{margin:0 0 6px}
@@ -1083,5 +1083,6 @@ const langOf=el=>{const b=el&&el.closest(".L");return b&&b.lang==="en"?"en":"ko"
 </script>
 <script src="site-config.js"></script>
 <script src="qp-bridge.js"></script>
+<script src="a4-motion-video-guard.js" defer></script>
 </body>
 </html>

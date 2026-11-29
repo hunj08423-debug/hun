@@ -90,7 +90,7 @@ button:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visi
 .top-tools { display: flex; align-items: center; gap: 0.4rem; flex-shrink: 0; }
 .top .brand { text-align: left; }
 @media (max-width: 420px) { .top .brand { font-size: 0.98rem; } }
-.lang-btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 2.6rem; min-height: 0; line-height: 1; white-space: nowrap; text-decoration: none; font-size: 0.85rem; padding: 0 0.7rem; }
+.lang-btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 48px; height: auto; line-height: 1.2; white-space: nowrap; text-decoration: none; font-size: 0.85rem; padding: 0 0.7rem; }
 @media print { .lang-btn { display: none !important; } }
 .back { align-self: flex-start; background: none; border: none; color: var(--accent); font-weight: 700; padding: 0.4rem 0; min-height: 2.6rem; }
 .rooms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--line); border-radius: 14px; }
@@ -208,12 +208,12 @@ select { min-height: 3rem; }
 @media (max-width: 560px) { .steps3 { grid-template-columns: 1fr; } }
 details.card { display: block; }
 details.card > div { margin-top: 0.8rem; }
-details.card summary { cursor: pointer; font-weight: 700; min-height: 2rem; }
+details.card summary { cursor: pointer; font-weight: 700; min-height: 48px; display: flex; align-items: center; }
 .copybox { white-space: pre-wrap; font-size: 0.92rem; background: var(--bg); border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.8rem; }
 .res .badges { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.1rem 0; }
 .res .badges .tag { margin-right: 0; }
 details.guide { margin-top: 0.4rem; border: 1px solid var(--line); border-radius: 0.7rem; background: var(--surface); }
-details.guide > summary { cursor: pointer; font-weight: 700; font-size: 0.93rem; min-height: 2.6rem; padding: 0.55rem 0.85rem; color: var(--accent); }
+details.guide > summary { cursor: pointer; font-weight: 700; font-size: 0.93rem; min-height: 48px; display: flex; align-items: center; padding: 0.55rem 0.85rem; color: var(--accent); }
 details.guide > div { padding: 0 0.85rem 0.85rem; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.93rem; }
 details.guide ol, details.guide ul { margin: 0; padding-left: 1.25rem; }
 details.guide li + li { margin-top: 0.2rem; }
@@ -258,7 +258,7 @@ const SITE = window.QP_SITE || {};
 function onClaude() { return !!(window.claude && window.claude.use); }
 function aiOffText() {
   if (onClaude() || !Object.keys(SITE).length) return "AI 기능은 Claude에 로그인한 상태에서 이 페이지를 열면 쓸 수 있습니다. 로그인하지 않아도 'AI 없이' 표시가 있는 기능은 모두 그대로 쓸 수 있습니다.";
-  return `이 주소에서는 AI 기능을 쓸 수 없습니다.${SITE.claudeUrl ? ` AI로 연습하려면 <a href="${esc(SITE.claudeUrl)}" target="_blank" rel="noopener">Claude 판</a>에서 여세요(Claude 로그인 필요).` : ""} 'AI 없이' 표시가 있는 기능은 여기서 모두 그대로 쓸 수 있습니다.`;
+  return `이 주소에서는 AI 기능을 쓸 수 없습니다.${SITE.claudeUrl ? ` AI로 연습하려면 <a href="${esc(SITE.claudeUrl)}" target="_blank" rel="noopener noreferrer">Claude 판</a>에서 여세요(Claude 로그인 필요).` : ""} 'AI 없이' 표시가 있는 기능은 여기서 모두 그대로 쓸 수 있습니다.`;
 }
 /* 독립 주소에서 site-config.js에 aiEndpoint(AI 중계 서버 주소)가 있으면 그 서버를 거쳐 AI를 씁니다.
    API 키는 중계 서버에만 있고 이 페이지에는 없습니다. */
@@ -309,7 +309,7 @@ function contactKind(c) { return /^https?:\/\/\S+$/i.test(c) ? "url" : /^[A-Za-z
 function contactHtml(c) {
   const k = contactKind(c);
   if (k === "mail") return `<a href="mailto:${esc(c)}">${esc(c)}</a>`;
-  if (k === "url") return `<a href="${esc(c)}" target="_blank" rel="noopener">${esc(c)}</a>`;
+  if (k === "url") return `<a href="${esc(c)}" target="_blank" rel="noopener noreferrer">${esc(c)}</a>`;
   return esc(c);
 }
 function opLine() { return [SITE.operator ? `운영: ${esc(SITE.operator)}` : "", contactOf() ? `문의: ${contactHtml(contactOf())}` : ""].filter(Boolean).join(" · "); }
@@ -383,7 +383,7 @@ function guideBox(id) {
 function resCard(id, full) {
   const r = RES[id]; if (!r) return "";
   const m = META[id] || {};
-  const title = r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>` : esc(r.title);
+  const title = r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a>` : esc(r.title);
   const mine = full ? S.list.items.find(x => x.id === id) : null;
   const noUrlHelper = !r.url && /책/.test(r.kind || "")
     ? `<span class="act"><button class="mini" type="button" data-bcopy="${esc(id)}">제목·저자 복사</button><span class="small muted" data-bmsg aria-live="polite"></span></span>`
@@ -1553,7 +1553,7 @@ function viewHeart() {
   <div class="stack-lg">
     <button class="back" type="button" id="hBack">${fromScene || fromLib ? "← 돌아가기" : "← 처음으로"}</button>
     <div class="stack-sm"><h1>선생님의 마음과 교회의 자리</h1><p class="muted">아이의 말이 답답하거나 서운하게 들릴 때, 교회의 가르침과 다르게 들릴 때 기억할 것들입니다. 선생님도, 교역자도, 부모님도 아이가 교회를 떠나기를 바라지 않습니다.</p></div>
-    <div class="promise"><b>아이가 그 질문을 선생님께 했다는 것 자체가 신뢰의 표시입니다.</b><br>교회 다니는 고등학생의 70% 이상이 신앙에 심각한 의심을 겪었지만, 누구에게든 털어놓은 학생은 절반도 되지 않았습니다. 연구진의 결론은 "신앙에 해로운 것은 의심이 아니라 침묵"이었습니다. <a class="small" href="${DOUBT_SRC}" target="_blank" rel="noopener">출처: 풀러 청소년 연구소 연구 (영어 기사)</a></div>
+    <div class="promise"><b>아이가 그 질문을 선생님께 했다는 것 자체가 신뢰의 표시입니다.</b><br>교회 다니는 고등학생의 70% 이상이 신앙에 심각한 의심을 겪었지만, 누구에게든 털어놓은 학생은 절반도 되지 않았습니다. 연구진의 결론은 "신앙에 해로운 것은 의심이 아니라 침묵"이었습니다. <a class="small" href="${DOUBT_SRC}" target="_blank" rel="noopener noreferrer">출처: 풀러 청소년 연구소 연구 (영어 기사)</a></div>
     <section class="card">
       <h2>서운함이 올라올 때</h2>
       <p>아이의 말이 이상하게 들리거나, 그동안 가르친 것이 무너지는 것 같아 배신감이 들 때도 있습니다. 자연스러운 마음입니다. 반박하듯 묻는 아이도 아직 대화할 마음이 있어서 묻는 것입니다.</p>
@@ -1624,7 +1624,7 @@ function viewCourse() {
       <div class="stack-sm"><p class="label">함께 붙드는 것</p><p class="quote warm">${esc(c.hold)}</p></div>
       ${c.prep.length ? `<div class="stack-sm"><p class="label">진행자 준비 · 장면으로 미리 보기</p><div class="chips">${c.prep.map(id => `<button class="fchip" type="button" data-scene="${id}">${esc(scenById(id).name)} · ${esc(scenById(id).topic)}</button>`).join("")}</div></div>` : ""}
     </section>`).join("")}
-    <div class="notice small">진행자 준비, 마음 상태 살피기, 테이블 진행 요령, 위험 신호 대응, 부모님 안내문, 효과 확인까지 담은 진행 안내서 전체는 <a href="${GUIDE_URL}" target="_blank" rel="noopener">별도 문서</a>로 볼 수 있습니다. 문서가 열리지 않으면 이 체험판을 보내 준 분께 요청해 주세요.<div class="chips" style="margin-top:0.5rem"><span class="small muted" style="align-self:center">문서가 열리지 않을 때 바로 보기:</span><button class="fchip" type="button" data-cgo="state">마음 상태 살피기</button><button class="fchip" type="button" data-cgo="heart">선생님의 마음과 교회의 자리</button><button class="fchip" type="button" data-cgo="library">자료 길잡이</button></div></div>
+    <div class="notice small">진행자 준비, 마음 상태 살피기, 테이블 진행 요령, 위험 신호 대응, 부모님 안내문, 효과 확인까지 담은 진행 안내서 전체는 <a href="${GUIDE_URL}" target="_blank" rel="noopener noreferrer">별도 문서</a>로 볼 수 있습니다. 문서가 열리지 않으면 이 체험판을 보내 준 분께 요청해 주세요.<div class="chips" style="margin-top:0.5rem"><span class="small muted" style="align-self:center">문서가 열리지 않을 때 바로 보기:</span><button class="fchip" type="button" data-cgo="state">마음 상태 살피기</button><button class="fchip" type="button" data-cgo="heart">선생님의 마음과 교회의 자리</button><button class="fchip" type="button" data-cgo="library">자료 길잡이</button></div></div>
   </div>`;
   document.getElementById("toHome").onclick = () => go("home");
   app.querySelectorAll("[data-scene]").forEach(b => b.onclick = () => startScene(b.dataset.scene));
@@ -1764,7 +1764,7 @@ function libMine(L) {
       <div class="field"><label for="lName">목록 이름</label><input type="text" id="lName" maxlength="40" value="${esc(M.name)}"></div>
       <div>${M.items.map((x, i) => {
         const r = RES[x.id];
-        const title = r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>` : esc(r.title);
+        const title = r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a>` : esc(r.title);
         return `<div class="mine-item"><span class="ttl"><b>${title}</b></span><span class="small muted">${esc(r.kind)} · ${esc((META[x.id] || {}).v || r.by)}</span>
           <div class="mine-row">
             <select data-st="${i}" aria-label="${esc(r.title)} 상태">${Object.entries(LIST_ST).map(([k, v]) => `<option value="${k}" ${x.st === k ? "selected" : ""}>${v}</option>`).join("")}</select>
@@ -1938,5 +1938,6 @@ function bootFromQuery() {
 }
 if (!bootFromQuery()) render();
 </script>
+<script src="a4-motion-video-guard.js" defer></script>
 </body>
 </html>

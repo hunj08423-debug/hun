@@ -175,14 +175,14 @@
       '<img class="qpt-ava" decoding="async" src="' + esc(t.thumb) + '" alt="' + esc(tx.name) + '" style="object-position:' + esc(t.pos || "50% 22%") + '">' +
       '<div class="qpt-main">' +
         '<div class="qpt-top">' +
-          '<a class="qpt-nm" href="' + esc(u.base) + '" target="_blank" rel="noopener">' + esc(tx.name) + '</a>' +
+          '<a class="qpt-nm" href="' + esc(u.base) + '" target="_blank" rel="noopener noreferrer">' + esc(tx.name) + '</a>' +
           '<span class="qpt-era">' + esc(tx.era) + '</span>' +
         '</div>' +
         '<p class="qpt-desc">' + esc(tx.desc) + '</p>' +
       '</div>' +
       '<div class="qpt-acts">' +
-        '<a class="qpt-btn primary" href="' + esc(u.kid) + '" target="_blank" rel="noopener">' + esc(en ? "Easy Read ↗" : "쉽게 읽기 ↗") + '</a>' +
-        '<a class="qpt-btn" href="' + esc(u.full) + '" target="_blank" rel="noopener">' + esc(en ? "Fullscreen ↗" : "전체 화면 ↗") + '</a>' +
+        '<a class="qpt-btn primary" href="' + esc(u.kid) + '" target="_blank" rel="noopener noreferrer">' + esc(en ? "Easy Read ↗" : "쉽게 읽기 ↗") + '</a>' +
+        '<a class="qpt-btn" href="' + esc(u.full) + '" target="_blank" rel="noopener noreferrer">' + esc(en ? "Fullscreen ↗" : "전체 화면 ↗") + '</a>' +
         '<button type="button" class="qpt-btn" data-copy-url="' + esc(u.base) + '">' + esc(en ? "Copy Link" : "링크 복사") + '</button>' +
       '</div>' +
     '</div>';
