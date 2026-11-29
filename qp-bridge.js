@@ -121,7 +121,7 @@
   function plateMediaHtml(item) {
     var imgSrc = item.wideUrl || item.thumbUrl || item.fallbackUrl || "img/illum-2.jpg";
     var fbAttr = (item.fallbackUrl && item.fallbackUrl !== imgSrc) ? ' data-fallback="' + esc(item.fallbackUrl) + '"' : "";
-    return '<a class="qpb-plate-media" href="' + esc(item.primaryUrl) + '" target="_blank" rel="noopener">' +
+    return '<a class="qpb-plate-media" href="' + esc(item.primaryUrl) + '" target="_blank" rel="noopener noreferrer">' +
       '<img class="qpb-img" decoding="async" src="' + esc(imgSrc) + '"' + fbAttr + ' alt="' + esc(item.title) + '">' +
     '</a>';
   }
@@ -626,8 +626,8 @@
       "html.big .qpb-plates{grid-template-columns:1fr}",
       "@media (min-width:860px){html.big .qpb-plates{grid-template-columns:repeat(2,minmax(0,1fr))}}",
       ".qpb-plate{background:var(--bg,#F6F3EC);border:1px solid var(--line,rgba(27,26,23,.12));border-radius:8px;overflow:hidden;display:flex;flex-direction:column;min-width:0}",
-      ".qpb-plate-media{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:176px;padding:8px 12px;background:#EFEAE0;border-bottom:1px solid rgba(27,26,23,.08);overflow:hidden;text-decoration:none}",
-      ".qpb-plate-media .qpb-img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:3px;box-shadow:0 2px 8px rgba(27,26,23,.12);transition:transform .28s ease}",
+      ".qpb-plate-media{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:176px;height:auto;padding:8px 12px;background:#EFEAE0;border-bottom:1px solid rgba(27,26,23,.08);overflow:hidden;text-decoration:none}",
+      ".qpb-plate-media .qpb-img{max-width:100%;max-height:160px;width:auto;height:auto;object-fit:contain;display:block;border-radius:3px;box-shadow:0 2px 8px rgba(27,26,23,.12);transition:transform .28s ease}",
       ".qpb-plate:hover .qpb-plate-media .qpb-img{transform:scale(1.02)}",
       ".qpb-plate-bd{padding:10px 13px 12px;display:flex;flex-direction:column;gap:5px;flex:1}",
       ".qpb-kicker{font-size:0.72rem;font-weight:700;letter-spacing:.04em;color:var(--brass,#8F6838)}",
@@ -646,7 +646,7 @@
 
       /* 접이식 교사 참고 한 줄 */
       "details.qpb-tip{border:none;padding:0;margin:0;background:transparent}",
-      "details.qpb-tip>summary{list-style:none;cursor:pointer;min-height:36px;font-size:0.8rem;font-weight:600;color:var(--muted,#524E46);display:inline-flex;align-items:center;gap:4px;padding:2px 0}",
+      "details.qpb-tip>summary{list-style:none;cursor:pointer;min-height:48px;font-size:0.8rem;font-weight:600;color:var(--muted,#524E46);display:inline-flex;align-items:center;gap:4px;padding:2px 0}",
       "details.qpb-tip>summary::-webkit-details-marker{display:none}",
       "details.qpb-tip>summary::after{content:'▾';font-size:11px;color:var(--brass,#8F6838)}",
       "details.qpb-tip[open]>summary::after{content:'▴'}",
@@ -882,8 +882,8 @@
             '</details>'
           : '') +
         '<div class="qpb-acts">' +
-          '<a class="qpb-btn primary" href="' + esc(item.primaryUrl) + '" target="_blank" rel="noopener">' + esc(item.primaryLabel) + '</a>' +
-          (item.secondaryUrl ? '<a class="qpb-btn sub" href="' + esc(item.secondaryUrl) + '" target="_blank" rel="noopener">' + esc(item.secondaryLabel) + '</a>' : '') +
+          '<a class="qpb-btn primary" href="' + esc(item.primaryUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(item.primaryLabel) + '</a>' +
+          (item.secondaryUrl ? '<a class="qpb-btn sub" href="' + esc(item.secondaryUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(item.secondaryLabel) + '</a>' : '') +
           (item.copyUrl ? '<button type="button" class="qpb-btn sub" data-copy-url="' + esc(item.copyUrl) + '">' + esc(en ? "Copy Link" : "링크 복사") + '</button>' : '') +
         '</div>' +
       '</div>' +
@@ -917,7 +917,7 @@
       '</div>' +
       '<div class="qpb-acts">' +
         (item.primaryUrl ? '<a class="qpb-btn primary" href="' + esc(item.primaryUrl) + '"' + targetAttr + '>' + esc(item.primaryLabel) + '</a>' : '') +
-        (item.secondaryUrl ? '<a class="qpb-btn sub" href="' + esc(item.secondaryUrl) + '" target="_blank" rel="noopener">' + esc(item.secondaryLabel) + '</a>' : '') +
+        (item.secondaryUrl ? '<a class="qpb-btn sub" href="' + esc(item.secondaryUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(item.secondaryLabel) + '</a>' : '') +
         (item.copyUrl ? '<button type="button" class="qpb-btn sub" data-copy-url="' + esc(item.copyUrl) + '">' + esc(en ? "Copy Link" : "링크 복사") + '</button>' : '') +
         (item.copyTextVal ? '<button type="button" class="qpb-btn sub" data-copy-text="' + esc(item.copyTextVal) + '">' + esc(en ? "Copy Title" : "제목·저자 복사") + '</button>' : '') +
       '</div>' +
