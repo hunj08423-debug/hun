@@ -116,6 +116,12 @@
     }
   ];
 
+  /* 카드북에 아직 올리지 않은 특별 카드는 빈 링크가 되지 않도록 잠시 숨김 (2026-11-30)
+     - 르메트르: 나중에 넣기로 함 / 도스토옙스키와 시몬 베유: 카드북 공개 전
+     - 카드북에 study/<slug>.html 을 올린 뒤 아래 목록에서 지우면 다시 나타납니다 */
+  var HOLD = ["thinker-lemaitre", "thinker-dostoevsky-weil"];
+  THINKERS = THINKERS.filter(function (t) { return HOLD.indexOf(t.id) < 0; });
+
   var BY_ID = {};
   var TOPIC_MAP = {};
   THINKERS.forEach(function (t) {
