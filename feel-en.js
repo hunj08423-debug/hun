@@ -699,6 +699,7 @@ FEEL_EN.ui = {
   "조심할 것": "Take care",
   "절기와 그림 · 그림과 질문 노트에서 옮김": "From Seasons & Art · Art & Question Notes",
   "Unsplash 무료 사진": "free photos from Unsplash",
+  "AI로 만든 그림": "an AI-generated image",
   "위키미디어 공용": "Wikimedia Commons ",
   "저작자와 이용 조건은 링크에서": "see the links for authors and terms of use",
   "사진": "Photos",
