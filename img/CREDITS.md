@@ -47,29 +47,29 @@
 - star-1.jpg ~ star-3.jpg — 모라비안 별 (헤른후트 별, 창가의 종이 별, 나무 꼭대기 별)
 - manger-1.jpg ~ manger-4.jpg — 구유 꾸미기 (밤의 마구간, 양 떼 구유, 프로방스 마을 인형 구유, 전구 구유)
 - handwash-1.jpg, handwash-2.jpg — 서로 손 씻어 주기 (두 손에 받는 물)
-- tongues-3.jpg — 여러 나라 말로 인사하기 (세계 지도 색칠). tongues-1·2·5는 Pixabay 사진, tongues-4는 아래 11월 15일 Unsplash 사진
+- tongues-3.jpg — 여러 나라 말로 인사하기 (세계 지도 색칠). tongues-1·2·5는 Pixabay 사진, tongues-4는 아래 11월 15일 Unsplash 사진. 11월 30일 tongues-1·3은 AI 그림으로 바꿈(tongues-3은 유료라 내렸던 자리)
 - thanks-1.jpg ~ thanks-3.jpg — 추수감사 열매 바구니 (들고 가는 과일 바구니, 밀짚모자 옆 바구니, 수박 바구니)
-- illum-1.jpg ~ illum-4.jpg — 채색 머리글자 (금빛 첫 글자, 빨간 첫 글자 필사본, 두루마리 책장, 깃펜과 옛 종이)
-- treasure-1.jpg ~ treasure-5.jpg — 우리 교회 보물찾기 (말씀을 새긴 성찬상, 은빛 성찬기, 오래된 잔, 강단 촛대, 성찬 잔 준비)
-- creation-1.jpg ~ creation-4.jpg — 창조 세계 산책 (낙엽 속 아이들, 단풍가지를 든 아이들, 가을 나무와 하늘, 공원 산책길)
+- illum-1.jpg ~ illum-4.jpg — 채색 머리글자 (금빛 첫 글자, 빨간 첫 글자 필사본, 두루마리 책장, 깃펜과 옛 종이). illum-4는 11월 30일 AI 그림으로 바꿈
+- treasure-1.jpg ~ treasure-5.jpg — 우리 교회 보물찾기 (말씀을 새긴 성찬상, 은빛 성찬기, 오래된 잔, 강단 촛대, 성찬 잔 준비). treasure-2~5는 11월 30일 AI 그림으로 바꿈
+- creation-1.jpg ~ creation-4.jpg — 창조 세계 산책 (낙엽 속 아이들, 단풍가지를 든 아이들, 가을 나무와 하늘, 공원 산책길). 11월 30일 creation-2는 내리고, creation-3·4는 AI 그림으로 바꿈
 - pretzel-1.jpg ~ pretzel-3.jpg — 프레첼 굽기 (여러 프레첼, 집에서 구운 프레첼, 바구니 가득)
-- palm-1.jpg ~ palm-4.jpg — 종려 가지 행진 (종려 가지 행렬, 의자 위 종려 가지, 종려 잎 십자가와 성경, 버들강아지 가지)
+- palm-1.jpg ~ palm-4.jpg — 종려 가지 행진 (종려 가지 행렬, 의자 위 종려 가지, 종려 잎 십자가와 성경, 버들강아지 가지). palm-4는 11월 30일 AI 그림으로 바꿈
 - lantern-1.jpg ~ lantern-3.jpg — 등불 나눔 행렬 (밤 골목의 등불, 촛불을 든 사람들, 등불을 거는 아이)
-- sukkot-1.jpg ~ sukkot-4.jpg — 교회 마당 초막 캠프 (모닥불 둘레의 밤, 함께 굽는 저녁, 초록 잎 식탁, 줄 전구)
-- alleluia-1.jpg ~ alleluia-3.jpg — 할렐루야를 묻는 날 (함께 색칠하는 손, 닫힌 나무 상자, 열린 나무 상자)
+- sukkot-1.jpg ~ sukkot-4.jpg — 교회 마당 초막 캠프 (모닥불 둘레의 밤, 함께 굽는 저녁, 초록 잎 식탁, 줄 전구). sukkot-1·4는 11월 30일 AI 그림으로 바꿈
+- alleluia-1.jpg ~ alleluia-3.jpg — 할렐루야를 묻는 날 (함께 색칠하는 손, 닫힌 나무 상자, 열린 나무 상자). 11월 30일 세 장 모두 AI 그림으로 바꿈(맨 아래 목록)
 - lentbox-1.jpg ~ lentbox-3.jpg — 사순절 나눔 상자 (동전 모으는 아이, 저금통 앞의 가족, 십자가 새긴 헌금함)
 - birthday-1.jpg ~ birthday-5.jpg — 교회 생일 잔치 (붉은 빛이 비친 벽돌 벽 십자가, 생일 컵케이크, 돗자리 소풍 둘, 노을 진 교회). birthday-1.jpg는 처음에 페이스북에서 온 사진이었기에 11월 15일 Unsplash 사진으로 바꿈
 - pinwheel-1.jpg — 바람개비 (교회 생일 잔치와 성령 바람개비에 함께 씀)
-- honey-1.jpg, honey-2.jpg — 꿀 찍은 첫 글자 (꿀과 꿀 막대, 꿀 과자)
+- honey-1.jpg, honey-2.jpg — 꿀 찍은 첫 글자 (꿀과 꿀 막대, 꿀 과자). 11월 30일 두 장 모두 AI 그림으로 바꿈(honey-1은 자막과 맞지 않았고, honey-2는 유료라 내렸던 자리)
 - nicholas-3.jpg, nicholas-4.jpg — 성 니콜라오의 날 (산타 인형, 손으로 그린 성탄 장식)
 - animals-1.jpg ~ animals-5.jpg — 동물 축복 (예배당의 반려견과 가족, 의자 사이 통로의 강아지, 마당에 둘러앉은 모임, 한 줄로 앉은 개들, 그네 탄 동물 인형)
 - questions-1.jpg ~ questions-3.jpg — 네 가지 질문 (손을 든 아이, 손을 든 유치부 아이들, 쌍안경을 든 아이)
 
 ## 11월 15일 고화질 원본과 새로 더한 사진 (Unsplash)
 원본을 다시 받아 바꿔 넣은 사진, 원본을 못 찾아 같은 자리에 비슷한 고화질 사진을 넣은 사진, 장면마다 새로 더한 사진. 큰 사진은 긴 쪽 1600px, 목록과 표지에는 작은 사본(-s.jpg)을 씀. 찍은 사람은 내려받은 파일 이름 그대로 적음.
-- alleluia-1.jpg — martin-dawson — https://unsplash.com/photos/0uyYZn9RacM (같은 자리 바꿈)
-- alleluia-2.jpg — own-filters — https://unsplash.com/photos/uuhD96VBp4k (원본으로 바꿈)
-- alleluia-3.jpg — tim-schmidbauer — https://unsplash.com/photos/BuZSvqpXghw (원본으로 바꿈)
+- alleluia-1.jpg — martin-dawson — https://unsplash.com/photos/0uyYZn9RacM (같은 자리 바꿈) — 11월 30일 AI 그림으로 바꿔 지금은 쓰지 않음
+- alleluia-2.jpg — own-filters — https://unsplash.com/photos/uuhD96VBp4k (원본으로 바꿈) — 11월 30일 AI 그림으로 바꿔 지금은 쓰지 않음
+- alleluia-3.jpg — tim-schmidbauer — https://unsplash.com/photos/BuZSvqpXghw (원본으로 바꿈) — 11월 30일 AI 그림으로 바꿔 지금은 쓰지 않음
 - animals-1.jpg — the-good-funeral-guide — https://unsplash.com/photos/STb5tgqea5g (원본으로 바꿈)
 - animals-2.jpg — the-good-funeral-guide — https://unsplash.com/photos/ARYRFA6Aqiw (원본으로 바꿈)
 - animals-5.jpg — evgeniya-pron — https://unsplash.com/photos/udE_oqQsjJc (원본으로 바꿈)
@@ -104,7 +104,7 @@
 - handwash-2.jpg — ruthson-zimmerman — https://unsplash.com/photos/U9AlLoIhaS0 (원본으로 바꿈)
 - handwash-3.jpg — nathan-dumlao — https://unsplash.com/photos/kDxqbAvEBwI (새로 더함)
 - handwash-4.jpg — nathan-dumlao — https://unsplash.com/photos/x7Lyx8Yyvug (새로 더함)
-- honey-1.jpg — alexander-mils — https://unsplash.com/photos/nesUgwNX3u4 (원본으로 바꿈)
+- honey-1.jpg — alexander-mils — https://unsplash.com/photos/nesUgwNX3u4 (원본으로 바꿈) — 11월 30일 AI 그림으로 바꿔 지금은 쓰지 않음
 - honey-3.jpg — madeline-liu — https://unsplash.com/photos/EE9Qs3p16Ng (새로 더함)
 - honey-4.jpg — bermix-studio — https://unsplash.com/photos/2QxUvL-o_CE (새로 더함)
 - honey-5.jpg — reinhard-a-deutsch — https://unsplash.com/photos/MSxbB7TGmQQ (새로 더함)
@@ -160,7 +160,7 @@
 - star-6.jpg — ryan-hall — https://unsplash.com/photos/e-7PLEJGhCQ (새로 더함)
 - star-7.jpg — stiven-triana — https://unsplash.com/photos/To_shMHxobE (새로 더함)
 - starsingers-3.jpg — flaviu-costin — https://unsplash.com/photos/Sqoi1DSFIlQ (새로 더함)
-- sukkot-4.jpg — skyler-anderson — https://unsplash.com/photos/Ohm0qFCyxs0 (원본으로 바꿈)
+- sukkot-4.jpg — skyler-anderson — https://unsplash.com/photos/Ohm0qFCyxs0 (원본으로 바꿈) — 11월 30일 AI 그림으로 바꿔 지금은 쓰지 않음
 - sukkot-5.jpg — david-todd-mccarty — https://unsplash.com/photos/TUUEdIhwNFQ (새로 더함)
 - sukkot-6.jpg — maddison-reid — https://unsplash.com/photos/1-o6G3dSqEU (새로 더함)
 - sukkot-7.jpg — jacob-dyer — https://unsplash.com/photos/m9_Hk36qomk (새로 더함)
@@ -188,7 +188,7 @@
 - garden-1.jpg — matt-seymour — https://unsplash.com/photos/9t2_HmP3ieo (새로 더함)
 
 ## 장면 사진 (Pixabay. Pixabay 콘텐츠 라이선스: 무료로 쓸 수 있고 출처 표기 의무는 없음)
-- tongues-1.jpg — sunriseforever — https://pixabay.com/photos/kids-7024409/ (돋보기로 지구본을 보는 아이들)
+- tongues-1.jpg — sunriseforever — https://pixabay.com/photos/kids-7024409/ (돋보기로 지구본을 보는 아이들) — 11월 30일 AI 그림으로 바꿔 지금은 쓰지 않음
 - tongues-2.jpg — mihail_fotodeti — https://pixabay.com/photos/kids-2835431/ (지구본을 가리키는 아이)
 - tongues-5.jpg — ralphs_fotos — https://pixabay.com/photos/migration-3129340/ (세계 지도 위에 포갠 세 손)
 
@@ -251,7 +251,7 @@ Unsplash (무료로 쓸 수 있고 출처 표기 의무는 없음. 찍은 사람
 - lantern-3.jpg — declan-sun — https://unsplash.com/photos/47zcaZrKOEA (같은 자리 바꿈: 등불을 거는 사람. 자막도 고침)
 - birthday-3.jpg — leoon-liang — https://unsplash.com/photos/W7wt3DRPWYM (같은 자리 바꿈: 돗자리에 모인 사람들)
 - birthday-4.jpg — samantha-fernandes — https://unsplash.com/photos/dTb9QbtjaWM (같은 자리 바꿈: 위에서 본 소풍 상)
-- treasure-4.jpg — haberdoedas — https://unsplash.com/photos/qZKSW7vf2YM (같은 자리 바꿈: 예배당의 촛대. 세로 사진이라 흐린 배경과 함께 통째로 보여 줌)
+- treasure-4.jpg — haberdoedas — https://unsplash.com/photos/qZKSW7vf2YM (같은 자리 바꿈: 예배당의 촛대. 세로 사진이라 흐린 배경과 함께 통째로 보여 줌) — 11월 30일 AI 그림으로 바꿔 지금은 쓰지 않음
 - carol-2.jpg — duane-loux — https://unsplash.com/photos/ySUPWAS5i70 (같은 자리 바꿈: 촛불을 든 사람들)
 
 한국관광공사 포토코리아(Photo Korea) 영문판 사진 (2026년 11월 16일 받음. 공공누리, 출처 표시. 받은 파일을 자르지 않고 크기만 줄임. 페이지에는 '한국관광공사(TourAPI·포토코리아)'로 밝힘. 포토코리아는 2026년 11월 통합·종료 예정이라 원래 사진 페이지는 곧 없어질 수 있어 받은 파일 이름을 함께 적어 둠)
@@ -448,23 +448,51 @@ Unsplash (무료로 쓸 수 있고 출처 표기 의무는 없음. 찍은 사람
 - honey-2.jpg — 꿀 과자 — Unsplash+(유료) https://unsplash.com/photos/U9_L2i2H04A
 - animals-3.jpg — 마당에 둘러앉은 모임 — Unsplash+(유료) https://unsplash.com/photos/d8YlRJ7Ogso
 - eggs-4.jpg(화환 걸린 나무 문), creation-2.jpg(단풍가지를 든 사람들), creation-3.jpg(가을 나무와 하늘), star-3.jpg(나무 꼭대기 별) — TinEye와 Bing 이미지 검색 모두에서 원본을 찾지 못함. 같은 날 고른 사진에 유료가 섞여 있어 믿기 어려워 내림
-- 내리면서 문장이 끊기지 않도록 eggs-6(달걀 숨기기)과 pretzel-4(작은 프레첼) 자막을 고침
+- 내리면서 문장이 끊기지 않도록 eggs-6(달걀 숨기기)과 pretzel-4(작은 프레첼) 자막을 고침. 같은 날 AI 그림을 넣으며 원래 자막으로 되돌림
+- 같은 날 lentbox-1·lentbox-2·eggs-4·eggs-7·sukkot-1·pretzel-1·animals-3·tongues-3·honey-2·creation-3은 AI 그림으로 덮어써 다시 실음(맨 아래 목록). creation-2·star-3 파일은 아직 img 폴더에 남아 있어 지워야 함
 
 ## 11월 30일 출처를 찾은 사진 (Unsplash 무료)
 11월 14일 목록에서 출처가 비어 있던 사진. TinEye로 원본을 찾고, 페이지 제목이 'Unsplash의 무료 사진'인지와 그림이 같은지 확인함. 찍은 사람은 Unsplash에 적힌 이름(@아이디). 대부분 가로나 세로가 600px인 작은 판이라, 원본을 받으면 1600px로 바꿀 수 있음
 - wreath-2.jpg — Nataliya Melnychuk (@natinati) — https://unsplash.com/photos/KvxNr9wz_Nc
 - handwash-1.jpg — Nathan Dumlao (@nate_dumlao) — https://unsplash.com/photos/sECD-Edp6wM
-- illum-4.jpg — camera obscura (@cameraobscura2000) — https://unsplash.com/photos/rvVhr2LngP4
+- illum-4.jpg — camera obscura (@cameraobscura2000) — https://unsplash.com/photos/rvVhr2LngP4 — 11월 30일 AI 그림으로 바꿔 지금은 쓰지 않음
 - nicholas-3.jpg — Earl Wilcox (@earl_plannerzone) — https://unsplash.com/photos/XMZopxzy4vI
-- palm-4.jpg — Kamil Szumotalski (@kamilszumotalski) — https://unsplash.com/photos/Szn8Ka37TW8 (자막의 버들강아지가 아니라 초록 잎 가지라 바꿀 예정)
-- treasure-2.jpg — Jainath Ponnala (@jainath) — https://unsplash.com/photos/RJ9aOkag6lI
-- treasure-3.jpg — James Coleman (@jhc) — https://unsplash.com/photos/SfRV6Sq02gA
-- treasure-5.jpg — David Weber (@davidernstweber) — https://unsplash.com/photos/VUI9L2dPBwA
+- palm-4.jpg — Kamil Szumotalski (@kamilszumotalski) — https://unsplash.com/photos/Szn8Ka37TW8 (자막의 버들강아지가 아니라 초록 잎 가지여서 11월 30일 AI 그림으로 바꿈)
+- treasure-2.jpg — Jainath Ponnala (@jainath) — https://unsplash.com/photos/RJ9aOkag6lI — 11월 30일 AI 그림으로 바꿔 지금은 쓰지 않음
+- treasure-3.jpg — James Coleman (@jhc) — https://unsplash.com/photos/SfRV6Sq02gA — 11월 30일 AI 그림으로 바꿔 지금은 쓰지 않음
+- treasure-5.jpg — David Weber (@davidernstweber) — https://unsplash.com/photos/VUI9L2dPBwA — 11월 30일 AI 그림으로 바꿔 지금은 쓰지 않음
 - manger-1.jpg — Quilia (@heyquilia) — https://unsplash.com/photos/LmcPCp92KFo
 - manger-2.jpg — Tadeusz Zachwieja (@haiku_ted) — https://unsplash.com/photos/2duOI-T-fNg
 - manger-3.jpg — Carnet de Voyage d'Alex (@alexisribeyrecarnetdevoyage) — https://unsplash.com/photos/p5BQ55hFnrA
-- creation-4.jpg — Edgar Cavazos (@edgar_cape) — https://unsplash.com/photos/_5B7hiT3cD8
+- creation-4.jpg — Edgar Cavazos (@edgar_cape) — https://unsplash.com/photos/_5B7hiT3cD8 — 11월 30일 AI 그림으로 바꿔 지금은 쓰지 않음
 
 ## AI로 만든 그림 (Google Flow)
 실제 사람이나 장소를 찍은 사진이 아님. 페이지의 사진 출처 줄에 'AI로 만든 그림(Google Flow)'이라고 밝힘.
 - nativity-3.jpg(가로 1600px), nativity-3-s.jpg(640px) — 살아 있는 구유: 해 질 녘 교회 마당 짚 지붕 마구간에서 목자 옷을 입은 아이가 구유 곁에 무릎 꿇고 아기 예수(인형)를 들여다보는 장면. 2026년 11월 30일 Google Flow로 만든 여덟 장 가운데 고르고, 같은 그림을 2K(2400px)로 다시 받아 줄여 실음. 크기를 맞추며 다시 저장해 파일 속 Google 콘텐츠 자격 증명(C2PA)은 빠짐
+
+- 아래 25장은 2026년 11월 30일 Google Flow로 만든 그림 가운데 고름. 2K(가로 2752px)로 받아 줄여 실음(큰 그림 가로 1600px, 목록용 -s.jpg는 640px). 다시 저장해 C2PA 자격 증명은 빠짐. 실제 장소나 유물을 본뜨지 않고, 특정 사진을 흉내 내지 않은 새 구도로 만듦
+- lentbox-1.jpg — 사순절 나눔 상자: 창가 책상의 보라색 상자(흰 십자가)에 아이 손이 동전을 넣고, 옆에는 별 스티커를 붙인 날짜표
+- lentbox-2.jpg — 사순절 나눔 상자: 저녁 부엌 식탁에서 어린아이는 보라색 상자에 동전을 넣고, 언니는 벽 달력에 표시하는 가족
+- eggs-7.jpg — 부활절 달걀: 봄꽃 핀 교회 마당 잔디밭에서 바구니를 든 아이들이 달걀을 찾는 장면
+- eggs-4.jpg — 부활절 달걀: 이웃집 현관 앞에 빨간 달걀 바구니와 십자가를 그린 카드를 내려놓는 아이 손
+- sukkot-1.jpg — 교회 마당 초막 캠프: 해 질 녘 돌 예배당 앞마당에서 가족들이 나무 초막 뼈대를 세우고 줄 전구를 달며 식탁을 차리는 장면
+- pretzel-1.jpg — 프레첼 굽기: 종이 위 갓 구운 프레첼과 양옆의 아이 손
+- animals-3.jpg — 동물 축복: 교회 마당에 접이식 의자를 둥글게 놓고 강아지·고양이와 둘러앉은 가족들
+- honey-1.jpg — 꿀 찍은 첫 글자: 채색 머리글자가 있는 옛 책장 위로 꿀 막대에서 꿀이 떨어지고 손가락이 글자를 가리키는 장면(책의 글씨는 읽을 수 없는 꾸민 글자)
+- vasilopita-5.jpg — 바실로피타: 흰 식탁보 위 바실로피타를 할아버지 손이 칼로 자르고 아이들이 둘러서서 지켜보는 장면
+- vasilopita-6.jpg — 바실로피타: 교회 친교실 식탁에서 접시를 뒤집어 밑에 붙은 금색 별 스티커를 보여 주는 아이와 손뼉 치는 아이들
+- alleluia-1.jpg — 할렐루야를 묻는 날: 교회학교 교실 바닥에 펼친 긴 종이에 아이들이 색색으로 '할렐루야'를 칠하는 장면
+- alleluia-2.jpg — 할렐루야를 묻는 날: 촛불을 켠 돌 예배당에서 아이가 '할렐루야'를 쓴 깃발을 접어 보라색 천을 깐 나무 상자에 넣는 장면
+- alleluia-3.jpg — 할렐루야를 묻는 날: 부활절 아침 백합으로 꾸민 예배당, 열린 나무 상자 앞에서 아이들이 '할렐루야' 깃발을 높이 드는 장면
+- palm-4.jpg — 종려 가지 행진: 눈 녹는 북쪽 시골 마을에서 버들강아지 가지를 들고 나무 예배당 쪽으로 걸어가는 아이들
+- treasure-2.jpg — 우리 교회 보물찾기: 스테인드글라스 창 아래 흰 천을 덮은 조각 나무 성찬상과, 뚜껑 덮은 은빛 성찬 그릇과 잔
+- treasure-3.jpg — 우리 교회 보물찾기: 촛불 앞 흰 천 위에 놓인, 긁히고 빛바랜 오래된 은잔과 접시
+- treasure-4.jpg — 우리 교회 보물찾기: 아치 창으로 빛이 드는 작은 예배당, 강단 위 놋쇠 촛대에 켠 초
+- treasure-5.jpg — 우리 교회 보물찾기: 교회 부엌 탁자에서 어르신 손이 둥근 쟁반의 작은 성찬 잔에 포도즙을 채우는 장면
+- tongues-1.jpg — 여러 나라 말로 인사하기: 교실에서 아이 셋이 지구본을 돌리며 나라를 가리키는 장면
+- tongues-3.jpg — 여러 나라 말로 인사하기: 교실 바닥에 펼친 큰 세계 지도에 아이들이 둘러앉아 색칠하고 하트 종이를 붙이는 장면
+- creation-3.jpg — 창조 세계 산책: 단풍 든 숲에서 두 아이가 낙엽 위에 머리를 맞대고 누워 하늘을 보며 웃는 장면
+- creation-4.jpg — 창조 세계 산책: 단풍길을 걷는 가족, 아빠가 쪼그려 앉아 어린아이와 낙엽을 들여다보는 장면
+- sukkot-4.jpg — 교회 마당 초막 캠프: 별이 뜬 밤 줄 전구 아래 모닥불을 둘러싸고 담요를 덮은 가족들에게 할아버지가 이야기를 들려주는 장면
+- illum-4.jpg — 채색 머리글자: 창가 나무 책상에서 아이가 깃펜으로, 금빛·빨간 첫 글자를 그린 종이에 글을 쓰는 장면
+- honey-2.jpg — 꿀 찍은 첫 글자: 나무 접시에 담긴 꿀 과자와 꿀단지, 꿀 막대, 촛불
