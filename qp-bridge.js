@@ -45,7 +45,7 @@
     var cfg = window.QP_SITE || {};
     var loc = (useLocalSisters() && cfg.localSisters) || {};
     return {
-      cardbook: slash(loc.cardbookUrl || cfg.cardbookUrl || "https://cardbook.hunji08423.workers.dev/"),
+      cardbook: slash(loc.cardbookUrl || cfg.cardbookUrl || "https://christculture.net/"),
       vcsKo: slash(loc.vcsKoUrl || cfg.vcsKoUrl || "https://hunj08423-debug.github.io/vcs-ko/"),
       bibleJourney: slash(loc.bibleJourneyUrl || cfg.bibleJourneyUrl || "https://hunj08423-debug.github.io/bible-journey/")
     };
