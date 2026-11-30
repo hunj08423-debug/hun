@@ -24,7 +24,7 @@
       return window.QPBridge.sisterBases().cardbook;
     }
     var cfg = window.QP_SITE || {};
-    var u = String(cfg.cardbookUrl || "https://cardbook.hunji08423.workers.dev/").trim();
+    var u = String(cfg.cardbookUrl || "https://christculture.net/").trim();
     return u.endsWith("/") ? u : u + "/";
   }
 

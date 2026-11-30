@@ -17,7 +17,7 @@ window.QP_SITE = {
   aiEndpoint: "https://ap-ai.hunji08423.workers.dev",
 
   /* 자매 사이트 기본 배포 주소 */
-  cardbookUrl: "https://cardbook.hunji08423.workers.dev/",
+  cardbookUrl: "https://christculture.net/",
   vcsKoUrl: "https://hunj08423-debug.github.io/vcs-ko/",
   bibleJourneyUrl: "https://hunj08423-debug.github.io/bible-journey/",
 
