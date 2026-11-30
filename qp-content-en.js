@@ -166,7 +166,10 @@ Object.assign(QP_EN.data.SCEN, {
           coach: "You set science and the Bible against each other. Now Minjun has to hide what he really thinks either at school or at church. The problem isn't your position. It's forcing him into an either-or." },
         { say: "Everyone thinks differently about that, so you can decide for yourself.",
           kid: "…Don't you have an opinion, Teacher?",
-          coach: "It looks neutral, but it left Minjun on his own. He wants to hear what you believe and why. Respecting different views is not the same as keeping your own faith to yourself." }
+          coach: "It looks neutral, but it left Minjun on his own. He wants to hear what you believe and why. Respecting different views is not the same as keeping your own faith to yourself." },
+        { say: "I believe what the Bible says: God made the world in six days. Still, it makes sense that you're confused when that's different from what you learned in science class. Some Christians understand this differently, but all of them believe God made the world. Loving science is a good thing, because it means you're curious about the world God made. Whenever you have more questions, ask me anytime. Let's look into it together.",
+          kid: "So you believe it was six days. But you said it's okay to love science, so I feel better. Can I ask you again next time?",
+          coach: "You told him your own faith honestly, in your own words. At the same time, you didn't make Minjun choose between science and faith, and you let him know that Christians who see it differently confess the same Creator. A teacher who believes in six-day creation can keep the door open like this too." }
       ] }
     ],
     need: "Reassurance that he doesn't have to give up his faith to love science",
@@ -1918,8 +1921,9 @@ Object.assign(QP_EN.ui, {
  "대화를 이어 가는 노트": "notes for keeping the conversation open",
  "모든 것을 알 필요는 없습니다. 아이의 질문 뒤에 있는 마음을 읽고, 정직하게 말하고, 더 넓은 세상으로 안내하는 길잡이가 되는 연습입니다.": "You don't need to know everything. These notes help you notice the heart behind a question, speak honestly, and open the next conversation through art and trusted resources.",
  "모든 것을 알 필요는 없습니다. 질문 뒤에 있는 마음을 살피고, 정직하게 말하고, 좋은 그림과 자료로 다음 대화의 물꼬를 트는 참고 노트입니다.": "You don't need to know everything. These notes help you notice the heart behind a question, speak honestly, and open the next conversation through art and trusted resources.",
- "이 연습은 선생님의 신앙이 맞는지 채점하지 않습니다.": "This note does not grade whether your faith is right.",
- "어떤 입장을 믿으셔도 괜찮습니다. 대답하는 태도만 함께 돌아봅니다.": "Whatever position you hold is fine. We look back only at how you answer.",
+ "선생님의 신앙 고백을 바꾸라고 하지 않습니다.": "We will never ask you to change your confession of faith.",
+ "무엇을 믿고 가르칠지는 말씀과 각 교회가 정합니다. 이 노트는 그 믿음을 아이에게 어떻게 전할지, 대답하는 태도를 함께 연습합니다.": "What to believe and teach is for Scripture and each church to decide. These notes help you practice how to pass that faith on to a child, and the attitude you answer with.",
+ "“너희 속에 있는 소망에 관한 이유를 묻는 자에게는 대답할 것을 항상 예비하되 온유와 두려움으로 하고” (베드로전서 3:15, 개역한글)": "“Always be ready to give an answer to everyone who asks you a reason concerning the hope that is in you, with humility and fear.” (1 Peter 3:15, World English Bible)",
  "이 노트는 그림과 질문으로 대화의 물꼬를 트는 작은 참고 자료이며, 신앙 지도의 중심과 기준은 언제나 각 교회의 목회자와 공동체에 있습니다.": "These notes are a small reference to help start conversations through art and questions; the heart and standard of faith guidance always rest with each church's pastor and community.",
  "1. 연습하기": "1. Questions & Dialogue",
  "1. 질문과 대화": "1. Questions & Dialogue",
