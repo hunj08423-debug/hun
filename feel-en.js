@@ -986,6 +986,7 @@ Object.assign(FEEL_EN.ui, {
   "아직 고른 행사가 없어요. 행사마다 ＋ 계획을 누르거나, 묶음으로 시작해 보세요.": "Nothing chosen yet. Tap ＋ Plan on any activity, or start with a set.",
   "한 해 교회 행사 · 그림과 질문 노트": "The church year · Art & Question Notes",
   "달 바로 가기": "Jump to a month",
+  "지난 행사": "Already past",
   "언제든": "Anytime",
   "우리 교회식 '{as}'": "our church's way: '{as}'",
   "{name} 계획표에서 빼기": "Remove {name} from the plan",
