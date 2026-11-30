@@ -264,43 +264,120 @@ dialog.show::backdrop{background:#000}
 </style>
 <link rel="stylesheet" href="editorial-theme.css">
 <style id="pc-layout">
-/* PC 넓은 화면 (2026-12-01)
-   휴대폰에서는 지금처럼 한 줄로 보여 주고, 가로가 넓은 화면(1100px 이상)에서만 두 칸으로 나눠 보여 줘요.
-   - 절기 무대: 그림은 왼쪽에 크게, 절기 이름·한 줄·질문·코스는 오른쪽
-   - 곧 다가오는 절기와 '해 볼 장면' 카드: 두 장씩 나란히
-   - 교회의 한 해: 여섯 절기가 한눈에 (옆으로 넘기지 않아도 돼요)
-   - 취향대로 고르는 행사(왼쪽)와 함께 가 볼 곳(오른쪽)을 나란히
-   - 순례 수첩 도장: 한 줄에 여덟 개 */
+/* PC 넓은 화면 — '전시실을 한 칸씩 걷기' (2026-12-01)
+   휴대폰에서는 지금처럼 한 줄로 보여 주고, 가로가 넓은 화면(1100px 이상)에서만 바뀌어요.
+   - 입구: 절기 색을 화면 끝까지 칠한 띠. 왼쪽에 절기 이름과 한 줄, 오른쪽에 그림을 자르지 않고 통째로
+   - 질문: 가운데에 크게, 앞뒤로 넉넉하게 비워서
+   - 곧 다가오는 절기: 다음 절기 색의 선 아래에 두 장면을 나란히
+   - 이번 절기 장면: 상자 없이 사진과 글을 크게 펼쳐서, 사진이 한 번은 왼쪽 한 번은 오른쪽
+   - 교회의 한 해: 화면 끝까지 이어지는 띠 위에 여섯 절기를 한 줄로
+   - 행사 고르기·가 볼 곳·순례 수첩·우리 교회 사진: 맨 끝에 모아서, 제목은 왼쪽 칸·내용은 오른쪽 칸
+   - 방과 방 사이는 위아래 여백으로 나누고, 테두리와 상자는 줄였어요 */
 @media (min-width: 1100px) {
-  body[data-page="seasons"] #page {
-    max-width: min(1200px, 100%);
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 48px; row-gap: 44px; align-items: start;
-    padding-left: 40px; padding-right: 40px;
+  body[data-page="seasons"] {
+    --gut: clamp(40px, 4.5vw, 96px);
+    --wide: clamp(1440px, calc(30vw + 864px), 1800px);
+    --room: clamp(112px, 9vw, 168px);
+    --cgap: clamp(48px, 5vw, 112px);
   }
-  html.big body[data-page="seasons"] #page { max-width: min(1200px, calc((100vw - 16px) / 1.14)); }
-  #page > * { grid-column: 1 / -1; min-width: 0; }
-  #page > .rooms { justify-self: start; width: min(560px, 100%); }
+  body[data-page="seasons"] #page {
+    max-width: calc(var(--wide) + 2 * var(--gut));
+    padding: 0 var(--gut) 72px;
+    gap: 0;
+  }
+  #page > * { min-width: 0; }
+  #page > .top { padding-top: 22px; }
+  #page > .rooms { width: min(520px, 100%); margin-top: 18px; }
+  #page .sec h2 { font-size: clamp(28px, 2.2vw, 38px); line-height: 1.3; }
+  #page .sec h2 + p.small { font-size: 15.5px; line-height: 1.8; max-width: 40em; margin-top: 12px; }
 
-  #page > .stage { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); column-gap: 44px; row-gap: 18px; align-items: start; }
-  #page > .stage > * { grid-column: 2; min-width: 0; }
-  #page > .stage > .hero { grid-column: 1; grid-row: 1 / span 4; align-self: stretch; min-height: 440px; }
-  #page > .stage > .hero img { max-height: none; height: 100%; min-height: 440px; }
-  #page > .stage > .stage-top { padding-top: 6px; }
-  #page .stage h1 { font-size: 40px; }
-  #page > .stage > .soon { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; margin-top: 22px; align-items: start; }
-  #page > .stage > .soon > :not(.scene) { grid-column: 1 / -1; }
+  /* 1. 입구 */
+  #page > .stage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--cgap); row-gap: 0; margin-top: 40px; }
+  #page > .stage::before { content: ""; grid-column: 1 / -1; grid-row: 2 / 4; border-image: conic-gradient(var(--soft) 0 0) fill 0 / / 0 100vmax; }
+  #page > .stage > .preview { grid-column: 1 / -1; grid-row: 1; margin-bottom: 20px; }
+  #page > .stage > .stage-top { grid-column: 1; grid-row: 2; align-self: end; padding-top: 56px; gap: 22px; }
+  #page > .stage > .stage-top .ring { flex: 0 0 120px; width: 120px; min-height: 120px; }
+  #page .stage h1 { font-size: clamp(46px, 3.8vw, 68px); line-height: 1.12; }
+  #page .stage .eyebrow { font-size: 13.5px; }
+  #page .stage .color { font-size: 16px; margin-top: 10px; }
+  #page .stage .dates { font-size: 14.5px; margin-top: 6px; }
+  #page > .stage > .stage-line { grid-column: 1; grid-row: 3; align-self: start; margin-top: 36px; padding-bottom: 56px; font-size: clamp(20px, 1.5vw, 26px); line-height: 1.75; max-width: 21em; }
+  #page > .stage > .hero { grid-column: 2; grid-row: 2 / 4; align-self: center; justify-self: center; width: fit-content; max-width: 100%; margin-block: 56px; background: none; border-radius: 0 !important; overflow: visible; }
+  #page > .stage > .hero img { width: auto; max-width: 100%; height: auto; max-height: clamp(420px, calc(100vh - 340px), 860px); object-fit: contain; margin-inline: auto; box-shadow: 0 2px 4px rgba(20,16,10,.10), 0 30px 60px -30px rgba(20,16,10,.6); transition: transform .35s ease, box-shadow .35s ease; }
+  #page > .stage > .hero:hover img { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(20,16,10,.10), 0 40px 70px -30px rgba(20,16,10,.65); }
+  #page > .stage > .hero .cap { position: static; padding: 18px 2px 0; background: none; color: var(--ink2); gap: 4px; }
+  #page > .stage > .hero .cap b { font-size: 18px; color: var(--ink); }
+  #page > .stage > .hero .cap span { font-size: 14px; opacity: 1; color: var(--muted); }
 
-  #page #scList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
+  /* 2. 질문 */
+  #page > .stage > .ask { grid-column: 1 / -1; grid-row: 4; justify-self: center; width: min(960px, 100%); margin-top: var(--room); padding: 0 !important; border: 0 !important; text-align: center; align-items: center; gap: 22px; }
+  #page > .stage > .ask b { font-size: 13.5px; letter-spacing: .16em; }
+  #page > .stage > .ask p { font-size: clamp(30px, 2.5vw, 44px); line-height: 1.55; text-wrap: balance; }
+  #page > .stage > a.course-link { grid-column: 1 / -1; grid-row: 5; justify-self: center; width: min(600px, 100%); margin-top: 48px; }
+  #page > .stage > a.course-link ~ a.course-link { grid-row: 6; margin-top: 12px; }
 
-  #page #yearRail { overflow: visible; margin-right: 0; padding-right: 0; }
-  #page #yearRail .yr { flex: 1 1 150px; }
-  #page #yearRail .yr .pic { width: 100%; }
+  /* 3. 곧 다가오는 절기 */
+  #page > .stage > .soon { grid-column: 1 / -1; grid-row: 7; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; column-gap: clamp(32px, 3vw, 64px); row-gap: 20px; align-items: start; margin-top: var(--room); padding-top: 40px; border-top: 3px solid var(--accent); }
+  #page > .stage > .soon > p { grid-column: 1; grid-row: 1; font-family: var(--serif); font-size: clamp(20px, 1.6vw, 26px); line-height: 1.5; }
+  #page > .stage > .soon > a.course-link { grid-column: 1; grid-row: 2; width: 100%; }
+  #page > .stage > .soon > .scene { grid-column: 2; grid-row: 1 / span 3; }
+  #page > .stage > .soon > .scene ~ .scene { grid-column: 3; }
+  #page .soon > .scene > .bd { padding: 18px 0 0; gap: 10px; }
 
-  #page > #plan { grid-column: 1; }
-  #page > #go { grid-column: 2; }
+  /* 4. 이번 절기 장면 */
+  #page > #scenes { margin-top: var(--room); gap: 0; }
+  #page #scList { display: flex; flex-direction: column; gap: clamp(88px, 8vw, 140px) !important; margin-top: 64px; }
+  #page #scList > .scene { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--cgap); align-items: center; }
+  #page #scList > .scene > :first-child { grid-column: 1; grid-row: 1; }
+  #page #scList > .scene > .bd { grid-column: 2; grid-row: 1; padding: 0; gap: 16px; }
+  #page #scList > .scene:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  #page #scList > .scene:nth-child(even) > :first-child { grid-column: 2; }
+  #page #scList > .scene:nth-child(even) > .bd { grid-column: 1; }
+  #page #scList > .scene > img, #page #scList > .scene > .lb { width: 100%; aspect-ratio: 3 / 2; }
+  #page #scList > button.scene[data-open^="art:"] > img { width: auto; max-width: 100%; height: auto; max-height: min(72vh, 760px); aspect-ratio: auto; object-fit: contain; justify-self: center; border-radius: 0; box-shadow: 0 2px 4px rgba(20,16,10,.10), 0 30px 60px -30px rgba(20,16,10,.6); }
+  #page .scene .bd h3 { font-size: clamp(26px, 2vw, 34px); line-height: 1.35; }
+  #page .scene .bd .feel { font-size: 17px; line-height: 1.9; }
+  #page .scene .bd .go { font-size: 15px; margin-top: 4px; }
+  #page .soon .scene .bd h3 { font-size: clamp(20px, 1.4vw, 24px); }
+  #page .soon .scene .bd .feel { font-size: 15px; line-height: 1.8; }
 
-  #page .stamps { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  /* 상자 없이: 사진만 둥글게, 글은 바탕 위에 바로 */
+  #page #scList > .scene, #page .soon > .scene { background: none; border: 0; border-radius: 0 !important; overflow: visible; }
+  #page #scList > .scene > :first-child, #page .soon > .scene > :first-child { border-radius: 18px; overflow: hidden; }
+  #page #scList > button.scene[data-open^="art:"] > img { border-radius: 0; overflow: visible; }
+  #page #scList .reel figure, #page .soon .reel figure { aspect-ratio: 3 / 2; }
+  #page .scene .bd:hover h3, #page button.scene:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+
+  /* 5. 교회의 한 해 */
+  #page > #year { margin-top: var(--room); padding-block: 88px 96px; gap: 36px; border-image: conic-gradient(var(--chip) 0 0) fill 0 / / 0 100vmax; }
+  #page #yearRail { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 36px); overflow: visible; margin: 0; padding: 0; }
+  #page #yearRail .yr { flex: none; gap: 12px; }
+  #page #yearRail .yr .pic { width: 100%; min-height: 0; border-radius: 12px; }
+  #page #yearRail .yr b { font-size: 18px; }
+  #page #yearRail .yr span { font-size: 13.5px; }
+
+  /* 6. 준비하는 곳: 제목은 왼쪽 칸, 내용은 오른쪽 칸 */
+  #page > #plan, #page > #go, #page > #ownSec { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--cgap); row-gap: 20px; align-items: start; padding-block: 72px; border-top: 1px solid var(--line); }
+  #page > #plan { margin-top: var(--room); border-top: 0; padding-top: 0; }
+  #page > #plan > :first-child { grid-column: 1; grid-row: 1 / span 3; position: sticky; top: 28px; }
+  #page > #go > :first-child { grid-column: 1; grid-row: 1 / span 2; position: sticky; top: 28px; }
+  #page > #plan > :not(:first-child), #page > #go > :not(:first-child), #page > #ownSec > * { grid-column: 2; }
+  #page #goCards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  #page > #book { padding-block: 72px; border-top: 1px solid var(--line); }
+  #page #book::before, #page #book::after { display: none; }
+  #page .book { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--cgap); row-gap: 18px; align-items: start; padding: 44px 48px !important; }
+  #page .book > .book-hd { grid-column: 1; grid-row: 1; flex-direction: column; gap: 18px; }
+  #page .book .book-stat { margin-left: 0; align-items: flex-start; }
+  #page .book > .book-desc { grid-column: 1; grid-row: 2; margin-top: 0; }
+  #page .book > .book-btns { grid-column: 1; grid-row: 3; }
+  #page .book > .stamps { grid-column: 2; grid-row: 1 / span 3; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  @media (min-width: 1400px) { #page .book > .stamps { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+  /* 맺음말 */
+  #page > .foot { margin-top: 40px; padding-top: 40px; display: block; columns: 2; column-gap: var(--cgap); font-size: 14px; }
+  #page > .foot > * { break-inside: avoid; margin: 0 0 14px; }
+  #page > .foot > b { display: block; margin-bottom: 10px; }
 }
 </style>
 </head>
