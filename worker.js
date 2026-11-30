@@ -19,7 +19,7 @@
   Cloudflare의 Variables and Secrets에 같은 이름(종류 Text)으로 넣으면 그 값이 먼저 쓰입니다.
 */
 const DEFAULTS = {
-  ALLOWED_ORIGINS: "https://hunj08423-debug.github.io", // 여러 개면 쉼표로 나눕니다
+  ALLOWED_ORIGINS: "https://hunj08423-debug.github.io,https://note.christculture.net", // 여러 개면 쉼표로 나눕니다 (2026-12-01 새 주소 더함)
   MODEL_QUICK: "claude-haiku-5-5", // 대화 상대, 귀띔
   MODEL_DEEP: "claude-haiku-5-5",  // 돌아보기, 준비 카드. 더 꼼꼼하게 하려면 "claude-sonnet-5-5" (비용 약 20배)
   PER_HOUR: "120",
