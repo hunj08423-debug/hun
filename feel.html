@@ -8,8 +8,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="절기와 그림 · 그림과 질문 노트">
 <meta property="og:description" content="교회 달력을 따라 아이들과 함께 보고, 만들고, 가 보는 절기와 그림 노트. 그림으로 여는 질문, 절기 전통, 함께 가 볼 곳, 순례 수첩.">
-<meta property="og:url" content="https://hunj08423-debug.github.io/hun/feel.html">
-<meta property="og:image" content="https://hunj08423-debug.github.io/hun/og-feel.jpg">
+<meta property="og:url" content="https://note.christculture.net/feel.html">
+<meta property="og:image" content="https://note.christculture.net/og-feel.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="theme-color" content="#F6F3EC">
@@ -263,6 +263,46 @@ dialog.show::backdrop{background:#000}
 @media (prefers-reduced-motion: reduce){.lb::after{animation:none}*{scroll-behavior:auto!important}.reel figure img{transition:none}.reel figure.on img{transform:none}}
 </style>
 <link rel="stylesheet" href="editorial-theme.css">
+<style id="pc-layout">
+/* PC 넓은 화면 (2026-12-01)
+   휴대폰에서는 지금처럼 한 줄로 보여 주고, 가로가 넓은 화면(1100px 이상)에서만 두 칸으로 나눠 보여 줘요.
+   - 절기 무대: 그림은 왼쪽에 크게, 절기 이름·한 줄·질문·코스는 오른쪽
+   - 곧 다가오는 절기와 '해 볼 장면' 카드: 두 장씩 나란히
+   - 교회의 한 해: 여섯 절기가 한눈에 (옆으로 넘기지 않아도 돼요)
+   - 취향대로 고르는 행사(왼쪽)와 함께 가 볼 곳(오른쪽)을 나란히
+   - 순례 수첩 도장: 한 줄에 여덟 개 */
+@media (min-width: 1100px) {
+  body[data-page="seasons"] #page {
+    max-width: min(1200px, 100%);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 48px; row-gap: 44px; align-items: start;
+    padding-left: 40px; padding-right: 40px;
+  }
+  html.big body[data-page="seasons"] #page { max-width: min(1200px, calc((100vw - 16px) / 1.14)); }
+  #page > * { grid-column: 1 / -1; min-width: 0; }
+  #page > .rooms { justify-self: start; width: min(560px, 100%); }
+
+  #page > .stage { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); column-gap: 44px; row-gap: 18px; align-items: start; }
+  #page > .stage > * { grid-column: 2; min-width: 0; }
+  #page > .stage > .hero { grid-column: 1; grid-row: 1 / span 4; align-self: stretch; min-height: 440px; }
+  #page > .stage > .hero img { max-height: none; height: 100%; min-height: 440px; }
+  #page > .stage > .stage-top { padding-top: 6px; }
+  #page .stage h1 { font-size: 40px; }
+  #page > .stage > .soon { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; margin-top: 22px; align-items: start; }
+  #page > .stage > .soon > :not(.scene) { grid-column: 1 / -1; }
+
+  #page #scList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
+
+  #page #yearRail { overflow: visible; margin-right: 0; padding-right: 0; }
+  #page #yearRail .yr { flex: 1 1 150px; }
+  #page #yearRail .yr .pic { width: 100%; }
+
+  #page > #plan { grid-column: 1; }
+  #page > #go { grid-column: 2; }
+
+  #page .stamps { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+</style>
 </head>
 <body data-page="seasons">
 
