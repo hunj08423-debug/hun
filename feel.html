@@ -540,6 +540,41 @@ body[data-view="events"] #page > .stage, body[data-view="events"] #page > .sec:n
   #page #events #planBox:has(.plist) > .plist { order: 2; }
   #page #events #planBox:has(.plist) > p { order: 3; }
 }
+/* 함께 가 볼 곳의 '더 많은 곳': 넓은 화면에서는 이번 달 교회 행사처럼 큰 카드 둘(국내·해외) + 나머지 칩.
+   휴대폰과 좁은 화면에서는 숨기고, 예전 접기 목록을 그대로 둬요. */
+#page #goFeat { display: none !important; }
+@media (min-width: 1100px) {
+  #page #go > details.fold { display: none !important; }
+  #page #goFeat { display: block !important; margin-top: 52px; padding-top: 40px; border-top: 1px solid var(--line); }
+  #page #goFeat .gf-hd h3 { margin: 0; font-family: var(--serif); font-size: clamp(24px, 1.7vw, 28px); line-height: 1.35; color: var(--ink); }
+  #page #goFeat .gf-hd p.small { max-width: 44em; margin-top: 8px; font-size: 15px; line-height: 1.75; color: var(--muted); }
+  #page #goFeat .mo-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 26px; }
+  #page #goFeat .mo-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: var(--surface); border-radius: 22px;
+    box-shadow: 0 26px 60px -42px rgba(20,16,10,.5), 0 1px 3px rgba(20,16,10,.06); }
+  #page #goFeat .mo-cpic { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 0; overflow: hidden; background: var(--deep); cursor: pointer; }
+  #page #goFeat .mo-cpic img, #page #goFeat .mo-cpic .lb { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  #page #goFeat .mo-cpic:hover img { transform: scale(1.03); }
+  #page #goFeat .mo-ctx { display: flex; flex: 1; flex-direction: column; gap: 7px; padding: 22px 26px; }
+  #page #goFeat .mo-meta { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+  #page #goFeat .mo-title { margin: 2px 0 0; font-family: var(--serif); font-size: clamp(22px, 1.6vw, 26px); line-height: 1.35; color: var(--ink); }
+  #page #goFeat .mo-title button { min-height: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  #page #goFeat .mo-sub { margin: 0; font-family: var(--serif); font-size: 15.5px; line-height: 1.5; color: color-mix(in srgb, var(--accent) 55%, var(--muted)); }
+  #page #goFeat .mo-desc { margin: 4px 0 0; font-size: 14.5px; line-height: 1.8; color: var(--ink2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  #page #goFeat .mo-act { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 14px; }
+  #page #goFeat .mo-go { min-height: 40px; padding: 0; border: 0; background: none; color: var(--accent); font-size: 13px; font-weight: 700; cursor: pointer; }
+  #page #goFeat .mo-title button:hover, #page #goFeat .mo-go:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+  #page #goFeat .own-badge { position: absolute; top: 10px; left: 10px; z-index: 2; padding: 3px 9px; border-radius: 999px; background: rgba(251,246,236,.92); color: #1C1A17; font-size: 11px; font-weight: 700; pointer-events: none; }
+  #page #goFeat .mo-more { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 22px; }
+  #page #goFeat .mo-more + .mo-more { margin-top: 12px; }
+  #page #goFeat .mo-more-h { min-width: 7.5em; margin-right: 4px; font-size: 14px; font-weight: 700; color: var(--ink2); }
+  #page #goFeat .mo-chip { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 18px 6px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; transition: border-color .2s ease; }
+  #page #goFeat .mo-chip:hover { border-color: var(--accent); }
+  #page #goFeat .mo-chip img, #page #goFeat .mo-chip-mark, #page #goFeat .mo-chip .lb { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+  #page #goFeat .mo-chip-mark { display: grid; place-items: center; background: var(--soft); color: var(--accent); }
+  #page #goFeat .mo-chip-tx { display: flex; flex-direction: column; line-height: 1.35; }
+  #page #goFeat .mo-chip-tx b { font-size: 14px; }
+  #page #goFeat .mo-chip-tx span { font-size: 12px; color: var(--muted); }
+}
 </style>
 </head>
 <body data-page="seasons">
@@ -575,6 +610,7 @@ body[data-view="events"] #page > .stage, body[data-view="events"] #page > .sec:n
     <div><h2 data-t>함께 가 볼 곳</h2><p class="small muted" data-t>반 아이들과 하루 다녀오기 좋은 곳. 다녀오면 수첩에 도장을 찍어 주세요.</p></div>
     <div class="cards" id="goCards"></div>
     <details class="fold"><summary data-t>더 많은 곳</summary><div class="fold-in" id="goMore"></div></details>
+    <div class="go-feat" id="goFeat" aria-labelledby="goFeatTitle"></div>
   </section>
 
   <section class="sec" id="book">
@@ -989,6 +1025,7 @@ const PLACE_GALLERY = {
 /* 장소 사진의 출처: 기본은 한국관광공사, 해외 장소는 Unsplash, commons는 위키미디어 공용(사진마다 찍은 사람·라이선스를 네 번째 칸에) */
 const PLACE_SRC = {macau:"unsplash", colmar:"unsplash", potsdam:"unsplash", sagrada:"unsplash", stnicholas:"commons"};
 PLACES.forEach(p => {
+  p.abroad = p.region === "해외";
   if (PLACE_GALLERY[p.id]) { p.gallery = PLACE_GALLERY[p.id].map(([f,cap,pos,credit]) => ({src:`img/${f}.jpg`, pos:pos||"50% 50%", cap, credit})); p.img = p.gallery[0].src; p.photoSrc = PLACE_SRC[p.id] || "kto"; delete p.credit; }
   if (p.id === "cheongna") { p.kids += " 집 아래 기초 돌은 1907년에 헐린 대구읍성의 성돌이래요. 찾아보세요. 5월에는 이팝나무 꽃이 흰쌀밥처럼 피어요."; p.care = "스윗즈 주택은 안을 공개하지 않는다고 안내되어 있어요. 다른 주택을 둘러볼 수 있는지도 가기 전에 전화로 확인하세요."; }
   if (p.id === "kwon") p.kids += " 선생의 추억이 깃든 교회 종 모형도 찾아보세요.";
@@ -1233,6 +1270,32 @@ function renderGo(){
   $("#goCards").innerHTML = FRONT_PLACES.map(id=>{const p=findPlace(id);return `<button class="post" type="button" data-open="go:${p.id}">${placeVisual(p,"")}<span class="bd"><b>${esc(p.name.replace("대한성공회 ",""))}</b><span>${esc(p.area)} · ${esc(p.line)}</span></span></button>`;}).join("");
   $("#goMore").innerHTML = PLACES.filter(p=>!FRONT_PLACES.includes(p.id)).map(p=>`<button class="row" type="button" data-open="go:${p.id}">${galleryOf("place:"+p.id, placeExamples(p)).length?`<img class="th" src="${thumb(galleryOf("place:"+p.id, placeExamples(p))[0].src)}" style="object-position:${posOf(galleryOf("place:"+p.id, placeExamples(p))[0])}" alt="" loading="lazy">`:`<span class="tile">${use(p.emb)}</span>`}<span class="tx"><span class="n">${esc(p.name)}</span><span class="s">${esc(p.area)} · ${esc(p.line)}</span></span><span class="chev" aria-hidden="true">›</span></button>`).join("");
   guardImgs($("#goCards"));
+  renderGoFeat();
+}
+/* 넓은 화면의 '더 많은 곳': 이번 달 교회 행사처럼 큰 카드 둘(국내 한 곳·해외 한 곳, 날마다 차례로) + 나머지 칩 */
+const GO_DAY = Math.floor((TODAY - at(TODAY.getFullYear(), 0, 1)) / 864e5);
+const goPic = p => galleryOf("place:"+p.id, placeExamples(p))[0];
+function goImg(p, big){
+  const q = goPic(p); if (!q) return lb(p.emb || "hanok");
+  return `<img src="${big ? q.src : thumb(q.src)}" alt="" loading="lazy" style="object-position:${posOf(q)}" data-emb="${p.emb || "hanok"}">${q.own ? `<span class="own-badge">${t("우리 교회")}</span>` : ""}`;
+}
+function goCard(p){
+  return `<article class="mo-card"><button class="mo-cpic" type="button" data-open="go:${p.id}" aria-label="${esc(p.name)}">${goImg(p, true)}</button><div class="mo-ctx"><p class="mo-meta">${esc([p.area, p.abroad ? t("해외") : t("국내")].join(" · "))}</p><h4 class="mo-title"><button type="button" data-open="go:${p.id}">${esc(p.name)}</button></h4><p class="mo-sub">${esc(p.line)}</p><p class="mo-desc">${esc(p.feel)}</p><div class="mo-act"><button class="pick" type="button" data-copy="go:${p.id}">${t("보호자 안내문 복사")}</button><button class="mo-go" type="button" data-open="go:${p.id}">${t("선생님 준비 노트 보기")} ›</button></div></div></article>`;
+}
+function goChip(p){
+  const q = goPic(p);
+  return `<button class="mo-chip" type="button" data-open="go:${p.id}">${q ? `<img src="${thumb(q.src)}" alt="" loading="lazy" style="object-position:${posOf(q)}" data-emb="${p.emb || "hanok"}">` : `<span class="mo-chip-mark" aria-hidden="true">✦</span>`}<span class="mo-chip-tx"><b>${esc(p.name)}</b><span>${esc(p.area)}</span></span></button>`;
+}
+function renderGoFeat(){
+  const box = $("#goFeat"); if (!box) return;
+  const more = PLACES.filter(p => !FRONT_PLACES.includes(p.id)), home = more.filter(p => !p.abroad), away = more.filter(p => p.abroad);
+  const one = (l, k) => l.length ? l[(GO_DAY + k) % l.length] : null, a = one(home, 0), b = one(away, 1);
+  const rest = (l, x) => l.filter(p => p !== x), rh = rest(home, a), ra = rest(away, b);
+  const row = (label, l) => l.length ? `<div class="mo-more"><span class="mo-more-h">${esc(label)}</span>${l.map(goChip).join("")}</div>` : "";
+  box.innerHTML = `<div class="gf-hd"><h3 id="goFeatTitle">${t("더 많은 곳")}</h3><p class="small muted">${t("국내 {a}곳, 해외 {b}곳이에요. 사진이나 이름을 누르면 선생님 준비 노트가 열려요.", {a: home.length, b: away.length})}</p></div>
+    <div class="mo-pair">${[a, b].filter(Boolean).map(goCard).join("")}</div>
+    ${row(t("국내 {n}곳 더", {n: rh.length}), rh)}${row(t("해외 {n}곳 더", {n: ra.length}), ra)}`;
+  guardImgs(box);
 }
 /* ---------- 취향대로 고르는 한 해 행사 · 계획표 (고른 것은 이 기기에만 저장) ---------- */
 const TASTE_KEYS = ["craft","food","music","out","share","word"];
