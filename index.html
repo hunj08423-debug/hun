@@ -98,40 +98,58 @@ button:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visi
 .rooms a[aria-current] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
 .rooms .dot { width: 8px; height: 8px; border-radius: 50%; background: #B08A2E; }
 .rooms .new { font-size: 0.7rem; font-weight: 700; color: #7A5B12; background: #F6EEDA; border-radius: 999px; padding: 2px 7px; }
-/* ---------- 한국어 첫 화면 (viewHomeKo) ---------- */
+/* ---------- 한국어 첫 화면 (viewHomeKo) ----------
+   큰 단추는 '이번 주 준비 시작하기' 하나. 나머지 도구는 '다른 도구'에 접어 둡니다. */
 .hm { display: flex; flex-direction: column; }
 .hm > .nw { margin-top: 1rem; }
-.hm-menu { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 2.4rem; scroll-margin-top: 1rem; }
-.hm-menu > h2 { font-size: clamp(1.45rem, 5.4vw, 2.1rem); line-height: 1.38; }
-.hm-lead { color: var(--muted); max-width: 44em; }
-.hm-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; margin-top: 0.9rem; }
-.hm-card { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.2rem 0.95rem; color: var(--ink); text-decoration: none; display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; font: inherit; cursor: pointer; transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease; }
-.hm-card:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 14px 28px -22px rgba(20, 16, 10, 0.5); }
-.hm-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.hm-card:disabled { opacity: 0.6; cursor: default; }
-.hm-tag { font-size: 0.82rem; font-weight: 700; color: var(--warm); letter-spacing: 0.02em; }
-.hm-name { font-family: var(--font-head); font-weight: 700; font-size: 1.14rem; line-height: 1.4; }
-.hm-desc { font-size: 0.94rem; color: var(--muted); line-height: 1.65; }
-.hm-foot { margin-top: auto; padding-top: 0.55rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.82rem; color: var(--faint, var(--muted)); }
-.hm-foot .tag { margin: 0; }
-.hm-go { color: var(--accent); font-weight: 700; font-size: 1.25rem; line-height: 1; }
+.hm-tools { margin-top: 3.4rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.hm-tools > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 58px; padding: 0.95rem 1.2rem; cursor: pointer; }
+.hm-tools > summary::-webkit-details-marker { display: none; }
+.hm-tools > summary::after { content: ""; flex: none; width: 0.55rem; height: 0.55rem; margin-right: 0.3rem; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: translateY(-0.15rem) rotate(45deg); transition: transform 0.2s ease; }
+.hm-tools[open] > summary::after { transform: translateY(0.15rem) rotate(-135deg); }
+.hm-tools[open] > summary { border-bottom: 1px solid var(--line); }
+.hm-tools > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 14px; }
+.ht-sum { display: flex; flex-direction: column; gap: 0.15rem; }
+.ht-title { font-family: var(--font-head); font-weight: 700; font-size: 1.12rem; color: var(--ink); }
+.ht-sub { font-size: 0.88rem; color: var(--muted); }
+.ht-body { padding: 0.7rem 0.7rem 0.9rem; }
+.ht-list { display: grid; grid-template-columns: 1fr; gap: 0.15rem 1.4rem; }
+.ht-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "when go" "name go"; align-items: center; column-gap: 0.8rem; row-gap: 0.1rem; width: 100%; min-height: 48px; padding: 0.7rem 0.6rem; border: 0; border-radius: 10px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.ht-row:hover:not(:disabled) { background: var(--accent-soft); }
+.ht-row:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.ht-row:disabled { opacity: 0.5; cursor: default; }
+.ht-when { grid-area: when; text-wrap: balance; font-size: 0.82rem; font-weight: 700; color: var(--warm); letter-spacing: 0.01em; }
+.ht-name { grid-area: name; text-wrap: balance; font-family: var(--font-head); font-weight: 700; font-size: 1.06rem; line-height: 1.45; }
+.ht-ai { display: inline-block; margin-left: 0.45rem; padding: 0 0.32rem; border: 1px solid currentColor; border-radius: 4px; font-family: var(--font-body); font-size: 0.7rem; font-weight: 700; line-height: 1.5; color: var(--accent); vertical-align: 0.18em; }
+.ht-go { grid-area: go; color: var(--accent); font-weight: 700; font-size: 1.25rem; line-height: 1; }
+.ht-off { margin: 0.6rem 0.6rem 0; }
 .hm-trust { margin-top: 3.2rem; padding-top: 1.4rem; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.45rem; max-width: 46em; }
 .hm-trust-h { font-weight: 700; color: var(--accent); }
 .hm-verse { font-size: 0.9rem; color: var(--muted); }
 .hm > details.card { margin-top: 2rem; }
-@media (min-width: 640px) { .hm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.top-rooms { display: none; }
+@media (min-width: 640px) { .ht-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1000px) {
-  /* PC에서는 '절기와 그림'처럼: 탭은 머리줄 가운데, 첫 화면은 너비 1120px까지 넓게 */
-  body:has(#app .hm) { margin-left: 0; margin-right: 0; }
-  body:has(#app .hm) .wrap { position: relative; }
-  body:has(#app .hm) header.top { margin-inline: calc((100% - min(1120px, 100vw - 2 * clamp(32px, 4vw, 64px))) / 2); margin-bottom: 0; border-bottom: 0; min-height: 76px; padding-block: 14px; box-sizing: border-box; }
-  .hm { margin-inline: calc((100% - min(1120px, 100vw - 2 * clamp(32px, 4vw, 64px))) / 2); }
-  body:has(#app .hm) .foot { margin-inline: calc((100% - min(1120px, 100vw - 2 * clamp(32px, 4vw, 64px))) / 2); }
-  .hm > .rooms { position: absolute; top: calc(0.9rem + 9px); left: 50%; transform: translateX(-50%); width: min(420px, 34vw); z-index: 2; }
+  /* PC에서는 '절기와 그림'처럼: 머리줄은 너비 1120px까지, 탭은 머리줄 가운데(모든 화면).
+     첫 화면은 넓게, 안쪽 화면의 본문은 읽기 좋은 너비(880px)로 가운데에 둡니다. 영어 화면은 그대로예요. */
+  html:not([lang="en"]) body { margin-left: 0; margin-right: 0; }
+  html:not([lang="en"]) .wrap { --page: min(1120px, calc(100vw - 2 * clamp(32px, 4vw, 64px))); --read: min(880px, var(--page)); }
+  html:not([lang="en"]) header.top { position: relative; margin-inline: calc((100% - var(--page)) / 2); min-height: 76px; padding-block: 14px; box-sizing: border-box; flex-wrap: nowrap; margin-bottom: 2.4rem; border-bottom: 0;
+    border-image: linear-gradient(to top, var(--line) 1px, transparent 1px) fill 0 / / 0 100vmax; }
+  html:not([lang="en"]) .top-rooms { display: grid; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(420px, 34vw); margin: 0; z-index: 2; }
+  html:not([lang="en"]) body:has(#app .hm) header.top { margin-bottom: 0; border-image: none; }
+  html:not([lang="en"]) #app > :not(.hm) { margin-inline: calc((100% - var(--read)) / 2); }
+  html:not([lang="en"]) .foot { margin-inline: calc((100% - var(--page)) / 2); }
+  html:not([lang="en"]) .kids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+  html:not([lang="en"]) .kids > .kid-btn { display: flex; flex-direction: column; justify-content: flex-start; }
+  .hm { margin-inline: calc((100% - var(--page)) / 2); }
+  .hm > .rooms { display: none; }
   .hm > .nw { margin-top: 0; }
-  .hm-menu { margin-top: 3rem; gap: 0.85rem; }
-  .hm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.2rem; }
-  .hm-card { padding: 1.35rem 1.4rem 1.1rem; }
+  .hm-tools { margin-top: 4.6rem; }
+  .hm-tools > summary { padding: 1.05rem 1.6rem; }
+  .ht-body { padding: 0.9rem 1rem 1.2rem; }
+  .ht-list { gap: 0.3rem 2.2rem; }
+  .ht-row { padding: 0.8rem 0.9rem; }
   .hm-trust { margin-top: 4.2rem; }
 }
 .promise { background: var(--accent-soft); border-radius: 0.9rem; padding: 1rem 1.15rem; }
@@ -258,8 +276,8 @@ details.guide .g-h { font-weight: 700; font-size: 0.85rem; color: var(--muted); 
 #printArea { display: none; }
 @media print {
   body:not(.print-one) button:not(.brand), body:not(.print-one) .composer, body:not(.print-one) textarea { display: none !important; }
-  body:not(.print-one) button.hm-card { display: flex !important; break-inside: avoid; }
-  .hm-go { display: none; }
+  body:not(.print-one) button.ht-row { display: grid !important; break-inside: avoid; }
+  .ht-go, .hm-tools > summary::after { display: none; }
   .bubble, .check, .quote, .res, .notice, .coach { break-inside: avoid; }
   .bubble, .pill, .tag, .notice, .check, .coach { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body.print-one > *:not(#printArea) { display: none !important; }
@@ -276,6 +294,7 @@ details.guide .g-h { font-weight: 700; font-size: 0.85rem; color: var(--muted); 
 <div class="wrap">
   <header class="top">
     <button class="brand" type="button" id="brandBtn">그림과 질문 노트</button>
+    <nav class="rooms top-rooms" aria-label="방 고르기"><a href="./" aria-current="page" data-room-home>질문과 대화</a><a href="feel.html"><span class="dot" aria-hidden="true"></span>절기와 그림</a></nav>
     <span class="top-tools"><a class="size-btn lang-btn" id="langBtn" href="?lang=en" lang="en" hreflang="en">English</a><button class="size-btn" id="sizeBtn" type="button" aria-pressed="false">글자 크게</button></span>
   </header>
   <main id="app" aria-live="polite"></main>
@@ -521,6 +540,10 @@ function clearPackParam() {
   } catch (e) {}
 }
 document.getElementById("brandBtn").addEventListener("click", () => { if (S.ctl) S.ctl.abort(); S.pack = null; clearPackParam(); go("home"); });
+/* PC 머리줄의 '질문과 대화' 탭: 다시 불러오지 않고 첫 화면으로 */
+document.querySelector("[data-room-home]").addEventListener("click", e => { e.preventDefault(); document.getElementById("brandBtn").click(); });
+/* 인쇄할 때는 접어 둔 '다른 도구'를 펼쳐서 목록이 나오게 */
+window.addEventListener("beforeprint", () => { const d = document.getElementById("homeTools"); if (d) d.open = true; });
 /* 독립 주소: 맨 아래 안내를 이 사이트에 맞게 바꾸고 운영 정보를 붙입니다 */
 if (Object.keys(SITE).length) {
   const foot = document.querySelector(".foot");
@@ -622,6 +645,7 @@ function reviewerDetails() {
         <p>교사 모임에서 함께 쓰실 때는 '선생님의 마음과 교회의 자리' 맨 아래의 <b>30분 진행 순서</b>를 참고하세요.</p>
         <p><b>최근 바뀐 점 (2026년 11~12월)</b></p>
         <ul>
+          <li><b>첫 화면을 줄였습니다(12월).</b> 큰 단추는 '이번 주 준비 시작하기' 하나만 두고, 나머지 도구 여덟 가지는 첫 화면 아래 <b>'다른 도구'</b>에 접어 두었습니다. 기능은 그대로입니다.</li>
           <li><b>'다음 주에 다시 꺼내기'를 더했습니다(12월).</b> 주일에 들은 질문을 다음 주일에 다시 꺼낼 수 있게 5분 동안 준비하는 화면입니다. 첫 화면 맨 위에는 카라바조의 「의심하는 도마」와 요한복음 20장을 두었습니다.</li>
           <li><b>영어판을 열었습니다.</b> 맨 위의 'English'를 누르면 '질문과 대화' 전체(장면 20개, 자료 길잡이, AI 대화)를 영어로 볼 수 있습니다. 영어판의 위기 상담 안내는 사는 곳의 창구로 바꿨습니다.</li>
           <li><b>'절기와 그림' 탭을 함께 두었습니다.</b> 교회 달력을 따라 색이 바뀌고, 그림으로 여는 질문, 절기 전통 28가지, 함께 가 볼 곳 12곳, 순례 수첩과 6개 절기 코스가 이어집니다.</li>
@@ -642,49 +666,36 @@ function reviewerDetails() {
 }
 
 /* ---------- 한국어 첫 화면 ----------
-   위쪽: 「의심하는 도마」 그림과 질문, 선생님의 기억, 사진 카드(qp-landing.js, '다음 주에 다시 꺼내기'와 함께 씀)
-   아래쪽: 기능 이름이 아니라 선생님의 상황으로 고르는 메뉴. 영어 화면은 위의 viewHome 그대로입니다. */
-const HOME_KO = [
-  { tag: "받은 질문이 있을 때", href: "next-week.html", name: "다음 주에 다시 꺼내기", ai: false,
-    desc: "그 자리에서 다 답하지 않아도 돼요. 약속하는 한 문장, 5분 준비, 다음 주일에 다시 꺼내요." },
-  { tag: "받은 질문이 있을 때", go: "prep", name: "대화 준비", ai: true,
-    desc: "받은 질문을 적으면 질문 뒤의 마음, 먼저 물어볼 것, 여러 이해, 함께 볼 자료를 한 장으로 정리해요." },
-  { tag: "아이 마음이 궁금할 때", go: "state", name: "마음 상태 살피기", ai: false,
-    desc: "흔들리는지, 궁금한지, 반박하고 싶은지, 상처받았는지에 따라 첫마디와 건넬 자료가 달라져요." },
-  { tag: "처음이라면", go: "pickScene", name: "장면으로 미리 보기", ai: false,
-    desc: "아이의 질문에 세 가지 대답 가운데 하나를 골라 봐요. 대답마다 아이의 반응과 그 이유가 바로 나와요." },
-  { tag: "실제처럼 연습하고 싶을 때", go: "pickChat", name: "대화 주고받아 보기", ai: true,
-    desc: "AI가 아이 역할을 해요. 평소처럼 대답하면 아이가 반응하고, 끝나면 대답하는 태도를 함께 돌아봐요." },
-  { tag: "말이 잘 안 통할 때", go: "translate", name: "같은 핵심, 다른 언어", ai: false,
-    desc: "같은 핵심을 과학·이성, 말씀·교리, 성령·체험, 삶·정의의 언어로 옮겨 봐요." },
-  { tag: "함께 볼 자료가 필요할 때", go: "library", name: "자료 길잡이", ai: false,
-    desc: "상황을 고르면 맞는 자료와 활용법이 나와요. 우리 교회 자료 목록도 만들 수 있어요." },
-  { tag: "모임을 꾸리고 싶을 때", go: "course", name: "질문 모임 6주 과정", ai: false,
-    desc: "함께 먹고, 짧은 영상을 보고, 작은 모임에서 질문을 나누는 6주 모임이에요." },
-  { tag: "선생님 마음이 먼저 힘들 때", go: "heart", name: "선생님의 마음과 교회의 자리", ai: false,
-    desc: "서운할 때, 교회의 가르침과 다르게 들릴 때 지킬 원칙과 첫마디예요." }
+   위쪽: 「의심하는 도마」 그림과 질문, 선생님의 기억, 예시 사진 셋(qp-landing.js, '다음 주에 다시 꺼내기'와 함께 씀)
+   큰 단추는 '이번 주 준비 시작하기' 하나뿐입니다. 좋은 기능도 한꺼번에 많이 보이면 쓰기 어려워서,
+   나머지 도구 여덟 가지는 아래 '다른 도구'에 접어 둡니다(2026년 12월). 영어 화면은 위의 viewHome 그대로입니다. */
+const HOME_TOOLS = [
+  { go: "pickScene", name: "장면으로 미리 보기", when: "대답마다 아이 반응을 보고 싶을 때", ai: false },
+  { go: "pickChat", name: "대화 주고받아 보기", when: "실제처럼 연습하고 싶을 때", ai: true },
+  { go: "state", name: "마음 상태 살피기", when: "아이 마음이 궁금할 때", ai: false },
+  { go: "prep", name: "대화 준비", when: "받은 질문을 정리하고 싶을 때", ai: true },
+  { go: "translate", name: "같은 핵심, 다른 언어", when: "말이 잘 안 통할 때", ai: false },
+  { go: "library", name: "자료 길잡이", when: "함께 볼 자료가 필요할 때", ai: false },
+  { go: "heart", name: "선생님의 마음과 교회의 자리", when: "선생님 마음이 먼저 힘들 때", ai: false },
+  { go: "course", name: "질문 모임 6주 과정", when: "모임을 꾸리고 싶을 때", ai: false }
 ];
 function viewHomeKo() {
   const aiOff = S.ai === "no";
   S.heartFrom = "home";
-  const card = c => {
-    const body = `<span class="hm-tag">${esc(c.tag)}</span><span class="hm-name">${esc(c.name)}</span><span class="hm-desc">${esc(c.desc)}</span><span class="hm-foot">${c.ai ? aiNote() : `<span>AI 없이</span>`}<span class="hm-go" aria-hidden="true">›</span></span>`;
-    return c.href
-      ? `<a class="hm-card" href="${esc(c.href)}">${body}</a>`
-      : `<button class="hm-card" type="button" data-go="${c.go}" ${c.ai && aiOff ? "disabled" : ""}>${body}</button>`;
-  };
+  const row = c => `<button class="ht-row" type="button" data-go="${c.go}" ${c.ai && aiOff ? "disabled" : ""}><span class="ht-when">${esc(c.when)}</span><span class="ht-name">${esc(c.name)}${c.ai ? `<span class="ht-ai">AI</span>` : ""}</span><span class="ht-go" aria-hidden="true">›</span></button>`;
   app.innerHTML = `
   <div class="hm">
     <nav class="rooms" aria-label="방 고르기"><a aria-current="page">질문과 대화</a><a href="feel.html"><span class="dot" aria-hidden="true"></span>절기와 그림</a></nav>
-    ${QPLanding.html({ heading: "h1", inset: true, skipTo: "homeMenu",
+    ${QPLanding.html({ heading: "h1", inset: true,
       startNote: "주일에 들은 질문을 다음 주일에 다시 꺼낼 수 있게, 5분 동안 준비해 보세요.",
       startHtml: `<a class="btn wide" href="next-week.html?start=1">이번 주 준비 시작하기 · 5분</a>` })}
-    <section class="hm-menu" id="homeMenu" aria-labelledby="hmT">
-      <h2 id="hmT">아이가 어려운 질문을 할 때,<br>대화를 이어 가는 노트</h2>
-      <p class="hm-lead">모든 것을 알 필요는 없습니다. 질문 뒤에 있는 마음을 살피고, 정직하게 말하고, 좋은 그림과 자료로 다음 대화의 물꼬를 트는 참고 노트입니다. 지금 선생님 상황에 맞는 것부터 골라 보세요.</p>
-      <div class="hm-grid">${HOME_KO.map(card).join("")}</div>
-      ${aiOff ? `<p class="small muted">${aiOffText()}</p>` : ""}
-    </section>
+    <details class="hm-tools" id="homeTools"${S.toolsOpen ? " open" : ""}>
+      <summary><span class="ht-sum"><span class="ht-title">다른 도구 ${HOME_TOOLS.length}가지</span><span class="ht-sub">처음부터 다 볼 필요는 없어요. 필요할 때 하나씩 꺼내 쓰세요.</span></span></summary>
+      <div class="ht-body">
+        <div class="ht-list">${HOME_TOOLS.map(row).join("")}</div>
+        ${aiOff ? `<p class="small muted ht-off">${aiOffText()}</p>` : ""}
+      </div>
+    </details>
     <section class="hm-trust" aria-label="이 노트가 하지 않는 일">
       <p class="hm-trust-h">선생님의 신앙 고백을 바꾸라고 하지 않습니다.</p>
       <p>무엇을 믿고 가르칠지는 말씀과 각 교회가 정합니다. 이 노트는 그 믿음을 아이에게 어떻게 전할지, 대답하는 태도를 함께 연습합니다.</p>
@@ -692,6 +703,8 @@ function viewHomeKo() {
     </section>
     ${reviewerDetails()}
   </div>`;
+  const tools = document.getElementById("homeTools");
+  tools.addEventListener("toggle", () => { S.toolsOpen = tools.open; });
   app.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
   QPLanding.bind(app);
 }
