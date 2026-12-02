@@ -48,7 +48,6 @@
 .nw-in .nw-memory { padding: 0 0.3rem; }
 .nw-in .nw-every { padding: 0; }
 /* 첫 화면 위쪽이 끝나는 자리: 아래 내용과 붙어 보이지 않게 숨 쉴 자리와 가는 줄을 둡니다 */
-.nw-in::after { content: ""; display: block; height: 1px; background: var(--line); margin-top: 3.4rem; }
 .nw p { margin: 0; }
 .nw-band { background: var(--deep); color: var(--light); text-align: center; padding: 2.4rem 1.25rem 5rem; }
 .nw-eyebrow { color: var(--gold); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; }
@@ -86,6 +85,7 @@
 .nw-small { font-size: 0.9rem; }
 .nw-muted { color: var(--muted); }
 .nw-others .nw-note { margin-top: 0.8rem; }
+.nw-sheet-in > .nw-others { margin: -0.5rem 0.35rem 0; }
 
 .nw-memory { max-width: 40rem; margin: 3.4rem auto 0; padding: 0 1.25rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.9rem; }
 .nw-memq { font-family: var(--font-head); font-size: clamp(1.4rem, 5.4vw, 1.95rem); font-weight: 600; line-height: 1.5; text-wrap: balance; }
@@ -96,6 +96,7 @@
 .nw-every { max-width: 1120px; margin: 3.6rem auto 0; padding: 0 1.1rem; display: flex; flex-direction: column; gap: 0.9rem; text-align: left; }
 .nw-every .nw-h { font-family: var(--font-head); font-size: clamp(1.35rem, 5vw, 2rem); line-height: 1.35; margin: 0; }
 .nw-every > p { max-width: 40em; }
+.nw-every > p + p { margin-top: -0.55rem; }
 .nw-cards { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(16rem, 84%); gap: 0.9rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0.2rem 0.1rem 0.6rem; margin-top: 0.3rem; }
 .nw-card { scroll-snap-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
 .nw-pic { position: relative; aspect-ratio: 4 / 3; background: #14110D; }
@@ -116,6 +117,11 @@
   .nw-sheet { margin-top: -6.4rem; padding: 0; max-width: var(--page); }
   .nw-sheet-in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.8rem; padding: 2rem; align-items: start; border-radius: 24px; }
   .nw-ask { padding: 0.3rem 0.6rem 0 0; }
+  /* '다른 사람들은 무엇을 보았을까요?'는 그림과 질문 아래에 가로로 펼쳐져요(그림 밑이 비지 않게) */
+  .nw-sheet-in > .nw-others { grid-column: 1 / -1; margin: -0.6rem 0 0; padding: 0 1.4rem; }
+  .nw details.nw-others[open] { padding-bottom: 1.3rem; }
+  .nw-others ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3.2rem; row-gap: 0.75rem; margin-top: 0.8rem; }
+  .nw-others li + li { margin-top: 0; }
   .nw-memory { margin-top: 5.5rem; }
   .nw-every { margin-top: 5.5rem; padding: 0; max-width: var(--page); }
   .nw-cards { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
@@ -127,7 +133,6 @@
   .nw-in .nw-sheet-in { gap: 44px; padding: 44px; }
   .nw-in .nw-every { margin: 5.5rem var(--out) 0; padding: 0; }
   .nw-in .nw-cards { gap: 1.25rem; }
-  .nw-in::after { margin: 5rem var(--out) 0; }
 }
 @media print { .nw { display: none !important; } }
 `;
@@ -176,13 +181,13 @@
           <figure class="nw-verse"><figcaption>도마 · 요한복음 20:25</figcaption><blockquote>“${esc(THOMAS.said)}”</blockquote></figure>
           <figure class="nw-verse"><figcaption>여드레 뒤, 예수님 · 요한복음 20:27</figcaption><blockquote>“${esc(THOMAS.reply)}”</blockquote></figure>
         </div>
-        <details class="nw-others">
-          <summary>다른 사람들은 무엇을 보았을까요?</summary>
-          <p class="nw-small nw-muted">정답이 아니라, 이 본문을 읽은 사람들이 자주 짚어 온 것들이에요.</p>
-          <ul class="nw-small">${THOMAS.seen.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-          <p class="nw-small nw-muted nw-note">여기 없는 것을 보셨어도 괜찮아요. 본문과 어긋나지 않는다면, 선생님이 본 것도 이 그림이 여는 답이에요.</p>
-        </details>
       </div>
+      <details class="nw-others">
+        <summary>다른 사람들은 무엇을 보았을까요?</summary>
+        <p class="nw-small nw-muted">정답이 아니라, 이 본문을 읽은 사람들이 자주 짚어 온 것들이에요.</p>
+        <ul class="nw-small">${THOMAS.seen.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+        <p class="nw-small nw-muted nw-note">여기 없는 것을 보셨어도 괜찮아요. 본문과 어긋나지 않는다면, 선생님이 본 것도 이 그림이 여는 답이에요.</p>
+      </details>
     </div></section>`;
     const memory = `<section class="nw-memory" aria-labelledby="nwMemT">
       <p class="nw-label" id="nwMemT">선생님의 기억 하나</p>
@@ -193,7 +198,8 @@
     </section>`;
     const every = `<section class="nw-every" aria-labelledby="nwEvT">
       <${sub} class="nw-h" id="nwEvT">이번 주일에도, 어딘가에서</${sub}>
-      <p class="nw-muted">예배 끝난 계단에서, 학원 가는 길에서, 차 한 잔 앞에서. 사진처럼 보이지만 모두 AI로 만든 그림이고, 실제 인물이 아니에요.</p>
+      <p>예배 끝난 계단에서, 학원 가는 길에서, 차 한 잔 앞에서. 아직 받은 질문이 없다면, 이 가운데 하나로 먼저 연습해 보세요.</p>
+      <p class="nw-small nw-muted">사진처럼 보이지만 모두 AI로 만든 그림이고, 실제 인물이 아니에요.</p>
       <div class="nw-cards">${EVERY.map(c => `<article class="nw-card">
           <div class="nw-pic"><img ${pic(c.src, "(min-width: 1000px) 360px, 84vw")} alt="${esc(c.alt)}" loading="lazy" decoding="async"><span class="nw-ai">AI 그림</span></div>
           <div class="nw-bd">
