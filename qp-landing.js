@@ -47,6 +47,8 @@
 .nw-in .nw-sheet { padding: 0 0.55rem; }
 .nw-in .nw-memory { padding: 0 0.3rem; }
 .nw-in .nw-every { padding: 0; }
+/* 첫 화면 위쪽이 끝나는 자리: 아래 내용과 붙어 보이지 않게 숨 쉴 자리와 가는 줄을 둡니다 */
+.nw-in::after { content: ""; display: block; height: 1px; background: var(--line); margin-top: 3.4rem; }
 .nw p { margin: 0; }
 .nw-band { background: var(--deep); color: var(--light); text-align: center; padding: 2.4rem 1.25rem 5rem; }
 .nw-eyebrow { color: var(--gold); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; }
@@ -110,17 +112,22 @@
   .nw-title { font-size: clamp(2rem, 3.2vw, 2.55rem); }
   .nw-line { font-size: 1.05rem; }
   .nw-band.nw-sm { padding: 2.2rem 2rem 2.4rem; }
-  .nw-sheet { margin-top: -6.4rem; padding: 0 2rem; }
+  .nw { --page: min(1120px, calc(100vw - 2 * clamp(32px, 4vw, 64px))); }
+  .nw-sheet { margin-top: -6.4rem; padding: 0; max-width: var(--page); }
   .nw-sheet-in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.8rem; padding: 2rem; align-items: start; border-radius: 24px; }
   .nw-ask { padding: 0.3rem 0.6rem 0 0; }
-  .nw-memory { margin-top: 4.8rem; }
-  .nw-every { margin-top: 4.8rem; padding: 0 2rem; }
+  .nw-memory { margin-top: 5.5rem; }
+  .nw-every { margin-top: 5.5rem; padding: 0; max-width: var(--page); }
   .nw-cards { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
-  .nw-in .nw-band { border-radius: 24px; }
-  .nw-in .nw-title { font-size: clamp(2rem, 3.2vw, 2.55rem); }
-  .nw-in .nw-sheet { padding: 0 1.4rem; }
-  .nw-in .nw-sheet-in { gap: 2rem; padding: 1.6rem; }
-  .nw-in .nw-every { padding: 0; }
+  /* PC에서는 '절기와 그림'처럼: 짙은 띠는 화면 끝까지, 그림 종이와 사진 카드는 너비 1120px까지 */
+  .nw-in { --page: min(1120px, calc(100vw - 2 * clamp(32px, 4vw, 64px))); --out: calc((100% - var(--page)) / 2); }
+  .nw-in .nw-band { margin-inline: var(--out); border-radius: 0; background: none; border-image: conic-gradient(var(--deep) 0 0) fill 0 / / 0 100vmax; padding: 3.4rem 2rem 8.6rem; }
+  .nw-in .nw-title { font-size: clamp(2.1rem, 2.6vw, 2.75rem); line-height: 1.28; max-width: none; }
+  .nw-in .nw-sheet { margin: -6.6rem var(--out) 0; padding: 0; }
+  .nw-in .nw-sheet-in { gap: 44px; padding: 44px; }
+  .nw-in .nw-every { margin: 5.5rem var(--out) 0; padding: 0; }
+  .nw-in .nw-cards { gap: 1.25rem; }
+  .nw-in::after { margin: 5rem var(--out) 0; }
 }
 @media print { .nw { display: none !important; } }
 `;

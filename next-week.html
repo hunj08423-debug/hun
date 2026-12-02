@@ -147,6 +147,13 @@ body[data-view="home"] .wrap { margin-top: 3rem; }
 .loop li { counter-increment: loop; display: grid; grid-template-columns: 2.2rem 1fr; gap: 0.5rem; align-items: baseline; margin: 0; }
 .loop li::before { content: counter(loop); font-family: var(--font-head); font-weight: 700; font-size: 1.3rem; line-height: 1; color: var(--accent); text-align: center; }
 .tool-head { border-top: 1px solid var(--line); padding-top: 1.6rem; }
+@media (min-width: 1000px) {
+  /* PC에서는 '절기와 그림'처럼 탭을 머리줄 가운데에 둡니다 */
+  body[data-view="home"] .shell { max-width: calc(min(1120px, 100vw - 2 * clamp(32px, 4vw, 64px)) + 2.2rem); }
+  body[data-view="home"] .top { margin-bottom: 0; border-bottom: 0; min-height: 76px; padding-block: 14px; box-sizing: border-box; }
+  body[data-view="home"] .rooms-row { position: absolute; top: calc(0.75rem + 9px); left: 50%; transform: translateX(-50%); width: min(420px, 34vw); margin: 0; padding: 0; z-index: 2; }
+  #landing .nw { margin-top: 0; }
+}
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
 @media print { .top, .foot, .btn, .back, .link-btn, #landing { display: none !important; } }
 </style>
