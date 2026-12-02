@@ -248,6 +248,7 @@ details.guide .g-h { font-weight: 700; font-size: 0.85rem; color: var(--muted); 
 <script src="qp-content.js"></script>
 <script src="qp-en.js"></script>
 <script src="qp-thinkers.js"></script>
+<script src="qp-landing.js"></script>
 <script src="qp-bridge.js"></script>
 <script>
 
@@ -545,13 +546,21 @@ const HOME_GROUPS = [
     ["library", "자료 길잡이", "상황을 고르면 맞는 자료와 활용법이 나옵니다. 우리 교회 자료 목록도 만들 수 있습니다.", false],
     ["course", "질문 모임 6주 과정", "함께 먹고, 짧은 영상을 보고, 작은 모임에서 질문을 나누는 6주 모임입니다.", false]] }
 ];
+/* 첫 화면 맨 위: 「의심하는 도마」 그림과 질문 (qp-landing.js, '다음 주에 다시 꺼내기'와 함께 씀). 한국어 화면에서만 보입니다. */
+function homeLanding() {
+  if (window.QP_LANG === "en" || !window.QPLanding) return "";
+  return QPLanding.html({ heading: "h2", inset: true, skipTo: "homeMenu",
+    startNote: "주일에 들은 질문을 다음 주일에 다시 꺼낼 수 있게, 5분 동안 준비해 보세요.",
+    startHtml: `<a class="btn wide" href="next-week.html?start=1">이번 주 준비 시작하기 · 5분</a>` });
+}
 function viewHome() {
   const aiOff = S.ai === "no";
   S.heartFrom = "home";
   app.innerHTML = `
   <div class="stack-lg">
     <nav class="rooms" aria-label="방 고르기"><a aria-current="page">질문과 대화</a><a href="feel.html"><span class="dot" aria-hidden="true"></span>절기와 그림</a></nav>
-    <div class="stack">
+    ${homeLanding()}
+    <div class="stack" id="homeMenu">
       <h1>아이가 어려운 질문을 할 때,<br>대화를 이어 가는 노트</h1>
       <p class="muted">모든 것을 알 필요는 없습니다. 질문 뒤에 있는 마음을 살피고, 정직하게 말하고, 좋은 그림과 자료로 다음 대화의 물꼬를 트는 참고 노트입니다.</p>
     </div>
@@ -573,8 +582,9 @@ function viewHome() {
         </ul>
         <p>돌아보기 기준 네 가지(질문과 마음을 반기기, 확실한 것과 갈리는 것 나누기, 자기 믿음을 정직하게 말하기, 다음 대화의 문 열어 두기)는 누구도 바꿀 수 없도록 고정되어 있습니다. 쓰신 내용은 저장되지 않습니다.</p>
         <p>교사 모임에서 함께 쓰실 때는 '선생님의 마음과 교회의 자리' 맨 아래의 <b>30분 진행 순서</b>를 참고하세요.</p>
-        <p><b>최근 바뀐 점 (2026년 11월)</b></p>
+        <p><b>최근 바뀐 점 (2026년 11~12월)</b></p>
         <ul>
+          <li><b>'다음 주에 다시 꺼내기'를 더했습니다(12월).</b> 주일에 들은 질문을 다음 주일에 다시 꺼낼 수 있게 5분 동안 준비하는 화면입니다. 첫 화면 맨 위에는 카라바조의 「의심하는 도마」와 요한복음 20장을 두었습니다.</li>
           <li><b>영어판을 열었습니다.</b> 맨 위의 'English'를 누르면 '질문과 대화' 전체(장면 20개, 자료 길잡이, AI 대화)를 영어로 볼 수 있습니다. 영어판의 위기 상담 안내는 사는 곳의 창구로 바꿨습니다.</li>
           <li><b>'절기와 그림' 탭을 함께 두었습니다.</b> 교회 달력을 따라 색이 바뀌고, 그림으로 여는 질문, 절기 전통 28가지, 함께 가 볼 곳 12곳, 순례 수첩과 6개 절기 코스가 이어집니다.</li>
           <li>자료 길잡이에 '학문으로 보는 성경·종교' 주제와 '교회 말에 거부감이 큰 사람과 이야기할 때' 상황을 더했습니다. 쓰기 까다로운 자료에는 <b>처음 쓰는 법</b>(영어인지, 가입이 필요한지, 찾는 법, 건넬 때 보낼 말)을 붙였습니다.</li>
@@ -592,6 +602,7 @@ function viewHome() {
     </details>
   </div>`;
   app.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
+  if (window.QPLanding) QPLanding.bind(app);
 }
 
 function viewPick(mode) {
