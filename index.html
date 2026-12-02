@@ -127,6 +127,7 @@ button:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visi
 .hm-trust-h { font-weight: 700; color: var(--accent); }
 .hm-verse { font-size: 0.9rem; color: var(--muted); }
 .hm > details.card { margin-top: 2rem; }
+.hm-credit { margin-top: 1.4rem; max-width: 46em; }
 .top-rooms { display: none; }
 @media (min-width: 640px) { .ht-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1000px) {
@@ -645,6 +646,7 @@ function reviewerDetails() {
         <p>교사 모임에서 함께 쓰실 때는 '선생님의 마음과 교회의 자리' 맨 아래의 <b>30분 진행 순서</b>를 참고하세요.</p>
         <p><b>최근 바뀐 점 (2026년 11~12월)</b></p>
         <ul>
+          <li><b>첫 화면에서 바로 연습해 봅니다(12월).</b> '오늘의 질문'의 '질문 듣기'를 누르면 아이가 말을 걸고 3초를 셉니다. 방금 나온 말을 적거나 보기에서 고르면, 아이에게 필요했던 것과 다음에 해 볼 것 하나, 함께 볼 자료가 이어집니다. 질문은 날마다 하나씩 바뀝니다.</li>
           <li><b>첫 화면을 줄였습니다(12월).</b> 큰 단추는 '이번 주 준비 시작하기' 하나만 두고, 나머지 도구 여덟 가지는 첫 화면 아래 <b>'다른 도구'</b>에 접어 두었습니다. 기능은 그대로입니다.</li>
           <li><b>'다음 주에 다시 꺼내기'를 더했습니다(12월).</b> 주일에 들은 질문을 다음 주일에 다시 꺼낼 수 있게 5분 동안 준비하는 화면입니다. 첫 화면 맨 위에는 카라바조의 「의심하는 도마」와 요한복음 20장을 두었습니다.</li>
           <li><b>영어판을 열었습니다.</b> 맨 위의 'English'를 누르면 '질문과 대화' 전체(장면 20개, 자료 길잡이, AI 대화)를 영어로 볼 수 있습니다. 영어판의 위기 상담 안내는 사는 곳의 창구로 바꿨습니다.</li>
@@ -702,6 +704,7 @@ function viewHomeKo() {
       <p class="hm-verse">“너희 속에 있는 소망에 관한 이유를 묻는 자에게는 대답할 것을 항상 예비하되 온유와 두려움으로 하고” (베드로전서 3:15, 개역한글)</p>
     </section>
     ${reviewerDetails()}
+    <p class="small muted hm-credit">「의심하는 도마」는 저작권이 끝난 카라바조의 그림(위키미디어 공용)이고, 성경 본문은 개역한글판에서 옮겼습니다. '오늘의 질문'에 나오는 사진은 Google Flow로 만든 AI 그림이며, 실제 인물이나 장소를 찍은 사진이 아닙니다.</p>
   </div>`;
   const tools = document.getElementById("homeTools");
   tools.addEventListener("toggle", () => { S.toolsOpen = tools.open; });

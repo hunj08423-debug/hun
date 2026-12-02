@@ -143,11 +143,11 @@ details[open] { padding-bottom: 0.95rem; }
 .rooms a { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; border-radius: 10px; color: var(--ink); font-weight: 500; text-decoration: none; }
 .rooms a[aria-current] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
 .rooms .dot { width: 8px; height: 8px; border-radius: 50%; background: #B08A2E; }
-body[data-view="home"] .wrap { margin-top: 3rem; }
+body[data-view="home"] .wrap { margin-top: 2rem; }
 .loop { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; counter-reset: loop; }
 .loop li { counter-increment: loop; display: grid; grid-template-columns: 2.2rem 1fr; gap: 0.5rem; align-items: baseline; margin: 0; }
 .loop li::before { content: counter(loop); font-family: var(--font-head); font-weight: 700; font-size: 1.3rem; line-height: 1; color: var(--accent); text-align: center; }
-.tool-head { border-top: 1px solid var(--line); padding-top: 1.6rem; }
+.tool-head { padding-top: 0.2rem; }
 .top-rooms { display: none; }
 @media (min-width: 1000px) {
   /* PC에서는 '절기와 그림'처럼: 머리줄은 너비 1120px까지, 탭은 머리줄 가운데(모든 화면).
@@ -162,8 +162,8 @@ body[data-view="home"] .wrap { margin-top: 3rem; }
   #landing .nw { margin-top: 0; }
   h1 { font-size: 1.8rem; }
   .wrap { max-width: calc(760px + 2.2rem); }
-  body[data-view="home"] .wrap { max-width: calc(var(--page) + 2.2rem); margin-top: 5.5rem; }
-  .home-cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3.5rem; align-items: start; border-top: 1px solid var(--line); padding-top: 3rem; }
+  body[data-view="home"] .wrap { max-width: calc(var(--page) + 2.2rem); margin-top: 3.4rem; }
+  .home-cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3.5rem; align-items: start; }
   .home-cols .tool-head { border-top: 0; padding-top: 0; }
   .home-cols .tool-head h2 { font-size: clamp(1.5rem, 1.9vw, 1.9rem); }
   body[data-view="home"] .home-side .promise { background: var(--surface) !important; border: 1px solid var(--line) !important; border-radius: 22px !important;
@@ -204,7 +204,6 @@ body[data-view="home"] .wrap { margin-top: 3rem; }
       </div>
     </details>
     <p class="small muted">여기 적은 내용은 이 기기(브라우저)에만 저장되고 어디로도 보내지 않습니다. 이 화면은 AI를 쓰지 않습니다.</p>
-    <p class="small muted">맨 위의 그림은 카라바조의 「의심하는 도마」(저작권이 끝난 작품, 위키미디어 공용)이고, 성경 본문은 개역한글판에서 옮겼습니다. '이번 주일에도, 어딘가에서'의 사진 세 장은 Google Flow로 만든 AI 그림이며, 실제 인물이나 장소를 찍은 사진이 아닙니다.</p>
     <p class="small muted"><a href="./">그림과 질문 노트 첫 화면으로</a></p>
   </footer>
 </div>
@@ -525,16 +524,15 @@ let landingKey = "";
 function renderLanding() {
   if (S.view !== "home") { landing.hidden = true; if (landingKey) { landing.innerHTML = ""; landingKey = ""; } return; }
   landing.hidden = false;
-  const returning = DB.items.length > 0;
-  const draft = DB.draft && String(DB.draft.said || "").trim() ? DB.draft : null;
-  const key = (returning ? "r" : "f") + (draft ? "d" : "");
+  const key = "tool";
   if (key === landingKey) return;
   landingKey = key;
   const rooms = `<div class="rooms-row"><nav class="rooms" aria-label="방 고르기"><a href="./" aria-current="true">질문과 대화</a><a href="feel.html"><span class="dot" aria-hidden="true"></span>절기와 그림</a></nav></div>`;
   /* qp-landing.js를 불러오지 못해도 아래 도구는 그대로 쓸 수 있어요 */
   if (!window.QPLanding) { landing.innerHTML = rooms; return; }
-  const o = { heading: "h1", eyebrow: "다음 주에 다시 꺼내기" };
-  landing.innerHTML = rooms + (returning ? QPLanding.compact(o) : QPLanding.html(Object.assign(o, { startHtml: startHtml(draft) })));
+  /* 그림·기억·'오늘의 질문'은 본 화면(./) 첫 화면에 있어요. 여기는 도구 화면이라 작은 제목 띠만 둡니다. */
+  landing.innerHTML = rooms + QPLanding.compact({ heading: "h1", title: "다음 주에 다시 꺼내기",
+    sub: "그 자리에서 다 답하지 않아도 돼요. 약속하는 한 문장과 5분 준비면, 다음 주일에 다시 꺼낼 수 있어요." });
   QPLanding.bind(landing);
 }
 VIEW.s1 = () => {
