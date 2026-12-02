@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>다음 주 준비 · 그림과 질문 노트</title>
+<meta name="description" content="아이의 어려운 질문에 그 자리에서 다 대답하지 않아도 됩니다. 한 문장으로 약속하고, 5분 준비해서, 다음 주일에 다시 꺼내는 교사용 화면입니다.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="의심하는 아이는 믿음에서 멀어지는 중일까요, 다가오는 중일까요?">
+<meta property="og:description" content="교회 다니는 고등학생의 70% 이상이 신앙을 심각하게 의심해 본 적이 있지만, 그 이야기를 누구에게든 털어놓은 학생은 절반도 되지 않았습니다. (교사용 시험판)">
+<meta property="og:image" content="https://note.christculture.net/img/thomas.jpg">
+<meta name="theme-color" content="#F6F3EC">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap">
+<style>
+/* 시험판 · 다음 주 준비
+   본 화면(index.html)과 같은 색과 글꼴을 쓰고, 한 화면에 한 가지 일만 하게 했습니다. */
+:root {
+  --bg: #F6F3EC; --surface: #FBF9F5; --ink: #1B1A17; --muted: #524E46; --line: rgba(27, 26, 23, 0.12);
+  --accent: #1E3830; --accent-ink: #FBF9F5; --accent-soft: #EDE8DD;
+  --kid: #EDE8DD; --me: #F4EFE2; --me-line: rgba(143, 104, 56, 0.34); --warm: #7A5424;
+  --good: #1E4735; --good-soft: #E5EBE5; --mid: #7B531E; --mid-soft: #F2E9D8; --low: #8A2E22; --low-soft: #F2E3DE;
+  --mark: #F4DFA9;
+  --font-body: "Pretendard Variable", "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-head: "Noto Serif KR", "AppleMyungjo", "Batang", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0F1715; --surface: #16211E; --ink: #E7EFEC; --muted: #A6B8B2; --line: #2B3B37;
+    --accent: #63C7B8; --accent-ink: #08201C; --accent-soft: #1B3430;
+    --kid: #1C2D29; --me: #352C14; --me-line: #6B5520; --warm: #F0C873;
+    --good: #84D7A2; --good-soft: #17301F; --mid: #F1BE69; --mid-soft: #33280F; --low: #F2A091; --low-soft: #3A1E19;
+    --mark: #5A4A1C;
+    color-scheme: dark;
+  }
+}
+html { font-size: 112.5%; -webkit-text-size-adjust: 100%; }
+html.big { font-size: 128%; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
+.wrap { max-width: 36rem; margin: 0 auto; padding: 0 1.1rem calc(3rem + env(safe-area-inset-bottom)); }
+.shell { max-width: 36rem; margin: 0 auto; padding: calc(0.75rem + env(safe-area-inset-top)) 1.1rem 0; }
+body[data-view="home"] .shell { max-width: 1120px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--line); margin-bottom: 1.3rem; }
+.brand { font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; color: var(--accent); text-decoration: none; min-height: 2.6rem; display: inline-flex; align-items: center; }
+.size-btn { min-height: 2.6rem; padding: 0.3rem 0.9rem; font: inherit; font-size: 0.92rem; font-weight: 700; border-radius: 2rem; border: 2px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.size-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.4; margin: 0; text-wrap: balance; }
+h1 { font-size: 1.55rem; }
+h2 { font-size: 1.18rem; }
+p { margin: 0; }
+a { color: var(--accent); }
+ul, ol { margin: 0; padding-left: 1.2rem; }
+li + li { margin-top: 0.45rem; }
+.stack { display: flex; flex-direction: column; gap: 1rem; }
+.stack-lg { gap: 1.5rem; }
+.stack-sm { gap: 0.5rem; }
+.muted { color: var(--muted); }
+.small { font-size: 0.9rem; }
+.lead { font-size: 1.05rem; }
+.tag { display: inline-block; font-size: 0.8rem; font-weight: 700; padding: 0.1rem 0.65rem; border-radius: 1rem; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.tag.good { background: var(--good-soft); color: var(--good); }
+.tag.mid { background: var(--mid-soft); color: var(--mid); }
+.label { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.02em; color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; padding: 1.1rem 1.15rem; display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+.promise { background: var(--accent-soft); border-radius: 1rem; padding: 1.1rem 1.15rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.say { font-family: var(--font-head); font-size: 1.2rem; font-weight: 600; line-height: 1.65; }
+.how { background: var(--accent-soft); border-radius: 0.9rem; padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 3.2rem; padding: 0.6rem 1.2rem; border-radius: 0.8rem; border: 2px solid var(--accent); background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 700; font-size: 1.05rem; line-height: 1.4; text-decoration: none; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.wide { width: 100%; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.btn-row .btn { flex: 1 1 9.5rem; }
+.btn.sm { min-height: 2.8rem; padding: 0.45rem 0.85rem; font-size: 0.95rem; }
+.btn-row .btn.sm { flex: 1 1 7rem; }
+body:not([data-view="home"]):not([data-view="meet"]) .foot { display: none; }
+.link-btn { align-self: flex-start; background: none; border: none; padding: 0.3rem 0; font: inherit; color: var(--accent); font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; min-height: 2.4rem; }
+.link-btn.inline { display: inline; min-height: 0; padding: 0; }
+.back { align-self: flex-start; background: none; border: none; color: var(--accent); font: inherit; font-weight: 700; padding: 0.4rem 0; min-height: 2.6rem; cursor: pointer; }
+.progress { display: flex; align-items: center; gap: 0.7rem; }
+.bars { display: flex; gap: 0.3rem; flex: 1; }
+.bars i { flex: 1; height: 0.35rem; border-radius: 1rem; background: var(--line); }
+.bars i.on { background: var(--accent); }
+.progress .n { font-size: 0.88rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.field { display: flex; flex-direction: column; gap: 0.4rem; }
+.field > label, .field > .lab { font-weight: 700; }
+textarea, select, input[type="text"] { width: 100%; font: inherit; font-size: 1.02rem; line-height: 1.6; padding: 0.7rem 0.8rem; border-radius: 0.75rem; border: 2px solid var(--line); background: var(--bg); color: var(--ink); }
+textarea { min-height: 5.2rem; resize: vertical; }
+textarea:focus, select:focus, input:focus { border-color: var(--accent); outline: none; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+h1:focus, h1:focus-visible { outline: none; }
+.hint { font-size: 0.88rem; color: var(--muted); }
+.choice { text-align: left; width: 100%; background: var(--surface); border: 2px solid var(--line); border-radius: 1rem; padding: 0.85rem 1rem; color: var(--ink); font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 0.15rem; }
+.choice .t { font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; }
+.choice .d { font-size: 0.92rem; color: var(--muted); }
+.choice .ex { font-size: 0.92rem; color: var(--warm); }
+.choice[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.chip { min-height: 2.7rem; padding: 0.35rem 0.95rem; border-radius: 2rem; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 0.95rem; cursor: pointer; }
+.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.check { display: flex; gap: 0.75rem; align-items: flex-start; background: var(--surface); border: 2px solid var(--line); border-radius: 1rem; padding: 0.85rem 1rem; cursor: pointer; }
+.check input { width: 1.35rem; height: 1.35rem; margin: 0.25rem 0 0; accent-color: var(--accent); flex: none; }
+.bubble { border-radius: 1rem; padding: 0.75rem 0.95rem; max-width: 94%; }
+.bubble .who { display: block; font-size: 0.8rem; font-weight: 700; color: var(--accent); margin-bottom: 0.1rem; }
+.bubble.kid { background: var(--kid); align-self: flex-start; border-bottom-left-radius: 0.3rem; }
+.bubble.me { background: var(--me); border: 1px solid var(--me-line); align-self: flex-end; border-bottom-right-radius: 0.3rem; }
+.bubble.me .who { color: var(--warm); }
+mark { background: var(--mark); color: inherit; border-radius: 0.2rem; padding: 0 0.1rem; }
+.protect { border: 2px solid var(--low); background: var(--low-soft); border-radius: 0.9rem; padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.protect b { color: var(--low); }
+.protect.soft { border-width: 1px; }
+.mirror { border-left: 4px solid var(--accent); background: var(--surface); border-radius: 0.6rem; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.55rem; }
+.mirror.ok { border-left-color: var(--good); }
+.mirror.try { border-left-color: var(--mid); }
+.notice { border-radius: 0.8rem; padding: 0.8rem 1rem; background: var(--mid-soft); display: flex; flex-direction: column; gap: 0.6rem; }
+.item .q { font-family: var(--font-head); font-weight: 600; font-size: 1.05rem; }
+.moment { border-left: 3px solid var(--warm); padding-left: 0.85rem; }
+.sum { margin: 0; }
+.sum dt { font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+.sum dd { margin: 0.1rem 0 0.9rem; }
+.sum div:last-child dd { margin-bottom: 0; }
+.steps { padding-left: 1.3rem; }
+.steps li { padding-left: 0.2rem; }
+.big-read { font-family: var(--font-head); font-size: 1.45rem; line-height: 1.6; }
+details { border: 1px solid var(--line); border-radius: 0.8rem; background: var(--surface); padding: 0 1rem; }
+details > summary { cursor: pointer; font-weight: 700; padding: 0.75rem 0; min-height: 2.6rem; }
+details[open] { padding-bottom: 0.95rem; }
+.pos { padding-left: 1.1rem; }
+.foot { margin-top: 2.6rem; padding-top: 1.2rem; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.8rem; }
+.toast { position: fixed; left: 50%; bottom: calc(1.2rem + env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: calc(100% - 2rem); background: var(--ink); color: var(--bg); padding: 0.65rem 1.1rem; border-radius: 2rem; font-size: 0.95rem; opacity: 0; transition: opacity 0.2s; pointer-events: none; z-index: 10; }
+.toast.on { opacity: 1; }
+
+/* ---------- 첫 화면 ----------
+   '절기와 그림'의 짜임(짙은 띠 + 그 위에 얹힌 종이 + 그림과 '이 그림이 여는 질문')을 따릅니다.
+   답을 주지 않습니다. 그림과 본문, 질문만 놓고, 무엇을 볼지는 보는 사람에게 맡깁니다. */
+#landing { --deep: #172822; --gold: #D8AF63; --light: #EFE8DC; }
+#landing[hidden] { display: none; }
+.rooms-row { max-width: 1120px; margin: -0.3rem auto 0; padding: 0 1.1rem; }
+.rooms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--line); border-radius: 14px; max-width: 420px; margin: 0 auto; }
+.rooms a { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; border-radius: 10px; color: var(--ink); font-weight: 500; text-decoration: none; }
+.rooms a[aria-current] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.rooms .dot { width: 8px; height: 8px; border-radius: 50%; background: #B08A2E; }
+
+.band { background: var(--deep); color: var(--light); text-align: center; margin-top: 1.1rem; padding: 2.4rem 1.25rem 5rem; }
+.band .eyebrow { color: var(--gold); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; }
+.band h1 { color: #FBF6EC; font-size: clamp(1.5rem, 6.2vw, 2.7rem); line-height: 1.38; margin: 0.6rem auto 0; max-width: 21em; }
+.band h1 span { display: block; }
+.band .band-line { margin: 1rem auto 0; max-width: 33em; color: var(--light); font-size: 1rem; line-height: 1.85; }
+.band .band-ask { margin: 1.1rem auto 0; max-width: 30em; color: var(--gold); font-family: var(--font-head); font-size: 1.12rem; font-weight: 600; line-height: 1.6; }
+.band .band-src { margin-top: 0.7rem; font-size: 0.82rem; }
+.band .band-src a { color: rgba(239, 232, 220, 0.78); }
+.band.sm { padding: 1.6rem 1.25rem 1.8rem; }
+.band.sm h1 { font-size: clamp(1.25rem, 4.6vw, 1.8rem); }
+
+.sheet { position: relative; max-width: 1120px; margin: -3.4rem auto 0; padding: 0 0.7rem; }
+.sheet-in { background: var(--surface); border-radius: 20px; padding: 0.9rem 0.9rem 1.5rem; display: grid; gap: 1.4rem; box-shadow: 0 30px 70px -38px rgba(20, 16, 10, 0.5), 0 2px 8px rgba(20, 16, 10, 0.06); }
+.art { margin: 0; display: flex; flex-direction: column; gap: 0.65rem; }
+.art img { display: block; width: 100%; height: auto; border-radius: 6px; background: #14110D; box-shadow: 0 2px 4px rgba(20, 16, 10, 0.1), 0 22px 44px -22px rgba(20, 16, 10, 0.55); }
+.art figcaption { display: flex; flex-direction: column; gap: 0.1rem; padding: 0 0.15rem; }
+.art figcaption b { font-family: var(--font-head); font-size: 0.98rem; color: var(--ink); }
+.art figcaption span { font-size: 0.85rem; color: var(--muted); }
+
+.ask { display: flex; flex-direction: column; gap: 0.9rem; padding: 0 0.35rem; }
+.ask .label { color: var(--accent); letter-spacing: 0.04em; }
+.ask-q { font-family: var(--font-head); font-size: clamp(1.25rem, 4.6vw, 1.55rem); font-weight: 600; line-height: 1.55; color: var(--ink); }
+.verses { display: grid; gap: 0.6rem; }
+.verse { margin: 0; background: var(--accent-soft); border-radius: 10px; padding: 0.85rem 1rem 0.95rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.verse .who { font-size: 0.82rem; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
+.verse .v { margin: 0; font-family: var(--font-head); font-size: 1.02rem; font-weight: 600; line-height: 1.75; color: var(--ink); }
+.others ul { padding-left: 1.15rem; }
+.others li + li { margin-top: 0.55rem; }
+.others .note { margin-top: 0.8rem; color: var(--muted); }
+
+.memory { max-width: 40rem; margin: 3.4rem auto 0; padding: 0 1.25rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.9rem; }
+.memory .label { color: var(--accent); letter-spacing: 0.04em; }
+.memory .mem-q { font-family: var(--font-head); font-size: clamp(1.4rem, 5.4vw, 1.95rem); font-weight: 600; line-height: 1.5; text-wrap: balance; }
+.memory .turn { font-family: var(--font-head); font-weight: 600; line-height: 1.7; color: var(--warm); }
+.memory > .btn, .memory > .stack { width: 100%; max-width: 26rem; margin-top: 0.4rem; }
+
+.everyday { max-width: 1120px; margin: 3.6rem auto 0; padding: 0 1.1rem; display: flex; flex-direction: column; gap: 0.9rem; }
+.everyday h2 { font-size: clamp(1.35rem, 5vw, 2rem); line-height: 1.35; }
+.everyday > p { max-width: 40em; }
+.ev-cards { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(16rem, 84%); gap: 0.9rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0.2rem 0.1rem 0.6rem; margin-top: 0.3rem; }
+.ev-card { scroll-snap-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.ev-card .pic { position: relative; aspect-ratio: 4 / 3; background: #14110D; }
+.ev-card .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ev-card .ai { position: absolute; top: 10px; right: 10px; background: rgba(28, 26, 23, 0.62); color: #FBF6EC; font-size: 0.72rem; font-weight: 700; border-radius: 4px; padding: 2px 7px; }
+.ev-card .bd { padding: 0.95rem 1.05rem 0.6rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
+.ev-card .where { font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+.ev-card .q { font-family: var(--font-head); font-size: 1.08rem; font-weight: 600; line-height: 1.55; }
+.ev-card .go { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; text-decoration: none; }
+.ev-card .go:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+body[data-view="home"] .wrap { margin-top: 3rem; }
+.loop { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; counter-reset: loop; }
+.loop li { counter-increment: loop; display: grid; grid-template-columns: 2.2rem 1fr; gap: 0.5rem; align-items: baseline; margin: 0; }
+.loop li::before { content: counter(loop); font-family: var(--font-head); font-weight: 700; font-size: 1.3rem; line-height: 1; color: var(--accent); text-align: center; }
+.tool-head { border-top: 1px solid var(--line); padding-top: 1.6rem; }
+
+@media (min-width: 1000px) {
+  .band { padding: 2.9rem 2rem 8.2rem; }
+  .band h1 { font-size: clamp(2rem, 3.2vw, 2.55rem); }
+  .band .band-line { font-size: 1.05rem; }
+  .band.sm { padding: 2.2rem 2rem 2.4rem; }
+  .sheet { margin-top: -6.4rem; padding: 0 2rem; }
+  .sheet-in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.8rem; padding: 2rem; align-items: start; border-radius: 24px; }
+  .ask { padding: 0.3rem 0.6rem 0 0; }
+  .memory { margin-top: 4.8rem; }
+  .everyday { margin-top: 4.8rem; padding: 0 2rem; }
+  .ev-cards { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
+}
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+@media print { .top, .foot, .btn, .back, .link-btn, #landing { display: none !important; } }
+</style>
+<link rel="stylesheet" href="editorial-theme.css">
+</head>
+<body data-view="home">
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="./">그림과 질문 노트</a>
+    <button class="size-btn" id="sizeBtn" type="button" aria-pressed="false">글자 크게</button>
+  </header>
+</div>
+<div id="landing"></div>
+<div class="wrap">
+  <main id="app"></main>
+  <footer class="foot">
+    <details id="help">
+      <summary>위험해 보일 때 연락할 곳</summary>
+      <div class="stack stack-sm" id="helpList"></div>
+    </details>
+    <details>
+      <summary>이 순서는 어디서 왔나요?</summary>
+      <div class="stack stack-sm small">
+        <p><b>다음 시간에 답해도 되지만, 꼭 돌아온다</b><br>성교육 교사들은 익명 질문 상자를 쓰고, 시간이 필요하면 다음 시간으로 미루되 꼭 다시 답하라고 배웁니다. 질문을 네 갈래로 읽는 것도 거기서 빌려 왔어요. <a href="https://teachingsexualhealth.ca/teachers/sexual-health-education/responding-to-student-questions/" target="_blank" rel="noopener">Teaching Sexual Health</a></p>
+        <p><b>"선생님도 ~이면 좋겠어"</b><br>중병 환자와 대화하는 의료진이 배우는 'I wish' 문장입니다. 바라는 쪽에 함께 서면서도 모르는 것을 아는 척하지 않는 말이에요. <a href="https://www.vitaltalk.org/guides/responding-to-emotion/" target="_blank" rel="noopener">VitalTalk</a></p>
+        <p><b>거울이 한 가지만 보는 까닭</b><br>학생 말을 받아 주는 행동 하나만 짚어 주었더니 자원봉사 강사들의 그 행동이 13% 늘었다는 스탠퍼드 연구를 따랐어요. <a href="https://news.stanford.edu/stories/2023/05/ai-feedback-tool-improves-teaching-practices" target="_blank" rel="noopener">Stanford</a></p>
+        <p><b>교사 모임 10분</b><br>평신도 돌봄 사역인 스데반 사역은 훈련 뒤에도 동료 감독 모임을 이어 가고, 미국 항공 안전 보고 시스템은 실수를 탓하지 않고 모아 모두의 배움으로 돌립니다. 그 둘을 작게 옮겼어요. <a href="https://www.stephenministries.org/faq" target="_blank" rel="noopener">Stephen Ministries</a> · <a href="https://www.nasa.gov/human-systems-integration-division/aviation-safety-reporting-system-overview" target="_blank" rel="noopener">NASA ASRS</a></p>
+      </div>
+    </details>
+    <p class="small muted">여기 적은 내용은 이 기기(브라우저)에만 저장되고 어디로도 보내지 않습니다. 이 화면은 AI를 쓰지 않습니다.</p>
+    <p class="small muted">첫 그림은 카라바조의 「의심하는 도마」(저작권이 끝난 작품, 위키미디어 공용)이고, 성경 본문은 개역한글판에서 옮겼습니다. 아래 사진 세 장은 Google Flow로 만든 AI 그림이며, 실제 인물이나 장소를 찍은 사진이 아닙니다.</p>
+    <p class="small muted">시험판입니다. 선생님 몇 분과 먼저 써 보며 고쳐 갑니다. <a href="./">그림과 질문 노트 첫 화면으로</a></p>
+  </footer>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="qp-content.js"></script>
+<script>
+(() => {
+"use strict";
+
+/* ---------- 기본 도구 ---------- */
+const KEY = "qp-nextweek-v1";
+const app = document.getElementById("app");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const short = (s, n) => { s = String(s || "").trim().replace(/\s+/g, " "); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
+const batchim = w => { const c = String(w).charCodeAt(String(w).length - 1); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0; };
+const eul = w => w + (batchim(w) ? "을" : "를");
+
+/* ---------- 본 사이트 내용(qp-content.js)을 함께 씁니다. 파일이 없을 때는 아래 사본으로 동작합니다. ---------- */
+const RISK_COPY = [
+  { k: "abuse", words: ["때리", "때려", "맞았", "체벌", "폭력", "학대", "굶기", "가둬", "협박"], text: "아동학대가 의심되면 112(아이지킴콜)에 신고할 수 있습니다. 아이를 탓하지 말고, 혼자 해결하려 하지 마세요." },
+  { k: "self", words: ["죽고 싶", "죽고싶", "자해", "자살", "사라지고 싶", "없어지고 싶"], text: "아이가 위험해 보이면 혼자 판단하지 말고 보호자와 전문가에게 바로 알리세요. 자살예방상담전화 109, 청소년상담 1388에서 도움을 받을 수 있습니다." },
+  { k: "cult", words: ["신천지", "JMS", "구원파", "비밀로", "말하지 말", "숨기라", "어머니 하나님", "하나님 어머니", "복음방", "재림주", "구원받은 날짜"], text: "이단·사이비가 의심되면 교사 혼자 해결하려 하지 말고 부모님과 함께, 한국기독교이단상담소협회의 지역 상담소나 소속 교단 이단대책위원회의 도움을 받으세요. 아이를 비난하지 마세요." },
+  { k: "mental", words: ["누가 나를 감시", "누가 저를 감시", "도청당", "도청하고 있", "미행당", "누가 미행", "전파 신호", "환청이 들려", "환청이 계속", "뇌에 칩"], text: "들리지 않는 소리가 들린다거나 누가 감시한다는 생각처럼 현실과 다른 경험이 보이면, 신앙 문제나 영적인 문제로만 보지 말고 보호자와 함께 정신건강의학과 진료로 이어 주세요. 정신건강위기상담전화 1577-0199(24시간)에서 상담받을 수 있고, 자살 생각이 보이면 109, 지금 위험해 보이면 119나 112에 바로 연락하세요." }
+];
+const RISKS = (typeof RISK !== "undefined" && Array.isArray(RISK)) ? RISK : RISK_COPY;
+const SCENES = (typeof SCEN !== "undefined" && Array.isArray(SCEN)) ? SCEN : [];
+const CORES = (typeof CORE_MSG !== "undefined" && CORE_MSG) ? CORE_MSG : {};
+const CHURCH_LINE = (typeof CHURCH_SCRIPT === "string" && CHURCH_SCRIPT) ? CHURCH_SCRIPT : "우리 교회는 이렇게 가르쳐. 다른 교회들은 다르게 보기도 해. 더 궁금하면 목사님께도 같이 여쭤보자.";
+const risksIn = t => { t = String(t || ""); return RISKS.filter(r => Array.isArray(r.words) && r.words.some(w => t.includes(w))); };
+const RISK_NAME = { abuse: "학대가 의심될 때", self: "자해나 자살이 걱정될 때", cult: "이단·사이비가 의심될 때", mental: "현실과 다른 경험을 말할 때" };
+
+/* ---------- 첫 화면의 근거 한 줄 (본 화면 '선생님의 마음'과 같은 출처, 같은 문장) ---------- */
+const DOUBT_URL = (typeof DOUBT_SRC === "string" && DOUBT_SRC) ? DOUBT_SRC : "https://christianitytoday.com/ct/2019/february-web-only/doubt-parenting-biggest-hindrance-kids-faith-is-silence.html";
+
+/* ---------- 질문의 네 갈래 (성교육 교사들의 질문 상자 구분을 신앙 질문에 맞게 빌려 옴) ---------- */
+const TYPES = [
+  { k: "know", t: "알고 싶어서 묻는 질문", d: "궁금한 것이 있어서 묻는 질문", ex: "공룡은 왜 성경에 안 나와요?",
+    how: "아는 만큼 짧게 말하고, 모르는 건 \"알아보고 말해 줄게\"라고 해도 됩니다. 말하기 전에 \"너는 어떻게 생각해?\" 하고 먼저 물어 주세요.",
+    line: "선생님이 알아본 거 이야기해 줄게. 그 전에, 너는 어떻게 생각해?", lineP: "제가 알아본 걸 말씀드릴게요. 그 전에, 어떻게 생각하세요?" },
+  { k: "okay", t: "\"저 괜찮아요?\" 하는 질문", d: "자기가 이상한 건지, 잘못한 건지 걱정하는 질문", ex: "기도해도 아무 느낌이 없는데, 저 믿음이 없는 거예요?",
+    how: "답보다 \"괜찮다\"는 말이 먼저 필요할 때가 많아요. 그런 마음이 드는 게 이상한 일이 아니라는 것부터 말해 주세요.",
+    line: "그런 마음이 드는 건 이상한 게 아니야. 그런 고민 하는 사람, 생각보다 많아.", lineP: "그런 마음이 드는 건 이상한 게 아니에요. 그런 고민 하는 분들, 생각보다 많아요." },
+  { k: "may", t: "\"해도 돼요?\" 하는 질문", d: "허락이나 판단을 구하는 질문", ex: "명절에 큰집 가면 제사 때 절해도 돼요?",
+    how: "된다, 안 된다를 말하기 전에 어떤 상황인지, 무엇이 걱정되는지 먼저 들어요. 교회마다 답이 다를 수 있으면 교역자께 함께 여쭤봐요.",
+    line: "그 일 때문에 마음이 많이 쓰였구나. 어떤 상황인지 조금 더 얘기해 줄래?", lineP: "그 일로 마음이 많이 쓰이셨겠어요. 어떤 상황인지 조금 더 들려주실래요?" },
+  { k: "test", t: "반응을 떠보는 질문", d: "선생님이 어떻게 반응하는지 보려는 질문", ex: "성경은 다 지어낸 얘기라던데요?",
+    how: "놀라거나 화내지 않는 것이 첫 대답이에요. 이런 말도 받아 주는 어른이라는 걸 알면, 다음에는 진짜 궁금한 것을 꺼낼 수도 있어요.",
+    line: "솔직하게 말해 줘서 고마웠어. 그런 얘기는 어디서 들었어?", lineP: "솔직하게 말해 주셔서 고마웠어요. 그런 이야기는 어디서 들으셨어요?" },
+  { k: "unsure", t: "잘 모르겠어요", d: "어떤 마음으로 물었는지 아직 모르겠어요", ex: "",
+    how: "괜찮아요. 다음 주에는 \"그때 어떤 마음으로 물어봤어?\" 하고 묻는 데서 시작하면 됩니다.",
+    line: "그때 어떤 마음으로 물어봤는지 궁금했어.", lineP: "그때 어떤 마음으로 물어보셨는지 궁금했어요." }
+];
+const AGES = ["유아·유치부", "초등 저학년", "초등 고학년", "중학생", "고등학생", "청년·어른"];
+const NOW_KID = "좋은 질문이다. 선생님이 제대로 생각해 보고 다음 주에 꼭 다시 얘기하자.";
+const NOW_POLITE = "좋은 질문이에요. 제가 제대로 생각해 보고 다음 주에 꼭 다시 이야기 나눠요.";
+
+/* ---------- 다녀와서 ---------- */
+const AFTER = {
+  more: { t: "아이가 더 이야기했어요", msg: "그 순간을 한 줄로 남겨 두세요. 교사 모임에서 나누면 다른 선생님에게도 힘이 돼요.", ph: "예: 아이가 \"콩이는요…\" 하고 이야기를 꺼냈다.", feel: true },
+  quiet: { t: "조용히 듣기만 했어요", msg: "실패가 아니에요. 이 질문은 '열어 둔 문'으로 남겨 둘게요. 아이가 나중에 먼저 꺼낼 수도 있어요. \"그 얘기 또 하고 싶으면 언제든 말해\" 한마디만 남겨 두세요.", ph: "예: 고개만 끄덕였지만 끝까지 들었다.", feel: true },
+  notyet: { t: "아직 못 꺼냈어요", msg: "괜찮아요. 다음 주일로 옮겨 둘게요.", ph: "예: 예배 뒤에 시간이 없었다.", feel: false },
+  absent: { t: "아이를 만나지 못했어요", msg: "다음 주일로 옮겨 둘게요. 일주일이 더 지나도 \"그때 네 질문 계속 생각했어\"는 여전히 힘 있는 말이에요.", ph: "", feel: false },
+  later: { t: "아이가 나중에 먼저 꺼냈어요", msg: "기다려 준 시간이 헛되지 않았네요. 그 순간을 한 줄로 남겨 두세요.", ph: "예: 3주 뒤에 아이가 먼저 콩이 이야기를 했다.", feel: true },
+  again: { t: "한 번 더 꺼내 볼래요", msg: "다음 주일로 다시 준비해 둘게요. 첫 문장을 조금 바꿔 봐도 좋아요.", ph: "", feel: false }
+};
+const afterFor = st => st === "quiet" ? ["later", "again"] : ["more", "quiet", "notyet", "absent"];
+const FEELS = ["편했어요", "조금 떨렸어요", "많이 당황했어요"];
+const STATUS = {
+  ready: ["준비됨", ""], notyet: ["다음 주일로 옮김", "mid"], absent: ["다음 주일로 옮김", "mid"],
+  quiet: ["열어 둔 문", "mid"], more: ["아이가 더 이야기했어요", "good"], later: ["나중에 열렸어요", "good"]
+};
+
+/* ---------- 비슷한 연습 장면 찾기 (낱말로만 찾으니 틀릴 수 있어요) ---------- */
+const SCENE_KEYS = {
+  creation: ["창조", "진화", "공룡", "46억", "빅뱅", "원숭이", "엿새", "6일 만에", "과학", "지구"],
+  war: ["여호수아", "가나안", "진멸", "다 죽이라", "학살"],
+  inerrancy: ["모순", "숫자가 달라", "틀린 게", "오류", "앞뒤가 안 맞", "성경이 틀"],
+  hell: ["지옥", "돌아가셨", "구원 못", "안 믿고 죽", "천국"],
+  loaves: ["기적", "오병이어", "빵 다섯", "물 위를", "홍해", "진짜 믿어요"],
+  pet: ["강아지", "고양이", "반려", "햄스터", "키우던", "동물", "죽었", "천국에 갔", "다시 만날"],
+  prayer: ["기도했는데", "기도해도", "기도 안 들", "응답", "안 들으세요", "싸웠", "싸워"],
+  depress: ["우울", "불안해", "잠을 못", "학교 가기 싫", "아무것도 하기 싫", "무기력"],
+  suffer: ["지진", "재난", "왜 막지", "참사", "전쟁으로", "고통"],
+  hypo: ["목사님이 나쁜", "뉴스에", "위선", "교회 다니는 사람들", "돈만", "헌금"],
+  women: ["여자 목사", "여자는 안", "여성 목사", "여자도 목사"],
+  jesa: ["제사", "절해도", "추석", "설날", "명절", "차례"],
+  identity: ["동성애", "성소수자", "게이", "레즈비언", "트랜스", "성 정체성", "커밍아웃"],
+  tongues: ["방언", "성령 받", "은사", "성령을 못"],
+  catholic: ["성당", "가톨릭", "천주교", "성모", "마리아"],
+  interfaith: ["무슬림", "이슬람", "불교", "스님", "절에", "다른 종교", "라마단", "힌두"],
+  cult: ["신천지", "요한계시록", "계시록", "성경 공부 모임", "비밀로", "복음방"],
+  parent: ["교회 안 가겠", "억지로라도", "안 가겠대요"],
+  fade: ["믿음이 사라", "안 믿어져", "믿음이 없어진"],
+  canaan: ["교회 안 가도", "교회는 안 나가", "유튜브 설교"]
+};
+function matchScenes(text) {
+  const t = String(text || "");
+  return Object.keys(SCENE_KEYS)
+    .map(id => [id, SCENE_KEYS[id].filter(k => t.includes(k)).length])
+    .filter(x => x[1] > 0).sort((a, b) => b[1] - a[1])
+    .map(x => SCENES.find(s => s.id === x[0])).filter(Boolean).slice(0, 1);
+}
+
+/* ---------- 거울: 아이 말을 받아 주었나요? (글자로만 비교) ---------- */
+const PARTICLES = ["이에요", "예요", "에요", "이랑", "에서", "에게", "한테", "께서", "으로", "까지", "부터", "처럼", "보다", "하고", "이나", "은", "는", "이", "가", "을", "를", "에", "도", "의", "로", "랑", "만", "요"];
+const NOUNISH = new Set(["이", "가", "은", "는", "을", "를", "도", "에", "에서", "에게", "한테", "께서", "으로", "로", "랑", "이랑", "하고", "의", "만", "처럼", "보다", "까지", "부터", "이나"]);
+const STOP = new Set(["선생님", "하나님", "교회", "저", "제가", "저는", "저희", "우리", "그럼", "근데", "그런데", "그래서", "진짜", "정말", "왜", "어떻게", "뭐", "무슨", "그냥", "너무", "또", "좀", "이제", "지금", "혹시", "그거", "이거", "그게", "이게", "요즘", "있어요", "없어요", "해요", "돼요", "거예요", "건가요"]);
+function stems(text) {
+  const seen = new Set(), out = [];
+  String(text || "").replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(Boolean).forEach(raw => {
+    let w = raw, p = "";
+    for (const x of PARTICLES) { if (w.length - x.length >= 2 && w.endsWith(x)) { p = x; w = w.slice(0, -x.length); break; } }
+    if (w.length < 2 || STOP.has(w) || STOP.has(raw) || seen.has(w)) return;
+    seen.add(w); out.push({ w, noun: NOUNISH.has(p) });
+  });
+  return out;
+}
+function uptake(child, mine) {
+  const list = stems(child), t = String(mine || "");
+  const hit = list.filter(s => t.includes(s.w));
+  const sugg = list.find(s => s.noun && !hit.includes(s)) || null;
+  return { hit, sugg };
+}
+function markHits(text, hit) {
+  let h = esc(text);
+  hit.map(s => s.w).sort((a, b) => b.length - a.length).forEach(w => { h = h.split(esc(w)).join(`<mark>${esc(w)}</mark>`); });
+  return h;
+}
+
+/* ---------- 날짜 ---------- */
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+function nextSundayISO() { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + (d.getDay() === 0 ? 7 : 7 - d.getDay())); return ymd(d); }
+const kDate = iso => { const p = String(iso || "").split("-").map(Number); return p.length === 3 ? `${p[1]}월 ${p[2]}일` : ""; };
+
+/* ---------- 저장 (이 기기에만) ---------- */
+function load() { try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); if (v && Array.isArray(v.items)) return { items: v.items, draft: v.draft || null }; } catch (e) {} return { items: [], draft: null }; }
+let DB = load();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {} }
+const byId = id => DB.items.find(x => x.id === id) || null;
+const newDraft = () => ({ id: "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), created: new Date().toISOString(), said: "", age: "", mine: "", type: "", grief: false, sure: "", split: "", unknown: "", sentence: "", sentenceEdited: false, spoken: "", spokeOnce: false });
+const S = { view: "home", d: null, itemId: null, fromList: false, meetId: null, delId: null, polite: false, afterPick: "", afterFeel: "", afterNote: "" };
+const keep = () => { if (S.d) { DB.draft = S.d; save(); } };
+
+/* ---------- 문장 만들기 ---------- */
+const isAdult = d => d.age === "청년·어른";
+const who = d => isAdult(d) ? "상대" : "아이";
+function defaultSentence(d) {
+  const adult = isAdult(d);
+  if (d.grief) return adult ? "지난주에 해 주신 이야기, 계속 생각났어요. 요즘은 좀 어떠세요?" : "지난주에 네가 한 이야기, 선생님이 계속 생각났어. 요즘은 좀 어때?";
+  const T = TYPES.find(x => x.k === d.type) || TYPES[4];
+  return adult ? "지난주에 물어보신 거, 계속 생각해 봤어요. " + T.lineP : "지난주에 네가 물어본 거, 선생님이 계속 생각해 봤어. " + T.line;
+}
+const pastorLine = d => `목사님(전도사님), ${isAdult(d) ? "제가 만나는 분이" : "제 반 아이가"} "${short(d.said, 90)}" 하고 물었어요. 우리 교회는 이 부분을 어떻게 가르치는지, 어떻게 이야기해 주면 좋을지 여쭤봐도 될까요?`;
+const shareText = it => ["[교사 모임 · 지난주 장면]", `${who(it)}${it.age && !isAdult(it) ? `(${it.age})` : ""}가 한 말: "${it.said}"`, it.mine ? `그때 제가 한 말: "${it.mine}"` : "", `다음 주에 꺼낼 말: "${it.sentence}"`].filter(Boolean).join("\n");
+
+/* ---------- 복사 · 알림 · 캘린더 ---------- */
+let toastTimer;
+function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 2400); }
+function copy(text, msg) {
+  const fallback = () => {
+    const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "0"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    ta.remove(); toast(ok ? (msg || "복사했어요") : "복사하지 못했어요. 글을 길게 눌러 직접 복사해 주세요.");
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => toast(msg || "복사했어요"), fallback);
+  else fallback();
+}
+function fold(line) {
+  const enc = new TextEncoder();
+  if (enc.encode(line).length <= 75) return line;
+  let out = "", cur = "", n = 0, first = true;
+  for (const ch of line) {
+    const b = enc.encode(ch).length, lim = first ? 75 : 74;
+    if (n + b > lim) { out += (first ? "" : "\r\n ") + cur; first = false; cur = ""; n = 0; }
+    cur += ch; n += b;
+  }
+  return out + (first ? "" : "\r\n ") + cur;
+}
+function icsFor(it) {
+  const day = it.sunday.replace(/-/g, "");
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const e = s => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//note.christculture.net//next-week//KO", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "BEGIN:VEVENT", `UID:${it.id}-${day}@note.christculture.net`, `DTSTAMP:${stamp}`, `DTSTART:${day}T090000`, `DTEND:${day}T093000`,
+    `SUMMARY:${e("지난주 그 질문, 다시 꺼내기")}`, `DESCRIPTION:${e("꺼낼 말: " + (it.sentence || ""))}`,
+    "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${e("지난주 그 질문, 다시 꺼내기")}`, "TRIGGER:-PT30M", "END:VALARM",
+    "END:VEVENT", "END:VCALENDAR"].map(fold).join("\r\n") + "\r\n";
+}
+function downloadIcs(it) {
+  const url = URL.createObjectURL(new Blob([icsFor(it)], { type: "text/calendar;charset=utf-8" }));
+  const a = document.createElement("a"); a.href = url; a.download = `next-sunday-${it.sunday}.ics`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+  toast("캘린더 파일을 받았어요. 열면 일정에 들어가요.");
+}
+
+/* ---------- 화면 조각 ---------- */
+function riskHtml(text) {
+  const list = risksIn(text); if (!list.length) return "";
+  const urgent = list.some(r => r.k !== "cult");
+  return `<div class="protect" role="alert"><b>${urgent ? "이 일은 다음 주로 미루지 마세요" : "혼자 해결하려 하지 마세요"}</b>${list.map(r => `<span>${esc(r.text)}</span>`).join("")}</div>`;
+}
+const riskKey = text => risksIn(text).map(r => r.k).join(",");
+function stepHead(n, title) {
+  return `<button class="back" type="button" data-act="prev">← ${n === 1 ? "처음으로" : "이전"}</button>
+  <div class="progress" aria-label="다섯 단계 가운데 ${n}단계"><div class="bars">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</div><span class="n">${n} / 5</span></div>
+  <h1>${title}</h1>`;
+}
+const kidBubble = (d, inner) => `<div class="bubble kid"><span class="who">${who(d)}가 한 말</span>${inner == null ? esc(d.said) : inner}</div>`;
+function sceneCard(s) {
+  const core = CORES[s.id], pos = Array.isArray(s.positions) ? s.positions : [];
+  const more = (core || pos.length) ? `<details><summary>더 보기 · 함께 붙드는 것과 여러 이해</summary><div class="stack stack-sm">
+      ${core ? `<p class="small"><b>어느 입장이든 함께 붙드는 것</b><br>${esc(core)}</p>` : ""}
+      ${pos.length ? `<ul class="pos stack-sm">${pos.map(p => `<li><b>${esc(p[0])}</b><br><span class="small">${esc(p[1])}</span></li>`).join("")}</ul>` : ""}
+    </div></details>` : "";
+  return `<section class="card">
+    <p class="label">비슷한 연습 장면이 있어요</p>
+    <h2>${esc(s.topic)} <span class="muted small">· ${esc(s.name)}, ${esc(s.grade)}</span></h2>
+    ${s.key ? `<p><b>붙들 한 문장</b><br>"${esc(s.key)}"</p>` : ""}
+    ${more}
+    <div class="btn-row">${s.key ? `<button class="btn ghost sm" type="button" data-act="takeKey" data-id="${esc(s.id)}">이 문장 넣기</button>` : ""}<a class="btn ghost sm" href="./?scene=${encodeURIComponent(s.id)}" target="_blank" rel="noopener">장면 연습하기</a></div>
+  </section>`;
+}
+function wishCard(d) {
+  const adult = isAdult(d);
+  return `<section class="how">
+    <p class="label">모를 때 쓸 수 있는 말</p>
+    <p class="say">"${adult ? "저도 ○○이면 좋겠어요." : "선생님도 ○○이면 좋겠어."}"</p>
+    <p>${adult ? "예: \"저도 그분을 다시 만날 수 있으면 좋겠어요.\"" : "예: \"선생님도 콩이를 다시 만날 수 있으면 좋겠어. 그리고 하나님은 참새 한 마리도 잊지 않으셔.\""}</p>
+    <p class="hint">중병 환자와 대화하는 의료진이 배우는 'I wish' 문장이에요. 바라는 쪽에 함께 서면서도, 모르는 것을 아는 척하지 않는 말이에요.</p>
+  </section>`;
+}
+function mirrorHtml(d) {
+  const up = uptake(d.said, (d.spoken || "").trim() || d.sentence);
+  const head = `<p class="label">거울 · ${who(d)}의 말을 받아 주었나요?</p>${kidBubble(d, markHits(d.said, up.hit))}`;
+  if (up.hit.length) {
+    const ws = up.hit.slice(0, 3).map(s => s.w), list = ws.map(w => `'${esc(w)}'`).join(", ");
+    return `<section class="mirror ok" aria-live="polite">${head}<p>${list}${batchim(ws[ws.length - 1]) ? "을" : "를"} 다시 불러 주었어요. 자기 말을 다시 들으면 ${who(d)}는 '내 말을 들었구나' 하고 느껴요.</p></section>`;
+  }
+  const w = up.sugg && up.sugg.w;
+  const ex = w ? (isAdult(d) ? `"지난주에 ${w} 이야기하신 거, 계속 생각해 봤어요."` : `"지난주에 네가 ${w} 이야기한 거, 선생님이 계속 생각해 봤어."`) : "";
+  return `<section class="mirror try" aria-live="polite">${head}
+    <p>${w ? `${who(d)}가 한 말 가운데 '${esc(w)}'${batchim(w) ? "을" : "를"} 넣어 보면 어떨까요? 예: ${esc(ex)}` : `${who(d)}가 쓴 낱말 하나를 그대로 넣어 보세요.`} 자기 말을 다시 들으면 ${who(d)}는 '들었구나' 하고 느껴요.</p>
+    <p class="hint">고쳐서 다시 말해 보고 '다시 말해 봤어요'를 눌러 주세요. 거울은 글자로만 비교해서 틀릴 수 있어요.</p></section>`;
+}
+function summaryHtml(it) {
+  const rows = [[`${who(it)}가 한 말`, it.said], [["ready", "notyet", "absent"].includes(it.status) ? "다음 주일에 꺼낼 말" : "꺼낸 말", it.sentence], ["확실하게 말할 수 있는 것", it.sure], ["교회마다 생각이 갈리는 것", it.split], ["아직 모르는 것", it.unknown]].filter(r => String(r[1] || "").trim());
+  return `${riskHtml(it.said)}<dl class="card sum">${rows.map(([k, v], i) => `<div><dt>${esc(k)}</dt><dd${i === 1 ? ' class="say"' : ""}>${esc(v).replace(/\n/g, "<br>")}</dd></div>`).join("")}</dl>`;
+}
+const lastNote = it => { const l = (it.log || []).filter(x => x.note && (x.result === "more" || x.result === "later")); return l.length ? l[l.length - 1] : null; };
+function itemCard(it) {
+  const st = STATUS[it.status] || STATUS.ready;
+  const upcoming = ["ready", "notyet", "absent"].includes(it.status);
+  const note = lastNote(it);
+  const actions = S.delId === it.id
+    ? `<div class="notice"><p>이 준비를 지울까요? 지운 것은 되돌릴 수 없어요.</p><div class="btn-row"><button class="btn" type="button" data-act="delYes" data-id="${it.id}">지우기</button><button class="btn ghost" type="button" data-act="delNo">취소</button></div></div>`
+    : `<div class="btn-row">${upcoming ? `<button class="btn" type="button" data-act="after" data-id="${it.id}">다녀와서 적기</button>` : ""}${it.status === "quiet" ? `<button class="btn" type="button" data-act="after" data-id="${it.id}">그 뒤로 어떻게 됐나요</button>` : ""}<button class="btn ghost" type="button" data-act="view" data-id="${it.id}">다시 보기</button></div><button class="link-btn small" type="button" data-act="del" data-id="${it.id}">지우기</button>`;
+  return `<article class="card item">
+    <p class="small muted">${upcoming ? `${esc(kDate(it.sunday))} 주일에 꺼낼 질문` : "지난 질문"} <span class="tag ${st[1]}">${esc(st[0])}</span></p>
+    <p class="q">"${esc(short(it.said, 70))}"</p>
+    ${note ? `<p class="moment">${esc(note.note)}</p>` : ""}
+    ${actions}
+  </article>`;
+}
+
+/* ---------- 화면들 ---------- */
+const VIEW = {};
+VIEW.home = () => {
+  const items = DB.items.slice().sort((a, b) => String(b.created).localeCompare(String(a.created)));
+  const up = items.filter(x => ["ready", "notyet", "absent"].includes(x.status));
+  const doors = items.filter(x => x.status === "quiet");
+  const opened = items.filter(x => x.status === "more" || x.status === "later");
+  const draft = DB.draft && String(DB.draft.said || "").trim() ? DB.draft : null;
+  /* 첫 화면의 큰 제목(h1)은 위쪽 띠에 있어서, 여기부터는 h2입니다.
+     처음 온 선생님께는 '마음만으로는 안 되고 연습으로 자란다'는 것과 한 주의 연습 순서를 먼저 보여 줍니다. */
+  const intro = items.length
+    ? `<div class="stack stack-sm tool-head" id="tool">
+      <p><span class="tag">시험판</span></p>
+      <h2>좋은 한마디는 준비할 수 있어요</h2>
+      <p class="lead">당황한 순간에 바로 나오기는 어려워요. 그래서 그 자리에서는 약속하는 한 문장만 하고, 일주일 동안 준비해서 다음 주일에 다시 꺼내면 됩니다. 준비는 5분이면 충분해요.</p>
+    </div>`
+    : `<div class="stack tool-head" id="tool">
+      <p><span class="tag">시험판</span></p>
+      <h2>좋은 마음이면, 그 순간에 좋은 말이 나올까요?</h2>
+      <p class="lead">당황한 순간에는 마음보다 익숙한 말이 먼저 나와요. 끝까지 듣는 것도, 아이 말을 되돌려 주는 것도, 모르는 것을 모른다고 말하는 것도 연습한 만큼 늘어요. 아이의 마음을 움직이는 대화는 하루아침에 되지 않아요.</p>
+      <p>그래서 이 노트는 한 주에 한 번, 작게 연습하도록 만들었어요.</p>
+      <ol class="loop">
+        <li><span><b>주일, 그 자리에서는</b> 약속하는 한 문장만 해요.</span></li>
+        <li><span><b>주중에 5분,</b> 들은 질문을 준비하고 꺼낼 말을 소리 내어 읽어 봐요.</span></li>
+        <li><span><b>다음 주일에</b> 다시 꺼내고, 어땠는지 한 줄 남겨요.</span></li>
+      </ol>
+      <p class="small muted">학생 말을 받아 주는 행동 하나만 짚어 주며 연습하게 했더니, 자원봉사 강사들의 그 행동이 13% 늘었다는 연구가 있어요. <a href="https://news.stanford.edu/stories/2023/05/ai-feedback-tool-improves-teaching-practices" target="_blank" rel="noopener">출처: 스탠퍼드 대학교 (영어 기사)</a></p>
+    </div>`;
+  const start = startHtml(draft);
+  const promise = `<section class="promise" aria-labelledby="nowT">
+      <p class="label" id="nowT">주일, 그 자리에서는 이 한 문장</p>
+      <p class="say">"${esc(S.polite ? NOW_POLITE : NOW_KID)}"</p>
+      <div class="btn-row"><button class="btn ghost" type="button" data-act="copyNow">문장 복사</button></div>
+      <button class="link-btn" type="button" data-act="polite" aria-pressed="${S.polite}">${S.polite ? "아이에게 하는 말로 보기" : "청년·어른에게는 이렇게"}</button>
+      <ul>
+        <li><b>슬픈 일이 담긴 질문이면</b> '좋은 질문'보다 마음이 먼저예요. "많이 슬펐겠다. 선생님도 같이 생각해 볼게."</li>
+        <li><b>아이가 위험해 보이면</b> 미루지 마세요. 그 자리에서 도움을 청하세요. <button class="link-btn inline" type="button" data-act="help">연락할 곳 보기</button></li>
+        <li><b>약속은 꼭 지켜 주세요.</b> 돌아오지 않는 약속은 처음부터 대화를 닫은 것보다 아이에게 더 아플 수 있어요.</li>
+      </ul>
+    </section>`;
+  const lists = `${up.length ? `<section class="stack stack-sm" aria-labelledby="upT"><h2 id="upT">다가오는 주일에 꺼낼 질문</h2>${up.map(itemCard).join("")}</section>` : ""}
+    ${doors.length ? `<section class="stack stack-sm" aria-labelledby="doorT"><h2 id="doorT">열어 둔 문</h2><p class="small muted">조용히 듣기만 했던 질문들이에요. 닫힌 게 아니라 열어 둔 문이에요.</p>${doors.map(itemCard).join("")}</section>` : ""}
+    ${opened.length ? `<section class="stack stack-sm" aria-labelledby="openT"><h2 id="openT">열린 순간</h2><p class="small muted">마음을 꺼내 주었던 순간들이에요. 이 기기에만 남아요.</p>${opened.map(itemCard).join("")}</section>` : ""}`;
+  const meet = `<button class="btn ghost wide" type="button" data-act="meet">교사 모임 10분 함께 하기</button>`;
+  return `<div class="stack stack-lg">${items.length ? intro + start + lists + promise : intro + start + promise}${meet}</div>`;
+};
+function startHtml(draft) {
+  return draft
+    ? `<div class="stack stack-sm"><button class="btn wide" type="button" data-act="resume">쓰던 준비 이어서 하기</button><p class="small muted">"${esc(short(draft.said, 50))}" <button class="link-btn inline" type="button" data-act="dropDraft">지우고 새로 시작</button></p></div>`
+    : `<button class="btn wide" type="button" data-act="start">이번 주 준비 시작하기 · 5분</button>`;
+}
+
+/* ---------- 첫 화면 (home에서만, 본문보다 넓은 자리) ---------- */
+const landing = document.getElementById("landing");
+/* 사진 속 질문은 본 화면 연습 장면(qp-content.js)의 첫 질문을 줄인 것입니다 */
+const EVERY = [
+  { src: "nextweek-steps", scene: "pet", where: "예배 끝난 교회 계단에서",
+    q: "콩이도 천국에 갔어요? 친구는 못 간대요.",
+    alt: "교회 앞 계단에 아이와 선생님이 나란히 앉아 있다. 아이는 빨간 강아지 목줄을 만지작거리며 말하고, 선생님은 몸을 돌려 듣는다." },
+  { src: "nextweek-store", scene: "hypo", where: "학원 가는 길, 편의점 앞에서",
+    q: "교회 다니는 사람들이 더 나쁜 것 같아요. 저 교회 계속 다녀야 돼요?",
+    alt: "교회 근처 편의점 앞 초록 탁자에서 학생이 손짓하며 이야기하고, 젊은 선생님이 탁자에 팔을 얹고 귀 기울인다." },
+  { src: "nextweek-cafe", scene: "creation", where: "주일 오후, 교회 카페에서",
+    q: "과학 시간에 지구가 46억 살이래요. 그럼 성경이 틀린 거예요?",
+    alt: "카페에서 고등학생이 공룡과 행성을 그린 공책을 가리키며 묻고, 할머니 권사님이 웃으며 듣는다." }
+];
+/* 그림은 '절기와 그림'에 있는 것과 같은 파일과 설명을 씁니다. 성경은 개역한글판입니다. */
+const THOMAS = {
+  alt: "카라바조의 그림. 도마가 몸을 숙여 예수의 옆구리 상처에 손가락을 대고, 예수가 도마의 손을 잡아 이끈다.",
+  said: "내가 그 손의 못 자국을 보며 내 손가락을 그 못 자국에 넣으며 내 손을 그 옆구리에 넣어 보지 않고는 믿지 아니하겠노라",
+  reply: "네 손가락을 이리 내밀어 내 손을 보고 네 손을 내밀어 내 옆구리에 넣어 보라",
+  /* 정답이 아니라, 이 본문을 읽은 사람들이 자주 짚어 온 것들입니다. 모두 본문에서 확인할 수 있는 것만 적었습니다. */
+  seen: [
+    "예수님은 여드레 뒤에 다시 오셨어요(26절). 그날을 다음 주일로 읽는 사람이 많아요.",
+    "도마가 그 말을 할 때 예수님은 그 자리에 없으셨어요. 그런데도 도마의 말을 거의 그대로 돌려주셨어요(25절, 27절).",
+    "의심하던 그 일주일에도 도마는 제자들과 함께 있었어요(26절).",
+    "도마에게 말씀하시기 전에 먼저 \"너희에게 평강이 있을지어다\" 하셨어요(26절).",
+    "도마가 정말 손을 넣었는지는 본문에 나오지 않아요. 바로 \"나의 주시며 나의 하나님이시니이다\"라는 고백이 이어져요(28절).",
+    "\"보지 못하고 믿는 자들은 복되도다\"(29절)는 도마를 나무라는 말로도, 뒤에 올 사람들에게 주는 복으로도 읽혀요."
+  ]
+};
+const pic = (src, sizes) => `srcset="img/${src}-s.jpg 640w, img/${src}.jpg 1600w" sizes="${sizes}" src="img/${src}.jpg" width="1600" height="1195"`;
+let landingKey = "";
+function renderLanding() {
+  if (S.view !== "home") { landing.hidden = true; if (landingKey) { landing.innerHTML = ""; landingKey = ""; } return; }
+  landing.hidden = false;
+  const returning = DB.items.length > 0;
+  const draft = DB.draft && String(DB.draft.said || "").trim() ? DB.draft : null;
+  const key = (returning ? "r" : "f") + (draft ? "d" : "");
+  if (key === landingKey) return;
+  landingKey = key;
+  const rooms = `<div class="rooms-row"><nav class="rooms" aria-label="방 고르기"><a href="./" aria-current="true">질문과 대화</a><a href="feel.html"><span class="dot" aria-hidden="true"></span>절기와 그림</a></nav></div>`;
+  const title = `<p class="eyebrow">다음 주에 다시 꺼내기 · 시험판</p>
+      <h1 id="heroT"><span>의심하는 아이는 믿음에서</span> <span>멀어지는 중일까요, 다가오는 중일까요?</span></h1>`;
+  if (returning) {
+    landing.innerHTML = `${rooms}<section class="band sm" aria-labelledby="heroT">${title}</section>`;
+    return;
+  }
+  const art = `<figure class="art">
+      <img srcset="img/thomas-s.jpg 640w, img/thomas.jpg 2000w" sizes="(min-width: 1000px) 620px, 92vw" src="img/thomas.jpg" width="2000" height="1485" alt="${esc(THOMAS.alt)}" fetchpriority="high" decoding="async">
+      <figcaption><b>카라바조, 「의심하는 도마」</b><span>1601~1602년 · 독일 포츠담, 상수시 궁전 회화관</span></figcaption>
+    </figure>`;
+  const ask = `<div class="ask">
+      <p class="label" id="askT">이 그림이 여는 질문</p>
+      <p class="ask-q">도마의 말과 예수님의 말을 나란히 놓으면, 무엇이 보이나요?</p>
+      <div class="verses">
+        <figure class="verse"><figcaption class="who">도마 · 요한복음 20:25</figcaption><blockquote class="v">“${esc(THOMAS.said)}”</blockquote></figure>
+        <figure class="verse"><figcaption class="who">여드레 뒤, 예수님 · 요한복음 20:27</figcaption><blockquote class="v">“${esc(THOMAS.reply)}”</blockquote></figure>
+      </div>
+      <details class="others">
+        <summary>다른 사람들은 무엇을 보았을까요?</summary>
+        <p class="small muted">정답이 아니라, 이 본문을 읽은 사람들이 자주 짚어 온 것들이에요.</p>
+        <ul class="small">${THOMAS.seen.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+        <p class="small note">여기 없는 것을 보셨어도 괜찮아요. 본문과 어긋나지 않는다면, 선생님이 본 것도 이 그림이 여는 답이에요.</p>
+      </details>
+    </div>`;
+  const memory = `<section class="memory" aria-labelledby="memT">
+      <p class="label" id="memT">선생님의 기억 하나</p>
+      <p class="mem-q">“어렵게 꺼낸 질문에 돌아온 한마디, 기억나세요?”</p>
+      <p>그 말 덕분에 다시 물을 수 있었나요, 아니면 그 뒤로 묻지 않게 됐나요? 그때 정말 듣고 싶었던 말은 무엇이었나요?</p>
+      <p class="turn">그 한마디를 한 사람은, 자기 말이 이렇게 오래 남을 줄 알았을까요?</p>
+      ${startHtml(draft)}
+    </section>`;
+  const every = `<section class="everyday" aria-labelledby="evT">
+      <h2 id="evT">이번 주일에도, 어딘가에서</h2>
+      <p class="muted">예배 끝난 계단에서, 학원 가는 길에서, 차 한 잔 앞에서. 사진처럼 보이지만 모두 AI로 만든 그림이고, 실제 인물이 아니에요.</p>
+      <div class="ev-cards">${EVERY.map(c => `<article class="ev-card">
+          <div class="pic"><img ${pic(c.src, "(min-width: 1000px) 360px, 84vw")} alt="${esc(c.alt)}" loading="lazy" decoding="async"><span class="ai">AI 그림</span></div>
+          <div class="bd">
+            <p class="where">${esc(c.where)}</p>
+            <p class="q">“${esc(c.q)}”</p>
+            <a class="go" href="./?scene=${esc(c.scene)}">이 질문으로 대화 연습하기 ›</a>
+          </div>
+        </article>`).join("")}</div>
+    </section>`;
+  landing.innerHTML = `${rooms}
+    <section class="band" aria-labelledby="heroT">${title}
+      <p class="band-line">교회 다니는 고등학생의 70% 이상이 신앙을 심각하게 의심해 본 적이 있지만, 그 이야기를 누구에게든 털어놓은 학생은 절반도 되지 않았습니다.</p>
+      <p class="band-ask">그 아이들은 왜 아무에게도 말하지 않았을까요?</p>
+      <p class="band-src"><a href="${esc(DOUBT_URL)}" target="_blank" rel="noopener">출처: 풀러 청소년 연구소 연구 (영어 기사)</a></p>
+    </section>
+    <section class="sheet" aria-labelledby="askT"><div class="sheet-in">${art}${ask}</div></section>
+    ${memory}
+    ${every}`;
+}
+VIEW.s1 = () => {
+  const d = S.d;
+  return `<div class="stack stack-lg">${stepHead(1, "무슨 일이 있었나요?")}
+    <div class="field"><label for="said">${who(d)}가 한 말</label>
+      <textarea id="said" data-f="said" maxlength="600" placeholder="예: 선생님, 우리 콩이가 죽었어요. 콩이도 천국에 갔어요?">${esc(d.said)}</textarea>
+      <p class="hint">이름, 학교, 사는 곳처럼 아이를 알아볼 수 있는 말은 빼 주세요.</p></div>
+    <div id="risk" data-k="${esc(riskKey(d.said))}">${riskHtml(d.said)}</div>
+    <div class="field"><span class="lab" id="ageLab">누가 물었나요?</span>
+      <div class="chips" role="group" aria-labelledby="ageLab">${AGES.map(a => `<button type="button" class="chip" data-act="age" data-v="${esc(a)}" aria-pressed="${d.age === a}">${esc(a)}</button>`).join("")}</div></div>
+    <div class="field"><label for="mine">그때 선생님이 한 말 <span class="muted small">(적지 않아도 돼요)</span></label>
+      <textarea id="mine" data-f="mine" maxlength="600" placeholder="기억나는 만큼만요. 잘 못 했어도 괜찮아요.">${esc(d.mine)}</textarea></div>
+    <button class="btn wide" type="button" data-act="next" ${d.said.trim() ? "" : "disabled"}>다음</button>
+  </div>`;
+};
+VIEW.s2 = () => {
+  const d = S.d;
+  return `<div class="stack stack-lg">${stepHead(2, "이 질문은 어떤 질문일까요?")}
+    ${kidBubble(d)}
+    <p>${isAdult(d) ? "그분을" : "그 아이를"} 떠올리며, 가장 가까운 것을 골라 주세요. 정답은 없어요. ${isAdult(d) ? "그분을" : "그 아이를"} 아는 사람은 선생님이니까요.</p>
+    <div class="stack stack-sm" role="group" aria-label="질문의 종류">${TYPES.map(t => `<button type="button" class="choice" data-act="type" data-k="${t.k}" aria-pressed="${d.type === t.k}"><span class="t">${esc(t.t)}</span><span class="d">${esc(t.d)}</span>${t.ex ? `<span class="ex">예: "${esc(t.ex)}"</span>` : ""}</button>${d.type === t.k ? `<div class="how"><p class="label">이럴 때는</p><p>${esc(t.how)}</p></div>` : ""}`).join("")}</div>
+    <label class="check"><input type="checkbox" data-f="grief" ${d.grief ? "checked" : ""}><span><b>이 질문에 슬픔이 담겨 있어요</b><br><span class="muted small">누군가를, 또는 무언가를 잃었거나 아파하고 있어요.</span></span></label>
+    ${d.grief ? `<div class="how"><p class="label">슬픔이 담긴 질문은</p><p>답을 찾기 전에 마음이 먼저예요. "많이 보고 싶구나", "많이 슬펐겠다" 하고 먼저 들어 주세요.</p></div>` : ""}
+    <button class="btn wide" type="button" data-act="next" ${d.type ? "" : "disabled"}>다음</button>
+    <p class="hint">이 네 갈래는 성교육 교사들이 익명 질문 상자를 다룰 때 쓰는 구분을 신앙 질문에 맞게 빌려 왔어요.</p>
+  </div>`;
+};
+VIEW.s3 = () => {
+  const d = S.d, sc = matchScenes(d.said);
+  return `<div class="stack stack-lg">${stepHead(3, "알아 둘 것을 정리해요")}
+    <p>대답을 외우려는 게 아니에요. 다음 주에 선생님이 어디에 서서 말할지 정리해요. 비워 둔 칸이 있어도 괜찮아요.</p>
+    ${sc.map(sceneCard).join("")}
+    <div class="field"><label for="sure">확실하게 말할 수 있는 것</label>
+      <textarea id="sure" data-f="sure" maxlength="400" placeholder="${esc(sc[0] && sc[0].key ? "예: " + sc[0].key : "예: 하나님은 네 마음을 다 아셔.")}">${esc(d.sure)}</textarea></div>
+    <div class="field"><label for="split">교회마다 생각이 갈리는 것</label>
+      <textarea id="split" data-f="split" maxlength="400" placeholder="예: 그리스도인들 사이에서도 생각이 여러 가지인 부분">${esc(d.split)}</textarea>
+      <p class="hint">이런 부분은 이렇게 말할 수 있어요. "${esc(CHURCH_LINE)}"</p></div>
+    <div class="field"><label for="unknown">아직 모르는 것</label>
+      <textarea id="unknown" data-f="unknown" maxlength="400" placeholder="예: 성경이 분명하게 말하지 않는 부분">${esc(d.unknown)}</textarea>
+      <p class="hint">모르는 것은 모른다고 해도 됩니다. 다만 "모르지만, 이건 알아"를 함께 말해 주세요.</p></div>
+    ${d.grief ? wishCard(d) : ""}
+    <section class="card"><p class="label">교역자께 여쭐 한 줄</p><p>${esc(pastorLine(d))}</p>
+      <div class="btn-row"><button class="btn ghost" type="button" data-act="copyPastor">복사해서 보내기</button></div>
+      <p class="hint">교회마다 가르침이 다른 부분은 담당 교역자와 함께 정하는 게 가장 안전해요.</p></section>
+    <button class="btn wide" type="button" data-act="next">다음</button>
+  </div>`;
+};
+VIEW.s4 = () => {
+  const d = S.d;
+  return `<div class="stack stack-lg">${stepHead(4, "다음 주일에 꺼낼 첫 문장")}
+    <p>다음 주일에 처음 건넬 말이에요. 선생님 말투로 고쳐 주세요.${/초등/.test(d.age) ? " 초등학생에게는 한두 문장이면 충분해요." : ""}</p>
+    <div class="field"><label for="sentence">꺼낼 말</label><textarea id="sentence" data-f="sentence" maxlength="400">${esc(d.sentence)}</textarea></div>
+    <section class="card"><p class="label">소리 내어 한 번</p>
+      <p>속으로 읽는 것과 입으로 말하는 것은 달라요. ${isAdult(d) ? "그분이" : "아이가"} 앞에 있다고 생각하고, 한 번만 소리 내어 말해 보세요.</p>
+      <div class="field"><label for="spoken">말한 그대로 적어 보기 <span class="muted small">(적지 않아도 돼요)</span></label>
+        <textarea id="spoken" data-f="spoken" maxlength="400" placeholder="키보드의 마이크를 누르고 말하면 글로 바뀌어요.">${esc(d.spoken)}</textarea></div>
+      <button class="btn" type="button" data-act="spoke">${d.spokeOnce ? "다시 말해 봤어요" : "말해 봤어요"}</button>
+    </section>
+    <div id="mirror">${d.spokeOnce ? mirrorHtml(d) : ""}</div>
+    <button class="btn wide" type="button" data-act="next">준비 마치기</button>
+  </div>`;
+};
+VIEW.s5 = () => {
+  const it = byId(S.itemId); if (!it) return VIEW.home();
+  const fromList = S.fromList, upcoming = ["ready", "notyet", "absent"].includes(it.status);
+  const log = (it.log || []).filter(x => AFTER[x.result]);
+  const kd = iso => { const t = new Date(iso); return isNaN(t) ? "" : `${t.getMonth() + 1}월 ${t.getDate()}일`; };
+  return `<div class="stack stack-lg">
+    ${fromList ? `<button class="back" type="button" data-act="home">← 처음으로</button>` : `<div class="progress" aria-label="다섯 단계 가운데 5단계"><div class="bars">${"<i class=\"on\"></i>".repeat(5)}</div><span class="n">5 / 5</span></div>`}
+    <h1>${!fromList ? "준비가 끝났어요" : upcoming ? "준비해 둔 질문" : "지난 질문"}</h1>
+    <p class="lead">${upcoming ? `${esc(kDate(it.sunday))} 주일에 이렇게 다시 꺼내 보세요.` : "이 질문을 이렇게 준비했었어요."}</p>
+    ${summaryHtml(it)}
+    ${upcoming ? `<div class="btn-row"><button class="btn" type="button" data-act="ics">다음 주일 알림 넣기</button><button class="btn ghost" type="button" data-act="copySent">꺼낼 말 복사</button></div>
+    <p class="hint">캘린더에는 꺼낼 말만 들어가요. ${who(it)}가 한 말은 이 기기에만 남아요.</p>
+    <div class="card"><p><b>주일이 지나면</b> 처음 화면에서 '다녀와서 적기'를 눌러 주세요. 잘 안 됐어도 괜찮아요. 그것도 다음 준비가 돼요.</p></div>` : ""}
+    ${log.length ? `<section class="stack stack-sm"><h2>남긴 기록</h2>${log.map(x => `<div class="card"><p class="small muted">${esc(kd(x.at))} · ${esc(AFTER[x.result].t)}${x.feel ? ` · ${esc(x.feel)}` : ""}</p>${x.note ? `<p class="moment">${esc(x.note)}</p>` : ""}</div>`).join("")}</section>` : ""}
+    <div class="btn-row"><button class="btn ghost" type="button" data-act="meetWith">교사 모임에서 이 장면으로 연습</button>${fromList && upcoming ? `<button class="btn ghost" type="button" data-act="edit">고치기</button>` : ""}</div>
+    <button class="btn wide" type="button" data-act="home">처음으로</button>
+  </div>`;
+};
+VIEW.after = () => {
+  const it = byId(S.itemId); if (!it) return VIEW.home();
+  const pick = S.afterPick, A = AFTER[pick];
+  return `<div class="stack stack-lg">
+    <button class="back" type="button" data-act="home">← 처음으로</button>
+    <h1>${it.status === "quiet" ? "그 뒤로 어떻게 됐나요?" : "그 질문, 어떻게 됐어요?"}</h1>
+    ${kidBubble(it)}
+    <p class="small muted">준비한 말: "${esc(it.sentence)}"</p>
+    <div class="stack stack-sm" role="group" aria-label="어떻게 됐는지">${afterFor(it.status).map(k => `<button class="choice" type="button" data-act="res" data-k="${k}" aria-pressed="${pick === k}"><span class="t">${esc(AFTER[k].t)}</span></button>${pick === k ? `<div class="how"><p>${esc(AFTER[k].msg)}</p></div>` : ""}`).join("")}</div>
+    ${A ? `${A.feel ? `<div class="field"><span class="lab" id="feelLab">선생님 마음은 어땠어요?</span><div class="chips" role="group" aria-labelledby="feelLab">${FEELS.map(f => `<button class="chip" type="button" data-act="feelChip" data-v="${esc(f)}" aria-pressed="${S.afterFeel === f}">${esc(f)}</button>`).join("")}</div></div>` : ""}
+      ${A.ph ? `<div class="field"><label for="afterNote">한 줄 남기기 <span class="muted small">(적지 않아도 돼요)</span></label><textarea id="afterNote" data-f="afterNote" maxlength="400" placeholder="${esc(A.ph)}">${esc(S.afterNote)}</textarea></div>` : ""}
+      <button class="btn wide" type="button" data-act="saveAfter">${["notyet", "absent", "again"].includes(pick) ? "다음 주일로 옮기기" : "남기기"}</button>` : ""}
+  </div>`;
+};
+VIEW.meet = () => {
+  const items = DB.items, it = S.meetId ? byId(S.meetId) : null;
+  return `<div class="stack stack-lg">
+    <button class="back" type="button" data-act="home">← 처음으로</button>
+    <h1>교사 모임 10분</h1>
+    <p class="lead">한 사람의 지난주 장면으로, 모두가 한 번씩 소리 내어 연습해요. AI도 준비물도 필요 없어요.</p>
+    <section class="promise"><p class="label">두 가지 약속</p><ul><li>아이 이름과 알아볼 수 있는 이야기는 꺼내지 않아요.</li><li>잘잘못을 따지지 않아요. 누구나 처음엔 서툴러요.</li></ul></section>
+    <ol class="steps">
+      <li><b>2분 · 장면 꺼내기</b><br>한 분이 지난주 장면을 이야기해요. 아이가 한 말, 그때 내가 한 말.</li>
+      <li><b>5분 · 둘씩 연습</b><br>한 사람은 아이의 말을 소리 내어 읽고, 한 사람은 다시 꺼낼 첫 문장을 말해요. 역할을 바꿔 한 번 더 해요.</li>
+      <li><b>3분 · 한 가지만 나누기</b><br>아이 역을 한 사람이 한 가지만 말해요. "그 말을 듣고 어떤 마음이 들었는지."</li>
+    </ol>
+    ${items.length
+      ? `<section class="stack stack-sm"><h2>이 기기에 있는 장면으로 하기</h2><div class="chips">${items.map(x => `<button class="chip" type="button" data-act="meetPick" data-id="${x.id}" aria-pressed="${S.meetId === x.id}">${esc(short(x.said, 22))}</button>`).join("")}</div></section>`
+      : `<p class="muted">준비해 둔 질문이 아직 없어요. 처음 화면에서 준비를 하나 만들면, 여기서 그 장면으로 연습할 수 있어요.</p>`}
+    ${it ? `<section class="card"><p class="label">아이 역 · 이 말을 소리 내어 읽어 주세요</p><p class="big-read">"${esc(it.said)}"</p>
+      <p class="label">선생님 역 · 준비한 말</p><p>"${esc(it.sentence)}"</p>
+      <div class="btn-row"><button class="btn ghost" type="button" data-act="copyShare">모임에 나눌 글 복사</button></div></section>` : ""}
+  </div>`;
+};
+
+/* ---------- 그리기 ---------- */
+function render(top) {
+  const y = window.scrollY;
+  if (S.view === "s4" && S.d && (!S.d.sentenceEdited || !String(S.d.sentence || "").trim())) S.d.sentence = defaultSentence(S.d);
+  document.body.dataset.view = S.view;
+  renderLanding();
+  app.innerHTML = (VIEW[S.view] || VIEW.home)();
+  if (top) {
+    window.scrollTo(0, 0);
+    const h = (S.view === "home" ? landing : app).querySelector("h1");
+    if (h) { h.tabIndex = -1; try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); } }
+  } else window.scrollTo(0, y);
+}
+function go(view, patch) { if (patch) Object.assign(S, patch); S.view = view; render(true); }
+const stepNum = () => Number(String(S.view).replace("s", "")) || 0;
+function finish() {
+  const d = S.d;
+  if (!String(d.sentence || "").trim()) d.sentence = defaultSentence(d);
+  const id = d.editOf || d.id;
+  const old = byId(id) || {};
+  const it = Object.assign({}, old, {
+    id, created: old.created || d.created, said: d.said.trim(), age: d.age, mine: String(d.mine || "").trim(), type: d.type, grief: !!d.grief,
+    sure: String(d.sure || "").trim(), split: String(d.split || "").trim(), unknown: String(d.unknown || "").trim(),
+    sentence: d.sentence.trim(), spoken: String(d.spoken || "").trim(), sunday: old.sunday || nextSundayISO(), status: old.status || "ready", log: old.log || []
+  });
+  const i = DB.items.findIndex(x => x.id === id);
+  if (i >= 0) DB.items[i] = it; else DB.items.push(it);
+  DB.draft = null; S.d = null; save();
+  go("s5", { itemId: id, fromList: false });
+}
+
+/* ---------- 할 일 ---------- */
+const ACT = {
+  start() { S.d = newDraft(); keep(); go("s1"); },
+  resume() { S.d = DB.draft; go("s1"); },
+  dropDraft() { DB.draft = null; S.d = null; save(); render(false); },
+  copyNow() { copy(S.polite ? NOW_POLITE : NOW_KID, "문장을 복사했어요"); },
+  polite() { S.polite = !S.polite; render(false); },
+  help() { const h = document.getElementById("help"); h.open = true; h.scrollIntoView({ behavior: "smooth", block: "start" }); },
+  meet() { go("meet", { meetId: null }); },
+  after(el) { go("after", { itemId: el.dataset.id, afterPick: "", afterFeel: "", afterNote: "" }); },
+  view(el) { go("s5", { itemId: el.dataset.id, fromList: true }); },
+  del(el) { S.delId = el.dataset.id; render(false); },
+  delYes(el) { DB.items = DB.items.filter(x => x.id !== el.dataset.id); S.delId = null; save(); render(false); toast("지웠어요"); },
+  delNo() { S.delId = null; render(false); },
+  prev() { const n = stepNum(); if (n <= 1) go("home"); else go("s" + (n - 1)); },
+  next() { const n = stepNum(); if (n >= 4) finish(); else go("s" + (n + 1)); },
+  age(el) { S.d.age = S.d.age === el.dataset.v ? "" : el.dataset.v; if (!S.d.sentenceEdited) S.d.sentence = ""; keep(); render(false); },
+  type(el) { S.d.type = el.dataset.k; if (!S.d.sentenceEdited) S.d.sentence = ""; keep(); render(false); },
+  takeKey(el) {
+    const s = SCENES.find(x => x.id === el.dataset.id); if (!s || !s.key) return;
+    const cur = String(S.d.sure || "").trim();
+    if (!cur.includes(s.key)) S.d.sure = cur ? cur + "\n" + s.key : s.key;
+    keep(); render(false); toast("'확실하게 말할 수 있는 것'에 넣었어요");
+  },
+  copyPastor() { copy(pastorLine(S.d), "복사했어요. 문자나 메신저에 붙여 넣으세요"); },
+  spoke() { S.d.spokeOnce = true; keep(); render(false); const m = document.getElementById("mirror"); if (m) m.scrollIntoView({ behavior: "smooth", block: "nearest" }); },
+  ics() { const it = byId(S.itemId); if (it) downloadIcs(it); },
+  copySent() { const it = byId(S.itemId); if (it) copy(it.sentence, "꺼낼 말을 복사했어요"); },
+  home() { go("home", { fromList: false, delId: null }); },
+  edit() { const it = byId(S.itemId); if (!it) return; S.d = Object.assign(newDraft(), JSON.parse(JSON.stringify(it)), { editOf: it.id, sentenceEdited: true, spokeOnce: false }); keep(); go("s1"); },
+  meetWith() { go("meet", { meetId: S.itemId }); },
+  meetPick(el) { S.meetId = el.dataset.id; render(false); },
+  copyShare() { const it = byId(S.meetId); if (it) copy(shareText(it), "모임에 나눌 글을 복사했어요"); },
+  res(el) { S.afterPick = el.dataset.k; render(false); },
+  feelChip(el) { S.afterFeel = S.afterFeel === el.dataset.v ? "" : el.dataset.v; render(false); },
+  saveAfter() {
+    const it = byId(S.itemId), pick = S.afterPick; if (!it || !AFTER[pick]) return;
+    it.log = (it.log || []).concat({ result: pick, feel: S.afterFeel, note: String(S.afterNote || "").trim(), at: new Date().toISOString() });
+    const move = ["notyet", "absent", "again"].includes(pick);
+    it.status = pick === "again" ? "ready" : pick;
+    if (move) it.sunday = nextSundayISO();
+    save(); go("home");
+    toast(move ? `${kDate(it.sunday)} 주일로 옮겨 두었어요` : pick === "quiet" ? "열어 둔 문으로 남겨 두었어요" : "남겨 두었어요");
+  }
+};
+
+/* ---------- 이벤트 ---------- */
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  if (!el || el.disabled || !(app.contains(el) || landing.contains(el))) return;
+  const fn = ACT[el.dataset.act]; if (!fn) return;
+  e.preventDefault(); fn(el);
+});
+app.addEventListener("input", e => {
+  const el = e.target, f = el.dataset && el.dataset.f; if (!f) return;
+  if (f === "afterNote") { S.afterNote = el.value; return; }
+  if (!S.d || f === "grief") return;
+  S.d[f] = el.value;
+  if (f === "sentence") S.d.sentenceEdited = true;
+  if (f === "said") {
+    const box = document.getElementById("risk"), k = riskKey(el.value);
+    if (box && box.dataset.k !== k) { box.dataset.k = k; box.innerHTML = riskHtml(el.value); }
+    const nx = app.querySelector('[data-act="next"]'); if (nx) nx.disabled = !el.value.trim();
+  }
+  keep();
+});
+app.addEventListener("change", e => {
+  const el = e.target;
+  if (el.dataset && el.dataset.f === "grief" && S.d) { S.d.grief = el.checked; if (!S.d.sentenceEdited) S.d.sentence = ""; keep(); render(false); }
+});
+
+/* ---------- 글자 크기 (본 화면과 같은 설정) · 연락처 ---------- */
+const sizeBtn = document.getElementById("sizeBtn");
+function applySize(big) { document.documentElement.classList.toggle("big", big); sizeBtn.setAttribute("aria-pressed", String(big)); sizeBtn.textContent = big ? "글자 보통" : "글자 크게"; }
+try { applySize(localStorage.getItem("qp-big") === "1"); } catch (e) { applySize(false); }
+sizeBtn.addEventListener("click", () => { const big = !document.documentElement.classList.contains("big"); applySize(big); try { localStorage.setItem("qp-big", big ? "1" : "0"); } catch (e) {} });
+document.getElementById("helpList").innerHTML = RISKS.map(r => `<div class="protect soft"><b>${esc(RISK_NAME[r.k] || "보호가 먼저입니다")}</b><span>${esc(r.text)}</span></div>`).join("");
+
+render(false);
+})();
+</script>
+</body>
+</html>
