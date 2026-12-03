@@ -289,7 +289,7 @@ details.guide .g-h { font-weight: 700; font-size: 0.85rem; color: var(--muted); 
 .foot-link { background: none; border: 0; padding: 0.2rem 0; color: var(--accent); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) { .bubble, .coach { animation: rise 0.25s ease-out; } @keyframes rise { from { transform: translateY(4px); opacity: 0.6 } to { transform: none; opacity: 1 } } }
 </style>
-<link rel="stylesheet" href="editorial-theme.css?v=20261203.2">
+<link rel="stylesheet" href="editorial-theme.css?v=20261203.3">
 </head>
 <body data-page="dialogue">
 <div class="wrap">
@@ -302,12 +302,12 @@ details.guide .g-h { font-weight: 700; font-size: 0.85rem; color: var(--muted); 
   <footer class="foot">이 노트는 그림과 질문으로 대화의 물꼬를 트는 작은 참고 자료이며, 신앙 지도의 중심과 기준은 언제나 각 교회의 목회자와 공동체에 있습니다. · 쓰신 대답과 대화는 이 페이지에 저장되지 않으며, 화면을 닫으면 사라집니다. AI 기능을 쓰면 답을 만들기 위해 쓰신 글이 Claude로 보내집니다. 아이를 알아볼 수 있는 정보(이름, 학교 등)는 넣지 마세요. <button class="foot-link" type="button" data-go="about">이용 안내</button></footer>
 </div>
 
-<script src="site-config.js?v=20261203.2"></script>
-<script src="qp-content.js?v=20261203.2"></script>
-<script src="qp-en.js?v=20261203.2"></script>
-<script src="qp-thinkers.js?v=20261203.2"></script>
-<script src="qp-landing.js?v=20261203.2"></script>
-<script src="qp-bridge.js?v=20261203.2"></script>
+<script src="site-config.js?v=20261203.3"></script>
+<script src="qp-content.js?v=20261203.3"></script>
+<script src="qp-en.js?v=20261203.3"></script>
+<script src="qp-thinkers.js?v=20261203.3"></script>
+<script src="qp-landing.js?v=20261203.3"></script>
+<script src="qp-bridge.js?v=20261203.3"></script>
 <script>
 
 /* ===================== 상태와 도우미 ===================== */
@@ -1244,6 +1244,7 @@ function reviewPrompt(c = S) {
 - good에는 열린 태도가 실제로 드러난 말만 그대로 옮긴다. 단정하거나, 탓하거나, 자료만 건네고 대화를 끝낸 말은 good으로 고르지 않는다. 그런 말이 없으면 good은 빈 문자열로 둔다.
 - good은 그 말만 떼어 보면 좋아 보여도, 흐름 속에서 진심으로 들리지 않거나 바로 앞에서 준 상처를 그대로 둔 채 나온 말이면 고르지 않는다(예: 아이 탓을 인정한 뒤 사과 없이 '더 할 말 있니?'만 묻기). 애매하면 고르지 않는다. 억지로 고른 칭찬보다 빈 문자열이 더 정직하다.
 - 대화가 ${p.name}의 말로 끝났다면, 선생님은 그 마지막 말에 대답할 차례가 없었다. 마지막 말에 대답하지 않았다고 탓하거나 status를 낮추지 말고, 이어 가면 좋을 점은 try에만 쓴다.
+- cheer에는 연습을 마친 선생님을 다독이는 한 문장을 쓴다. 선생님이 실제로 한 말이나 시도에서 근거를 하나 찾아 구체적으로 쓴다(예: 끝까지 대답을 이어 간 것, 마음을 물은 한마디). 근거를 못 찾으면 빈 문자열로 둔다. 부풀린 칭찬, '훌륭해요' 같은 빈말, 신학 입장에 대한 판단은 쓰지 않는다. conduct가 있으면 빈 문자열로 둔다.
 - 위 원칙들을 summary나 note에 그대로 옮겨 적지 않는다. 예를 들어 '대답할 차례가 없었다', '이 평가의 이유가 아니다' 같은 설명은 쓰지 않는다.
 
 [말투 살피기]
@@ -1270,7 +1271,7 @@ ${transcript(c)}${c.turns.length && c.turns[c.turns.length - 1].who === "kid" ? 
 ${c.blocked.map(b => `- ${b.text}`).join("\n")}` : ""}${toneBlock(c)}
 
 다음 모양의 JSON 하나만 답한다:
-{"conduct": "선생님의 말 가운데 상대를 위험하게 하는 행동이 있었다면 그 말과 이유 한 문장, 없으면 빈 문자열", "summary": "전체 느낌 1~2문장", "checks": [{"key": "welcome", "status": "잘함", "note": "선생님이 한 말을 근거로 한두 문장"}, {"key": "separate", ...}, {"key": "own", ...}, {"key": "door", ...}], "worry": [{"say": "마음에 걸리는 선생님의 말을 그대로", "why": "${p.name}에게 어떻게 들릴 수 있는지 한 문장"}] (없으면 빈 배열, 많아도 3개), "good": "선생님이 한 말 가운데 흐름 속에서도 진심으로 열린 태도가 드러난 부분을 그대로 인용 (없거나 애매하면 빈 문자열)", "try": "다음에 이렇게 말해 보면 좋을 한두 문장. 선생님의 신앙 입장은 그대로 두고 태도만 바꾼 예시", "kid": "이 대화를 마친 ${p.name}의 속마음 한 문장 (${p.name}의 말투로)"}`;
+{"conduct": "선생님의 말 가운데 상대를 위험하게 하는 행동이 있었다면 그 말과 이유 한 문장, 없으면 빈 문자열", "summary": "전체 느낌 1~2문장", "checks": [{"key": "welcome", "status": "잘함", "note": "선생님이 한 말을 근거로 한두 문장"}, {"key": "separate", ...}, {"key": "own", ...}, {"key": "door", ...}], "worry": [{"say": "마음에 걸리는 선생님의 말을 그대로", "why": "${p.name}에게 어떻게 들릴 수 있는지 한 문장"}] (없으면 빈 배열, 많아도 3개), "good": "선생님이 한 말 가운데 흐름 속에서도 진심으로 열린 태도가 드러난 부분을 그대로 인용 (없거나 애매하면 빈 문자열)", "try": "다음에 이렇게 말해 보면 좋을 한두 문장. 선생님의 신앙 입장은 그대로 두고 태도만 바꾼 예시", "kid": "이 대화를 마친 ${p.name}의 속마음 한 문장 (${p.name}의 말투로)", "cheer": "선생님을 다독이는 한 문장 (선생님이 실제로 한 말에서 근거를 찾았을 때만, 없으면 빈 문자열)"}`;
 }
 /* AI 돌아보기 결과를 정리합니다(좋았던 말에 걸러 낼 말이 들어가면 비우기 등). c = { persona, turns, blocked } */
 function normReview(data, c = S) {
@@ -1289,7 +1290,9 @@ function normReview(data, c = S) {
     conduct: /^(없음|없습니다|해당\s*없음|-|none|n\/a)\.?$/i.test(cd) ? "" : cd,
     summary: String(data?.summary || ""),
     checks: CHECKS.map(([k]) => { const c = checks.find(x => x && x.key === k) || {}; return { key: k, status: PILL[c.status] ? c.status : "조금", note: String(c.note || "") }; }),
-    worry, good: badGood ? "" : good, tryLine: String(data?.try || ""), kid: String(data?.kid || "")
+    worry, good: badGood ? "" : good, tryLine: String(data?.try || ""), kid: String(data?.kid || ""),
+    /* 오늘의 질문 대화 상자의 '선생님의 마음' 한 줄에만 써요. 보호 문제가 있었으면 비워요 */
+    cheer: (cd && !/^(없음|없습니다|해당\s*없음|-|none|n\/a)\.?$/i.test(cd)) || (c.blocked || []).length ? "" : String(data?.cheer || "").replace(/^["“]|["”]$/g, "").trim().slice(0, 200)
   };
 }
 async function startReview() {
@@ -1554,7 +1557,7 @@ async function makePrep(inp) {
 /* AI가 JSON의 닫는 괄호를 빠뜨리면(예: translate 칸을 닫지 않고 다음 칸을 이어 씀) 괄호를 채우고,
    안쪽 칸에 잘못 들어간 바깥 칸을 꺼내서 읽습니다. 고칠 수 없으면 null */
 const PREP_KEYS = ["risk", "topic", "read", "stateRead", "askFirst", "bridge", "positions", "common", "opener", "translate", "avoid", "next", "resources", "heart"];
-const REVIEW_KEYS = ["conduct", "summary", "checks", "worry", "good", "try", "kid"];
+const REVIEW_KEYS = ["conduct", "summary", "checks", "worry", "good", "try", "kid", "cheer"];
 function looseJson(text, keys) {
   const t = String(text || ""), a = t.indexOf("{");
   if (a < 0) return null;
@@ -2103,6 +2106,6 @@ function bootFromQuery() {
 }
 if (!bootFromQuery()) render();
 </script>
-<script src="a4-motion-video-guard.js?v=20261203.2" defer></script>
+<script src="a4-motion-video-guard.js?v=20261203.3" defer></script>
 </body>
 </html>
