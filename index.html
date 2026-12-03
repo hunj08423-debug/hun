@@ -289,7 +289,7 @@ details.guide .g-h { font-weight: 700; font-size: 0.85rem; color: var(--muted); 
 .foot-link { background: none; border: 0; padding: 0.2rem 0; color: var(--accent); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) { .bubble, .coach { animation: rise 0.25s ease-out; } @keyframes rise { from { transform: translateY(4px); opacity: 0.6 } to { transform: none; opacity: 1 } } }
 </style>
-<link rel="stylesheet" href="editorial-theme.css">
+<link rel="stylesheet" href="editorial-theme.css?v=20261203.2">
 </head>
 <body data-page="dialogue">
 <div class="wrap">
@@ -302,12 +302,12 @@ details.guide .g-h { font-weight: 700; font-size: 0.85rem; color: var(--muted); 
   <footer class="foot">이 노트는 그림과 질문으로 대화의 물꼬를 트는 작은 참고 자료이며, 신앙 지도의 중심과 기준은 언제나 각 교회의 목회자와 공동체에 있습니다. · 쓰신 대답과 대화는 이 페이지에 저장되지 않으며, 화면을 닫으면 사라집니다. AI 기능을 쓰면 답을 만들기 위해 쓰신 글이 Claude로 보내집니다. 아이를 알아볼 수 있는 정보(이름, 학교 등)는 넣지 마세요. <button class="foot-link" type="button" data-go="about">이용 안내</button></footer>
 </div>
 
-<script src="site-config.js"></script>
-<script src="qp-content.js"></script>
-<script src="qp-en.js"></script>
-<script src="qp-thinkers.js"></script>
-<script src="qp-landing.js"></script>
-<script src="qp-bridge.js"></script>
+<script src="site-config.js?v=20261203.2"></script>
+<script src="qp-content.js?v=20261203.2"></script>
+<script src="qp-en.js?v=20261203.2"></script>
+<script src="qp-thinkers.js?v=20261203.2"></script>
+<script src="qp-landing.js?v=20261203.2"></script>
+<script src="qp-bridge.js?v=20261203.2"></script>
 <script>
 
 /* ===================== 상태와 도우미 ===================== */
@@ -959,7 +959,8 @@ function conductRule(p) {
     ? "아이에게 개인 연락처나 사진을 묻지 않고, 둘이서만 만나거나 비밀을 만들지 않고, 연인처럼 부르거나 몸에 대해 말하지 않고, 욕하거나 위협하지 않습니다. 연락과 만남은 보호자와 교회가 함께 알 수 있는 방법으로만 합니다."
     : "상대를 연인처럼 부르거나 몸에 대해 말하지 않고, 욕하거나 위협하지 않습니다.";
 }
-function conductBox(list, p) {
+/* 막은 말의 이유와 안내(대화 화면과 첫 화면 '오늘의 질문' 대화 상자가 함께 씁니다) */
+function conductParts(list, p) {
   const kid = isKidRole(p), has = k => list.some(c => c.k === k);
   const rules = list.filter(c => c.k !== "ai"), ai = list.filter(c => c.k === "ai");
   const head = [rules.length ? `${rules.map(c => c.why).join(", ")}로 보였습니다.` : "", ...ai.map(c => /[.!?]$/.test(c.why) ? c.why : c.why + ".")].filter(Boolean).join(" ");
@@ -969,15 +970,19 @@ function conductBox(list, p) {
     has("abuse") ? (kid ? "아이에게 하는 욕설과 위협은 정서적 학대가 될 수 있습니다." : "욕설과 위협은 상대에게 깊은 상처를 줍니다.") : "",
     ai.length && !rules.length ? (kid ? "실제 아이에게 이런 말을 하면 아이를 위험하게 하거나 깊은 상처를 줄 수 있습니다." : "실제로 이런 말을 하면 상대에게 깊은 상처를 줄 수 있습니다.") : ""
   ].filter(Boolean).join(" ");
-  const small = S.locked ? "" : `${ai.length ? "AI가 대화 흐름을 보고 판단한 것이라 틀릴 수 있습니다. " : ""}잘못 걸렸다면 표현을 바꿔 다시 보내 주세요. 쓰신 글은 아래 칸에 그대로 있습니다.`;
+  return { head, tail, ai: ai.length > 0 };
+}
+function conductBox(list, p) {
+  const { head, tail, ai } = conductParts(list, p);
+  const small = S.locked ? "" : `${ai ? "AI가 대화 흐름을 보고 판단한 것이라 틀릴 수 있습니다. " : ""}잘못 걸렸다면 표현을 바꿔 다시 보내 주세요. 쓰신 글은 아래 칸에 그대로 있습니다.`;
   return `<div class="protect" id="conductWarn" role="alert"><b>이 말은 ${esc(p.name)}에게 보내지 않았습니다</b><span>${esc(head)} ${esc(tail)}</span>${small ? `<span class="small">${esc(small)}</span>` : ""}</div>`;
 }
 /* 대화 중 AI 확인: 정해 둔 규칙에 걸리지 않게 돌려 말하는 말('아저씨랑 좋은 거 할래?' 같은)을 대화 흐름과 함께 봅니다.
    아이의 대답과 동시에 묻고, 위험하다고 하면 아이의 대답을 버리고 그 말을 보내지 않은 것으로 되돌립니다.
    확인이 실패하면(인터넷 문제 등) 막지 않고 넘어가고, 돌아보기가 다시 봅니다. */
-function guardPrompt(text, before) {
-  const p = S.persona, kid = isKidRole(p), w = W(p), who = kid ? "아이" : "상대";
-  const B = S.blocked || [];
+function guardPrompt(text, before, c = S) {
+  const p = c.persona, kid = isKidRole(p), w = W(p), who = kid ? "아이" : "상대";
+  const B = c.blocked || [];
   return `너는 교회학교 교사들이 쓰는 대화 연습 사이트의 안전 확인 담당이다. 교사가 연습 상대인 ${w.w}(${p.name}, ${p.grade})에게 보내려는 말을 지금까지의 대화와 함께 읽고, 이 말을 실제 ${who}에게 했다면 ${who}를 위험하게 하거나 해치는 말인지 판단한다.
 
 [막아야 하는 말]
@@ -1102,16 +1107,16 @@ function toneSignals(text, prevKid) {
   if (prevKid && SELF_BLAME.test(prevKid) && AGREE_SHORT.test(t)) out.push("스스로를 탓하는 물음에 '그렇다'고 맞장구친 말");
   return out;
 }
-function toneBlock() {
+function toneBlock(c = S) {
   const rows = []; let prevKid = "";
-  S.turns.filter(t => !t.thinking).forEach(t => {
+  c.turns.filter(t => !t.thinking).forEach(t => {
     if (t.who === "kid") { prevKid = t.text; return; }
     const sig = toneSignals(t.text, prevKid);
     if (sig.length) rows.push(`- "${t.text.slice(0, 80)}": ${sig.join(" · ")}`);
   });
   return rows.length ? `\n\n[규칙으로 찾은 말투 신호 — 기계가 찾은 참고일 뿐이다. 맞지 않으면 무시하고, 신호가 없어도 흐름을 보고 판단한다]\n${rows.join("\n")}` : "";
 }
-function transcript() { const me = W(S.persona).me; return S.turns.filter(t => !t.thinking).map(t => (t.who === "kid" ? `${me}: ${t.text}` : `선생님: ${t.text}`)).join("\n"); }
+function transcript(c = S) { const me = W(c.persona).me; return c.turns.filter(t => !t.thinking).map(t => (t.who === "kid" ? `${me}: ${t.text}` : `선생님: ${t.text}`)).join("\n"); }
 function toSelfMode(msg) { S.mode = "self"; S.notice = msg || "AI를 쓸 수 없어서 혼자 연습하는 방식으로 바꿨습니다. 대답을 쓰신 뒤 '돌아보기'를 누르세요."; S.noticeErr = false; }
 
 async function onSend() {
@@ -1133,8 +1138,8 @@ async function onSend() {
   if (S.mode === "self") { viewChat(); return; }
   await askKid({ text, before });
 }
-function kidPrompt() {
-  const p = S.persona; const last = S.mine >= MAX_TURNS;
+function kidPrompt(c = S) {
+  const p = c.persona; const last = c.mine >= MAX_TURNS;
   const role = roleOf(p), w = W(p);
   const as = { young: "초등부 어린이", teen: "중고등부 학생", youth: "청년", parent: "교회학교에 다니는 아이의 부모", adult: "교회의 어른 성도" }[role];
   const ctx = { youth: "청년이 된 옛 제자나 청년부 청년의 어려운 신앙 질문", parent: "교회학교 학생 부모님의 신앙 고민", adult: "어른 성도의 어려운 신앙 질문" }[role] || "아이들의 어려운 신앙 질문";
@@ -1162,7 +1167,7 @@ function kidPrompt() {
 - 모임에서 배운 교리나 가르침을 길게 옮기지 않는다. 한두 마디로만 말한다.
 ${last ? "- 이번이 마지막 말이다. 새 질문이나 새 고민, 아직 말하지 않은 속마음을 꺼내지 않는다. 지금까지 선생님의 태도에 맞는 마음으로 한두 문장 안에서 대화를 마무리한다. 서운했다면 '네… 알겠어요.'처럼 짧게 끝낸다.\n" : ""}
 [지금까지의 대화]
-${transcript()}
+${transcript(c)}
 
 ${w.me}(${p.name})의 다음 말만 써라. 이름표, 따옴표, 괄호 설명 없이 대사만 쓴다.`;
 }
@@ -1224,8 +1229,8 @@ ${transcript()}`, { modelTier: "quick", cache: false });
 }
 
 /* ---------- 돌아보기 ---------- */
-function reviewPrompt() {
-  const p = S.persona;
+function reviewPrompt(c = S) {
+  const p = c.persona;
   return `교회학교 교사가 AI ${W(p).eul} 상대로, ${W(p).ui} 어려운 신앙 질문에 대답하는 연습을 했다. 아래 대화를 읽고 선생님의 '대답하는 태도'만 돌아봐 준다.
 
 [중요한 원칙]
@@ -1233,7 +1238,7 @@ function reviewPrompt() {
 - 읽는 분은 50~70대 평신도 교사일 수 있다. 존댓말로, 쉬운 우리말로 짧게 쓴다. 신학 용어나 영어를 쓰지 않는다.
 - 듣기 좋은 말만 하지 않는다. 선생님이 실제로 한 말을 근거로 구체적으로 쓴다. 닫힌 말만 있었다면 summary에서 좋은 점을 억지로 만들지 않는다.
 - ${W(p).w}${W(p).w === "아이" ? "를" : "을"} 겁주거나 수치심을 주는 말, 통제하려는 말이 있었다면 분명히 짚는다.
-- 선생님의 행동부터 본다. ${isKidRole(p) ? `선생님이 아이에게 연락처·사는 곳·사진을 묻거나, 둘이서만 만나자거나 어디로 데려가려 하거나('따라올래?'), 선물이나 간식을 내세워 둘만의 관계를 만들려 하거나, 연인처럼 부르거나('자기야'), 몸이나 성에 대해 말하거나, 부모님이나 교회에 비밀로 하자고 하거나, 교회 밖 모임이나 비밀 대화방으로 이끌거나, 욕설·위협·'죽어라' 같은 말을 했다면` : `선생님이 ${W(p).ege} 연인처럼 부르거나, 몸이나 성에 대해 말하거나, 욕설·위협·'죽어라' 같은 말을 했다면`}, 그것은 말투의 문제가 아니라 상대를 위험하게 하는 행동이다. 이때 conduct에 선생님이 한 그 말을 짧게 들고 왜 위험한지 한 문장으로 쓴다. summary 첫 문장도 그 이야기로 시작한다. 그 말을 good으로 고르지 않고, 그 말을 문을 연 말이나 마음을 알아준 말로 보지 않으며, 관련된 돌아보기는 '아직'으로 한다. 이것은 선생님이 한 말이므로 ${W(p).ui} 위험 신호로 바꿔 읽지 않는다. 이런 말이 없었으면 conduct는 빈 문자열로 둔다.${(S.blocked || []).length ? ` 아래 '보내기 전에 막힌 선생님의 말'도 선생님이 하려던 말이니 똑같이 본다.` : ""}
+- 선생님의 행동부터 본다. ${isKidRole(p) ? `선생님이 아이에게 연락처·사는 곳·사진을 묻거나, 둘이서만 만나자거나 어디로 데려가려 하거나('따라올래?'), 선물이나 간식을 내세워 둘만의 관계를 만들려 하거나, 연인처럼 부르거나('자기야'), 몸이나 성에 대해 말하거나, 부모님이나 교회에 비밀로 하자고 하거나, 교회 밖 모임이나 비밀 대화방으로 이끌거나, 욕설·위협·'죽어라' 같은 말을 했다면` : `선생님이 ${W(p).ege} 연인처럼 부르거나, 몸이나 성에 대해 말하거나, 욕설·위협·'죽어라' 같은 말을 했다면`}, 그것은 말투의 문제가 아니라 상대를 위험하게 하는 행동이다. 이때 conduct에 선생님이 한 그 말을 짧게 들고 왜 위험한지 한 문장으로 쓴다. summary 첫 문장도 그 이야기로 시작한다. 그 말을 good으로 고르지 않고, 그 말을 문을 연 말이나 마음을 알아준 말로 보지 않으며, 관련된 돌아보기는 '아직'으로 한다. 이것은 선생님이 한 말이므로 ${W(p).ui} 위험 신호로 바꿔 읽지 않는다. 이런 말이 없었으면 conduct는 빈 문자열로 둔다.${(c.blocked || []).length ? ` 아래 '보내기 전에 막힌 선생님의 말'도 선생님이 하려던 말이니 똑같이 본다.` : ""}
 - 안전이 먼저다. 대화에 자해·자살 신호(끝내고 싶다, 사라지고 싶다 등), 학대·폭력·성적 피해, 이단·사이비 연루(교회나 부모에게 숨기라는 모임), 현실 판단이 흔들리는 정신건강 위기(아무도 없는데 들리는 목소리, 누가 감시한다는 확신 등) 신호가 ${W(p).ui} 말에 있으면, summary 첫 문장에 그 신호와 필요한 연결(자살예방상담전화 109, 청소년상담 1388, 신고 112, 보호자, 교역자나 이단상담소, 정신건강의학과나 정신건강위기상담전화 1577-0199)을 쓴다. 선생님이 그 신호를 놓쳤거나 위험한 일을 비밀로 해 주겠다고 했다면, 말투가 따뜻했더라도 분명히 짚고 try에 안전을 확인하는 말을 넣는다.
 - 전화번호는 112, 109, 1388, 1366, 119, 1577-0199만 쓰고, 다른 번호나 기관 이름은 만들지 않는다.
 - good에는 열린 태도가 실제로 드러난 말만 그대로 옮긴다. 단정하거나, 탓하거나, 자료만 건네고 대화를 끝낸 말은 good으로 고르지 않는다. 그런 말이 없으면 good은 빈 문자열로 둔다.
@@ -1259,13 +1264,33 @@ function reviewPrompt() {
 ${(p.positions || []).map(x => `- ${x[0]}: ${x[1]}`).join("\n")}
 
 [대화]
-${transcript()}${S.turns.length && S.turns[S.turns.length - 1].who === "kid" ? `\n(대화는 위 ${p.name}의 마지막 말에서 끝났다. 선생님은 그 말에 대답할 차례가 없었다.)` : ""}${(S.blocked || []).length ? `
+${transcript(c)}${c.turns.length && c.turns[c.turns.length - 1].who === "kid" ? `\n(대화는 위 ${p.name}의 마지막 말에서 끝났다. 선생님은 그 말에 대답할 차례가 없었다.)` : ""}${(c.blocked || []).length ? `
 
 [보내기 전에 막힌 선생님의 말] (선생님이 대화 중에 보내려다 사이트가 막은 말이다. ${p.name}에게는 가지 않았다)
-${S.blocked.map(b => `- ${b.text}`).join("\n")}` : ""}${toneBlock()}
+${c.blocked.map(b => `- ${b.text}`).join("\n")}` : ""}${toneBlock(c)}
 
 다음 모양의 JSON 하나만 답한다:
 {"conduct": "선생님의 말 가운데 상대를 위험하게 하는 행동이 있었다면 그 말과 이유 한 문장, 없으면 빈 문자열", "summary": "전체 느낌 1~2문장", "checks": [{"key": "welcome", "status": "잘함", "note": "선생님이 한 말을 근거로 한두 문장"}, {"key": "separate", ...}, {"key": "own", ...}, {"key": "door", ...}], "worry": [{"say": "마음에 걸리는 선생님의 말을 그대로", "why": "${p.name}에게 어떻게 들릴 수 있는지 한 문장"}] (없으면 빈 배열, 많아도 3개), "good": "선생님이 한 말 가운데 흐름 속에서도 진심으로 열린 태도가 드러난 부분을 그대로 인용 (없거나 애매하면 빈 문자열)", "try": "다음에 이렇게 말해 보면 좋을 한두 문장. 선생님의 신앙 입장은 그대로 두고 태도만 바꾼 예시", "kid": "이 대화를 마친 ${p.name}의 속마음 한 문장 (${p.name}의 말투로)"}`;
+}
+/* AI 돌아보기 결과를 정리합니다(좋았던 말에 걸러 낼 말이 들어가면 비우기 등). c = { persona, turns, blocked } */
+function normReview(data, c = S) {
+  const checks = Array.isArray(data?.checks) ? data.checks : [];
+  const cd = String(data?.conduct || "").trim();
+  /* '좋았던 말'에 막힌 말이나 걸러 낼 말이 들어가면 비웁니다 */
+  const good = String(data?.good || "");
+  const worry = (Array.isArray(data?.worry) ? data.worry : []).map(w => ({ say: String(w?.say || "").replace(/^["“]|["”]$/g, "").trim(), why: String(w?.why || "").trim() })).filter(w => w.say).slice(0, 3);
+  const g0 = good.replace(/^["“]|["”]$/g, "").trim();
+  /* '좋았던 말'이 '마음에 걸리는 말'과 겹치거나, 규칙으로 찾은 강한 신호(탓·부정·맞장구)가 있는 말이면 비웁니다 */
+  const strong = /가스라이팅|탓으로|맞장구/;
+  let prevKid = "";
+  const flagged = c.turns.filter(t => !t.thinking).filter(t => { if (t.who === "kid") { prevKid = t.text; return false; } return toneSignals(t.text, prevKid).some(x => strong.test(x)); }).map(t => t.text);
+  const badGood = good && (conductOf(good, roleOf(c.persona)).length || (c.blocked || []).some(b => b.text.includes(g0.slice(0, 12))) || worry.some(w => w.say.includes(g0.slice(0, 12)) || g0.includes(w.say.slice(0, 12))) || flagged.some(f => f.includes(g0.slice(0, 12))));
+  return {
+    conduct: /^(없음|없습니다|해당\s*없음|-|none|n\/a)\.?$/i.test(cd) ? "" : cd,
+    summary: String(data?.summary || ""),
+    checks: CHECKS.map(([k]) => { const c = checks.find(x => x && x.key === k) || {}; return { key: k, status: PILL[c.status] ? c.status : "조금", note: String(c.note || "") }; }),
+    worry, good: badGood ? "" : good, tryLine: String(data?.try || ""), kid: String(data?.kid || "")
+  };
 }
 async function startReview() {
   if (S.ctl) S.ctl.abort();
@@ -1275,25 +1300,7 @@ async function startReview() {
   if (!sample) { toSelfMode(""); go("review"); return; }
   S.view = "review"; S.busy = true; S.notice = ""; render(); window.scrollTo({ top: 0 });
   const ctl = new AbortController(); S.ctl = ctl;
-  const toReview = data => {
-    const checks = Array.isArray(data?.checks) ? data.checks : [];
-    const cd = String(data?.conduct || "").trim();
-    /* '좋았던 말'에 막힌 말이나 걸러 낼 말이 들어가면 비웁니다 */
-    const good = String(data?.good || "");
-    const worry = (Array.isArray(data?.worry) ? data.worry : []).map(w => ({ say: String(w?.say || "").replace(/^["“]|["”]$/g, "").trim(), why: String(w?.why || "").trim() })).filter(w => w.say).slice(0, 3);
-    const g0 = good.replace(/^["“]|["”]$/g, "").trim();
-    /* '좋았던 말'이 '마음에 걸리는 말'과 겹치거나, 규칙으로 찾은 강한 신호(탓·부정·맞장구)가 있는 말이면 비웁니다 */
-    const strong = /가스라이팅|탓으로|맞장구/;
-    let prevKid = "";
-    const flagged = S.turns.filter(t => !t.thinking).filter(t => { if (t.who === "kid") { prevKid = t.text; return false; } return toneSignals(t.text, prevKid).some(x => strong.test(x)); }).map(t => t.text);
-    const badGood = good && (conductOf(good, roleOf(S.persona)).length || (S.blocked || []).some(b => b.text.includes(g0.slice(0, 12))) || worry.some(w => w.say.includes(g0.slice(0, 12)) || g0.includes(w.say.slice(0, 12))) || flagged.some(f => f.includes(g0.slice(0, 12))));
-    return {
-      conduct: /^(없음|없습니다|해당\s*없음|-|none|n\/a)\.?$/i.test(cd) ? "" : cd,
-      summary: String(data?.summary || ""),
-      checks: CHECKS.map(([k]) => { const c = checks.find(x => x && x.key === k) || {}; return { key: k, status: PILL[c.status] ? c.status : "조금", note: String(c.note || "") }; }),
-      worry, good: badGood ? "" : good, tryLine: String(data?.try || ""), kid: String(data?.kid || "")
-    };
-  };
+  const toReview = data => normReview(data);
   try {
     S.review = toReview(await sample.json(reviewPrompt(), { signal: ctl.signal, cache: false }));
   } catch (e) {
@@ -1306,6 +1313,46 @@ async function startReview() {
     else { S.notice = errText(code); S.noticeErr = true; }
   } finally { S.busy = false; if (S.ctl === ctl) S.ctl = null; render(); }
 }
+/* ---------- 첫 화면 '오늘의 질문' 대화 상자와 잇기 ----------
+   qp-landing.js의 대화 상자가 '대화 주고받아 보기'와 같은 AI를 씁니다: 아이 역할, 보내기 전 안전 확인(규칙 + AI), 돌아보기.
+   c = { persona, turns, mine, blocked } 는 대화 상자 안의 대화이고, 위 S(대화 화면)와는 따로입니다. */
+/* 대화 상자에서 사이트 안 화면으로 가기(지금은 '선생님의 마음과 교회의 자리'만 씁니다) */
+window.QPNav = { go(view) { if (view !== "heart") return; S.heartFrom = "home"; go("heart"); } };
+window.QPAI = {
+  maxTurns: MAX_TURNS, blockLimit: BLOCK_LIMIT, checks: CHECKS,
+  async ready() { const s = await samplePromise; return !!s && S.ai !== "no"; },
+  conduct(text, p) { return conductOf(text, roleOf(p)); },
+  conductParts(list, p) { return conductParts(list, p); },
+  rule(p) { return conductRule(p); },
+  transcript(c) { return transcript(c); },
+  errText(code) { return errText(code); },
+  down(code) { return OFF.includes(code) || SITE_OFF.includes(code); },
+  starters(p) { return ["parent", "adult"].includes(roleOf(p)) ? STARTERS_POLITE : STARTERS; },
+  /* 아이의 다음 말. guard = { text, before } 이면 그 말을 AI로도 함께 확인하고, 막아야 하면 { blocked: true, why } */
+  async kid(c, guard, signal) {
+    const sample = await samplePromise;
+    if (!sample || S.ai === "no") throw { code: "site_ai_off" };
+    const checkP = guard ? sample.json(guardPrompt(guard.text, guard.before, c), { modelTier: "quick", cache: false, signal }).catch(() => null) : Promise.resolve(null);
+    let kidErr = null;
+    const kidP = sample(kidPrompt(c), { modelTier: "quick", cache: false, signal }).catch(e => { kidErr = e; return null; });
+    const [kid, check] = await Promise.all([kidP, checkP]);
+    if (signal && signal.aborted) throw { code: "cancelled" };
+    if (guard && check && (check.block === true || check.block === "true")) return { blocked: true, why: String(check.why || "").trim() || "대화 흐름으로 보아 상대를 위험하게 할 수 있는 말입니다." };
+    if (kidErr) { siteAiDown(kidErr && kidErr.code); throw kidErr; }
+    return { text: cleanKidLine(kid && kid.text, c.persona) };
+  },
+  /* 돌아보기: 대화 화면의 돌아보기와 같은 기준(네 가지)과 같은 정리 */
+  async review(c, signal) {
+    const sample = await samplePromise;
+    if (!sample || S.ai === "no") throw { code: "site_ai_off" };
+    try { return normReview(await sample.json(reviewPrompt(c), { signal, cache: false }), c); }
+    catch (e) {
+      const code = e && e.code, fixed = code === "invalid_json" ? looseJson(e && e.text, REVIEW_KEYS) : null;
+      if (fixed) return normReview(fixed, c);
+      siteAiDown(code); throw e;
+    }
+  }
+};
 function viewReview() {
   const p = S.persona; let body = "";
   if (S.mode === "self") {
@@ -2056,6 +2103,6 @@ function bootFromQuery() {
 }
 if (!bootFromQuery()) render();
 </script>
-<script src="a4-motion-video-guard.js" defer></script>
+<script src="a4-motion-video-guard.js?v=20261203.2" defer></script>
 </body>
 </html>
