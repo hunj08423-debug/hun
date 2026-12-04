@@ -3,7 +3,7 @@
    답을 주지 않습니다. 그림과 본문, 질문만 놓고, 무엇을 볼지는 보는 사람에게 맡깁니다.
    - 그림: 카라바조 「의심하는 도마」(img/thomas.jpg, 위키미디어 공용, 저작권 만료). '절기와 그림'과 같은 파일과 설명.
    - 성경: 개역한글판. 수치: 풀러 청소년 연구소(본 화면 '선생님의 마음'과 같은 출처).
-   - 아래 사진 세 장(img/nextweek-*.jpg)은 Google Flow로 만든 AI 그림입니다. 출처는 img/CREDITS.md.
+   - 아래 사진 열한 장(img/nextweek-*.jpg 세 장, img/today-*.jpg 여덟 장)은 Google Flow로 만든 AI 그림입니다. 출처는 img/CREDITS.md.
    글자를 고칠 때는 이 파일만 고치면 두 화면에 함께 반영됩니다. */
 (function () {
   "use strict";
@@ -36,7 +36,32 @@
       alt: "교회 근처 편의점 앞 초록 탁자에서 학생이 손짓하며 이야기하고, 젊은 선생님이 탁자에 팔을 얹고 귀 기울인다." },
     { src: "nextweek-cafe", scene: "creation", where: "주일 오후, 교회 카페에서", who: "학생", anon: true,
       q: "과학 시간에 지구가 46억 살이래요. 그럼 성경이 틀린 거예요?",
-      alt: "카페에서 고등학생이 공룡과 행성을 그린 공책을 가리키며 묻고, 할머니 권사님이 웃으며 듣는다." }
+      alt: "카페에서 고등학생이 공룡과 행성을 그린 공책을 가리키며 묻고, 할머니 권사님이 웃으며 듣는다." },
+    /* 아래 여덟 장(img/today-*.jpg)은 2026-12-04에 더했어요. 사진 속 아이의 성별·나이가 장면과 맞아서 anon 없이 이름을 그대로 써요. */
+    { src: "today-war", scene: "war", where: "성경공부 시간, 교회 소그룹방에서", who: "서연 · 고등학교 1학년",
+      q: "여자랑 아기까지 다 죽이라고 하셨다는데, 그게 사랑의 하나님이 맞아요?",
+      alt: "교회 소그룹방 나무 탁자에서 여학생이 펼친 성경을 손가락으로 짚으며 근심 어린 얼굴로 묻고, 맞은편 선생님이 몸을 기울여 듣는다." },
+    { src: "today-inerrancy", scene: "inerrancy", where: "해 질 녘, 교회 앞 버스 정류장에서", who: "지훈 · 고등학교 2학년",
+      q: "사무엘하랑 역대상에 숫자가 달라요. 하나라도 틀리면 다 거짓말인 거예요?",
+      alt: "해 질 녘 교회 앞 버스 정류장 벤치에서 남학생이 휴대전화 화면을 내밀고, 옆에 앉은 선생님이 함께 들여다본다. 뒤로 불 켜진 십자가가 보인다." },
+    { src: "today-loaves", scene: "loaves", where: "주일 점심, 교회 식당에서", who: "도윤 · 중학교 1학년",
+      q: "빵 다섯 개로 오천 명 먹였다는 걸, 선생님은 진짜 믿어요?",
+      alt: "주일 점심 교회 식당에서 남학생이 종이컵을 두 손으로 감싸 쥐고 멋쩍게 웃으며 묻고, 옆자리 선생님이 웃으며 돌아본다. 뒤로 식판을 앞에 둔 교인들이 보인다." },
+    { src: "today-suffer", scene: "suffer", where: "비 오는 날, 교회 로비 의자에서", who: "태윤 · 고등학교 2학년",
+      q: "하나님이 사랑이 많으시다면서 왜 전쟁이나 지진으로 아이들까지 죽어요?",
+      alt: "빗물 흐르는 유리문 옆 교회 로비 나무 의자에서 교복 입은 남학생이 두 손을 맞잡고 고개를 숙인 채 말하고, 옆에 앉은 젊은 선생님이 몸을 기울여 듣는다." },
+    { src: "today-jesa", scene: "jesa", where: "추석을 앞두고, 교회 부엌에서", who: "지아 · 중학교 1학년",
+      q: "이번 추석에 큰집 가면 할아버지 제사 지내는데, 절해도 돼요?",
+      alt: "추석을 앞둔 교회 부엌에서 여학생이 송편 반죽을 빚다가 걱정스러운 얼굴로 올려다보며 묻고, 꽃무늬 앞치마를 두른 나이 지긋한 선생님이 송편을 빚으며 웃는다. 탁자에는 색색의 송편이 줄지어 있다." },
+    { src: "today-tongues", scene: "tongues", where: "수련회 가는 버스 앞에서", who: "은서 · 고등학교 1학년",
+      q: "친구네 교회 수련회에서 다들 방언을 받았대요. 저는 성령을 못 받은 거예요?",
+      alt: "수련회 버스 앞 공터에서 더플백에 걸터앉은 여학생이 고개를 숙인 채 말하고, 젊은 선생님이 옆에 쪼그려 앉아 두 손을 모으고 부드럽게 웃으며 듣는다. 뒤로 가방을 멘 학생들이 버스 곁에 모여 있다." },
+    { src: "today-catholic", scene: "catholic", where: "은행잎 물든 교회 마당 벤치에서", who: "예린 · 고등학교 1학년",
+      q: "엄마는 성모님께 기도하시는데, 그럼 엄마는 구원 못 받아요?",
+      alt: "노란 은행나무 아래 교회 마당 벤치에서 여학생이 두 손을 모아 쥐고 걱정스러운 얼굴로 묻고, 옆에 앉은 선생님이 웃으며 돌아본다. 뒤로 예배를 마친 교인들이 서서 이야기를 나눈다." },
+    { src: "today-interfaith", scene: "interfaith", where: "하굣길, 도서관 앞 계단에서", who: "수아 · 중학교 3학년",
+      q: "제일 친한 친구가 무슬림이에요. 그 친구는 지옥 가요?",
+      alt: "도서관 앞 돌계단에 교복 입은 여학생이 앉아 두 손을 펼치며 이야기하고, 스카프를 두른 선생님이 옆에 앉아 미소 지으며 듣는다. 뒤로 가방을 멘 학생들이 지나간다." }
   ];
 
   /* '절기와 그림'의 짜임(짙은 띠 + 그 위에 얹힌 종이 + 그림과 '이 그림이 여는 질문')을 따릅니다.
@@ -526,7 +551,10 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     d.innerHTML = `<div class="nw-try-in"><div class="nw-try-top"><img alt="" decoding="async"><span class="nw-ai">AI 그림</span><p class="nw-try-kicker"></p><button class="nw-try-x" type="button" aria-label="닫기">×</button></div><div class="nw-try-body"></div></div>`;
     document.body.appendChild(d);
     d.querySelector(".nw-try-x").addEventListener("click", () => d.close());
-    d.addEventListener("click", e => { if (e.target === d) d.close(); });
+    /* 창 바깥을 눌러도 닫히지 않아요. 실수로 눌러 적던 글이 사라지지 않게요(2026-12-04 지훈 님 요청). 닫기는 × 단추로 해요.
+       적은 글이나 나눈 대화가 있으면 Esc로도 닫히지 않아요. */
+    const hasWork = () => !!TRY && (!!TRY.text || TRY.mine > 0 || [...d.querySelectorAll("textarea")].some(t => t.value.trim()));
+    d.addEventListener("cancel", e => { if (hasWork()) e.preventDefault(); });
     d.addEventListener("close", () => { clearTimers(); if (TRY && TRY.ctl) { try { TRY.ctl.abort(); } catch (e) {} } const back = TRY && TRY.back; TRY = null; if (back && back.isConnected) { try { back.focus(); } catch (e) {} } });
     const body = d.querySelector(".nw-try-body");
     body.addEventListener("click", e => {

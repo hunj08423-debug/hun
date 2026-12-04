@@ -503,3 +503,16 @@ Unsplash (무료로 쓸 수 있고 출처 표기 의무는 없음. 찍은 사람
 - nextweek-steps.jpg, nextweek-steps-s.jpg — 예배 끝난 교회 앞 계단에서 빨간 강아지 목줄을 만지작거리며 말하는 아이와, 몸을 돌려 듣는 선생님
 - nextweek-store.jpg, nextweek-store-s.jpg — 교회 근처 편의점 앞 초록 탁자에서 손짓하며 이야기하는 중학생과, 팔을 얹고 귀 기울이는 젊은 선생님
 - nextweek-cafe.jpg, nextweek-cafe-s.jpg — 교회 카페에서 공룡과 행성을 그린 공책을 가리키며 묻는 고등학생과, 웃으며 듣는 권사님
+
+## AI로 만든 그림 (Google Flow) · '오늘의 질문' 연습 창 사진
+실제 사람이나 장소를 찍은 사진이 아님. 연습 창의 사진 귀퉁이에 'AI 그림'을 붙이고, 첫 화면 아래 출처 줄에도 'Google Flow로 만든 AI 그림'이라고 밝힘.
+- 아래 8장은 2026년 12월 4일 Google Flow(Nano Banana Pro)로 만든 그림 가운데 고름. 2K(가로 2400px)로 받아 줄여 실음(큰 그림 가로 1600px, 작은 화면용 -s.jpg는 640px). 다시 저장해 Google의 C2PA 자격 증명은 빠짐(아래 덧붙임 참고). 실제 인물이나 특정 사진을 본뜨지 않은 새 구도로 만듦
+- today-war.jpg, today-war-s.jpg — (서연 장면) 교회 소그룹방 나무 탁자에서 펼친 성경을 짚으며 묻는 여학생과, 맞은편에서 몸을 기울여 듣는 선생님
+- today-inerrancy.jpg, today-inerrancy-s.jpg — (지훈 장면) 해 질 녘 교회 앞 버스 정류장 벤치에서 휴대전화 화면을 내미는 남학생과, 함께 들여다보는 선생님
+- today-loaves.jpg, today-loaves-s.jpg — (도윤 장면) 주일 점심 교회 식당에서 종이컵을 감싸 쥐고 멋쩍게 웃으며 묻는 남학생과, 웃으며 돌아보는 선생님
+- today-suffer.jpg, today-suffer-s.jpg — (태윤 장면) 비 오는 날 교회 로비 나무 의자에서 고개를 숙이고 말하는 교복 차림 남학생과, 몸을 기울여 듣는 젊은 선생님
+- today-jesa.jpg, today-jesa-s.jpg — (지아 장면) 추석을 앞둔 교회 부엌에서 송편을 빚다가 올려다보며 묻는 여학생과, 앞치마를 두르고 송편을 빚는 선생님
+- today-tongues.jpg, today-tongues-s.jpg — (은서 장면) 수련회 버스 앞에서 더플백에 걸터앉아 말하는 여학생과, 옆에 쪼그려 앉아 듣는 젊은 선생님
+- today-catholic.jpg, today-catholic-s.jpg — (예린 장면) 은행잎 물든 교회 마당 벤치에서 두 손을 모아 쥐고 묻는 여학생과, 웃으며 돌아보는 선생님
+- today-interfaith.jpg, today-interfaith-s.jpg — (수아 장면) 도서관 앞 돌계단에서 두 손을 펼치며 이야기하는 교복 차림 여학생과, 스카프를 두르고 듣는 선생님
+- 덧붙임(12월 4일 확인): 이 문서에서 'C2PA 자격 증명은 빠짐'이라고 적은 것은 Google의 기록을 말함. 11월 30일·12월 3일·12월 4일에 실은 AI 그림 파일에는, Claude가 파일을 이 폴더로 옮길 때 붙은 Anthropic의 C2PA 기록이 들어 있음(내용: 사용자의 요청으로 Claude가 건넨 파일이며 Claude가 내용을 만들거나 고쳤을 수 있음. 출처 확인 수준은 '알 수 없음')
