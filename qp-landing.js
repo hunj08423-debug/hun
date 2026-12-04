@@ -4,6 +4,7 @@
    - 그림: 카라바조 「의심하는 도마」(img/thomas.jpg, 위키미디어 공용, 저작권 만료). '절기와 그림'과 같은 파일과 설명.
    - 성경: 개역한글판. 수치: 풀러 청소년 연구소(본 화면 '선생님의 마음'과 같은 출처).
    - 아래 사진 열한 장(img/nextweek-*.jpg 세 장, img/today-*.jpg 여덟 장)은 Google Flow로 만든 AI 그림입니다. 출처는 img/CREDITS.md.
+   - 영어판(?lang=en)도 이 화면을 써요. 화면 글은 qp-landing-en.js의 사전이 영어로 바꿔요. 여기 글을 고치면 그 사전도 함께 고쳐 주세요.
    글자를 고칠 때는 이 파일만 고치면 두 화면에 함께 반영됩니다. */
 (function () {
   "use strict";
@@ -463,9 +464,15 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     return { id: st.id, name: st.name, signs: st.signs || "", need: st.need || "", cue: CUE[st.id] || "", line: topic && topic.line ? topic.line : "", res: topic && Array.isArray(topic.res) ? topic.res : [] };
   }
   function todayLabel() { const d = new Date(Date.now() + 9 * 3600000); return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 ${"일월화수목금토"[d.getUTCDay()]}요일`; }
-  const sentences = x => (String(x || "").match(/[^.?!…]+[.?!…]+["”]?|[^.?!…]+$/g) || []).map(v => v.trim()).filter(Boolean);
+  /* 문장 나누기: 숫자 사이의 점(영어판의 4.6 billion 같은 소수점)에서는 나누지 않아요 */
+  const sentences = x => (String(x || "").match(/(?:[^.?!…]|\.(?=\d))+[.?!…]+["”]?|(?:[^.?!…]|\.(?=\d))+$/g) || []).map(v => v.trim()).filter(Boolean);
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const anonName = (text, name) => String(text || "").split(name + "이").join("아이").split(name).join("아이");
+  /* 영어판(?lang=en, qp-en.js)에서는 이름 자리에 'the student'를 넣어요(문장 첫머리는 대문자). 화면 글은 qp-landing-en.js가 영어로 바꿔요 */
+  const EN = () => window.QP_LANG === "en";
+  const reEsc = x => String(x).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const anonName = (text, name) => EN()
+    ? String(text || "").replace(new RegExp(`\\b${reEsc(name)}\\b`, "g"), (m, i, all) => /(^|[.!?…]["”’]?\s+)$/.test(all.slice(0, i)) ? "The student" : "the student")
+    : String(text || "").split(name + "이").join("아이").split(name).join("아이");
   function resOf(s) {
     try { const list = (s.res || []).map(id => typeof RES !== "undefined" ? RES[id] : null).filter(Boolean); return list.find(r => !/영어/.test(r.kind || "")) || list[0] || null; } catch (e) { return null; }
   }
@@ -623,12 +630,15 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     const st = stateOf(s, hop || 0);
     /* AI가 맡을 아이(장면을 고치지 않게 복사): 사진 속 아이와 이름이 맞지 않는 장면은 이름을 빼고, 오늘의 마음을 더해 넘겨요 */
     const ap = Object.assign({}, s, anon ? { name: "학생", opening: line, bg: fix(s.bg), heart: fix(s.heart), rules: fix(s.rules), focus: fix(s.focus) } : {});
-    if (st) {
+    if (st && EN()) {
+      ap.rules = `${ap.rules || ""} Today your state of mind is '${st.name}'. ${st.signs} Let it show in how you talk and answer, but never name the state. If the teacher notices this feeling and responds to it well, open up little by little.`.trim();
+      ap.focus = `${ap.focus || ""} Today this student's state of mind was '${st.name}' (what helps at such times: ${st.need}). Also look at whether the teacher noticed that feeling and responded to it well.`.trim();
+    } else if (st) {
       ap.rules = `${ap.rules || ""} 오늘 너의 마음 상태는 '${st.name}'이다. ${st.signs} 이 마음이 말투와 대답에 드러나게 하되, 상태 이름은 말하지 않는다. 선생님이 이 마음을 알아차리고 맞게 대해 주면 조금씩 마음을 연다.`.trim();
       ap.focus = `${ap.focus || ""} 오늘 이 아이의 마음 상태는 '${st.name}'이었다(이럴 때 필요한 것: ${st.need}). 선생님이 그 마음을 알아차리고 맞게 대했는지도 함께 본다.`.trim();
     }
     const T = TRY = { s, ph, back, fix, hop: hop || 0, state: st, timers: [], opts, open: opts.find(o => o.type === "open") || opts[0],
-      who: ph && ph.who ? ph.who : `${s.name} · ${s.grade}`, call: anon ? "이 아이" : s.name, line, need: fix(s.need || ""), ap,
+      who: ph && ph.who ? ph.who : `${s.name} · ${s.grade}`, call: anon ? (EN() ? "this student" : "이 아이") : s.name, line, need: fix(s.need || ""), ap,
       ai: null, heard: false };
     resetTalk(T);
     const Q = AI();

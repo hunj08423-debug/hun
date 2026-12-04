@@ -1,5 +1,6 @@
 /* 그림과 질문 노트 영어판 불러오기 (작은 파일, 늘 불림)
    주소 끝에 ?lang=en 이 있을 때만 qp-content-en.js(영어 내용과 번역 엔진)를 불러옵니다. 한국어 화면에는 아무 영향이 없어요.
+   그다음 qp-landing-en.js(첫 화면 '오늘의 질문'과 「의심하는 도마」의 영어 사전, 2026-12-04)를 불러옵니다.
    머리줄의 'English / 한국어' 단추도 여기서 맞춥니다. */
 (function () {
   var on = /(?:^|[?&])lang=en(?:&|$)/.test(location.search);
@@ -22,5 +23,5 @@
   }
   if (!on) return;
   document.documentElement.lang = "en";
-  document.write('<script src="qp-content-en.js"><\/script>');
+  document.write('<script src="qp-content-en.js"><\/script><script src="qp-landing-en.js?v=20261204.1"><\/script>');
 })();
