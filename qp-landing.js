@@ -250,6 +250,8 @@
 .nw-core { display: flex; flex-direction: column; gap: 0.6rem; padding-top: 0.95rem; border-top: 1px solid var(--line); }
 .nw-core-msg { font-family: var(--font-head); font-size: 1.05rem; font-weight: 600; line-height: 1.7; padding-left: 0.85rem; border-left: 3px solid var(--gold); }
 .nw-langs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+/* 영어판은 단추 이름이 길어서, 한 줄에 하나 남는 일 없이 같은 너비로 둘씩(휴대폰은 하나씩) 놓아요 */
+html[lang="en"] .nw-langs { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); }
 .nw-lchip { min-height: 44px; padding: 0.45rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: 0.93rem; font-weight: 600; cursor: pointer; }
 .nw-lchip:hover { border-color: var(--accent); }
 .nw-lchip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink, #FBF9F5); }
@@ -1026,10 +1028,12 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   /* ---------- 같은 핵심, 다른 언어 (이렇게 말한 선생님 바로 아래) ----------
      다른 화면으로 보내지 않고 그 자리에서: 같은 질문, 같은 아이, 같은 핵심이고 말만 달라져요.
      핵심과 네 가지 언어는 '같은 핵심, 다른 언어'(qp-content.js의 CORE_MSG, LANGS, TRANS) 그대로예요. */
+  /* 영어판 단추 이름: 'The language of science and reason' → 'Science & reason'(한국어판이 '과학·이성'으로 줄이는 것처럼) */
+  const enLang = n => String(n).replace(/^the language of (the )?/i, "").replace(/ and /, " & ").replace(/^./, c => c.toUpperCase());
   function langsOf(s) {
     try {
       const t = typeof TRANS !== "undefined" ? TRANS[s.id] : null, L = typeof LANGS !== "undefined" ? LANGS : [];
-      return t ? L.filter(l => t[l.id] && t[l.id].entry && t[l.id].say).map(l => Object.assign({ id: l.id, name: String(l.name).replace(/의 언어$/, ""), who: l.who }, t[l.id])) : [];
+      return t ? L.filter(l => t[l.id] && t[l.id].entry && t[l.id].say).map(l => Object.assign({ id: l.id, name: EN() ? enLang(l.name) : String(l.name).replace(/의 언어$/, ""), who: l.who }, t[l.id])) : [];
     } catch (e) { return []; }
   }
   function coreHtml(T) {
