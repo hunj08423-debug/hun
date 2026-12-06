@@ -2,6 +2,38 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- 휴대폰판(m/)으로 자동 이동: 휴대폰이면 m/ 폴더의 같은 이름 페이지로 넘겨요. 휴대폰판에서 'PC 화면으로 보기'를 누른 휴대폰은 넘기지 않고, 이 페이지 맨 아래에 '휴대폰 화면으로 보기'를 보여 줘요. 검색 로봇은 넘기지 않아요. -->
+<script>
+(function () {
+  var KEY = "qp-prefer-pc", ua = navigator.userAgent || "";
+  if (/\/m\/[^\/]*$/.test(location.pathname)) return;   /* 휴대폰판이 이 파일을 불러와 보여 주는 중 */
+  if (/bot\/|crawl|spider|slurp|Yeti|Daum\/|Lighthouse|InspectionTool/i.test(ua)) return;
+  var s = window.screen || {}, small = Math.min(s.width || 9999, s.height || 9999) <= 600;
+  var touch = !!(window.matchMedia && matchMedia("(pointer: coarse)").matches);
+  if (!small || !(touch || /Mobi|iPhone|iPod|Android/i.test(ua))) return;
+  var pc;
+  try { pc = localStorage.getItem(KEY) === "1"; } catch (e) { return; }
+  function mUrl() {
+    var p = location.pathname, i = p.lastIndexOf("/") + 1, f = p.slice(i);
+    if (f && f.indexOf(".") < 0) f += ".html";
+    return p.slice(0, i) + "m/" + f + location.search + location.hash;
+  }
+  if (!pc) { location.replace(mUrl()); return; }
+  document.addEventListener("DOMContentLoaded", function () {
+    var en = /(?:^|[?&])lang=en(?:&|$)/.test(location.search.slice(1)) || location.hash === "#en";
+    var d = document.createElement("p"), a = document.createElement("a");
+    d.style.cssText = "margin:0;padding:22px 16px 30px;text-align:center;font:16px/1.6 system-ui,sans-serif";
+    a.href = mUrl();
+    a.textContent = en ? "View the mobile version" : "휴대폰 화면으로 보기";
+    a.addEventListener("click", function () {
+      a.href = mUrl();
+      try { localStorage.removeItem(KEY); } catch (e) {}
+    });
+    d.appendChild(a);
+    document.body.appendChild(d);
+  });
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>성탄절 코스 · 그림과 질문 노트</title>
 <meta name="description" content="성탄에서 주현절까지, 그림 네 점으로 걷는 성탄 이야기. 성탄절과 그 뒤 세 주일, 그림 한 점에 질문 하나. 그 땅의 옛 사진과 AI 가상 복원, 아이에게 보여 주기.">
