@@ -102,7 +102,7 @@
     "adv-calendar": "img/wreath-2.jpg", "adv-nicholas": "img/nicholas-1.jpg", "lig-wreath": "img/wreath-1.jpg",
     "lig-lucia": "img/lucia-1.jpg", "lig-parol": "img/lantern-1.jpg", "mor-christingle": "img/christingle-1.jpg",
     "mor-star": "img/star-1.jpg", "cus-greccio": "img/manger-1.jpg", "hl-olivewood": "img/manger-3.jpg",
-    "sil-truce": "img/carol-1.jpg", "ksg-saebyeok": "img/carol-2.jpg", "tb-vasilopita": "img/vasilopita-1.jpg",
+    "sil-truce": "img/carol-1.jpg", "ksg-saebyeok": "img/carol-2.jpg", "tb-vasilopita": "img/vasilopita-7.jpg",
     "bet-door": "img/xcolor1-nativity-church.jpg", "bet-star": "img/xera1-church-light.jpg", "bet-giotto": "img/xmas3-giotto.jpg",
     "mad-vladimir": "img/advent3-rublev.jpg", "nat-latour": "img/latour.jpg", "nat-honthorst": "img/xmas1-geertgen.jpg",
     "orth-nativity": "img/nativity-1.jpg", "orth-trinity": "img/pt1-rublev.jpg", "bq-thomas": "img/thomas.jpg",

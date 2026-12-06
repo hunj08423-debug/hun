@@ -1152,3 +1152,14 @@ Object.assign(FEEL_EN.ui, {
   "성령강림절 후 코스": "After Pentecost Course",
   "삼위일체 주일에서 왕이신 그리스도 주일까지, 그림 한 점에 질문 하나": "From Trinity Sunday to Christ the King: one picture, one question"
 });
+
+/* 12월 6일: 바실로피타 화면 정면을 AI 그림으로 바꾸고, 실물 사진은 '실제 사진 보기'로 옮김 */
+Object.assign(FEEL_EN.captions, {
+  "vasilopita-7": "Vasilopita baked for the new year. Some are braided loaves, some are cakes dusted with white sugar. Every home's looks a little different.",
+  "vasilopita-8": "On New Year's Day, a vasilopita in the middle of the table. In Greece, not only families but also schools, workplaces, and clubs cut a New Year's bread together.",
+  "vasilopita-9": "Before sharing, the first slice is cut and set aside. At our church, it goes into the basket for our neighbors.",
+  "vasilopita-10": "In Greece, a coin is baked inside the bread. We use a star sticker under a plate instead, so no one can choke."
+});
+Object.assign(FEEL_EN.ui, {
+  "실제 사진 보기": "See the real photos"
+});
