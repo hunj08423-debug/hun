@@ -241,6 +241,9 @@ body[data-view="home"] .wrap { margin-top: 2rem; }
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="qp-content.js?v=20261203.4"></script>
+<!-- 영어판: 주소 끝에 ?lang=en 이 있을 때만 영어 사전(qp-content-en.js · qp-landing-en.js · next-week-en.js)을 불러와요. 한국어 화면에는 아무 영향이 없어요. -->
+<script src="qp-en.js?v=20261206.2"></script>
+<script>if (window.QP_LANG === "en") document.write('<script src="next-week-en.js?v=20261206.1"><\/script>');</script>
 <script src="qp-landing.js?v=20261206.1"></script>
 <script>
 (() => {
@@ -253,6 +256,10 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&a
 const short = (s, n) => { s = String(s || "").trim().replace(/\s+/g, " "); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
 const batchim = w => { const c = String(w).charCodeAt(String(w).length - 1); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0; };
 const eul = w => w + (batchim(w) ? "을" : "를");
+/* 영어판(?lang=en): next-week-en.js가 화면 글을 영어로 바꿔요. 복사·캘린더로 나가는 글과 처음 채워 주는 문장은 TR로 바꾸고,
+   낱말을 보는 일(위험 신호 · 비슷한 장면 · 거울 · 바쁜 형편)은 NW_EN이 영어 글도 알아보게 해요. 한국어 화면에서는 둘 다 아무 일도 하지 않아요. */
+const NW_EN = window.QP_LANG === "en" && window.QP_NW_EN ? window.QP_NW_EN : null;
+const TR = s => (NW_EN && typeof window.QP_T === "function") ? window.QP_T(s) : s;
 
 /* ---------- 본 사이트 내용(qp-content.js)을 함께 씁니다. 파일이 없을 때는 아래 사본으로 동작합니다. ---------- */
 const RISK_COPY = [
@@ -265,7 +272,7 @@ const RISKS = (typeof RISK !== "undefined" && Array.isArray(RISK)) ? RISK : RISK
 const SCENES = (typeof SCEN !== "undefined" && Array.isArray(SCEN)) ? SCEN : [];
 const CORES = (typeof CORE_MSG !== "undefined" && CORE_MSG) ? CORE_MSG : {};
 const CHURCH_LINE = (typeof CHURCH_SCRIPT === "string" && CHURCH_SCRIPT) ? CHURCH_SCRIPT : "우리 교회는 이렇게 가르쳐. 다른 교회들은 다르게 보기도 해. 더 궁금하면 목사님께도 같이 여쭤보자.";
-const risksIn = t => { t = String(t || ""); return RISKS.filter(r => Array.isArray(r.words) && r.words.some(w => t.includes(w))); };
+const risksIn = t => { t = String(t || ""); return RISKS.filter(r => (Array.isArray(r.words) && r.words.some(w => t.includes(w))) || !!(NW_EN && NW_EN.risk(r.k, t))); };
 const RISK_NAME = { abuse: "학대가 의심될 때", self: "자해나 자살이 걱정될 때", cult: "이단·사이비가 의심될 때", mental: "현실과 다른 경험을 말할 때" };
 
 
@@ -340,7 +347,7 @@ const SCENE_KEYS = {
 function matchScenes(text) {
   const t = String(text || "");
   return Object.keys(SCENE_KEYS)
-    .map(id => [id, SCENE_KEYS[id].filter(k => t.includes(k)).length])
+    .map(id => [id, SCENE_KEYS[id].filter(k => t.includes(k)).length + (NW_EN ? NW_EN.sceneHits(id, t) : 0)])
     .filter(x => x[1] > 0).sort((a, b) => b[1] - a[1])
     .map(x => SCENES.find(s => s.id === x[0])).filter(Boolean).slice(0, 1);
 }
@@ -360,12 +367,14 @@ function stems(text) {
   return out;
 }
 function uptake(child, mine) {
+  if (NW_EN) return NW_EN.uptake(child, mine);
   const list = stems(child), t = String(mine || "");
   const hit = list.filter(s => t.includes(s.w));
   const sugg = list.find(s => s.noun && !hit.includes(s)) || null;
   return { hit, sugg };
 }
 function markHits(text, hit) {
+  if (NW_EN) return NW_EN.markHits(text, hit, esc);
   let h = esc(text);
   hit.map(s => s.w).sort((a, b) => b.length - a.length).forEach(w => { h = h.split(esc(w)).join(`<mark>${esc(w)}</mark>`); });
   return h;
@@ -399,7 +408,7 @@ function defaultSentence(d) {
   if (d.grief) return adult ? "지난주에 해 주신 이야기, 계속 생각났어요. 요즘은 좀 어떠세요?" : "지난주에 네가 한 이야기, 선생님이 계속 생각났어. 요즘은 좀 어때?";
   const T = TYPES.find(x => x.k === d.type) || TYPES.find(x => x.k === "unsure");
   if (T.full) {
-    const busy = BUSY.test(String(d.said || ""));
+    const busy = BUSY.test(String(d.said || "")) || !!(NW_EN && NW_EN.busy.test(String(d.said || "")));
     const now = adult ? (busy ? "요즘 많이 바쁘시죠?" : "요즘은 좀 어떠세요?") : (busy ? "요즘 많이 바쁘지?" : "요즘은 좀 어때?");
     return (adult ? T.lineP : T.line).replace("{now}", now);
   }
@@ -414,6 +423,7 @@ const shareText = it => ["[교사 모임 · 지난주 장면]", `${who(it)}${it.
 let toastTimer;
 function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 2400); }
 function copy(text, msg) {
+  text = TR(text);
   const fallback = () => {
     const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "0"; ta.style.opacity = "0";
     document.body.appendChild(ta); ta.select();
@@ -440,8 +450,8 @@ function icsFor(it) {
   const e = s => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
   return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//note.christculture.net//next-week//KO", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
     "BEGIN:VEVENT", `UID:${it.id}-${day}@note.christculture.net`, `DTSTAMP:${stamp}`, `DTSTART:${day}T090000`, `DTEND:${day}T093000`,
-    `SUMMARY:${e(`지난주 그 ${noun(it)}, 다시 꺼내기`)}`, `DESCRIPTION:${e("꺼낼 말: " + (it.sentence || ""))}`,
-    "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${e(`지난주 그 ${noun(it)}, 다시 꺼내기`)}`, "TRIGGER:-PT30M", "END:VALARM",
+    `SUMMARY:${e(TR(`지난주 그 ${noun(it)}, 다시 꺼내기`))}`, `DESCRIPTION:${e(TR("꺼낼 말: " + (it.sentence || "")))}`,
+    "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${e(TR(`지난주 그 ${noun(it)}, 다시 꺼내기`))}`, "TRIGGER:-PT30M", "END:VALARM",
     "END:VEVENT", "END:VCALENDAR"].map(fold).join("\r\n") + "\r\n";
 }
 function downloadIcs(it) {
@@ -706,7 +716,7 @@ VIEW.meet = () => {
 /* ---------- 그리기 ---------- */
 function render(top) {
   const y = window.scrollY;
-  if (S.view === "s4" && S.d && (!S.d.sentenceEdited || !String(S.d.sentence || "").trim())) S.d.sentence = defaultSentence(S.d);
+  if (S.view === "s4" && S.d && (!S.d.sentenceEdited || !String(S.d.sentence || "").trim())) S.d.sentence = TR(defaultSentence(S.d));
   document.body.dataset.view = S.view;
   renderLanding();
   app.innerHTML = (VIEW[S.view] || VIEW.home)();
@@ -720,7 +730,7 @@ function go(view, patch) { if (patch) Object.assign(S, patch); S.view = view; re
 const stepNum = () => Number(String(S.view).replace("s", "")) || 0;
 function finish() {
   const d = S.d;
-  if (!String(d.sentence || "").trim()) d.sentence = defaultSentence(d);
+  if (!String(d.sentence || "").trim()) d.sentence = TR(defaultSentence(d));
   const id = d.editOf || d.id;
   const old = byId(id) || {};
   const it = Object.assign({}, old, {

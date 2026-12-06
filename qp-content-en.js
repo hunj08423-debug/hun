@@ -100,6 +100,9 @@ var QP_EN = window.QP_EN = { ui: {}, re: [], data: {}, risk: {}, lang: {}, over:
     if (el.nodeName === "A") {
       var h = el.getAttribute("href");
       if (h && /^feel\.html(?:$|[?#])/.test(h) && !/#en$/.test(h)) el.setAttribute("href", h.replace(/#.*$/, "") + "#en");
+      /* 질문과 대화 첫 화면(./ · ./?scene=…)과 다음 주에 다시 꺼내기(next-week.html)로 가는 링크도 영어판으로(2026-12-06) */
+      var q = h && /^(\.\/|index\.html|next-week\.html)(\?[^#]*)?(#.*)?$/.exec(h);
+      if (q && !/[?&]lang=en(?:&|$)/.test(q[2] || "")) el.setAttribute("href", q[1] + (q[2] ? q[2] + "&" : "?") + "lang=en" + (q[3] || ""));
     }
   }
   function walk(root) {
@@ -115,6 +118,10 @@ var QP_EN = window.QP_EN = { ui: {}, re: [], data: {}, risk: {}, lang: {}, over:
   QP_EN.walk = walk;
   QP_EN.observe = function () {
     document.documentElement.lang = "en";
+    /* 영어 방 이름(Questions & Dialogue)은 휴대폰에서 두 줄이 되니, 가운데 맞추고 줄 간격을 좁혀요(2026-12-06) */
+    var st = document.createElement("style");
+    st.textContent = ".rooms a{text-align:center;line-height:1.25;padding-left:8px;padding-right:8px}";
+    (document.head || document.documentElement).appendChild(st);
     document.title = T(document.title);
     walk(document.body);
     new MutationObserver(function (ms) {
