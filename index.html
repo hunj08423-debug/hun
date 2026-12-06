@@ -405,7 +405,20 @@ function contactHtml(c) {
   return esc(c);
 }
 function opLine() { return [SITE.operator ? `운영: ${esc(SITE.operator)}` : "", contactOf() ? `문의: ${contactHtml(contactOf())}` : ""].filter(Boolean).join(" · "); }
-function go(view) { S.view = view; render(); window.scrollTo({ top: 0 }); }
+function go(view) { if (view === "library" && libToPage()) return; S.view = view; render(); window.scrollTo({ top: 0 }); }
+/* 자료 길잡이는 새 페이지(library.html)에서 엽니다. 우리 교회 목록과 영어 화면은 지금처럼 이 안에서 엽니다 (2026-12-06) */
+function libToPage() {
+  try {
+    if (/(?:^|[?&])lang=en(?:&|$)/.test(location.search.slice(1)) || location.hash === "#en") return false;
+    if (S.libStay) { S.libStay = false; return false; }   /* 주소로 우리 교회 목록을 열 때 한 번 */
+    if (S.view === "library") return false;                /* 이 안의 자료 길잡이에서 탭을 바꾸는 중 */
+    const L = S.lib || {}, fromHome = S.view === "home";
+    if (!fromHome && L.tab === "mine") return false;        /* 우리 교회 목록을 보다가 다른 기능에 다녀오는 길 */
+    const q = fromHome ? "" : L.tab === "sit" && L.sit ? "?sit=" + encodeURIComponent(L.sit) : L.tab === "topic" && S.libTag ? "?tag=" + encodeURIComponent(S.libTag) : "";
+    location.href = "library.html" + q;
+    return true;
+  } catch (e) { return false; }
+}
 function scenById(id) { return SCEN.find(s => s.id === id); }
 const OFF = ["not_granted", "sampling_disabled", "not_declared", "capability_disabled", "capability_removed"];
 function errText(code) {
@@ -2138,6 +2151,15 @@ function bootFromQuery() {
       go("translate");
       return true;
     }
+    /* 자료 길잡이 새 페이지(library.html)에서 이어 들어오기: 우리 교회 목록(?view=library&tab=mine)과 다른 기능들 */
+    if (v === "library") {
+      const tab = sp.get("tab");
+      S.libStay = true;
+      S.lib = { tab: ["sit", "topic", "mine"].includes(tab) ? tab : "mine", sit: null };
+      go("library");
+      return true;
+    }
+    if (["heart", "course", "pickScene", "pickChat"].includes(v)) { go(v); return true; }
   } catch (e) {}
   return false;
 }

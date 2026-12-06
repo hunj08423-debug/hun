@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자료 길잡이 · 그림과 질문 노트</title>
+<meta name="description" content="교사와 부모가 질문 앞에서 꺼내 볼 자료. 상황별로 골라 두고, 출처를 하나하나 확인했어요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="자료 길잡이 · 그림과 질문 노트">
+<meta property="og:description" content="교사와 부모가 질문 앞에서 꺼내 볼 자료. 상황별로 골라 두고, 출처를 하나하나 확인했어요.">
+<meta property="og:url" content="https://note.christculture.net/library.html">
+<meta property="og:image" content="https://note.christculture.net/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#F6F3EC">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+:root {
+  --paper: #F6F3EC; --sheet: #FBF9F5; --shade: #EDE8DD; --ink: #1B1A17; --ink2: #3A3731; --muted: #67625A; --faint: #8A8478;
+  --line: rgba(27, 26, 23, .16); --line2: rgba(27, 26, 23, .34);
+  --ochre: #D4A03A; --ochre-hover: #C28F2A; --ochre-ink: #6E4B12; --teal: #2F6F6A; --teal-ink: #1F4C48; --teal-tint: #E3ECE9;
+  --serif: 'Hahmlet', 'Noto Serif KR', serif; --sans: 'IBM Plex Sans KR', 'Noto Sans KR', sans-serif;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.7 var(--sans); word-break: keep-all; overflow-wrap: anywhere; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+button, input, select { font: inherit; color: inherit; }
+h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 700; letter-spacing: -.015em; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+@media (min-width: 720px) { .wrap { padding: 0 40px; } }
+.kicker { margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* 버튼 · 깃발 */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 24px; border: 0; background: var(--ochre); color: var(--ink); font-size: 16px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--ochre-hover); }
+.btn.line { background: transparent; border: 1.5px solid currentColor; }
+.btn.line:hover { background: rgba(27, 26, 23, .06); }
+.tlink { font-weight: 500; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.flag { display: inline-flex; align-items: center; gap: 5px; padding: 6px 17px 6px 9px; background: var(--teal); color: #fff; font-size: 12.5px; font-weight: 600; line-height: 1; white-space: nowrap; clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%); }
+.flag svg { width: 12px; height: 12px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.flag.sm { padding: 5px 15px 5px 8px; font-size: 11.5px; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+/* 맨 위 */
+.top { border-bottom: 1px solid var(--line); }
+.top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; }
+.brand { font-family: var(--serif); font-size: 17px; font-weight: 700; text-decoration: none; }
+.top nav { display: none; gap: 26px; font-size: 14.5px; }
+.top nav a { color: var(--ink2); text-decoration: none; }
+.top nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.top .here { font-size: 14px; color: var(--muted); }
+@media (min-width: 900px) { .top nav { display: flex; } .top .here { display: none; } }
+
+/* 그림 자리 (Google Flow로 만든 그림이 들어갈 곳) */
+.art { position: relative; margin: 0; overflow: hidden; background: var(--shade); }
+.art img { width: 100%; height: 100%; object-fit: cover; }
+.art .ai { display: none; position: absolute; left: 10px; bottom: 10px; padding: 2px 8px; background: rgba(27, 26, 23, .74); color: var(--sheet); font-size: 11.5px; }
+.art.ok .ai { display: block; }
+.art .ph { display: none; position: absolute; inset: 0; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 10px; border: 1.5px dashed var(--line2); color: var(--muted); font-size: 13.5px; text-align: center; line-height: 1.45; }
+.art .ph b { font-family: var(--serif); font-size: 30px; font-weight: 700; color: var(--ink2); }
+.art.empty img { visibility: hidden; }
+.art.empty .ph { display: flex; }
+.live .art:not(.ok) { display: none; }
+.live .hero-in:has(.hero-art:not(.ok)) { grid-template-columns: 1fr; }
+
+/* 1 첫 화면 */
+.hero { padding: 24px 0 64px; }
+.hero-in { display: grid; gap: 30px; }
+.hero-art { order: -1; aspect-ratio: 4 / 3; }
+.hero h1 { font-size: clamp(42px, 11vw, 78px); line-height: 1.1; }
+.lede { max-width: 30em; margin: 22px 0 0; color: var(--ink2); font-size: 17px; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 30px; }
+.trust { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 30px 0 0; color: var(--muted); font-size: 14px; }
+.trust a { color: var(--ink2); }
+@media (min-width: 1040px) {
+  .hero { padding: 64px 0 104px; }
+  .hero-in { grid-template-columns: 5fr 7fr; align-items: center; gap: 60px; }
+  .hero-art { order: 0; }
+}
+
+/* 공통 덩어리 */
+.sec { padding: clamp(56px, 8vw, 104px) 0; border-top: 2px solid var(--ink); }
+.sec-head { margin-bottom: 34px; }
+.sec-head h2 { font-size: clamp(30px, 5.4vw, 46px); line-height: 1.2; }
+.sec-head p { max-width: 40em; margin: 12px 0 0; color: var(--muted); }
+
+/* 2 상황 */
+.sits { display: grid; gap: 12px; }
+@media (min-width: 720px) { .sits { grid-template-columns: 1fr 1fr; gap: 16px 20px; } }
+.sit { display: grid; grid-template-columns: 84px 1fr 18px; gap: 16px; align-items: center; padding: 12px 16px 12px 12px; border: 1px solid var(--line); background: var(--sheet); text-align: left; cursor: pointer; }
+.sit:hover { border-color: var(--ink); }
+.sit:has(.art.empty) { grid-template-columns: 84px 1fr 18px; }
+.live .sit:has(.art:not(.ok)) { grid-template-columns: 1fr 18px; }
+.sit .art { width: 84px; aspect-ratio: 1; }
+.sit .art .ai { left: 4px; bottom: 4px; padding: 1px 5px; font-size: 10px; }
+.sit .art .ph b { font-size: 22px; }
+.sit b { display: block; font-size: 16.5px; font-weight: 600; line-height: 1.45; }
+.sit small { display: block; margin-top: 4px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+.sit em { font-style: normal; font-weight: 600; color: var(--teal-ink); }
+.sit .arr { color: var(--ink2); font-size: 18px; }
+
+/* 3 이번 주 추천 */
+.pick { padding: clamp(56px, 8vw, 104px) 0; background: var(--ink); color: var(--sheet); }
+.pick-in { display: grid; gap: 30px; }
+@media (min-width: 1040px) { .pick-in { grid-template-columns: 7fr 5fr; align-items: center; gap: 60px; } }
+.pmedia, .dplayer { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.facade { position: absolute; inset: 0; display: block; width: 100%; padding: 0; border: 0; background: #000; cursor: pointer; }
+.facade img { width: 100%; height: 100%; object-fit: cover; }
+.play { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 72px; height: 72px; transform: translate(-50%, -50%); background: var(--ochre); }
+.play svg { width: 28px; height: 28px; fill: var(--ink); }
+.facade:hover .play { background: var(--ochre-hover); }
+.len { position: absolute; right: 10px; bottom: 10px; padding: 2px 7px; background: rgba(27, 26, 23, .82); color: #fff; font-size: 12.5px; }
+.pmedia iframe, .dplayer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.pick .kicker { color: #BDB6A6; }
+.pick .no { margin: 0 0 14px; font-family: var(--serif); font-size: clamp(46px, 7vw, 74px); font-weight: 700; line-height: 1; color: var(--ochre); }
+.pick h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.35; }
+.pick .by { margin: 4px 0 0; color: #C9C2B3; font-size: 14.5px; }
+.pick .note { margin: 18px 0 0; color: #ECE6DA; font-size: 16.5px; }
+.pick dl { margin: 22px 0 0; border-top: 1px solid rgba(251, 249, 245, .22); }
+.pick dl div { display: grid; grid-template-columns: 70px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(251, 249, 245, .22); font-size: 14.5px; line-height: 1.6; }
+.pick dt { color: #BDB6A6; }
+.pick dd { margin: 0; }
+.pick .cta { margin-top: 26px; }
+.pick .btn.line { color: var(--sheet); }
+
+/* 4 확인 기준 */
+.howbox { padding: clamp(22px, 4vw, 40px); border: 1px solid var(--line); background: var(--sheet); }
+.howbox h3 { margin-bottom: 20px; font-size: 22px; }
+.crit { display: grid; gap: 20px 40px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 720px) { .crit { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1040px) { .crit { grid-template-columns: 1fr 1fr 1fr; } }
+.crit li { display: grid; grid-template-columns: 24px 1fr; gap: 2px 10px; }
+.crit svg { grid-row: span 2; width: 22px; height: 22px; margin-top: 3px; fill: none; stroke: var(--teal); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.crit b { font-weight: 600; }
+.crit span { grid-column: 2; color: var(--ink2); font-size: 14.5px; line-height: 1.6; }
+.stages { display: grid; margin: 34px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+@media (min-width: 900px) { .stages { grid-template-columns: repeat(3, 1fr); } }
+.stage { padding: 18px 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 900px) { .stage { padding: 20px 28px 4px 0; border-bottom: 0; } .stage + .stage { padding-left: 28px; border-left: 1px solid var(--line); } }
+.stage .sn { font-family: var(--serif); font-size: 17px; font-weight: 700; }
+.stage p { margin: 6px 0 0; color: var(--ink2); font-size: 14.5px; line-height: 1.6; }
+.stage .st { margin-top: 10px; font-size: 13.5px; font-weight: 600; }
+.stage.done .st { color: var(--teal-ink); }
+.stage.wait .st { color: var(--faint); }
+.start { display: grid; gap: 10px; max-width: 54em; margin-top: 34px; color: var(--ink2); font-size: 14.5px; line-height: 1.7; }
+.start p { margin: 0; }
+.start b { color: var(--ink); font-weight: 600; }
+.verse { margin: 30px 0 0; font-family: var(--serif); font-size: 17px; }
+.verse small { margin-left: 8px; color: var(--muted); font-family: var(--sans); font-size: 13.5px; }
+
+/* 5 모든 자료 */
+.tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px; }
+.search { flex: 1 1 280px; padding: 10px 2px; border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; background: transparent; font-size: 16px; outline: 0; }
+.search:focus { border-bottom-color: var(--teal); }
+.tagsel { padding: 9px 10px; border: 1px solid var(--line2); border-radius: 0; background: var(--sheet); font-size: 15px; }
+.kinds { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 22px 0 0; border-bottom: 1px solid var(--line); }
+.kinds button { margin-bottom: -1px; padding: 10px 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font-size: 15px; cursor: pointer; }
+.kinds button[aria-pressed="true"] { border-bottom-color: var(--ink); color: var(--ink); font-weight: 600; }
+.kinds small { margin-left: 5px; color: var(--faint); font-size: 12.5px; font-weight: 400; }
+.count { margin: 16px 0 20px; color: var(--muted); font-size: 13.5px; }
+.grid { display: grid; gap: 22px; }
+@media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1040px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 28px; } }
+.card { display: flex; flex-direction: column; width: 100%; padding: 0; border: 1px solid var(--line); background: var(--sheet); text-align: left; cursor: pointer; }
+.card:hover { border-color: var(--ink); }
+.thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--shade); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb .play { width: 48px; height: 48px; }
+.thumb .play svg { width: 20px; height: 20px; }
+.cover { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 16px 18px 14px; }
+.cover .ck { font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+.cover .ct { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-family: var(--serif); font-size: 20px; font-weight: 700; line-height: 1.3; }
+.cover .cb { overflow: hidden; font-size: 12.5px; white-space: nowrap; text-overflow: ellipsis; opacity: .82; }
+.c-book { background: var(--ink); color: var(--sheet); }
+.c-book .ck { color: var(--ochre); }
+.c-org { background: var(--teal); color: #fff; }
+.c-org .ck { color: #CFE3DF; }
+.c-web { background: var(--shade); color: var(--ink); }
+.c-web .ck { color: var(--ochre-ink); }
+.cbody { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 16px 18px 18px; }
+.cmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; color: var(--muted); font-size: 12.5px; }
+.cmeta .flag { margin-right: 2px; }
+.cmeta .no { color: var(--ink); font-family: var(--serif); font-weight: 700; }
+.cq { margin-top: 2px; font-family: var(--serif); font-size: 18.5px; font-weight: 700; line-height: 1.45; }
+.ctitle { margin-top: 4px; font-size: 15px; font-weight: 600; line-height: 1.45; }
+.cby { color: var(--muted); font-size: 13px; }
+
+/* 책 표지 (글자로 만든 표지) · 책장 */
+:root { --plank: #8F6838; }
+.bk { position: relative; display: block; aspect-ratio: 2 / 3; overflow: hidden; background: var(--bc); color: var(--bt); text-align: left; container-type: inline-size; }
+.bk::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 7%; background: rgba(0, 0, 0, .2); }
+.bki { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 13cqi 9cqi 9cqi 16cqi; }
+.bk .ba { font-size: 8.2cqi; line-height: 1.35; opacity: .86; }
+.bk .bn { display: -webkit-box; overflow: hidden; margin-top: 8cqi; -webkit-line-clamp: 5; -webkit-box-orient: vertical; font-family: var(--serif); font-size: 13.6cqi; font-weight: 700; line-height: 1.3; }
+.bk .bp { margin-top: auto; font-size: 7.4cqi; opacity: .8; }
+.thumb.shot { border-bottom: 9px solid var(--plank); background: var(--shade); }
+.thumb.shot .bk { position: absolute; bottom: 0; left: 50%; height: 84%; transform: translateX(-50%); }
+.shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+@media (min-width: 720px) { .shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1040px) { .shelf { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.bitem { display: flex; flex-direction: column; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.stand { position: relative; display: block; height: 232px; border-bottom: 10px solid var(--plank); }
+.stand .bk { position: absolute; bottom: 0; left: 50%; height: var(--h, 88%); transform: translateX(-50%); transition: transform .2s; }
+.bitem:hover .stand .bk { transform: translate(-50%, -6px); }
+@media (prefers-reduced-motion: reduce) { .stand .bk { transition: none; } }
+.bitem .bq { margin: 14px 14px 6px; font-family: var(--serif); font-size: 15.5px; font-weight: 700; line-height: 1.45; }
+.bitem .bti { margin: 0 14px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.rq { margin: 0 0 12px; font-family: var(--serif); font-size: clamp(20px, 5vw, 24px); font-weight: 700; line-height: 1.45; }
+#shBody .rq + h3 { font-family: var(--sans); font-size: 18px; font-weight: 600; letter-spacing: 0; }
+.pick .ptitle { margin: 16px 0 0; font-size: 17px; font-weight: 600; }
+/* 종류마다 어울리는 모양: 영상관(필름) · 웹·글(브라우저 창) · 연락처(전화번호·명함) · 앱·큐티지(휴대폰·큐티지) */
+.oitem { display: flex; flex-direction: column; min-width: 0; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.oitem .bq, .citem .bq { margin: 14px 2px 6px; font-family: var(--serif); font-size: 15.5px; font-weight: 700; line-height: 1.45; }
+.oitem .bti { margin: 0 2px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.reel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+@media (min-width: 720px) { .reel { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.reel .bq, .reel .bti { margin-left: 14px; margin-right: 14px; }
+.strip { position: relative; display: block; padding: 19px 8px; background: #1B1A17; }
+.strip::before, .strip::after { content: ""; position: absolute; left: 0; right: 0; height: 7px; background: linear-gradient(90deg, transparent 0 5px, #EDE8DD 5px 13px, transparent 13px) 0 0 / 18px 7px repeat-x; }
+.strip::before { top: 6px; }
+.strip::after { bottom: 6px; }
+.frame { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+.frame img { width: 100%; height: 100%; object-fit: cover; }
+.frame .play { width: 42px; height: 42px; }
+.frame .play svg { width: 18px; height: 18px; }
+.oitem:hover .strip { background: #000; }
+.ysearch { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: #2A2823; }
+.sbar { display: flex; align-items: center; gap: 6px; width: 80%; padding: 6px 12px; overflow: hidden; border-radius: 999px; background: #FBF9F5; color: #1B1A17; font-size: 12.5px; white-space: nowrap; }
+.sbar svg { flex: none; width: 13px; height: 13px; fill: none; stroke: #1B1A17; stroke-width: 2.4; stroke-linecap: round; }
+.snote { color: #C9C2B3; font-size: 11.5px; }
+.webs { display: grid; gap: 34px 26px; }
+@media (min-width: 640px) { .webs { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1040px) { .webs { grid-template-columns: repeat(3, 1fr); } }
+.win { display: block; border: 1px solid var(--line2); background: #FFFDF8; }
+.oitem:hover .win, .oitem:hover .biz { border-color: var(--ink); }
+.win-bar { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-bottom: 1px solid var(--line); background: var(--shade); }
+.win-dots { display: flex; flex: none; gap: 5px; }
+.win-dots i { width: 8px; height: 8px; border: 1px solid var(--line2); border-radius: 50%; }
+.win-url { flex: 1; min-width: 0; overflow: hidden; padding: 3px 10px; border-radius: 999px; background: var(--sheet); color: var(--muted); font-size: 11.5px; white-space: nowrap; text-overflow: ellipsis; }
+.win-en { flex: none; padding: 1px 6px; border: 1px solid var(--line2); color: var(--ink2); font-size: 10.5px; font-weight: 600; }
+.win-page { display: block; padding: 16px 16px 18px; }
+.webs .win-page { min-height: 182px; }
+.win-kind { display: block; color: var(--ochre-ink); font-size: 11.5px; font-weight: 600; }
+.win-title { display: -webkit-box; overflow: hidden; margin-top: 6px; -webkit-line-clamp: 3; -webkit-box-orient: vertical; font-family: var(--serif); font-size: 18px; font-weight: 700; line-height: 1.32; }
+.win-lines { display: block; margin-top: 12px; }
+.win-lines i { display: block; height: 6px; margin-top: 7px; background: var(--shade); }
+.win-lines i:nth-child(2) { width: 88%; }
+.win-lines i:nth-child(3) { width: 62%; }
+.contacts { display: grid; gap: 44px; }
+.grp-t { margin: 0 0 14px; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+.hots, .bizs { display: grid; gap: 30px 24px; }
+@media (min-width: 720px) { .hots { grid-template-columns: repeat(3, 1fr); } .bizs { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .bizs { grid-template-columns: repeat(3, 1fr); } }
+.citem { display: flex; flex-direction: column; min-width: 0; }
+.hot-card { display: flex; flex-direction: column; padding: 20px 22px 18px; background: var(--ink); color: var(--sheet); }
+.hot-card .hn { color: var(--ochre); font-size: 60px; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+.hot-card .hl { margin-top: 12px; font-size: 17px; font-weight: 600; }
+.hot-card .hs { margin-top: 2px; color: #C9C2B3; font-size: 13px; }
+.hot-act { display: flex; gap: 8px; margin-top: 10px; }
+.hot-act a, .hot-act button { display: inline-flex; flex: 1; align-items: center; justify-content: center; height: 44px; font-size: 14.5px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.hot-act a { background: var(--ochre); color: var(--ink); }
+.hot-act a:hover { background: var(--ochre-hover); }
+.hot-act button { border: 1.5px solid var(--ink); background: transparent; }
+.biz { display: flex; flex-direction: column; min-height: 168px; padding: 16px 18px 14px; border: 1px solid var(--line2); background: #FFFDF8; }
+.biz::before { content: ""; display: block; width: 22px; height: 4px; margin-bottom: 12px; background: var(--teal); }
+.biz .zk { color: var(--teal-ink); font-size: 11.5px; font-weight: 600; }
+.biz .zn { display: -webkit-box; overflow: hidden; margin-top: 4px; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-family: var(--serif); font-size: 18px; font-weight: 700; line-height: 1.3; }
+.biz .zs { display: -webkit-box; overflow: hidden; margin-top: 4px; -webkit-line-clamp: 2; -webkit-box-orient: vertical; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+.biz .zw { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line); color: var(--ink2); font-size: 12px; }
+.desk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; row-gap: 36px; }
+.stand2 { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 272px; border-bottom: 10px solid var(--plank); }
+.desk .bq, .desk .bti { margin-left: 14px; margin-right: 14px; }
+.phone { position: relative; display: flex; flex-direction: column; align-items: center; width: 120px; height: 240px; padding: 34px 12px 0; border: 6px solid var(--ink); border-radius: 22px; background: #FFFDF8; }
+.phone::before { content: ""; position: absolute; top: 9px; left: 50%; width: 34px; height: 5px; border-radius: 3px; background: var(--ink); transform: translateX(-50%); }
+.app-on { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.app-on .ic { display: grid; width: 46px; height: 46px; place-items: center; border-radius: 11px; background: var(--teal); }
+.app-on .ic svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; }
+.app-on .al { color: var(--ink); font-size: 11px; font-weight: 600; }
+.apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; margin-top: 14px; }
+.apps i { display: block; aspect-ratio: 1; border-radius: 7px; background: var(--shade); }
+.booklet { position: relative; display: block; width: 136px; height: 182px; }
+.booklet i { position: absolute; inset: 0; border: 1px solid var(--line2); background: #E4DCCB; }
+.booklet i:nth-child(1) { background: var(--shade); transform: translate(12px, -10px); }
+.booklet i:nth-child(2) { transform: translate(6px, -5px); }
+.booklet .bc { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 14px 12px 12px; background: var(--ochre); color: var(--ink); }
+.bc .bck { font-size: 11px; font-weight: 600; }
+.bc .bcn { margin-top: 8px; font-family: var(--serif); font-size: 18px; font-weight: 700; line-height: 1.25; }
+.bc .bcs { margin-top: auto; font-size: 10.5px; }
+/* 전체 보기 카드 안의 작은 모양 */
+.thumb.obj { display: flex; align-items: center; justify-content: center; background: var(--shade); }
+.thumb.obj .win { width: 80%; }
+.thumb.obj .win-page { padding: 12px 14px 14px; }
+.thumb.obj .win-title { font-size: 16px; -webkit-line-clamp: 2; }
+.thumb.obj .hot-card { width: 66%; padding: 14px 18px; }
+.thumb.obj .hot-card .hn { font-size: 46px; }
+.thumb.obj .biz { width: 76%; min-height: 0; }
+.thumb.shot .phone, .thumb.shot .booklet { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%) scale(.72); transform-origin: bottom center; }
+/* 영상관: 시리즈로 묶고 펼쳐 보기 */
+.series { display: grid; gap: 16px; }
+.ser { border: 1px solid var(--line); background: var(--sheet); }
+.ser[open] { border-color: var(--line2); }
+.ser > summary { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 14px 16px; align-items: center; padding: 18px 16px 16px; list-style: none; cursor: pointer; }
+.ser > summary::-webkit-details-marker { display: none; }
+.ser > summary:hover .ser-n { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+@media (min-width: 720px) { .ser > summary { grid-template-columns: 200px minmax(0, 1fr) auto; gap: 26px; padding: 22px 24px 20px; } }
+.stack { position: relative; display: block; margin-top: 10px; aspect-ratio: 16 / 9; }
+.stack::before, .stack::after { content: ""; position: absolute; left: 50%; height: 100%; transform: translateX(-50%); }
+.stack::before { top: -11px; width: 78%; background: #D2CABB; }
+.stack::after { top: -6px; width: 89%; background: #B7AE9E; }
+.stack .sc { position: relative; z-index: 1; display: block; width: 100%; height: 100%; overflow: hidden; background: #000; }
+.stack .sc img { width: 100%; height: 100%; object-fit: cover; }
+.stack .sc .sbar { font-size: 11px; padding: 4px 9px; }
+.stack .sc .snote { display: none; }
+.stack .cnt { position: absolute; right: 6px; bottom: 6px; z-index: 2; padding: 2px 7px; background: rgba(27, 26, 23, .84); color: #fff; font-size: 12px; }
+.ser-k { display: block; color: var(--muted); font-size: 12.5px; font-weight: 600; }
+.ser-n { display: block; margin-top: 2px; font-family: var(--serif); font-size: clamp(19px, 4.6vw, 22px); font-weight: 700; line-height: 1.3; }
+.ser-m { display: block; margin-top: 3px; color: var(--muted); font-size: 13.5px; }
+.ser-q { display: block; margin-top: 10px; color: var(--ink2); font-family: var(--serif); font-size: 15.5px; font-weight: 700; line-height: 1.5; }
+.ser-tog { grid-column: 1 / -1; justify-self: start; padding: 8px 14px; border: 1.5px solid var(--ink); font-size: 14px; font-weight: 600; white-space: nowrap; }
+@media (min-width: 720px) { .ser-tog { grid-column: auto; justify-self: end; } }
+.ser .when-open, .ser[open] .when-closed { display: none; }
+.ser[open] .when-open { display: inline; }
+.ser-body { padding: 6px 16px 26px; border-top: 1px solid var(--line); }
+@media (min-width: 720px) { .ser-body { padding: 10px 24px 30px; } }
+.ser-body .reel { margin-top: 18px; }
+.ser-note { margin: 16px 0 0; color: var(--muted); font-size: 13.5px; }
+/* 책장 칸 이름표 · 웹·글 묶음 · 이어 보기 */
+.groups { display: grid; gap: 54px; }
+.glabel { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 20px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.glabel b { font-family: var(--serif); font-size: 21px; font-weight: 700; }
+.glabel span { color: var(--muted); font-size: 13.5px; }
+.golink { margin-top: 14px; padding: 0; border: 0; background: none; color: var(--ink); font-size: 14.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.cnote { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; color: var(--ink2); font-size: 14.5px; line-height: 1.6; }
+.caud { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); color: var(--ink2); font-size: 13px; }
+.caud b { margin-right: 6px; color: var(--muted); font-weight: 600; }
+.more { margin-top: 30px; text-align: center; }
+.mine-link { margin: 40px 0 0; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.mine-link a { color: var(--ink); font-weight: 600; }
+.empty-msg { padding: 40px 0; color: var(--muted); text-align: center; }
+
+/* 열리는 창 */
+dialog#sheet { width: min(680px, calc(100% - 20px)); max-height: calc(100dvh - 40px); padding: 0; border: 1px solid var(--ink); background: var(--sheet); color: var(--ink); overflow: auto; }
+dialog#sheet::backdrop { background: rgba(27, 26, 23, .5); }
+.sh-top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 12px 22px; border-bottom: 1px solid var(--line); background: var(--sheet); }
+.sh-top span { color: var(--muted); font-size: 13px; font-weight: 600; }
+.sh-x { padding: 6px 0; border: 0; background: none; font-size: 14.5px; cursor: pointer; }
+#shBody { padding: 22px 22px 30px; }
+#shBody h3 { font-size: clamp(24px, 6vw, 28px); line-height: 1.3; }
+.back { margin: 0 0 14px; padding: 0; border: 0; background: none; color: var(--ink2); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.kick { margin: 0 0 6px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.who { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+.protect { margin: 18px 0 0; padding: 14px 16px; background: var(--teal-tint); color: var(--teal-ink); font-size: 14.5px; line-height: 1.65; }
+.protect b { display: block; margin-bottom: 4px; }
+.shs { margin-top: 26px; }
+.shs h4 { margin: 0 0 10px; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+.shs ul, .shs ol { margin: 0; padding-left: 20px; font-size: 15px; }
+.shs li { margin-bottom: 6px; }
+.first { margin: 0; padding-left: 14px; border-left: 3px solid var(--ochre); font-family: var(--serif); font-size: 18px; line-height: 1.6; }
+.say { margin: 0; font-family: var(--serif); font-size: 18px; line-height: 1.6; }
+.grp > p { margin: 18px 0 6px; font-size: 13px; font-weight: 600; }
+.rows { border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: baseline; width: 100%; padding: 12px 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; cursor: pointer; }
+.row:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.row .no { font-family: var(--serif); font-size: 14px; font-weight: 700; }
+.row b { font-size: 15.5px; font-weight: 600; }
+.row small { display: block; color: var(--muted); font-size: 13px; }
+.row .go { color: var(--muted); }
+.info { margin: 0; border-top: 1px solid var(--line); }
+.info div { display: grid; grid-template-columns: 76px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; line-height: 1.6; }
+.info dt { color: var(--muted); }
+.info dd { margin: 0; }
+.info .sub { display: block; margin-top: 6px; color: var(--muted); font-size: 13px; }
+.dplayer { margin-top: 18px; }
+.sh-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.sh-btns .btn { height: 46px; font-size: 15px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button, .chips a { padding: 7px 12px; border: 1px solid var(--line2); background: none; font-size: 14px; text-decoration: none; cursor: pointer; }
+.fair { margin: 24px 0 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; line-height: 1.7; }
+
+/* 맨 아래 */
+.foot { padding: 36px 0 60px; border-top: 2px solid var(--ink); color: var(--muted); font-size: 13.5px; }
+.foot .fm { margin: 0 0 10px; color: var(--ink); font-family: var(--serif); font-size: 17px; font-weight: 700; }
+.foot ul { margin: 0 0 18px; padding-left: 18px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html">그림과 질문 노트</a>
+    <nav aria-label="이 페이지 안에서"><a href="#sit">상황별로 찾기</a><a href="#pick">이번 주 추천</a><a href="#check">확인 기준</a><a href="#all">모든 자료</a></nav>
+    <span class="here">자료 길잡이</span>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <p class="kicker">자료 길잡이</p>
+      <h1>질문 앞에서<br>꺼내 볼 자료</h1>
+      <p class="lede">믿지 않는 가족과 이야기할 때, 공과를 준비할 때, 아이 신앙이 흔들릴 때. 그때그때 꺼내 쓸 수 있게 자료 <span data-n></span>개를 상황별로 골라 뒀어요.</p>
+      <div class="cta"><a class="btn" href="#sit">내 상황에서 찾기</a><a class="tlink" href="#pick">이번 주 추천 보기</a></div>
+      <p class="trust"><span data-flag></span><span>출처는 하나하나 직접 확인했어요 · <a href="#check">어떻게 골랐는지 보기</a></span></p>
+    </div>
+    <figure class="art hero-art">
+      <img src="img/library/hero.jpg" alt="저녁 교회 교육관에서 교사와 학생이 책을 펴 놓고 마주 앉아 이야기하는 그림" decoding="async">
+      <span class="ph"><b>①</b>첫 화면 그림<br>Google Flow로 만들 자리 · 가로 4:3</span>
+      <figcaption class="ai">AI 그림</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="sit">
+  <div class="wrap">
+    <div class="sec-head"><h2>지금 어떤 상황인가요?</h2><p>고르시면 오늘 해 볼 일 하나와 맞는 자료를 같이 보여 드려요.</p></div>
+    <div class="sits" id="sits"></div>
+  </div>
+</section>
+
+<section class="pick" id="pick" aria-label="이번 주 추천 자료">
+  <div class="wrap pick-in">
+    <div class="pmedia" id="pmedia"></div>
+    <div id="pinfo"></div>
+  </div>
+</section>
+
+<section class="sec" id="check">
+  <div class="wrap">
+    <div class="sec-head"><h2>이렇게 골랐어요</h2><p>‘확인’ 표시가 무슨 뜻인지, 어디까지 확인했는지 솔직하게 적어 둘게요.</p></div>
+    <div class="howbox">
+      <h3>고를 때 이 여섯 가지를 봤어요</h3>
+      <ul class="crit">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg><b>진짜 있는 자료인지</b><span>링크와 책 정보로 직접 확인하고, 언제 확인했는지 적어 뒀어요.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg><b>누가 만들었는지</b><span>누가 만들었고 어떤 입장에서 쓴 건지 같이 적었어요.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg><b>누구에게 맞는지</b><span>초등학생부터 교역자까지, 누구에게 맞는지 적었어요.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg><b>조심할 점은 없는지</b><span>교회마다 받아들이는 정도가 다른 내용엔 ‘조심할 점’을 붙였어요.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg><b>한쪽 입장만 건네지 않도록</b><span>생각이 갈리는 주제는 여러 입장의 자료를 나란히 뒀어요.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg><b>위험할 땐 보호가 먼저</b><span>학대, 자해, 이단처럼 위험할 땐 신고·상담 번호부터 보이게 했어요.</span></li>
+      </ul>
+    </div>
+    <ol class="stages" id="stages" aria-label="확인 단계"></ol>
+    <div class="start">
+      <p><b>‘확인’ 표시는 ‘그냥 건네도 돼요’라는 뜻이 아니에요.</b> 같이 살펴볼 출발점이에요. 자료마다 붙은 입장·대상·조심할 점은 기획자가 적은 거라 아직 검토 전이에요. 아이에게 건네기 전에 담당 교역자와 한번 같이 봐 주세요.</p>
+      <p id="fair"></p>
+      <p>영어 자료엔 ‘영어’라고 적어 뒀어요. 영상은 소리까지 번역되진 않으니 자막을 켜 주세요.</p>
+    </div>
+    <p class="verse">“범사에 헤아려 좋은 것을 취하고”<small>데살로니가전서 5:21</small></p>
+  </div>
+</section>
+
+<section class="sec" id="all">
+  <div class="wrap">
+    <div class="sec-head"><h2>모든 자료 <span data-n></span>개</h2><p>카드를 누르면 누구에게 맞는지, 조심할 점은 뭔지, 뭐라고 건네면 좋을지 나와요.</p></div>
+    <div class="tools">
+      <label class="sr" for="q">자료 찾기</label><input class="search" id="q" type="search" placeholder="제목, 만든 곳, 궁금한 주제로 찾아보세요" autocomplete="off">
+      <label class="sr" for="tag">주제</label><select class="tagsel" id="tag"></select>
+    </div>
+    <div class="kinds" id="kinds" role="group" aria-label="자료 종류"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <div class="more" id="moreBox"></div>
+    <p class="mine-link">우리 교회에서 쓸 자료 목록을 따로 만들거나, 잘못된 정보·더 좋은 자료를 알려 주시려면 <a href="index.html?view=library&amp;tab=mine">우리 교회 목록·의견 보내기</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="fm">자료 길잡이 · 그림과 질문 노트</p>
+    <ul>
+      <li>‘AI 그림’ 표시가 붙은 그림은 Google Flow로 만들었어요.</li>
+      <li>BibleProject 영상은 유튜브에서 바로 재생돼요. 이 사이트에 따로 올려 두지 않았어요.</li>
+      <li>책장의 책 표지는 실제 표지가 아니라, 자료 길잡이에서 글자로 만든 표지예요.</li>
+      <li>각 자료의 저작권은 만든 곳에 있어요.</li>
+    </ul>
+    <a href="index.html">← 처음으로</a>
+  </div>
+</footer>
+
+<dialog id="sheet" aria-labelledby="shT">
+  <div class="sh-top"><span id="shKind"></span><button class="sh-x" type="button" id="shX">닫기 ✕</button></div>
+  <div id="shBody"></div>
+</dialog>
+
+<noscript><p style="padding:24px;text-align:center">자료 목록을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+<script src="qp-content.js?v=20261206.2"></script>
+<script>
+{
+/* ── 자료마다 '먼저 던지는 질문(q)'과 '편하게 소개하는 말(t)' ──
+   질문은 누구나 한 번쯤 품어 볼 고민에서 시작하고, 소개는 말하듯 짧게 씁니다. */
+const HOOK = {
+  "bp-gen": { q: "천지창조, 노아의 방주, 바벨탑… 창세기 앞부분은 결국 무슨 이야기를 하려는 걸까요?", t: "따로따로 알던 이야기들이 하나의 큰 흐름으로 이어지는 걸 그림 영상으로 보여 줘요." },
+  "bp-image": { q: "사람은 누구나 귀하다는 말, 성경 어디에 그 근거가 있을까요?", t: "모든 사람이 하나님의 형상으로 지어졌다는 성경의 큰 그림을 보여 주는 영상이에요. 다른 종교를 믿는 이웃을 왜 존중해야 하는지 이야기할 때도 좋아요." },
+  "bp-joshua": { q: "아이가 '하나님은 왜 전쟁을 하라고 하셨어요?' 하고 물으면, 뭐라고 하실 건가요?", t: "여호수아서 전체 흐름을 정리한 영상이에요. 불편한 장면만 떼어 보지 않고, 성경 전체 이야기 안에서 다시 보게 도와줘요." },
+  "bp-justice": { q: "성경이 말하는 '정의'는 잘한 사람 상 주고 잘못한 사람 벌주는 걸까요?", t: "성경 속 '정의'가 잘못을 벌하는 일만이 아니라 약한 사람을 돌보는 일까지 품고 있다는 걸 보여 주는 영상이에요." },
+  "bp-canaan": { q: "'하나님이 전쟁을 명령하셨다'는 본문, 그냥 넘어가도 괜찮을까요?", t: "바이블프로젝트가 가나안 정복 본문을 정면으로 다룬 교사용 글이에요. 영어라서 번역 기능을 켜고 선생님이 먼저 읽어 보세요." },
+  "bp-john": { q: "오병이어 같은 기적 이야기, '신기한 일'로만 읽고 있진 않나요?", t: "요한복음 앞부분의 표적들이 '예수님이 누구신지' 가리키는 표지판이라는 걸 보여 주는 영상이에요." },
+  "bp-spirit": { q: "'성령' 하면 뭐가 떠오르세요? 바람, 비둘기, 아니면 방언?", t: "성경 처음부터 끝까지 성령이 어떤 분으로 나오는지 짧게 정리한 영상이에요. 공과 시작할 때 함께 보기 좋은 길이예요." },
+  "bp-rev1": { q: "요한계시록, 무섭고 알쏭달쏭한 암호 책이라고 생각하셨나요?", t: "계시록을 박해받던 교회에 보낸 위로와 소망의 편지로 읽게 도와주는 영상이에요. 계시록을 엉뚱하게 푸는 말에 흔들리지 않으려면 이 큰 그림부터 보세요." },
+  "bp-rev2": { q: "용, 짐승, 666… 계시록 뒷부분은 대체 무슨 이야기일까요?", t: "앞 영상에 이어 계시록 12~22장을 정리해요. 1편을 먼저 보고 이어서 보세요." },
+  "bp-home": { q: "성경을 펼쳤는데 '이 책이 무슨 내용이더라?' 싶을 때, 어디서 찾아보세요?", t: "성경 각 권과 큰 주제를 다룬 그림 영상을 한국어로 모아 둔 곳이에요. 다음 공과 본문에 맞는 영상부터 하나 찾아보세요." },
+  "book-keller": { q: "'종교는 다 거기서 거기 아니야?' '사랑의 하나님이 왜 지옥에 보내?' 이런 말, 들어 보셨죠?", t: "사람들이 기독교를 두고 자주 던지는 질문들을 팀 켈러가 하나씩 받아서 차분하게 답해요. 믿지 않는 친구와의 대화를 준비하는 청년과 선생님께 든든해요." },
+  "book-woo": { q: "'과학을 알면 신을 믿을 수 없다'는 말, 정말일까요?", t: "무신론자 기자가 따져 묻고 그리스도인 천문학자가 답하는 대화 형식이라 술술 읽혀요. 과학 좋아하는 학생과 이야기하기 전에 읽어 두세요." },
+  "book-lewis-grief": { q: "사랑하는 사람을 잃었을 때, 하나님께 화가 나도 괜찮을까요?", t: "아내를 잃은 C. S. 루이스가 슬픔 속에서 하나님께 던진 질문을 꾸밈없이 적은 짧은 책이에요. 슬퍼하는 아이를 만나기 전에 선생님이 먼저 읽어 보세요." },
+  "book-lewis-pain": { q: "하나님이 선하고 힘도 있으시다면, 세상엔 왜 이렇게 아픈 일이 많을까요?", t: "누구나 한 번쯤 품어 본 이 질문을 C. S. 루이스가 피하지 않고 차근차근 따라가요. 아픔과 악, 지옥처럼 무거운 이야기를 생각해 볼 실마리를 줘요." },
+  "book-communion": { q: "가톨릭이랑 개신교, 정확히 뭐가 같고 뭐가 다를까요?", t: "종교개혁 500주년을 앞두고 가톨릭과 루터교가 함께 쓴 보고서의 한국어판이에요. 서로 깎아내리지 않고 차이와 공통점을 정리해서, 공정하게 알고 싶은 선생님께 좋아요." },
+  "org-faithorder": { q: "천주교와 개신교가 한자리에 모여 대화하는 곳이 있다는 거, 알고 계셨어요?", t: "한국 천주교, 정교회, 그리고 NCCK 회원 교단들이 2014년에 함께 만든 대화 기구예요. 모든 개신교 교단이 참여하는 건 아니에요." },
+  "yt-gwasin": { q: "과학이냐 신앙이냐, 꼭 둘 중 하나를 골라야 할까요?", t: "과학과 신앙을 함께 고민하는 그리스도인 과학자·신학자 모임 '과신대'의 영상을 찾아볼 수 있어요. 검색 결과로 연결돼서 다른 영상도 섞여 나오니 골라 보세요." },
+  "yt-kim": { q: "성경을 '공부'로 읽어 보면 뭐가 달라질까요?", t: "이 길잡이를 만든 사람이 교회 밖에서 성경을 새롭게 이해하게 된 신약학자의 강의예요. 검색 결과로 연결돼서 다른 영상도 섞여 나와요." },
+  "fuller-doubt": { q: "아이가 '하나님이 진짜 있는지 모르겠어요' 하면, 덜컥 겁부터 나시나요?", t: "신앙에 해로운 건 의심이 아니라 침묵이라는 연구를 바탕으로, 의심하는 청소년과 대화하는 법을 알려 주는 글이에요. 영어라서 번역 기능을 켜고 읽어 보세요." },
+  "news-sangsin": { q: "'그냥 믿어' 말고, 상식으로도 고개가 끄덕여지는 신앙 이야기는 없을까요?", t: "서정원 목사가 '상식도 신앙도 놓고 싶지 않은 당신께' 보내는 편지예요. 바벨탑이나 과부의 두 렙돈처럼 익숙한 본문을 새로운 눈으로 다시 읽어 줘요." },
+  "news-teum": { q: "회사, 돈, 사회 문제… 신앙은 교회 밖 일상에서 어떤 모습이어야 할까요?", t: "일상과 사회 속에서 신앙을 고민하는 사람들을 위한 메일 매거진이에요. 매달 세상 속에서 신앙을 살아 내는 사람들의 인터뷰와 책 추천이 와요." },
+  "book-spectrum": { q: "지옥, 원죄, 고통… 정답은 하나뿐일까요, 여러 생각이 있을까요?", t: "한 주제를 두고 입장이 다른 학자들이 각자 글을 쓰고 서로 답하는 책 시리즈예요. 『지옥 논쟁』, 『신정론 논쟁』처럼 궁금한 주제를 골라 보세요." },
+  "book-keller2": { q: "믿음 없는 친구에게 기독교를 설명하려면, 어디서부터 말을 꺼내야 할까요?", t: "원서 부제처럼 '회의하는 사람들을 위한 초대'예요. 믿음이 낯선 친구와의 대화를 준비하는 청년과 선생님께 좋아요." },
+  "book-lewis-mere": { q: "교파는 달라도, 그리스도인이라면 다 같이 믿는 건 뭘까요?", t: "C. S. 루이스가 라디오 강연에서 쉬운 말로 풀어낸 기독교의 핵심이에요. 기독교를 처음 알아보는 사람에게도 많이 권하는 고전이에요." },
+  "web-veritas": { q: "생각이 전혀 다른 사람끼리, 싸우지 않고 인생의 큰 질문을 나눌 수 있을까요?", t: "대학에서 믿음이 다른 사람들이 삶의 큰 질문을 함께 나누는 대화 모임이에요. 영상과 팟캐스트가 많아요. 영어예요." },
+  "web-pressian-dialog": { q: "신학자와 과학철학자가 편지를 주고받으며 토론하면, 어떤 이야기가 오갈까요?", t: "신학자 신재식, 과학철학자 장대익, 종교학자 김윤성이 과학과 종교를 두고 주고받은 편지 연재예요. 생각이 다른 사람끼리 어떻게 대화하는지 보여 줘요." },
+  "book-yancey": { q: "기도해도 아무 대답이 없는 것 같을 때, 내 믿음이 없는 걸까요?", t: "보이지 않는 하나님을 믿는다는 게 어떤 건지, 의심과 믿음 사이를 오가는 여정을 솔직하게 쓴 에세이예요. 흔들리는 청소년을 만나는 선생님이 먼저 읽기 좋아요." },
+  "book-kang": { q: "'그냥 믿어' 대신, 한 번쯤 멈춰서 다시 물어봐도 괜찮을까요?", t: "철학자 강영안이 신학의 기본 질문들을 다시 묻는 책이에요. 쉽게 믿어 버리기보다 한 걸음 물러서서 묻고 찾아보는 태도를 보여 줘요." },
+  "org-mhdata": { q: "요즘 아이들은 교회를 어떻게 생각할까요? 느낌 말고 숫자로 보면요?", t: "한국 교회에 관한 여러 조사 결과를 모아 알려 주는 연구소예요. 다음세대 상황을 숫자로 살펴보고 싶은 교역자께 좋아요." },
+  "web-bskorea": { q: "같은 구절인데 번역마다 말이 다르다는 거, 알고 계셨어요?", t: "개역개정, 새번역, 공동번역 개정판, 새한글성경 등으로 성경을 읽을 수 있는 곳이에요. 같은 구절을 여러 번역으로 읽다 보면 '이게 무슨 뜻일까?' 하는 질문이 저절로 생겨요." },
+  "app-su": { q: "성경을 매일 조금씩 읽고 싶은데, 어디서부터 시작하면 좋을까요?", t: "매일 묵상 본문과 해설을 볼 수 있는 앱이에요. 젊은 세대를 위한 「새번역 순」, 영어와 함께 읽는 「영한대조 매일성경」도 있어요. 링크는 아이폰용이고, 안드로이드는 플레이 스토어에서 '매일성경'을 찾으세요." },
+  "org-kacr": { q: "우리 교회가 창조과학을 가르친다면, 그 근거는 어디서 확인할 수 있을까요?", t: "과학적 증거로 성경의 창조 이야기를 뒷받침하려는 학회예요. 이 입장을 가르치는 교회라면 그 근거를 직접 확인할 때 참고하세요." },
+  "book-lewis-dock": { q: "'요즘 세상에 기적을 누가 믿어?' 이 말에 뭐라고 답하시겠어요?", t: "기독교를 의심하는 사람들의 질문에 C. S. 루이스가 답한 짧은 글 모음이에요. 기적을 다룬 글도 있어서, 기적을 믿기 힘들어하는 청소년과 이야기하기 전에 읽어 두면 좋아요." },
+  "book-youcat": { q: "가톨릭 친구는 실제로 뭘 믿을까요? 그 친구의 말로 들어 본 적 있으세요?", t: "가톨릭 청년들이 배우는 내용을 문답으로 정리한 공식 청년 교리서예요. 가톨릭 친구나 가족이 무엇을 믿는지 그 전통의 말 그대로 알 수 있어요." },
+  "mag-kids": { q: "아이가 '혼자 성경 읽어 볼래요' 할 때, 뭘 건네면 좋을까요?", t: "초등학교 고학년 어린이의 큐티를 돕는 큐티지예요. 교단마다 큐티지가 다르니 우리 교단 것이 있는지 먼저 확인해 보세요." },
+  "org-112": { q: "아이에게서 학대가 의심될 때, 어디에 연락해야 할까요?", t: "아동학대가 의심되면 112로 신고할 수 있어요. 신고 전에 상담이 먼저 필요하면 보건복지상담센터 129에 물어볼 수 있어요." },
+  "org-1388": { q: "선생님에게도, 부모님에게도 말 못 할 고민이 아이에게 있다면요?", t: "9~24세 청소년과 부모가 전화나 문자(1388), 카카오톡 '청소년상담1388' 채널, 웹(1388.go.kr)으로 상담받을 수 있어요. 365일 24시간, 무료예요." },
+  "org-109": { q: "아이가 '죽고 싶다'고 말했다면, 지금 어디에 전화해야 할까요?", t: "자살을 생각하는 사람이나 그 곁에 있는 사람 누구나 걸 수 있는 상담 번호예요. 아이가 위험해 보이면 혼자 판단하지 말고 보호자와 전문가에게 바로 알려 주세요." },
+  "art-disclose": { q: "아이가 피해를 털어놓는 그 순간, 첫마디로 뭐라고 해야 할까요?", t: "아이가 피해를 털어놓을 때 어른이 할 말과 하지 말아야 할 말, 기록하고 신고하는 법을 정리한 기사예요. 그런 순간이 오기 전에 미리 읽어 두세요." },
+  "book-women": { q: "여성이 목사가 될 수 있느냐는 질문, 왜 교단마다 답이 다를까요?", t: "교회 안 여성 리더십을 두고 입장이 다른 학자들이 각자 글을 쓰고 서로 답하는 책이에요. 여러 입장을 공정하게 알고 싶을 때 선생님이 먼저 읽어 보세요." },
+  "book-theodicy": { q: "'하나님이 선하시면 악은 왜 있어요?' 이 오래된 질문에 학자들은 어떤 답들을 내놓았을까요?", t: "선하신 하나님과 세상의 악과 고통을 두고 입장이 다른 학자들이 각자 글을 쓰고 서로 답하는 책이에요. 선생님이 먼저 읽고 아이 눈높이로 옮겨 주세요." },
+  "art-jesa": { q: "명절 차례, 가톨릭에서는 지내도 된다는데 정말일까요?", t: "한국 천주교회가 제사를 어디까지 허용하고 무엇을 금하는지, 가톨릭식 차례 순서를 소개한 기사예요." },
+  "edu-gatekeeper": { q: "주변 사람이 보내는 위험 신호, 나는 알아챌 수 있을까요?", t: "주변 사람의 위험 신호를 알아보고 도움으로 이어 주는 법을 배우는 시민 교육이에요. 교사용 과정도 있어요. 사는 지역의 자살예방센터에 물어보세요." },
+  "org-cult": { q: "가족이 이단에 빠진 것 같을 때, 누구에게 도움을 청해야 할까요?", t: "이단 관련 상담과 회복을 돕는 곳이에요. 선생님 혼자 해결하려 하지 말고 부모님과 함께 도움을 요청하세요." },
+  "org-ieum": { q: "이단에서 나온 사람이 다시 교회에 마음 붙이기까지, 누가 곁에 있어 줄까요?", t: "이단을 떠난 사람의 상담부터 교회 정착까지 이어 주는 공동체예요. 2020년 CBS '신천지 OUT' 캠페인을 계기로 시작됐어요." },
+  "media-hd": { q: "요즘 이단은 어떤 얼굴로 다가올까요?", t: "이단의 접근 방식과 최근 움직임을 다루는 기독교 매체예요. 교역자가 동향을 확인할 때 참고해요." },
+  "book-gaanan": { q: "교회는 떠났지만 신앙은 놓지 않은 사람들, 왜 떠났고 지금은 어떻게 믿을까요?", t: "'가나안 성도'를 설문과 심층 면담으로 살펴본 연구서예요. 청년들이 왜 떠나는지 이해하고 싶은 선생님과 교역자께 좋아요." },
+  "book-bonhoeffer": { q: "교회 사람들에게 실망했을 때, 그래도 함께 살아야 할 이유가 있을까요?", t: "본회퍼가 신학교 공동체를 이끌며 그리스도인이 함께 사는 삶에 대해 쓴 고전이에요. 실망스러운 공동체를 어떻게 바라볼지, 공동체가 왜 선물인지 생각하게 해요." },
+  "book-rediscover": { q: "온라인 예배도 있는데, 꼭 동네 교회에 나가야 할까요?", t: "온라인 예배가 늘고 교회 출석이 줄어든 시대에, 지역 교회가 왜 필요한지 설명하는 책이에요. 선생님이 먼저 읽고, 청년의 이야기를 충분히 들은 다음에 나눠 보세요." },
+  "art-bridge": { q: "우리 아이들, 교회에 '얌전히 앉아 있다가' 조용히 떠나고 있는 건 아닐까요?", t: "자녀가 조용히 교회를 떠나는 현실과 가정의 신앙 대화를 다룬 기획 기사예요. 부모와 신앙 이야기를 자주 나눈다는 교회 출석 청소년이 12%에 그쳤다는 조사도 소개해요." },
+  "web-kmooc": { q: "교회 이야기라면 고개를 젓는 친구도, 대학 강의라면 들어 볼까요?", t: "대학 교수들의 강의를 누구나 무료로 듣는 곳이에요. '종교', '그리스도교'로 찾으면 종교사나 그리스도교 역사 강좌가 나와요. 신앙을 전제하지 않아서 거부감이 덜해요." },
+  "web-bodyssey": { q: "성서학자들은 이 본문을 어떻게 읽을까요? 해석이 하나뿐일까요?", t: "미국 성서학회(SBL)가 만든 사이트로, 성서학자들이 성경 내용과 여러 해석을 쉽게 소개해요. 한 가지 읽기를 권하지 않고 여러 해석을 나란히 보여 줘요. 영어예요." },
+  "web-thetorah": { q: "모세오경은 누가 썼을까요? 유대교 학자들은 이 질문을 어떻게 다룰까요?", t: "유대교 학자들이 학문적 성서 연구와 자기 신앙을 함께 다루는 글을 싣는 곳이에요. 처음엔 어려우니, 궁금한 게 생겼을 때 선생님이 글 하나를 골라 같이 읽어 보세요. 영어예요." },
+  "web-riss": { q: "'이 주제, 제대로 연구한 사람 없나?' 싶을 때는 어디를 찾아보세요?", t: "국내 학위논문과 학술지 논문을 찾을 수 있는 곳이에요. 학위논문은 로그인 없이 원문을 볼 수 있는 경우가 많아요." },
+  "web-tgck": { q: "교회에서 배운 교리, 내 말로 정리해 보고 싶을 때는요?", t: "복음 중심의 신학·교리·윤리 글을 한국어로 싣는 곳이에요. 교회 안 청년과 선생님이 질문을 정리할 때 좋아요." }
+};
+
+/* ── 유튜브에서 확인한 영상 정보 (2026-12-06): 길이(초) · 조회 수 · 공개 연도 ── */
+const VID = {
+  "bp-gen": [473, 670548, 2020], "bp-image": [328, 44934, 2022], "bp-joshua": [536, 331088, 2020], "bp-justice": [364, 43437, 2021],
+  "bp-john": [537, 253695, 2020], "bp-spirit": [246, 48681, 2022], "bp-rev1": [722, 319463, 2021], "bp-rev2": [724, 184177, 2021]
+};
+/* ── 출처 확인(1단계)을 마친 때. 2·3단계는 아직입니다 ── */
+const CHECKED = "2026.11";
+/* ── 이번 주 추천: 2026년 11월 30일(월) 주부터 한 주에 하나씩 차례로 돌아갑니다. 순서를 바꾸려면 이 줄만 고치면 됩니다 ── */
+const PICKS = ["bp-gen", "bp-john", "bp-joshua", "bp-image", "bp-spirit", "bp-justice", "bp-rev1", "bp-rev2"];
+const PICK_FROM = new Date(2026, 10, 30);
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = id => document.getElementById(id);
+const IDS = Object.keys(RES);
+const NO = id => "No." + String(IDS.indexOf(id) + 1).padStart(2, "0");
+const Q = id => (HOOK[id] && HOOK[id].q) || RES[id].title;
+const T = id => (HOOK[id] && HOOK[id].t) || RES[id].note;
+const ytOf = id => ((RES[id] && RES[id].url) || "").match(/[?&]v=([\w-]{11})/)?.[1] || "";
+const len = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+const lenKo = s => `${Math.floor(s / 60)}분 ${s % 60}초`;
+const M = id => META[id] || {};
+const HAS_GUIDE = typeof GUIDE !== "undefined";
+const G = id => (HAS_GUIDE && GUIDE[id]) || (/^bp-/.test(id) && ytOf(id) && HAS_GUIDE && GUIDE["bp-home"] ? { say: GUIDE["bp-home"].say, tricky: GUIDE["bp-home"].tricky } : null);
+const isEn = r => /영어/.test(r.kind);
+const kindOf = k => /^영상$|유튜브/.test(k) ? "video" : /책/.test(k) ? "book" : /기관|연구소|학회|상담|신고|교육/.test(k) ? "org" : /앱|큐티/.test(k) ? "etc" : "web";
+const sitsOf = id => SITS.filter(s => s.res.includes(id));
+const RK = k => (RISK.find(r => r.k === k) || {}).text || "";
+
+/* 내 컴퓨터에서 파일로 열 때(또는 주소 끝에 ?draft)만 그림 자리를 보여 줍니다. 실제 사이트에서는 그림이 없으면 자리를 접습니다 */
+const LOCAL = location.protocol === "file:";
+if (!(LOCAL || /[?&]draft\b/.test(location.search))) document.documentElement.classList.add("live");
+
+/* 유튜브 표지: 유튜브가 보여 주는 그림을 그대로 씁니다(내려받아 올리지 않음) */
+const THUMB = window.__THUMB || (yt => `https://i.ytimg.com/vi/${yt}/maxresdefault.jpg`);
+const thumbImg = id => { const yt = ytOf(id); return yt ? `<img src="${esc(THUMB(yt))}" data-yt="${yt}" alt="" loading="lazy" decoding="async">` : ""; };
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12.3-7.4a1 1 0 0 0 0-1.72L8.5 3.74A1 1 0 0 0 7 4.6z"/></svg>';
+const embed = yt => `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&playsinline=1" title="유튜브 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>';
+const FLAG = sm => `<span class="flag${sm ? " sm" : ""}" title="진짜 있는 자료인지, 누가 만들었는지 확인했어요">${CHECK}출처 확인${sm ? "" : " · " + CHECKED}</span>`;
+
+/* 책 표지: 실제 표지 사진 대신 글자로 만든 표지 (색은 책마다 돌아가며) */
+const BOOKS = IDS.filter(id => kindOf(RES[id].kind) === "book");
+const BC = [["#1B1A17", "#F6F3EC"], ["#2F6F6A", "#FFFFFF"], ["#D4A03A", "#1B1A17"], ["#1F4C48", "#F6F3EC"], ["#8F6838", "#FBF9F5"], ["#E4DCCB", "#1B1A17"]];
+/* 한 출판사의 시리즈는 표지 색을 맞춰 한 묶음으로 보이게 합니다 */
+const SERIES_COVER = { "book-spectrum": ["#1F4C48", "#F6F3EC"], "book-theodicy": ["#1F4C48", "#F6F3EC"], "book-women": ["#1F4C48", "#F6F3EC"] };
+function cover(id, h) {
+  const r = RES[id], parts = String(r.by || "").split(" · "), [bc, bt] = SERIES_COVER[id] || BC[BOOKS.indexOf(id) % BC.length];
+  const author = parts[0] || "", pub = parts.length > 1 ? parts[parts.length - 1].replace(/\s*\(\d{4}\)\s*$/, "") : "";
+  return `<span class="bk" style="--bc:${bc};--bt:${bt}${h ? `;--h:${h}` : ""}" aria-hidden="true"><span class="bki"><span class="ba">${esc(author)}</span><span class="bn">${esc(r.title)}</span><span class="bp">${esc(pub)}</span></span></span>`;
+}
+
+/* 그림이 들어오면 'AI 그림' 표시를 켜고, 없으면 그림 자리를 보여 줍니다 */
+const artState = im => { const a = im.closest(".art"); if (a && im.complete) a.classList.add(im.naturalWidth ? "ok" : "empty"); };
+document.addEventListener("load", e => { const t = e.target; if (t.tagName === "IMG" && t.closest(".art")) t.closest(".art").classList.add("ok"); }, true);
+document.addEventListener("error", e => {
+  const t = e.target; if (t.tagName !== "IMG") return;
+  const a = t.closest(".art"); if (a) { a.classList.add("empty"); return; }
+  if (!t.dataset.yt) return;
+  if (!t.dataset.tried) { t.dataset.tried = "1"; t.src = `https://i.ytimg.com/vi/${t.dataset.yt}/hqdefault.jpg`; } else t.remove();
+}, true);
+
+document.querySelectorAll("[data-n]").forEach(el => el.textContent = IDS.length);
+document.querySelectorAll("[data-flag]").forEach(el => el.innerHTML = FLAG());
+
+/* 2 상황 여덟 가지 (그림 번호 ②~⑨는 Flow 그림 주문서 번호와 같습니다) */
+const SIT_NO = ["②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨"];
+$("sits").innerHTML = SITS.map((s, i) => `<button class="sit" type="button" data-sit="${s.id}">
+  <span class="art"><img src="img/library/sit-${s.id}.jpg" alt="" decoding="async"><span class="ph"><b>${SIT_NO[i] || ""}</b></span><span class="ai">AI 그림</span></span>
+  <span><b>${esc(s.name)}</b><small>${esc(s.who)} · ${s.protect ? "<em>보호 안내부터 보여 드려요</em>" : `자료 ${s.res.length}개`}</small></span>
+  <span class="arr" aria-hidden="true">→</span></button>`).join("");
+document.querySelectorAll(".art img").forEach(artState);
+
+/* 3 이번 주 추천 */
+const picks = PICKS.filter(id => RES[id] && ytOf(id));
+const dayNo = d => Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5);
+const weeks = Math.floor((dayNo(new Date()) - dayNo(PICK_FROM)) / 7);
+const PICK = picks.length ? picks[((weeks % picks.length) + picks.length) % picks.length] : IDS[0];
+function showPick(play) {
+  const r = RES[PICK], v = VID[PICK], yt = ytOf(PICK);
+  $("pmedia").innerHTML = play ? embed(yt) : `<button class="facade" type="button" data-play="${PICK}" aria-label="${esc(r.title)} 재생">${thumbImg(PICK)}<span class="play">${PLAY}</span>${v ? `<span class="len">${len(v[0])}</span>` : ""}</button>`;
+}
+{
+  const r = RES[PICK], m = M(PICK), v = VID[PICK];
+  showPick(false);
+  $("pinfo").innerHTML = `<p class="kicker">이번 주 추천</p><p class="no">${NO(PICK)}</p><h2>${esc(Q(PICK))}</h2>
+    <p class="ptitle">${esc(r.title)}</p><p class="by">${esc(r.by)} · ${esc(r.kind)}${v ? ` ${lenKo(v[0])} · 무료` : ""}</p>
+    <p class="note">${esc(T(PICK))}</p>
+    <dl><div><dt>누구에게</dt><dd>${esc(m.f || "-")}</dd></div>${m.c ? `<div><dt>조심할 점</dt><dd>${esc(m.c)}</dd></div>` : ""}<div><dt>확인</dt><dd>${FLAG()}</dd></div></dl>
+    <div class="cta"><button class="btn" type="button" data-play="${PICK}">여기서 보기</button><button class="btn line" type="button" data-res="${PICK}">뭐라고 건넬지 보기</button></div>`;
+}
+
+/* 4 확인 단계 */
+$("stages").innerHTML = [
+  ["done", "1단계 · 출처 확인", "진짜 있는 자료인지, 누가 만들었는지 확인했어요.", `자료 ${IDS.length}개 모두 · 2026년 11월`],
+  ["wait", "2단계 · 내용 검토", "여러 교단의 목회자와 전문가가 내용을 읽고 입장과 조심할 점을 살펴요.", "준비 중이에요"],
+  ["wait", "3단계 · 교회 선별", "각 교회가 자기 기준에 맞게 골라요.", "준비 중이에요"]
+].map(([st, t, p, s]) => `<li class="stage ${st}"><div class="sn">${t}</div><p>${p}</p><div class="st">${st === "done" ? FLAG(1) + " " : ""}${s}</div></li>`).join("");
+$("fair").textContent = FAIR;
+
+/* 5 모든 자료 — 종류마다 어울리는 모양으로: 영상관(필름) · 책장 · 웹·글(브라우저 창) · 연락처(전화번호·명함) · 앱·큐티지(휴대폰·큐티지) */
+const HOT = {
+  "org-112": ["112", "아동학대 신고", "국번 없이 112"],
+  "org-1388": ["1388", "청소년상담", "365일 24시간 · 문자도 돼요"],
+  "org-109": ["109", "자살예방상담", "누구나 걸 수 있어요"]
+};
+const host = u => { try { const x = new URL(u), p = x.pathname.replace(/\/$/, ""); return x.hostname.replace(/^www\./, "") + (p && p.length <= 16 ? p : ""); } catch (e) { return ""; } };
+const queryOf = id => { try { return new URL(RES[id].url).searchParams.get("search_query") || ""; } catch (e) { return ""; } };
+const SEARCH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>';
+const BOOK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1.2 6-1.2 9 .8 3-2 6-2 9-.8V19c-3-1.2-6-1.2-9 .8-3-2-6-2-9-.8z"/><path d="M12 6.3V19.8"/></svg>';
+const byFirst = id => String(RES[id].by || "").split(" · ")[0];
+const searchMock = id => `<span class="ysearch"><span class="sbar">${SEARCH_SVG}<span>${esc(queryOf(id))}</span></span><span class="snote">유튜브 검색 결과로 연결돼요</span></span>`;
+const frameObj = id => { const v = VID[id], yt = ytOf(id); return `<span class="strip"><span class="frame">${yt ? `${thumbImg(id)}<span class="play">${PLAY}</span>${v ? `<span class="len">${len(v[0])}</span>` : ""}` : searchMock(id)}</span></span>`; };
+const winObj = id => { const r = RES[id]; return `<span class="win"><span class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-url">${esc(host(r.url) || "주소 없음")}</span>${isEn(r) ? `<span class="win-en">영어</span>` : ""}</span><span class="win-page"><span class="win-kind">${esc(r.kind)}</span><span class="win-title">${esc(r.title)}</span><span class="win-lines"><i></i><i></i><i></i></span></span></span>`; };
+const hotObj = id => { const [n, l, sub] = HOT[id]; return `<span class="hot-card"><span class="hn">${n}</span><span class="hl">${esc(l)}</span><span class="hs">${esc(sub)}</span></span>`; };
+const bizObj = id => { const r = RES[id]; return `<span class="biz"><span class="zk">${esc(r.kind)}</span><span class="zn">${esc(r.title)}</span><span class="zs">${esc(r.by)}</span>${r.url ? `<span class="zw">${esc(host(r.url))}</span>` : ""}</span>`; };
+const appObj = id => { const r = RES[id]; return /앱/.test(r.kind)
+  ? `<span class="phone"><span class="app-on"><span class="ic">${BOOK_SVG}</span><span class="al">${esc(r.title.replace(/\s*\(.*?\)\s*/g, ""))}</span></span><span class="apps"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>`
+  : `<span class="booklet"><i></i><i></i><span class="bc"><span class="bck">${esc(r.kind)}</span><span class="bcn">${esc(r.title)}</span><span class="bcs">${esc(byFirst(id))}</span></span></span>`; };
+function thumbHTML(id) {
+  const r = RES[id], yt = ytOf(id), v = VID[id], k = kindOf(r.kind);
+  if (yt) return `<span class="thumb">${thumbImg(id)}<span class="play">${PLAY}</span>${v ? `<span class="len">${len(v[0])}</span>` : ""}</span>`;
+  if (k === "video") return `<span class="thumb">${searchMock(id)}</span>`;
+  if (k === "book") return `<span class="thumb shot">${cover(id)}</span>`;
+  if (k === "web") return `<span class="thumb obj">${winObj(id)}</span>`;
+  if (k === "org") return `<span class="thumb obj">${HOT[id] ? hotObj(id) : bizObj(id)}</span>`;
+  return `<span class="thumb shot">${appObj(id)}</span>`;
+}
+function card(id) {
+  const r = RES[id], m = M(id), v = VID[id];
+  return `<button class="card" type="button" data-res="${id}">${thumbHTML(id)}<span class="cbody">
+    <span class="cmeta">${FLAG(1)}<span class="no">${NO(id)}</span><span>${esc(r.kind)}</span>${v ? `<span>${lenKo(v[0])}</span>` : ""}</span>
+    <span class="cq">${esc(Q(id))}</span><span class="ctitle">${esc(r.title)}</span><span class="cby">${esc(r.by)}</span>
+    <span class="cnote">${esc(T(id))}</span>
+    <span class="caud"><b>누구에게</b>${esc(m.f || "-")}</span></span></button>`;
+}
+const H = ["88%", "84%", "92%", "86%", "90%"];
+const qLine = id => `<span class="bq">${esc(Q(id))}</span>`;
+const shelfItem = (id, i) => `<button class="bitem" type="button" data-res="${id}"><span class="stand">${cover(id, H[i % H.length])}</span>${qLine(id)}<span class="bti">${esc(RES[id].title)} · ${esc(byFirst(id))}</span></button>`;
+const reelItem = id => { const v = VID[id]; return `<button class="oitem" type="button" data-res="${id}">${frameObj(id)}${qLine(id)}<span class="bti">${esc(RES[id].title)} · ${v ? lenKo(v[0]) : "유튜브 검색"}</span></button>`; };
+const webItem = id => `<button class="oitem" type="button" data-res="${id}">${winObj(id)}${qLine(id)}<span class="bti">${esc(byFirst(id))}</span></button>`;
+const hotItem = id => `<article class="citem">${hotObj(id)}<span class="hot-act"><a href="tel:${HOT[id][0]}">${HOT[id][0]} 전화 걸기</a><button type="button" data-res="${id}">자세히</button></span>${qLine(id)}</article>`;
+const bizItem = id => `<button class="oitem" type="button" data-res="${id}">${bizObj(id)}${qLine(id)}</button>`;
+const deskItem = id => `<button class="oitem" type="button" data-res="${id}"><span class="stand2">${appObj(id)}</span>${qLine(id)}<span class="bti">${esc(RES[id].title)} · ${esc(byFirst(id))}</span></button>`;
+/* 영상 시리즈: 바이블프로젝트 한국어 사이트의 목록 이름을 그대로 따릅니다. 새 영상은 ids에 넣으면 됩니다 */
+const SERIES = [
+  { id: "ot", maker: "바이블프로젝트", name: "구약 각 권 개요", q: "공과 본문이 구약일 때, 그 책 전체가 무슨 이야기인지부터 잡아 볼까요?", ids: ["bp-gen", "bp-joshua"] },
+  { id: "nt", maker: "바이블프로젝트", name: "신약 각 권 개요", q: "요한복음과 요한계시록, 한 권을 그림 영상 한 편으로 훑어보면 어떨까요?", ids: ["bp-john", "bp-rev1", "bp-rev2"], note: "요한계시록은 1~11장, 12~22장 순서대로 보세요." },
+  { id: "theme", maker: "바이블프로젝트", name: "성경의 주제들", q: "하나님의 형상, 정의, 성령… 성경 전체를 꿰는 큰 줄기를 따라가 볼까요?", ids: ["bp-image", "bp-justice", "bp-spirit"] },
+  { id: "search", maker: "유튜브 검색으로 연결", name: "더 찾아보기", q: "한 편으로는 아쉬울 때, 과학과 신앙·성서 강의를 더 찾아볼까요?", ids: ["yt-gwasin", "yt-kim"] }
+];
+const seriesOf = id => SERIES.find(x => x.ids.includes(id));
+/* 같은 곳·같은 저자·같은 시리즈 (자세히 창에서 이어 보기) */
+const FAMILY = [
+  { name: "바이블프로젝트", label: "바이블프로젝트의 다른 자료", ids: ["bp-home", "bp-canaan", ...SERIES.filter(x => x.maker === "바이블프로젝트").flatMap(x => x.ids)] },
+  { name: "C. S. 루이스", label: "C. S. 루이스의 다른 책", ids: ["book-lewis-grief", "book-lewis-pain", "book-lewis-mere", "book-lewis-dock"] },
+  { name: "팀 켈러", label: "팀 켈러의 다른 책", ids: ["book-keller", "book-keller2"] },
+  { name: "스펙트럼 시리즈", label: "스펙트럼 시리즈의 다른 책", ids: ["book-spectrum", "book-theodicy", "book-women"] }
+];
+const familyOf = id => FAMILY.find(x => x.ids.includes(id));
+/* 책장 칸: 저자·시리즈별로 꽂고, 나머지는 '한 권씩 고른 책' 칸에 */
+const SHELVES = [
+  { name: "C. S. 루이스", sub: "성공회 평신도 작가", unit: "권", ids: FAMILY[1].ids },
+  { name: "스펙트럼 시리즈", sub: "새물결플러스 · 입장이 다른 학자들이 서로 답하는 책", unit: "권", ids: FAMILY[3].ids },
+  { name: "팀 켈러", sub: "장로교 목사", unit: "권", ids: FAMILY[2].ids },
+  { name: "한 권씩 고른 책", sub: "주제마다 한 권씩", unit: "권", ids: null }
+];
+/* 웹·글 묶음: 쓰는 방법에 따라 */
+const WEBGROUPS = [
+  { name: "바로 읽는 기사·글", sub: "기사와 연재 글", unit: "개", ids: ["art-disclose", "art-bridge", "art-jesa", "web-pressian-dialog"] },
+  { name: "받아 보는 뉴스레터", sub: "구독하면 메일로 받아 볼 수 있어요", unit: "개", ids: ["news-sangsin", "news-teum"] },
+  { name: "찾아보는 사이트", sub: "필요할 때 들어가서 찾는 곳", unit: "곳", ids: ["bp-home", "web-bskorea", "web-kmooc", "web-riss", "web-tgck", "media-hd"] },
+  { name: "영어 자료", sub: "번역 기능을 켜고 보세요", unit: "개", ids: ["bp-canaan", "fuller-doubt", "web-veritas", "web-bodyssey", "web-thetorah"] },
+  { name: "그 밖의 곳", sub: "", unit: "개", ids: null }
+];
+function grouped(list, ids, inner) {
+  const taken = new Set(list.flatMap(x => x.ids || []));
+  return list.map(x => {
+    const a = x.ids ? x.ids.filter(id => ids.includes(id)) : ids.filter(id => !taken.has(id));
+    return a.length ? `<section><p class="glabel"><b>${esc(x.name)}</b><span>${x.sub ? esc(x.sub) + " · " : ""}${a.length}${x.unit}</span></p>${inner(a)}</section>` : "";
+  }).join("");
+}
+const minutes = ids => Math.round(ids.reduce((a, id) => a + (VID[id] ? VID[id][0] : 0), 0) / 60);
+function seriesBox(x, ids, open) {
+  const n = ids.filter(ytOf).length, first = ids[0];
+  const meta = n ? `영상 ${ids.length}편 · 모두 합쳐 약 ${minutes(ids)}분` : `검색 ${ids.length}개 · 다른 영상도 섞여 나와요`;
+  const unit = n ? "편" : "개";
+  return `<details class="ser"${open ? " open" : ""}><summary>
+    <span class="stack"><span class="sc">${ytOf(first) ? thumbImg(first) : searchMock(first)}</span><span class="cnt">${ids.length}${unit}</span></span>
+    <span><span class="ser-k">${esc(x.maker)}</span><span class="ser-n">${esc(x.name)}</span><span class="ser-m">${meta}</span><span class="ser-q">${esc(x.q)}</span></span>
+    <span class="ser-tog"><span class="when-closed">${ids.length}${unit} 펼쳐 보기 ▾</span><span class="when-open">접기 ▴</span></span>
+  </summary><div class="ser-body">${x.note ? `<p class="ser-note">${esc(x.note)}</p>` : ""}<div class="reel">${ids.map(reelItem).join("")}</div></div></details>`;
+}
+const KINDS = [["all", "전체"], ["video", "영상관"], ["book", "책장"], ["web", "웹·글"], ["org", "연락처"], ["etc", "앱·큐티지"]];
+const VIEW = { video: "series", book: "shelf", web: "webs", org: "contacts", etc: "desk" };
+const SAY = {
+  video: ids => { const n = ids.filter(ytOf).length, m = ids.length - n, k = SERIES.filter(x => x.ids.some(id => ytOf(id) && ids.includes(id))).length; return `영상 ${n}편을 시리즈 ${k}개로 묶었어요${m ? `. 유튜브 검색 ${m}개는 따로 뒀어요` : ""}. 시리즈를 누르면 펼쳐져요.`; },
+  book: ids => `책 ${ids.length}권을 저자와 시리즈별로 칸을 나눠 꽂았어요. 마음에 걸리는 질문부터 골라 보세요.`,
+  web: ids => `사이트와 글 ${ids.length}개를 쓰는 방법에 따라 나눴어요. 창 위 주소로 어디로 가는지 미리 보여 드려요.`,
+  org: ids => `급할 때 거는 번호와 도움받을 곳 ${ids.length}곳이에요. 휴대폰에서는 번호를 누르면 바로 전화가 걸려요.`,
+  etc: ids => `휴대폰으로 보는 앱과 종이로 보는 큐티지예요.`
+};
+const tags = [...new Set(IDS.flatMap(id => RES[id].tags || []))];
+const F = { q: "", kind: "all", tag: "", all: false };
+const kc = k => k === "all" ? IDS.length : IDS.filter(id => kindOf(RES[id].kind) === k).length;
+$("kinds").innerHTML = KINDS.filter(([k]) => kc(k)).map(([k, l]) => `<button type="button" data-kind="${k}" aria-pressed="${k === "all"}">${l}<small>${kc(k)}</small></button>`).join("");
+$("tag").innerHTML = `<option value="">모든 주제</option>` + tags.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+/* 처음 보이는 순서: 영상·책·웹·기관·앱을 번갈아 (이번 주 추천은 영상 맨 뒤로) */
+const MIX = (() => {
+  const by = {}; IDS.forEach(id => (by[kindOf(RES[id].kind)] ||= []).push(id));
+  if (by.video) by.video = [...by.video.filter(x => x !== PICK), ...by.video.filter(x => x === PICK)];
+  const out = []; for (let i = 0, more = true; more; i++) { more = false; for (const k of ["video", "book", "web", "org", "etc"]) { const a = by[k] || []; if (i < a.length) { out.push(a[i]); more = true; } } }
+  return out;
+})();
+function renderGrid() {
+  const q = F.q.trim().toLowerCase();
+  const ids = (F.kind === "all" && !F.tag && !q ? MIX : IDS).filter(id => {
+    const r = RES[id], m = M(id);
+    if (F.kind !== "all" && kindOf(r.kind) !== F.kind) return false;
+    if (F.tag && !(r.tags || []).includes(F.tag)) return false;
+    return !q || [r.title, r.by, r.note, r.kind, m.v, m.f, Q(id), T(id), ...(r.tags || [])].join(" ").toLowerCase().includes(q);
+  });
+  const view = VIEW[F.kind] || "", g = $("grid");
+  const lim = matchMedia("(min-width: 1040px)").matches ? 9 : 6;
+  const cut = !view && !F.all && !q && F.kind === "all" && !F.tag && ids.length > lim;
+  $("count").textContent = view && ids.length ? SAY[F.kind](ids) : `${IDS.length}개 중 ${ids.length}개${cut ? ` · 먼저 ${lim}개만 보여 드려요` : ""}`;
+  g.className = view === "shelf" || view === "webs" ? "groups" : (view || "grid");
+  if (!ids.length) g.innerHTML = `<p class="empty-msg">맞는 자료가 없어요. 다른 말로 찾아볼까요?</p>`;
+  else if (view === "series") {
+    const found = SERIES.map(x => [x, x.ids.filter(id => ids.includes(id))]).filter(([, a]) => a.length);
+    const rest = ids.filter(id => !seriesOf(id));
+    g.innerHTML = found.map(([x, a], i) => seriesBox(x, a, i === 0 || !!q || !!F.tag)).join("") + (rest.length ? `<div class="reel">${rest.map(reelItem).join("")}</div>` : "");
+  }
+  else if (view === "shelf") g.innerHTML = grouped(SHELVES, ids, a => `<div class="shelf">${a.map(shelfItem).join("")}</div>`);
+  else if (view === "webs") g.innerHTML = grouped(WEBGROUPS, ids, a => `<div class="webs">${a.map(webItem).join("")}</div>`);
+  else if (view === "contacts") {
+    const h = ids.filter(id => HOT[id]), o = ids.filter(id => !HOT[id]);
+    g.innerHTML = (h.length ? `<div><p class="grp-t">급할 때 바로 거는 번호</p><div class="hots">${h.map(hotItem).join("")}</div></div>` : "") + (o.length ? `<div><p class="grp-t">도움받을 곳</p><div class="bizs">${o.map(bizItem).join("")}</div></div>` : "");
+  }
+  else if (view === "desk") g.innerHTML = ids.map(deskItem).join("");
+  else g.innerHTML = (cut ? ids.slice(0, lim) : ids).map(card).join("");
+  $("moreBox").innerHTML = cut ? `<button class="btn line" type="button" id="moreBtn">${ids.length}개 모두 보기</button>` : "";
+  if (cut) $("moreBtn").onclick = () => { F.all = true; renderGrid(); };
+}
+$("q").addEventListener("input", e => { F.q = e.target.value; renderGrid(); });
+$("tag").addEventListener("change", e => { F.tag = e.target.value; renderGrid(); });
+function setKind(k) { F.kind = k; $("kinds").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.kind === k)); renderGrid(); }
+$("kinds").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setKind(b.dataset.kind); });
+renderGrid();
+
+/* 열리는 창 */
+const groupOf = id => { if (kindOf(RES[id].kind) === "org") return "help"; const a = agesOf(id); return a.has("kid") || a.has("teen") ? "with" : "first"; };
+const GROUPS = [["with", "아이와 함께 볼 자료"], ["first", "선생님이 먼저 볼 자료"], ["help", "도움 받을 곳"]];
+const row = id => `<button class="row" type="button" data-res="${id}"><span class="no">${NO(id)}</span><span><b>${esc(RES[id].title)}</b><small>${esc(Q(id))}</small></span><span class="go" aria-hidden="true">→</span></button>`;
+let lastSit = null;
+/* 노트(index.html) 안의 기능으로 가는 주소 */
+const toolUrl = g => g.startsWith("scene:") ? `index.html?scene=${encodeURIComponent(g.slice(6))}`
+  : ["prep", "state", "translate", "heart", "course", "pickScene", "pickChat"].includes(g) ? `index.html?view=${g}` : "index.html";
+function openSheet(kind, html) {
+  $("shKind").textContent = kind; $("shBody").innerHTML = html;
+  const d = $("sheet"); if (!d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); }
+  d.scrollTop = 0;
+}
+function sitText(s) {
+  const out = [`[${s.name}]`];
+  (s.protect || []).forEach(k => out.push("", "보호가 먼저예요: " + RK(k)));
+  out.push("", "이렇게 써 보세요", ...s.advice.map(a => `- ${a}`), "", `오늘 해 볼 일 하나: ${s.first}`, "", "맞는 자료");
+  s.res.forEach(id => { const r = RES[id]; if (r) out.push(`- ${r.title} · ${r.kind}${r.url ? `\n  ${r.url}` : ""}`); });
+  out.push("", "그림과 질문 노트 '자료 길잡이'에서 정리했어요.");
+  return out.join("\n");
+}
+function openSit(id) {
+  const s = SITS.find(x => x.id === id); if (!s) return; lastSit = id;
+  const order = s.protect ? ["help", "with", "first"] : ["with", "first", "help"];
+  openSheet("상황별 안내", `<h3 id="shT">${esc(s.name)}</h3><p class="who">이런 분께 · ${esc(s.who)}</p>
+    ${(s.protect || []).map(k => `<div class="protect"><b>보호가 먼저예요</b>${esc(RK(k))}</div>`).join("")}
+    <div class="shs"><h4>오늘 해 볼 일 하나</h4><p class="first">${esc(s.first)}</p></div>
+    <div class="shs"><h4>이렇게 써 보세요</h4><ul>${s.advice.map(a => `<li>${esc(a)}</li>`).join("")}</ul></div>
+    <div class="shs"><h4>맞는 자료 ${s.res.length}개</h4>${order.map(g => { const ids = s.res.filter(x => RES[x] && groupOf(x) === g); return ids.length ? `<div class="grp"><p>${GROUPS.find(x => x[0] === g)[1]}</p><div class="rows">${ids.map(row).join("")}</div></div>` : ""; }).join("")}</div>
+    ${s.links && s.links.length ? `<div class="shs"><h4>함께 쓰면 좋은 기능</h4><div class="chips">${s.links.map(([g, label]) => `<a href="${esc(toolUrl(g))}">${esc(label)}</a>`).join("")}</div></div>` : ""}
+    <div class="sh-btns"><button class="btn line" type="button" id="shCopy">교사 단톡방에 보낼 글 복사</button></div><p class="who" id="shMsg" aria-live="polite"></p>
+    ${s.protect ? "" : `<p class="fair">${esc(FAIR)}</p>`}`);
+  $("shCopy").onclick = () => {
+    const ok = () => { $("shMsg").textContent = "복사했어요. 단톡방에 붙여 넣어 보내 주세요."; };
+    try { navigator.clipboard.writeText(sitText(s)).then(ok, () => { $("shMsg").textContent = "자동 복사가 안 됐어요. 잠깐 뒤에 다시 눌러 주세요."; }); }
+    catch (e) { $("shMsg").textContent = "이 브라우저에서는 자동 복사가 안 돼요."; }
+  };
+}
+function openRes(id, fromSit) {
+  const r = RES[id]; if (!r) return; const m = M(id), g = G(id), yt = ytOf(id), v = VID[id], sits = sitsOf(id);
+  const lang = (g && g.lang) || (isEn(r) ? "영어 · 번역해서 보기" : "한국어");
+  const cost = (g && g.need) || (v ? "무료" : "");
+  const form = v ? `${r.kind} · ${lenKo(v[0])}` : ((g && g.form) || r.kind);
+  const back = fromSit && lastSit ? SITS.find(x => x.id === lastSit) : null;
+  const isBook = kindOf(r.kind) === "book";
+  const find = !r.url && isBook ? `https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=Book&SearchWord=${encodeURIComponent(r.title.replace(/\s*\(.*?\)\s*/g, " ").trim())}` : "";
+  openSheet("자료 자세히", `${back ? `<button class="back" type="button" data-sit="${back.id}">← ${esc(back.name)}</button>` : ""}
+    <p class="kick">${NO(id)} · ${esc(r.kind)}</p><p class="rq">${esc(Q(id))}</p><h3 id="shT">${esc(r.title)}</h3><p class="who">${esc(r.by)}</p>
+    ${yt ? `<div class="dplayer"><button class="facade" type="button" data-dplay="${id}" aria-label="${esc(r.title)} 재생">${thumbImg(id)}<span class="play">${PLAY}</span></button></div>` : ""}
+    <div class="shs"><h4>이런 자료예요</h4><p style="margin:0">${esc(T(id))}</p></div>
+    ${(() => { const x = seriesOf(id); if (!x || !ytOf(id)) return ""; const others = x.ids.filter(o => o !== id); return others.length ? `<div class="shs"><h4>${esc(x.maker)} · ${esc(x.name)} · ${x.ids.length}편 중 ${x.ids.indexOf(id) + 1}번째</h4><div class="rows">${others.map(row).join("")}</div></div>` : ""; })()}
+    ${(() => { const f = familyOf(id); if (!f) return ""; const bp = f.name === "바이블프로젝트";
+      const others = f.ids.filter(o => o !== id && !(bp && ytOf(o)));
+      const go = bp ? `<button class="golink" type="button" data-go="video">바이블프로젝트 영상 ${f.ids.filter(ytOf).length}편, 시리즈로 보기 →</button>` : "";
+      return others.length || go ? `<div class="shs"><h4>${esc(f.label)}</h4>${others.length ? `<div class="rows">${others.map(row).join("")}</div>` : ""}${go}</div>` : ""; })()}
+    <div class="shs"><dl class="info">
+      <div><dt>누구에게</dt><dd>${esc(m.f || "-")}</dd></div>
+      <div><dt>어떤 입장</dt><dd>${esc(m.v || "-")}</dd></div>
+      <div><dt>조심할 점</dt><dd>${esc(m.c || "따로 적어 둔 건 없어요.")}</dd></div>
+      <div><dt>종류</dt><dd>${esc(form)}</dd></div>
+      <div><dt>언어</dt><dd>${esc(lang)}</dd></div>
+      ${cost ? `<div><dt>비용</dt><dd>${esc(cost)}</dd></div>` : ""}
+      <div><dt>확인</dt><dd>${FLAG()}<span class="sub">내용 검토(2단계)는 아직 준비 중이에요.</span></dd></div>
+    </dl></div>
+    ${g && g.say ? `<div class="shs"><h4>건넬 때 이렇게 말해 보세요</h4><p class="say">“${esc(g.say)}”</p></div>` : ""}
+    ${g && g.steps ? `<div class="shs"><h4>처음 쓰는 법</h4><ol>${g.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>` : ""}
+    ${g && g.tricky ? `<div class="shs"><h4>헷갈리기 쉬운 점</h4><ul>${g.tricky.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+    ${sits.length ? `<div class="shs"><h4>이 자료가 나오는 상황</h4><div class="chips">${sits.map(s => `<button type="button" data-sit="${s.id}">${esc(s.name)}</button>`).join("")}</div></div>` : ""}
+    ${HOT[id] ? `<div class="sh-btns"><a class="btn" href="tel:${HOT[id][0]}">${HOT[id][0]} 전화 걸기</a>${r.url ? `<a class="btn line" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">안내 페이지 ↗</a>` : ""}</div>`
+      : r.url ? `<div class="sh-btns"><a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${kindOf(r.kind) === "video" && !yt ? "유튜브에서 찾아보기 ↗" : "자료 열기 ↗"}</a></div>`
+      : find ? `<div class="sh-btns"><a class="btn" href="${esc(find)}" target="_blank" rel="noopener noreferrer">알라딘에서 찾아보기 ↗</a></div>` : ""}`);
+}
+$("shX").onclick = () => $("sheet").close();
+/* 다른 화면에서 이어 들어올 때 (예: library.html?sit=care) */
+try {
+  const sp = new URLSearchParams(location.search);
+  const sit = sp.get("sit"), tag = sp.get("tag"), kind = sp.get("kind"), res = sp.get("res");
+  if (tag && tags.includes(tag)) { F.tag = tag; $("tag").value = tag; }
+  if (kind && KINDS.some(([k]) => k === kind)) setKind(kind); else if (tag) renderGrid();
+  if (tag || kind) $("all").scrollIntoView();
+  if (sit && SITS.some(x => x.id === sit)) { $("sit").scrollIntoView(); openSit(sit); }
+  else if (res && RES[res]) openRes(res);
+} catch (e) {}
+$("sheet").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+$("sheet").addEventListener("close", () => { $("shBody").innerHTML = ""; });
+
+/* 누르기. 내 컴퓨터에서 파일로 열면 유튜브가 안에서 재생되지 않아서, 그때만 유튜브를 새 창으로 엽니다 */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-play],[data-dplay],[data-sit],[data-res],[data-go]"); if (!t) return;
+  if (t.dataset.go) { $("sheet").close(); setKind(t.dataset.go); $("all").scrollIntoView(); return; }
+  const pv = t.dataset.play || t.dataset.dplay;
+  if (pv && LOCAL) { window.open(`https://www.youtube.com/watch?v=${ytOf(pv)}`, "_blank", "noopener"); return; }
+  if (t.dataset.play) { showPick(true); $("pmedia").scrollIntoView({ block: "center" }); }
+  else if (t.dataset.dplay) t.parentElement.innerHTML = embed(ytOf(t.dataset.dplay));
+  else if (t.dataset.sit) openSit(t.dataset.sit);
+  else if (t.dataset.res) openRes(t.dataset.res, !!t.closest("dialog"));
+});
+}
+</script>
+</body>
+</html>
