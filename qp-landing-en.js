@@ -178,9 +178,9 @@
     "믿음을 정직하게 말하기": "Speaking honestly about your faith",
     "다음 대화의 문 열기": "Opening the door to the next conversation",
     "머뭇거리며 조심스럽게 말을 꺼내요.": "Hesitates, then speaks up carefully.",
-    "눈을 반짝이며 물어요.": "Asks with eyes bright with curiosity.",
-    "팔짱을 끼고 따지듯 물어요.": "Folds their arms and asks as if to challenge you.",
-    "고개를 숙이고 작은 목소리로 말해요.": "Looks down and speaks in a small voice.",
+    "정말 궁금하다는 듯 진지하게 물어요.": "Asks earnestly, really wanting to know.",
+    "따지듯 또박또박 물어요.": "Asks pointedly, as if to challenge you.",
+    "아픈 마음이 묻어나는 목소리로 말해요.": "Speaks with the hurt showing in their voice.",
     "3초 안에 말이 안 나오는 건 이상한 일이 아니에요.": "It's not strange if nothing comes out in three seconds.",
     "말이 막혔다고 부족한 선생님이 아니에요.": "Getting stuck doesn't make you a lesser teacher.",
     "막상 그 순간이 오면 많은 분이 말이 막혀요.": "When the moment actually comes, many people get stuck.",
@@ -227,7 +227,16 @@
     "돌아보기를 멈췄어요.": "Review stopped.",
     "좋은 대화였어요. 아이 앞에서도 이렇게 해 보세요.": "That was a good conversation. Try it this way with a child, too.",
     "자세히 보기": "See details",
-    "이 돌아보기는 AI가 쓴 것이라 틀릴 수 있어요. 참고로만 보세요.": "This review was written by AI and may be wrong. Use it only as a reference."
+    "이 돌아보기는 AI가 쓴 것이라 틀릴 수 있어요. 참고로만 보세요.": "This review was written by AI and may be wrong. Use it only as a reference.",
+    /* '다시 3초' 귀띔(2026-12-06) */
+    "귀띔": "A quick tip",
+    "이번엔 이것 하나만": "This time, just this one thing",
+    "오늘의 마음에 맞춰 한 걸음 더": "One step further, tuned to today's feelings",
+    "막히면 이 한 문장": "If you get stuck, this one sentence",
+    "첫마디 예시 보기": "Show example opening words",
+    "그대로 외우지 않아도 돼요. 선생님 말로 바꿔 보세요.": "No need to memorize it. Put it in your own words.",
+    "다 답하지 못해도 괜찮아요. 이 문장이 먼저 나오면 충분해요.": "It's okay if you can't answer everything. If this sentence comes out first, that's enough.",
+    "이번엔 말이 나왔어요. 그게 첫걸음이에요.": "This time, the words came out. That's the first step."
   });
 
   /* 이름·숫자·날짜가 들어가는 글: 기존 규칙보다 먼저 봐요(unshift).
@@ -251,9 +260,12 @@
     [new RegExp("^함께 볼 (" + KINDS + ")$"), function (m, k) { return T(k) + " to explore together"; }],
     [/^주로 이런 사람: (.+)$/, function (m, x) { return "Usually fits: " + T(x); }],
     [R("{N}[은는] 머뭇거리며 조심스럽게 말을 꺼내요\\."), function (m, n) { return cap(nm(n)) + " hesitates, then speaks up carefully."; }],
-    [R("{N}[은는] 눈을 반짝이며 물어요\\."), function (m, n) { return cap(nm(n)) + " asks, eyes bright with curiosity."; }],
-    [R("{N}[은는] 팔짱을 끼고 따지듯 물어요\\."), function (m, n) { return cap(nm(n)) + " folds their arms and asks as if to challenge you."; }],
-    [R("{N}[은는] 고개를 숙이고 작은 목소리로 말해요\\."), function (m, n) { return cap(nm(n)) + " looks down and speaks in a small voice."; }],
+    [R("{N}[은는] 정말 궁금하다는 듯 진지하게 물어요\\."), function (m, n) { return cap(nm(n)) + " asks earnestly, really wanting to know."; }],
+    [R("{N}[은는] 따지듯 또박또박 물어요\\."), function (m, n) { return cap(nm(n)) + " asks pointedly, as if to challenge you."; }],
+    [R("{N}[은는] 아픈 마음이 묻어나는 목소리로 말해요\\."), function (m, n) { return cap(nm(n)) + " speaks with the hurt showing in their voice."; }],
+    [/^귀띔한 ‘(.+)’, 이번엔 들어갔어요\.$/, function (m, x) { return "The tip worked: '" + T(x) + "' made it in this time."; }],
+    /* '<b>반기기</b> · 첫마디에 …'처럼 굵은 이름 뒤에 오는 글(다음엔 이것 하나만, 귀띔): 앞의 '· '를 두고 나머지를 바꿔요 */
+    [/^· (.+)$/, function (m, x) { return "· " + T(x); }],
     [R("{N}에게 말하기"), function (m, n) { return "Say it to " + nm(n); }],
     [R("보낸 말은 {N}의 대답을 만들려고 AI\\(Claude\\)에게 가고, 이 사이트에는 저장하지 않아요\\."), function (m, n) { return "What you send goes to an AI (Claude) to write " + nm(n) + "'s reply; this site doesn't save it."; }],
     [R("오늘 {N}의 마음"), function (m, n) { return cap(nm(n)) + "'s state of mind today"; }],
