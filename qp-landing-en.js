@@ -236,7 +236,9 @@
     "첫마디 예시 보기": "Show example opening words",
     "그대로 외우지 않아도 돼요. 선생님 말로 바꿔 보세요.": "No need to memorize it. Put it in your own words.",
     "다 답하지 못해도 괜찮아요. 이 문장이 먼저 나오면 충분해요.": "It's okay if you can't answer everything. If this sentence comes out first, that's enough.",
-    "이번엔 말이 나왔어요. 그게 첫걸음이에요.": "This time, the words came out. That's the first step."
+    "이번엔 말이 나왔어요. 그게 첫걸음이에요.": "This time, the words came out. That's the first step.",
+    "준비되셨나요?": "Ready?",
+    "준비됐어요": "I'm ready"
   });
 
   /* 이름·숫자·날짜가 들어가는 글: 기존 규칙보다 먼저 봐요(unshift).
@@ -264,6 +266,7 @@
     [R("{N}[은는] 따지듯 또박또박 물어요\\."), function (m, n) { return cap(nm(n)) + " asks pointedly, as if to challenge you."; }],
     [R("{N}[은는] 아픈 마음이 묻어나는 목소리로 말해요\\."), function (m, n) { return cap(nm(n)) + " speaks with the hurt showing in their voice."; }],
     [/^귀띔한 ‘(.+)’, 이번엔 들어갔어요\.$/, function (m, x) { return "The tip worked: '" + T(x) + "' made it in this time."; }],
+    [R("누르면 {N}(?:이가|가) 다시 물어요\\. 말이 끝나면 3초를 셀게요\\."), function (m, n) { return "Press it and " + nm(n) + " will ask again. When they're done, I'll count to three."; }],
     /* '<b>반기기</b> · 첫마디에 …'처럼 굵은 이름 뒤에 오는 글(다음엔 이것 하나만, 귀띔): 앞의 '· '를 두고 나머지를 바꿔요 */
     [/^· (.+)$/, function (m, x) { return "· " + T(x); }],
     [R("{N}에게 말하기"), function (m, n) { return "Say it to " + nm(n); }],
