@@ -196,10 +196,10 @@
 위키미디어 공용은 자유 라이선스(퍼블릭 도메인, CC0, CC BY, CC BY-SA) 사진만 받습니다. CC BY·CC BY-SA는 찍은 사람, 라이선스, 원본 링크를 밝히면 쓸 수 있고, 사진을 고쳐 새 사진을 만들 때만 같은 라이선스로 내놓아야 합니다.
 - christingle-4.jpg — 마시멜로를 꽂은 크리스팅글 — vincent Angler, CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Christingle_reinvented._(8304327645).jpg
 - christingle-3.jpg — 성탄 전야 예배를 위해 상자에 담아 둔 크리스팅글 — Andrew Fogg, CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Christingles_(3182614809).jpg
-- vasilopita-1.jpg — 초콜릿 바실로피타 — Γιώτα Βαρβ, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Παραδοσιακή_βασιλόπιτα.jpg
-- vasilopita-2.jpg — 위키백과 학교의 바실로피타 — Ανώνυμος Βικιπαιδιστής, CC BY-SA 3.0 GR — https://commons.wikimedia.org/wiki/File:Wikipedia_School_vasilopita.jpg
-- vasilopita-3.jpg — 빵에 넣는 동전 — Μυρμηγκάκι, 퍼블릭 도메인 — https://commons.wikimedia.org/wiki/File:Flouri_Vasilopita.JPG
-- vasilopita-4.jpg — 아몬드 바실로피타 — Alexander Baxevanis, CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Vasilopita.jpg (Flickr 원본 https://www.flickr.com/photos/futureshape/6608345117/)
+- vasilopita-1.jpg — 초콜릿 바실로피타 — Γιώτα Βαρβ, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Παραδοσιακή_βασιλόπιτα.jpg (12월 6일부터 화면 정면 슬라이드에서 내리고 '실제 사진 보기'에만 보임)
+- vasilopita-2.jpg — 위키백과 학교의 바실로피타 — Ανώνυμος Βικιπαιδιστής, CC BY-SA 3.0 GR — https://commons.wikimedia.org/wiki/File:Wikipedia_School_vasilopita.jpg (12월 6일부터 화면 정면 슬라이드에서 내리고 '실제 사진 보기'에만 보임)
+- vasilopita-3.jpg — 빵에 넣는 동전 — Μυρμηγκάκι, 퍼블릭 도메인 — https://commons.wikimedia.org/wiki/File:Flouri_Vasilopita.JPG (12월 6일부터 화면 정면 슬라이드에서 내리고 '실제 사진 보기'에만 보임)
+- vasilopita-4.jpg — 아몬드 바실로피타 — Alexander Baxevanis, CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Vasilopita.jpg (Flickr 원본 https://www.flickr.com/photos/futureshape/6608345117/) (12월 6일부터 화면 정면 슬라이드에서 내리고 '실제 사진 보기'에만 보임)
 - lucia-1.jpg — 스웨덴 교회의 루치아 축제 — Claudia Gründer, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Lucia-13.12.06.jpg
 - lucia-2.jpg — 루치아 행렬(2009 바른생활상 시상식) — Prolineserver, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Right_Livelihood_Award_2009-award_ceremony-31.jpg
 - lucia-3.jpg — 빈의 루치아 축제 — N_Creatures, CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Lucia_in_Vienna_2.jpg
@@ -496,6 +496,11 @@ Unsplash (무료로 쓸 수 있고 출처 표기 의무는 없음. 찍은 사람
 - sukkot-4.jpg — 교회 마당 초막 캠프: 별이 뜬 밤 줄 전구 아래 모닥불을 둘러싸고 담요를 덮은 가족들에게 할아버지가 이야기를 들려주는 장면
 - illum-4.jpg — 채색 머리글자: 창가 나무 책상에서 아이가 깃펜으로, 금빛·빨간 첫 글자를 그린 종이에 글을 쓰는 장면
 - honey-2.jpg — 꿀 찍은 첫 글자: 나무 접시에 담긴 꿀 과자와 꿀단지, 꿀 막대, 촛불
+- 아래 4장은 2026년 12월 1일 Google Flow로 만든 그림 가운데 12월 6일에 고름. 바실로피타 화면 정면의 실물 사진 네 장(vasilopita-1~4)을 대신하고, 실물 사진은 '실제 사진 보기'로 옮김. 2K(가로 2752px)로 받아 줄여 실음(큰 그림 가로 1600px, 목록용 -s.jpg는 640px). 크기를 맞추며 다시 저장해 파일 속 Google 콘텐츠 자격 증명(C2PA)은 빠짐
+- vasilopita-7.jpg — 바실로피타: 흰 식탁보 위에 놓인 두 가지 바실로피타(아몬드와 깨를 올린 땋은 빵, 하얀 가루를 뿌리고 아몬드를 둥글게 두른 케이크)
+- vasilopita-8.jpg — 바실로피타: 스탠드 불빛 아래 식탁 한가운데 바실로피타를 두고 둘러앉은 가족의 손(얼굴은 보이지 않음)
+- vasilopita-9.jpg — 바실로피타: 나무 도마 위 바실로피타에서 첫 조각을 잘라 접시로 옮기는 두 손, 앞쪽에 촛불
+- vasilopita-10.jpg — 바실로피타: 빵 조각 속에서 은박에 싼 동전을 들어 올리는 아이 손
 
 ## AI로 만든 그림 (Google Flow) · '다음 주에 다시 꺼내기' 시험판(next-week.html) 첫 화면
 실제 사람이나 장소를 찍은 사진이 아님. 페이지에서 장마다 'AI 그림'을 붙이고, 아래쪽 안내에 'Google Flow로 만든 AI 그림'이라고 밝힘.

@@ -269,7 +269,7 @@ const risksIn = t => { t = String(t || ""); return RISKS.filter(r => Array.isArr
 const RISK_NAME = { abuse: "학대가 의심될 때", self: "자해나 자살이 걱정될 때", cult: "이단·사이비가 의심될 때", mental: "현실과 다른 경험을 말할 때" };
 
 
-/* ---------- 질문의 네 갈래 (성교육 교사들의 질문 상자 구분을 신앙 질문에 맞게 빌려 옴) ---------- */
+/* ---------- 질문의 네 갈래 (성교육 교사들의 질문 상자 구분을 신앙 질문에 맞게 빌려 옴) + 털어놓는 말 (이 노트에서 덧붙임) ---------- */
 const TYPES = [
   { k: "know", t: "알고 싶어서 묻는 질문", d: "궁금한 것이 있어서 묻는 질문", ex: "공룡은 왜 성경에 안 나와요?",
     how: "아는 만큼 짧게 말하고, 모르는 건 \"알아보고 말해 줄게\"라고 해도 됩니다. 말하기 전에 \"너는 어떻게 생각해?\" 하고 먼저 물어 주세요.",
@@ -283,6 +283,13 @@ const TYPES = [
   { k: "test", t: "반응을 떠보는 질문", d: "선생님이 어떻게 반응하는지 보려는 질문", ex: "성경은 다 지어낸 얘기라던데요?",
     how: "놀라거나 화내지 않는 것이 첫 대답이에요. 이런 말도 받아 주는 어른이라는 걸 알면, 다음에는 진짜 궁금한 것을 꺼낼 수도 있어요.",
     line: "솔직하게 말해 줘서 고마웠어. 그런 얘기는 어디서 들었어?", lineP: "솔직하게 말해 주셔서 고마웠어요. 그런 이야기는 어디서 들으셨어요?" },
+  { k: "vent", t: "질문이 아니라 털어놓는 말", d: "\"가기 싫어요\", \"재미없어요\"처럼 마음이나 형편을 말한 경우", ex: "공부해야 돼서 교회 가기 싫어요.",
+    how: "설득보다 관계가 먼저예요. 형편부터 알아주고(\"요즘 공부 때문에 많이 바쁘구나\"), 오든 안 오든 선생님은 그대로라는 걸 알려 주세요. '재미없다'는 말은 교회가 돌아볼 이야기로 고맙게 들어요. 초대는 부담 없는 작은 것 하나만 건네요.",
+    watch: "기운이 없어 보이거나, 특정 사람을 피하거나, 갑자기 달라졌다면 조심스럽게 조금 더 물어봐요.",
+    watchKid: "연락은 보호자가 아는 자리에서 하고, 둘만 연락하거나 만나는 일은 피해요.",
+    full: true,
+    line: "지난주에 네가 한 이야기, 선생님이 계속 생각났어. {now} 교회에 오고 안 오고를 떠나서, 선생님은 네가 어떻게 지내는지 궁금했어.",
+    lineP: "지난주에 해 주신 이야기, 계속 생각났어요. {now} 교회에 나오고 안 나오고를 떠나서, 어떻게 지내시는지 궁금했어요." },
   { k: "unsure", t: "잘 모르겠어요", d: "어떤 마음으로 물었는지 아직 모르겠어요", ex: "",
     how: "괜찮아요. 다음 주에는 \"그때 어떤 마음으로 물어봤어?\" 하고 묻는 데서 시작하면 됩니다.",
     line: "그때 어떤 마음으로 물어봤는지 궁금했어.", lineP: "그때 어떤 마음으로 물어보셨는지 궁금했어요." }
@@ -328,7 +335,7 @@ const SCENE_KEYS = {
   cult: ["신천지", "요한계시록", "계시록", "성경 공부 모임", "비밀로", "복음방"],
   parent: ["교회 안 가겠", "억지로라도", "안 가겠대요"],
   fade: ["믿음이 사라", "안 믿어져", "믿음이 없어진"],
-  canaan: ["교회 안 가도", "교회는 안 나가", "유튜브 설교"]
+  canaan: ["교회 안 가도", "교회는 안 나가", "교회 가기 싫", "유튜브 설교"]
 };
 function matchScenes(text) {
   const t = String(text || "");
@@ -381,13 +388,26 @@ const keep = () => { if (S.d) { DB.draft = S.d; save(); } };
 /* ---------- 문장 만들기 ---------- */
 const isAdult = d => d.age === "청년·어른";
 const who = d => isAdult(d) ? "상대" : "아이";
+const isVent = d => !!d && d.type === "vent";
+const noun = d => isVent(d) ? "이야기" : "질문";
+const FIELDS = d => isVent(d)
+  ? { sure: "알아주고 싶은 형편", split: "교회가 돌아볼 점", unknown: "아직 모르는 것" }
+  : { sure: "확실하게 말할 수 있는 것", split: "교회마다 생각이 갈리는 것", unknown: "아직 모르는 것" };
+const BUSY = /바빠|바쁘|공부|시험|학원|숙제|과제|수행평가|알바|아르바이트|야근|출근|회사|직장|일이 많|일 때문/;
 function defaultSentence(d) {
   const adult = isAdult(d);
   if (d.grief) return adult ? "지난주에 해 주신 이야기, 계속 생각났어요. 요즘은 좀 어떠세요?" : "지난주에 네가 한 이야기, 선생님이 계속 생각났어. 요즘은 좀 어때?";
-  const T = TYPES.find(x => x.k === d.type) || TYPES[4];
+  const T = TYPES.find(x => x.k === d.type) || TYPES.find(x => x.k === "unsure");
+  if (T.full) {
+    const busy = BUSY.test(String(d.said || ""));
+    const now = adult ? (busy ? "요즘 많이 바쁘시죠?" : "요즘은 좀 어떠세요?") : (busy ? "요즘 많이 바쁘지?" : "요즘은 좀 어때?");
+    return (adult ? T.lineP : T.line).replace("{now}", now);
+  }
   return adult ? "지난주에 물어보신 거, 계속 생각해 봤어요. " + T.lineP : "지난주에 네가 물어본 거, 선생님이 계속 생각해 봤어. " + T.line;
 }
-const pastorLine = d => `목사님(전도사님), ${isAdult(d) ? "제가 만나는 분이" : "제 반 아이가"} "${short(d.said, 90)}" 하고 물었어요. 우리 교회는 이 부분을 어떻게 가르치는지, 어떻게 이야기해 주면 좋을지 여쭤봐도 될까요?`;
+const pastorLine = d => isVent(d)
+  ? `목사님(전도사님), ${isAdult(d) ? "제가 만나는 분이" : "제 반 아이가"} "${short(d.said, 90)}" 하고 말했어요. ${isAdult(d) ? "이분과" : "이 아이와"} 어떻게 이어 가면 좋을지 여쭤봐도 될까요?`
+  : `목사님(전도사님), ${isAdult(d) ? "제가 만나는 분이" : "제 반 아이가"} "${short(d.said, 90)}" 하고 물었어요. 우리 교회는 이 부분을 어떻게 가르치는지, 어떻게 이야기해 주면 좋을지 여쭤봐도 될까요?`;
 const shareText = it => ["[교사 모임 · 지난주 장면]", `${who(it)}${it.age && !isAdult(it) ? `(${it.age})` : ""}가 한 말: "${it.said}"`, it.mine ? `그때 제가 한 말: "${it.mine}"` : "", `다음 주에 꺼낼 말: "${it.sentence}"`].filter(Boolean).join("\n");
 
 /* ---------- 복사 · 알림 · 캘린더 ---------- */
@@ -420,8 +440,8 @@ function icsFor(it) {
   const e = s => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
   return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//note.christculture.net//next-week//KO", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
     "BEGIN:VEVENT", `UID:${it.id}-${day}@note.christculture.net`, `DTSTAMP:${stamp}`, `DTSTART:${day}T090000`, `DTEND:${day}T093000`,
-    `SUMMARY:${e("지난주 그 질문, 다시 꺼내기")}`, `DESCRIPTION:${e("꺼낼 말: " + (it.sentence || ""))}`,
-    "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${e("지난주 그 질문, 다시 꺼내기")}`, "TRIGGER:-PT30M", "END:VALARM",
+    `SUMMARY:${e(`지난주 그 ${noun(it)}, 다시 꺼내기`)}`, `DESCRIPTION:${e("꺼낼 말: " + (it.sentence || ""))}`,
+    "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${e(`지난주 그 ${noun(it)}, 다시 꺼내기`)}`, "TRIGGER:-PT30M", "END:VALARM",
     "END:VEVENT", "END:VCALENDAR"].map(fold).join("\r\n") + "\r\n";
 }
 function downloadIcs(it) {
@@ -444,7 +464,7 @@ function stepHead(n, title) {
   <h1>${title}</h1>`;
 }
 const kidBubble = (d, inner) => `<div class="bubble kid"><span class="who">${who(d)}가 한 말</span>${inner == null ? esc(d.said) : inner}</div>`;
-function sceneCard(s) {
+function sceneCard(s, canTake = true) {
   const core = CORES[s.id], pos = Array.isArray(s.positions) ? s.positions : [];
   const more = (core || pos.length) ? `<details><summary>더 보기 · 함께 붙드는 것과 여러 이해</summary><div class="stack stack-sm">
       ${core ? `<p class="small"><b>어느 입장이든 함께 붙드는 것</b><br>${esc(core)}</p>` : ""}
@@ -455,7 +475,7 @@ function sceneCard(s) {
     <h2>${esc(s.topic)} <span class="muted small">· ${esc(s.name)}, ${esc(s.grade)}</span></h2>
     ${s.key ? `<p><b>붙들 한 문장</b><br>"${esc(s.key)}"</p>` : ""}
     ${more}
-    <div class="btn-row">${s.key ? `<button class="btn ghost sm" type="button" data-act="takeKey" data-id="${esc(s.id)}">이 문장 넣기</button>` : ""}<a class="btn ghost sm" href="./?scene=${encodeURIComponent(s.id)}" target="_blank" rel="noopener">장면 연습하기</a></div>
+    <div class="btn-row">${s.key && canTake ? `<button class="btn ghost sm" type="button" data-act="takeKey" data-id="${esc(s.id)}">이 문장 넣기</button>` : ""}<a class="btn ghost sm" href="./?scene=${encodeURIComponent(s.id)}" target="_blank" rel="noopener">장면 연습하기</a></div>
   </section>`;
 }
 function wishCard(d) {
@@ -481,7 +501,7 @@ function mirrorHtml(d) {
     <p class="hint">고쳐서 다시 말해 보고 '다시 말해 봤어요'를 눌러 주세요. 거울은 글자로만 비교해서 틀릴 수 있어요.</p></section>`;
 }
 function summaryHtml(it) {
-  const rows = [[`${who(it)}가 한 말`, it.said], [["ready", "notyet", "absent"].includes(it.status) ? "다음 주일에 꺼낼 말" : "꺼낸 말", it.sentence], ["확실하게 말할 수 있는 것", it.sure], ["교회마다 생각이 갈리는 것", it.split], ["아직 모르는 것", it.unknown]].filter(r => String(r[1] || "").trim());
+  const rows = [[`${who(it)}가 한 말`, it.said], [["ready", "notyet", "absent"].includes(it.status) ? "다음 주일에 꺼낼 말" : "꺼낸 말", it.sentence], [FIELDS(it).sure, it.sure], [FIELDS(it).split, it.split], [FIELDS(it).unknown, it.unknown]].filter(r => String(r[1] || "").trim());
   return `${riskHtml(it.said)}<dl class="card sum">${rows.map(([k, v], i) => `<div><dt>${esc(k)}</dt><dd${i === 1 ? ' class="say"' : ""}>${esc(v).replace(/\n/g, "<br>")}</dd></div>`).join("")}</dl>`;
 }
 const lastNote = it => { const l = (it.log || []).filter(x => x.note && (x.result === "more" || x.result === "later")); return l.length ? l[l.length - 1] : null; };
@@ -493,7 +513,7 @@ function itemCard(it) {
     ? `<div class="notice"><p>이 준비를 지울까요? 지운 것은 되돌릴 수 없어요.</p><div class="btn-row"><button class="btn" type="button" data-act="delYes" data-id="${it.id}">지우기</button><button class="btn ghost" type="button" data-act="delNo">취소</button></div></div>`
     : `<div class="btn-row">${upcoming ? `<button class="btn" type="button" data-act="after" data-id="${it.id}">다녀와서 적기</button>` : ""}${it.status === "quiet" ? `<button class="btn" type="button" data-act="after" data-id="${it.id}">그 뒤로 어떻게 됐나요</button>` : ""}<button class="btn ghost" type="button" data-act="view" data-id="${it.id}">다시 보기</button></div><button class="link-btn small" type="button" data-act="del" data-id="${it.id}">지우기</button>`;
   return `<article class="card item">
-    <p class="small muted">${upcoming ? `${esc(kDate(it.sunday))} 주일에 꺼낼 질문` : "지난 질문"} <span class="tag ${st[1]}">${esc(st[0])}</span></p>
+    <p class="small muted">${upcoming ? `${esc(kDate(it.sunday))} 주일에 꺼낼 ${noun(it)}` : `지난 ${noun(it)}`} <span class="tag ${st[1]}">${esc(st[0])}</span></p>
     <p class="q">"${esc(short(it.said, 70))}"</p>
     ${note ? `<p class="moment">${esc(note.note)}</p>` : ""}
     ${actions}
@@ -534,6 +554,7 @@ VIEW.home = () => {
       <button class="link-btn" type="button" data-act="polite" aria-pressed="${S.polite}">${S.polite ? "아이에게 하는 말로 보기" : "청년·어른에게는 이렇게"}</button>
       <ul>
         <li><b>슬픈 일이 담긴 질문이면</b> '좋은 질문'보다 마음이 먼저예요. "많이 슬펐겠다. 선생님도 같이 생각해 볼게."</li>
+        <li><b>질문이 아니라 털어놓는 말이면</b> 설득보다 먼저 알아주세요. "그랬구나. 말해 줘서 고마워. 다음 주에 또 얘기하자."</li>
         <li><b>아이가 위험해 보이면</b> 미루지 마세요. 그 자리에서 도움을 청하세요. <button class="link-btn inline" type="button" data-act="help">연락할 곳 보기</button></li>
         <li><b>약속은 꼭 지켜 주세요.</b> 돌아오지 않는 약속은 처음부터 대화를 닫은 것보다 아이에게 더 아플 수 있어요.</li>
       </ul>
@@ -586,30 +607,31 @@ VIEW.s2 = () => {
   return `<div class="stack stack-lg">${stepHead(2, "이 질문은 어떤 질문일까요?")}
     ${kidBubble(d)}
     <p>${isAdult(d) ? "그분을" : "그 아이를"} 떠올리며, 가장 가까운 것을 골라 주세요. 정답은 없어요. ${isAdult(d) ? "그분을" : "그 아이를"} 아는 사람은 선생님이니까요.</p>
-    <div class="stack stack-sm" role="group" aria-label="질문의 종류">${TYPES.map(t => `<button type="button" class="choice" data-act="type" data-k="${t.k}" aria-pressed="${d.type === t.k}"><span class="t">${esc(t.t)}</span><span class="d">${esc(t.d)}</span>${t.ex ? `<span class="ex">예: "${esc(t.ex)}"</span>` : ""}</button>${d.type === t.k ? `<div class="how"><p class="label">이럴 때는</p><p>${esc(t.how)}</p></div>` : ""}`).join("")}</div>
-    <label class="check"><input type="checkbox" data-f="grief" ${d.grief ? "checked" : ""}><span><b>이 질문에 슬픔이 담겨 있어요</b><br><span class="muted small">누군가를, 또는 무언가를 잃었거나 아파하고 있어요.</span></span></label>
-    ${d.grief ? `<div class="how"><p class="label">슬픔이 담긴 질문은</p><p>답을 찾기 전에 마음이 먼저예요. "많이 보고 싶구나", "많이 슬펐겠다" 하고 먼저 들어 주세요.</p></div>` : ""}
+    <div class="stack stack-sm" role="group" aria-label="질문의 종류">${TYPES.map(t => `<button type="button" class="choice" data-act="type" data-k="${t.k}" aria-pressed="${d.type === t.k}"><span class="t">${esc(t.t)}</span><span class="d">${esc(t.d)}</span>${t.ex ? `<span class="ex">예: "${esc(t.ex)}"</span>` : ""}</button>${d.type === t.k ? `<div class="how"><p class="label">이럴 때는</p><p>${esc(t.how)}</p></div>${t.watch ? `<div class="notice"><p class="label">살펴볼 것</p><p>${esc(t.watch)}${isAdult(d) ? "" : " " + esc(t.watchKid)}</p></div>` : ""}` : ""}`).join("")}</div>
+    <label class="check"><input type="checkbox" data-f="grief" ${d.grief ? "checked" : ""}><span><b>이 ${noun(d)}에 슬픔이 담겨 있어요</b><br><span class="muted small">누군가를, 또는 무언가를 잃었거나 아파하고 있어요.</span></span></label>
+    ${d.grief ? `<div class="how"><p class="label">슬픔이 담긴 ${isVent(d) ? "이야기는" : "질문은"}</p><p>답을 찾기 전에 마음이 먼저예요. "많이 보고 싶구나", "많이 슬펐겠다" 하고 먼저 들어 주세요.</p></div>` : ""}
     <button class="btn wide" type="button" data-act="next" ${d.type ? "" : "disabled"}>다음</button>
-    <p class="hint">이 네 갈래는 성교육 교사들이 익명 질문 상자를 다룰 때 쓰는 구분을 신앙 질문에 맞게 빌려 왔어요.</p>
+    <p class="hint">앞의 네 갈래는 성교육 교사들이 익명 질문 상자를 다룰 때 쓰는 구분을 신앙 질문에 맞게 빌려 왔어요. '털어놓는 말'은 질문이 아닌 말도 받아 두려고 이 노트에서 덧붙였어요.</p>
   </div>`;
 };
 VIEW.s3 = () => {
-  const d = S.d, sc = matchScenes(d.said);
+  const d = S.d, sc = matchScenes(d.said), F = FIELDS(d), vent = isVent(d);
   return `<div class="stack stack-lg">${stepHead(3, "알아 둘 것을 정리해요")}
-    <p>대답을 외우려는 게 아니에요. 다음 주에 선생님이 어디에 서서 말할지 정리해요. 비워 둔 칸이 있어도 괜찮아요.</p>
-    ${sc.map(sceneCard).join("")}
-    <div class="field"><label for="sure">확실하게 말할 수 있는 것</label>
-      <textarea id="sure" data-f="sure" maxlength="400" placeholder="${esc(sc[0] && sc[0].key ? "예: " + sc[0].key : "예: 하나님은 네 마음을 다 아셔.")}">${esc(d.sure)}</textarea></div>
-    <div class="field"><label for="split">교회마다 생각이 갈리는 것</label>
-      <textarea id="split" data-f="split" maxlength="400" placeholder="예: 그리스도인들 사이에서도 생각이 여러 가지인 부분">${esc(d.split)}</textarea>
-      <p class="hint">이런 부분은 이렇게 말할 수 있어요. "${esc(CHURCH_LINE)}"</p></div>
-    <div class="field"><label for="unknown">아직 모르는 것</label>
-      <textarea id="unknown" data-f="unknown" maxlength="400" placeholder="예: 성경이 분명하게 말하지 않는 부분">${esc(d.unknown)}</textarea>
-      <p class="hint">모르는 것은 모른다고 해도 됩니다. 다만 "모르지만, 이건 알아"를 함께 말해 주세요.</p></div>
+    <p>${vent ? `설득할 말을 찾는 게 아니에요. ${who(d)}의 형편을 알아주고, 교회가 돌아볼 점을 적어 둬요. 비워 둔 칸이 있어도 괜찮아요.` : "대답을 외우려는 게 아니에요. 다음 주에 선생님이 어디에 서서 말할지 정리해요. 비워 둔 칸이 있어도 괜찮아요."}</p>
+    ${sc.map(s => sceneCard(s, !vent)).join("")}
+    <div class="field"><label for="sure">${esc(F.sure)}</label>
+      <textarea id="sure" data-f="sure" maxlength="400" placeholder="${esc(vent ? (isAdult(d) ? "예: 주말에만 겨우 쉴 만큼 일이 많아요." : "예: 시험 때문에 주말에도 학원에 가요.") : sc[0] && sc[0].key ? "예: " + sc[0].key : "예: 하나님은 네 마음을 다 아셔.")}">${esc(d.sure)}</textarea>
+      ${vent ? `<p class="hint">${who(d)}가 쓴 말을 그대로 적어 두면, 다음 주에 되돌려 주기 좋아요.</p>` : ""}</div>
+    <div class="field"><label for="split">${esc(F.split)}</label>
+      <textarea id="split" data-f="split" maxlength="400" placeholder="${vent ? "예: 예배가 끝나고 모임이 길어서 지친대요." : "예: 그리스도인들 사이에서도 생각이 여러 가지인 부분"}">${esc(d.split)}</textarea>
+      <p class="hint">${vent ? "따지지 말고 고맙게 받아 두세요. 교사 모임이나 교역자께 전하면 교회가 달라지는 데 보탬이 돼요." : `이런 부분은 이렇게 말할 수 있어요. "${esc(CHURCH_LINE)}"`}</p></div>
+    <div class="field"><label for="unknown">${esc(F.unknown)}</label>
+      <textarea id="unknown" data-f="unknown" maxlength="400" placeholder="${vent ? "예: 정말 바빠서인지, 다른 까닭이 있는지" : "예: 성경이 분명하게 말하지 않는 부분"}">${esc(d.unknown)}</textarea>
+      <p class="hint">${vent ? "모르는 것은 모르는 채로 두어도 돼요. 다른 까닭이 있어 보이면 서두르지 말고 조금 더 들어 주세요." : "모르는 것은 모른다고 해도 됩니다. 다만 \"모르지만, 이건 알아\"를 함께 말해 주세요."}</p></div>
     ${d.grief ? wishCard(d) : ""}
     <section class="card"><p class="label">교역자께 여쭐 한 줄</p><p>${esc(pastorLine(d))}</p>
       <div class="btn-row"><button class="btn ghost" type="button" data-act="copyPastor">복사해서 보내기</button></div>
-      <p class="hint">교회마다 가르침이 다른 부분은 담당 교역자와 함께 정하는 게 가장 안전해요.</p></section>
+      <p class="hint">${vent ? "'교회가 돌아볼 점'에 적은 것이 있으면 이때 함께 전해 주세요." : "교회마다 가르침이 다른 부분은 담당 교역자와 함께 정하는 게 가장 안전해요."}</p></section>
     <button class="btn wide" type="button" data-act="next">다음</button>
   </div>`;
 };
@@ -635,8 +657,8 @@ VIEW.s5 = () => {
   const kd = iso => { const t = new Date(iso); return isNaN(t) ? "" : `${t.getMonth() + 1}월 ${t.getDate()}일`; };
   return `<div class="stack stack-lg">
     ${fromList ? `<button class="back" type="button" data-act="home">← 처음으로</button>` : `<div class="progress" aria-label="다섯 단계 가운데 5단계"><div class="bars">${"<i class=\"on\"></i>".repeat(5)}</div><span class="n">5 / 5</span></div>`}
-    <h1>${!fromList ? "준비가 끝났어요" : upcoming ? "준비해 둔 질문" : "지난 질문"}</h1>
-    <p class="lead">${upcoming ? `${esc(kDate(it.sunday))} 주일에 이렇게 다시 꺼내 보세요.` : "이 질문을 이렇게 준비했었어요."}</p>
+    <h1>${!fromList ? "준비가 끝났어요" : upcoming ? `준비해 둔 ${noun(it)}` : `지난 ${noun(it)}`}</h1>
+    <p class="lead">${upcoming ? `${esc(kDate(it.sunday))} 주일에 이렇게 다시 꺼내 보세요.` : `이 ${noun(it)}${isVent(it) ? "를" : "을"} 이렇게 준비했었어요.`}</p>
     ${summaryHtml(it)}
     ${upcoming ? `<div class="btn-row"><button class="btn" type="button" data-act="ics">다음 주일 알림 넣기</button><button class="btn ghost" type="button" data-act="copySent">꺼낼 말 복사</button></div>
     <p class="hint">캘린더에는 꺼낼 말만 들어가요. ${who(it)}가 한 말은 이 기기에만 남아요.</p>
@@ -651,7 +673,7 @@ VIEW.after = () => {
   const pick = S.afterPick, A = AFTER[pick];
   return `<div class="stack stack-lg">
     <button class="back" type="button" data-act="home">← 처음으로</button>
-    <h1>${it.status === "quiet" ? "그 뒤로 어떻게 됐나요?" : "그 질문, 어떻게 됐어요?"}</h1>
+    <h1>${it.status === "quiet" ? "그 뒤로 어떻게 됐나요?" : `그 ${noun(it)}, 어떻게 됐어요?`}</h1>
     ${kidBubble(it)}
     <p class="small muted">준비한 말: "${esc(it.sentence)}"</p>
     <div class="stack stack-sm" role="group" aria-label="어떻게 됐는지">${afterFor(it.status).map(k => `<button class="choice" type="button" data-act="res" data-k="${k}" aria-pressed="${pick === k}"><span class="t">${esc(AFTER[k].t)}</span></button>${pick === k ? `<div class="how"><p>${esc(AFTER[k].msg)}</p></div>` : ""}`).join("")}</div>
