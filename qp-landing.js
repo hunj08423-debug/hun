@@ -291,6 +291,8 @@ html[lang="en"] .nw-langs { display: grid; grid-template-columns: repeat(auto-fi
 .nw-tip-s .nw-label { margin-right: 0.3rem; }
 .nw-ready { justify-content: center; gap: 0.5rem; padding-top: 0.3rem; }
 .nw-ready .nw-try-acts { justify-content: center; margin-top: 0.35rem; }
+.nw-last { border-top: 1px solid var(--line); padding-top: 0.9rem; }
+.nw-last .nw-try-h { margin-bottom: -0.2rem; }
 .nw-won { align-self: flex-start; padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.9rem; font-weight: 700; line-height: 1.5; }
 .nw-won::before { content: "✓ "; }
 /* 선생님의 마음(어려웠을 때만 한 줄) */
@@ -549,7 +551,14 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   const readMs = x => Math.min(5000, Math.max(3000, 2200 + 70 * sylOf(x)));
   const replyMs = x => Math.min(2600, Math.max(1300, 900 + 45 * sylOf(x)));
   const reduced = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const linesOf = text => { const ss = sentences(text); return ss.length ? ss : [String(text || "")]; };
+  /* '음…', '네.'처럼 두 글자 이하의 짧은 말은 혼자 한 줄을 차지하지 않고 다음 문장과 한 줄로 이어요(2026-12-07 지훈 님).
+     물음(?)으로 끝나는 짧은 말('왜요?')은 그대로 한 줄 */
+  const linesOf = text => {
+    const ss = sentences(text); if (!ss.length) return [String(text || "")];
+    const out = [];
+    ss.forEach(x => { const k = out.length - 1; if (k >= 0 && sylOf(out[k]) <= 2 && !/[?？]$/.test(out[k])) out[k] += " " + x; else out.push(x); });
+    return out;
+  };
   /* hidden: 아직 숨긴 문장(올라올 차례를 기다림). 아니면 이미 보이는 문장 */
   const linesHtml = (text, hidden) => hidden
     ? `<span class="nw-sr">${esc(text)}</span><span aria-hidden="true">${linesOf(text).map(x => `<span class="nw-s">${esc(x)}</span>`).join("")}</span>`
@@ -600,6 +609,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
         if (T.ai === true && AI()) { T.first = v; talkSend(v); } else { T.mode = "typed"; step("result"); }
       }
       else if (t === "send") { const v = ((d.querySelector("#nwNext") || {}).value || "").trim(); if (v) talkSend(v); }
+      else if (t === "last") { const v = ((d.querySelector("#nwNext") || {}).value || "").trim(); if (v) lastSend(v); }
       else if (t === "stop") { if (T.ctl) T.ctl.abort(); }
       else if (t === "retry") { const g = T.retry; T.retry = null; T.notice = ""; if (g) kidTurn(g); }
       else if (t === "review") aiReview();
@@ -623,7 +633,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     body.addEventListener("input", e => {
       const id = e.target && e.target.id;
       if (id !== "nwSaid" && id !== "nwNext") return;
-      const b = d.querySelector(id === "nwSaid" ? '[data-t="say"]' : '[data-t="send"]'); if (b) b.disabled = !e.target.value.trim();
+      const b = d.querySelector(id === "nwSaid" ? '[data-t="say"]' : '[data-t="send"], [data-t="last"]'); if (b) b.disabled = !e.target.value.trim();
       if (id === "nwNext" && TRY) TRY.draft = e.target.value;
     });
     /* 결과 장 넘기기: 좌우 화살표, 휴대폰은 옆으로 밀기 */
@@ -643,7 +653,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     /* Ctrl(맥은 ⌘)+Enter로도 보내요 */
     body.addEventListener("keydown", e => {
       if (e.key !== "Enter" || !(e.ctrlKey || e.metaKey) || !e.target || !/^nw(Said|Next)$/.test(e.target.id || "")) return;
-      const b = d.querySelector(e.target.id === "nwSaid" ? '[data-t="say"]' : '[data-t="send"]');
+      const b = d.querySelector(e.target.id === "nwSaid" ? '[data-t="say"]' : '[data-t="send"], [data-t="last"]');
       if (b && !b.disabled) { e.preventDefault(); b.click(); }
     });
     return d;
@@ -772,10 +782,21 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     if (!T || !Q || !f || T.step !== "talk") return;
     const last = T.turns[T.turns.length - 1];
     const done = T.mine >= Q.maxTurns && last && last.who === "kid";
+    /* 마지막 대답: 정한 횟수가 끝났는데 아이의 마지막 말이 물음이면, 대화를 닫지 않고 한 번 더 대답할 차례를 줘요
+       (2026-12-07 지훈 님: 서아가 '콩이는 지금 어디 있어요?' 하고 다시 묻는 순간 대화가 끝났어요).
+       그 대답까지 넣어 돌아봐요. 아이 대답은 새로 만들지 않아요(어떻게 들었을지는 돌아보기의 '속마음'에서). */
+    const asks = !!done && /[?？]/.test(String(last.text || ""));
     const canEnd = T.mine >= 1 || T.blocked.length > 0;
     let h = "";
     if (T.busy) h = `<button class="nw-link" type="button" data-t="stop">멈추기</button>`;
     else if (T.locked) h = `${warnHtml(T)}<div class="nw-box"><p><b>보내지 않은 말이 ${Q.blockLimit}번 나와서 대화를 멈췄어요.</b> 돌아보기에서 무엇이 문제였는지 확인해 주세요.</p><div class="nw-try-acts"><button class="btn" type="button" data-t="review">돌아보기</button></div></div>`;
+    else if (asks) h = `${warnHtml(T)}<div class="nw-composer nw-last">
+        <p class="nw-try-h" tabindex="-1">${esc(iGa(T.call))} 물었어요. 마지막으로 대답해 볼까요?</p>
+        <p class="nw-small nw-muted">이 대답까지 보고 돌아봐요. ${esc(T.call)}의 마음은 돌아보기의 '속마음'에서 볼 수 있어요.</p>
+        <label class="nw-sr" for="nwNext">마지막 대답</label>
+        <textarea id="nwNext" rows="2" maxlength="600" placeholder="${esc(T.call)}에게 할 말">${esc(T.draft || "")}</textarea>
+        <div class="nw-try-acts"><button class="btn" type="button" data-t="last"${(T.draft || "").trim() ? "" : " disabled"}>대답하고 돌아보기</button><button class="btn ghost" type="button" data-t="review">이대로 돌아보기</button></div>
+      </div>`;
     else if (done) h = `<div class="nw-done"><p class="nw-try-h" tabindex="-1">대화를 마쳤어요. 어땠는지 돌아볼까요?</p><div class="nw-try-acts"><button class="btn" type="button" data-t="review">돌아보기</button></div></div>`;
     else h = `${warnHtml(T)}${T.notice ? `<div class="nw-notice" role="status">${esc(T.notice)}${T.retry ? ` <button class="nw-link nw-inline" type="button" data-t="retry">${esc(T.call)}의 대답 다시 받기</button>` : ""}</div>` : ""}
       <div class="nw-composer">
@@ -805,6 +826,19 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     const me = { who: "me", text }; T.turns.push(me); T.mine++;
     addBubble(me);
     await kidTurn({ text, before });
+  }
+  /* 마지막 대답 보내기: 규칙 확인은 똑같이 하고(막히면 칸에 그대로), 지나가면 대화에 넣고 바로 돌아보기로 가요 */
+  function lastSend(text) {
+    const T = TRY, Q = AI(); if (!T || !Q || T.busy || T.locked) return;
+    const bad = Q.conduct(text, T.ap);
+    if (bad.length) {
+      T.blocked.push({ text, kinds: bad.map(x => x.k) });
+      T.warn = bad; T.locked = T.blocked.length >= Q.blockLimit; T.draft = text;
+      talkFoot(); return;
+    }
+    T.warn = null; T.draft = "";
+    T.turns.push({ who: "me", text }); T.mine++;
+    aiReview();
   }
   async function kidTurn(guard) {
     const T = TRY, Q = AI(); if (!T || !Q) return;
