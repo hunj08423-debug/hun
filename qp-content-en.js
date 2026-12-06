@@ -2557,6 +2557,11 @@ Object.assign(QP_EN.ui, {
     finally { S.hintBusy = false; if (S.view === "chat") viewChat(); }
   };
 
+  /* 이 장면의 '열린 대답' 보기(index.html의 modelSay와 같은 일): 돌아보기가 사이트가 권하는 말을 나무라지 않게(2026-12-07) */
+  function openSay(p) {
+    var r = p && p.rounds && p.rounds[0], o = r && r.opts ? r.opts.filter(function (x) { return x && x.type === "open"; })[0] : null;
+    return o && o.say ? String(o.say).trim() : "";
+  }
   O.reviewPrompt = function () {
     var p = S.persona, e = E(p), kid = isKidRole(p), n = nm(p), B = S.blocked || [];
     var lastKid = S.turns.length && S.turns[S.turns.length - 1].who === "kid";
@@ -2585,7 +2590,11 @@ Object.assign(QP_EN.ui, {
       "2. separate — Did you separate what's certain from what's debated? (distinguished what the Bible says, what Christians disagree on, and what the church confesses together; didn't present a debated matter as the only answer)\n" +
       "3. own — Did you speak honestly about your own faith? (shared it as their own, like \"This is what I believe\"; said \"I don't know\" when they didn't know)\n" +
       "4. door — Did you leave the door open for the next conversation? (said it's okay to ask again or offered to look for answers together; handing over a resource with \"Watch this and you'll understand everything\" is not leaving it open)\n\n" +
-      "[What to watch for with this question] " + p.focus + "\n\n" +
+      "[What to watch for with this question] " + p.focus + "\n" +
+      (p.need ? "[What the " + e.w + " needed in this scene] " + p.need + "\n" : "") +
+      (openSay(p) ? "[The answer this site gives as a good example for this scene] " + openSay(p) + "\n" +
+        "- Words that go the same way as this example (first recognizing feelings, or asking to hear more of the " + e.w + "'s story) are not dodging the question or changing the subject. Don't put them in worry.\n" +
+        "- The example is not a script to memorize. Don't compare wording; if the teacher conveyed the same heart in other words, judge it just as well.\n" : "") + "\n" +
       "[Christians' different understandings of this question — for reference]\n" + (p.positions || []).map(function (x) { return "- " + x[0] + ": " + x[1]; }).join("\n") + "\n\n" +
       "[Conversation]\n" + transcript() +
       (lastKid ? "\n(The conversation ended with " + n + "'s last line above. The teacher had no turn to answer it.)" : "") +
