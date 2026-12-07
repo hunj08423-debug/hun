@@ -373,7 +373,386 @@ a:focus-visible,button:focus-visible{outline:2px solid #E9B868;outline-offset:2p
 </nav>
 </div>
 </template>
-<script>window.JG = window.JG || {}; JG.slides = JG.slides || {};</script>
+<template id="jg-p1"><style>
+body{margin:0;background:#1C1411;word-break:keep-all;overflow-wrap:break-word}
+a{color:#F2E8D5}a:hover{color:#E9B868}
+a:focus-visible,button:focus-visible{outline:2px solid #E9B868;outline-offset:3px}
+@keyframes lay{from{opacity:0;transform:translateY(22px) rotate(-6deg)}to{opacity:1;transform:rotate(-3deg)}}
+.page{transform:rotate(-3deg);animation:lay 1.4s cubic-bezier(.2,.8,.2,1) .2s both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.rise{animation:rise .6s ease-out both}
+@media (prefers-reduced-motion:reduce){.page,.rise{animation:none}}
+</style>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: radial-gradient(ellipse 34% 52% at 27% 52%, rgba(233,184,104,0.16), rgba(28,20,17,0) 72%), #1C1411; color: #F2E8D5; font-family: 'Noto Serif KR', 'Nanum Myeongjo', serif">
+<img class="page" src="img/s3-score.webp" alt="헨델이 손으로 쓴 「할렐루야」 악보의 마지막 쪽. 오선 위에 빠르게 그린 음표가 가득하고, 아래쪽에 Hallelujah라는 글자와 1741년 9월 6일이라는 날짜가 보인다." style="position: absolute; left: 54px; top: 138px; width: 600px; height: 467px; display: block; box-shadow: 0 2px 0 rgba(255,255,255,0.05), 0 30px 70px rgba(0,0,0,0.65)">
+<div class="rise" style="position: absolute; left: 744px; right: 52px; top: 96px; bottom: 116px; display: flex; flex-direction: column; justify-content: center; gap: 22px">
+<p style="margin: 0; display: flex; align-items: baseline; gap: 14px"><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 46px; line-height: 1; color: #E9B868">3</span><span style="font-size: 18px; color: #E9B868">노래 한 곡, 여덟 장</span></p>
+<h1 style="margin: 0; font-family: 'Song Myung', serif; font-weight: 400; font-size: 54px; line-height: 1.22; color: #F7EFDF">할렐루야가<br>처음 울린 날</h1>
+<p style="margin: 0; font-size: 21px; line-height: 1.85; color: #E6DAC3">280여 년 전, 한 작곡가가 24일 만에 써 낸 노래. 그 첫 공연은 조금 특별했어요.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.65; color: #A89880">악보: 헨델의 「할렐루야」 자필 악보 마지막 쪽(1741년 9월 6일), 원본은 영국도서관 · 퍼블릭 도메인</p>
+</div>
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 84px; z-index: 6; padding: 16px 28px 0 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; gap: 6px; margin-right: 12px" aria-hidden="true"><span style="flex: 1; height: 3px; border-radius: 2px; background: #E9B868"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span></div>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<p style="margin: 0; display: flex; align-items: baseline; gap: 12px; font-size: 16px; color: #E6DAC3"><span>이야기 3</span><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 21px; color: #E9B868">1 / 8</span></p>
+<span style="display: flex; align-items: center; gap: 2px"><button type="button" data-feedback data-fb-area="절기와 그림" data-fb-page="징검다리 12월호 · 이야기 3" data-fb-part="1장 (PC판)" data-fb-ver="12월호 1판 (2026-12-07)" style="min-height: 48px; padding: 0 8px; border: 0; background: transparent; color: #D9CCB4; font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">틀린 곳·의견 보내기</button><a href="index.html" aria-label="잡지 첫 화면으로" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #F2E8D5"><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3 L15 15 M15 3 L3 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></a></span>
+</div>
+</div>
+<nav aria-label="장 넘기기" style="position: absolute; left: 744px; right: 52px; top: 616px; height: 60px; z-index: 6; display: flex; align-items: center; justify-content: space-between">
+<a href="index.html" style="min-height: 48px; padding: 0 12px 0 0; display: inline-flex; align-items: center; gap: 10px; font-size: 18px; color: #D9CCB4; text-decoration: none"><svg width="10" height="16" viewBox="0 0 9 14" aria-hidden="true"><path d="M7.5 1.5 L2 7 L7.5 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>잡지로</a>
+<a href="#2" style="min-height: 54px; padding: 0 28px; display: inline-flex; align-items: center; gap: 12px; border-radius: 999px; background: #E9B868; color: #1C1411; font-size: 19px; font-weight: 600; text-decoration: none">펼치기<svg width="10" height="16" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 L7 7 L1.5 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</nav>
+<p style="position: absolute; left: 744px; right: 52px; top: 682px; margin: 0; font-size: 14px; line-height: 1.4; color: #9C8C74; text-align: right">키보드의 ← → 키로도 넘길 수 있어요.</p>
+</div>
+</template>
+<template id="jg-p2"><style>
+body{margin:0;background:#1C1411;word-break:keep-all;overflow-wrap:break-word}
+a{color:#F2E8D5}a:hover{color:#E9B868}
+a:focus-visible,button:focus-visible,audio:focus-visible{outline:2px solid #E9B868;outline-offset:3px}
+</style>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: radial-gradient(ellipse 40% 55% at 27% 52%, rgba(233,184,104,0.12), rgba(28,20,17,0) 72%), #1C1411; color: #F2E8D5; font-family: 'Noto Serif KR', 'Nanum Myeongjo', serif">
+<img src="img/s3-score.webp" alt="헨델이 손으로 쓴 「할렐루야」 악보의 마지막 쪽." style="position: absolute; left: 40px; top: 147px; width: 620px; height: 482px; display: block; box-shadow: 0 0 0 1px rgba(233,184,104,0.3), 0 30px 80px rgba(0,0,0,0.6)">
+<div style="position: absolute; left: 736px; right: 48px; top: 112px; height: 500px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Song Myung', serif; font-weight: 400; font-size: 40px; line-height: 1.3; color: #F7EFDF">먼저, 1분만 들어 봐요</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.75; color: #D9CCB4">「할렐루야」의 마지막 1분이에요. 눈을 감고 들어도 좋아요.</p>
+<audio controls preload="none" src="aud/s3-hallelujah.mp4" aria-label="「할렐루야」 마지막 1분 듣기" style="margin-top: 8px; width: 100%; height: 54px"></audio>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #A89880">국립합창단 녹음(서울 예술의전당) · CC BY 3.0 · 위키미디어 공용, 끝 1분쯤을 잘라 씀</p>
+<div style="margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(233,184,104,0.25); display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 16px; color: #B5A58C">생각해 볼 질문</p>
+<p style="margin: 0; font-family: 'Song Myung', serif; font-size: 28px; line-height: 1.45; color: #F2E8D5">듣는 동안 어떤 장면이 떠올랐나요?</p>
+</div>
+</div>
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 84px; z-index: 6; padding: 16px 28px 0 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; gap: 6px; margin-right: 12px" aria-hidden="true"><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #E9B868"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span></div>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<p style="margin: 0; display: flex; align-items: baseline; gap: 12px; font-size: 16px; color: #E6DAC3"><span>이야기 3</span><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 21px; color: #E9B868">2 / 8</span></p>
+<span style="display: flex; align-items: center; gap: 2px"><button type="button" data-feedback data-fb-area="절기와 그림" data-fb-page="징검다리 12월호 · 이야기 3" data-fb-part="2장 (PC판)" data-fb-ver="12월호 1판 (2026-12-07)" style="min-height: 48px; padding: 0 8px; border: 0; background: transparent; color: #D9CCB4; font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">틀린 곳·의견 보내기</button><a href="index.html" aria-label="잡지 첫 화면으로" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #F2E8D5"><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3 L15 15 M15 3 L3 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></a></span>
+</div>
+</div>
+<nav aria-label="장 넘기기" style="position: absolute; left: 736px; right: 48px; top: 624px; height: 60px; z-index: 6; display: flex; align-items: center; justify-content: space-between">
+<a href="#1" style="min-height: 48px; padding: 0 12px 0 0; display: inline-flex; align-items: center; gap: 10px; font-size: 18px; color: #D9CCB4; text-decoration: none"><svg width="10" height="16" viewBox="0 0 9 14" aria-hidden="true"><path d="M7.5 1.5 L2 7 L7.5 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>이전</a>
+<a href="#3" style="min-height: 54px; padding: 0 28px; display: inline-flex; align-items: center; gap: 12px; border-radius: 999px; background: #E9B868; color: #1C1411; font-size: 19px; font-weight: 600; text-decoration: none">다음 장<svg width="10" height="16" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 L7 7 L1.5 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</nav>
+</div>
+</template>
+<template id="jg-p3"><style>
+body{margin:0;background:#1C1411;word-break:keep-all;overflow-wrap:break-word}
+a{color:#F2E8D5}a:hover{color:#E9B868}
+a:focus-visible,button:focus-visible{outline:2px solid #E9B868;outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rise{animation:rise .4s ease-out both}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}}
+</style>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #1C1411; color: #F2E8D5; font-family: 'Noto Serif KR', 'Nanum Myeongjo', serif">
+<div style="position: absolute; left: 40px; top: 96px; width: 620px; height: 584px; overflow: hidden; background: #17110E; box-shadow: 0 0 0 1px rgba(233,184,104,0.28)">
+<p style="position: absolute; left: 62px; right: 62px; top: 40px; margin: 0; font-size: 17px; color: #B5A58C">1741년 8월 22일부터 9월 14일까지</p>
+<div style="position: absolute; top: 80px; left: 62px; display: grid; grid-template-columns: repeat(7, 64px); gap: 8px">
+<button type="button" onClick="{{pick22}}" aria-pressed="{{p22}}" aria-label="8월 22일" style="{{s22}}">8.22</button>
+<span style="height: 64px; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: #9C8C74; background: rgba(242,232,213,0.05); border-radius: 8px">23</span>
+<span style="height: 64px; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: #9C8C74; background: rgba(242,232,213,0.05); border-radius: 8px">24</span>
+<span style="height: 64px; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: #9C8C74; background: rgba(242,232,213,0.05); border-radius: 8px">25</span>
+<span style="height: 64px; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: #9C8C74; background: rgba(242,232,213,0.05); border-radius: 8px">26</span>
+<span style="height: 64px; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: #9C8C74; background: rgba(242,232,213,0.05); border-radius: 8px">27</span>
+<button type="button" onClick="{{pick28}}" aria-pressed="{{p28}}" aria-label="8월 28일" style="{{s28}}">28</button>
+<span style="height: 64px; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: #9C8C74; background: rgba(242,232,213,0.05); border-radius: 8px">29</span>
+<span style="height: 64px; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: #9C8C74; background: rgba(242,232,213,0.05); border-radius: 8px">30</span>
+<span style="height: 64px; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: #9C8C74; background: rgba(242,232,213,0.05); border-radius: 8px">31</span>
+<span style="height: 64px; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: #D9CCB4; background: rgba(242,232,213,0.05); border-radius: 8px">9.1</span>
+<span style="height: 64px; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: #9C8C74; background: rgba(242,232,213,0.05); border-radius: 8px">2</span>
+<span style="height: 64px; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: #9C8C74; background: rgba(242,232,213,0.05); border-radius: 8px">3</span>
+<span style="height: 64px; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: #9C8C74; background: rgba(242,232,213,0.05); border-radius: 8px">4</span>
+<span style="height: 64px; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: #9C8C74; background: rgba(242,232,213,0.05); border-radius: 8px">5</span>
+<button type="button" onClick="{{pick6}}" aria-pressed="{{p6}}" aria-label="9월 6일" style="{{s6}}">6</button>
+<span style="height: 64px; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: #9C8C74; background: rgba(242,232,213,0.05); border-radius: 8px">7</span>
+<span style="height: 64px; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: #9C8C74; background: rgba(242,232,213,0.05); border-radius: 8px">8</span>
+<span style="height: 64px; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: #9C8C74; background: rgba(242,232,213,0.05); border-radius: 8px">9</span>
+<span style="height: 64px; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: #9C8C74; background: rgba(242,232,213,0.05); border-radius: 8px">10</span>
+<span style="height: 64px; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: #9C8C74; background: rgba(242,232,213,0.05); border-radius: 8px">11</span>
+<button type="button" onClick="{{pick12}}" aria-pressed="{{p12}}" aria-label="9월 12일" style="{{s12}}">12</button>
+<span style="height: 64px; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: #9C8C74; background: rgba(242,232,213,0.05); border-radius: 8px">13</span>
+<button type="button" onClick="{{pick14}}" aria-pressed="{{p14}}" aria-label="9월 14일" style="{{s14}}">14</button>
+</div>
+<div style="position: absolute; top: 392px; left: 62px; right: 62px; min-height: 140px">
+<sc-if value="{{dNone}}" hint-placeholder-val="{{true}}"><p style="margin: 0; font-size: 18px; line-height: 1.7; color: #9C8C74">금빛 날짜는 헨델이 악보에 적어 둔 날이에요. 칸 하나가 하루, 모두 스물네 칸이에요.</p></sc-if>
+<sc-if value="{{d22}}" hint-placeholder-val="{{false}}"><div class="rise" style="display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-family: 'Song Myung', serif; font-size: 27px; color: #E9B868">8월 22일</p><p style="margin: 0; font-size: 19px; line-height: 1.7; color: #E6DAC3">곡을 쓰기 시작했어요.</p></div></sc-if>
+<sc-if value="{{d28}}" hint-placeholder-val="{{false}}"><div class="rise" style="display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-family: 'Song Myung', serif; font-size: 27px; color: #E9B868">8월 28일</p><p style="margin: 0; font-size: 19px; line-height: 1.7; color: #E6DAC3">1부를 마쳤어요. 메시아를 알리는 예언과 탄생 이야기예요.</p></div></sc-if>
+<sc-if value="{{d6}}" hint-placeholder-val="{{false}}"><div class="rise" style="display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-family: 'Song Myung', serif; font-size: 27px; color: #E9B868">9월 6일</p><p style="margin: 0; font-size: 19px; line-height: 1.7; color: #E6DAC3">2부의 마지막 곡 「할렐루야」를 끝내고, 쪽 구석에 날짜를 적었어요.</p></div></sc-if>
+<sc-if value="{{d12}}" hint-placeholder-val="{{false}}"><div class="rise" style="display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-family: 'Song Myung', serif; font-size: 27px; color: #E9B868">9월 12일</p><p style="margin: 0; font-size: 19px; line-height: 1.7; color: #E6DAC3">3부의 뼈대를 마쳤어요.</p></div></sc-if>
+<sc-if value="{{d14}}" hint-placeholder-val="{{false}}"><div class="rise" style="display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-family: 'Song Myung', serif; font-size: 27px; color: #E9B868">9월 14일</p><p style="margin: 0; font-size: 19px; line-height: 1.7; color: #E6DAC3">작품 전체를 끝냈어요. 24일 만이에요.</p></div></sc-if>
+</div>
+</div>
+<div style="position: absolute; left: 736px; right: 48px; top: 112px; height: 500px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Song Myung', serif; font-weight: 400; font-size: 40px; line-height: 1.3; color: #F7EFDF">24일 만에 다 썼어요</h2>
+<div style="display: flex; gap: 20px; align-items: flex-start">
+<img src="img/s3-handel.webp" alt="가발을 쓰고 갈색 옷을 입은 헨델의 초상화." style="width: 150px; height: 181px; object-fit: cover; object-position: 50% 20%; flex: 0 0 auto; display: block; box-shadow: 0 0 0 1px rgba(233,184,104,0.3)">
+<p style="margin: 0; font-size: 19px; line-height: 1.7; color: #E6DAC3">1741년 늦여름, 헨델은 런던 브룩 거리의 집에서 이 곡을 썼어요. 노랫말은 친구 찰스 제넨스가 영어 성경 구절을 골라 엮었어요.</p>
+</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #B5A58C">왼쪽 달력에서 금빛 테두리가 있는 날짜를 눌러 보세요.</p>
+<div style="margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(233,184,104,0.25); display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 16px; color: #B5A58C">생각해 볼 질문</p>
+<p style="margin: 0; font-family: 'Song Myung', serif; font-size: 25px; line-height: 1.45; color: #E9B868">24일 동안 날마다 무언가를 한다면, 무엇을 해 보고 싶나요?</p>
+</div>
+</div>
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 84px; z-index: 6; padding: 16px 28px 0 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; gap: 6px; margin-right: 12px" aria-hidden="true"><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #E9B868"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span></div>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<p style="margin: 0; display: flex; align-items: baseline; gap: 12px; font-size: 16px; color: #E6DAC3"><span>이야기 3</span><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 21px; color: #E9B868">3 / 8</span></p>
+<span style="display: flex; align-items: center; gap: 2px"><button type="button" data-feedback data-fb-area="절기와 그림" data-fb-page="징검다리 12월호 · 이야기 3" data-fb-part="3장 (PC판)" data-fb-ver="12월호 1판 (2026-12-07)" style="min-height: 48px; padding: 0 8px; border: 0; background: transparent; color: #D9CCB4; font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">틀린 곳·의견 보내기</button><a href="index.html" aria-label="잡지 첫 화면으로" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #F2E8D5"><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3 L15 15 M15 3 L3 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></a></span>
+</div>
+</div>
+<nav aria-label="장 넘기기" style="position: absolute; left: 736px; right: 48px; top: 624px; height: 60px; z-index: 6; display: flex; align-items: center; justify-content: space-between">
+<a href="#2" style="min-height: 48px; padding: 0 12px 0 0; display: inline-flex; align-items: center; gap: 10px; font-size: 18px; color: #D9CCB4; text-decoration: none"><svg width="10" height="16" viewBox="0 0 9 14" aria-hidden="true"><path d="M7.5 1.5 L2 7 L7.5 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>이전</a>
+<a href="#4" style="min-height: 54px; padding: 0 28px; display: inline-flex; align-items: center; gap: 12px; border-radius: 999px; background: #E9B868; color: #1C1411; font-size: 19px; font-weight: 600; text-decoration: none">다음 장<svg width="10" height="16" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 L7 7 L1.5 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</nav>
+</div>
+</template>
+<template id="jg-p4"><style>
+body{margin:0;background:#1C1411;word-break:keep-all;overflow-wrap:break-word}
+a{color:#F2E8D5}a:hover{color:#E9B868}
+a:focus-visible,button:focus-visible{outline:2px solid #E9B868;outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rise{animation:rise .4s ease-out both}
+@keyframes spot{from{opacity:0}to{opacity:1}}
+.spot{animation:spot .35s ease-out both}
+@media (prefers-reduced-motion:reduce){.rise,.spot{animation:none}}
+</style>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #1C1411; color: #F2E8D5; font-family: 'Noto Serif KR', 'Nanum Myeongjo', serif">
+<div style="position: absolute; left: 40px; top: 96px; width: 620px; height: 482px; overflow: hidden; background: #E6DDCB; box-shadow: 0 0 0 1px rgba(233,184,104,0.3), 0 24px 60px rgba(0,0,0,0.55)">
+<img src="img/s3-score.webp" alt="헨델이 손으로 쓴 「할렐루야」 악보의 마지막 쪽. 열 줄의 오선에 음표가 빽빽하고, 아래쪽에 Hallelujah라는 글씨, 오른쪽 아래 구석에 날짜가 있다." style="width: 620px; height: 482px; display: block">
+<sc-if value="{{any}}" hint-placeholder-val="{{false}}"><div class="spot" style="{{spotStyle}}"></div></sc-if>
+</div>
+<div style="position: absolute; left: 40px; top: 598px; width: 620px; display: flex; gap: 10px">
+<button type="button" onClick="{{goW}}" aria-pressed="{{pW}}" style="{{sW}}">할렐루야</button>
+<button type="button" onClick="{{goD}}" aria-pressed="{{pD}}" style="{{sD}}">날짜</button>
+<button type="button" onClick="{{goB}}" aria-pressed="{{pB}}" style="{{sB}}">잉크 자국</button>
+</div>
+<div style="position: absolute; left: 736px; right: 48px; top: 112px; height: 500px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Song Myung', serif; font-weight: 400; font-size: 40px; line-height: 1.3; color: #F7EFDF">악보 속에서 찾아봐요</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.75; color: #D9CCB4">「할렐루야」가 끝나는 쪽이에요. 악보 아래 단추를 누르면 그 자리를 밝히고 크게 보여 드려요.</p>
+<sc-if value="{{isW}}" hint-placeholder-val="{{false}}"><div class="rise" style="margin-top: 8px; display: flex; flex-direction: column; gap: 14px"><img src="img/s3-score-word.jpg" alt="악보 아래쪽에 헨델이 펜으로 쓴 Hallelujah라는 글씨를 크게 본 모습." style="width: 227px; height: 67px; display: block; box-shadow: 0 0 0 1px rgba(233,184,104,0.45)"><p style="margin: 0; font-size: 19px; line-height: 1.7; color: #E6DAC3">헨델이 손으로 쓴 ‘Hallelujah’. 히브리 말로 ‘주님을 찬양하라’는 뜻이에요.</p></div></sc-if>
+<sc-if value="{{isD}}" hint-placeholder-val="{{false}}"><div class="rise" style="margin-top: 8px; display: flex; flex-direction: column; gap: 14px"><img src="img/s3-score-date.jpg" alt="악보 오른쪽 아래 구석에 작은 동그라미와 함께 Septemb. 6. 1741이라고 쓴 날짜를 크게 본 모습." style="width: 260px; height: 60px; display: block; box-shadow: 0 0 0 1px rgba(233,184,104,0.45)"><p style="margin: 0; font-size: 19px; line-height: 1.7; color: #E6DAC3">1741년 9월 6일. 날짜 앞 작은 동그라미는 해를 뜻하는 기호(☉)로, 그날이 일요일이라는 표시예요.</p></div></sc-if>
+<sc-if value="{{isB}}" hint-placeholder-val="{{false}}"><div class="rise" style="margin-top: 8px; display: flex; flex-direction: column; gap: 14px"><img src="img/s3-score-blots.jpg" alt="악보 맨 윗줄의 음표 몇 개에 잉크가 뭉쳐 번진 모습을 크게 본 것." style="width: 220px; height: 103px; display: block; box-shadow: 0 0 0 1px rgba(233,184,104,0.45)"><p style="margin: 0; font-size: 19px; line-height: 1.7; color: #E6DAC3">잉크가 뭉쳐 번진 음표들. 펜에 잉크를 찍어 손으로 쓴 악보라서 남은 흔적이에요.</p></div></sc-if>
+<div style="margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(233,184,104,0.25); display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 16px; color: #B5A58C">생각해 볼 질문</p>
+<p style="margin: 0; font-family: 'Song Myung', serif; font-size: 25px; line-height: 1.45; color: #F2E8D5">손으로 쓴 이 악보에서, 쓰던 사람의 어떤 모습이 보이나요?</p>
+</div>
+</div>
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 84px; z-index: 6; padding: 16px 28px 0 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; gap: 6px; margin-right: 12px" aria-hidden="true"><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #E9B868"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span></div>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<p style="margin: 0; display: flex; align-items: baseline; gap: 12px; font-size: 16px; color: #E6DAC3"><span>이야기 3</span><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 21px; color: #E9B868">4 / 8</span></p>
+<span style="display: flex; align-items: center; gap: 2px"><button type="button" data-feedback data-fb-area="절기와 그림" data-fb-page="징검다리 12월호 · 이야기 3" data-fb-part="4장 (PC판)" data-fb-ver="12월호 1판 (2026-12-07)" style="min-height: 48px; padding: 0 8px; border: 0; background: transparent; color: #D9CCB4; font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">틀린 곳·의견 보내기</button><a href="index.html" aria-label="잡지 첫 화면으로" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #F2E8D5"><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3 L15 15 M15 3 L3 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></a></span>
+</div>
+</div>
+<nav aria-label="장 넘기기" style="position: absolute; left: 736px; right: 48px; top: 624px; height: 60px; z-index: 6; display: flex; align-items: center; justify-content: space-between">
+<a href="#3" style="min-height: 48px; padding: 0 12px 0 0; display: inline-flex; align-items: center; gap: 10px; font-size: 18px; color: #D9CCB4; text-decoration: none"><svg width="10" height="16" viewBox="0 0 9 14" aria-hidden="true"><path d="M7.5 1.5 L2 7 L7.5 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>이전</a>
+<a href="#5" style="min-height: 54px; padding: 0 28px; display: inline-flex; align-items: center; gap: 12px; border-radius: 999px; background: #E9B868; color: #1C1411; font-size: 19px; font-weight: 600; text-decoration: none">다음 장<svg width="10" height="16" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 L7 7 L1.5 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</nav>
+</div>
+</template>
+<template id="jg-p5"><style>
+body{margin:0;background:#1C1411;word-break:keep-all;overflow-wrap:break-word}
+a{color:#F2E8D5}a:hover{color:#E9B868}
+a:focus-visible,button:focus-visible{outline:2px solid #E9B868;outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(10px) rotate(-1.5deg)}to{opacity:1;transform:rotate(-1deg)}}
+.notice{transform:rotate(-1deg);animation:rise .45s ease-out both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.fade{animation:fade .5s ease-out .15s both}
+@media (prefers-reduced-motion:reduce){.notice,.fade{animation:none}}
+</style>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #1C1411; color: #F2E8D5; font-family: 'Noto Serif KR', 'Nanum Myeongjo', serif">
+<div style="position: absolute; left: 40px; top: 96px; width: 620px; height: 584px; overflow: hidden; background: #17110E; box-shadow: 0 0 0 1px rgba(233,184,104,0.28)">
+<img src="img/s3-hall1852.webp" alt="갈색 잉크로 그린 거리 그림. 가운데 좁고 높은 건물에 둥근 아치 문과 등불이 달려 있고, 양옆에 창이 많은 높은 건물들이 서 있다." style="position: absolute; left: 120px; top: 18px; width: 380px; height: 512px; display: block; box-shadow: 0 14px 30px rgba(0,0,0,0.5)">
+<p style="position: absolute; left: 40px; right: 40px; top: 540px; margin: 0; font-size: 14px; line-height: 1.5; color: #B5A58C; text-align: center">1852년에 그린 옛 음악당. 가운데 아치 문이 있는 좁은 건물이에요. 지금은 남아 있지 않아요. · 호레이쇼 타운센드 스케치, 퍼블릭 도메인</p>
+</div>
+<div style="position: absolute; left: 736px; right: 48px; top: 112px; height: 500px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Song Myung', serif; font-weight: 400; font-size: 40px; line-height: 1.3; color: #F7EFDF">첫 공연은 더블린에서</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.75; color: #E6DAC3">1742년 4월 13일 화요일 낮 12시, 아일랜드 더블린 피셤블 거리의 음악당이었어요.</p>
+<button type="button" onClick="{{toggle}}" aria-pressed="{{pressed}}" aria-controls="notice" style="{{btnStyle}}">{{btnLabel}}</button>
+<div id="notice">
+<sc-if value="{{closed}}" hint-placeholder-val="{{true}}"><p style="margin: 0; font-size: 18px; line-height: 1.7; color: #B5A58C">공연을 앞두고 신문에 아주 특이한 부탁이 실렸어요. 무엇이었을까요?</p></sc-if>
+<sc-if value="{{open}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 14px">
+<div class="notice" style="padding: 16px 20px; background: #F2E8D5; color: #2B211B; box-shadow: 0 10px 28px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-family: 'Song Myung', serif; font-size: 22px; line-height: 1.5; color: #2B211B">숙녀분들은 치마 후프 없이, 신사분들은 칼 없이 와 주시기 바랍니다.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #6B5D4C">공연 사흘 전 신문에 숙녀의 부탁이, 공연 날 공지에 신사의 부탁이 실렸어요. 우리말로 옮김.</p>
+</div>
+<p class="fade" style="margin: 0; font-size: 18px; line-height: 1.7; color: #E6DAC3">치마를 부풀리는 후프와 허리에 찬 칼이 없으면 한 사람이라도 더 앉을 수 있으니까요. 600명쯤 들어가는 곳에 700명 넘게 모였어요.</p>
+</div></sc-if>
+</div>
+</div>
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 84px; z-index: 6; padding: 16px 28px 0 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; gap: 6px; margin-right: 12px" aria-hidden="true"><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #E9B868"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span></div>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<p style="margin: 0; display: flex; align-items: baseline; gap: 12px; font-size: 16px; color: #E6DAC3"><span>이야기 3</span><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 21px; color: #E9B868">5 / 8</span></p>
+<span style="display: flex; align-items: center; gap: 2px"><button type="button" data-feedback data-fb-area="절기와 그림" data-fb-page="징검다리 12월호 · 이야기 3" data-fb-part="5장 (PC판)" data-fb-ver="12월호 1판 (2026-12-07)" style="min-height: 48px; padding: 0 8px; border: 0; background: transparent; color: #D9CCB4; font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">틀린 곳·의견 보내기</button><a href="index.html" aria-label="잡지 첫 화면으로" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #F2E8D5"><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3 L15 15 M15 3 L3 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></a></span>
+</div>
+</div>
+<nav aria-label="장 넘기기" style="position: absolute; left: 736px; right: 48px; top: 624px; height: 60px; z-index: 6; display: flex; align-items: center; justify-content: space-between">
+<a href="#4" style="min-height: 48px; padding: 0 12px 0 0; display: inline-flex; align-items: center; gap: 10px; font-size: 18px; color: #D9CCB4; text-decoration: none"><svg width="10" height="16" viewBox="0 0 9 14" aria-hidden="true"><path d="M7.5 1.5 L2 7 L7.5 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>이전</a>
+<a href="#6" style="min-height: 54px; padding: 0 28px; display: inline-flex; align-items: center; gap: 12px; border-radius: 999px; background: #E9B868; color: #1C1411; font-size: 19px; font-weight: 600; text-decoration: none">다음 장<svg width="10" height="16" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 L7 7 L1.5 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</nav>
+</div>
+</template>
+<template id="jg-p6"><style>
+body{margin:0;background:#1C1411;word-break:keep-all;overflow-wrap:break-word}
+a{color:#F2E8D5}a:hover{color:#E9B868}
+a:focus-visible,button:focus-visible{outline:2px solid #E9B868;outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rise{animation:rise .4s ease-out both}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}}
+</style>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #1C1411; color: #F2E8D5; font-family: 'Noto Serif KR', 'Nanum Myeongjo', serif">
+<div style="position: absolute; left: 40px; top: 96px; width: 620px; height: 584px; overflow: hidden; background: #130D0B; box-shadow: 0 0 0 1px rgba(233,184,104,0.28)">
+<img src="img/s3-fish2025.webp" alt="비탈진 길이 휘어 내려가는 오늘의 피셤블 거리. 오른쪽 붉은 벽돌 건물 1층에 꽃바구니와 깃발을 단 가게가 있고, 왼쪽에는 나무와 검은 말뚝들이 줄지어 있다." style="position: absolute; left: 0; top: 0; width: 620px; height: 584px; object-fit: cover; display: block">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(180deg, rgba(19,13,11,0), rgba(19,13,11,0.88))"></div>
+<p style="position: absolute; left: 24px; right: 24px; bottom: 16px; margin: 0; font-size: 14px; line-height: 1.6; color: #D9CCB4">오늘의 피셤블 거리. 옛 음악당은 남아 있지 않아요. 사진 Karlunun(2025), 퍼블릭 도메인</p>
+</div>
+<div style="position: absolute; left: 736px; right: 48px; top: 108px; height: 508px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Song Myung', serif; font-weight: 400; font-size: 38px; line-height: 1.3; color: #F7EFDF">모은 돈은 어디로 갔을까</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.7; color: #E6DAC3">약 400파운드가 모였어요. 빚 때문에 갇힌 사람들을 돕는 모임과 병원 두 곳이 127파운드씩 똑같이 나눠 받았어요.</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.7; font-weight: 600; color: #F2E8D5">그해 이 모임의 도움으로 감옥에서 풀려난 사람은 몇 명이었을까요?</p>
+<div style="display: flex; gap: 10px">
+<button type="button" onClick="{{go12}}" aria-pressed="{{p12}}" style="{{s12}}">12명</button>
+<button type="button" onClick="{{go42}}" aria-pressed="{{p42}}" style="{{s42}}">42명</button>
+<button type="button" onClick="{{go142}}" aria-pressed="{{p142}}" style="{{s142}}">142명</button>
+</div>
+<div aria-live="polite">
+<sc-if value="{{none}}" hint-placeholder-val="{{true}}"><p style="margin: 0; font-size: 18px; line-height: 1.7; color: #9C8C74">숫자를 하나 골라 보세요.</p></sc-if>
+<sc-if value="{{any}}" hint-placeholder-val="{{false}}"><div class="rise" style="display: flex; flex-direction: column; gap: 4px">
+<sc-if value="{{right}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-family: 'Song Myung', serif; font-size: 24px; line-height: 1.45; color: #E9B868">맞아요, 142명이에요.</p></sc-if>
+<sc-if value="{{wrong}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-family: 'Song Myung', serif; font-size: 24px; line-height: 1.45; color: #E9B868">더 많았어요. 142명이에요.</p></sc-if>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #E6DAC3">「메시아」로 모은 돈도 그 일에 보태졌어요.</p>
+</div></sc-if>
+</div>
+<p style="margin: auto 0 0; padding-top: 14px; border-top: 1px solid rgba(233,184,104,0.25); font-size: 18px; line-height: 1.7; color: #B5A58C">지금도 해마다 4월 13일 낮 12시면, 그 거리에 합창단이 모여 「메시아」를 불러요.</p>
+</div>
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 84px; z-index: 6; padding: 16px 28px 0 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; gap: 6px; margin-right: 12px" aria-hidden="true"><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #E9B868"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span></div>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<p style="margin: 0; display: flex; align-items: baseline; gap: 12px; font-size: 16px; color: #E6DAC3"><span>이야기 3</span><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 21px; color: #E9B868">6 / 8</span></p>
+<span style="display: flex; align-items: center; gap: 2px"><button type="button" data-feedback data-fb-area="절기와 그림" data-fb-page="징검다리 12월호 · 이야기 3" data-fb-part="6장 (PC판)" data-fb-ver="12월호 1판 (2026-12-07)" style="min-height: 48px; padding: 0 8px; border: 0; background: transparent; color: #D9CCB4; font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">틀린 곳·의견 보내기</button><a href="index.html" aria-label="잡지 첫 화면으로" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #F2E8D5"><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3 L15 15 M15 3 L3 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></a></span>
+</div>
+</div>
+<nav aria-label="장 넘기기" style="position: absolute; left: 736px; right: 48px; top: 624px; height: 60px; z-index: 6; display: flex; align-items: center; justify-content: space-between">
+<a href="#5" style="min-height: 48px; padding: 0 12px 0 0; display: inline-flex; align-items: center; gap: 10px; font-size: 18px; color: #D9CCB4; text-decoration: none"><svg width="10" height="16" viewBox="0 0 9 14" aria-hidden="true"><path d="M7.5 1.5 L2 7 L7.5 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>이전</a>
+<a href="#7" style="min-height: 54px; padding: 0 28px; display: inline-flex; align-items: center; gap: 12px; border-radius: 999px; background: #E9B868; color: #1C1411; font-size: 19px; font-weight: 600; text-decoration: none">다음 장<svg width="10" height="16" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 L7 7 L1.5 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</nav>
+</div>
+</template>
+<template id="jg-p7"><style>
+body{margin:0;background:#1C1411;word-break:keep-all;overflow-wrap:break-word}
+a{color:#F2E8D5}a:hover{color:#E9B868}
+a:focus-visible,button:focus-visible{outline:2px solid #E9B868;outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rise{animation:rise .4s ease-out both}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}}
+</style>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #1C1411; color: #F2E8D5; font-family: 'Noto Serif KR', 'Nanum Myeongjo', serif">
+<div style="position: absolute; left: 40px; top: 96px; width: 620px; height: 584px; box-sizing: border-box; padding: 48px 48px 0; background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(233,184,104,0.08), rgba(233,184,104,0) 70%), #17110E; box-shadow: 0 0 0 1px rgba(233,184,104,0.28); display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0; font-size: 17px; color: #E9B868">사실일까, 전설일까</p>
+<p style="margin: 0; font-family: 'Song Myung', serif; font-size: 30px; line-height: 1.45; color: #F7EFDF">「할렐루야」가 나오면 다 같이 일어서는 풍습, 영국 왕이 감동해서 일어났기 때문일까요?</p>
+<div style="display: flex; gap: 12px">
+<button type="button" onClick="{{goFact}}" aria-pressed="{{pFact}}" style="{{sFact}}">사실이에요</button>
+<button type="button" onClick="{{goLegend}}" aria-pressed="{{pLegend}}" style="{{sLegend}}">전설이에요</button>
+</div>
+<div aria-live="polite">
+<sc-if value="{{any}}" hint-placeholder-val="{{false}}"><div class="rise" style="display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{isLegend}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-family: 'Song Myung', serif; font-size: 25px; line-height: 1.45; color: #E9B868">맞아요, 확인되지 않은 전설이에요.</p></sc-if>
+<sc-if value="{{isFact}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-family: 'Song Myung', serif; font-size: 25px; line-height: 1.45; color: #E9B868">아쉽지만, 확인되지 않은 전설이에요.</p></sc-if>
+<p style="margin: 0; font-size: 19px; line-height: 1.7; color: #E6DAC3">왕이 그 자리에 있었다는 당시 기록이 없어요. 이 이야기는 40년쯤 뒤인 1780년에 처음 글로 나와요.</p>
+</div></sc-if>
+</div>
+</div>
+<div style="position: absolute; left: 736px; right: 48px; top: 108px; height: 508px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Song Myung', serif; font-weight: 400; font-size: 40px; line-height: 1.3; color: #F7EFDF">알고 보면</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<li style="display: flex; gap: 14px; align-items: flex-start"><span aria-hidden="true" style="margin-top: 13px; width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: #E9B868"></span><p style="margin: 0; font-size: 19px; line-height: 1.65; color: #E6DAC3">첫 공연은 4월이었어요. 지금은 성탄 무렵에 많이 불러요.</p></li>
+<li style="display: flex; gap: 14px; align-items: flex-start"><span aria-hidden="true" style="margin-top: 13px; width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: #E9B868"></span><p style="margin: 0; font-size: 19px; line-height: 1.65; color: #E6DAC3">1750년부터 헨델이 세상을 떠난 1759년까지, 해마다 런던에서 버려진 아이들을 돌보던 파운들링 병원을 돕는 「메시아」 공연이 열렸어요.</p></li>
+</ul>
+<div style="margin-top: auto; padding: 16px 20px; border-radius: 6px; background: #F2E8D5; color: #2B211B; display: flex; gap: 16px; align-items: center">
+<svg width="28" height="28" viewBox="0 0 22 22" aria-hidden="true" style="flex: 0 0 auto"><path d="M6 2 V9 M4 2 V7 A2 2 0 0 0 8 7 V2 M6 9 V20 M16 2 C13 4 13 9 16 10 V20" fill="none" stroke="#8A5A2B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<p style="margin: 0; font-size: 15px; color: #6B5D4C">점심 식탁에서 나눌 이야기</p>
+<p style="margin: 0; font-family: 'Song Myung', serif; font-size: 23px; line-height: 1.4; color: #2B211B">한 사람이라도 더 들어올 수 있게, 내가 줄일 수 있는 ‘치마 폭’은 무엇일까요?</p>
+</div>
+</div>
+</div>
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 84px; z-index: 6; padding: 16px 28px 0 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; gap: 6px; margin-right: 12px" aria-hidden="true"><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #E9B868"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(242,232,213,0.22)"></span></div>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<p style="margin: 0; display: flex; align-items: baseline; gap: 12px; font-size: 16px; color: #E6DAC3"><span>이야기 3</span><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 21px; color: #E9B868">7 / 8</span></p>
+<span style="display: flex; align-items: center; gap: 2px"><button type="button" data-feedback data-fb-area="절기와 그림" data-fb-page="징검다리 12월호 · 이야기 3" data-fb-part="7장 (PC판)" data-fb-ver="12월호 1판 (2026-12-07)" style="min-height: 48px; padding: 0 8px; border: 0; background: transparent; color: #D9CCB4; font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">틀린 곳·의견 보내기</button><a href="index.html" aria-label="잡지 첫 화면으로" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #F2E8D5"><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3 L15 15 M15 3 L3 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></a></span>
+</div>
+</div>
+<nav aria-label="장 넘기기" style="position: absolute; left: 736px; right: 48px; top: 624px; height: 60px; z-index: 6; display: flex; align-items: center; justify-content: space-between">
+<a href="#6" style="min-height: 48px; padding: 0 12px 0 0; display: inline-flex; align-items: center; gap: 10px; font-size: 18px; color: #D9CCB4; text-decoration: none"><svg width="10" height="16" viewBox="0 0 9 14" aria-hidden="true"><path d="M7.5 1.5 L2 7 L7.5 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>이전</a>
+<a href="#8" style="min-height: 54px; padding: 0 28px; display: inline-flex; align-items: center; gap: 12px; border-radius: 999px; background: #E9B868; color: #1C1411; font-size: 19px; font-weight: 600; text-decoration: none">다음 장<svg width="10" height="16" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 L7 7 L1.5 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</nav>
+</div>
+</template>
+<template id="jg-p8"><style>
+body{margin:0;background:#1C1411;word-break:keep-all;overflow-wrap:break-word}
+a{color:#F2E8D5}a:hover{color:#E9B868}
+a:focus-visible,button:focus-visible{outline:2px solid #E9B868;outline-offset:3px}
+@keyframes stamp{0%{opacity:0;transform:scale(1.8) rotate(-16deg)}60%{opacity:1;transform:scale(.94) rotate(-8deg)}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
+.stamp{animation:stamp .5s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.pop{animation:pop .4s ease-out .35s both}
+@media (prefers-reduced-motion:reduce){.stamp{animation:none;transform:rotate(-8deg)}.pop{animation:none}}
+</style>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: radial-gradient(ellipse 45% 70% at 27% 55%, rgba(233,184,104,0.09), rgba(28,20,17,0) 70%), #1C1411; color: #F2E8D5; font-family: 'Noto Serif KR', 'Nanum Myeongjo', serif">
+<div style="position: absolute; left: 40px; top: 100px; width: 620px; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 17px; color: #E9B868">30분 동안 직접 해 보기</p>
+<h2 style="margin: 0; font-family: 'Song Myung', serif; font-weight: 400; font-size: 40px; line-height: 1.3; color: #F7EFDF">우리 교회 작은 음악회</h2>
+</div>
+<div style="position: absolute; left: 40px; top: 196px; width: 620px; box-sizing: border-box; padding: 26px 30px; background: #F2E8D5; color: #2B211B; box-shadow: 0 18px 44px rgba(0,0,0,0.45)">
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px">
+<li style="display: flex; gap: 18px"><span aria-hidden="true" style="flex: 0 0 34px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 36px; line-height: 1; color: #B23A26">1</span><div style="display: flex; flex-direction: column; gap: 3px"><p style="margin: 0; font-size: 21px; line-height: 1.45; font-weight: 600; color: #2B211B">초대장 만들기</p><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #4A3F33">1742년처럼 부탁 한 줄을 넣어요. 예: ‘한 사람이라도 더 앉게, 외투는 무릎 위에 놓아 주세요.’</p></div></li>
+<li style="display: flex; gap: 18px"><span aria-hidden="true" style="flex: 0 0 34px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 36px; line-height: 1; color: #B23A26">2</span><div style="display: flex; flex-direction: column; gap: 3px"><p style="margin: 0; font-size: 21px; line-height: 1.45; font-weight: 600; color: #2B211B">듣고, 일어나, 함께 부르기</p><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #4A3F33">2장의 마지막 1분을 틀고, ‘할렐루야’가 나오면 다 같이 일어나 따라 불러요.</p></div></li>
+<li style="display: flex; gap: 18px"><span aria-hidden="true" style="flex: 0 0 34px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 36px; line-height: 1; color: #B23A26">3</span><div style="display: flex; flex-direction: column; gap: 3px"><p style="margin: 0; font-size: 21px; line-height: 1.45; font-weight: 600; color: #2B211B">모은 것 나누기</p><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #4A3F33">입장료 대신 모은 헌금이나 물건을, 1742년 더블린처럼 도움이 필요한 이웃에게 보내요.</p></div></li>
+</ol>
+<p style="margin: 18px 0 0; padding-top: 14px; border-top: 1px solid rgba(43,33,27,0.18); font-size: 18px; line-height: 1.65; color: #4A3F33">준비물: 종이와 색연필, 노래를 틀 스피커</p>
+</div>
+<div style="position: absolute; left: 736px; right: 48px; top: 112px; height: 500px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: center; gap: 24px">
+<button type="button" onClick="{{stampIt}}" aria-label="{{label}}" style="flex: 0 0 auto; width: 108px; height: 108px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer">
+<sc-if value="{{notStamped}}" hint-placeholder-val="{{true}}"><span style="width: 108px; height: 108px; box-sizing: border-box; border-radius: 50%; border: 1.5px dashed rgba(233,184,104,0.85); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif; font-size: 17px; color: #E9B868">도장 찍기</span></sc-if>
+<sc-if value="{{stamped}}" hint-placeholder-val="{{false}}"><svg class="stamp" width="108" height="108" viewBox="0 0 96 96" aria-hidden="true" style="display: block"><circle cx="48" cy="48" r="46" fill="#F2E8D5"></circle><circle cx="48" cy="48" r="42" fill="none" stroke="#B23A26" stroke-width="3"></circle><circle cx="48" cy="48" r="35" fill="none" stroke="#B23A26" stroke-width="1.2"></circle><text x="48" y="34" text-anchor="middle" font-family="'Song Myung', serif" font-size="13" fill="#B23A26">징검다리</text><text x="48" y="62" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="30" fill="#B23A26">3</text><text x="48" y="77" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="11" fill="#B23A26">2026. 12</text></svg></sc-if>
+</button>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; display: flex; align-items: baseline; justify-content: space-between; font-size: 16px; color: #B5A58C"><span>도장 수첩</span><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 21px; color: #E9B868">{{count}} / 6</span></p>
+<div style="display: flex; gap: 8px" aria-hidden="true">
+<span style="width: 32px; height: 32px; border-radius: 50%; background: #F2E8D5; box-shadow: inset 0 0 0 2px #B23A26; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 17px; color: #B23A26">1</span>
+<span style="width: 32px; height: 32px; border-radius: 50%; background: #F2E8D5; box-shadow: inset 0 0 0 2px #B23A26; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 17px; color: #B23A26">2</span>
+<sc-if value="{{stamped}}" hint-placeholder-val="{{false}}"><span class="pop" style="width: 32px; height: 32px; border-radius: 50%; background: #F2E8D5; box-shadow: inset 0 0 0 2px #B23A26; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 17px; color: #B23A26">3</span></sc-if>
+<sc-if value="{{notStamped}}" hint-placeholder-val="{{true}}"><span style="width: 32px; height: 32px; box-sizing: border-box; border-radius: 50%; border: 1.5px dashed rgba(233,184,104,0.85); display: block"></span></sc-if>
+<span style="width: 32px; height: 32px; box-sizing: border-box; border-radius: 50%; border: 1.5px dashed rgba(242,232,213,0.35)"></span>
+<span style="width: 32px; height: 32px; box-sizing: border-box; border-radius: 50%; border: 1.5px dashed rgba(242,232,213,0.35)"></span>
+<span style="width: 32px; height: 32px; box-sizing: border-box; border-radius: 50%; border: 1.5px dashed rgba(242,232,213,0.35)"></span>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #9C8C74">{{hint}}</p>
+</div>
+</div>
+<div style="display: flex; flex-direction: column">
+<p style="margin: 0 0 6px; font-size: 16px; color: #B5A58C">더 가 보기</p>
+<a href="https://christculture.net/deep/sil-messiah.html" target="_blank" rel="noopener" style="min-height: 64px; padding: 8px 0; box-sizing: border-box; border-top: 1px solid rgba(233,184,104,0.2); display: flex; align-items: center; justify-content: space-between; gap: 14px; text-decoration: none; color: #F2E8D5"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 19px; line-height: 1.4">「메시아」 자필 악보 깊이 보기</span><span style="font-size: 15px; line-height: 1.4; color: #A89880">처음 만나는 기독교 문화, 한국어</span></span><svg width="10" height="16" viewBox="0 0 9 14" aria-hidden="true" style="flex: 0 0 auto"><path d="M1.5 1.5 L7 7 L1.5 12.5" fill="none" stroke="#E9B868" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<a href="https://note.christculture.net/feel.html" target="_blank" rel="noopener" style="min-height: 64px; padding: 8px 0; box-sizing: border-box; border-top: 1px solid rgba(233,184,104,0.2); border-bottom: 1px solid rgba(233,184,104,0.2); display: flex; align-items: center; justify-content: space-between; gap: 14px; text-decoration: none; color: #F2E8D5"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 19px; line-height: 1.4">12월 20일, 새벽송도 함께 해 보기</span><span style="font-size: 15px; line-height: 1.4; color: #A89880">그림과 질문 노트, 함께 느끼는 방</span></span><svg width="10" height="16" viewBox="0 0 9 14" aria-hidden="true" style="flex: 0 0 auto"><path d="M1.5 1.5 L7 7 L1.5 12.5" fill="none" stroke="#E9B868" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+</div>
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 84px; z-index: 6; padding: 16px 28px 0 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; gap: 6px; margin-right: 12px" aria-hidden="true"><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #F2E8D5"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #E9B868"></span></div>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<p style="margin: 0; display: flex; align-items: baseline; gap: 12px; font-size: 16px; color: #E6DAC3"><span>이야기 3</span><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 21px; color: #E9B868">8 / 8</span></p>
+<span style="display: flex; align-items: center; gap: 2px"><button type="button" data-feedback data-fb-area="절기와 그림" data-fb-page="징검다리 12월호 · 이야기 3" data-fb-part="8장 (PC판)" data-fb-ver="12월호 1판 (2026-12-07)" style="min-height: 48px; padding: 0 8px; border: 0; background: transparent; color: #D9CCB4; font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">틀린 곳·의견 보내기</button><a href="index.html" aria-label="잡지 첫 화면으로" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #F2E8D5"><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3 L15 15 M15 3 L3 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></a></span>
+</div>
+</div>
+<nav aria-label="장 넘기기" style="position: absolute; left: 736px; right: 48px; top: 624px; height: 60px; z-index: 6; display: flex; align-items: center; justify-content: space-between">
+<a href="#7" style="min-height: 48px; padding: 0 12px 0 0; display: inline-flex; align-items: center; gap: 10px; font-size: 18px; color: #D9CCB4; text-decoration: none"><svg width="10" height="16" viewBox="0 0 9 14" aria-hidden="true"><path d="M7.5 1.5 L2 7 L7.5 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>이전</a>
+<a href="index.html" style="min-height: 54px; padding: 0 28px; display: inline-flex; align-items: center; gap: 12px; border-radius: 999px; background: #E9B868; color: #1C1411; font-size: 19px; font-weight: 600; text-decoration: none">잡지로 돌아가기<svg width="10" height="16" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 L7 7 L1.5 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</nav>
+</div>
+</template>
+<script>window.JG = window.JG || {}; JG.slides = JG.slides || {}; JG.pcSlides = JG.pcSlides || {};</script>
 <script>
 JG.slides[1] = function (DCLogic) {
 class Component extends DCLogic {
@@ -511,6 +890,168 @@ return Component;
 </script>
 <script>
 JG.slides[8] = function (DCLogic) {
+class Component extends DCLogic {
+  state = { stamped: false };
+  timer = null;
+  componentWillUnmount() {
+    if (this.timer) clearTimeout(this.timer);
+  }
+  renderVals() {
+    const s = this.state.stamped;
+    return {
+      stamped: s,
+      notStamped: !s,
+      count: s ? 3 : 2,
+      label: s ? '이야기 3 도장 다시 찍기' : '이야기 3 도장 찍기',
+      hint: s ? '이야기 3을 건넜어요.' : '동그라미를 눌러 보세요.',
+      stampIt: () => {
+        if (this.timer) clearTimeout(this.timer);
+        this.setState({ stamped: false });
+        this.timer = setTimeout(() => { this.timer = null; this.setState({ stamped: true }); }, 80);
+      }
+    };
+  }
+}
+return Component;
+};
+</script>
+<script>
+JG.pcSlides[1] = function (DCLogic) {
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+return Component;
+};
+</script>
+<script>
+JG.pcSlides[2] = function (DCLogic) {
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+return Component;
+};
+</script>
+<script>
+JG.pcSlides[3] = function (DCLogic) {
+class Component extends DCLogic {
+  state = { day: '' };
+  renderVals() {
+    const s = this.state;
+    const base = 'height: 64px; width: 64px; padding: 0; box-sizing: border-box; border-radius: 8px; font-family: \'Cormorant Garamond\', Georgia, serif; font-size: 23px; cursor: pointer; ';
+    const on = base + 'border: 2px solid #E9B868; background: #E9B868; color: #1C1411; font-weight: 600';
+    const off = base + 'border: 2px solid #E9B868; background: transparent; color: #F2E8D5';
+    const st = (d) => (s.day === d ? on : off);
+    const pr = (d) => (s.day === d ? 'true' : 'false');
+    const pick = (d) => () => this.setState({ day: d });
+    return {
+      s22: st('22'), s28: st('28'), s6: st('6'), s12: st('12'), s14: st('14'),
+      p22: pr('22'), p28: pr('28'), p6: pr('6'), p12: pr('12'), p14: pr('14'),
+      pick22: pick('22'), pick28: pick('28'), pick6: pick('6'), pick12: pick('12'), pick14: pick('14'),
+      dNone: s.day === '', d22: s.day === '22', d28: s.day === '28', d6: s.day === '6', d12: s.day === '12', d14: s.day === '14'
+    };
+  }
+}
+return Component;
+};
+</script>
+<script>
+JG.pcSlides[4] = function (DCLogic) {
+class Component extends DCLogic {
+  state = { pick: '' };
+  renderVals() {
+    const p = this.state.pick;
+    const base = 'min-height: 52px; padding: 0 26px; box-sizing: border-box; border-radius: 999px; font-family: \'Noto Serif KR\', serif; font-size: 18px; cursor: pointer; ';
+    const on = base + 'border: 1.5px solid #E9B868; background: #E9B868; color: #1C1411; font-weight: 600';
+    const off = base + 'border: 1.5px solid rgba(233,184,104,0.7); background: transparent; color: #F2E8D5';
+    const boxes = {
+      word: 'left: 296px; top: 391px; width: 124px; height: 33px',
+      date: 'left: 448px; top: 440px; width: 146px; height: 32px',
+      blots: 'left: 146px; top: 5px; width: 122px; height: 57px'
+    };
+    const spot = 'position: absolute; border: 2px solid #F0C877; border-radius: 4px; box-shadow: 0 0 0 999px rgba(28,20,17,0.55), 0 0 16px rgba(240,200,120,0.7); pointer-events: none; ';
+    const go = (k) => () => this.setState({ pick: this.state.pick === k ? '' : k });
+    return {
+      sW: p === 'word' ? on : off, sD: p === 'date' ? on : off, sB: p === 'blots' ? on : off,
+      pW: p === 'word' ? 'true' : 'false', pD: p === 'date' ? 'true' : 'false', pB: p === 'blots' ? 'true' : 'false',
+      goW: go('word'), goD: go('date'), goB: go('blots'),
+      any: p !== '',
+      isW: p === 'word', isD: p === 'date', isB: p === 'blots',
+      spotStyle: p ? spot + boxes[p] : spot
+    };
+  }
+}
+return Component;
+};
+</script>
+<script>
+JG.pcSlides[5] = function (DCLogic) {
+class Component extends DCLogic {
+  state = { open: false };
+  renderVals() {
+    const o = this.state.open;
+    const base = 'align-self: flex-start; min-height: 54px; padding: 0 28px; box-sizing: border-box; border-radius: 999px; border: 1.5px solid #E9B868; font-family: \'Noto Serif KR\', serif; font-size: 19px; font-weight: 600; cursor: pointer; ';
+    return {
+      open: o,
+      closed: !o,
+      pressed: o ? 'true' : 'false',
+      btnLabel: o ? '공지 접기' : '그날 신문 공지 보기',
+      btnStyle: base + (o ? 'background: transparent; color: #F2E8D5' : 'background: #E9B868; color: #1C1411'),
+      toggle: () => this.setState({ open: !this.state.open })
+    };
+  }
+}
+return Component;
+};
+</script>
+<script>
+JG.pcSlides[6] = function (DCLogic) {
+class Component extends DCLogic {
+  state = { pick: '' };
+  renderVals() {
+    const p = this.state.pick;
+    const base = 'min-height: 52px; padding: 0 26px; box-sizing: border-box; border-radius: 999px; font-family: \'Cormorant Garamond\', Georgia, serif; font-size: 22px; cursor: pointer; ';
+    const on = base + 'border: 1.5px solid #E9B868; background: #E9B868; color: #1C1411; font-weight: 600';
+    const off = base + 'border: 1.5px solid rgba(233,184,104,0.7); background: transparent; color: #F2E8D5';
+    const go = (k) => () => this.setState({ pick: k });
+    return {
+      s12: p === '12' ? on : off, s42: p === '42' ? on : off, s142: p === '142' ? on : off,
+      p12: p === '12' ? 'true' : 'false', p42: p === '42' ? 'true' : 'false', p142: p === '142' ? 'true' : 'false',
+      go12: go('12'), go42: go('42'), go142: go('142'),
+      none: p === '', any: p !== '',
+      right: p === '142', wrong: p !== '' && p !== '142'
+    };
+  }
+}
+return Component;
+};
+</script>
+<script>
+JG.pcSlides[7] = function (DCLogic) {
+class Component extends DCLogic {
+  state = { pick: '' };
+  renderVals() {
+    const p = this.state.pick;
+    const base = 'min-height: 54px; padding: 0 30px; box-sizing: border-box; border-radius: 999px; font-family: \'Noto Serif KR\', serif; font-size: 19px; cursor: pointer; ';
+    const on = base + 'border: 1.5px solid #E9B868; background: #E9B868; color: #1C1411; font-weight: 600';
+    const off = base + 'border: 1.5px solid rgba(233,184,104,0.7); background: transparent; color: #F2E8D5';
+    const go = (k) => () => this.setState({ pick: k });
+    return {
+      sFact: p === 'fact' ? on : off, sLegend: p === 'legend' ? on : off,
+      pFact: p === 'fact' ? 'true' : 'false', pLegend: p === 'legend' ? 'true' : 'false',
+      goFact: go('fact'), goLegend: go('legend'),
+      any: p !== '', isFact: p === 'fact', isLegend: p === 'legend'
+    };
+  }
+}
+return Component;
+};
+</script>
+<script>
+JG.pcSlides[8] = function (DCLogic) {
 class Component extends DCLogic {
   state = { stamped: false };
   timer = null;

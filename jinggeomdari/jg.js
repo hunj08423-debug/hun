@@ -4,11 +4,16 @@
  * 장마다 JG.slides[n] = function (DCLogic) { class Component extends DCLogic { … } return Component; } 가 붙어 있어요.
  * 템플릿 문법: {{이름}} (글자나 속성 값 전체), <sc-if value="{{참거짓}}">…</sc-if>, onClick="{{함수}}"
  * 주소 끝의 #3 은 3장. 휴대폰에서는 옆으로 밀어 넘기고, PC에서는 ← → 키로도 넘깁니다.
+ *
+ * PC판: 같은 장의 가로 판이 <template id="jg-p1"> … 와 JG.pcSlides[n] 으로 함께 들어 있으면,
+ * 넓은 가로 화면(PC·교회 TV)에서는 1280×720 판을, 휴대폰·세로 화면에서는 390×844 판을 보여 줘요.
+ * PC판은 1.5배(1920×1080)보다 크게 키우지 않아요. 그림이 원래 크기보다 커지지 않게 하려는 거예요.
  */
 (function () {
   'use strict';
 
-  var W = 390, H = 844;
+  var SIZE = { phone: { w: 390, h: 844, tpl: 'jg-s', slides: 'slides' }, pc: { w: 1280, h: 720, tpl: 'jg-p', slides: 'pcSlides' } };
+  var PC_MAX = 1.5;
   var HOLE = /\{\{(\w+)\}\}/g;
   var WHOLE = /^\{\{(\w+)\}\}$/;
 
@@ -24,6 +29,7 @@
   window.DCLogic = DCLogic;
   var JG = window.JG = window.JG || {};
   JG.slides = JG.slides || {};
+  JG.pcSlides = JG.pcSlides || {};
 
   function str(v) { return v === undefined || v === null ? '' : String(v); }
 
@@ -97,7 +103,24 @@
     var box = document.getElementById('jg-box');
     if (!stage || !box) return;
     var N = document.querySelectorAll('template[id^="jg-s"]').length;
+    var hasPC = document.querySelectorAll('template[id^="jg-p"]').length === N && N > 0;
     var cur = null;
+    var mode = pickMode();
+
+    /* 넓은 가로 화면이면 PC판 */
+    function pickMode() {
+      if (!hasPC) return 'phone';
+      var vw = document.documentElement.clientWidth || window.innerWidth;
+      var vh = window.innerHeight || 1;
+      return vw >= 1000 && vw / vh >= 1.15 ? 'pc' : 'phone';
+    }
+    function applyMode() {
+      var z = SIZE[mode];
+      stage.style.width = z.w + 'px';
+      stage.style.height = z.h + 'px';
+      document.documentElement.setAttribute('data-jg-mode', mode);
+    }
+    applyMode();
 
     function render(host) {
       var vals = host.comp.renderVals() || {};
@@ -108,7 +131,7 @@
     }
 
     function preload(n) {
-      var tpl = document.getElementById('jg-s' + n);
+      var tpl = document.getElementById(SIZE[mode].tpl + n);
       if (!tpl) return;
       Array.prototype.forEach.call(tpl.content.querySelectorAll('img[src]'), function (img) {
         var src = img.getAttribute('src');
@@ -116,17 +139,18 @@
       });
     }
 
-    function show(n, focusIt) {
+    function show(n, focusIt, again) {
       n = Math.max(1, Math.min(N, parseInt(n, 10) || 1));
-      if (cur && cur.n === n) return;
+      if (cur && cur.n === n && !again) return;
       if (cur) {
         try { if (cur.comp.componentWillUnmount) cur.comp.componentWillUnmount(); } catch (e) { /* 그냥 넘어가요 */ }
         cur.comp.__host = null;
       }
-      var make = JG.slides[n];
+      var z = SIZE[mode];
+      var make = JG[z.slides][n];
       var Comp = make ? make(DCLogic) : DCLogic;
       var comp = new Comp();
-      var host = { n: n, tpl: document.getElementById('jg-s' + n), comp: comp, vals: {}, mounted: false };
+      var host = { n: n, tpl: document.getElementById(z.tpl + n), comp: comp, vals: {}, mounted: false };
       host.render = function () { render(host); };
       comp.__host = host;
       cur = host;
@@ -193,16 +217,25 @@
       if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6 && Date.now() - st < 700) go(dx < 0 ? 1 : -1);
     }, { passive: true });
 
-    /* 화면에 맞추기: 휴대폰 크기(390×844)를 줄여서 맞추되, 너무 작아지면 위아래로 밀어 보게 하고, 키우지는 않아요. */
+    /* 화면에 맞추기
+       휴대폰판(390×844): 줄여서 맞추되, 너무 작아지면 위아래로 밀어 보게 하고, 키우지는 않아요.
+       PC판(1280×720): 화면에 꽉 차게 맞추되 1.5배까지만 키워요. */
     function fit() {
+      var next = pickMode();
+      if (next !== mode) {
+        mode = next;
+        applyMode();
+        if (cur) show(cur.n, false, true);
+      }
+      var z = SIZE[mode];
       var vw = document.documentElement.clientWidth || window.innerWidth;
       var vh = window.innerHeight;
-      var wf = vw / W, hf = vh / H;
+      var wf = vw / z.w, hf = vh / z.h;
       var s = Math.min(wf, hf);
-      s = Math.max(s, Math.min(wf, 1) * 0.84);
-      s = Math.min(s, 1);
-      box.style.width = Math.floor(W * s) + 'px';
-      box.style.height = Math.floor(H * s) + 'px';
+      if (mode === 'pc') s = Math.min(s, PC_MAX);
+      else { s = Math.max(s, Math.min(wf, 1) * 0.84); s = Math.min(s, 1); }
+      box.style.width = Math.floor(z.w * s) + 'px';
+      box.style.height = Math.floor(z.h * s) + 'px';
       stage.style.transform = 'scale(' + s + ')';
     }
     window.addEventListener('resize', fit);
