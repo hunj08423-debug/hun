@@ -210,6 +210,58 @@ body[data-view="home"] .wrap { margin-top: 2rem; }
   #helpList, .src-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.4rem; }
   .src-grid { row-gap: 1rem; }
 }
+/* ---------- 상담 창구 (2026-12-07, 캔버스 2안 '한 화면에 하나씩') ----------
+   상담서 세 화면(아이가 한 말 → 누가 → 어떤 마음) 뒤에 상담 카드가 한 장씩 나옵니다. */
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.cs-top { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; }
+.cs-top .n { color: var(--muted); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.cs-ctx { color: var(--muted); font-size: 0.9rem; }
+.cs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+.cs-opt { display: flex; align-items: center; justify-content: center; min-height: 3.7rem; padding: 0.6rem 0.9rem; border: 2px solid var(--line); border-radius: 0.9rem; background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; text-align: center; cursor: pointer; }
+.cs-opt:hover, .cs-opt[aria-pressed="true"] { border-color: var(--accent); }
+.cs-opt[aria-pressed="true"] { background: var(--accent-soft); }
+.cs-list { display: flex; flex-direction: column; gap: 0.55rem; }
+.cs-list .cs-opt { flex-direction: column; align-items: flex-start; gap: 0.1rem; min-height: 4rem; padding: 0.7rem 1rem; text-align: left; }
+.cs-list .cs-opt b { font-family: var(--font-head); font-size: 1.05rem; }
+.cs-list .cs-opt span { color: var(--muted); font-size: 0.88rem; font-weight: 400; }
+.cs-tiny { color: var(--muted); font-size: 0.85rem; text-align: center; }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 8px; height: 8px; border-radius: 8px; background: var(--line); }
+.dots i.on { width: 22px; background: var(--accent); }
+.cs-card { display: flex; flex-direction: column; gap: 0.9rem; min-height: 44vh; padding-top: 0.4rem; }
+.cs-lab { color: var(--warm); font-size: 0.9rem; font-weight: 700; }
+.cs-labrow { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.cs-big { color: var(--accent); font-family: var(--font-head); font-size: 1.6rem; font-weight: 700; line-height: 1.55; }
+.cs-big.s { font-size: 1.35rem; line-height: 1.6; }
+.cs-mid { font-family: var(--font-head); font-size: 1.15rem; font-weight: 600; line-height: 1.7; }
+.cs-note { color: var(--muted); }
+.cs-note b { display: block; color: var(--ink); font-size: 0.88rem; }
+.cs-more { align-self: flex-start; display: inline-flex; align-items: center; min-height: 2.6rem; font-weight: 700; text-decoration: none; }
+.cs-res { display: grid; gap: 1rem; }
+@media (min-width: 640px) { .cs-res { grid-template-columns: 11rem minmax(0, 1fr); align-items: start; } }
+.cs-obj { display: flex; align-items: center; justify-content: center; min-height: 9.5rem; padding: 1rem; border-radius: 1rem; background: var(--accent-soft); }
+.cs-vid { position: relative; display: block; width: 100%; max-width: 12rem; aspect-ratio: 16 / 9; background: #1B1A17; }
+.cs-vid::after { content: ""; position: absolute; left: 50%; top: 50%; margin: -11px 0 0 -7px; border-left: 18px solid #FBF9F5; border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
+.cs-book { position: relative; display: flex; flex-direction: column; width: 6.4rem; aspect-ratio: 2 / 3; padding: 0.7rem 0.5rem 0.5rem 0.85rem; overflow: hidden; background: #2F6F6A; color: #FFFFFF; font-size: 0.62rem; line-height: 1.35; box-shadow: 0 12px 18px -10px rgba(27, 26, 23, 0.55); }
+.cs-book::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 7%; background: rgba(0, 0, 0, 0.2); }
+.cs-book b { margin-top: 0.45rem; font-family: var(--font-head); font-size: 0.8rem; line-height: 1.3; }
+.cs-search { display: flex; align-items: center; gap: 0.4rem; max-width: 100%; padding: 0.45rem 0.9rem; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); font-weight: 700; }
+.cs-search svg { flex: none; width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.cs-paper { display: flex; flex-direction: column; gap: 0.2rem; width: 100%; max-width: 12rem; padding: 0.8rem 0.9rem; background: var(--surface); box-shadow: 0 10px 16px -10px rgba(27, 26, 23, 0.4); }
+.cs-paper small { color: var(--warm); font-size: 0.72rem; font-weight: 700; }
+.cs-paper b { font-family: var(--font-head); font-size: 0.92rem; line-height: 1.35; }
+.cs-rt { font-family: var(--font-head); font-size: 1.2rem; font-weight: 700; line-height: 1.4; }
+.cs-warn { align-self: flex-start; padding: 0.2rem 0.6rem; border-radius: 0.4rem; background: var(--mid-soft); color: var(--mid); font-size: 0.88rem; font-weight: 700; }
+.cs-extra { display: flex; flex-direction: column; margin-top: 0.4rem; padding-top: 0.7rem; border-top: 1px solid var(--line); }
+.cs-extra > p { color: var(--muted); font-size: 0.88rem; }
+.cs-row { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; width: 100%; min-height: 3.1rem; padding: 0.45rem 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); font: inherit; font-weight: 400; text-align: left; text-decoration: none; cursor: pointer; }
+.cs-row small { display: block; color: var(--muted); font-size: 0.82rem; line-height: 1.45; }
+.cs-row::after { content: "›"; flex: none; color: var(--muted); font-size: 1.3rem; }
+details.cs-det, details.cs-det[open] { padding: 0; border: 0; border-radius: 0; background: none; }
+details.cs-det > summary.cs-row { padding: 0.45rem 0; list-style: none; }
+details.cs-det > summary::-webkit-details-marker { display: none; }
+details.cs-det[open] > summary.cs-row::after { transform: rotate(90deg); }
+.cs-detin { padding: 0.8rem 0 1rem; border-bottom: 1px solid var(--line); }
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
 @media print { .top, .foot, .btn, .back, .link-btn, #landing { display: none !important; } }
 </style>
@@ -302,6 +354,25 @@ const TYPES = [
 const AGES = ["유아·유치부", "초등 저학년", "초등 고학년", "중학생", "고등학생", "청년·어른"];
 const NOW_KID = "좋은 질문이다. 선생님이 제대로 생각해 보고 다음 주에 꼭 다시 얘기하자.";
 const NOW_POLITE = "좋은 질문이에요. 제가 제대로 생각해 보고 다음 주에 꼭 다시 이야기 나눠요.";
+
+/* ---------- 상담서의 '어떤 마음 같았나요?' (2026-12-07, 상담 창구 2안) ----------
+   앞의 넷은 qp-content.js의 STATES(마음 상태 살피기)와 같고, '털어놓는 말'과 '잘 모르겠어요'를 더했어요.
+   예전의 '질문 종류 고르기'는 화면에서 빼고, 고른 마음으로 질문 종류(다음 주일 첫 문장)를 정합니다. */
+const MOODS = [
+  { k: "shaken", t: "흔들림", d: "“신앙을 버려야 해요?” 하고 조심스럽게 물어요", type: "okay" },
+  { k: "curious", t: "호기심", d: "“더 알고 싶어요” 하는 표정이 밝아요", type: "know" },
+  { k: "skeptical", t: "반박하고 싶음", d: "“교회는 대답 못 하잖아요” 하고 따져요", type: "test" },
+  { k: "hurt", t: "상처", d: "혼난 일, 잃은 슬픔, 관계의 아픔이 있어요", type: "okay", grief: true },
+  { k: "vent", t: "질문보다 털어놓는 말", d: "“교회 가기 싫어요”처럼 마음이나 형편을 말했어요", type: "vent" },
+  { k: "unsure", t: "잘 모르겠어요", d: "먼저 물어볼 말부터 알려 드려요", type: "unsure" }
+];
+/* 예전에 준비한 카드(마음 없이 질문 종류만 있는 것)는 종류로 마음을 짐작해 보여 줍니다 */
+const moodOf = it => it.mood || (it.grief ? "hurt" : ({ okay: "shaken", know: "curious", test: "skeptical", vent: "vent" })[it.type] || "unsure");
+const STATE_LIST = (typeof STATES !== "undefined" && Array.isArray(STATES)) ? STATES : [];
+const ASKS = (typeof ASK_STATE !== "undefined" && Array.isArray(ASK_STATE) && ASK_STATE.length) ? ASK_STATE : ["그 얘기 듣고 어떤 마음이 들었어?"];
+const TOPICS = (typeof TOPIC_STATE !== "undefined" && TOPIC_STATE) ? TOPIC_STATE : {};
+const RESX = (typeof RES !== "undefined" && RES) ? RES : {};
+const METAX = (typeof META !== "undefined" && META) ? META : {};
 
 /* ---------- 다녀와서 ---------- */
 const AFTER = {
@@ -523,7 +594,7 @@ function itemCard(it) {
   const note = lastNote(it);
   const actions = S.delId === it.id
     ? `<div class="notice"><p>이 준비를 지울까요? 지운 것은 되돌릴 수 없어요.</p><div class="btn-row"><button class="btn" type="button" data-act="delYes" data-id="${it.id}">지우기</button><button class="btn ghost" type="button" data-act="delNo">취소</button></div></div>`
-    : `<div class="btn-row">${upcoming ? `<button class="btn" type="button" data-act="after" data-id="${it.id}">다녀와서 적기</button>` : ""}${it.status === "quiet" ? `<button class="btn" type="button" data-act="after" data-id="${it.id}">그 뒤로 어떻게 됐나요</button>` : ""}<button class="btn ghost" type="button" data-act="view" data-id="${it.id}">다시 보기</button></div><button class="link-btn small" type="button" data-act="del" data-id="${it.id}">지우기</button>`;
+    : `<div class="btn-row">${upcoming ? `<button class="btn" type="button" data-act="after" data-id="${it.id}">다녀와서 적기</button>` : ""}${it.status === "quiet" ? `<button class="btn" type="button" data-act="after" data-id="${it.id}">그 뒤로 어떻게 됐나요</button>` : ""}<button class="btn ghost" type="button" data-act="view" data-id="${it.id}">카드 다시 보기</button></div><button class="link-btn small" type="button" data-act="del" data-id="${it.id}">지우기</button>`;
   return `<article class="card item">
     <p class="small muted">${upcoming ? `${esc(kDate(it.sunday))} 주일에 꺼낼 ${noun(it)}` : `지난 ${noun(it)}`} <span class="tag ${st[1]}">${esc(st[0])}</span></p>
     <p class="q">"${esc(short(it.said, 70))}"</p>
@@ -579,8 +650,8 @@ VIEW.home = () => {
 };
 function startHtml(draft) {
   return draft
-    ? `<div class="stack stack-sm"><button class="btn wide" type="button" data-act="resume">쓰던 준비 이어서 하기</button><p class="small muted">"${esc(short(draft.said, 50))}" <button class="link-btn inline" type="button" data-act="dropDraft">지우고 새로 시작</button></p></div>`
-    : `<button class="btn wide" type="button" data-act="start">이번 주 준비 시작하기 · 5분</button>`;
+    ? `<div class="stack stack-sm"><button class="btn wide" type="button" data-act="resume">쓰던 상담서 이어서 하기</button><p class="small muted">"${esc(short(draft.said, 50))}" <button class="link-btn inline" type="button" data-act="dropDraft">지우고 새로 시작</button></p></div>`
+    : `<button class="btn wide" type="button" data-act="start">오늘 받은 질문 적기</button>`;
 }
 
 /* ---------- 첫 화면 (home에서만, 본문보다 넓은 자리) ---------- */
@@ -600,88 +671,151 @@ function renderLanding() {
     sub: "그 자리에서 다 답하지 않아도 돼요. 약속하는 한 문장과 5분 준비면, 다음 주일에 다시 꺼낼 수 있어요." });
   QPLanding.bind(landing);
 }
+/* ---------- 상담서 세 화면 (2026-12-07): 한 화면에 질문 하나. 누가·어떤 마음은 누르면 바로 넘어가요 ---------- */
+function csHead(n) {
+  return `<div class="cs-top"><button class="back" type="button" data-act="prev">← ${n === 1 ? "처음으로" : "이전"}</button><span class="n">${n} / 3</span></div>
+  <div class="progress" aria-label="세 단계 가운데 ${n}단계"><div class="bars">${[1, 2, 3].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</div></div>`;
+}
 VIEW.s1 = () => {
   const d = S.d;
-  return `<div class="stack stack-lg">${stepHead(1, "무슨 일이 있었나요?", heart3(d))}
-    <div class="field"><label for="said">${who(d)}가 한 말</label>
+  return `<div class="stack stack-lg">${csHead(1)}
+    <h1>오늘 받은 질문이 있나요?</h1>
+    <p class="lead">아이가 한 말을 그대로 적어 주세요.</p>
+    <div class="field"><label class="sr" for="said">아이가 한 말</label>
       <textarea id="said" data-f="said" maxlength="600" placeholder="예: 선생님, 우리 콩이가 죽었어요. 콩이도 천국에 갔어요?">${esc(d.said)}</textarea>
       <p class="hint">이름, 학교, 사는 곳처럼 아이를 알아볼 수 있는 말은 빼 주세요.</p></div>
     <div id="risk" data-k="${esc(riskKey(d.said))}">${riskHtml(d.said)}</div>
-    <div class="field"><span class="lab" id="ageLab">누가 물었나요?</span>
-      <div class="chips" role="group" aria-labelledby="ageLab">${AGES.map(a => `<button type="button" class="chip" data-act="age" data-v="${esc(a)}" aria-pressed="${d.age === a}">${esc(a)}</button>`).join("")}</div></div>
-    <div class="field"><label for="mine">그때 선생님이 한 말 <span class="muted small">(적지 않아도 돼요)</span></label>
-      <textarea id="mine" data-f="mine" maxlength="600" placeholder="기억나는 만큼만요. 잘 못 했어도 괜찮아요.">${esc(d.mine)}</textarea></div>
     <button class="btn wide" type="button" data-act="next" ${d.said.trim() ? "" : "disabled"}>다음</button>
+    <p class="cs-tiny">AI를 쓰지 않아요 · 적은 말은 이 기기에만 남아요</p>
   </div>`;
 };
 VIEW.s2 = () => {
   const d = S.d;
-  return `<div class="stack stack-lg">${stepHead(2, "이 질문은 어떤 질문일까요?")}
+  return `<div class="stack stack-lg">${csHead(2)}
     ${kidBubble(d)}
-    <p>${isAdult(d) ? "그분을" : "그 아이를"} 떠올리며, 가장 가까운 것을 골라 주세요. 정답은 없어요. ${isAdult(d) ? "그분을" : "그 아이를"} 아는 사람은 선생님이니까요.</p>
-    <div class="stack stack-sm" role="group" aria-label="질문의 종류">${TYPES.map(t => `<button type="button" class="choice" data-act="type" data-k="${t.k}" aria-pressed="${d.type === t.k}"><span class="t">${esc(t.t)}</span><span class="d">${esc(t.d)}</span>${t.ex ? `<span class="ex">예: "${esc(t.ex)}"</span>` : ""}</button>${d.type === t.k ? `<div class="how"><p class="label">이럴 때는</p><p>${esc(t.how)}</p></div>${t.watch ? `<div class="notice"><p class="label">살펴볼 것</p><p>${esc(t.watch)}${isAdult(d) ? "" : " " + esc(t.watchKid)}</p></div>` : ""}` : ""}`).join("")}</div>
-    <label class="check"><input type="checkbox" data-f="grief" ${d.grief ? "checked" : ""}><span><b>이 ${noun(d)}에 슬픔이 담겨 있어요</b><br><span class="muted small">누군가를, 또는 무언가를 잃었거나 아파하고 있어요.</span></span></label>
-    ${d.grief ? `<div class="how"><p class="label">슬픔이 담긴 ${isVent(d) ? "이야기는" : "질문은"}</p><p>답을 찾기 전에 마음이 먼저예요. "많이 보고 싶구나", "많이 슬펐겠다" 하고 먼저 들어 주세요.</p></div>` : ""}
-    <button class="btn wide" type="button" data-act="next" ${d.type ? "" : "disabled"}>다음</button>
-    <p class="hint">앞의 네 갈래는 성교육 교사들이 익명 질문 상자를 다룰 때 쓰는 구분을 신앙 질문에 맞게 빌려 왔어요. '털어놓는 말'은 질문이 아닌 말도 받아 두려고 이 노트에서 덧붙였어요.</p>
+    <h1>누가 물었나요?</h1>
+    <div class="cs-grid" role="group" aria-label="누가 물었나요">${AGES.map(a => `<button type="button" class="cs-opt" data-act="age" data-v="${esc(a)}" aria-pressed="${d.age === a}">${esc(a)}</button>`).join("")}</div>
   </div>`;
 };
 VIEW.s3 = () => {
-  const d = S.d, sc = matchScenes(d.said), F = FIELDS(d), vent = isVent(d);
-  return `<div class="stack stack-lg">${stepHead(3, "알아 둘 것을 정리해요")}
-    <p>${vent ? `설득할 말을 찾는 게 아니에요. ${who(d)}의 형편을 알아주고, 교회가 돌아볼 점을 적어 둬요. 비워 둔 칸이 있어도 괜찮아요.` : "대답을 외우려는 게 아니에요. 다음 주에 선생님이 어디에 서서 말할지 정리해요. 비워 둔 칸이 있어도 괜찮아요."}</p>
-    ${sc.map(s => sceneCard(s, !vent)).join("")}
-    <div class="field"><label for="sure">${esc(F.sure)}</label>
-      <textarea id="sure" data-f="sure" maxlength="400" placeholder="${esc(vent ? (isAdult(d) ? "예: 주말에만 겨우 쉴 만큼 일이 많아요." : "예: 시험 때문에 주말에도 학원에 가요.") : sc[0] && sc[0].key ? "예: " + sc[0].key : "예: 하나님은 네 마음을 다 아셔.")}">${esc(d.sure)}</textarea>
-      ${vent ? `<p class="hint">${who(d)}가 쓴 말을 그대로 적어 두면, 다음 주에 되돌려 주기 좋아요.</p>` : ""}</div>
-    <div class="field"><label for="split">${esc(F.split)}</label>
-      <textarea id="split" data-f="split" maxlength="400" placeholder="${vent ? "예: 예배가 끝나고 모임이 길어서 지친대요." : "예: 그리스도인들 사이에서도 생각이 여러 가지인 부분"}">${esc(d.split)}</textarea>
-      <p class="hint">${vent ? "따지지 말고 고맙게 받아 두세요. 교사 모임이나 교역자께 전하면 교회가 달라지는 데 보탬이 돼요." : `이런 부분은 이렇게 말할 수 있어요. "${esc(CHURCH_LINE)}"`}</p></div>
-    <div class="field"><label for="unknown">${esc(F.unknown)}</label>
-      <textarea id="unknown" data-f="unknown" maxlength="400" placeholder="${vent ? "예: 정말 바빠서인지, 다른 까닭이 있는지" : "예: 성경이 분명하게 말하지 않는 부분"}">${esc(d.unknown)}</textarea>
-      <p class="hint">${vent ? "모르는 것은 모르는 채로 두어도 돼요. 다른 까닭이 있어 보이면 서두르지 말고 조금 더 들어 주세요." : "모르는 것은 모른다고 해도 됩니다. 다만 \"모르지만, 이건 알아\"를 함께 말해 주세요."}</p></div>
-    ${d.grief ? wishCard(d) : ""}
-    <section class="card"><p class="label">교역자께 여쭐 한 줄</p><p>${esc(pastorLine(d))}</p>
-      <div class="btn-row"><button class="btn ghost" type="button" data-act="copyPastor">복사해서 보내기</button></div>
-      <p class="hint">${vent ? "'교회가 돌아볼 점'에 적은 것이 있으면 이때 함께 전해 주세요." : "교회마다 가르침이 다른 부분은 담당 교역자와 함께 정하는 게 가장 안전해요."}</p></section>
-    <button class="btn wide" type="button" data-act="next">다음</button>
-  </div>`;
-};
-VIEW.s4 = () => {
   const d = S.d;
-  return `<div class="stack stack-lg">${stepHead(4, "다음 주일에 꺼낼 첫 문장")}
-    <p>다음 주일에 처음 건넬 말이에요. 선생님 말투로 고쳐 주세요.${/초등/.test(d.age) ? " 초등학생에게는 한두 문장이면 충분해요." : ""}</p>
-    <div class="field"><label for="sentence">꺼낼 말</label><textarea id="sentence" data-f="sentence" maxlength="400">${esc(d.sentence)}</textarea></div>
-    <section class="card"><p class="label">소리 내어 한 번</p>
-      <p>속으로 읽는 것과 입으로 말하는 것은 달라요. ${isAdult(d) ? "그분이" : "아이가"} 앞에 있다고 생각하고, 한 번만 소리 내어 말해 보세요.</p>
-      <div class="field"><label for="spoken">말한 그대로 적어 보기 <span class="muted small">(적지 않아도 돼요)</span></label>
-        <textarea id="spoken" data-f="spoken" maxlength="400" placeholder="키보드의 마이크를 누르고 말하면 글로 바뀌어요.">${esc(d.spoken)}</textarea></div>
-      <button class="btn" type="button" data-act="spoke">${d.spokeOnce ? "다시 말해 봤어요" : "말해 봤어요"}</button>
-    </section>
-    <div id="mirror">${d.spokeOnce ? mirrorHtml(d) : ""}</div>
-    <button class="btn wide" type="button" data-act="next">준비 마치기</button>
+  return `<div class="stack stack-lg">${csHead(3)}
+    <p class="cs-ctx">${esc([d.age, `“${short(d.said, 40)}”`].filter(Boolean).join(" · "))}</p>
+    <h1>어떤 마음 같았나요?</h1>
+    <div class="cs-list" role="group" aria-label="어떤 마음 같았나요">${MOODS.map(m => `<button type="button" class="cs-opt" data-act="mood" data-k="${m.k}" aria-pressed="${d.mood === m.k}"><b>${esc(m.t)}</b><span>${esc(m.d)}</span></button>`).join("")}</div>
+    <p class="hint">정답은 없어요. ${isAdult(d) ? "그분을" : "그 아이를"} 아는 사람은 선생님이니까요.</p>
   </div>`;
 };
-VIEW.s5 = () => {
-  const it = byId(S.itemId); if (!it) return VIEW.home();
-  const fromList = S.fromList, upcoming = ["ready", "notyet", "absent"].includes(it.status);
+
+/* ---------- 상담 카드 (2026-12-07): 검토한 글(qp-content.js의 STATES·SCEN·TOPIC_STATE·RES)로만 만들어요. AI를 쓰지 않아요 ----------
+   1 먼저 이 말부터 · 2 붙들 한 문장 · 3 함께 볼 자료 하나 · 4 다음 주일에 꺼낼 첫 문장(털어놓는 말은 자료 카드 없이 석 장) */
+function cardsFor(it) {
+  const m = moodOf(it), st = STATE_LIST.find(x => x.id === m) || null, sc = matchScenes(it.said)[0] || null, adult = isAdult(it);
+  const ts = sc && st && TOPICS[sc.id] ? TOPICS[sc.id][m] || null : null;
+  const V = TYPES.find(x => x.k === "vent");
+  const out = [];
+  if (m === "unsure") out.push({ lab: "먼저 물어볼 말", big: ASKS[0], note: ASKS.length > 1 ? `<b>이렇게 물어봐도 돼요</b>${ASKS.slice(1).map(esc).join("<br>")}` : "", polite: adult });
+  else if (m === "vent") out.push({ lab: "먼저 이 말부터", big: "그랬구나. 말해 줘서 고마워.", note: esc(V.how), polite: adult });
+  else if (st) out.push({ lab: "먼저 이 말부터", big: st.first, note: `<b>피할 것</b>${esc(st.avoid)}`, polite: adult });
+  if (m === "vent") out.push({ lab: "살펴볼 것", mid: V.watch + (adult ? "" : " " + V.watchKid) });
+  else if (sc && sc.key) out.push({ lab: "붙들 한 문장", big: sc.key, note: ts && ts.line ? esc(ts.line) : "", polite: adult, link: [`./?view=q&topic=${encodeURIComponent(sc.id)}`, `비슷한 연습 질문 · ${sc.topic} 보기`] });
+  else out.push({ lab: "비슷한 연습 질문이 아직 없어요", mid: "모르는 것은 모른다고 해도 돼요. 다만 “모르지만, 이건 알아”를 함께 말해 주세요.", note: esc("교회마다 가르침이 다른 부분은 담당 교역자와 함께 정하는 게 가장 안전해요."), link: ["./?view=qlist", "연습해 볼 질문 20개 보기"] });
+  if (m !== "vent") {
+    const res = (ts && Array.isArray(ts.res) ? ts.res : []).filter(id => RESX[id]);
+    if (m === "unsure") out.push({ lab: "함께 볼 자료", mid: "자료는 아이 마음을 들은 뒤에 골라요. 같은 질문이라도 마음에 따라 맞는 자료가 달라요.", link: sc ? [`./?view=q&topic=${encodeURIComponent(sc.id)}`, "질문 한 장에서 마음별 자료 보기"] : ["library.html#sit", "자료 길잡이에서 상황별로 찾기"] });
+    else if (res.length) out.push({ res, lab: "함께 볼 자료 하나", lead: m === "hurt" ? "자료보다 사람이 먼저예요. 먼저 들어 준 뒤에 건네세요." : "" });
+    else if (m === "hurt") out.push({ lab: "함께 볼 자료", mid: "자료보다 사람이 먼저예요. 오늘은 먼저 들어 주세요." });
+    else out.push({ lab: "함께 볼 자료", mid: "이 질문에 꼭 맞는 자료를 바로 찾지 못했어요.", link: ["library.html#sit", "자료 길잡이에서 상황별로 찾기"] });
+  }
+  out.push({ say: true, lab: ["ready", "notyet", "absent"].includes(it.status) ? "다음 주일에 꺼낼 첫 문장" : "꺼낸 말" });
+  return out;
+}
+const SEARCH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>';
+function resObj(id) {
+  const r = RESX[id], k = String(r.kind || ""), by = String(r.by || "").split(" · ")[0];
+  if (/유튜브|검색/.test(k)) return `<span class="cs-search">${SEARCH_SVG}${esc(String(r.title).replace(/\s*\(.*?\)\s*/g, ""))}</span>`;
+  if (/영상/.test(k)) return `<span class="cs-vid"></span>`;
+  if (/책/.test(k)) return `<span class="cs-book"><span>${esc(by)}</span><b>${esc(r.title)}</b></span>`;
+  return `<span class="cs-paper"><small>${esc(k)}</small><b>${esc(r.title)}</b></span>`;
+}
+function resCard(c) {
+  const n = c.res.length, j = (((S.resAt || 0) % n) + n) % n, id = c.res[j], r = RESX[id], m = METAX[id] || {};
+  const by = String(r.by || "").split(" · ")[0];
+  return `<p class="cs-lab">${esc(c.lab)}</p>${c.lead ? `<p class="cs-note">${esc(c.lead)}</p>` : ""}
+    <div class="cs-res"><div class="cs-obj" aria-hidden="true">${resObj(id)}</div>
+      <div class="stack stack-sm"><p class="cs-rt" aria-live="polite">${esc(r.title)}</p><p class="small muted">${esc(r.kind)}${by ? ` · ${esc(by)}` : ""}</p>
+        ${r.note ? `<p>${esc(r.note)}</p>` : ""}${m.c ? `<p class="cs-warn">조심 · ${esc(m.c)}</p>` : ""}
+        <a class="cs-more" href="library.html?res=${encodeURIComponent(id)}" target="_blank" rel="noopener">자료 길잡이에서 자세히 보기 ›</a>
+        ${n > 1 ? `<button class="link-btn" type="button" data-act="resSwap">다른 걸로 바꾸기 (${j + 1} / ${n})</button>` : ""}</div></div>`;
+}
+function sayCard(it, c) {
+  const upcoming = ["ready", "notyet", "absent"].includes(it.status), F = FIELDS(it);
   const log = (it.log || []).filter(x => AFTER[x.result]);
   const kd = iso => { const t = new Date(iso); return isNaN(t) ? "" : `${t.getMonth() + 1}월 ${t.getDate()}일`; };
-  return `<div class="stack stack-lg">
-    ${fromList ? `<button class="back" type="button" data-act="home">← 처음으로</button>` : `<div class="progress" aria-label="다섯 단계 가운데 5단계"><div class="bars">${"<i class=\"on\"></i>".repeat(5)}</div><span class="n">5 / 5</span></div>`}
-    <h1>${!fromList ? "준비가 끝났어요" : upcoming ? `준비해 둔 ${noun(it)}` : `지난 ${noun(it)}`}</h1>
-    <p class="lead">${upcoming ? `${esc(kDate(it.sunday))} 주일에 이렇게 다시 꺼내 보세요.` : `이 ${noun(it)}${isVent(it) ? "를" : "을"} 이렇게 준비했었어요.`}</p>
-    ${summaryHtml(it)}
+  return `<div class="cs-labrow"><p class="cs-lab">${esc(c.lab)}</p>${upcoming ? `<button class="link-btn" type="button" data-act="sentEdit">${S.sentEdit ? "다 고쳤어요" : "내 말로 고치기"}</button>` : ""}</div>
+    ${S.sentEdit && upcoming ? `<label class="sr" for="sentence">꺼낼 말</label><textarea id="sentence" data-f="sentence" maxlength="400">${esc(it.sentence)}</textarea><p class="hint">선생님 말투로 고쳐 주세요.${/초등/.test(it.age) ? " 초등학생에게는 한두 문장이면 충분해요." : ""}</p>` : `<p class="cs-big s">“${esc(it.sentence)}”</p>`}
     ${upcoming ? `<div class="btn-row"><button class="btn" type="button" data-act="ics">다음 주일 알림 넣기</button><button class="btn ghost" type="button" data-act="copySent">꺼낼 말 복사</button></div>
-    <p class="hint">캘린더에는 꺼낼 말만 들어가요. ${who(it)}가 한 말은 이 기기에만 남아요.</p>
-    <div class="card"><p><b>주일이 지나면</b> 처음 화면에서 '다녀와서 적기'를 눌러 주세요. 잘 안 됐어도 괜찮아요. 그것도 다음 준비가 돼요.</p></div>
-    <section class="card" aria-labelledby="morePrepT"><h2 id="morePrepT">더 준비하고 싶으면</h2>
-      <p>${who(it)}가 한 말을 '대화 준비'로 옮겨, AI에게 준비 카드를 받아 볼 수 있어요. 질문 뒤의 마음, 먼저 물어볼 것, 그리스도인들의 여러 이해, 함께 볼 자료를 한 장으로 정리해 줘요.</p>
-      <p class="hint">여기까지는 AI를 쓰지 않았고, 적은 내용은 이 기기에만 있어요. '대화 준비'에서 '준비 카드 만들기'를 누를 때에만 그 글이 Claude(Anthropic의 AI)로 보내지고, 사이트는 저장하지 않아요.</p>
-      <button class="btn ghost" type="button" data-act="toPrep">대화 준비로 이어 가기 (AI)</button></section>` : ""}
-    ${log.length ? `<section class="stack stack-sm"><h2>남긴 기록</h2>${log.map(x => `<div class="card"><p class="small muted">${esc(kd(x.at))} · ${esc(AFTER[x.result].t)}${x.feel ? ` · ${esc(x.feel)}` : ""}</p>${x.note ? `<p class="moment">${esc(x.note)}</p>` : ""}</div>`).join("")}</section>` : ""}
-    <div class="btn-row"><button class="btn ghost" type="button" data-act="meetWith">교사 모임에서 이 장면으로 연습</button>${fromList && upcoming ? `<button class="btn ghost" type="button" data-act="edit">고치기</button>` : ""}</div>
-    <button class="btn wide" type="button" data-act="home">처음으로</button>
+    <p class="hint">${esc(kDate(it.sunday))} 주일에 꺼낼 말이에요. 캘린더에는 꺼낼 말만 들어가고, ${who(it)}가 한 말은 이 기기에만 남아요.</p>` : ""}
+    <div class="cs-extra"><p>더 준비하고 싶으면</p>
+      <button class="cs-row" type="button" data-act="notes"><span>정리해 두기<small>${esc(F.sure)}, ${esc(F.split)}, ${esc(F.unknown)}</small></span></button>
+      <button class="cs-row" type="button" data-act="practice"><span>소리 내어 한 번 말해 보기<small>말한 그대로 적으면 ${who(it)}의 말을 받아 주었는지 비춰 봐요</small></span></button>
+      <details class="cs-det"><summary class="cs-row"><span>교역자께 여쭐 한 줄<small>복사해서 문자로 보내요</small></span></summary>
+        <div class="stack stack-sm cs-detin"><p>${esc(pastorLine(it))}</p><div class="btn-row"><button class="btn ghost sm" type="button" data-act="copyPastor">복사하기</button></div></div></details>
+      <button class="cs-row" type="button" data-act="toPrep"><span>AI 준비 카드 받아 보기<small>대화 준비 화면으로 옮겨요. 거기서 ‘준비 카드 만들기’를 누를 때만 AI로 보내져요</small></span></button>
+    </div>
+    ${log.length ? `<section class="stack stack-sm"><p class="label">남긴 기록</p>${log.map(x => `<div class="card"><p class="small muted">${esc(kd(x.at))} · ${esc(AFTER[x.result].t)}${x.feel ? ` · ${esc(x.feel)}` : ""}</p>${x.note ? `<p class="moment">${esc(x.note)}</p>` : ""}</div>`).join("")}</section>` : ""}
+    ${upcoming ? `<p class="hint">이 카드는 처음 화면에 남아요. 주일이 지나면 거기서 ‘다녀와서 적기’를 눌러 주세요.</p>` : ""}
+    <div class="btn-row"><button class="btn ghost" type="button" data-act="home">처음으로</button><button class="btn ghost" type="button" data-act="start">다른 질문 적기</button></div>`;
+}
+VIEW.card = () => {
+  const it = byId(S.itemId); if (!it) return VIEW.home();
+  const cards = cardsFor(it), n = cards.length, i = Math.max(0, Math.min(S.card || 0, n - 1)), c = cards[i];
+  const mood = MOODS.find(x => x.k === moodOf(it));
+  const body = c.res ? resCard(c) : c.say ? sayCard(it, c)
+    : `<p class="cs-lab">${esc(c.lab)}</p>${c.big ? `<p class="cs-big">“${esc(c.big)}”</p>` : ""}${c.mid ? `<p class="cs-mid">${esc(c.mid)}</p>` : ""}${c.note ? `<p class="cs-note">${c.note}</p>` : ""}${c.polite ? `<p class="hint">어른께는 존댓말로 바꿔 말씀하세요.</p>` : ""}${c.link ? `<a class="cs-more" href="${esc(c.link[0])}" target="_blank" rel="noopener">${esc(c.link[1])} ›</a>` : ""}`;
+  return `<div class="stack stack-lg">
+    <div class="cs-top"><button class="back" type="button" data-act="cardPrev">← ${i === 0 && S.fromList ? "처음으로" : "이전"}</button><span class="n">상담 카드 ${i + 1} / ${n}</span></div>
+    <div class="dots" aria-hidden="true">${cards.map((x, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</div>
+    <p class="cs-ctx">${esc([it.age, mood && mood.t, `“${short(it.said, 40)}”`].filter(Boolean).join(" · "))}</p>
+    <h1 class="sr">상담 카드 ${i + 1} / ${n} · ${esc(c.lab)}</h1>
+    ${i === 0 ? riskHtml(it.said) : ""}
+    <section class="cs-card">${body}</section>
+    ${i < n - 1 ? `<button class="btn wide" type="button" data-act="cardNext">다음</button>` : ""}
+  </div>`;
+};
+/* 마지막 카드 아래 '더 준비하고 싶으면' · 정리해 두기 (예전 3단계) */
+VIEW.notes = () => {
+  const it = byId(S.itemId); if (!it) return VIEW.home();
+  const sc = matchScenes(it.said), F = FIELDS(it), vent = isVent(it);
+  return `<div class="stack stack-lg"><button class="back" type="button" data-act="toCards">← 상담 카드로</button>
+    <h1>정리해 두기</h1>
+    <p>${vent ? `설득할 말을 찾는 게 아니에요. ${who(it)}의 형편을 알아주고, 교회가 돌아볼 점을 적어 둬요. 비워 둔 칸이 있어도 괜찮아요.` : "대답을 외우려는 게 아니에요. 다음 주에 선생님이 어디에 서서 말할지 정리해요. 비워 둔 칸이 있어도 괜찮아요."}</p>
+    ${sc.map(s => sceneCard(s, !vent)).join("")}
+    <div class="field"><label for="sure">${esc(F.sure)}</label>
+      <textarea id="sure" data-f="sure" maxlength="400" placeholder="${esc(vent ? (isAdult(it) ? "예: 주말에만 겨우 쉴 만큼 일이 많아요." : "예: 시험 때문에 주말에도 학원에 가요.") : sc[0] && sc[0].key ? "예: " + sc[0].key : "예: 하나님은 네 마음을 다 아셔.")}">${esc(it.sure)}</textarea>
+      ${vent ? `<p class="hint">${who(it)}가 쓴 말을 그대로 적어 두면, 다음 주에 되돌려 주기 좋아요.</p>` : ""}</div>
+    <div class="field"><label for="split">${esc(F.split)}</label>
+      <textarea id="split" data-f="split" maxlength="400" placeholder="${vent ? "예: 예배가 끝나고 모임이 길어서 지친대요." : "예: 그리스도인들 사이에서도 생각이 여러 가지인 부분"}">${esc(it.split)}</textarea>
+      <p class="hint">${vent ? "따지지 말고 고맙게 받아 두세요. 교사 모임이나 교역자께 전하면 교회가 달라지는 데 보탬이 돼요." : `이런 부분은 이렇게 말할 수 있어요. "${esc(CHURCH_LINE)}"`}</p></div>
+    <div class="field"><label for="unknown">${esc(F.unknown)}</label>
+      <textarea id="unknown" data-f="unknown" maxlength="400" placeholder="${vent ? "예: 정말 바빠서인지, 다른 까닭이 있는지" : "예: 성경이 분명하게 말하지 않는 부분"}">${esc(it.unknown)}</textarea>
+      <p class="hint">${vent ? "모르는 것은 모르는 채로 두어도 돼요. 다른 까닭이 있어 보이면 서두르지 말고 조금 더 들어 주세요." : "모르는 것은 모른다고 해도 됩니다. 다만 \"모르지만, 이건 알아\"를 함께 말해 주세요."}</p></div>
+    ${it.grief ? wishCard(it) : ""}
+    <button class="btn wide" type="button" data-act="toCards">다 적었어요</button>
+  </div>`;
+};
+/* 마지막 카드 아래 '더 준비하고 싶으면' · 소리 내어 한 번 (예전 4단계의 거울) */
+VIEW.practice = () => {
+  const it = byId(S.itemId); if (!it) return VIEW.home();
+  return `<div class="stack stack-lg"><button class="back" type="button" data-act="toCards">← 상담 카드로</button>
+    <h1>소리 내어 한 번</h1>
+    <p>속으로 읽는 것과 입으로 말하는 것은 달라요. ${isAdult(it) ? "그분이" : "아이가"} 앞에 있다고 생각하고, 꺼낼 말을 한 번만 소리 내어 말해 보세요.</p>
+    <p class="say">“${esc(it.sentence)}”</p>
+    <div class="field"><label for="spoken">말한 그대로 적어 보기 <span class="muted small">(적지 않아도 돼요)</span></label>
+      <textarea id="spoken" data-f="spoken" maxlength="400" placeholder="키보드의 마이크를 누르고 말하면 글로 바뀌어요.">${esc(it.spoken)}</textarea></div>
+    <button class="btn" type="button" data-act="spoke">${it.spokeOnce ? "다시 말해 봤어요" : "말해 봤어요"}</button>
+    <div id="mirror">${it.spokeOnce ? mirrorHtml(it) : ""}</div>
+    <button class="btn ghost wide" type="button" data-act="toCards">상담 카드로 돌아가기</button>
   </div>`;
 };
 VIEW.after = () => {
@@ -722,7 +856,6 @@ VIEW.meet = () => {
 /* ---------- 그리기 ---------- */
 function render(top) {
   const y = window.scrollY;
-  if (S.view === "s4" && S.d && (!S.d.sentenceEdited || !String(S.d.sentence || "").trim())) S.d.sentence = defaultSentence(S.d);
   document.body.dataset.view = S.view;
   renderLanding();
   app.innerHTML = (VIEW[S.view] || VIEW.home)();
@@ -734,48 +867,81 @@ function render(top) {
 }
 function go(view, patch) { if (patch) Object.assign(S, patch); S.view = view; render(true); }
 const stepNum = () => Number(String(S.view).replace("s", "")) || 0;
-function finish() {
+/* 마음을 고르면 바로 카드로 저장하고 상담 카드 첫 장을 엽니다(고쳐 쓰는 중이면 그 카드를 고쳐요) */
+function commit() {
   const d = S.d;
   if (!String(d.sentence || "").trim()) d.sentence = defaultSentence(d);
   const id = d.editOf || d.id;
   const old = byId(id) || {};
   const it = Object.assign({}, old, {
-    id, created: old.created || d.created, said: d.said.trim(), age: d.age, mine: String(d.mine || "").trim(), type: d.type, grief: !!d.grief,
+    id, created: old.created || d.created, said: d.said.trim(), age: d.age, mine: String(d.mine || "").trim(), type: d.type, grief: !!d.grief, mood: d.mood,
     sure: String(d.sure || "").trim(), split: String(d.split || "").trim(), unknown: String(d.unknown || "").trim(),
-    sentence: d.sentence.trim(), spoken: String(d.spoken || "").trim(), sunday: old.sunday || nextSundayISO(), status: old.status || "ready", log: old.log || []
+    sentence: String(d.sentence).trim(), sentenceEdited: !!d.sentenceEdited, spoken: String(d.spoken || "").trim(), spokeOnce: !!d.spokeOnce,
+    sunday: old.sunday || nextSundayISO(), status: old.status || "ready", log: old.log || []
   });
   const i = DB.items.findIndex(x => x.id === id);
   if (i >= 0) DB.items[i] = it; else DB.items.push(it);
   DB.draft = null; S.d = null; save();
-  go("s5", { itemId: id, fromList: false });
+  go("card", { itemId: id, card: 0, resAt: 0, sentEdit: false, fromList: false });
 }
 
 /* ---------- 할 일 ---------- */
 const ACT = {
   start() { S.d = newDraft(); keep(); go("s1"); },
-  resume() { S.d = DB.draft; go("s1"); },
+  resume() { S.d = DB.draft; const said = String(S.d.said || "").trim(); go(!said ? "s1" : S.d.age ? "s3" : "s2"); },
   dropDraft() { DB.draft = null; S.d = null; save(); render(false); },
   copyNow() { copy(S.polite ? NOW_POLITE : NOW_KID, "문장을 복사했어요"); },
   polite() { S.polite = !S.polite; render(false); },
   help() { const h = document.getElementById("help"); h.open = true; h.scrollIntoView({ behavior: "smooth", block: "start" }); },
   meet() { go("meet", { meetId: null }); },
   after(el) { go("after", { itemId: el.dataset.id, afterPick: "", afterFeel: "", afterNote: "" }); },
-  view(el) { go("s5", { itemId: el.dataset.id, fromList: true }); },
+  view(el) { go("card", { itemId: el.dataset.id, fromList: true, card: 0, resAt: 0, sentEdit: false }); },
   del(el) { S.delId = el.dataset.id; render(false); },
   delYes(el) { DB.items = DB.items.filter(x => x.id !== el.dataset.id); S.delId = null; save(); render(false); toast("지웠어요"); },
   delNo() { S.delId = null; render(false); },
   prev() { const n = stepNum(); if (n <= 1) go("home"); else go("s" + (n - 1)); },
-  next() { const n = stepNum(); if (n >= 4) finish(); else go("s" + (n + 1)); },
-  age(el) { S.d.age = S.d.age === el.dataset.v ? "" : el.dataset.v; if (!S.d.sentenceEdited) S.d.sentence = ""; keep(); render(false); },
+  next() { const n = stepNum(); if (n < 3) go("s" + (n + 1)); },
+  age(el) { S.d.age = el.dataset.v; if (!S.d.sentenceEdited) S.d.sentence = ""; keep(); go("s3"); },
+  mood(el) {
+    const m = MOODS.find(x => x.k === el.dataset.k); if (!m || !S.d) return;
+    if (S.d.mood !== m.k && !S.d.sentenceEdited) S.d.sentence = "";
+    Object.assign(S.d, { mood: m.k, type: m.type, grief: !!m.grief });
+    commit();
+  },
+  cardPrev() {
+    if ((S.card || 0) > 0) { go("card", { card: S.card - 1, sentEdit: false }); return; }
+    if (S.fromList) { go("home", { fromList: false }); return; }
+    const it = byId(S.itemId); if (!it) { go("home"); return; }
+    /* 첫 장에서 '이전'이면 그 카드의 상담서로 돌아가 마음·누가·한 말을 고칠 수 있어요 */
+    S.d = Object.assign(newDraft(), JSON.parse(JSON.stringify(it)), { editOf: it.id, sentenceEdited: it.sentenceEdited === undefined ? true : !!it.sentenceEdited });
+    go("s3");
+  },
+  cardNext() { go("card", { card: (S.card || 0) + 1, sentEdit: false }); },
+  resSwap() { S.resAt = (S.resAt || 0) + 1; render(false); },
+  sentEdit() {
+    const it = byId(S.itemId);
+    if (S.sentEdit && it && !String(it.sentence || "").trim()) { it.sentence = defaultSentence(it); it.sentenceEdited = false; save(); }
+    S.sentEdit = !S.sentEdit; render(false);
+    if (S.sentEdit) { const ta = document.getElementById("sentence"); if (ta) ta.focus(); }
+  },
+  notes() { go("notes"); },
+  practice() { go("practice"); },
+  toCards() { go("card"); },
   type(el) { S.d.type = el.dataset.k; if (!S.d.sentenceEdited) S.d.sentence = ""; keep(); render(false); },
   takeKey(el) {
     const s = SCENES.find(x => x.id === el.dataset.id); if (!s || !s.key) return;
-    const cur = String(S.d.sure || "").trim();
-    if (!cur.includes(s.key)) S.d.sure = cur ? cur + "\n" + s.key : s.key;
-    keep(); render(false); toast("'확실하게 말할 수 있는 것'에 넣었어요");
+    const onItem = S.view === "notes", d = onItem ? byId(S.itemId) : S.d; if (!d) return;
+    const cur = String(d.sure || "").trim();
+    if (!cur.includes(s.key)) d.sure = cur ? cur + "\n" + s.key : s.key;
+    if (onItem) save(); else keep();
+    render(false); toast("'확실하게 말할 수 있는 것'에 넣었어요");
   },
-  copyPastor() { copy(pastorLine(S.d), "복사했어요. 문자나 메신저에 붙여 넣으세요"); },
-  spoke() { S.d.spokeOnce = true; keep(); render(false); const m = document.getElementById("mirror"); if (m) m.scrollIntoView({ behavior: "smooth", block: "nearest" }); },
+  copyPastor() { const d = S.view === "card" ? byId(S.itemId) : S.d; if (d) copy(pastorLine(d), "복사했어요. 문자나 메신저에 붙여 넣으세요"); },
+  spoke() {
+    const onItem = S.view === "practice", d = onItem ? byId(S.itemId) : S.d; if (!d) return;
+    d.spokeOnce = true; if (onItem) save(); else keep();
+    render(false); const m = document.getElementById("mirror"); if (m) m.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  },
   ics() { const it = byId(S.itemId); if (it) downloadIcs(it); },
   copySent() { const it = byId(S.itemId); if (it) copy(it.sentence, "꺼낼 말을 복사했어요"); },
   home() { go("home", { fromList: false, delId: null }); },
@@ -808,15 +974,16 @@ document.addEventListener("click", e => {
 app.addEventListener("input", e => {
   const el = e.target, f = el.dataset && el.dataset.f; if (!f) return;
   if (f === "afterNote") { S.afterNote = el.value; return; }
-  if (!S.d || f === "grief") return;
-  S.d[f] = el.value;
-  if (f === "sentence") S.d.sentenceEdited = true;
+  const onItem = ["card", "notes", "practice"].includes(S.view), d = onItem ? byId(S.itemId) : S.d;
+  if (!d || f === "grief") return;
+  d[f] = el.value;
+  if (f === "sentence") d.sentenceEdited = true;
   if (f === "said") {
     const box = document.getElementById("risk"), k = riskKey(el.value);
     if (box && box.dataset.k !== k) { box.dataset.k = k; box.innerHTML = riskHtml(el.value); }
     const nx = app.querySelector('[data-act="next"]'); if (nx) nx.disabled = !el.value.trim();
   }
-  keep();
+  if (onItem) save(); else keep();
 });
 app.addEventListener("change", e => {
   const el = e.target;
@@ -836,7 +1003,11 @@ try {
   const u = new URL(location.href);
   if (u.searchParams.has("start")) { startNow = true; u.searchParams.delete("start"); history.replaceState(null, "", u.pathname + u.search + u.hash); }
 } catch (e) {}
-if (startNow) { if (DB.draft && String(DB.draft.said || "").trim()) ACT.resume(); else ACT.start(); }
+/* 본 화면 첫 화면의 상담서('오늘 받은 질문이 있나요?')에서 '다음'을 누르면, 적은 말을 주소에 싣지 않고 이 탭의 sessionStorage로 한 번만 건네받아 '누가 물었나요?'부터 엽니다 */
+let hand = null;
+try { hand = JSON.parse(sessionStorage.getItem("qp-counsel-handoff") || "null"); sessionStorage.removeItem("qp-counsel-handoff"); } catch (e) {}
+if (hand && String(hand.said || "").trim()) { S.d = Object.assign(newDraft(), { said: String(hand.said).trim().slice(0, 600) }); keep(); go("s2"); }
+else if (startNow) { if (DB.draft && String(DB.draft.said || "").trim()) ACT.resume(); else ACT.start(); }
 else render(false);
 })();
 </script>
