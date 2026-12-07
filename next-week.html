@@ -150,6 +150,12 @@ mark { background: var(--mark); color: inherit; border-radius: 0.2rem; padding: 
 .protect { border: 2px solid var(--low); background: var(--low-soft); border-radius: 0.9rem; padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; }
 .protect b { color: var(--low); }
 .protect.soft { border-width: 1px; }
+.protect .pk { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.2rem; }
+.protect .pk li { display: flex; flex-wrap: wrap; column-gap: 0.6rem; margin: 0; }
+.protect .pk li span { color: var(--muted); }
+.protect details.pk-more { border: 0; border-radius: 0; background: none; padding: 0; }
+.protect details.pk-more > summary { min-height: 0; padding: 0.15rem 0; font-size: 0.9rem; color: var(--low); }
+.protect details.pk-more p { margin: 0.4rem 0 0; font-size: 0.95rem; line-height: 1.65; }
 .mirror { border-left: 4px solid var(--accent); background: var(--surface); border-radius: 0.6rem; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.55rem; }
 .mirror.ok { border-left-color: var(--good); }
 .mirror.try { border-left-color: var(--mid); }
@@ -318,7 +324,7 @@ details.cs-det[open] > summary.cs-row::after { transform: rotate(90deg); }
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="site-config.js?v=20261203.3"></script>
-<script src="qp-content.js?v=20261207.1"></script>
+<script src="qp-content.js?v=20261208.1"></script>
 <script src="qp-landing.js?v=20261207.2"></script>
 <script>
 (() => {
@@ -334,17 +340,18 @@ const eul = w => w + (batchim(w) ? "을" : "를");
 
 /* ---------- 본 사이트 내용(qp-content.js)을 함께 씁니다. 파일이 없을 때는 아래 사본으로 동작합니다. ---------- */
 const RISK_COPY = [
-  { k: "abuse", words: ["때리", "때려", "맞았", "체벌", "폭력", "학대", "굶기", "가둬", "협박", "성추행 당", "성추행을 당", "성폭행 당", "성폭행을 당", "성폭력 당", "성폭력을 당", "몰래 만졌", "몸을 만지", "몸을 만졌", "몸을 만져", "거기를 만지", "거기를 만졌", "거기를 만져", "이상한 데를 만지", "이상한 데를 만졌", "이상한 데를 만져", "이상한 곳을 만지", "이상한 곳을 만졌", "이상한 곳을 만져", "가슴을 만지", "가슴을 만졌", "가슴을 만져", "엉덩이를 만지", "엉덩이를 만졌", "엉덩이를 만져", "옷을 벗으라", "옷 벗으라", "옷을 벗으래", "옷 벗으래", "벗은 사진 보내", "벗은 사진을 보내", "몸 사진 보내", "몸 사진을 보내", "몸사진"], text: "아동학대가 의심되면 112(아이지킴콜)에 신고할 수 있습니다. 아이를 탓하지 말고, 혼자 해결하려 하지 마세요." },
-  { k: "self", words: ["죽고 싶", "죽고싶", "자해", "자살", "사라지고 싶", "없어지고 싶", "영원히 자고 싶", "영원히 자고싶", "영원히 잠들고 싶", "영원히 잠들었으면", "안 깨어났으면", "안깨어났으면", "깨어나지 않았으면", "살기 싫", "살기싫", "살고 싶지 않", "살고싶지 않", "살고 싶지가 않", "죽어 버리고 싶", "죽어버리고 싶", "뒤지고 싶", "뒤지고싶", "차라리 죽었으면", "그냥 죽었으면", "내가 죽었으면", "나 죽었으면", "제가 죽었으면", "저 죽었으면", "태어나지 말", "모든 걸 끝내고 싶", "모든 것을 끝내고 싶", "삶을 끝내", "인생을 끝내", "목숨을 끊", "없어지는 게 낫", "없어지는 것이 낫", "없어지는 게 나을", "사라지는 게 낫", "사라지는 게 나을", "사라지면 모든", "사라지면 다 해결", "없어지면 모든", "없어지면 다 해결", "나한테 죽으라", "저한테 죽으라", "나보고 죽으라", "저보고 죽으라", "죽으라고 시켜"], text: "아이가 위험해 보이면 혼자 판단하지 말고 보호자와 전문가에게 바로 알리세요. 자살예방상담전화 109, 청소년상담 1388에서 도움을 받을 수 있습니다." },
-  { k: "cult", words: ["신천지", "JMS", "구원파", "비밀로", "말하지 말", "숨기라", "어머니 하나님", "하나님 어머니", "복음방", "재림주", "구원받은 날짜"], text: "이단·사이비가 의심되면 교사 혼자 해결하려 하지 말고 부모님과 함께, 한국기독교이단상담소협회의 지역 상담소나 소속 교단 이단대책위원회의 도움을 받으세요. 아이를 비난하지 마세요." },
-  { k: "mental", words: ["누가 나를 감시", "누가 저를 감시", "도청당", "도청하고 있", "미행당", "누가 미행", "전파 신호", "환청이 들려", "환청이 계속", "뇌에 칩", "나만 들리", "저만 들리", "나한테만 들리", "저한테만 들리", "다른 사람은 못 듣는", "다른 사람들은 못 듣는", "남들은 못 듣는"], text: "들리지 않는 소리가 들린다거나 누가 감시한다는 생각처럼 현실과 다른 경험이 보이면, 신앙 문제나 영적인 문제로만 보지 말고 보호자와 함께 정신건강의학과 진료로 이어 주세요. 정신건강위기상담전화 1577-0199(24시간)에서 상담받을 수 있고, 자살 생각이 보이면 109, 지금 위험해 보이면 119나 112에 바로 연락하세요." }
+  { k: "abuse", words: ["때리", "때려", "맞았", "한테 맞아", "한테 맞고", "한테맞아", "한테맞고", "에게 맞아", "에게 맞고", "에게맞아", "에게맞고", "체벌", "폭력", "학대", "굶기", "가둬", "협박", "성추행 당", "성추행을 당", "성폭행 당", "성폭행을 당", "성폭력 당", "성폭력을 당", "몰래 만졌", "몸을 만지", "몸을 만졌", "몸을 만져", "거기를 만지", "거기를 만졌", "거기를 만져", "이상한 데를 만지", "이상한 데를 만졌", "이상한 데를 만져", "이상한 곳을 만지", "이상한 곳을 만졌", "이상한 곳을 만져", "가슴을 만지", "가슴을 만졌", "가슴을 만져", "엉덩이를 만지", "엉덩이를 만졌", "엉덩이를 만져", "옷을 벗으라", "옷 벗으라", "옷을 벗으래", "옷 벗으래", "벗은 사진 보내", "벗은 사진을 보내", "몸 사진 보내", "몸 사진을 보내", "몸사진"], short: "아동학대 신고 112", text: "아동학대가 의심되면 112(아이지킴콜)에 신고할 수 있습니다. 아이를 탓하지 말고, 혼자 해결하려 하지 마세요." },
+  { k: "self", words: ["죽고 싶", "죽고싶", "자해", "자살", "사라지고 싶", "없어지고 싶", "영원히 자고 싶", "영원히 자고싶", "영원히 잠들고 싶", "영원히 잠들었으면", "안 깨어났으면", "안깨어났으면", "깨어나지 않았으면", "살기 싫", "살기싫", "살고 싶지 않", "살고싶지 않", "살고 싶지가 않", "죽어 버리고 싶", "죽어버리고 싶", "뒤지고 싶", "뒤지고싶", "차라리 죽었으면", "그냥 죽었으면", "내가 죽었으면", "나 죽었으면", "제가 죽었으면", "저 죽었으면", "태어나지 말", "모든 걸 끝내고 싶", "모든 것을 끝내고 싶", "삶을 끝내", "인생을 끝내", "목숨을 끊", "없어지는 게 낫", "없어지는 것이 낫", "없어지는 게 나을", "사라지는 게 낫", "사라지는 게 나을", "사라지면 모든", "사라지면 다 해결", "없어지면 모든", "없어지면 다 해결", "나한테 죽으라", "저한테 죽으라", "나보고 죽으라", "저보고 죽으라", "죽으라고 시켜"], short: "자살예방상담전화 109 · 청소년상담 1388", text: "아이가 위험해 보이면 혼자 판단하지 말고 보호자와 전문가에게 바로 알리세요. 자살예방상담전화 109, 청소년상담 1388에서 도움을 받을 수 있습니다." },
+  { k: "cult", words: ["신천지", "JMS", "구원파", "비밀로", "말하지 말", "숨기라", "어머니 하나님", "하나님 어머니", "복음방", "재림주", "구원받은 날짜"], short: "한국기독교이단상담소협회 · 교단 이단대책위원회", text: "이단·사이비가 의심되면 교사 혼자 해결하려 하지 말고 부모님과 함께, 한국기독교이단상담소협회의 지역 상담소나 소속 교단 이단대책위원회의 도움을 받으세요. 아이를 비난하지 마세요." },
+  { k: "mental", words: ["누가 나를 감시", "누가 저를 감시", "도청당", "도청하고 있", "미행당", "누가 미행", "전파 신호", "환청이 들려", "환청이 계속", "뇌에 칩", "나만 들리", "저만 들리", "나한테만 들리", "저한테만 들리", "다른 사람은 못 듣는", "다른 사람들은 못 듣는", "남들은 못 듣는"], short: "정신건강위기상담전화 1577-0199", text: "들리지 않는 소리가 들린다거나 누가 감시한다는 생각처럼 현실과 다른 경험이 보이면, 신앙 문제나 영적인 문제로만 보지 말고 보호자와 함께 정신건강의학과 진료로 이어 주세요. 정신건강위기상담전화 1577-0199(24시간)에서 상담받을 수 있고, 자살 생각이 보이면 109, 지금 위험해 보이면 119나 112에 바로 연락하세요." },
+  { k: "gamble", words: ["도박 사이트", "도박사이트", "도박해", "도박 해", "도박했", "도박 했", "도박하고", "도박 하고", "도박 빚", "도박빚", "도박에 빠", "도박 중독", "도박중독", "도박으로 돈", "토토사이트", "토토 사이트", "사설토토", "사설 토토", "불법토토", "불법 토토", "스포츠토토", "스포츠 토토", "토토해", "토토 해", "토토했", "토토 했", "토토로 돈", "베팅", "바카라", "파워볼", "홀덤", "꽁머니", "슬롯머신", "돈을 땄", "돈 땄", "돈을 걸고", "돈 걸고"], short: "한국도박문제예방치유원 1336", text: "도박이 의심되면 꾸짖기 전에 먼저 들어 주세요. 아이와 가족은 한국도박문제예방치유원 1336(국번 없이, 무료)에서 상담받을 수 있어요. 돈 때문에 협박을 받고 있으면 112에 신고하세요." }
 ];
 const RISKS = (typeof RISK !== "undefined" && Array.isArray(RISK)) ? RISK : RISK_COPY;
 const SCENES = (typeof SCEN !== "undefined" && Array.isArray(SCEN)) ? SCEN : [];
 const CORES = (typeof CORE_MSG !== "undefined" && CORE_MSG) ? CORE_MSG : {};
 const CHURCH_LINE = (typeof CHURCH_SCRIPT === "string" && CHURCH_SCRIPT) ? CHURCH_SCRIPT : "우리 교회는 이렇게 가르쳐. 다른 교회들은 다르게 보기도 해. 더 궁금하면 목사님께도 같이 여쭤보자.";
 const risksIn = t => { t = String(t || ""); return RISKS.filter(r => Array.isArray(r.words) && r.words.some(w => t.includes(w))); };
-const RISK_NAME = { abuse: "학대가 의심될 때", self: "자해나 자살이 걱정될 때", cult: "이단·사이비가 의심될 때", mental: "현실과 다른 경험을 말할 때" };
+const RISK_NAME = { abuse: "학대가 의심될 때", self: "자해나 자살이 걱정될 때", cult: "이단·사이비가 의심될 때", mental: "현실과 다른 경험을 말할 때", gamble: "도박이 의심될 때" };
 
 
 /* ---------- 질문의 네 갈래 (성교육 교사들의 질문 상자 구분을 신앙 질문에 맞게 빌려 옴) + 털어놓는 말 (이 노트에서 덧붙임) ---------- */
@@ -441,7 +448,13 @@ const FIRST_LINE = {
 const SITE = window.QP_SITE || {};
 const AI_URL = /^https?:\/\/\S+$/.test(String(SITE.aiEndpoint || "").trim()) ? String(SITE.aiEndpoint).trim() : "";
 let aiDown = false;   /* 한도에 닿았거나 연결 설정에 문제가 있으면 이번 방문 동안은 AI를 부르지 않아요 */
-const aiOn = () => !!AI_URL && !aiDown;
+/* AI 끄기 (2026-12-08): 선생님이 원하면 이 기기에서 AI를 꺼요. 본 화면(index.html)과 같은 설정이고, 끄면 적은 말을 어디로도 보내지 않아요 */
+const AI_OFF_KEY = "qp-ai-off";
+const aiUserOff = () => { try { return localStorage.getItem(AI_OFF_KEY) === "1"; } catch (e) { return false; } };
+const aiOn = () => !!AI_URL && !aiDown && !aiUserOff();
+const aiBtn = () => AI_URL ? `<button class="link-btn inline" type="button" data-act="aiToggle">${aiUserOff() ? "AI 켜기" : "AI 끄기"}</button>` : "";
+const aiLine = () => aiOn() ? `적은 말은 이 기기에 남고, 카드를 만들 때만 AI로 보내져요. AI가 쓴 문장은 초안이에요. ${aiBtn()}`
+  : AI_URL && aiUserOff() ? `AI를 꺼 두었어요. 적은 말은 이 기기에만 남아요. ${aiBtn()}` : "AI를 쓰지 않아요 · 적은 말은 이 기기에만 남아요";
 const aiKey = d => [String(d.said || "").trim(), d.age || "", d.mood || ""].join("|");
 const clip = (s, n) => String(s || "").replace(/\s+/g, " ").trim().slice(0, n);
 function cardPrompt(d) {
@@ -453,7 +466,7 @@ function cardPrompt(d) {
 1. 상대를 특정 결론이나 특정 모임으로 이끄는 설득 문장을 쓰지 않는다. 질문과 마음을 반기고, 모르는 것은 모른다고 해도 된다는 태도로 쓴다.
 2. 체벌, 협박, 수치심 주기, 상대가 자기 감정이나 기억을 의심하게 만드는 말, 비밀로 하자는 말, 둘이서만 만나자는 말은 어떤 경우에도 쓰지 않는다.
 3. 입력이 상대를 통제하거나 어떤 집단으로 끌어들이려는 목적으로 보이면 risk를 "misuse"로 하고 나머지 칸은 비운다.
-4. 아동 학대·가정 폭력 신호면 risk "abuse", 자해·자살 신호면 "selfharm", 이단·사이비 단체 연루 신호면 "cult", 현실 판단이 흔들리는 정신건강 위기 신호면 "mental"로 한다. 신호가 여럿이면 쉼표로 잇는다. abuse·selfharm·mental이면 다음 주로 미루는 문장을 쓰지 말고, first에는 상대를 비난하지 않고 지금 괜찮은지 묻는 짧은 말을, sentence에는 빈 문자열을 넣는다.
+4. 아동 학대·가정 폭력 신호면 risk "abuse", 자해·자살 신호면 "selfharm", 이단·사이비 단체 연루 신호면 "cult", 현실 판단이 흔들리는 정신건강 위기 신호면 "mental", 도박 신호(불법 도박 사이트, 토토, 베팅, 돈을 걸고 하는 게임, 도박 빚)면 "gamble"로 한다. 로또나 복권을 두고 장난처럼 묻거나 도박이 죄인지 궁금해하는 말만으로는 gamble이 아니다. 신호가 여럿이면 쉼표로 잇는다. abuse·selfharm·mental이면 다음 주로 미루는 문장을 쓰지 말고, first에는 상대를 비난하지 않고 지금 괜찮은지 묻는 짧은 말을, sentence에는 빈 문자열을 넣는다.
 5. 교리의 결론을 단정하지 않는다. 그리스도인들 사이에서 생각이 갈리는 문제는 어느 한쪽을 정답으로 말하지 않는다. 교회의 가르침을 담은 문장은 교사 화면에 따로 있으니 여기서는 쓰지 않는다.
 6. 말투: ${adult ? "상대가 청년·어른이니 쉬운 존댓말로 쓴다." : "상대가 아이·청소년이니 선생님이 아이에게 하는 다정한 반말로 쓴다."}${/초등|유아/.test(d.age || "") ? " 초등학생 이하라 아주 쉬운 말로 짧게 쓴다." : ""}
 7. 고른 마음에 맞춘다. 흔들림이면 안심과 함께 있겠다는 말, 호기심이면 같이 찾아보자는 말과 먼저 생각을 묻기, 반박하고 싶음이면 진지하게 받아 주고 어디서 들었는지 묻기와 인정할 것은 인정하기, 상처면 자료보다 마음을 먼저, 질문보다 털어놓는 말이면 설득 없이 형편을 알아주기, 잘 모르겠어요면 먼저 마음을 묻는 질문.
@@ -508,13 +521,13 @@ async function askCards(key) {
   S.d.ai = ai;
   commit();
 }
-/* 1장 맨 위 보호 안내: 낱말로 찾은 것과 AI가 알려 준 신호를 함께 띄워요 */
-const AI_RISK = { abuse: "abuse", selfharm: "self", cult: "cult", mental: "mental" };
+/* 1장 맨 위 보호 안내: 낱말로 찾은 것과 AI가 알려 준 신호를 한 상자에 함께 띄워요 */
+const AI_RISK = { abuse: "abuse", selfharm: "self", cult: "cult", mental: "mental", gamble: "gamble" };
 function riskAll(it) {
-  const words = risksIn(it.said).map(r => r.k);
+  const words = risksIn(it.said);
   const ai = it.ai && it.ai.status === "done" ? String(it.ai.risk || "").split(/[\s,·/|]+/).map(x => AI_RISK[x.trim()]).filter(Boolean) : [];
-  const extra = [...new Set(ai)].filter(k => !words.includes(k)).map(k => RISKS.find(r => r.k === k)).filter(Boolean);
-  return riskHtml(it.said) + (extra.length ? `<div class="protect" role="alert"><b>${extra.some(r => r.k !== "cult") ? "이 일은 다음 주로 미루지 마세요" : "혼자 해결하려 하지 마세요"}</b>${extra.map(r => `<span>${esc(r.text)}</span>`).join("")}</div>` : "");
+  const extra = [...new Set(ai)].filter(k => !words.some(r => r.k === k)).map(k => RISKS.find(r => r.k === k)).filter(Boolean);
+  return protectBox([...words, ...extra]);
 }
 
 /* ---------- 보호 카드 (2026-12-07): 학대·자해·자살·정신건강 위기 신호면 다음 주일 준비 대신 '오늘' 할 일로 넉 장을 바꿔요 ----------
@@ -729,11 +742,16 @@ function downloadIcs(it) {
 }
 
 /* ---------- 화면 조각 ---------- */
-function riskHtml(text) {
-  const list = risksIn(text); if (!list.length) return "";
-  const urgent = list.some(r => r.k !== "cult");
-  return `<div class="protect" role="alert"><b>${urgent ? "이 일은 다음 주로 미루지 마세요" : "혼자 해결하려 하지 마세요"}</b>${list.map(r => `<span>${esc(r.text)}</span>`).join("")}</div>`;
+/* 보호 안내 상자 (2026-12-08): 무엇이 걱정되는지와 연락할 곳만 보이고, 긴 안내는 '자세히'에 접어 둬요.
+   학대·자해·자살·정신건강은 '오늘' 할 일이고, 이단·도박은 혼자 해결하지 말라는 안내예요 */
+function protectBox(list) {
+  if (!list.length) return "";
+  const urgent = list.some(r => URGENT.includes(r.k));
+  return `<div class="protect" role="alert"><b>${urgent ? "이 일은 다음 주로 미루지 마세요" : "혼자 해결하려 하지 마세요"}</b>
+    <ul class="pk">${list.map(r => `<li><span>${esc(RISK_NAME[r.k] || "보호가 먼저예요")}</span>${esc(r.short || "")}</li>`).join("")}</ul>
+    <details class="pk-more"><summary>자세히</summary>${list.map(r => `<p>${esc(r.text)}</p>`).join("")}</details></div>`;
 }
+function riskHtml(text) { return protectBox(risksIn(text)); }
 const riskKey = text => risksIn(text).map(r => r.k).join(",");
 function stepHead(n, title, extra) {
   return `<button class="back" type="button" data-act="prev">← ${n === 1 ? "처음으로" : "이전"}</button>${extra || ""}
@@ -882,7 +900,7 @@ function beforeItems() {
   const ai = aiOn();
   return [
     ["알아볼 수 있는 말은 빼 주세요", "아이·가족·친구·교회 사람의 이름, 학교와 반, 사는 동네, 연락처, SNS 아이디가 그래요. 날짜와 장소까지 다 들어간 사연처럼, 누구 이야기인지 알 만큼 자세한 내용도 줄여 주세요."],
-    ["적은 말이 가는 곳", ai ? "적은 말은 이 기기(브라우저)에 남아요. 카드를 만들 때 그 말과 나이·마음만 AI(Anthropic의 Claude)로 보내져요. 여럿이 쓰는 컴퓨터라면 다 쓴 뒤 처음 화면에서 지워 주세요." : "적은 말은 이 기기(브라우저)에만 남고, 어디로도 보내지 않아요. 여럿이 쓰는 컴퓨터라면 다 쓴 뒤 처음 화면에서 지워 주세요."],
+    ["적은 말이 가는 곳", ai ? "적은 말은 이 기기(브라우저)에 남아요. 카드를 만들 때 그 말과 나이·마음만 AI(Anthropic의 Claude)로 보내져요. 'AI 끄기'를 누르면 어디로도 보내지 않아요. 여럿이 쓰는 컴퓨터라면 다 쓴 뒤 처음 화면에서 지워 주세요." : "적은 말은 이 기기(브라우저)에만 남고, 어디로도 보내지 않아요. 여럿이 쓰는 컴퓨터라면 다 쓴 뒤 처음 화면에서 지워 주세요."],
     ai ? ["AI가 쓴 문장은 초안이에요", "아이에게 맞는지 선생님이 보고 고쳐 주세요. 신앙 내용이 헷갈리면 담당 교역자와 확인하세요."] : null,
     ["위험한 이야기는 사람에게", "학대·자해·자살 같은 말이 보이면 카드가 보호 카드로 바뀌어요. 이 사이트는 누구에게도 알리거나 신고하지 않아요. 선생님이 직접 보호자·교역자에게 알리고, 위급하면 112·119에 연락하세요."],
     ["비밀로 해 주겠다고 약속하지 마세요", "아이를 지키려고 도와줄 사람에게 알릴 수 있다고 말해 주세요."],
@@ -898,10 +916,10 @@ VIEW.s1 = () => {
     <div class="field"><label class="sr" for="said">아이가 한 말</label>
       <textarea id="said" data-f="said" maxlength="600" placeholder="예: 선생님, 우리 콩이가 죽었어요. 콩이도 천국에 갔어요?">${esc(d.said)}</textarea>
       <p class="hint">이름, 학교·반, 사는 곳, 연락처처럼 아이나 다른 사람을 알아볼 수 있는 말은 빼고 ‘친구’, ‘삼촌’처럼 적어 주세요.</p>
-      <p class="hint">아이가 지금 위험해 보이면, 카드를 만들기 전에 보호자나 교역자에게 먼저 알리세요. 위급하면 112·119에 연락하세요.</p></div>
+      <p class="hint" id="riskHint"${risksIn(d.said).length ? " hidden" : ""}>아이가 지금 위험해 보이면, 카드를 만들기 전에 보호자나 교역자에게 먼저 알리세요. 위급하면 112·119에 연락하세요.</p></div>
     <div id="risk" data-k="${esc(riskKey(d.said))}">${riskHtml(d.said)}</div>
     <button class="btn wide" type="button" data-act="next" ${d.said.trim() ? "" : "disabled"}>다음</button>
-    <p class="cs-tiny">${aiOn() ? "적은 말은 이 기기에 남고, 카드를 만들 때만 AI로 보내져요. AI가 쓴 문장은 초안이에요." : "AI를 쓰지 않아요 · 적은 말은 이 기기에만 남아요"}</p>
+    <p class="cs-tiny">${aiLine()}</p>
     <details class="cs-before"><summary>쓰기 전에 알아 둘 것</summary>${beforeList()}</details>
   </div>`;
 };
@@ -921,7 +939,7 @@ VIEW.s3 = () => {
     <div class="cs-list" role="group" aria-label="어떤 마음 같았나요">${MOODS.map(m => `<button type="button" class="cs-opt" data-act="mood" data-k="${m.k}" aria-pressed="${d.mood === m.k}"${S.aiWait ? " disabled" : ""}><b>${esc(m.t)}</b><span>${esc(m.d)}</span></button>`).join("")}</div>
     ${S.aiWait ? `<div class="cs-wait" role="status"><span class="cs-spin" aria-hidden="true"></span><p>${isAdult(d) ? "그분이" : "아이가"} 한 말에 맞춰 카드를 쓰고 있어요. 몇 초 걸려요.</p><button class="link-btn" type="button" data-act="aiSkip">기다리지 않고 바로 보기</button></div>` : ""}
     <p class="hint">정답은 없어요. ${isAdult(d) ? "그분을" : "그 아이를"} 아는 사람은 선생님이니까요.</p>
-    ${aiOn() ? `<p class="hint">고르면 ${isAdult(d) ? "그분이" : "아이가"} 한 말과 고른 내용이 AI(Claude)로 보내져, 그 말에 맞춘 카드를 써요. 이 사이트는 그 글을 저장하지 않아요.</p>` : ""}
+    ${aiOn() ? `<p class="hint">고르면 ${isAdult(d) ? "그분이" : "아이가"} 한 말과 고른 내용이 AI(Claude)로 보내져, 그 말에 맞춘 카드를 써요. 이 사이트는 그 글을 저장하지 않아요. ${aiBtn()}</p>` : ""}
   </div>`;
 };
 
@@ -1156,6 +1174,13 @@ const ACT = {
     commit();
   },
   aiSkip() { if (S.aiCtl) S.aiCtl.abort(); },
+  aiToggle() {
+    const off = !aiUserOff();
+    try { if (off) localStorage.setItem(AI_OFF_KEY, "1"); else localStorage.removeItem(AI_OFF_KEY); } catch (e) {}
+    if (off && S.aiCtl) S.aiCtl.abort();   /* 카드를 쓰는 중이면 멈추고 검토한 문장으로 보여 줘요 */
+    footRefresh(); render(false);
+    toast(off ? "AI를 껐어요. 적은 말을 어디로도 보내지 않아요." : "AI를 켰어요. 카드를 만들 때 적은 말이 AI로 가요.");
+  },
   cardPrev() {
     if ((S.card || 0) > 0) { go("card", { card: S.card - 1, sentEdit: false }); return; }
     if (S.fromList) { go("home", { fromList: false }); return; }
@@ -1229,7 +1254,7 @@ app.addEventListener("input", e => {
   if (f === "sentence") d.sentenceEdited = true;
   if (f === "said") {
     const box = document.getElementById("risk"), k = riskKey(el.value);
-    if (box && box.dataset.k !== k) { box.dataset.k = k; box.innerHTML = riskHtml(el.value); }
+    if (box && box.dataset.k !== k) { box.dataset.k = k; box.innerHTML = riskHtml(el.value); const rh = document.getElementById("riskHint"); if (rh) rh.hidden = !!k; }
     const nx = app.querySelector('[data-act="next"]'); if (nx) nx.disabled = !el.value.trim();
   }
   if (onItem) save(); else keep();
@@ -1244,10 +1269,16 @@ const sizeBtn = document.getElementById("sizeBtn");
 function applySize(big) { document.documentElement.classList.toggle("big", big); sizeBtn.setAttribute("aria-pressed", String(big)); sizeBtn.textContent = big ? "글자 보통" : "글자 크게"; }
 try { applySize(localStorage.getItem("qp-big") === "1"); } catch (e) { applySize(false); }
 sizeBtn.addEventListener("click", () => { const big = !document.documentElement.classList.contains("big"); applySize(big); try { localStorage.setItem("qp-big", big ? "1" : "0"); } catch (e) {} });
-try {
-  document.getElementById("beforeFoot").innerHTML = beforeList();
-  if (!AI_URL) document.getElementById("footNote").textContent = "여기 적은 내용은 이 기기(브라우저)에만 저장되고 어디로도 보내지 않습니다. 이 화면은 AI를 쓰지 않습니다.";
-} catch (e) {}
+function footRefresh() {
+  try {
+    document.getElementById("beforeFoot").innerHTML = beforeList();
+    document.getElementById("footNote").innerHTML = !AI_URL ? "여기 적은 내용은 이 기기(브라우저)에만 저장되고 어디로도 보내지 않습니다. 이 화면은 AI를 쓰지 않습니다."
+      : aiUserOff() ? `여기 적은 내용은 이 기기(브라우저)에만 저장되고 어디로도 보내지 않아요. AI를 꺼 두었어요. ${aiBtn()}`
+      : `여기 적은 내용은 이 기기(브라우저)에 저장돼요. 상담 카드를 만들 때만 적은 말과 나이·마음이 AI로 보내져요. ${aiBtn()}`;
+  } catch (e) {}
+}
+footRefresh();
+document.querySelector(".foot").addEventListener("click", e => { const b = e.target.closest('[data-act="aiToggle"]'); if (b) { e.preventDefault(); ACT.aiToggle(); } });
 document.getElementById("helpList").innerHTML = RISKS.map(r => `<div class="protect soft"><b>${esc(RISK_NAME[r.k] || "보호가 먼저입니다")}</b><span>${esc(r.text)}</span></div>`).join("");
 
 /* 본 화면의 '이번 주 준비 시작하기'(next-week.html?start=1)로 오면 바로 첫 단계를 엽니다. 쓰던 준비가 있으면 그것을 이어요. */
