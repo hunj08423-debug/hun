@@ -26,7 +26,8 @@
       { n: 3, title: '할렐루야가 처음 울린 날', kit: '30분 · 우리 교회 작은 음악회', teacher: true },
       { n: 4, title: '100년 전 서울의 교회', kit: '한 달 · 우리 교회는 몇 살일까', teacher: true },
       { n: 5, title: '성탄 식탁에는 어떤 빵이 오를까', kit: '40분 · S자 빵 굽고 나누기', teacher: true },
-      { n: 6, title: '성당이 천문대였다고?', kit: '한 달 · 우리 교회 햇빛 자오선', teacher: true }
+      { n: 6, title: '성당이 천문대였다고?', kit: '한 달 · 우리 교회 햇빛 자오선', teacher: true },
+      { n: 7, label: '요즘 이야기', title: '올해의 구절은 ‘본받지 말고’', kit: '20분 · 우리 교회 올해의 구절', teacher: true }
     ],
     /* 주일마다 권하는 이야기. 날짜가 지나면 다음 것을 보여 줘요. */
     weeks: [
@@ -63,7 +64,7 @@
       : '<span class="jgb-soon">교사용 한 장 · 준비 중</span>';
     return '<div class="jgb-row' + (big ? ' big' : '') + '">' +
       '<img class="jgb-thumb" src="' + thumbUrl(s.n) + '" alt="" loading="lazy" decoding="async">' +
-      '<div class="jgb-rtxt"><span class="jgb-num">이야기 ' + s.n + '</span>' +
+      '<div class="jgb-rtxt"><span class="jgb-num">' + esc(s.label || ('이야기 ' + s.n)) + '</span>' +
       '<a class="jgb-rtitle" href="' + storyUrl(s.n) + '">' + esc(s.title) + '</a>' +
       '<span class="jgb-kit">' + esc(s.kit) + '</span>' +
       '<span class="jgb-acts"><a class="jgb-link" href="' + storyUrl(s.n) + '">이야기 보기</a>' + teach + '</span></div></div>';
@@ -139,7 +140,7 @@
         '<p class="jgb-note" aria-live="polite">' + NOTE + '</p>' +
       '</div>' +
       (wk ? '<div class="jgb-week"><p class="jgb-when"><b>' + esc(week.when) + '</b>에는 · ' + esc(week.why) + '</p>' + row(wk, true) + '</div>' : '') +
-      '<details class="jgb-all"><summary>여섯 이야기와 교사용 한 장</summary><ol class="jgb-list">' +
+      '<details class="jgb-all"><summary>여섯 이야기와 요즘 이야기, 교사용 한 장</summary><ol class="jgb-list">' +
         ISSUE.stories.map(function (s) { return '<li>' + row(s, false) + '</li>'; }).join('') +
       '</ol></details>' +
       '<p class="jgb-credit">' + esc(ISSUE.coverCredit) + '</p>' +

@@ -23,6 +23,8 @@
 | img/s6-giotto.webp | 조토, 「동방박사의 경배」(1305년 무렵, 스크로베니 예배당) | [위키미디어 공용](https://commons.wikimedia.org/wiki/File:Giotto_di_Bondone_-_No._18_Scenes_from_the_Life_of_Christ_-_2._Adoration_of_the_Magi_-_WGA09195.jpg) | 퍼블릭 도메인 |
 | img/s6-winter.jpg | 자오선 끝 동지 표시판 | Ilario, Cassinam · [위키미디어 공용](https://commons.wikimedia.org/wiki/File:Bologna060.jpg) | CC BY 2.5 |
 | img/s6-summer.jpg | 하지 낮 1시의 햇빛 | Elisabetta Bignami · [위키미디어 공용](https://commons.wikimedia.org/wiki/File:Proiezione_del_sole_attraverso_la_meridiana_di_san_Petronio_a_Bologna_nel_giorno_del_solstizio_d%27estate.jpg) | CC BY-SA 4.0 |
+| img/s7-cover.jpg, s7-merian.jpg, s7-band.jpg, PC판 s7pc-cover.jpg, s7pc-merian.jpg, s7pc-butterfly.jpg (위키미디어 공용의 1280px판에서 잘라 씀), thumb/7.jpg | 마리아 지빌라 메리안, 『수리남 곤충의 탈바꿈』(1705) 도판 7과 그 부분 (요즘 이야기) | 네덜란드 왕립도서관 소장본(KW 1792 A 19) · [위키미디어 공용](https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat07.jpg) | 퍼블릭 도메인 |
+| img/s7-ravenna.jpg, PC판 s7pc-ravenna.jpg | 라벤나 갈라 플라치디아 영묘의 「선한 목자」 모자이크(5세기 전반) (요즘 이야기) | The Yorck Project · [위키미디어 공용](https://commons.wikimedia.org/wiki/File:Meister_des_Mausoleums_der_Galla_Placidia_in_Ravenna_002.jpg) | 퍼블릭 도메인 |
 | og/*.jpg | 카톡·메신저 미리보기 그림 | 위 그림과 사이트 그림을 1200×628로 잘라 만듦 | 원래 그림의 조건을 따름 |
 
 아직 채울 것: 이야기 4의 Gapo 사진(성당 먼 모습)과 Ryuch 사진(배재학당 동관)의 위키미디어 공용 파일 주소. 화면에는 만든 이와 이용 조건을 이미 밝혔어요.
