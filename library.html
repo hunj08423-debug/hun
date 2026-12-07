@@ -397,6 +397,133 @@ dialog#sheet::backdrop { background: rgba(27, 26, 23, .5); }
 .foot { padding: 36px 0 60px; border-top: 2px solid var(--ink); color: var(--muted); font-size: 13.5px; }
 .foot .fm { margin: 0 0 10px; color: var(--ink); font-family: var(--serif); font-size: 17px; font-weight: 700; }
 .foot ul { margin: 0 0 18px; padding-left: 18px; }
+
+/* 웹·글 실물 모양 (2026-12-07): 기사·연재 글은 오려 둔 신문 조각, 뉴스레터는 편지 봉투, 사이트는 간판, 영어 자료는 항공 우편 */
+.webs.w2 { gap: 46px 40px; }
+@media (min-width: 1040px) { .webs.w2 { grid-template-columns: 1fr 1fr; } }
+.wi { position: relative; }
+.w-tape { position: absolute; z-index: 2; top: -11px; left: 50%; width: 96px; height: 24px; margin-left: -48px; background: rgba(212, 160, 58, .38); transform: rotate(var(--r, -3deg)); }
+.w-scw { display: block; filter: drop-shadow(0 1px 1px rgba(27, 26, 23, .12)) drop-shadow(0 10px 14px rgba(27, 26, 23, .12)); transform: rotate(var(--t, -.6deg)); transition: transform .2s; }
+.wi:hover .w-scw { transform: rotate(0) translateY(-3px); }
+.w-scrap { display: flex; flex-direction: column; gap: 10px; padding: 30px 26px 34px; background: #FFFCF3; clip-path: polygon(0 1.6%, 5% 0, 11% 1.2%, 18% .2%, 26% 1.4%, 33% 0, 41% 1%, 49% .1%, 57% 1.3%, 65% 0, 73% 1.1%, 81% .2%, 89% 1.4%, 95% 0, 100% 1.2%, 100% 98.6%, 94% 100%, 87% 98.8%, 80% 99.9%, 72% 98.7%, 64% 100%, 56% 98.9%, 48% 99.8%, 40% 98.6%, 32% 100%, 24% 98.9%, 16% 99.9%, 9% 98.7%, 4% 100%, 0 98.4%); }
+.w-mast { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding-bottom: 8px; border-bottom: 3px double var(--ink); }
+.w-mast b { font-family: var(--serif); font-size: 17px; font-weight: 700; letter-spacing: .02em; }
+.w-mast span, .w-src { color: var(--muted); font-size: 12.5px; }
+.w-kind { color: var(--ochre-ink); font-size: 12.5px; font-weight: 600; }
+.w-sh { font-family: var(--serif); font-size: 21px; font-weight: 700; line-height: 1.42; letter-spacing: -.01em; }
+.w-lab { margin-top: 6px; color: var(--muted); font-size: 12.5px; font-weight: 600; }
+.w-hl { font-size: 17px; font-weight: 600; line-height: 1.75; }
+.w-hl mark, .m-l mark { color: inherit; background: linear-gradient(transparent 50%, #F6DA6B 50%, #F6DA6B 92%, transparent 92%) no-repeat 0 0 / 100% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.w-hl mark { background-size: 0% 100%; animation: wswipe 1s ease-out forwards; animation-delay: var(--d, .4s); }
+@keyframes wswipe { to { background-size: 100% 100%; } }
+.w-warn { align-self: flex-start; padding: 3px 10px; background: #F3E6C4; color: var(--ochre-ink); font-size: 12.5px; font-weight: 600; }
+.w-foot { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; padding-top: 10px; border-top: 1px dashed rgba(27, 26, 23, .22); color: var(--ink2); font-size: 13px; }
+.w-foot span:first-child { font-weight: 600; }
+.w-env { position: relative; display: flex; flex-direction: column; gap: 14px; min-height: 240px; padding: 26px 24px 22px; overflow: hidden; border: 1px solid rgba(110, 75, 18, .25); background: #F1E6CF; box-shadow: 0 8px 16px -10px rgba(27, 26, 23, .35); transition: transform .2s; }
+.w-env::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 92px; background: #E7D7B4; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.w-env > * { position: relative; }
+.w-stamp { position: absolute; top: 18px; right: 18px; display: flex; align-items: center; justify-content: center; width: 62px; height: 74px; padding: 6px; border: 3px dotted #C9B58F; background: var(--sheet); color: var(--teal-ink); font-family: var(--serif); font-size: 12.5px; font-weight: 700; line-height: 1.3; text-align: center; }
+.w-from { padding-right: 76px; color: #4A3B20; font-size: 12.5px; }
+.w-from small, .w-to small { display: block; font-size: 12.5px; }
+.w-from b { display: block; font-size: 14px; font-weight: 600; }
+.w-to { margin-top: 22px; padding-left: 18px; border-left: 3px solid var(--teal-ink); color: #4A3B20; }
+.w-to b { display: block; color: var(--ink); font-family: var(--serif); font-size: 20px; font-weight: 700; line-height: 1.45; }
+.w-lately { color: var(--ink2); font-size: 14px; line-height: 1.65; }
+.w-lately b { margin-right: 6px; color: var(--ochre-ink); font-weight: 600; }
+.wi:hover .w-env, .wi:hover .w-air { transform: translateY(-3px); }
+.w-sgw { display: flex; flex-direction: column; }
+.w-rail { height: 14px; margin: 0 22%; border-left: 2px solid var(--plank); border-right: 2px solid var(--plank); }
+.w-sign { display: flex; flex-direction: column; gap: 6px; padding: 20px 20px 18px; border-radius: 6px; background: var(--teal-ink); color: #FBF9F5; box-shadow: inset 0 0 0 3px var(--teal-ink), inset 0 0 0 4px rgba(251, 249, 245, .35); transition: transform .2s; }
+.wi:hover .w-sign { transform: rotate(-1deg); }
+.w-sign b { font-family: var(--serif); font-size: 19px; font-weight: 700; line-height: 1.35; }
+.w-sign span { color: var(--teal-tint); font-size: 14px; line-height: 1.55; }
+.w-first { display: block; margin: 14px 2px 0; font-size: 14px; line-height: 1.6; }
+.w-first b { margin-right: 6px; color: var(--teal-ink); font-weight: 600; }
+.w-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 2px 0; }
+.w-tags span { padding: 2px 9px; border: 1px solid rgba(27, 26, 23, .2); background: var(--sheet); color: var(--ink2); font-size: 12px; }
+.w-air { display: flex; flex-direction: column; gap: 8px; min-height: 190px; padding: 22px 20px 18px; border: 8px solid transparent; border-image: repeating-linear-gradient(45deg, #B5452F 0 9px, #FBF9F5 9px 18px, #2C5682 18px 27px, #FBF9F5 27px 36px) 8; background: var(--sheet); transition: transform .2s; }
+.w-who { color: #2C5682; font-size: 12.5px; font-weight: 600; }
+.w-air b { font-family: var(--serif); font-size: 17px; font-weight: 700; line-height: 1.4; }
+.w-d { color: var(--ink2); font-size: 14px; line-height: 1.6; }
+.w-pm { align-self: flex-start; margin-top: auto; padding: 2px 10px; border: 1.5px solid #B5452F; border-radius: 999px; color: #B5452F; font-size: 12px; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .w-hl mark { animation: none; background-size: 100% 100%; } .w-scw, .w-env, .w-sign, .w-air { transition: none; } }
+/* 같은 실물을 작게 (모든 자료 카드, 오늘은 이것 하나) */
+.m-scrap { display: flex; flex-direction: column; gap: 6px; width: 80%; padding: 13px 14px 15px; background: #FFFCF3; box-shadow: 0 10px 16px -10px rgba(27, 26, 23, .45); transform: rotate(-1deg); text-align: left; }
+.m-mast { display: flex; justify-content: space-between; gap: 8px; overflow: hidden; padding-bottom: 4px; border-bottom: 3px double var(--ink); color: var(--muted); font-size: 11px; white-space: nowrap; }
+.m-mast b { color: var(--ink); font-family: var(--serif); font-size: 13px; }
+.m-h { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-family: var(--serif); font-size: 15px; font-weight: 700; line-height: 1.35; }
+.m-l { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 12.5px; font-weight: 600; line-height: 1.6; }
+.m-env { position: relative; display: flex; flex-direction: column; gap: 8px; width: 80%; padding: 15px 16px 14px; overflow: hidden; border: 1px solid rgba(110, 75, 18, .25); background: #F1E6CF; text-align: left; }
+.m-env::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 46%; background: #E7D7B4; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.m-env > * { position: relative; }
+.m-stamp { position: absolute; top: 10px; right: 10px; width: 30px; height: 36px; border: 2px dotted #C9B58F; background: var(--sheet); }
+.m-from { padding-right: 40px; color: #4A3B20; font-size: 11.5px; line-height: 1.4; }
+.m-to { padding-left: 10px; border-left: 3px solid var(--teal-ink); font-family: var(--serif); font-size: 14.5px; font-weight: 700; line-height: 1.4; }
+.m-sgw { display: flex; flex-direction: column; width: 72%; text-align: left; }
+.m-rail { height: 12px; margin: 0 22%; border-left: 2px solid var(--plank); border-right: 2px solid var(--plank); }
+.m-sign { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 6px; background: var(--teal-ink); color: #FBF9F5; box-shadow: inset 0 0 0 3px var(--teal-ink), inset 0 0 0 4px rgba(251, 249, 245, .35); }
+.m-sign b { font-family: var(--serif); font-size: 16px; line-height: 1.3; }
+.m-sign span { color: var(--teal-tint); font-size: 12.5px; line-height: 1.45; }
+.m-air { display: flex; flex-direction: column; gap: 5px; width: 80%; padding: 12px 14px; border: 6px solid transparent; border-image: repeating-linear-gradient(45deg, #B5452F 0 7px, #FBF9F5 7px 14px, #2C5682 14px 21px, #FBF9F5 21px 28px) 6; background: var(--sheet); text-align: left; }
+.m-air .w-who { font-size: 11px; }
+.m-air b { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-family: var(--serif); font-size: 14.5px; line-height: 1.35; }
+.m-air .w-pm { margin-top: 2px; padding: 1px 8px; font-size: 11px; }
+
+/* 상황별 안내 · 오늘은 이것 하나 (2026-12-07): 맞는 자료를 목록 대신 한 번에 하나씩 크게 */
+.pk { margin-top: 26px; padding: 20px 18px 18px; border: 2px solid var(--ink); background: #FFFDF8; box-shadow: 6px 6px 0 var(--ochre); }
+.pk-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.pk-head b { font-family: var(--serif); font-size: 20px; font-weight: 700; }
+.pk-head span { color: var(--muted); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.pk-body { display: flex; flex-direction: column; gap: 18px; margin-top: 16px; }
+.pk-obj { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 200px; padding: 20px 12px; background: var(--shade); }
+.pk-o { display: flex; justify-content: center; width: 100%; }
+.pk-book .bk { width: 140px; box-shadow: 0 12px 18px -10px rgba(27, 26, 23, .55); }
+.pk-video .strip { width: 100%; max-width: 280px; }
+.pk-web .m-scrap, .pk-web .m-env, .pk-web .m-air, .pk-web .win { width: 100%; max-width: 250px; }
+.pk-web .m-sgw { width: 88%; max-width: 230px; }
+.pk-org .hot-card { width: 80%; max-width: 220px; }
+.pk-org .biz { width: 100%; max-width: 250px; }
+.pk-etc { transform: scale(.82); }
+.pk-cr { color: var(--muted); font-size: 11.5px; }
+.pk-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pk-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 0; color: var(--muted); font-size: 13px; }
+.pk-meta b { color: var(--ink); font-family: var(--serif); }
+.pk-grp { padding: 1px 8px; background: var(--teal-tint); color: var(--teal-ink); font-weight: 600; }
+.pk-title { margin: 2px 0 0; font-family: var(--serif); font-size: 22px; font-weight: 700; line-height: 1.35; }
+.pk-by { margin: 0; color: var(--muted); font-size: 13.5px; }
+.pk-q { margin: 6px 0 0; font-family: var(--serif); font-size: 17px; font-weight: 700; line-height: 1.55; }
+.pk-t { margin: 0; color: var(--ink2); font-size: 15px; line-height: 1.7; }
+.pk-f { margin: 0; color: var(--ink2); font-size: 13.5px; }
+.pk-f b { margin-right: 6px; font-weight: 600; }
+.pk-warn { align-self: flex-start; margin: 2px 0 0; padding: 3px 10px; background: #F3E6C4; color: var(--ochre-ink); font-size: 13px; font-weight: 600; line-height: 1.6; }
+.pk-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.pk-acts .btn { height: 46px; font-size: 15px; }
+@media (min-width: 600px) { .pk-body { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 22px; align-items: start; } .pk-obj { min-height: 240px; } }
+.pk-strip { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 10px; }
+.pk-si { flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 104px; padding: 10px 6px 8px; border: 1.5px solid transparent; background: none; color: inherit; text-align: center; cursor: pointer; }
+.pk-si:hover { border-color: var(--line2); }
+.pk-si[aria-pressed="true"] { border-color: var(--ink); background: #FFFDF8; }
+.pk-mini { display: flex; align-items: center; justify-content: center; height: 96px; }
+.pk-sl { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; color: var(--ink2); font-size: 12.5px; line-height: 1.4; }
+.pk-sn { color: var(--faint); font-size: 11.5px; }
+.t-book { position: relative; display: block; width: 60px; aspect-ratio: 2 / 3; overflow: hidden; background: var(--bc); color: var(--bt); box-shadow: 0 6px 10px -6px rgba(27, 26, 23, .55); }
+.t-book::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 8%; background: rgba(0, 0, 0, .2); }
+.t-book i { position: absolute; left: 11px; right: 5px; top: 12px; display: -webkit-box; overflow: hidden; -webkit-line-clamp: 4; -webkit-box-orient: vertical; font-family: var(--serif); font-size: 9.5px; font-style: normal; font-weight: 700; line-height: 1.25; text-align: left; }
+.t-vid { position: relative; display: block; width: 96px; aspect-ratio: 16 / 9; overflow: hidden; background: #1B1A17; }
+.t-vid img { width: 100%; height: 100%; object-fit: cover; opacity: .8; }
+.t-vid::after { content: ""; position: absolute; left: 50%; top: 50%; margin: -8px 0 0 -5px; border-left: 13px solid #FBF9F5; border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+.t-scrap { display: block; width: 82px; height: 64px; padding: 8px 7px; background: #FFFCF3; box-shadow: 0 6px 10px -6px rgba(27, 26, 23, .5); transform: rotate(-2deg); }
+.t-scrap::before { content: ""; display: block; height: 4px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.t-scrap::after { content: ""; display: block; height: 9px; margin-top: 12px; background: #F6DA6B; }
+.t-env { position: relative; display: block; width: 84px; height: 56px; overflow: hidden; border: 1px solid rgba(110, 75, 18, .3); background: #F1E6CF; }
+.t-env::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 30px; background: #E7D7B4; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.t-sign { position: relative; display: block; width: 84px; height: 42px; margin-top: 12px; border-radius: 4px; background: var(--teal-ink); }
+.t-sign::before { content: ""; position: absolute; left: 22%; right: 22%; top: -12px; height: 12px; border-left: 2px solid var(--plank); border-right: 2px solid var(--plank); }
+.t-air { display: block; width: 84px; height: 58px; border: 5px solid transparent; border-image: repeating-linear-gradient(45deg, #B5452F 0 6px, #FBF9F5 6px 12px, #2C5682 12px 18px, #FBF9F5 18px 24px) 5; background: var(--sheet); }
+.t-win { display: block; width: 84px; height: 58px; border: 1px solid var(--line2); background: #FFFDF8; box-shadow: inset 0 12px 0 var(--shade); }
+.t-org { display: flex; align-items: center; justify-content: center; width: 68px; height: 68px; background: var(--ink); color: var(--ochre); font-size: 20px; font-weight: 700; }
+.t-biz { display: block; width: 84px; height: 54px; border: 1px solid var(--line2); background: #FFFDF8; box-shadow: inset 0 4px 0 var(--teal); }
+.t-etc { display: block; width: 44px; height: 80px; border: 4px solid var(--ink); border-radius: 10px; background: #FFFDF8; }
 </style>
 </head>
 <body>
@@ -689,12 +816,61 @@ const bizObj = id => { const r = RES[id]; return `<span class="biz"><span class=
 const appObj = id => { const r = RES[id]; return /앱/.test(r.kind)
   ? `<span class="phone"><span class="app-on"><span class="ic">${BOOK_SVG}</span><span class="al">${esc(r.title.replace(/\s*\(.*?\)\s*/g, ""))}</span></span><span class="apps"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>`
   : `<span class="booklet"><i></i><i></i><span class="bc"><span class="bck">${esc(r.kind)}</span><span class="bcn">${esc(r.title)}</span><span class="bcs">${esc(byFirst(id))}</span></span></span>`; };
+/* 웹·글 실물 모양 (2026-12-07, 캔버스 시안 '형광펜 스크랩')
+   기사·연재 글은 오려 둔 신문 조각, 뉴스레터는 편지 봉투, 사이트는 간판, 영어 자료는 항공 우편으로 보여 줍니다.
+   '건질 한 줄'은 원문을 직접 읽고 우리 말로 줄인 것이라 인용이 아닙니다. 여기 없는 웹 자료는 예전처럼 브라우저 창 모양으로 나옵니다. */
+const SCRAP = {
+  "art-disclose": { paper: "위키트리", date: "2026년 11월 2일", line: "끝까지 듣고 “말해 줘서 고마워.” 비밀로 해 주겠다는 약속은 하지 않아요.", src: "국가아동권리보장원 등의 안내를 정리한 기사", time: "읽는 데 7분쯤" },
+  "art-bridge": { paper: "국민일보", date: "2025년 5월 · 기획 ‘믿음의 다리를 잇다’", line: "부모와 신앙 이야기를 ‘자주’ 나눈다는 교회 출석 청소년은 12%뿐이에요.", src: "기사가 인용한 목회데이터연구소 조사", time: "기획 기사" },
+  "art-jesa": { paper: "경향신문", date: "2011년 1월 29일", line: "천주교는 절과 차례 음식은 허용하고, 신주·지방과 미신 행위는 금해요.", time: "읽는 데 3분" },
+  "web-pressian-dialog": { paper: "프레시안", date: "2008년 6~9월 · 연재 17편", line: "생각이 다른 세 학자가 석 달 동안 17편에 걸쳐 과학과 종교를 따져 봤어요.", src: "신학자 신재식, 과학철학자 장대익, 종교학자 김윤성", time: "한 편씩 골라 읽기" }
+};
+const LETTER = {
+  "news-sangsin": { stamp: ["뉴스", "레터"], from: "서정원 목사 · 상식과 신앙 연구소", to: "상식도 신앙도 놓고 싶지 않은 당신께", lately: "바벨탑, 과부의 두 렙돈처럼 익숙한 본문을 새 눈으로 다시 읽어요." },
+  "news-teum": { stamp: ["매달", "한 통"], from: "청어람ARMC 메일 매거진 「틈」", to: "교회 밖 일상에서 신앙을 고민하는 당신께", lately: "세상 속에서 신앙을 살아 내는 사람들의 인터뷰와 책 추천." }
+};
+const SIGN = {
+  "bp-home": { sub: "성경 각 권을 그림 영상으로", first: "다음 공과 본문 영상 하나 찾아보기", tags: ["무료", "짧은 영상"] },
+  "web-bskorea": { sub: "같은 구절을 여러 번역으로", first: "이번 주 본문을 새번역으로 한 번 더 읽기", tags: ["누구나"] },
+  "web-kmooc": { name: "K-MOOC", sub: "대학 강의를 무료로", first: "‘그리스도교’로 찾고 신청 기간부터 보기", tags: ["무료", "회원가입 필요"] },
+  "web-riss": { sub: "이 주제를 연구한 논문", first: "학위논문 ‘원문보기’에서 초록부터", tags: ["교사·교역자"] },
+  "web-tgck": { sub: "교리를 내 말로 정리할 때", first: "궁금한 주제를 낱말로 찾기", tags: ["개혁주의 성향"] },
+  "media-hd": { sub: "요즘 이단의 움직임", first: "교역자가 동향을 확인할 때", tags: ["교역자용"] }
+};
+const AIR = {
+  "bp-canaan": { d: "가나안 정복 본문을 정면으로 다룬 교사용 글", pm: "영어 글 · 교사용" },
+  "fuller-doubt": { d: "의심하는 청소년과 대화하는 법", pm: "영어 글 · 교사용" },
+  "web-veritas": { d: "믿음이 다른 사람들이 큰 질문을 함께 나누는 대학 대화 모임", pm: "영상 · 팟캐스트" },
+  "web-bodyssey": { d: "성서학자들이 여러 해석을 나란히 소개해요", pm: "영어 사이트" },
+  "web-thetorah": { d: "유대교 학자들의 학문적 성서 연구", pm: "길고 학문적인 글" }
+};
+const firstSent = s => (String(s || "").match(/^.*?[.?!](?=\s|$)/) || [String(s || "")])[0];
+const scrapMini = id => { const x = SCRAP[id]; return `<span class="m-scrap"><span class="m-mast"><b>${esc(x.paper)}</b><span>${esc(x.date.split(" · ")[0])}</span></span><span class="m-h">${esc(RES[id].title)}</span><span class="m-l"><mark>${esc(x.line)}</mark></span></span>`; };
+const envMini = id => { const x = LETTER[id]; return `<span class="m-env"><span class="m-stamp"></span><span class="m-from">${esc(x.from)}</span><span class="m-to">${esc(x.to)}</span></span>`; };
+const signMini = id => { const x = SIGN[id]; return `<span class="m-sgw"><span class="m-rail"></span><span class="m-sign"><b>${esc(x.name || RES[id].title)}</b><span>${esc(x.sub)}</span></span></span>`; };
+const airMini = id => `<span class="m-air"><span class="w-who">${esc(byFirst(id))}</span><b>${esc(RES[id].title)}</b><span class="w-pm">${esc(AIR[id].pm)}</span></span>`;
+const webObj = id => SCRAP[id] ? scrapMini(id) : LETTER[id] ? envMini(id) : SIGN[id] ? signMini(id) : AIR[id] ? airMini(id) : winObj(id);
+const TILT = [["-3deg", "-.6deg"], ["4deg", ".5deg"], ["-5deg", "-.4deg"], ["2deg", ".6deg"]];
+function scrapItem(id, i) {
+  const x = SCRAP[id], r = RES[id], m = M(id), [tp, tl] = TILT[i % TILT.length];
+  return `<button class="oitem wi" type="button" data-res="${id}"><span class="w-tape" aria-hidden="true" style="--r:${tp}"></span><span class="w-scw" style="--t:${tl}"><span class="w-scrap">
+    <span class="w-mast"><b>${esc(x.paper)}</b><span>${esc(x.date)}</span></span><span class="w-kind">${esc(r.kind)}</span><span class="w-sh">${esc(r.title)}</span>
+    <span class="w-lab">건질 한 줄</span><span class="w-hl"><mark style="--d:${(.35 + i * .35).toFixed(2)}s">${esc(x.line)}</mark></span>
+    ${x.src ? `<span class="w-src">${esc(x.src)}</span>` : ""}${m.c ? `<span class="w-warn">조심 · ${esc(firstSent(m.c))}</span>` : ""}
+    <span class="w-foot"><span>${esc(x.time)}</span><span>${esc(m.f || "")}</span></span></span></span>${qLine(id)}<span class="bti">${esc(x.paper)}</span></button>`;
+}
+const envItem = id => { const x = LETTER[id], r = RES[id]; return `<button class="oitem wi" type="button" data-res="${id}"><span class="w-env"><span class="w-stamp" aria-hidden="true">${x.stamp.map(esc).join("<br>")}</span>
+  <span class="w-from"><small>보내는 사람</small><b>${esc(x.from)}</b></span><span class="w-to"><small>받는 사람</small><b>${esc(x.to)}</b></span>
+  <span class="w-lately"><b>이런 편지가 와요</b>${esc(x.lately)}</span></span>${qLine(id)}<span class="bti">${esc(r.title)} · ${esc(host(r.url))}</span></button>`; };
+const signItem = id => { const x = SIGN[id]; return `<button class="oitem wi" type="button" data-res="${id}"><span class="w-sgw"><span class="w-rail" aria-hidden="true"></span><span class="w-sign"><b>${esc(x.name || RES[id].title)}</b><span>${esc(x.sub)}</span></span></span>
+  <span class="w-first"><b>처음엔</b>${esc(x.first)}</span><span class="w-tags">${x.tags.map(t => `<span>${esc(t)}</span>`).join("")}</span></button>`; };
+const airItem = id => `<button class="oitem wi" type="button" data-res="${id}"><span class="w-air"><span class="w-who">${esc(byFirst(id))}</span><b>${esc(RES[id].title)}</b><span class="w-d">${esc(AIR[id].d)}</span><span class="w-pm">${esc(AIR[id].pm)}</span></span></button>`;
 function thumbHTML(id) {
   const r = RES[id], yt = ytOf(id), v = VID[id], k = kindOf(r.kind);
   if (yt) return `<span class="thumb">${thumbImg(id)}<span class="play">${PLAY}</span>${v ? `<span class="len">${len(v[0])}</span>` : ""}</span>`;
   if (k === "video") return `<span class="thumb">${searchMock(id)}</span>`;
   if (k === "book") return `<span class="thumb shot">${cover(id)}</span>`;
-  if (k === "web") return `<span class="thumb obj">${winObj(id)}</span>`;
+  if (k === "web") return `<span class="thumb obj">${webObj(id)}</span>`;
   if (k === "org") return `<span class="thumb obj">${HOT[id] ? hotObj(id) : bizObj(id)}</span>`;
   return `<span class="thumb shot">${appObj(id)}</span>`;
 }
@@ -710,7 +886,7 @@ const H = ["88%", "84%", "92%", "86%", "90%"];
 const qLine = id => `<span class="bq">${esc(Q(id))}</span>`;
 const shelfItem = (id, i) => `<button class="bitem" type="button" data-res="${id}"><span class="stand">${cover(id, H[i % H.length])}</span>${coverCredit(id, "bcr")}${qLine(id)}<span class="bti">${esc(RES[id].title)} · ${esc(byFirst(id))}</span></button>`;
 const reelItem = id => { const v = VID[id]; return `<button class="oitem" type="button" data-res="${id}">${frameObj(id)}${qLine(id)}<span class="bti">${esc(RES[id].title)} · ${v ? lenKo(v[0]) : "유튜브 검색"}</span></button>`; };
-const webItem = id => `<button class="oitem" type="button" data-res="${id}">${winObj(id)}${qLine(id)}<span class="bti">${esc(byFirst(id))}</span></button>`;
+const webItem = (id, i) => SCRAP[id] ? scrapItem(id, i) : LETTER[id] ? envItem(id) : SIGN[id] ? signItem(id) : AIR[id] ? airItem(id) : `<button class="oitem" type="button" data-res="${id}">${winObj(id)}${qLine(id)}<span class="bti">${esc(byFirst(id))}</span></button>`;
 const hotItem = id => `<article class="citem">${hotObj(id)}<span class="hot-act"><a href="tel:${HOT[id][0]}">${HOT[id][0]} 전화 걸기</a><button type="button" data-res="${id}">자세히</button></span>${qLine(id)}</article>`;
 const bizItem = id => `<button class="oitem" type="button" data-res="${id}">${bizObj(id)}${qLine(id)}</button>`;
 const deskItem = id => `<button class="oitem" type="button" data-res="${id}"><span class="stand2">${appObj(id)}</span>${qLine(id)}<span class="bti">${esc(RES[id].title)} · ${esc(byFirst(id))}</span></button>`;
@@ -739,10 +915,10 @@ const SHELVES = [
 ];
 /* 웹·글 묶음: 쓰는 방법에 따라 */
 const WEBGROUPS = [
-  { name: "바로 읽는 기사·글", sub: "기사와 연재 글", unit: "개", ids: ["art-disclose", "art-bridge", "art-jesa", "web-pressian-dialog"] },
-  { name: "받아 보는 뉴스레터", sub: "구독하면 메일로 받아 볼 수 있어요", unit: "개", ids: ["news-sangsin", "news-teum"] },
+  { name: "바로 읽는 기사·글", sub: "오려 둔 기사와 연재 글", unit: "개", ids: ["art-disclose", "art-bridge", "art-jesa", "web-pressian-dialog"] },
+  { name: "받아 보는 뉴스레터", sub: "구독하면 메일로 와요", unit: "개", ids: ["news-sangsin", "news-teum"] },
   { name: "찾아보는 사이트", sub: "필요할 때 들어가서 찾는 곳", unit: "곳", ids: ["bp-home", "web-bskorea", "web-kmooc", "web-riss", "web-tgck", "media-hd"] },
-  { name: "영어 자료", sub: "번역 기능을 켜고 보세요", unit: "개", ids: ["bp-canaan", "fuller-doubt", "web-veritas", "web-bodyssey", "web-thetorah"] },
+  { name: "영어 자료", sub: "바다 건너온 글 · 번역 기능을 켜고 보세요", unit: "개", ids: ["bp-canaan", "fuller-doubt", "web-veritas", "web-bodyssey", "web-thetorah"] },
   { name: "그 밖의 곳", sub: "", unit: "개", ids: null }
 ];
 function grouped(list, ids, inner) {
@@ -768,7 +944,7 @@ const VIEW = { video: "series", book: "shelf", web: "webs", org: "contacts", etc
 const SAY = {
   video: ids => { const n = ids.filter(ytOf).length, m = ids.length - n, k = SERIES.filter(x => x.ids.some(id => ytOf(id) && ids.includes(id))).length; return `영상 ${n}편을 시리즈 ${k}개로 묶었어요${m ? `. 유튜브 검색 ${m}개는 따로 뒀어요` : ""}. 시리즈를 누르면 펼쳐져요.`; },
   book: ids => `책 ${ids.length}권을 저자와 시리즈별로 칸을 나눠 꽂았어요. 마음에 걸리는 질문부터 골라 보세요.`,
-  web: ids => `사이트와 글 ${ids.length}개를 쓰는 방법에 따라 나눴어요. 창 위 주소로 어디로 가는지 미리 보여 드려요.`,
+  web: ids => `사이트와 글 ${ids.length}개를 쓰는 방법에 따라 나눴어요. 기사는 노랗게 칠한 한 줄만 읽어도 무엇을 건질지 보여요.`,
   org: ids => `급할 때 거는 번호와 도움받을 곳 ${ids.length}곳이에요. 휴대폰에서는 번호를 누르면 바로 전화가 걸려요.`,
   etc: ids => `휴대폰으로 보는 앱과 종이로 보는 큐티지예요.`
 };
@@ -804,7 +980,7 @@ function renderGrid() {
     g.innerHTML = found.map(([x, a], i) => seriesBox(x, a, i === 0 || !!q || !!F.tag)).join("") + (rest.length ? `<div class="reel">${rest.map(reelItem).join("")}</div>` : "");
   }
   else if (view === "shelf") g.innerHTML = grouped(SHELVES, ids, a => `<div class="shelf">${a.map(shelfItem).join("")}</div>`);
-  else if (view === "webs") g.innerHTML = grouped(WEBGROUPS, ids, a => `<div class="webs">${a.map(webItem).join("")}</div>`);
+  else if (view === "webs") g.innerHTML = grouped(WEBGROUPS, ids, a => `<div class="webs${a.some(id => SCRAP[id] || LETTER[id]) ? " w2" : ""}">${a.map(webItem).join("")}</div>`);
   else if (view === "contacts") {
     const h = ids.filter(id => HOT[id]), o = ids.filter(id => !HOT[id]);
     g.innerHTML = (h.length ? `<div><p class="grp-t">급할 때 바로 거는 번호</p><div class="hots">${h.map(hotItem).join("")}</div></div>` : "") + (o.length ? `<div><p class="grp-t">도움받을 곳</p><div class="bizs">${o.map(bizItem).join("")}</div></div>` : "");
@@ -841,17 +1017,55 @@ function sitText(s) {
   out.push("", "그림과 질문 노트 '자료 길잡이'에서 정리했어요.");
   return out.join("\n");
 }
+/* 상황별 안내 · 오늘은 이것 하나 (2026-12-07, 캔버스 시안): 맞는 자료를 목록 대신 실물 모양으로 하나씩 크게 보여 줍니다.
+   보호가 먼저인 상황은 '도움 받을 곳'부터, 나머지는 '아이와 함께 볼 자료'부터 나옵니다. */
+const GSHORT = { with: "함께", first: "먼저", help: "도움" };
+function pickObj(id) {
+  const k = kindOf(RES[id].kind);
+  const o = k === "book" ? cover(id) : k === "video" ? frameObj(id) : k === "web" ? webObj(id) : k === "org" ? (HOT[id] ? hotObj(id) : bizObj(id)) : appObj(id);
+  return `<span class="pk-o pk-${k}" aria-hidden="true">${o}</span>${coverCredit(id, "pk-cr")}`;
+}
+function miniObj(id) {
+  const k = kindOf(RES[id].kind), yt = ytOf(id);
+  if (k === "book") { const [bc, bt] = SERIES_COVER[id] || BC[BOOKS.indexOf(id) % BC.length]; return `<span class="t-book" style="--bc:${bc};--bt:${bt}"><i>${esc(RES[id].title)}</i></span>`; }
+  if (k === "video") return `<span class="t-vid">${yt ? thumbImg(id) : ""}</span>`;
+  if (k === "web") return `<span class="${SCRAP[id] ? "t-scrap" : LETTER[id] ? "t-env" : SIGN[id] ? "t-sign" : AIR[id] ? "t-air" : "t-win"}"></span>`;
+  if (k === "org") return HOT[id] ? `<span class="t-org">${HOT[id][0]}</span>` : `<span class="t-biz"></span>`;
+  return `<span class="t-etc"></span>`;
+}
+function pickHTML(id, i, n, protect) {
+  const r = RES[id], m = M(id), v = VID[id], g = groupOf(id);
+  return `<div class="pk-head"><b>${protect ? "먼저 이것부터" : "오늘은 이것 하나"}</b>${n > 1 ? `<span>${i + 1} / ${n}</span>` : ""}</div>
+    <div class="pk-body"><div class="pk-obj">${pickObj(id)}</div><div class="pk-text">
+      <p class="pk-meta"><b>${NO(id)}</b><span>${esc(r.kind)}${v ? ` · ${lenKo(v[0])}` : ""}</span><span class="pk-grp">${esc(GROUPS.find(x => x[0] === g)[1])}</span></p>
+      <h4 class="pk-title">${esc(r.title)}</h4><p class="pk-by">${esc(r.by)}</p><p class="pk-q">${esc(Q(id))}</p><p class="pk-t">${esc(T(id))}</p>
+      <p class="pk-f"><b>누구에게</b>${esc(m.f || "-")}</p>${m.c ? `<p class="pk-warn">조심 · ${esc(m.c)}</p>` : ""}</div></div>
+    <div class="pk-acts">${HOT[id] ? `<a class="btn" href="tel:${HOT[id][0]}">${HOT[id][0]} 전화 걸기</a>` : ""}<button class="btn${HOT[id] ? " line" : ""}" type="button" data-res="${id}">자세히 보기</button>${n > 1 ? `<button class="btn line" type="button" data-pk="next">다른 걸로 바꾸기</button>` : ""}</div>`;
+}
 function openSit(id) {
   const s = SITS.find(x => x.id === id); if (!s) return; lastSit = id;
   const order = s.protect ? ["help", "with", "first"] : ["with", "first", "help"];
+  const list = order.flatMap(g => s.res.filter(x => RES[x] && groupOf(x) === g));
   openSheet("상황별 안내", `<h3 id="shT">${esc(s.name)}</h3><p class="who">이런 분께 · ${esc(s.who)}</p>
     ${(s.protect || []).map(k => `<div class="protect"><b>보호가 먼저예요</b>${esc(RK(k))}</div>`).join("")}
     <div class="shs"><h4>오늘 해 볼 일 하나</h4><p class="first">${esc(s.first)}</p></div>
+    ${list.length ? `<section class="pk" id="sitPick" aria-live="polite" aria-label="맞는 자료 하나씩 보기"></section>` : ""}
+    ${list.length > 1 ? `<div class="shs"><h4>맞는 자료 ${list.length}개 · 눌러서 바꿔 보기</h4><div class="pk-strip">${list.map((x, j) => `<button class="pk-si" type="button" data-pi="${j}" aria-pressed="${j === 0}"><span class="pk-mini" aria-hidden="true">${miniObj(x)}</span><span class="pk-sl">${esc(RES[x].title)}</span><span class="pk-sn">${NO(x)} · ${GSHORT[groupOf(x)]}</span></button>`).join("")}</div></div>` : ""}
     <div class="shs"><h4>이렇게 써 보세요</h4><ul>${s.advice.map(a => `<li>${esc(a)}</li>`).join("")}</ul></div>
-    <div class="shs"><h4>맞는 자료 ${s.res.length}개</h4>${order.map(g => { const ids = s.res.filter(x => RES[x] && groupOf(x) === g); return ids.length ? `<div class="grp"><p>${GROUPS.find(x => x[0] === g)[1]}</p><div class="rows">${ids.map(row).join("")}</div></div>` : ""; }).join("")}</div>
     ${s.links && s.links.length ? `<div class="shs"><h4>함께 쓰면 좋은 기능</h4><div class="chips">${s.links.map(([g, label]) => `<a href="${esc(toolUrl(g))}">${esc(label)}</a>`).join("")}</div></div>` : ""}
     <div class="sh-btns"><button class="btn line" type="button" id="shCopy">교사 단톡방에 보낼 글 복사</button></div><p class="who" id="shMsg" aria-live="polite"></p>
     ${s.protect ? "" : `<p class="fair">${esc(FAIR)}</p>`}`);
+  const box = $("sitPick"), tiles = $("shBody").querySelectorAll("[data-pi]");
+  let at = 0;
+  const show = (j, fromTile) => {
+    at = (j + list.length) % list.length;
+    box.innerHTML = pickHTML(list[at], at, list.length, !!s.protect);
+    tiles.forEach((b, k) => b.setAttribute("aria-pressed", String(k === at)));
+    const nx = box.querySelector("[data-pk]"); if (nx) nx.onclick = () => show(at + 1);
+    if (fromTile) box.scrollIntoView({ block: "nearest" });
+  };
+  tiles.forEach(b => { b.onclick = () => show(+b.dataset.pi, true); });
+  if (box) show(0);
   $("shCopy").onclick = () => {
     const ok = () => { $("shMsg").textContent = "복사했어요. 단톡방에 붙여 넣어 보내 주세요."; };
     try { navigator.clipboard.writeText(sitText(s)).then(ok, () => { $("shMsg").textContent = "자동 복사가 안 됐어요. 잠깐 뒤에 다시 눌러 주세요."; }); }
