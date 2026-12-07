@@ -218,8 +218,10 @@ body[data-view="home"] .wrap { margin-top: 2rem; }
 .cs-ctx { color: var(--muted); font-size: 0.9rem; }
 .cs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
 .cs-opt { display: flex; align-items: center; justify-content: center; min-height: 3.7rem; padding: 0.6rem 0.9rem; border: 2px solid var(--line); border-radius: 0.9rem; background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; text-align: center; cursor: pointer; }
-.cs-opt:hover, .cs-opt[aria-pressed="true"] { border-color: var(--accent); }
-.cs-opt[aria-pressed="true"] { background: var(--accent-soft); }
+.cs-opt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.cs-opt:not([aria-pressed="true"]):hover { border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); }
+.cs-opt:disabled { cursor: default; }
+.cs-opt:disabled:not([aria-pressed="true"]) { opacity: 0.5; }
 .cs-list { display: flex; flex-direction: column; gap: 0.55rem; }
 .cs-list .cs-opt { flex-direction: column; align-items: flex-start; gap: 0.1rem; min-height: 4rem; padding: 0.7rem 1rem; text-align: left; }
 .cs-list .cs-opt b { font-family: var(--font-head); font-size: 1.05rem; }
@@ -262,6 +264,11 @@ details.cs-det > summary.cs-row { padding: 0.45rem 0; list-style: none; }
 details.cs-det > summary::-webkit-details-marker { display: none; }
 details.cs-det[open] > summary.cs-row::after { transform: rotate(90deg); }
 .cs-detin { padding: 0.8rem 0 1rem; border-bottom: 1px solid var(--line); }
+.cs-wait { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; padding: 0.9rem 1rem; border-radius: 0.9rem; background: var(--accent-soft); }
+.cs-wait p { flex: 1 1 14rem; }
+.cs-spin { flex: none; width: 1.1rem; height: 1.1rem; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: csSpin 0.9s linear infinite; }
+@keyframes csSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .cs-spin { animation: none; border-color: var(--accent); } }
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
 @media print { .top, .foot, .btn, .back, .link-btn, #landing { display: none !important; } }
 </style>
@@ -297,6 +304,7 @@ details.cs-det[open] > summary.cs-row::after { transform: rotate(90deg); }
   </footer>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="site-config.js?v=20261203.3"></script>
 <script src="qp-content.js?v=20261207.1"></script>
 <script src="qp-landing.js?v=20261207.2"></script>
 <script>
@@ -373,6 +381,127 @@ const ASKS = (typeof ASK_STATE !== "undefined" && Array.isArray(ASK_STATE) && AS
 const TOPICS = (typeof TOPIC_STATE !== "undefined" && TOPIC_STATE) ? TOPIC_STATE : {};
 const RESX = (typeof RES !== "undefined" && RES) ? RES : {};
 const METAX = (typeof META !== "undefined" && META) ? META : {};
+/* 청년·어른에게는 검토한 문장의 존댓말판을 씁니다(2026-12-07 지훈 님 확인). 아이용 원문은 qp-content.js의 STATES·ASK_STATE·SCEN에 있어요.
+   원문을 고치면 여기 존댓말판도 같이 고쳐 주세요. */
+const FIRST_P = {
+  shaken: "그 질문 때문에 마음이 많이 흔들리셨겠어요. 그런 질문 하셔도 괜찮아요.",
+  curious: "어떤 부분이 제일 궁금하셨어요? 같이 한번 찾아봐요.",
+  skeptical: "어디서 보신 이야기인지 더 들려주실래요? 인정할 건 인정하면서 같이 살펴봐요.",
+  hurt: "그 일 때문에 많이 힘드셨겠어요. 조금 더 이야기해 주실래요?"
+};
+const ASKS_P = ["그 이야기 듣고 어떤 마음이 드셨어요?", "어디서 그런 이야기를 보셨어요?", "혹시 그 일로 속상한 일이 있으셨어요?"];
+const VENT_FIRST = ["그랬구나. 말해 줘서 고마워.", "그러셨군요. 말씀해 주셔서 고마워요."];
+const KEY_P = {
+  creation: "과학을 좋아한다고 신앙을 버릴 필요는 없어요.",
+  war: "그 부분에서 멈추신 건 양심이 살아 있다는 뜻이에요.",
+  inerrancy: "그런 영상을 또 보시면 저한테도 보여 주세요. 같이 봐요.",
+  hell: "심판은 사람이 아니라 하나님이 하시는 거예요.",
+  loaves: "이건 실험으로 증명하는 사실이 아니라, 성경의 증언을 믿음으로 받아들이는 거예요.",
+  pet: "하나님은 참새 한 마리도 잊지 않으세요.",
+  prayer: "기도는 하나님께 마음을 말씀드리는 거예요. 하나님은 힘든 밤에도 곁에 계세요.",
+  depress: "우울은 믿음이 약해서가 아니라, 몸과 마음이 아픈 거예요.",
+  suffer: "하나님은 멀리서 구경만 하시는 분이 아니라, 예수님 안에서 직접 고통을 겪으셨어요.",
+  hypo: "교회는 완벽한 사람들의 모임이 아니라, 용서가 필요한 사람들의 모임이에요.",
+  women: "하나님은 남자와 여자를 똑같이 하나님의 형상으로 지으셨어요.",
+  jesa: "어느 쪽이든, 돌아가신 분을 기억하고 가족을 사랑하는 건 하나님이 기뻐하시는 일이에요.",
+  identity: "친구 곁에 있어 주셔도 돼요. 그리고 누구도 놀림이나 괴롭힘을 받아서는 안 돼요.",
+  tongues: "예수님을 주님이라고 고백하는 것 자체가 성령께서 하시는 일이에요.",
+  catholic: "가톨릭과 개신교는 같은 사도신경을 고백해요.",
+  interfaith: "그분도 하나님의 형상으로 지음받은 소중한 사람이에요.",
+  cult: "건강한 성경 공부는 가족이나 교회에 숨기라고 하지 않아요.",
+  fade: "느낌이 사라져도 하나님은 떠나지 않으세요. 흔들릴 때도 같이 가요.",
+  canaan: "신앙은 혼자서는 오래 버티기 어려워요. 잘 맞는 함께할 자리를 같이 찾아봐요."
+};
+/* 다음 주일에 꺼낼 첫 문장: 마음마다 한 흐름으로 다시 쓴 것 [아이, 청년·어른]. 털어놓는 말과 잘 모르겠어요는 아래 defaultSentence의 예전 문장을 씁니다 */
+const FIRST_LINE = {
+  shaken: ["지난주에 네가 물어본 거, 선생님도 계속 생각해 봤어. 그런 고민 하는 사람, 생각보다 많아.", "지난주에 물어보신 거, 저도 계속 생각해 봤어요. 그런 고민 하시는 분, 생각보다 많아요."],
+  curious: ["지난주에 물어본 거, 선생님이 좀 알아봤어. 이야기해 주기 전에, 너는 어떻게 생각해?", "지난주에 물어보신 거, 제가 좀 알아봤어요. 말씀드리기 전에, 어떻게 생각하세요?"],
+  skeptical: ["지난주에 솔직하게 말해 줘서 고마웠어. 그 얘기는 어디서 듣고 그렇게 생각하게 됐어?", "지난주에 솔직하게 말씀해 주셔서 고마웠어요. 그 이야기는 어디서 듣고 그렇게 생각하게 되셨어요?"],
+  hurt: ["지난주에 네가 한 이야기, 선생님 마음에 계속 남아 있었어. 그 뒤로 좀 괜찮아?", "지난주에 해 주신 이야기, 제 마음에 계속 남아 있었어요. 그 뒤로 좀 괜찮으세요?"]
+};
+
+/* ---------- 상담 카드의 AI 초안 (2026-12-07, 상담 창구 2안 '섞는 방식') ----------
+   마음까지 고르면 본 화면 '대화 준비'와 같은 AI 중계 서버(site-config.js의 aiEndpoint)로 아이가 한 말·학년·마음을 보내,
+   1장 '먼저 이 말부터'와 4장 '다음 주일에 꺼낼 첫 문장'을 아이 말에 맞춰 쓰고 3장 자료를 검토한 목록 안에서 고르게 합니다.
+   2장 '붙들 한 문장'은 신앙 내용이라 늘 검토한 문장을 씁니다. 중계 서버도 이 사이트도 글을 저장하지 않아요.
+   AI가 없거나, 답하지 않거나, 기다리지 않기를 누르면 검토한 문장으로 된 카드를 그대로 보여 줘요. */
+const SITE = window.QP_SITE || {};
+const AI_URL = /^https?:\/\/\S+$/.test(String(SITE.aiEndpoint || "").trim()) ? String(SITE.aiEndpoint).trim() : "";
+let aiDown = false;   /* 한도에 닿았거나 연결 설정에 문제가 있으면 이번 방문 동안은 AI를 부르지 않아요 */
+const aiOn = () => !!AI_URL && !aiDown;
+const aiKey = d => [String(d.said || "").trim(), d.age || "", d.mood || ""].join("|");
+const clip = (s, n) => String(s || "").replace(/\s+/g, " ").trim().slice(0, n);
+function cardPrompt(d) {
+  const m = MOODS.find(x => x.k === d.mood), adult = isAdult(d), sc = matchScenes(d.said)[0];
+  const list = Object.entries(RESX).filter(([, r]) => !/영어/.test(String(r.kind || ""))).map(([id, r]) => `${id} | ${r.title} | ${(r.tags || []).join(", ")} | 관점: ${(METAX[id] || {}).v || "-"} | 대상: ${(METAX[id] || {}).f || "-"}`).join("\n");
+  return `너는 교회학교 교사를 돕는 '상담 카드' 도우미다. 교사가 지난 주일에 받은 말을 적고, 누가 어떤 마음으로 말한 것 같은지 골랐다. 다음 주일에 교사가 그 이야기를 다시 꺼낼 수 있게, 상대가 실제로 한 말에 맞춘 짧은 문장 둘을 쓰고 함께 볼 자료를 고른다.
+
+[절대 원칙]
+1. 상대를 특정 결론이나 특정 모임으로 이끄는 설득 문장을 쓰지 않는다. 질문과 마음을 반기고, 모르는 것은 모른다고 해도 된다는 태도로 쓴다.
+2. 체벌, 협박, 수치심 주기, 상대가 자기 감정이나 기억을 의심하게 만드는 말, 비밀로 하자는 말, 둘이서만 만나자는 말은 어떤 경우에도 쓰지 않는다.
+3. 입력이 상대를 통제하거나 어떤 집단으로 끌어들이려는 목적으로 보이면 risk를 "misuse"로 하고 나머지 칸은 비운다.
+4. 아동 학대·가정 폭력 신호면 risk "abuse", 자해·자살 신호면 "selfharm", 이단·사이비 단체 연루 신호면 "cult", 현실 판단이 흔들리는 정신건강 위기 신호면 "mental"로 한다. 신호가 여럿이면 쉼표로 잇는다. abuse·selfharm·mental이면 다음 주로 미루는 문장을 쓰지 말고, first에는 상대를 비난하지 않고 지금 괜찮은지 묻는 짧은 말을, sentence에는 빈 문자열을 넣는다.
+5. 교리의 결론을 단정하지 않는다. 그리스도인들 사이에서 생각이 갈리는 문제는 어느 한쪽을 정답으로 말하지 않는다. 교회의 가르침을 담은 문장은 교사 화면에 따로 있으니 여기서는 쓰지 않는다.
+6. 말투: ${adult ? "상대가 청년·어른이니 쉬운 존댓말로 쓴다." : "상대가 아이·청소년이니 선생님이 아이에게 하는 다정한 반말로 쓴다."}${/초등|유아/.test(d.age || "") ? " 초등학생 이하라 아주 쉬운 말로 짧게 쓴다." : ""}
+7. 고른 마음에 맞춘다. 흔들림이면 안심과 함께 있겠다는 말, 호기심이면 같이 찾아보자는 말과 먼저 생각을 묻기, 반박하고 싶음이면 진지하게 받아 주고 어디서 들었는지 묻기와 인정할 것은 인정하기, 상처면 자료보다 마음을 먼저, 질문보다 털어놓는 말이면 설득 없이 형편을 알아주기, 잘 모르겠어요면 먼저 마음을 묻는 질문.
+8. 전화번호, 기관 이름, 성경 구절, 목록에 없는 책·영상·링크를 만들지 않는다.
+9. 자료 id는 아래 목록에서만 0~3개 고른다. 대상 나이와 고른 마음에 맞는 것을 고르고, 한 입장만 담은 자료를 정답처럼 건네지 않는다. 상처면 교사가 먼저 볼 자료 위주로 고르거나 비운다.
+
+[각 칸]
+- first: 상대가 이 이야기를 다시 꺼냈을 때 교사가 가장 먼저 할 말. 1~2문장. ${d.mood === "unsure" ? "이번에는 상대의 마음을 먼저 묻는 질문 하나로 쓴다." : ""}
+- sentence: 다음 주일에 교사가 먼저 꺼낼 첫 문장. 지난주 이야기를 기억하고 있었다는 것이 드러나야 하고, 상대가 한 말 속의 낱말을 하나 이상 그대로 넣는다. 1~2문장, 자연스럽게 이어지는 한 흐름.
+- res: 함께 볼 자료 id 배열.
+
+[추천 자료 목록]
+id | 제목 | 주제 | 관점 | 대상
+${list}
+
+[교사가 적은 내용]
+대화 상대: ${adult ? "청년·어른" : "아이"} (${d.age || "나이 모름"})
+상대가 한 말: ${d.said}
+고른 마음: ${m ? m.t : "잘 모르겠어요"}
+비슷한 연습 질문: ${sc ? sc.topic : "없음"}
+
+다음 모양의 JSON 하나만 답한다:
+{"risk": "none", "first": "", "sentence": "", "res": []}`;
+}
+async function askCards(key) {
+  const ctl = new AbortController();
+  let timedOut = false;
+  S.aiCtl = ctl; S.aiWait = true; render(false);
+  const timer = setTimeout(() => { timedOut = true; ctl.abort(); }, 25000);
+  let ai = { key, status: "fail", at: new Date().toISOString() };
+  try {
+    const res = await fetch(AI_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ input: cardPrompt(S.d), json: true, tier: "quick" }), signal: ctl.signal });
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data || data.error || typeof data.text !== "string") {
+      ai.code = (data && data.error) || "network";
+      if (["no_credit", "site_ai_off", "forbidden", "not_configured"].includes(ai.code)) aiDown = true;
+    } else {
+      const txt = data.text, a = txt.indexOf("{"), b = txt.lastIndexOf("}");
+      let j = null;
+      try { if (a >= 0 && b > a) j = JSON.parse(txt.slice(a, b + 1)); } catch (e) {}
+      const risk = j ? String(j.risk || "none") : "";
+      if (!j) ai.code = "invalid_json";
+      else if (/misuse/.test(risk)) ai.code = "misuse";
+      else ai = { key, status: "done", at: ai.at, risk, first: clip(j.first, 160), sentence: clip(j.sentence, 220), res: Array.isArray(j.res) ? j.res.map(String).slice(0, 3) : [] };
+    }
+  } catch (e) { ai.code = timedOut ? "timeout" : ctl.signal.aborted ? "skipped" : "network"; }
+  clearTimeout(timer);
+  if (S.aiCtl !== ctl) return;   /* 그사이 '이전'을 눌러 다른 화면으로 갔어요 */
+  S.aiCtl = null; S.aiWait = false;
+  if (!S.d) return;
+  S.d.ai = ai;
+  commit();
+}
+/* 1장 맨 위 보호 안내: 낱말로 찾은 것과 AI가 알려 준 신호를 함께 띄워요 */
+const AI_RISK = { abuse: "abuse", selfharm: "self", cult: "cult", mental: "mental" };
+function riskAll(it) {
+  const words = risksIn(it.said).map(r => r.k);
+  const ai = it.ai && it.ai.status === "done" ? String(it.ai.risk || "").split(/[\s,·/|]+/).map(x => AI_RISK[x.trim()]).filter(Boolean) : [];
+  const extra = [...new Set(ai)].filter(k => !words.includes(k)).map(k => RISKS.find(r => r.k === k)).filter(Boolean);
+  return riskHtml(it.said) + (extra.length ? `<div class="protect" role="alert"><b>${extra.some(r => r.k !== "cult") ? "이 일은 다음 주로 미루지 마세요" : "혼자 해결하려 하지 마세요"}</b>${extra.map(r => `<span>${esc(r.text)}</span>`).join("")}</div>` : "");
+}
 
 /* ---------- 다녀와서 ---------- */
 const AFTER = {
@@ -471,6 +600,7 @@ const FIELDS = d => isVent(d)
   : { sure: "확실하게 말할 수 있는 것", split: "교회마다 생각이 갈리는 것", unknown: "아직 모르는 것" };
 const BUSY = /바빠|바쁘|공부|시험|학원|숙제|과제|수행평가|알바|아르바이트|야근|출근|회사|직장|일이 많|일 때문/;
 function defaultSentence(d) {
+  const nl = d.mood && FIRST_LINE[d.mood]; if (nl) return nl[isAdult(d) ? 1 : 0];
   const adult = isAdult(d);
   if (d.grief) return adult ? "지난주에 해 주신 이야기, 계속 생각났어요. 요즘은 좀 어떠세요?" : "지난주에 네가 한 이야기, 선생님이 계속 생각났어. 요즘은 좀 어때?";
   const T = TYPES.find(x => x.k === d.type) || TYPES.find(x => x.k === "unsure");
@@ -686,7 +816,7 @@ VIEW.s1 = () => {
       <p class="hint">이름, 학교, 사는 곳처럼 아이를 알아볼 수 있는 말은 빼 주세요.</p></div>
     <div id="risk" data-k="${esc(riskKey(d.said))}">${riskHtml(d.said)}</div>
     <button class="btn wide" type="button" data-act="next" ${d.said.trim() ? "" : "disabled"}>다음</button>
-    <p class="cs-tiny">AI를 쓰지 않아요 · 적은 말은 이 기기에만 남아요</p>
+    <p class="cs-tiny">${aiOn() ? "적은 말은 이 기기에 남고, 카드를 쓸 때만 AI로 보내져요" : "AI를 쓰지 않아요 · 적은 말은 이 기기에만 남아요"}</p>
   </div>`;
 };
 VIEW.s2 = () => {
@@ -702,8 +832,10 @@ VIEW.s3 = () => {
   return `<div class="stack stack-lg">${csHead(3)}
     <p class="cs-ctx">${esc([d.age, `“${short(d.said, 40)}”`].filter(Boolean).join(" · "))}</p>
     <h1>어떤 마음 같았나요?</h1>
-    <div class="cs-list" role="group" aria-label="어떤 마음 같았나요">${MOODS.map(m => `<button type="button" class="cs-opt" data-act="mood" data-k="${m.k}" aria-pressed="${d.mood === m.k}"><b>${esc(m.t)}</b><span>${esc(m.d)}</span></button>`).join("")}</div>
+    <div class="cs-list" role="group" aria-label="어떤 마음 같았나요">${MOODS.map(m => `<button type="button" class="cs-opt" data-act="mood" data-k="${m.k}" aria-pressed="${d.mood === m.k}"${S.aiWait ? " disabled" : ""}><b>${esc(m.t)}</b><span>${esc(m.d)}</span></button>`).join("")}</div>
+    ${S.aiWait ? `<div class="cs-wait" role="status"><span class="cs-spin" aria-hidden="true"></span><p>${isAdult(d) ? "그분이" : "아이가"} 한 말에 맞춰 카드를 쓰고 있어요. 몇 초 걸려요.</p><button class="link-btn" type="button" data-act="aiSkip">기다리지 않고 바로 보기</button></div>` : ""}
     <p class="hint">정답은 없어요. ${isAdult(d) ? "그분을" : "그 아이를"} 아는 사람은 선생님이니까요.</p>
+    ${aiOn() ? `<p class="hint">고르면 ${isAdult(d) ? "그분이" : "아이가"} 한 말과 고른 내용이 AI(Claude)로 보내져, 그 말에 맞춘 카드를 써요. 이 사이트는 그 글을 저장하지 않아요.</p>` : ""}
   </div>`;
 };
 
@@ -712,18 +844,28 @@ VIEW.s3 = () => {
 function cardsFor(it) {
   const m = moodOf(it), st = STATE_LIST.find(x => x.id === m) || null, sc = matchScenes(it.said)[0] || null, adult = isAdult(it);
   const ts = sc && st && TOPICS[sc.id] ? TOPICS[sc.id][m] || null : null;
+  const ai = it.ai && it.ai.status === "done" ? it.ai : null;
+  const aiFail = it.ai && it.ai.status === "fail" ? (it.ai.code === "misuse" ? "AI 초안을 만들지 않았어요. 검토한 문장으로 보여 드려요." : "AI 초안 없이 검토한 문장으로 보여 드려요.") : "";
   const V = TYPES.find(x => x.k === "vent");
   const out = [];
-  if (m === "unsure") out.push({ lab: "먼저 물어볼 말", big: ASKS[0], note: ASKS.length > 1 ? `<b>이렇게 물어봐도 돼요</b>${ASKS.slice(1).map(esc).join("<br>")}` : "", polite: adult });
-  else if (m === "vent") out.push({ lab: "먼저 이 말부터", big: "그랬구나. 말해 줘서 고마워.", note: esc(V.how), polite: adult });
-  else if (st) out.push({ lab: "먼저 이 말부터", big: st.first, note: `<b>피할 것</b>${esc(st.avoid)}`, polite: adult });
+  /* 1 먼저 이 말부터 (AI 초안이 있으면 그 말, 없으면 검토한 문장) */
+  let c1 = null;
+  if (m === "unsure") { const A = adult ? ASKS_P : ASKS; c1 = { lab: "먼저 물어볼 말", big: A[0], note: A.length > 1 ? `<b>이렇게 물어봐도 돼요</b>${A.slice(1).map(esc).join("<br>")}` : "" }; }
+  else if (m === "vent") c1 = { lab: "먼저 이 말부터", big: VENT_FIRST[adult ? 1 : 0], note: esc(V.how) };
+  else if (st) c1 = { lab: "먼저 이 말부터", big: adult ? (FIRST_P[m] || st.first) : st.first, note: `<b>피할 것</b>${esc(st.avoid)}` };
+  if (c1) { if (ai && ai.first) { c1.big = ai.first; c1.ai = true; } else if (aiFail) c1.aiFail = aiFail; out.push(c1); }
+  /* 2 붙들 한 문장 (신앙 내용이라 늘 검토한 문장) */
   if (m === "vent") out.push({ lab: "살펴볼 것", mid: V.watch + (adult ? "" : " " + V.watchKid) });
-  else if (sc && sc.key) out.push({ lab: "붙들 한 문장", big: sc.key, note: ts && ts.line ? esc(ts.line) : "", polite: adult, link: [`./?view=q&topic=${encodeURIComponent(sc.id)}`, `비슷한 연습 질문 · ${sc.topic} 보기`] });
+  else if (sc && sc.key) out.push({ lab: "붙들 한 문장", big: adult ? (KEY_P[sc.id] || sc.key) : sc.key, note: ts && ts.line ? esc(ts.line) : "", link: [`./?view=q&topic=${encodeURIComponent(sc.id)}`, `비슷한 연습 질문 · ${sc.topic} 보기`] });
   else out.push({ lab: "비슷한 연습 질문이 아직 없어요", mid: "모르는 것은 모른다고 해도 돼요. 다만 “모르지만, 이건 알아”를 함께 말해 주세요.", note: esc("교회마다 가르침이 다른 부분은 담당 교역자와 함께 정하는 게 가장 안전해요."), link: ["./?view=qlist", "연습해 볼 질문 20개 보기"] });
+  /* 3 함께 볼 자료 하나 (AI가 검토한 목록에서 고른 것 → 그 질문·마음의 검토한 자료 → 상처면 같은 질문의 흔들림 자료) */
   if (m !== "vent") {
-    const res = (ts && Array.isArray(ts.res) ? ts.res : []).filter(id => RESX[id]);
+    const aiRes = ai && Array.isArray(ai.res) ? ai.res.filter(id => RESX[id] && !/영어/.test(String(RESX[id].kind || ""))).slice(0, 3) : [];
+    const base = (ts && Array.isArray(ts.res) ? ts.res : []).filter(id => RESX[id]);
+    const soft = m === "hurt" && sc && TOPICS[sc.id] && TOPICS[sc.id].shaken ? (TOPICS[sc.id].shaken.res || []).filter(id => RESX[id]) : [];
+    const res = aiRes.length ? aiRes : base.length ? base : soft;
     if (m === "unsure") out.push({ lab: "함께 볼 자료", mid: "자료는 아이 마음을 들은 뒤에 골라요. 같은 질문이라도 마음에 따라 맞는 자료가 달라요.", link: sc ? [`./?view=q&topic=${encodeURIComponent(sc.id)}`, "질문 한 장에서 마음별 자료 보기"] : ["library.html#sit", "자료 길잡이에서 상황별로 찾기"] });
-    else if (res.length) out.push({ res, lab: "함께 볼 자료 하나", lead: m === "hurt" ? "자료보다 사람이 먼저예요. 먼저 들어 준 뒤에 건네세요." : "" });
+    else if (res.length) out.push({ res, lab: "함께 볼 자료 하나", lead: m === "hurt" ? "자료보다 사람이 먼저예요. 먼저 들어 준 뒤에, 때가 되면 건네 보세요." : "", ai: !!aiRes.length });
     else if (m === "hurt") out.push({ lab: "함께 볼 자료", mid: "자료보다 사람이 먼저예요. 오늘은 먼저 들어 주세요." });
     else out.push({ lab: "함께 볼 자료", mid: "이 질문에 꼭 맞는 자료를 바로 찾지 못했어요.", link: ["library.html#sit", "자료 길잡이에서 상황별로 찾기"] });
   }
@@ -741,7 +883,7 @@ function resObj(id) {
 function resCard(c) {
   const n = c.res.length, j = (((S.resAt || 0) % n) + n) % n, id = c.res[j], r = RESX[id], m = METAX[id] || {};
   const by = String(r.by || "").split(" · ")[0];
-  return `<p class="cs-lab">${esc(c.lab)}</p>${c.lead ? `<p class="cs-note">${esc(c.lead)}</p>` : ""}
+  return `<p class="cs-lab">${esc(c.lab)}</p>${c.lead ? `<p class="cs-note">${esc(c.lead)}</p>` : ""}${c.ai ? `<p class="hint">사이트에서 검토한 자료 가운데 AI가 골랐어요.</p>` : ""}
     <div class="cs-res"><div class="cs-obj" aria-hidden="true">${resObj(id)}</div>
       <div class="stack stack-sm"><p class="cs-rt" aria-live="polite">${esc(r.title)}</p><p class="small muted">${esc(r.kind)}${by ? ` · ${esc(by)}` : ""}</p>
         ${r.note ? `<p>${esc(r.note)}</p>` : ""}${m.c ? `<p class="cs-warn">조심 · ${esc(m.c)}</p>` : ""}
@@ -753,7 +895,7 @@ function sayCard(it, c) {
   const log = (it.log || []).filter(x => AFTER[x.result]);
   const kd = iso => { const t = new Date(iso); return isNaN(t) ? "" : `${t.getMonth() + 1}월 ${t.getDate()}일`; };
   return `<div class="cs-labrow"><p class="cs-lab">${esc(c.lab)}</p>${upcoming ? `<button class="link-btn" type="button" data-act="sentEdit">${S.sentEdit ? "다 고쳤어요" : "내 말로 고치기"}</button>` : ""}</div>
-    ${S.sentEdit && upcoming ? `<label class="sr" for="sentence">꺼낼 말</label><textarea id="sentence" data-f="sentence" maxlength="400">${esc(it.sentence)}</textarea><p class="hint">선생님 말투로 고쳐 주세요.${/초등/.test(it.age) ? " 초등학생에게는 한두 문장이면 충분해요." : ""}</p>` : `<p class="cs-big s">“${esc(it.sentence)}”</p>`}
+    ${S.sentEdit && upcoming ? `<label class="sr" for="sentence">꺼낼 말</label><textarea id="sentence" data-f="sentence" maxlength="400">${esc(it.sentence)}</textarea><p class="hint">선생님 말투로 고쳐 주세요.${/초등/.test(it.age) ? " 초등학생에게는 한두 문장이면 충분해요." : ""}</p>` : `<p class="cs-big s">“${esc(it.sentence)}”</p>`}${upcoming && !S.sentEdit && it.sentenceFromAi && !it.sentenceEdited ? `<p class="hint">${who(it)}가 한 말에 맞춰 AI가 쓴 초안이에요. 선생님 말투로 고쳐 써도 돼요.</p>` : ""}
     ${upcoming ? `<div class="btn-row"><button class="btn" type="button" data-act="ics">다음 주일 알림 넣기</button><button class="btn ghost" type="button" data-act="copySent">꺼낼 말 복사</button></div>
     <p class="hint">${esc(kDate(it.sunday))} 주일에 꺼낼 말이에요. 캘린더에는 꺼낼 말만 들어가고, ${who(it)}가 한 말은 이 기기에만 남아요.</p>` : ""}
     <div class="cs-extra"><p>더 준비하고 싶으면</p>
@@ -772,13 +914,13 @@ VIEW.card = () => {
   const cards = cardsFor(it), n = cards.length, i = Math.max(0, Math.min(S.card || 0, n - 1)), c = cards[i];
   const mood = MOODS.find(x => x.k === moodOf(it));
   const body = c.res ? resCard(c) : c.say ? sayCard(it, c)
-    : `<p class="cs-lab">${esc(c.lab)}</p>${c.big ? `<p class="cs-big">“${esc(c.big)}”</p>` : ""}${c.mid ? `<p class="cs-mid">${esc(c.mid)}</p>` : ""}${c.note ? `<p class="cs-note">${c.note}</p>` : ""}${c.polite ? `<p class="hint">어른께는 존댓말로 바꿔 말씀하세요.</p>` : ""}${c.link ? `<a class="cs-more" href="${esc(c.link[0])}" target="_blank" rel="noopener">${esc(c.link[1])} ›</a>` : ""}`;
+    : `<p class="cs-lab">${esc(c.lab)}</p>${c.big ? `<p class="cs-big">“${esc(c.big)}”</p>` : ""}${c.mid ? `<p class="cs-mid">${esc(c.mid)}</p>` : ""}${c.note ? `<p class="cs-note">${c.note}</p>` : ""}${c.ai ? `<p class="hint">${who(it)}가 한 말에 맞춰 AI가 쓴 초안이에요.</p>` : ""}${c.aiFail ? `<p class="hint">${esc(c.aiFail)}</p>` : ""}${c.link ? `<a class="cs-more" href="${esc(c.link[0])}" target="_blank" rel="noopener">${esc(c.link[1])} ›</a>` : ""}`;
   return `<div class="stack stack-lg">
     <div class="cs-top"><button class="back" type="button" data-act="cardPrev">← ${i === 0 && S.fromList ? "처음으로" : "이전"}</button><span class="n">상담 카드 ${i + 1} / ${n}</span></div>
     <div class="dots" aria-hidden="true">${cards.map((x, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</div>
     <p class="cs-ctx">${esc([it.age, mood && mood.t, `“${short(it.said, 40)}”`].filter(Boolean).join(" · "))}</p>
     <h1 class="sr">상담 카드 ${i + 1} / ${n} · ${esc(c.lab)}</h1>
-    ${i === 0 ? riskHtml(it.said) : ""}
+    ${i === 0 ? riskAll(it) : ""}
     <section class="cs-card">${body}</section>
     ${i < n - 1 ? `<button class="btn wide" type="button" data-act="cardNext">다음</button>` : ""}
   </div>`;
@@ -870,13 +1012,15 @@ const stepNum = () => Number(String(S.view).replace("s", "")) || 0;
 /* 마음을 고르면 바로 카드로 저장하고 상담 카드 첫 장을 엽니다(고쳐 쓰는 중이면 그 카드를 고쳐요) */
 function commit() {
   const d = S.d;
-  if (!String(d.sentence || "").trim()) d.sentence = defaultSentence(d);
+  const aiOk = d.ai && d.ai.status === "done" && d.ai.key === aiKey(d);
+  if (aiOk && d.ai.sentence && !d.sentenceEdited) { d.sentence = d.ai.sentence; d.sentenceFromAi = true; }
+  else if (!String(d.sentence || "").trim()) { d.sentence = defaultSentence(d); d.sentenceFromAi = false; }
   const id = d.editOf || d.id;
   const old = byId(id) || {};
   const it = Object.assign({}, old, {
     id, created: old.created || d.created, said: d.said.trim(), age: d.age, mine: String(d.mine || "").trim(), type: d.type, grief: !!d.grief, mood: d.mood,
     sure: String(d.sure || "").trim(), split: String(d.split || "").trim(), unknown: String(d.unknown || "").trim(),
-    sentence: String(d.sentence).trim(), sentenceEdited: !!d.sentenceEdited, spoken: String(d.spoken || "").trim(), spokeOnce: !!d.spokeOnce,
+    sentence: String(d.sentence).trim(), sentenceEdited: !!d.sentenceEdited, sentenceFromAi: !!d.sentenceFromAi, ai: d.ai || null, spoken: String(d.spoken || "").trim(), spokeOnce: !!d.spokeOnce,
     sunday: old.sunday || nextSundayISO(), status: old.status || "ready", log: old.log || []
   });
   const i = DB.items.findIndex(x => x.id === id);
@@ -899,15 +1043,22 @@ const ACT = {
   del(el) { S.delId = el.dataset.id; render(false); },
   delYes(el) { DB.items = DB.items.filter(x => x.id !== el.dataset.id); S.delId = null; save(); render(false); toast("지웠어요"); },
   delNo() { S.delId = null; render(false); },
-  prev() { const n = stepNum(); if (n <= 1) go("home"); else go("s" + (n - 1)); },
+  prev() {
+    if (S.aiCtl) { const c = S.aiCtl; S.aiCtl = null; S.aiWait = false; c.abort(); }
+    const n = stepNum(); if (n <= 1) go("home"); else go("s" + (n - 1));
+  },
   next() { const n = stepNum(); if (n < 3) go("s" + (n + 1)); },
   age(el) { S.d.age = el.dataset.v; if (!S.d.sentenceEdited) S.d.sentence = ""; keep(); go("s3"); },
   mood(el) {
-    const m = MOODS.find(x => x.k === el.dataset.k); if (!m || !S.d) return;
+    const m = MOODS.find(x => x.k === el.dataset.k); if (!m || !S.d || S.aiWait) return;
     if (S.d.mood !== m.k && !S.d.sentenceEdited) S.d.sentence = "";
     Object.assign(S.d, { mood: m.k, type: m.type, grief: !!m.grief });
+    /* 아이가 한 말·누가·마음이 그대로면 전에 받은 AI 초안을 다시 써요 */
+    const key = aiKey(S.d);
+    if (aiOn() && !(S.d.ai && S.d.ai.status === "done" && S.d.ai.key === key)) { askCards(key); return; }
     commit();
   },
+  aiSkip() { if (S.aiCtl) S.aiCtl.abort(); },
   cardPrev() {
     if ((S.card || 0) > 0) { go("card", { card: S.card - 1, sentEdit: false }); return; }
     if (S.fromList) { go("home", { fromList: false }); return; }
@@ -920,7 +1071,7 @@ const ACT = {
   resSwap() { S.resAt = (S.resAt || 0) + 1; render(false); },
   sentEdit() {
     const it = byId(S.itemId);
-    if (S.sentEdit && it && !String(it.sentence || "").trim()) { it.sentence = defaultSentence(it); it.sentenceEdited = false; save(); }
+    if (S.sentEdit && it && !String(it.sentence || "").trim()) { it.sentence = defaultSentence(it); it.sentenceEdited = false; it.sentenceFromAi = false; save(); }
     S.sentEdit = !S.sentEdit; render(false);
     if (S.sentEdit) { const ta = document.getElementById("sentence"); if (ta) ta.focus(); }
   },
