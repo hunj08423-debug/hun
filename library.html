@@ -200,6 +200,15 @@ h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 700; letter-spac
 .bk .ba { font-size: 8.2cqi; line-height: 1.35; opacity: .86; }
 .bk .bn { display: -webkit-box; overflow: hidden; margin-top: 8cqi; -webkit-line-clamp: 5; -webkit-box-orient: vertical; font-family: var(--serif); font-size: 13.6cqi; font-weight: 700; line-height: 1.3; }
 .bk .bp { margin-top: auto; font-size: 7.4cqi; opacity: .8; }
+/* 실제 표지: 출판사가 써도 된다고 알려 준 책만(새물결플러스, 2026-12-07). 자르거나 덧칠하지 않고 그대로 보여 줘요 */
+.bk.real { aspect-ratio: 400 / 592; background: var(--shade); }
+.bk.real::before { content: none; }
+.bk.real img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.ccr { color: var(--muted); font-size: 12px; }
+.bitem .bcr { margin: 8px 14px 0; color: var(--muted); font-size: 12px; }
+.rcover { display: flex; align-items: flex-end; gap: 14px; margin: 16px 0 2px; }
+.rcover img { flex: none; width: 128px; height: auto; border: 1px solid var(--line); }
+.rcover figcaption { color: var(--muted); font-size: 12.5px; line-height: 1.6; }
 .thumb.shot { border-bottom: 9px solid var(--plank); background: var(--shade); }
 .thumb.shot .bk { position: absolute; bottom: 0; left: 50%; height: 84%; transform: translateX(-50%); }
 .shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
@@ -477,7 +486,7 @@ dialog#sheet::backdrop { background: rgba(27, 26, 23, .5); }
     <ul>
       <li>‘AI 그림’ 표시가 붙은 그림은 Google Flow로 만들었어요.</li>
       <li>BibleProject 영상은 유튜브에서 바로 재생돼요. 이 사이트에 따로 올려 두지 않았어요.</li>
-      <li>책장의 책 표지는 실제 표지가 아니라, 자료 길잡이에서 글자로 만든 표지예요.</li>
+      <li>책장의 책 표지는 대부분 실제 표지가 아니라, 자료 길잡이에서 글자로 만든 표지예요. ‘표지 제공’이 붙은 책만 출판사가 보내 준 실제 표지예요.</li>
       <li>각 자료의 저작권은 만든 곳에 있어요.</li>
     </ul>
     <a href="index.html">← 처음으로</a>
@@ -490,7 +499,7 @@ dialog#sheet::backdrop { background: rgba(27, 26, 23, .5); }
 </dialog>
 
 <noscript><p style="padding:24px;text-align:center">자료 목록을 보려면 자바스크립트를 켜 주세요.</p></noscript>
-<script src="qp-content.js?v=20261206.2"></script>
+<script src="qp-content.js?v=20261207.1"></script>
 <script>
 {
 /* ── 자료마다 '먼저 던지는 질문(q)'과 '편하게 소개하는 말(t)' ──
@@ -598,7 +607,16 @@ const BOOKS = IDS.filter(id => kindOf(RES[id].kind) === "book");
 const BC = [["#1B1A17", "#F6F3EC"], ["#2F6F6A", "#FFFFFF"], ["#D4A03A", "#1B1A17"], ["#1F4C48", "#F6F3EC"], ["#8F6838", "#FBF9F5"], ["#E4DCCB", "#1B1A17"]];
 /* 한 출판사의 시리즈는 표지 색을 맞춰 한 묶음으로 보이게 합니다 */
 const SERIES_COVER = { "book-spectrum": ["#1F4C48", "#F6F3EC"], "book-theodicy": ["#1F4C48", "#F6F3EC"], "book-women": ["#1F4C48", "#F6F3EC"] };
+/* 실제 표지(출판사 허락): 알라딘 미리보기 표지를 그대로, 400px 너비로만 줄였어요. 표지 아래에는 늘 '표지 제공'을 적어요 */
+const COVER_CREDIT = "표지 제공: 새물결플러스";
+const REAL_COVER = {
+  "book-theodicy": { src: "img/library/book-theodicy.jpg", item: "242427147" },
+  "book-women": { src: "img/library/book-women.jpg", item: "127690239" },
+  "book-spectrum": { src: "img/library/book-spectrum.jpg", series: "78431", alt: "『지옥 논쟁』 표지", note: "시리즈 가운데 『지옥 논쟁』의 표지예요." }
+};
+const coverCredit = (id, cls) => REAL_COVER[id] ? `<span class="${cls}">${COVER_CREDIT}</span>` : "";
 function cover(id, h) {
+  if (REAL_COVER[id]) return `<span class="bk real"${h ? ` style="--h:${h}"` : ""} aria-hidden="true"><img src="${REAL_COVER[id].src}" alt="" width="400" height="592" loading="lazy" decoding="async"></span>`;
   const r = RES[id], parts = String(r.by || "").split(" · "), [bc, bt] = SERIES_COVER[id] || BC[BOOKS.indexOf(id) % BC.length];
   const author = parts[0] || "", pub = parts.length > 1 ? parts[parts.length - 1].replace(/\s*\(\d{4}\)\s*$/, "") : "";
   return `<span class="bk" style="--bc:${bc};--bt:${bt}${h ? `;--h:${h}` : ""}" aria-hidden="true"><span class="bki"><span class="ba">${esc(author)}</span><span class="bn">${esc(r.title)}</span><span class="bp">${esc(pub)}</span></span></span>`;
@@ -684,13 +702,13 @@ function card(id) {
   const r = RES[id], m = M(id), v = VID[id];
   return `<button class="card" type="button" data-res="${id}">${thumbHTML(id)}<span class="cbody">
     <span class="cmeta">${FLAG(1)}<span class="no">${NO(id)}</span><span>${esc(r.kind)}</span>${v ? `<span>${lenKo(v[0])}</span>` : ""}</span>
-    <span class="cq">${esc(Q(id))}</span><span class="ctitle">${esc(r.title)}</span><span class="cby">${esc(r.by)}</span>
+    <span class="cq">${esc(Q(id))}</span><span class="ctitle">${esc(r.title)}</span><span class="cby">${esc(r.by)}</span>${coverCredit(id, "ccr")}
     <span class="cnote">${esc(T(id))}</span>
     <span class="caud"><b>누구에게</b>${esc(m.f || "-")}</span></span></button>`;
 }
 const H = ["88%", "84%", "92%", "86%", "90%"];
 const qLine = id => `<span class="bq">${esc(Q(id))}</span>`;
-const shelfItem = (id, i) => `<button class="bitem" type="button" data-res="${id}"><span class="stand">${cover(id, H[i % H.length])}</span>${qLine(id)}<span class="bti">${esc(RES[id].title)} · ${esc(byFirst(id))}</span></button>`;
+const shelfItem = (id, i) => `<button class="bitem" type="button" data-res="${id}"><span class="stand">${cover(id, H[i % H.length])}</span>${coverCredit(id, "bcr")}${qLine(id)}<span class="bti">${esc(RES[id].title)} · ${esc(byFirst(id))}</span></button>`;
 const reelItem = id => { const v = VID[id]; return `<button class="oitem" type="button" data-res="${id}">${frameObj(id)}${qLine(id)}<span class="bti">${esc(RES[id].title)} · ${v ? lenKo(v[0]) : "유튜브 검색"}</span></button>`; };
 const webItem = id => `<button class="oitem" type="button" data-res="${id}">${winObj(id)}${qLine(id)}<span class="bti">${esc(byFirst(id))}</span></button>`;
 const hotItem = id => `<article class="citem">${hotObj(id)}<span class="hot-act"><a href="tel:${HOT[id][0]}">${HOT[id][0]} 전화 걸기</a><button type="button" data-res="${id}">자세히</button></span>${qLine(id)}</article>`;
@@ -809,7 +827,7 @@ const row = id => `<button class="row" type="button" data-res="${id}"><span clas
 let lastSit = null;
 /* 노트(index.html) 안의 기능으로 가는 주소 */
 const toolUrl = g => g.startsWith("scene:") ? `index.html?scene=${encodeURIComponent(g.slice(6))}`
-  : ["prep", "state", "translate", "heart", "course", "pickScene", "pickChat"].includes(g) ? `index.html?view=${g}` : "index.html";
+  : ["qlist", "prep", "state", "translate", "heart", "course", "pickScene", "pickChat"].includes(g) ? `index.html?view=${g}` : "index.html";
 function openSheet(kind, html) {
   $("shKind").textContent = kind; $("shBody").innerHTML = html;
   const d = $("sheet"); if (!d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); }
@@ -848,8 +866,11 @@ function openRes(id, fromSit) {
   const back = fromSit && lastSit ? SITS.find(x => x.id === lastSit) : null;
   const isBook = kindOf(r.kind) === "book";
   const find = !r.url && isBook ? `https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=Book&SearchWord=${encodeURIComponent(r.title.replace(/\s*\(.*?\)\s*/g, " ").trim())}` : "";
+  const rc = REAL_COVER[id];
+  const aladin = rc ? (rc.item ? [`https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=${rc.item}`, "알라딘 책 정보 ↗"] : [`https://www.aladin.co.kr/shop/common/wseriesitem.aspx?SRID=${rc.series}`, "알라딘에서 시리즈 보기 ↗"]) : null;
   openSheet("자료 자세히", `${back ? `<button class="back" type="button" data-sit="${back.id}">← ${esc(back.name)}</button>` : ""}
     <p class="kick">${NO(id)} · ${esc(r.kind)}</p><p class="rq">${esc(Q(id))}</p><h3 id="shT">${esc(r.title)}</h3><p class="who">${esc(r.by)}</p>
+    ${rc ? `<figure class="rcover"><img src="${rc.src}" alt="${esc(rc.alt || `『${r.title}』 표지`)}" width="400" height="592" loading="lazy" decoding="async"><figcaption>${rc.note ? `${esc(rc.note)}<br>` : ""}${COVER_CREDIT}</figcaption></figure>` : ""}
     ${yt ? `<div class="dplayer"><button class="facade" type="button" data-dplay="${id}" aria-label="${esc(r.title)} 재생">${thumbImg(id)}<span class="play">${PLAY}</span></button></div>` : ""}
     <div class="shs"><h4>이런 자료예요</h4><p style="margin:0">${esc(T(id))}</p></div>
     ${(() => { const x = seriesOf(id); if (!x || !ytOf(id)) return ""; const others = x.ids.filter(o => o !== id); return others.length ? `<div class="shs"><h4>${esc(x.maker)} · ${esc(x.name)} · ${x.ids.length}편 중 ${x.ids.indexOf(id) + 1}번째</h4><div class="rows">${others.map(row).join("")}</div></div>` : ""; })()}
@@ -872,6 +893,7 @@ function openRes(id, fromSit) {
     ${sits.length ? `<div class="shs"><h4>이 자료가 나오는 상황</h4><div class="chips">${sits.map(s => `<button type="button" data-sit="${s.id}">${esc(s.name)}</button>`).join("")}</div></div>` : ""}
     ${HOT[id] ? `<div class="sh-btns"><a class="btn" href="tel:${HOT[id][0]}">${HOT[id][0]} 전화 걸기</a>${r.url ? `<a class="btn line" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">안내 페이지 ↗</a>` : ""}</div>`
       : r.url ? `<div class="sh-btns"><a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${kindOf(r.kind) === "video" && !yt ? "유튜브에서 찾아보기 ↗" : "자료 열기 ↗"}</a></div>`
+      : aladin ? `<div class="sh-btns"><a class="btn" href="${esc(aladin[0])}" target="_blank" rel="noopener noreferrer">${aladin[1]}</a></div>`
       : find ? `<div class="sh-btns"><a class="btn" href="${esc(find)}" target="_blank" rel="noopener noreferrer">알라딘에서 찾아보기 ↗</a></div>` : ""}`);
 }
 $("shX").onclick = () => $("sheet").close();
