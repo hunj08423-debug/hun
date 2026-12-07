@@ -95,6 +95,7 @@ li + li { margin-top: 0.45rem; }
 .tag { display: inline-block; font-size: 0.8rem; font-weight: 700; padding: 0.1rem 0.65rem; border-radius: 1rem; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
 .tag.good { background: var(--good-soft); color: var(--good); }
 .tag.mid { background: var(--mid-soft); color: var(--mid); }
+.tag.low { background: var(--low-soft); color: var(--low); }
 .label { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.02em; color: var(--muted); }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; padding: 1.1rem 1.15rem; display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
 .promise { background: var(--accent-soft); border-radius: 1rem; padding: 1.1rem 1.15rem; display: flex; flex-direction: column; gap: 0.75rem; }
@@ -238,6 +239,10 @@ body[data-view="home"] .wrap { margin-top: 2rem; }
 .cs-mid { font-family: var(--font-head); font-size: 1.15rem; font-weight: 600; line-height: 1.7; }
 .cs-note { color: var(--muted); }
 .cs-note b { display: block; color: var(--ink); font-size: 0.88rem; }
+.cs-note .cs-pg { display: block; }
+.cs-note .cs-pg + .cs-pg { margin-top: 0.75rem; }
+.cs-steps { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.55rem; font-size: 1.05rem; line-height: 1.6; }
+.cs-steps li::marker { font-weight: 700; color: var(--low); }
 .cs-more { align-self: flex-start; display: inline-flex; align-items: center; min-height: 2.6rem; font-weight: 700; text-decoration: none; }
 .cs-res { display: grid; gap: 1rem; }
 @media (min-width: 640px) { .cs-res { grid-template-columns: 11rem minmax(0, 1fr); align-items: start; } }
@@ -256,6 +261,7 @@ body[data-view="home"] .wrap { margin-top: 2rem; }
 .cs-warn { align-self: flex-start; padding: 0.2rem 0.6rem; border-radius: 0.4rem; background: var(--mid-soft); color: var(--mid); font-size: 0.88rem; font-weight: 700; }
 .cs-extra { display: flex; flex-direction: column; margin-top: 0.4rem; padding-top: 0.7rem; border-top: 1px solid var(--line); }
 .cs-extra > p { color: var(--muted); font-size: 0.88rem; }
+.cs-extra > p.cs-mid { color: var(--ink); font-size: 1.1rem; }
 .cs-row { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; width: 100%; min-height: 3.1rem; padding: 0.45rem 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); font: inherit; font-weight: 400; text-align: left; text-decoration: none; cursor: pointer; }
 .cs-row small { display: block; color: var(--muted); font-size: 0.82rem; line-height: 1.45; }
 .cs-row::after { content: "›"; flex: none; color: var(--muted); font-size: 1.3rem; }
@@ -321,10 +327,10 @@ const eul = w => w + (batchim(w) ? "을" : "를");
 
 /* ---------- 본 사이트 내용(qp-content.js)을 함께 씁니다. 파일이 없을 때는 아래 사본으로 동작합니다. ---------- */
 const RISK_COPY = [
-  { k: "abuse", words: ["때리", "때려", "맞았", "체벌", "폭력", "학대", "굶기", "가둬", "협박"], text: "아동학대가 의심되면 112(아이지킴콜)에 신고할 수 있습니다. 아이를 탓하지 말고, 혼자 해결하려 하지 마세요." },
-  { k: "self", words: ["죽고 싶", "죽고싶", "자해", "자살", "사라지고 싶", "없어지고 싶"], text: "아이가 위험해 보이면 혼자 판단하지 말고 보호자와 전문가에게 바로 알리세요. 자살예방상담전화 109, 청소년상담 1388에서 도움을 받을 수 있습니다." },
+  { k: "abuse", words: ["때리", "때려", "맞았", "체벌", "폭력", "학대", "굶기", "가둬", "협박", "성추행 당", "성추행을 당", "성폭행 당", "성폭행을 당", "성폭력 당", "성폭력을 당", "몰래 만졌", "몸을 만지", "몸을 만졌", "몸을 만져", "거기를 만지", "거기를 만졌", "거기를 만져", "이상한 데를 만지", "이상한 데를 만졌", "이상한 데를 만져", "이상한 곳을 만지", "이상한 곳을 만졌", "이상한 곳을 만져", "가슴을 만지", "가슴을 만졌", "가슴을 만져", "엉덩이를 만지", "엉덩이를 만졌", "엉덩이를 만져", "옷을 벗으라", "옷 벗으라", "옷을 벗으래", "옷 벗으래", "벗은 사진 보내", "벗은 사진을 보내", "몸 사진 보내", "몸 사진을 보내", "몸사진"], text: "아동학대가 의심되면 112(아이지킴콜)에 신고할 수 있습니다. 아이를 탓하지 말고, 혼자 해결하려 하지 마세요." },
+  { k: "self", words: ["죽고 싶", "죽고싶", "자해", "자살", "사라지고 싶", "없어지고 싶", "영원히 자고 싶", "영원히 자고싶", "영원히 잠들고 싶", "영원히 잠들었으면", "안 깨어났으면", "안깨어났으면", "깨어나지 않았으면", "살기 싫", "살기싫", "살고 싶지 않", "살고싶지 않", "살고 싶지가 않", "죽어 버리고 싶", "죽어버리고 싶", "뒤지고 싶", "뒤지고싶", "차라리 죽었으면", "그냥 죽었으면", "내가 죽었으면", "나 죽었으면", "제가 죽었으면", "저 죽었으면", "태어나지 말", "모든 걸 끝내고 싶", "모든 것을 끝내고 싶", "삶을 끝내", "인생을 끝내", "목숨을 끊", "없어지는 게 낫", "없어지는 것이 낫", "없어지는 게 나을", "사라지는 게 낫", "사라지는 게 나을", "사라지면 모든", "사라지면 다 해결", "없어지면 모든", "없어지면 다 해결", "나한테 죽으라", "저한테 죽으라", "나보고 죽으라", "저보고 죽으라", "죽으라고 시켜"], text: "아이가 위험해 보이면 혼자 판단하지 말고 보호자와 전문가에게 바로 알리세요. 자살예방상담전화 109, 청소년상담 1388에서 도움을 받을 수 있습니다." },
   { k: "cult", words: ["신천지", "JMS", "구원파", "비밀로", "말하지 말", "숨기라", "어머니 하나님", "하나님 어머니", "복음방", "재림주", "구원받은 날짜"], text: "이단·사이비가 의심되면 교사 혼자 해결하려 하지 말고 부모님과 함께, 한국기독교이단상담소협회의 지역 상담소나 소속 교단 이단대책위원회의 도움을 받으세요. 아이를 비난하지 마세요." },
-  { k: "mental", words: ["누가 나를 감시", "누가 저를 감시", "도청당", "도청하고 있", "미행당", "누가 미행", "전파 신호", "환청이 들려", "환청이 계속", "뇌에 칩"], text: "들리지 않는 소리가 들린다거나 누가 감시한다는 생각처럼 현실과 다른 경험이 보이면, 신앙 문제나 영적인 문제로만 보지 말고 보호자와 함께 정신건강의학과 진료로 이어 주세요. 정신건강위기상담전화 1577-0199(24시간)에서 상담받을 수 있고, 자살 생각이 보이면 109, 지금 위험해 보이면 119나 112에 바로 연락하세요." }
+  { k: "mental", words: ["누가 나를 감시", "누가 저를 감시", "도청당", "도청하고 있", "미행당", "누가 미행", "전파 신호", "환청이 들려", "환청이 계속", "뇌에 칩", "나만 들리", "저만 들리", "나한테만 들리", "저한테만 들리", "다른 사람은 못 듣는", "다른 사람들은 못 듣는", "남들은 못 듣는"], text: "들리지 않는 소리가 들린다거나 누가 감시한다는 생각처럼 현실과 다른 경험이 보이면, 신앙 문제나 영적인 문제로만 보지 말고 보호자와 함께 정신건강의학과 진료로 이어 주세요. 정신건강위기상담전화 1577-0199(24시간)에서 상담받을 수 있고, 자살 생각이 보이면 109, 지금 위험해 보이면 119나 112에 바로 연락하세요." }
 ];
 const RISKS = (typeof RISK !== "undefined" && Array.isArray(RISK)) ? RISK : RISK_COPY;
 const SCENES = (typeof SCEN !== "undefined" && Array.isArray(SCEN)) ? SCEN : [];
@@ -356,8 +362,8 @@ const TYPES = [
     line: "지난주에 네가 한 이야기, 선생님이 계속 생각났어. {now} 교회에 오고 안 오고를 떠나서, 선생님은 네가 어떻게 지내는지 궁금했어.",
     lineP: "지난주에 해 주신 이야기, 계속 생각났어요. {now} 교회에 나오고 안 나오고를 떠나서, 어떻게 지내시는지 궁금했어요." },
   { k: "unsure", t: "잘 모르겠어요", d: "어떤 마음으로 물었는지 아직 모르겠어요", ex: "",
-    how: "괜찮아요. 다음 주에는 \"그때 어떤 마음으로 물어봤어?\" 하고 묻는 데서 시작하면 됩니다.",
-    line: "그때 어떤 마음으로 물어봤는지 궁금했어.", lineP: "그때 어떤 마음으로 물어보셨는지 궁금했어요." }
+    how: "괜찮아요. 다음 주에는 \"그때 어떤 마음이었어?\" 하고 묻는 데서 시작하면 됩니다.",
+    line: "그때 어떤 마음이었는지 궁금했어.", lineP: "그때 어떤 마음이셨는지 궁금했어요." }
 ];
 const AGES = ["유아·유치부", "초등 저학년", "초등 고학년", "중학생", "고등학생", "청년·어른"];
 const NOW_KID = "좋은 질문이다. 선생님이 제대로 생각해 보고 다음 주에 꼭 다시 얘기하자.";
@@ -451,6 +457,7 @@ function cardPrompt(d) {
 - first: 상대가 이 이야기를 다시 꺼냈을 때 교사가 가장 먼저 할 말. 1~2문장. ${d.mood === "unsure" ? "이번에는 상대의 마음을 먼저 묻는 질문 하나로 쓴다." : ""}
 - sentence: 다음 주일에 교사가 먼저 꺼낼 첫 문장. 지난주 이야기를 기억하고 있었다는 것이 드러나야 하고, 상대가 한 말 속의 낱말을 하나 이상 그대로 넣는다. 1~2문장, 자연스럽게 이어지는 한 흐름.
 - res: 함께 볼 자료 id 배열.
+- asks: ${d.mood === "unsure" ? "first 다음에 이어서 물어볼 짧은 질문 1~2개의 배열. 상대가 실제로 한 말에 맞춘다. 위험 신호면 지금 괜찮은지 묻는 질문으로 쓴다." : "빈 배열 []."}
 
 [추천 자료 목록]
 id | 제목 | 주제 | 관점 | 대상
@@ -463,7 +470,7 @@ ${list}
 비슷한 연습 질문: ${sc ? sc.topic : "없음"}
 
 다음 모양의 JSON 하나만 답한다:
-{"risk": "none", "first": "", "sentence": "", "res": []}`;
+{"risk": "none", "first": "", "sentence": "", "res": [], "asks": []}`;
 }
 async function askCards(key) {
   const ctl = new AbortController();
@@ -484,7 +491,7 @@ async function askCards(key) {
       const risk = j ? String(j.risk || "none") : "";
       if (!j) ai.code = "invalid_json";
       else if (/misuse/.test(risk)) ai.code = "misuse";
-      else ai = { key, status: "done", at: ai.at, risk, first: clip(j.first, 160), sentence: clip(j.sentence, 220), res: Array.isArray(j.res) ? j.res.map(String).slice(0, 3) : [] };
+      else ai = { key, status: "done", at: ai.at, risk, first: clip(j.first, 160), sentence: clip(j.sentence, 220), res: Array.isArray(j.res) ? j.res.map(String).slice(0, 3) : [], asks: Array.isArray(j.asks) ? j.asks.map(s => clip(s, 80)).filter(Boolean).slice(0, 2) : [] };
     }
   } catch (e) { ai.code = timedOut ? "timeout" : ctl.signal.aborted ? "skipped" : "network"; }
   clearTimeout(timer);
@@ -501,6 +508,62 @@ function riskAll(it) {
   const ai = it.ai && it.ai.status === "done" ? String(it.ai.risk || "").split(/[\s,·/|]+/).map(x => AI_RISK[x.trim()]).filter(Boolean) : [];
   const extra = [...new Set(ai)].filter(k => !words.includes(k)).map(k => RISKS.find(r => r.k === k)).filter(Boolean);
   return riskHtml(it.said) + (extra.length ? `<div class="protect" role="alert"><b>${extra.some(r => r.k !== "cult") ? "이 일은 다음 주로 미루지 마세요" : "혼자 해결하려 하지 마세요"}</b>${extra.map(r => `<span>${esc(r.text)}</span>`).join("")}</div>` : "");
+}
+
+/* ---------- 보호 카드 (2026-12-07): 학대·자해·자살·정신건강 위기 신호면 다음 주일 준비 대신 '오늘' 할 일로 넉 장을 바꿔요 ----------
+   낱말(qp-content.js의 RISK)로 찾은 것과 AI가 알려 준 신호를 함께 봐요. 이단 신호는 보호 안내만 띄우고 카드는 그대로예요.
+   문장은 이 파일에 있는 검토한 글이에요. AI가 위험 신호를 알려 주었을 때만 1장 첫마디를 AI 초안으로 써요. */
+function riskKeysOf(it) {
+  const words = risksIn(it.said).map(r => r.k);
+  const ai = it.ai && it.ai.status === "done" ? String(it.ai.risk || "").split(/[\s,·/|]+/).map(x => AI_RISK[x.trim()]).filter(Boolean) : [];
+  return [...new Set([...words, ...ai])];
+}
+const URGENT = ["self", "abuse", "mental"];
+const urgentOf = it => riskKeysOf(it).filter(k => URGENT.includes(k));
+const PROTECT = {
+  first: ["말해 줘서 고마워. 많이 힘들었겠다. 선생님이 곁에 있을게.", "말씀해 주셔서 고마워요. 많이 힘드셨겠어요. 제가 곁에 있을게요."],
+  ask: {
+    self: { b: "돌려 말하지 말고 직접 물어도 돼요", kid: "“혹시 죽고 싶다는 생각까지 들 때가 있어?”", adult: "“혹시 죽고 싶다는 생각까지 드실 때가 있어요?”", t: "그렇게 묻는다고 위험이 커지지 않아요. 대답을 끝까지 들어 주세요." },
+    abuse: { b: "캐묻지 말고 믿어 주세요", kid: "“말해 줘서 고마워. 네 잘못이 아니야.”", adult: "“말씀해 주셔서 고마워요. 잘못하신 게 아니에요.”", t: "자세한 내용을 캐묻거나, 직접 확인하러 나서지 마세요." },
+    mental: { b: "바로잡으려 하지 마세요", kid: "“그런 일이 있으면 많이 무서웠겠다.”", adult: "“그런 일이 있으면 많이 무서우셨겠어요.”", t: "사실인지 따지거나 영적인 문제로만 보지 말고, 마음을 먼저 알아주세요." }
+  },
+  steps: {
+    self: ["지금 곁에 있다면 혼자 두지 마세요.", "‘비밀로 해 줄게’라고 약속하지 마세요. 지켜 주려고 도와줄 사람에게 알린다고 말해 주세요.", "오늘 안에 가족(보호자)과 담당 교역자에게 알리세요.", "지금 위험해 보이면 119나 112에 바로 연락하세요."],
+    abuse: ["‘비밀로 해 줄게’라고 약속하지 마세요. 지켜 주려고 도와줄 사람에게 알린다고 말해 주세요.", "들은 말은 고치지 말고 그대로, 날짜와 함께 적어 두세요.", "학대가 의심되면 112에 신고하고, 담당 교역자와 의논하세요.", "해친 사람이 가족일 수 있으니, 그 사람에게 먼저 따지거나 알리지 마세요."],
+    mental: ["지금 곁에 있다면 혼자 두지 마세요.", "오늘 안에 가족(보호자)에게 알리고, 정신건강의학과 진료로 이어지게 도와주세요.", "정신건강위기상담전화 1577-0199에서 먼저 상담받을 수 있어요.", "지금 위험해 보이면 119나 112에 바로 연락하세요."]
+  },
+  /* 학대 신호가 같이 있으면 가족에게 먼저 알리라는 줄을 빼고 이 줄을 넣어요 */
+  abuseMix: "오늘 안에 담당 교역자에게 알리세요. 가족에게 알릴지는 교역자나 112 상담과 먼저 의논하세요.",
+  res: { self: ["org-109", "org-1388", "edu-gatekeeper"], abuse: ["org-112", "art-disclose", "org-1388"], mental: ["org-1388", "org-109"] }
+};
+function protectCards(it, urg, adult, ai) {
+  const keys = URGENT.filter(k => urg.includes(k));
+  const aiUrgent = !!ai && String(ai.risk || "").split(/[\s,·/|]+/).some(x => URGENT.includes(AI_RISK[x.trim()]));
+  const useAi = aiUrgent && !!ai.first;
+  const note = keys.map(k => { const a = PROTECT.ask[k]; return `<span class="cs-pg"><b>${esc(a.b)}</b>${esc(adult ? a.adult : a.kid)}<br>${esc(a.t)}</span>`; }).join("");
+  let steps = [...new Set(keys.flatMap(k => PROTECT.steps[k]))];
+  if (keys.includes("abuse") && keys.length > 1) {
+    const at = steps.findIndex(s => s.includes("가족(보호자)"));
+    steps = steps.filter(s => !s.includes("가족(보호자)"));
+    steps.splice(at < 0 ? steps.length : Math.min(at, steps.length), 0, PROTECT.abuseMix);
+  }
+  const res = [...new Set(keys.flatMap(k => PROTECT.res[k]))].filter(id => RESX[id]);
+  const out = [{ lab: "먼저 이 말부터", big: useAi ? ai.first : PROTECT.first[adult ? 1 : 0], note, ai: useAi }, { lab: "오늘 할 일", steps }];
+  if (res.length) out.push({ res, lab: "연결할 곳", lead: "선생님이 먼저 걸어도 돼요." });
+  out.push({ say: true, protect: true, keys, lab: "오늘 보낼 말" });
+  return out;
+}
+const urgentLine = it => `목사님(전도사님), 오늘 바로 의논드릴 일이 있어요. ${isAdult(it) ? "제가 만나는 분이" : "제 반 아이가"} "${short(it.said, 90)}" 하고 말했어요. 혼자 판단하기 어려워서 연락드려요. 오늘 통화할 수 있을까요?`;
+const nextMeetLine = it => isAdult(it) ? "지난번에 말씀해 주셔서 고마웠어요. 요즘은 좀 어떠세요?" : "지난번에 말해 줘서 고마웠어. 요즘은 좀 어때?";
+function protectSay(it, c) {
+  const abuse = (c.keys || []).includes("abuse");
+  return `<p class="cs-lab">${esc(c.lab)}</p>
+    <p class="cs-note">담당 교역자에게 오늘 보낼 문자예요. 복사해서 직접 보내 주세요.</p>
+    <p class="cs-big s">“${esc(urgentLine(it))}”</p>
+    <div class="btn-row"><button class="btn" type="button" data-act="copyUrgent">보낼 말 복사</button></div>
+    <p class="hint">이 사이트가 대신 보내지 않아요.${abuse ? " 학대가 의심되면 교역자를 기다리지 말고 112에 바로 신고해도 돼요." : ""}</p>
+    <div class="cs-extra"><p>다음에 만나면</p><p class="cs-mid">“${esc(nextMeetLine(it))}”</p><p class="hint">다음 주일을 기다리지 말고, 앞의 ‘오늘 할 일’부터 해 주세요.</p></div>
+    <div class="btn-row"><button class="btn ghost" type="button" data-act="home">처음으로</button><button class="btn ghost" type="button" data-act="start">다른 질문 적기</button></div>`;
 }
 
 /* ---------- 다녀와서 ---------- */
@@ -609,6 +672,7 @@ function defaultSentence(d) {
     const now = adult ? (busy ? "요즘 많이 바쁘시죠?" : "요즘은 좀 어떠세요?") : (busy ? "요즘 많이 바쁘지?" : "요즘은 좀 어때?");
     return (adult ? T.lineP : T.line).replace("{now}", now);
   }
+  if (T.k === "unsure") return adult ? "지난주에 해 주신 이야기, 계속 생각해 봤어요. " + T.lineP : "지난주에 네가 한 이야기, 선생님이 계속 생각해 봤어. " + T.line;
   return adult ? "지난주에 물어보신 거, 계속 생각해 봤어요. " + T.lineP : "지난주에 네가 물어본 거, 선생님이 계속 생각해 봤어. " + T.line;
 }
 const pastorLine = d => isVent(d)
@@ -726,7 +790,7 @@ function itemCard(it) {
     ? `<div class="notice"><p>이 준비를 지울까요? 지운 것은 되돌릴 수 없어요.</p><div class="btn-row"><button class="btn" type="button" data-act="delYes" data-id="${it.id}">지우기</button><button class="btn ghost" type="button" data-act="delNo">취소</button></div></div>`
     : `<div class="btn-row">${upcoming ? `<button class="btn" type="button" data-act="after" data-id="${it.id}">다녀와서 적기</button>` : ""}${it.status === "quiet" ? `<button class="btn" type="button" data-act="after" data-id="${it.id}">그 뒤로 어떻게 됐나요</button>` : ""}<button class="btn ghost" type="button" data-act="view" data-id="${it.id}">카드 다시 보기</button></div><button class="link-btn small" type="button" data-act="del" data-id="${it.id}">지우기</button>`;
   return `<article class="card item">
-    <p class="small muted">${upcoming ? `${esc(kDate(it.sunday))} 주일에 꺼낼 ${noun(it)}` : `지난 ${noun(it)}`} <span class="tag ${st[1]}">${esc(st[0])}</span></p>
+    <p class="small muted">${urgentOf(it).length ? `<span class="tag low">보호가 먼저</span> 다음 주로 미루지 말아야 할 이야기` : `${upcoming ? `${esc(kDate(it.sunday))} 주일에 꺼낼 ${noun(it)}` : `지난 ${noun(it)}`} <span class="tag ${st[1]}">${esc(st[0])}</span>`}</p>
     <p class="q">"${esc(short(it.said, 70))}"</p>
     ${note ? `<p class="moment">${esc(note.note)}</p>` : ""}
     ${actions}
@@ -845,6 +909,8 @@ function cardsFor(it) {
   const m = moodOf(it), st = STATE_LIST.find(x => x.id === m) || null, sc = matchScenes(it.said)[0] || null, adult = isAdult(it);
   const ts = sc && st && TOPICS[sc.id] ? TOPICS[sc.id][m] || null : null;
   const ai = it.ai && it.ai.status === "done" ? it.ai : null;
+  const urg = urgentOf(it);
+  if (urg.length) return protectCards(it, urg, adult, ai);
   const aiFail = it.ai && it.ai.status === "fail" ? (it.ai.code === "misuse" ? "AI 초안을 만들지 않았어요. 검토한 문장으로 보여 드려요." : "AI 초안 없이 검토한 문장으로 보여 드려요.") : "";
   const V = TYPES.find(x => x.k === "vent");
   const out = [];
@@ -853,7 +919,14 @@ function cardsFor(it) {
   if (m === "unsure") { const A = adult ? ASKS_P : ASKS; c1 = { lab: "먼저 물어볼 말", big: A[0], note: A.length > 1 ? `<b>이렇게 물어봐도 돼요</b>${A.slice(1).map(esc).join("<br>")}` : "" }; }
   else if (m === "vent") c1 = { lab: "먼저 이 말부터", big: VENT_FIRST[adult ? 1 : 0], note: esc(V.how) };
   else if (st) c1 = { lab: "먼저 이 말부터", big: adult ? (FIRST_P[m] || st.first) : st.first, note: `<b>피할 것</b>${esc(st.avoid)}` };
-  if (c1) { if (ai && ai.first) { c1.big = ai.first; c1.ai = true; } else if (aiFail) c1.aiFail = aiFail; out.push(c1); }
+  if (c1) {
+    if (ai && ai.first) {
+      c1.big = ai.first; c1.ai = true;
+      /* 잘 모르겠어요: 일반 질문 대신 AI가 그 말에 맞춰 쓴 이어 물을 말을 보여 줘요 */
+      if (m === "unsure") c1.note = ai.asks && ai.asks.length ? `<b>이렇게 이어서 물어봐도 돼요</b>${ai.asks.map(esc).join("<br>")}` : "";
+    } else if (aiFail) c1.aiFail = aiFail;
+    out.push(c1);
+  }
   /* 2 붙들 한 문장 (신앙 내용이라 늘 검토한 문장) */
   if (m === "vent") out.push({ lab: "살펴볼 것", mid: V.watch + (adult ? "" : " " + V.watchKid) });
   else if (sc && sc.key) out.push({ lab: "붙들 한 문장", big: adult ? (KEY_P[sc.id] || sc.key) : sc.key, note: ts && ts.line ? esc(ts.line) : "", link: [`./?view=q&topic=${encodeURIComponent(sc.id)}`, `비슷한 연습 질문 · ${sc.topic} 보기`] });
@@ -891,6 +964,7 @@ function resCard(c) {
         ${n > 1 ? `<button class="link-btn" type="button" data-act="resSwap">다른 걸로 바꾸기 (${j + 1} / ${n})</button>` : ""}</div></div>`;
 }
 function sayCard(it, c) {
+  if (c.protect) return protectSay(it, c);
   const upcoming = ["ready", "notyet", "absent"].includes(it.status), F = FIELDS(it);
   const log = (it.log || []).filter(x => AFTER[x.result]);
   const kd = iso => { const t = new Date(iso); return isNaN(t) ? "" : `${t.getMonth() + 1}월 ${t.getDate()}일`; };
@@ -914,6 +988,7 @@ VIEW.card = () => {
   const cards = cardsFor(it), n = cards.length, i = Math.max(0, Math.min(S.card || 0, n - 1)), c = cards[i];
   const mood = MOODS.find(x => x.k === moodOf(it));
   const body = c.res ? resCard(c) : c.say ? sayCard(it, c)
+    : c.steps ? `<p class="cs-lab">${esc(c.lab)}</p><ol class="cs-steps">${c.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>`
     : `<p class="cs-lab">${esc(c.lab)}</p>${c.big ? `<p class="cs-big">“${esc(c.big)}”</p>` : ""}${c.mid ? `<p class="cs-mid">${esc(c.mid)}</p>` : ""}${c.note ? `<p class="cs-note">${c.note}</p>` : ""}${c.ai ? `<p class="hint">${who(it)}가 한 말에 맞춰 AI가 쓴 초안이에요.</p>` : ""}${c.aiFail ? `<p class="hint">${esc(c.aiFail)}</p>` : ""}${c.link ? `<a class="cs-more" href="${esc(c.link[0])}" target="_blank" rel="noopener">${esc(c.link[1])} ›</a>` : ""}`;
   return `<div class="stack stack-lg">
     <div class="cs-top"><button class="back" type="button" data-act="cardPrev">← ${i === 0 && S.fromList ? "처음으로" : "이전"}</button><span class="n">상담 카드 ${i + 1} / ${n}</span></div>
@@ -1095,6 +1170,7 @@ const ACT = {
   },
   ics() { const it = byId(S.itemId); if (it) downloadIcs(it); },
   copySent() { const it = byId(S.itemId); if (it) copy(it.sentence, "꺼낼 말을 복사했어요"); },
+  copyUrgent() { const it = byId(S.itemId); if (it) copy(urgentLine(it), "보낼 말을 복사했어요"); },
   home() { go("home", { fromList: false, delId: null }); },
   edit() { const it = byId(S.itemId); if (!it) return; S.d = Object.assign(newDraft(), JSON.parse(JSON.stringify(it)), { editOf: it.id, sentenceEdited: true, spokeOnce: false }); keep(); go("s1"); },
   meetWith() { go("meet", { meetId: S.itemId }); },
