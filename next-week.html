@@ -125,6 +125,11 @@ textarea:focus, select:focus, input:focus { border-color: var(--accent); outline
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 h1:focus, h1:focus-visible { outline: none; }
 .hint { font-size: 0.88rem; color: var(--muted); }
+/* 대답하기 전에 세 가지(선생님의 마음과 교회의 자리, 2026-12-07) */
+.heart3 { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; padding: 0.95rem 1.05rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.heart3-rows { display: grid; gap: 0.55rem; }
+.heart3-rows b { color: var(--accent); }
+@media (min-width: 1000px) { .heart3-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } }
 .choice { text-align: left; width: 100%; background: var(--surface); border: 2px solid var(--line); border-radius: 1rem; padding: 0.85rem 1rem; color: var(--ink); font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 0.15rem; }
 .choice .t { font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; }
 .choice .d { font-size: 0.92rem; color: var(--muted); }
@@ -240,7 +245,7 @@ body[data-view="home"] .wrap { margin-top: 2rem; }
   </footer>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="qp-content.js?v=20261203.4"></script>
+<script src="qp-content.js?v=20261207.1"></script>
 <script src="qp-landing.js?v=20261207.2"></script>
 <script>
 (() => {
@@ -458,11 +463,18 @@ function riskHtml(text) {
   return `<div class="protect" role="alert"><b>${urgent ? "이 일은 다음 주로 미루지 마세요" : "혼자 해결하려 하지 마세요"}</b>${list.map(r => `<span>${esc(r.text)}</span>`).join("")}</div>`;
 }
 const riskKey = text => risksIn(text).map(r => r.k).join(",");
-function stepHead(n, title) {
-  return `<button class="back" type="button" data-act="prev">← ${n === 1 ? "처음으로" : "이전"}</button>
+function stepHead(n, title, extra) {
+  return `<button class="back" type="button" data-act="prev">← ${n === 1 ? "처음으로" : "이전"}</button>${extra || ""}
   <div class="progress" aria-label="다섯 단계 가운데 ${n}단계"><div class="bars">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</div><span class="n">${n} / 5</span></div>
   <h1>${title}</h1>`;
 }
+/* 첫 단계 맨 위: 대답하기 전에 지킬 세 가지. 글은 qp-content.js의 HEART_STEPS 하나에서 옵니다 */
+const heart3 = d => `<section class="heart3" aria-labelledby="heart3T">
+    <p class="label" id="heart3T">다음 주일에 다시 꺼낼 때도, 이 세 가지</p>
+    <div class="heart3-rows">${HEART_STEPS.map(h => `<p><b>${esc(h[0])}</b><br><span class="small">${esc(h[1])}</span></p>`).join("")}</div>
+    ${isAdult(d) ? `<p class="hint">어른께는 존댓말로 바꿔 말씀하세요.</p>` : ""}
+    <a class="link-btn" href="./?view=heart" target="_blank" rel="noopener">선생님의 마음과 교회의 자리 더 읽기</a>
+  </section>`;
 const kidBubble = (d, inner) => `<div class="bubble kid"><span class="who">${who(d)}가 한 말</span>${inner == null ? esc(d.said) : inner}</div>`;
 function sceneCard(s, canTake = true) {
   const core = CORES[s.id], pos = Array.isArray(s.positions) ? s.positions : [];
@@ -590,7 +602,7 @@ function renderLanding() {
 }
 VIEW.s1 = () => {
   const d = S.d;
-  return `<div class="stack stack-lg">${stepHead(1, "무슨 일이 있었나요?")}
+  return `<div class="stack stack-lg">${stepHead(1, "무슨 일이 있었나요?", heart3(d))}
     <div class="field"><label for="said">${who(d)}가 한 말</label>
       <textarea id="said" data-f="said" maxlength="600" placeholder="예: 선생님, 우리 콩이가 죽었어요. 콩이도 천국에 갔어요?">${esc(d.said)}</textarea>
       <p class="hint">이름, 학교, 사는 곳처럼 아이를 알아볼 수 있는 말은 빼 주세요.</p></div>
@@ -662,7 +674,11 @@ VIEW.s5 = () => {
     ${summaryHtml(it)}
     ${upcoming ? `<div class="btn-row"><button class="btn" type="button" data-act="ics">다음 주일 알림 넣기</button><button class="btn ghost" type="button" data-act="copySent">꺼낼 말 복사</button></div>
     <p class="hint">캘린더에는 꺼낼 말만 들어가요. ${who(it)}가 한 말은 이 기기에만 남아요.</p>
-    <div class="card"><p><b>주일이 지나면</b> 처음 화면에서 '다녀와서 적기'를 눌러 주세요. 잘 안 됐어도 괜찮아요. 그것도 다음 준비가 돼요.</p></div>` : ""}
+    <div class="card"><p><b>주일이 지나면</b> 처음 화면에서 '다녀와서 적기'를 눌러 주세요. 잘 안 됐어도 괜찮아요. 그것도 다음 준비가 돼요.</p></div>
+    <section class="card" aria-labelledby="morePrepT"><h2 id="morePrepT">더 준비하고 싶으면</h2>
+      <p>${who(it)}가 한 말을 '대화 준비'로 옮겨, AI에게 준비 카드를 받아 볼 수 있어요. 질문 뒤의 마음, 먼저 물어볼 것, 그리스도인들의 여러 이해, 함께 볼 자료를 한 장으로 정리해 줘요.</p>
+      <p class="hint">여기까지는 AI를 쓰지 않았고, 적은 내용은 이 기기에만 있어요. '대화 준비'에서 '준비 카드 만들기'를 누를 때에만 그 글이 Claude(Anthropic의 AI)로 보내지고, 사이트는 저장하지 않아요.</p>
+      <button class="btn ghost" type="button" data-act="toPrep">대화 준비로 이어 가기 (AI)</button></section>` : ""}
     ${log.length ? `<section class="stack stack-sm"><h2>남긴 기록</h2>${log.map(x => `<div class="card"><p class="small muted">${esc(kd(x.at))} · ${esc(AFTER[x.result].t)}${x.feel ? ` · ${esc(x.feel)}` : ""}</p>${x.note ? `<p class="moment">${esc(x.note)}</p>` : ""}</div>`).join("")}</section>` : ""}
     <div class="btn-row"><button class="btn ghost" type="button" data-act="meetWith">교사 모임에서 이 장면으로 연습</button>${fromList && upcoming ? `<button class="btn ghost" type="button" data-act="edit">고치기</button>` : ""}</div>
     <button class="btn wide" type="button" data-act="home">처음으로</button>
@@ -765,6 +781,8 @@ const ACT = {
   home() { go("home", { fromList: false, delId: null }); },
   edit() { const it = byId(S.itemId); if (!it) return; S.d = Object.assign(newDraft(), JSON.parse(JSON.stringify(it)), { editOf: it.id, sentenceEdited: true, spokeOnce: false }); keep(); go("s1"); },
   meetWith() { go("meet", { meetId: S.itemId }); },
+  /* 받은 질문을 주소에 싣지 않고, 이 탭의 sessionStorage로 '대화 준비'에 한 번만 건넵니다(index.html의 bootFromQuery가 읽고 지움) */
+  toPrep() { const it = byId(S.itemId); if (!it) return; try { sessionStorage.setItem("qp-prep-handoff", JSON.stringify({ said: it.said })); } catch (e) {} location.href = "./?view=prep"; },
   meetPick(el) { S.meetId = el.dataset.id; render(false); },
   copyShare() { const it = byId(S.meetId); if (it) copy(shareText(it), "모임에 나눌 글을 복사했어요"); },
   res(el) { S.afterPick = el.dataset.k; render(false); },
