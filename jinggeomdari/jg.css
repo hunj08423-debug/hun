@@ -9,3 +9,5 @@ body { word-break: keep-all; overflow-wrap: break-word; -webkit-text-size-adjust
 @media (prefers-reduced-motion: reduce) { .jg-enter { animation: none; } }
 .jg-noscript { max-width: 420px; margin: 40px auto; padding: 0 24px; color: #F2E8D5; font: 16px/1.8 'Noto Serif KR', serif; }
 .jg-noscript a { color: #E9B868; }
+/* 장을 넘길 때 제목에 옮겨 준 초점(화면 읽기용)은 테두리를 그리지 않아요 */
+.jg-stage [tabindex="-1"]:focus { outline: none; }

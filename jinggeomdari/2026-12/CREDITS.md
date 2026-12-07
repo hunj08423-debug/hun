@@ -5,8 +5,8 @@
 
 | 파일 | 무엇 | 만든 이 · 출처 | 이용 조건 |
 |---|---|---|---|
-| img/s1-center.jpg, s1-right.jpg, s1-text1.jpg, s1-text2.jpg, s1-find-red.jpg, s1-find-doll.jpg, s1-find-pray.jpg | 「아이들을 축복하시는 예수님」(1545~1550년 무렵)의 부분 | 소 루카스 크라나흐와 공방 · [메트로폴리탄 미술관 공개 이미지](https://www.metmuseum.org/art/collection/search/436035) | CC0 |
-| img/s2-faces.jpg, s2-hands.jpg | 「방문」(1310~1320년 무렵)의 부분 | 콘스탄츠의 하인리히 장인(으로 전해짐) · [메트로폴리탄 미술관 공개 이미지](https://www.metmuseum.org/art/collection/search/464596) | CC0 |
+| img/s1-center.jpg, s1-right.jpg, s1-text1.jpg, s1-text2.jpg, s1-find-red.jpg, s1-find-doll.jpg, s1-find-pray.jpg, PC판 s1pc-cover.jpg, s1pc-full.jpg, s1pc-zoom.jpg, s1pc-right.jpg, s1pc-find-red.jpg, s1pc-find-doll.jpg, s1pc-find-pray.jpg, s1pc-text1.jpg, s1pc-text2.jpg (미술관 큰 사진 DP280362에서 잘라 씀) | 「아이들을 축복하시는 예수님」(1545~1550년 무렵)의 부분 | 소 루카스 크라나흐와 공방 · [메트로폴리탄 미술관 공개 이미지](https://www.metmuseum.org/art/collection/search/436035) | CC0 |
+| img/s2-faces.jpg, s2-hands.jpg, PC판 s2pc-faces.jpg, s2pc-hands.jpg, s2pc-belly.jpg (미술관 큰 사진 DP344572·DP344571에서 잘라 씀) | 「방문」(1310~1320년 무렵)의 부분 | 콘스탄츠의 하인리히 장인(으로 전해짐) · [메트로폴리탄 미술관 공개 이미지](https://www.metmuseum.org/art/collection/search/464596) | CC0 |
 | img/s3-score.webp, s3-score-word.jpg, s3-score-date.jpg, s3-score-blots.jpg | 헨델 「할렐루야」 자필 악보 마지막 쪽(1741년 9월 6일)과 그 부분 | 원본 영국도서관 · [위키미디어 공용](https://commons.wikimedia.org/wiki/File:Hallelujah_score_1741.jpg) | 퍼블릭 도메인 |
 | img/s3-handel.webp | 헨델의 초상(1726~1728년 무렵, 발타자르 데너가 그린 것으로 봄) | [위키미디어 공용](https://commons.wikimedia.org/wiki/File:George_Frideric_Handel_by_Balthasar_Denner.jpg) | 퍼블릭 도메인 |
 | img/s3-hall1852.webp | 더블린 피셤블 거리 옛 음악당 스케치(1852년 7월 3일) | 호레이쇼 타운센드 · 프랑스 국립도서관 · [위키미디어 공용](https://commons.wikimedia.org/wiki/File:View_of_the_old_Music_Hall_in_Fishamble_street,_Dublin,_in_which_the_first_performance_of_the_Messiah_took_place_-_Horatio_Townsend_-_btv1b84207498.jpg) | 퍼블릭 도메인 |
