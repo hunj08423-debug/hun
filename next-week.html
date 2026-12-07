@@ -228,6 +228,9 @@ body[data-view="home"] .wrap { margin-top: 2rem; }
 .cs-list .cs-opt b { font-family: var(--font-head); font-size: 1.05rem; }
 .cs-list .cs-opt span { color: var(--muted); font-size: 0.88rem; font-weight: 400; }
 .cs-tiny { color: var(--muted); font-size: 0.85rem; text-align: center; }
+.before { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.7rem; font-size: 0.92rem; line-height: 1.6; }
+.before b { display: block; color: var(--ink); }
+details.cs-before .before { margin-bottom: 0.6rem; }
 .dots { display: flex; gap: 6px; }
 .dots i { width: 8px; height: 8px; border-radius: 8px; background: var(--line); }
 .dots i.on { width: 22px; background: var(--accent); }
@@ -292,6 +295,10 @@ details.cs-det[open] > summary.cs-row::after { transform: rotate(90deg); }
 <div class="wrap">
   <main id="app"></main>
   <footer class="foot">
+    <details id="before">
+      <summary>쓰기 전에 알아 둘 것</summary>
+      <div id="beforeFoot"></div>
+    </details>
     <details id="help">
       <summary>위험해 보일 때 연락할 곳</summary>
       <div class="stack stack-sm" id="helpList"></div>
@@ -305,7 +312,7 @@ details.cs-det[open] > summary.cs-row::after { transform: rotate(90deg); }
         <p><b>교사 모임 10분</b><br>평신도 돌봄 사역인 스데반 사역은 훈련 뒤에도 동료 감독 모임을 이어 가고, 미국 항공 안전 보고 시스템은 실수를 탓하지 않고 모아 모두의 배움으로 돌립니다. 그 둘을 작게 옮겼어요. <a href="https://www.stephenministries.org/faq" target="_blank" rel="noopener">Stephen Ministries</a> · <a href="https://www.nasa.gov/human-systems-integration-division/aviation-safety-reporting-system-overview" target="_blank" rel="noopener">NASA ASRS</a></p>
       </div>
     </details>
-    <p class="small muted">여기 적은 내용은 이 기기(브라우저)에만 저장되고 어디로도 보내지 않습니다. 이 화면은 AI를 쓰지 않습니다.</p>
+    <p class="small muted" id="footNote">여기 적은 내용은 이 기기(브라우저)에 저장돼요. 상담 카드를 만들 때만 적은 말과 나이·마음이 AI로 보내져요.</p>
     <p class="small muted"><a href="./">그림과 질문 노트 첫 화면으로</a></p>
   </footer>
 </div>
@@ -870,6 +877,19 @@ function csHead(n) {
   return `<div class="cs-top"><button class="back" type="button" data-act="prev">← ${n === 1 ? "처음으로" : "이전"}</button><span class="n">${n} / 3</span></div>
   <div class="progress" aria-label="세 단계 가운데 ${n}단계"><div class="bars">${[1, 2, 3].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</div></div>`;
 }
+/* ---------- 쓰기 전에 알아 둘 것 (2026-12-08): 입력 화면에는 꼭 필요한 줄만 두고, 나머지는 여기 모아 접어 둬요 ---------- */
+function beforeItems() {
+  const ai = aiOn();
+  return [
+    ["알아볼 수 있는 말은 빼 주세요", "아이·가족·친구·교회 사람의 이름, 학교와 반, 사는 동네, 연락처, SNS 아이디가 그래요. 날짜와 장소까지 다 들어간 사연처럼, 누구 이야기인지 알 만큼 자세한 내용도 줄여 주세요."],
+    ["적은 말이 가는 곳", ai ? "적은 말은 이 기기(브라우저)에 남아요. 카드를 만들 때 그 말과 나이·마음만 AI(Anthropic의 Claude)로 보내져요. 여럿이 쓰는 컴퓨터라면 다 쓴 뒤 처음 화면에서 지워 주세요." : "적은 말은 이 기기(브라우저)에만 남고, 어디로도 보내지 않아요. 여럿이 쓰는 컴퓨터라면 다 쓴 뒤 처음 화면에서 지워 주세요."],
+    ai ? ["AI가 쓴 문장은 초안이에요", "아이에게 맞는지 선생님이 보고 고쳐 주세요. 신앙 내용이 헷갈리면 담당 교역자와 확인하세요."] : null,
+    ["위험한 이야기는 사람에게", "학대·자해·자살 같은 말이 보이면 카드가 보호 카드로 바뀌어요. 이 사이트는 누구에게도 알리거나 신고하지 않아요. 선생님이 직접 보호자·교역자에게 알리고, 위급하면 112·119에 연락하세요."],
+    ["비밀로 해 주겠다고 약속하지 마세요", "아이를 지키려고 도와줄 사람에게 알릴 수 있다고 말해 주세요."],
+    ["상담을 대신하지 않아요", "이 사이트는 다음 주일 대화를 준비하도록 돕는 도구예요. 전문 상담이나 치료가 필요해 보이면 그쪽으로 이어 주세요."]
+  ].filter(Boolean);
+}
+const beforeList = () => `<ul class="before">${beforeItems().map(([b, t]) => `<li><b>${esc(b)}</b>${esc(t)}</li>`).join("")}</ul><p class="small"><a href="./?view=about">이용 안내 전체 보기</a></p>`;
 VIEW.s1 = () => {
   const d = S.d;
   return `<div class="stack stack-lg">${csHead(1)}
@@ -877,10 +897,12 @@ VIEW.s1 = () => {
     <p class="lead">아이가 한 말을 그대로 적어 주세요.</p>
     <div class="field"><label class="sr" for="said">아이가 한 말</label>
       <textarea id="said" data-f="said" maxlength="600" placeholder="예: 선생님, 우리 콩이가 죽었어요. 콩이도 천국에 갔어요?">${esc(d.said)}</textarea>
-      <p class="hint">이름, 학교, 사는 곳처럼 아이를 알아볼 수 있는 말은 빼 주세요.</p></div>
+      <p class="hint">이름, 학교·반, 사는 곳, 연락처처럼 아이나 다른 사람을 알아볼 수 있는 말은 빼고 ‘친구’, ‘삼촌’처럼 적어 주세요.</p>
+      <p class="hint">아이가 지금 위험해 보이면, 카드를 만들기 전에 보호자나 교역자에게 먼저 알리세요. 위급하면 112·119에 연락하세요.</p></div>
     <div id="risk" data-k="${esc(riskKey(d.said))}">${riskHtml(d.said)}</div>
     <button class="btn wide" type="button" data-act="next" ${d.said.trim() ? "" : "disabled"}>다음</button>
-    <p class="cs-tiny">${aiOn() ? "적은 말은 이 기기에 남고, 카드를 쓸 때만 AI로 보내져요" : "AI를 쓰지 않아요 · 적은 말은 이 기기에만 남아요"}</p>
+    <p class="cs-tiny">${aiOn() ? "적은 말은 이 기기에 남고, 카드를 만들 때만 AI로 보내져요. AI가 쓴 문장은 초안이에요." : "AI를 쓰지 않아요 · 적은 말은 이 기기에만 남아요"}</p>
+    <details class="cs-before"><summary>쓰기 전에 알아 둘 것</summary>${beforeList()}</details>
   </div>`;
 };
 VIEW.s2 = () => {
@@ -1222,6 +1244,10 @@ const sizeBtn = document.getElementById("sizeBtn");
 function applySize(big) { document.documentElement.classList.toggle("big", big); sizeBtn.setAttribute("aria-pressed", String(big)); sizeBtn.textContent = big ? "글자 보통" : "글자 크게"; }
 try { applySize(localStorage.getItem("qp-big") === "1"); } catch (e) { applySize(false); }
 sizeBtn.addEventListener("click", () => { const big = !document.documentElement.classList.contains("big"); applySize(big); try { localStorage.setItem("qp-big", big ? "1" : "0"); } catch (e) {} });
+try {
+  document.getElementById("beforeFoot").innerHTML = beforeList();
+  if (!AI_URL) document.getElementById("footNote").textContent = "여기 적은 내용은 이 기기(브라우저)에만 저장되고 어디로도 보내지 않습니다. 이 화면은 AI를 쓰지 않습니다.";
+} catch (e) {}
 document.getElementById("helpList").innerHTML = RISKS.map(r => `<div class="protect soft"><b>${esc(RISK_NAME[r.k] || "보호가 먼저입니다")}</b><span>${esc(r.text)}</span></div>`).join("");
 
 /* 본 화면의 '이번 주 준비 시작하기'(next-week.html?start=1)로 오면 바로 첫 단계를 엽니다. 쓰던 준비가 있으면 그것을 이어요. */
