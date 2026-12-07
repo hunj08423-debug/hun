@@ -161,19 +161,6 @@ button:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visi
 .hm-verse { font-size: 0.9rem; color: var(--muted); }
 .hm > details.card { margin-top: 2rem; }
 .hm-credit { margin-top: 1.4rem; max-width: 46em; }
-/* ---------- 첫 화면 · 상담서 첫 칸 (2026-12-07) ----------
-   '연습해 볼 질문' 카드가 있던 자리에 '오늘 받은 질문이 있나요?' 한 칸을 둡니다. '다음'을 누르면 next-week.html의 상담서로 이어져요. */
-.cs { width: 100%; max-width: 40rem; margin: 3.6rem auto 0; display: flex; flex-direction: column; }
-.cs-bars { display: flex; gap: 4px; }
-.cs-bars i { flex: 1; height: 4px; border-radius: 4px; background: var(--line); }
-.cs-bars i.on { background: var(--accent); }
-.cs-q { margin: 1.5rem 0 0; font-family: var(--font-head); font-size: clamp(1.7rem, 4.6vw, 2.3rem); line-height: 1.35; }
-.cs-sub { margin: 0.6rem 0 0; color: var(--muted); }
-.cs textarea { margin-top: 1.4rem; min-height: 9rem; padding: 1rem 1.1rem; border-radius: 1rem; font-family: var(--font-head); font-size: 1.1rem; line-height: 1.65; }
-.cs-hint { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.88rem; }
-.cs .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.cs .btn { margin-top: 1.4rem; }
-.cs-tiny { margin: 0.7rem 0 0; color: var(--muted); font-size: 0.85rem; text-align: center; }
 /* ---------- 첫 화면 아래쪽: 연습해 볼 질문 · 더 많은 이야기 (2026-12-07) ----------
    '다른 도구 8가지' 서랍 대신, 질문 카드와 자료 길잡이 입구를 둡니다. 휴대폰은 카드 3장·책 3권, PC는 6장·5권. */
 .hm-qs { margin-top: 3.2rem; display: flex; flex-direction: column; gap: 1.1rem; }
@@ -777,7 +764,7 @@ function reviewerDetails() {
         <p><b>최근 바뀐 점 (2026년 11~12월)</b></p>
         <ul>
           <li><b>첫 화면에서 바로 연습해 봅니다(12월).</b> '오늘의 질문'의 '질문 듣기'를 누르면 아이가 말을 걸고 3초를 셉니다. 방금 나온 말을 적거나 보기에서 고르면, 아이에게 필요했던 것과 다음에 해 볼 것 하나, 함께 볼 자료가 이어집니다. 질문은 날마다 하나씩 바뀝니다.</li>
-          <li><b>받은 질문을 바로 적습니다(12월 7일).</b> 첫 화면의 '연습해 볼 질문' 자리에 '오늘 받은 질문이 있나요?' 칸을 두었습니다. 받은 말을 적고 누가 물었는지, 어떤 마음 같았는지 고르면 상담 카드(먼저 이 말부터, 붙들 한 문장, 함께 볼 자료 하나, 다음 주일에 꺼낼 첫 문장)가 한 장씩 나옵니다. 자료 길잡이의 웹·글은 신문 조각·편지 봉투·간판·항공 우편 모양으로, 상황별 안내는 '오늘은 이것 하나'로 바뀌었습니다.</li>
+          <li><b>'이번 주 준비'가 상담 카드로 바뀌었습니다(12월 7일).</b> 받은 말을 적고 누가 물었는지, 어떤 마음 같았는지 고르면 상담 카드(먼저 이 말부터, 붙들 한 문장, 함께 볼 자료 하나, 다음 주일에 꺼낼 첫 문장)가 한 장씩 나옵니다. 마음까지 고르면 AI가 아이 말에 맞춘 첫마디와 첫 문장을 쓰고, AI를 쓸 수 없으면 검토한 문장으로 보여 줍니다. 첫 화면의 '연습해 볼 질문' 카드는 뺐습니다. 자료 길잡이의 웹·글은 신문 조각·편지 봉투·간판·항공 우편 모양으로, 상황별 안내는 '오늘은 이것 하나'로 바뀌었습니다.</li>
           <li><b>질문을 고르면 한 장에 모입니다(12월 7일).</b> 첫 화면 아래 '다른 도구'를 없애고 <b>'연습해 볼 질문'</b>을 두었습니다. 질문을 고르면 마음 먼저, 붙들 한 문장, 익숙한 말로, 소리 내어 연습하기, 함께 볼 그림과 자료가 차례로 이어집니다. 자료 길잡이는 첫 화면 맨 아래 '더 많은 이야기가 궁금하다면?'에서 열고, AI 대화 준비는 '이번 주 준비' 마지막에서 이어 갑니다. 질문 모임 6주 과정은 첫 화면에서 뺐습니다.</li>
           <li><b>'다음 주에 다시 꺼내기'를 더했습니다(12월).</b> 주일에 들은 질문을 다음 주일에 다시 꺼낼 수 있게 5분 동안 준비하는 화면입니다. 첫 화면 맨 위에는 카라바조의 「의심하는 도마」와 요한복음 20장을 두었습니다.</li>
           <li><b>영어판을 열었습니다.</b> 맨 위의 'English'를 누르면 '질문과 대화' 전체(장면 20개, 자료 길잡이, AI 대화)를 영어로 볼 수 있습니다. 영어판의 위기 상담 안내는 사는 곳의 창구로 바꿨습니다.</li>
@@ -850,7 +837,6 @@ function viewHomeKo() {
     ${QPLanding.html({ heading: "h1", inset: true,
       startNote: "주일에 들은 질문을 다음 주일에 다시 꺼낼 수 있게, 5분 동안 준비해 보세요.",
       startHtml: `<a class="btn wide" href="next-week.html?start=1">이번 주 준비 시작하기 · 5분</a>` })}
-    ${counselEntryHtml()}
     ${homeMoreHtml()}
     <section class="hm-trust" aria-label="이 노트가 하지 않는 일">
       <p class="hm-trust-h">선생님의 신앙 고백을 바꾸라고 하지 않습니다.</p>
@@ -863,33 +849,6 @@ function viewHomeKo() {
   app.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
   app.querySelectorAll("[data-q]").forEach(b => b.addEventListener("click", () => openQ(b.dataset.q, "home")));
   QPLanding.bind(app);
-  bindCounselEntry();
-}
-/* ---------- 상담서 첫 칸 (2026-12-07) ----------
-   첫 화면에서 받은 말을 적고 '다음'을 누르면, 그 말을 주소에 싣지 않고 이 탭의 sessionStorage로 한 번만 건넵니다.
-   next-week.html이 읽고 지운 뒤 '누가 물었나요?' → '어떤 마음 같았나요?' → 상담 카드로 이어 가요. AI는 쓰지 않습니다. */
-function counselEntryHtml() {
-  return `<section class="cs" aria-labelledby="csT">
-      <div class="cs-bars" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-      <h2 class="cs-q" id="csT">오늘 받은 질문이 있나요?</h2>
-      <p class="cs-sub">아이가 한 말을 그대로 적어 주세요. 다음 주일에 다시 꺼낼 수 있게 함께 준비해요.</p>
-      <label class="sr" for="csSaid">아이가 한 말</label>
-      <textarea id="csSaid" maxlength="600" placeholder="예: 선생님, 진화론이 맞으면 하나님은 없는 거 아니에요?"></textarea>
-      <p class="cs-hint">이름, 학교처럼 아이를 알아볼 수 있는 말은 빼 주세요.</p>
-      <button class="btn wide" type="button" id="csNext" disabled>다음</button>
-      <p class="cs-tiny">AI를 쓰지 않아요 · 적은 말은 이 기기에만 남아요</p>
-    </section>`;
-}
-function bindCounselEntry() {
-  const ta = document.getElementById("csSaid"), nb = document.getElementById("csNext");
-  if (!ta || !nb) return;
-  ta.addEventListener("input", () => { nb.disabled = !ta.value.trim(); });
-  nb.addEventListener("click", () => {
-    const said = ta.value.trim(); if (!said) return;
-    let ok = false;
-    try { sessionStorage.setItem("qp-counsel-handoff", JSON.stringify({ said })); ok = true; } catch (e) {}
-    location.href = ok ? "next-week.html" : "next-week.html?start=1";
-  });
 }
 
 /* ---------- 연습해 볼 질문 (질문 20개 · 질문 한 장) 2026-12-07 ----------
