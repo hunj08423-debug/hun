@@ -521,3 +521,10 @@ Unsplash (무료로 쓸 수 있고 출처 표기 의무는 없음. 찍은 사람
 - today-catholic.jpg, today-catholic-s.jpg — (예린 장면) 은행잎 물든 교회 마당 벤치에서 두 손을 모아 쥐고 묻는 여학생과, 웃으며 돌아보는 선생님
 - today-interfaith.jpg, today-interfaith-s.jpg — (수아 장면) 도서관 앞 돌계단에서 두 손을 펼치며 이야기하는 교복 차림 여학생과, 스카프를 두르고 듣는 선생님
 - 덧붙임(12월 4일 확인): 이 문서에서 'C2PA 자격 증명은 빠짐'이라고 적은 것은 Google의 기록을 말함. 11월 30일·12월 3일·12월 4일에 실은 AI 그림 파일에는, Claude가 파일을 이 폴더로 옮길 때 붙은 Anthropic의 C2PA 기록이 들어 있음(내용: 사용자의 요청으로 Claude가 건넨 파일이며 Claude가 내용을 만들거나 고쳤을 수 있음. 출처 확인 수준은 '알 수 없음')
+
+## 책 표지 (자료 길잡이 library.html, 2026년 12월 7일 더함)
+새물결플러스가 2026년 12월 7일 메일로, 알라딘·YES24 미리보기의 표지를 자유롭게 써도 되며 앞으로 나올 책도 같다고 알려 옴. 자료 길잡이에서만 쓰고, 표지가 보이는 곳마다 '표지 제공: 새물결플러스'를 적음.
+- 알라딘 미리보기 표지(가로 500px)를 받아, 자르거나 덧칠하지 않고 가로 400px로만 줄여 실음. 파일을 이 폴더로 옮길 때 Anthropic의 C2PA 기록이 붙을 수 있음(그림은 그대로)
+- library/book-theodicy.jpg — 『신정론 논쟁』(스펙트럼 시리즈, 새물결플러스) 표지 — https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=242427147
+- library/book-women.jpg — 『여성 리더십 논쟁』(스펙트럼 시리즈, 새물결플러스) 표지 — https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=127690239
+- library/book-spectrum.jpg — 『지옥 논쟁』(스펙트럼 시리즈, 새물결플러스) 표지. 자료 길잡이의 '스펙트럼 시리즈' 카드에 시리즈 대표 표지로 씀 — https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=202469602

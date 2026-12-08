@@ -214,6 +214,10 @@
     "멈췄어요.": "Stopped.",
     "대화를 마쳤어요. 어땠는지 돌아볼까요?": "The conversation is over. Shall we look back on how it went?",
     "여기서 마치고 돌아보기": "End here and look back",
+    /* 마지막 대답(2026-12-07) */
+    "마지막 대답": "Your last answer",
+    "대답하고 돌아보기": "Answer and look back",
+    "이대로 돌아보기": "Look back without answering",
     "이어서 말해 보세요": "Say what you'd say next",
     "돌아보기에서 무엇이 문제였는지 확인해 주세요.": "Check in the review what the problem was.",
     "AI가 대화 흐름을 보고 판단한 것이라 틀릴 수 있어요.": "The AI judged this from the flow of the conversation, so it could be wrong.",
@@ -236,7 +240,9 @@
     "첫마디 예시 보기": "Show example opening words",
     "그대로 외우지 않아도 돼요. 선생님 말로 바꿔 보세요.": "No need to memorize it. Put it in your own words.",
     "다 답하지 못해도 괜찮아요. 이 문장이 먼저 나오면 충분해요.": "It's okay if you can't answer everything. If this sentence comes out first, that's enough.",
-    "이번엔 말이 나왔어요. 그게 첫걸음이에요.": "This time, the words came out. That's the first step."
+    "이번엔 말이 나왔어요. 그게 첫걸음이에요.": "This time, the words came out. That's the first step.",
+    "준비되셨나요?": "Ready?",
+    "준비됐어요": "I'm ready"
   });
 
   /* 이름·숫자·날짜가 들어가는 글: 기존 규칙보다 먼저 봐요(unshift).
@@ -264,6 +270,7 @@
     [R("{N}[은는] 따지듯 또박또박 물어요\\."), function (m, n) { return cap(nm(n)) + " asks pointedly, as if to challenge you."; }],
     [R("{N}[은는] 아픈 마음이 묻어나는 목소리로 말해요\\."), function (m, n) { return cap(nm(n)) + " speaks with the hurt showing in their voice."; }],
     [/^귀띔한 ‘(.+)’, 이번엔 들어갔어요\.$/, function (m, x) { return "The tip worked: '" + T(x) + "' made it in this time."; }],
+    [R("누르면 {N}(?:이가|가) 다시 물어요\\. 말이 끝나면 3초를 셀게요\\."), function (m, n) { return "Press it and " + nm(n) + " will ask again. When they're done, I'll count to three."; }],
     /* '<b>반기기</b> · 첫마디에 …'처럼 굵은 이름 뒤에 오는 글(다음엔 이것 하나만, 귀띔): 앞의 '· '를 두고 나머지를 바꿔요 */
     [/^· (.+)$/, function (m, x) { return "· " + T(x); }],
     [R("{N}에게 말하기"), function (m, n) { return "Say it to " + nm(n); }],
@@ -273,6 +280,8 @@
     [R("이 말은 {N}에게 보내지 않았어요"), function (m, n) { return "This wasn't sent to " + nm(n); }],
     [R("{N}[와과] 나눈 대화"), function (m, n) { return "Your conversation with " + nm(n); }],
     [R("{N}의 속마음"), function (m, n) { return "What " + nm(n) + " was really feeling"; }],
+    [R("{N}(?:이가|가) 물었어요\\. 마지막으로 대답해 볼까요\\?"), function (m, n) { return cap(nm(n)) + " asked you something. Would you like to answer one last time?"; }],
+    [R("이 대답까지 보고 돌아봐요\\. {N}의 마음은 돌아보기의 '속마음'에서 볼 수 있어요\\."), function (m, n) { return "The look-back will include this answer. You can see how " + nm(n) + " took it under 'What " + nm(n) + " was really feeling.'"; }],
     [R("대답마다 {N}의 반응을 보고 싶을 때"), function (m, n) { return "When you want to see how " + nm(n) + " reacts to each answer"; }],
     [R("{N}(?:이가|가|이) 자주 쓰는 말로 같은 핵심을 시작해 보면 어떨까요\\?"), function (m, n) { return "Why not start with the one " + nm(n) + " uses most?"; }],
     [R("{N}(?:이가|가|이) 그 질문을 선생님께 했다는 것 자체가 신뢰의 표시예요\\."), function (m, n) { return "The fact that " + nm(n) + " brought that question to you is itself a sign of trust."; }],

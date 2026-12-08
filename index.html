@@ -131,7 +131,8 @@ button:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visi
 .rooms .dot { width: 8px; height: 8px; border-radius: 50%; background: #B08A2E; }
 .rooms .new { font-size: 0.7rem; font-weight: 700; color: #7A5B12; background: #F6EEDA; border-radius: 999px; padding: 2px 7px; }
 /* ---------- 한국어 첫 화면 (viewHomeKo) ----------
-   큰 단추는 '이번 주 준비 시작하기' 하나. 나머지 도구는 '다른 도구'에 접어 둡니다. */
+   큰 단추는 '이번 주 준비 시작하기' 하나. 그 아래 '연습해 볼 질문'과 자료 길잡이 입구를 둡니다(2026-12-07).
+   아래 .hm-tools 모양은 예전 '다른 도구' 서랍의 것으로, 지금은 쓰지 않아요. */
 .hm { display: flex; flex-direction: column; }
 .hm > .nw { margin-top: 1rem; }
 .hm-tools { margin-top: 3.4rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
@@ -160,6 +161,63 @@ button:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visi
 .hm-verse { font-size: 0.9rem; color: var(--muted); }
 .hm > details.card { margin-top: 2rem; }
 .hm-credit { margin-top: 1.4rem; max-width: 46em; }
+/* ---------- 첫 화면 아래쪽: 연습해 볼 질문 · 더 많은 이야기 (2026-12-07) ----------
+   '다른 도구 8가지' 서랍 대신, 질문 카드와 자료 길잡이 입구를 둡니다. 휴대폰은 카드 3장·책 3권, PC는 6장·5권. */
+.hm-qs { margin-top: 3.2rem; display: flex; flex-direction: column; gap: 1.1rem; }
+.hm-qhead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.5rem 1.4rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.hm-qhead > div { display: flex; flex-direction: column; gap: 0.35rem; max-width: 40rem; }
+.hm-h2 { font-size: 1.38rem; font-weight: 700; line-height: 1.35; }
+.hm-sub { color: var(--muted); font-size: 0.95rem; }
+.hm-all { display: none; align-items: center; gap: 0.4rem; min-height: 44px; font-weight: 700; text-decoration: none; background: none; border: 0; padding: 0; color: var(--accent); }
+.qgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
+.hm .qgrid .qc:nth-child(n+4) { display: none; }
+.qc { display: flex; flex-direction: column; gap: 0.7rem; width: 100%; min-height: 44px; text-align: left; padding: 1.1rem 1.1rem 0.9rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; color: var(--ink); }
+.qc:hover { border-color: var(--accent); }
+.qc-t { font-size: 0.8rem; font-weight: 700; color: var(--warm); }
+.qc-rv { color: var(--low); }
+.qc-q { font-family: var(--font-head); font-size: 1.02rem; font-weight: 600; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.qc-w { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; font-size: 0.84rem; color: var(--muted); }
+.qc-go { font-size: 1.25rem; font-weight: 700; line-height: 1; color: var(--accent); }
+.hm-more { margin-top: 3.4rem; padding: 1.7rem 1.1rem 1.5rem; background: var(--accent-soft); border-radius: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+.hm-more-t { display: flex; flex-direction: column; gap: 0.8rem; }
+.hm-more-k { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; color: var(--warm); }
+.hm-sits { margin: 0.2rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.hm-sits li { margin: 0; }
+.hm-sit { display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; min-height: 50px; padding: 0.6rem 0.2rem; border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 500; text-decoration: none; }
+.hm-sit b { color: var(--accent); font-size: 1.1rem; line-height: 1; }
+.hm-sit:hover { color: var(--accent); }
+.hm-more-act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; margin-top: 0.3rem; }
+.hm-more-act a:not(.btn) { min-height: 44px; display: inline-flex; align-items: center; }
+.hm-shelf-w { display: flex; flex-direction: column; gap: 0.6rem; align-self: end; }
+.hm-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; align-items: end; padding: 0 0.7rem; border-bottom: 10px solid #8F6838; }
+.hm-shelf .hb:nth-child(n+4) { display: none; }
+.hb { position: relative; display: block; overflow: hidden; box-shadow: 0 1px 0 rgba(27, 26, 23, 0.18); }
+.hb::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 7%; background: rgba(0, 0, 0, 0.2); }
+.hbi { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 0.65rem 0.45rem 0.55rem 0.85rem; }
+.hba { font-size: 0.56rem; line-height: 1.35; opacity: 0.86; }
+.hbn { margin-top: 0.45rem; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; font-family: var(--font-head); font-size: 0.76rem; font-weight: 700; line-height: 1.32; }
+.hbp { margin-top: auto; font-size: 0.53rem; opacity: 0.82; }
+/* ---------- 질문 한 장 (2026-12-07) ---------- */
+.qp-q { font-size: 1.3rem; font-weight: 600; line-height: 1.55; }
+.qp-heart { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.05rem; display: flex; flex-direction: column; gap: 0.7rem; }
+.qp-hgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
+.qp-ht { font-weight: 700; color: var(--accent); }
+.qp-hd { font-size: 0.94rem; }
+.qp-sec { padding-top: 1.5rem; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.85rem; }
+.qp-sh { display: flex; align-items: baseline; gap: 0.7rem; }
+.qp-no { font-family: var(--font-head); font-size: 1.45rem; font-weight: 700; line-height: 1; color: #8F6838; }
+.qp-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.05rem 1.1rem; display: flex; flex-direction: column; gap: 0.85rem; }
+.qp-need { font-weight: 700; color: var(--accent); }
+.qp-key { font-family: var(--font-head); font-size: 1.22rem; font-weight: 700; line-height: 1.5; color: var(--accent); }
+.qp-say { font-family: var(--font-head); font-size: 1.08rem; font-weight: 600; line-height: 1.6; color: var(--accent); }
+.qp-core { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.qp-core li { margin: 0; display: flex; flex-direction: column; gap: 0.1rem; }
+.qp-opts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
+.qp-opt { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.05rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.qp-ot { font-family: var(--font-head); font-weight: 700; font-size: 1.06rem; }
+.qp-opt .btn { margin-top: 0.3rem; }
+.qp-more { min-height: 44px; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; text-decoration: none; }
+.qp-close { background: var(--accent-soft); border-radius: 16px; padding: 1.3rem 1.1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.8rem; align-items: center; }
 .top-rooms { display: none; }
 @media (min-width: 640px) { .ht-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1000px) {
@@ -184,6 +242,19 @@ button:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visi
   .ht-body { padding: 0.9rem 1rem 1.2rem; }
   .ht-list { gap: 0.3rem 2.2rem; }
   .ht-row { padding: 0.8rem 0.9rem; }
+  .hm-qs { margin-top: 4.4rem; }
+  .hm-h2 { font-size: 1.55rem; }
+  .qgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+  .hm .qgrid .qc:nth-child(n+4) { display: flex; }
+  .hm-all { display: inline-flex; }
+  .hm-allb { display: none; }
+  .hm-more { margin-top: 4.6rem; padding: 2.6rem 2.9rem 2.4rem; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem; align-items: end; }
+  .hm-shelf { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.9rem; padding: 0 1rem; }
+  .hm-shelf .hb:nth-child(n+4) { display: block; }
+  .qp-q { font-size: 1.55rem; }
+  .qp-hgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+  .qp-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+  .qp-close { padding: 1.6rem 1.8rem; grid-template-columns: minmax(0, 1fr) 17rem; gap: 1.6rem; }
   .hm-trust { margin-top: 4.2rem; }
 }
 .promise { background: var(--accent-soft); border-radius: 0.9rem; padding: 1rem 1.15rem; }
@@ -336,10 +407,10 @@ details.guide .g-h { font-weight: 700; font-size: 0.85rem; color: var(--muted); 
 </div>
 
 <script src="site-config.js?v=20261203.3"></script>
-<script src="qp-content.js?v=20261203.3"></script>
-<script src="qp-en.js?v=20261206.1"></script>
+<script src="qp-content.js?v=20261208.4"></script>
+<script src="qp-en.js?v=20261207.2"></script>
 <script src="qp-thinkers.js?v=20261203.3"></script>
-<script src="qp-landing.js?v=20261206.1"></script>
+<script src="qp-landing.js?v=20261207.2"></script>
 <script src="qp-bridge.js?v=20261203.3"></script>
 <script>
 
@@ -349,6 +420,7 @@ const app = document.getElementById("app");
 const SITE = window.QP_SITE || {};
 function onClaude() { return !!(window.claude && window.claude.use); }
 function aiOffText() {
+  if (aiUserOff()) return `AI를 꺼 두었어요. 'AI 없이' 표시가 있는 기능은 그대로 쓸 수 있어요. <button class="foot-link" type="button" data-ai-toggle>AI 다시 켜기</button>`;
   if (onClaude() || !Object.keys(SITE).length) return "AI 기능은 Claude에 로그인한 상태에서 이 페이지를 열면 쓸 수 있습니다. 로그인하지 않아도 'AI 없이' 표시가 있는 기능은 모두 그대로 쓸 수 있습니다.";
   return `이 주소에서는 AI 기능을 쓸 수 없습니다.${SITE.claudeUrl ? ` AI로 연습하려면 <a href="${esc(SITE.claudeUrl)}" target="_blank" rel="noopener noreferrer">Claude 판</a>에서 여세요(Claude 로그인 필요).` : ""} 'AI 없이' 표시가 있는 기능은 여기서 모두 그대로 쓸 수 있습니다.`;
 }
@@ -383,15 +455,31 @@ function makeEndpointSample(url) {
 let S = { view: "home", ai: "checking", scene: null, persona: null, turns: [], mine: 0, busy: false, notice: "", noticeErr: false, retryKid: false, review: null, self: {}, ctl: null, hint: "", hintBusy: false, prep: { result: null, busy: false, notice: "", input: null }, libTag: "", fb: null, from: "home" };
 S.list = loadList();
 
-const samplePromise = (async () => {
-  try {
-    if (SITE_AI) return makeEndpointSample(String(SITE.aiEndpoint).trim());
-    if (!window.claude || !window.claude.use) return null;
-    return await window.claude.use("sample");
-  }
-  catch (e) { return null; }
-})();
-samplePromise.then(s => { S.ai = s ? "yes" : "no"; if (S.view === "home" || S.view === "prep") render(); });
+/* AI 끄기 (2026-12-08): 선생님이 원하면 이 기기에서 AI를 꺼요. '이번 주 준비'(next-week.html)와 같은 설정이고, 끄면 쓰신 글을 어디로도 보내지 않아요 */
+const AI_OFF_KEY = "qp-ai-off";
+function aiUserOff() { try { return localStorage.getItem(AI_OFF_KEY) === "1"; } catch (e) { return false; } }
+function makeSamplePromise() {
+  return (async () => {
+    try {
+      if (aiUserOff()) return null;
+      if (SITE_AI) return makeEndpointSample(String(SITE.aiEndpoint).trim());
+      if (!window.claude || !window.claude.use) return null;
+      return await window.claude.use("sample");
+    }
+    catch (e) { return null; }
+  })();
+}
+let samplePromise = makeSamplePromise();
+function watchSample() { samplePromise.then(s => { S.ai = s ? "yes" : "no"; if (S.view === "home" || S.view === "prep") render(); else if (S.view === "q") { const y = window.scrollY; render(); window.scrollTo({ top: y }); } }); }
+watchSample();
+function setAiOff(off) {
+  try { if (off) localStorage.setItem(AI_OFF_KEY, "1"); else localStorage.removeItem(AI_OFF_KEY); } catch (e) {}
+  if (off && S.ctl) S.ctl.abort();
+  S.ai = "checking"; samplePromise = makeSamplePromise(); watchSample();
+  paintFoot();
+  if (S.view === "about") { const y = window.scrollY; render(); window.scrollTo({ top: y }); }
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-ai-toggle]"); if (b) { e.preventDefault(); setAiOff(!aiUserOff()); } });
 
 function iGa(n, isName = true) { const c = String(n).charCodeAt(String(n).length - 1); const bat = c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0; return bat ? n + (isName ? "이가" : "이") : n + "가"; }
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
@@ -422,6 +510,7 @@ function libToPage() {
 function scenById(id) { return SCEN.find(s => s.id === id); }
 const OFF = ["not_granted", "sampling_disabled", "not_declared", "capability_disabled", "capability_removed"];
 function errText(code) {
+  if (code === "site_ai_off" && aiUserOff()) return "AI를 꺼 두었어요. 이용 안내에서 다시 켤 수 있어요.";
   if (code === "rate_limited") return "AI 사용이 잠시 많았습니다. 조금 쉬었다가 다시 해 주세요.";
   if (code === "session_expired") return "로그인이 만료되었습니다. 다시 로그인한 뒤 해 주세요.";
   if (code === "refused") return "AI가 이 내용에는 답하지 않았습니다. 표현을 바꿔 다시 써 보세요.";
@@ -565,7 +654,7 @@ function protectBox(text, title) { return `<div class="protect"><b>${esc(title |
 function riskBoxes(list) { return list.map(r => protectBox(r.text)).join(""); }
 function aiNote() {
   if (S.ai === "yes") return `<span class="tag">AI 사용 가능</span>`;
-  if (S.ai === "no") return `<span class="tag warn">이 화면에서는 AI를 쓸 수 없음</span>`;
+  if (S.ai === "no") return aiUserOff() ? `<span class="tag warn">AI 꺼 둠</span>` : `<span class="tag warn">이 화면에서는 AI를 쓸 수 없음</span>`;
   return `<span class="tag mid">AI 확인 중…</span>`;
 }
 function copyText(t, box, msg) {
@@ -589,16 +678,19 @@ function clearPackParam() {
 document.getElementById("brandBtn").addEventListener("click", () => { if (S.ctl) S.ctl.abort(); S.pack = null; clearPackParam(); go("home"); });
 /* PC 머리줄의 '질문과 대화' 탭: 다시 불러오지 않고 첫 화면으로 */
 document.querySelector("[data-room-home]").addEventListener("click", e => { e.preventDefault(); document.getElementById("brandBtn").click(); });
-/* 인쇄할 때는 접어 둔 '다른 도구'를 펼쳐서 목록이 나오게 */
-window.addEventListener("beforeprint", () => { const d = document.getElementById("homeTools"); if (d) d.open = true; });
 /* 독립 주소: 맨 아래 안내를 이 사이트에 맞게 바꾸고 운영 정보를 붙입니다 */
-if (Object.keys(SITE).length) {
+function paintFoot() {
+  if (!Object.keys(SITE).length) return;
   const foot = document.querySelector(".foot");
   const op = opLine();
-  const ai = SITE_AI
-    ? " AI 기능을 쓰면 답을 만들기 위해 쓰신 글이 Claude(Anthropic의 AI)로 보내지며, 이 사이트는 그 글을 저장하지 않습니다."
+  const ai = SITE_AI && aiUserOff() ? " AI를 꺼 두어서 쓰신 글은 어디로도 보내지 않습니다."
+    : SITE_AI ? " AI 기능을 쓰면 답을 만들기 위해 쓰신 글이 Claude(Anthropic의 AI)로 보내지며, 이 사이트는 그 글을 저장하지 않습니다."
     : " 이 사이트는 아무것도 수집하지 않습니다.";
-  foot.innerHTML = `이 노트는 그림과 질문으로 대화의 물꼬를 트는 작은 참고 자료이며, 신앙 지도의 중심과 기준은 언제나 각 교회의 목회자와 공동체에 있습니다. · 쓰신 대답과 대화는 이 사이트에 저장되지 않으며, 화면을 닫으면 사라집니다.${ai} 아이를 알아볼 수 있는 정보(이름, 학교 등)는 넣지 마세요. <span class="foot-site">글자 크기와 '우리 교회 목록'만 이 기기에 저장됩니다.${op ? `<br>${op}` : ""}</span> <button class="foot-link" type="button" data-go="about">이용 안내</button>`;
+  const tog = SITE_AI ? ` <button class="foot-link" type="button" data-ai-toggle>${aiUserOff() ? "AI 다시 켜기" : "AI 끄기"}</button>` : "";
+  foot.innerHTML = `이 노트는 그림과 질문으로 대화의 물꼬를 트는 작은 참고 자료이며, 신앙 지도의 중심과 기준은 언제나 각 교회의 목회자와 공동체에 있습니다. · 쓰신 대답과 대화는 이 사이트에 저장되지 않으며, 화면을 닫으면 사라집니다.${ai} 아이를 알아볼 수 있는 정보(이름, 학교 등)는 넣지 마세요. <span class="foot-site">글자 크기 같은 설정과 '우리 교회 목록', '이번 주 준비'에 적은 내용만 이 기기에 저장됩니다.${op ? `<br>${op}` : ""}</span> <button class="foot-link" type="button" data-go="about">이용 안내</button>${tog}`;
+}
+if (Object.keys(SITE).length) {
+  paintFoot();
   /* 설정 파일에 API 키를 잘못 넣었을 때 운영자가 바로 알아채도록 */
   if (/sk-ant-/i.test(JSON.stringify(SITE))) document.querySelector(".wrap").insertAdjacentHTML("afterbegin", `<div class="notice err" role="alert"><b>운영자 확인 필요</b> · site-config.js에 API 키로 보이는 글자가 있습니다. 이 파일은 누구나 볼 수 있습니다. 바로 지우고, Claude 콘솔에서 그 키를 삭제한 뒤 새 키는 Cloudflare에만 넣어 주세요.</div>`);
 }
@@ -623,7 +715,10 @@ function render() {
     return window.QPBridge.renderPackView(S.pack, app, () => { S.pack = null; clearPackParam(); go("home"); });
   }
   syncSceneParam((v === "scene" || v === "sceneEnd") && S.scene ? S.scene.id : null);
+  syncQParam(v === "q" && S.q ? S.q.id : null);
   if (v === "home") return viewHome();
+  if (v === "qlist") return viewQList();
+  if (v === "q") return viewQ();
   if (v === "pickScene") return viewPick("scene");
   if (v === "pickChat") return viewPick("chat");
   if (v === "scene") return viewScene();
@@ -649,10 +744,9 @@ const HOME_GROUPS = [
     ["state", "마음 상태 살피기", "흔들리는지, 궁금한지, 반박하고 싶은지, 상처받았는지에 따라 첫마디와 건넬 자료가 달라집니다.", false],
     ["translate", "같은 핵심, 다른 언어", "같은 핵심을 과학·이성, 말씀·교리, 성령·체험, 삶·정의의 언어로 옮겨 봅니다.", false],
     ["heart", "선생님의 마음과 교회의 자리", "서운할 때, 교회의 가르침과 다르게 들릴 때 지킬 원칙과 첫마디입니다.", false]] },
-  { title: "3. 준비하고 이어 주기", desc: "실제 대화를 준비하고, 이미 잘 만들어진 자료와 모임으로 이어 줍니다.", items: [
+  { title: "3. 준비하고 이어 주기", desc: "실제 대화를 준비하고, 이미 잘 만들어진 자료로 이어 줍니다.", items: [
     ["prep", "대화 준비", "실제로 받은 질문을 적으면 질문 뒤의 마음, 먼저 물어볼 것, 여러 이해, 함께 볼 자료를 한 장으로 정리합니다.", true],
-    ["library", "자료 길잡이", "상황을 고르면 맞는 자료와 활용법이 나옵니다. 우리 교회 자료 목록도 만들 수 있습니다.", false],
-    ["course", "질문 모임 6주 과정", "함께 먹고, 짧은 영상을 보고, 작은 모임에서 질문을 나누는 6주 모임입니다.", false]] }
+    ["library", "자료 길잡이", "상황을 고르면 맞는 자료와 활용법이 나옵니다. 우리 교회 자료 목록도 만들 수 있습니다.", false]] }
 ];
 function viewHome() {
   if (window.QPLanding) return viewHomeKo();
@@ -693,7 +787,8 @@ function reviewerDetails() {
         <p><b>최근 바뀐 점 (2026년 11~12월)</b></p>
         <ul>
           <li><b>첫 화면에서 바로 연습해 봅니다(12월).</b> '오늘의 질문'의 '질문 듣기'를 누르면 아이가 말을 걸고 3초를 셉니다. 방금 나온 말을 적거나 보기에서 고르면, 아이에게 필요했던 것과 다음에 해 볼 것 하나, 함께 볼 자료가 이어집니다. 질문은 날마다 하나씩 바뀝니다.</li>
-          <li><b>첫 화면을 줄였습니다(12월).</b> 큰 단추는 '이번 주 준비 시작하기' 하나만 두고, 나머지 도구 여덟 가지는 첫 화면 아래 <b>'다른 도구'</b>에 접어 두었습니다. 기능은 그대로입니다.</li>
+          <li><b>'이번 주 준비'가 상담 카드로 바뀌었습니다(12월 7일).</b> 받은 말을 적고 누가 물었는지, 어떤 마음 같았는지 고르면 상담 카드(먼저 이 말부터, 붙들 한 문장, 함께 볼 자료 하나, 다음 주일에 꺼낼 첫 문장)가 한 장씩 나옵니다. 마음까지 고르면 AI가 아이 말에 맞춘 첫마디와 첫 문장을 쓰고, AI를 쓸 수 없으면 검토한 문장으로 보여 줍니다. 첫 화면의 '연습해 볼 질문' 카드는 뺐습니다. 자료 길잡이의 웹·글은 신문 조각·편지 봉투·간판·항공 우편 모양으로, 상황별 안내는 '오늘은 이것 하나'로 바뀌었습니다.</li>
+          <li><b>질문을 고르면 한 장에 모입니다(12월 7일).</b> 첫 화면 아래 '다른 도구'를 없애고 <b>'연습해 볼 질문'</b>을 두었습니다. 질문을 고르면 마음 먼저, 붙들 한 문장, 익숙한 말로, 소리 내어 연습하기, 함께 볼 그림과 자료가 차례로 이어집니다. 자료 길잡이는 첫 화면 맨 아래 '더 많은 이야기가 궁금하다면?'에서 열고, AI 대화 준비는 '이번 주 준비' 마지막에서 이어 갑니다. 질문 모임 6주 과정은 첫 화면에서 뺐습니다.</li>
           <li><b>'다음 주에 다시 꺼내기'를 더했습니다(12월).</b> 주일에 들은 질문을 다음 주일에 다시 꺼낼 수 있게 5분 동안 준비하는 화면입니다. 첫 화면 맨 위에는 카라바조의 「의심하는 도마」와 요한복음 20장을 두었습니다.</li>
           <li><b>영어판을 열었습니다.</b> 맨 위의 'English'를 누르면 '질문과 대화' 전체(장면 20개, 자료 길잡이, AI 대화)를 영어로 볼 수 있습니다. 영어판의 위기 상담 안내는 사는 곳의 창구로 바꿨습니다.</li>
           <li><b>'절기와 그림' 탭을 함께 두었습니다.</b> 교회 달력을 따라 색이 바뀌고, 그림으로 여는 질문, 절기 전통 28가지, 함께 가 볼 곳 12곳, 순례 수첩과 6개 절기 코스가 이어집니다.</li>
@@ -705,7 +800,7 @@ function reviewerDetails() {
           <li>장면을 고를 때 받은 질문의 낱말로 찾거나, 초등부·중고등부·청년·어른으로 골라 볼 수 있습니다.</li>
           <li>우울, 성 정체성처럼 특히 신중해야 할 장면에는 '검토가 특히 필요한 장면'이라고 표시해 두었습니다. 전문가 검토 전에는 연습용으로만 써 주세요.</li>
           <li>자료 길잡이에서 상황 8가지로 찾고, 이름이나 대상(초등부터 교역자까지)으로 걸러 볼 수 있습니다. 아이가 상처나 위험한 일을 털어놓을 때 어떻게 들어 주고 어디에 알릴지도 안내합니다.</li>
-          <li>자료는 ${Object.keys(RES).length}개입니다. 모두 2026년 11월에 실제로 있는지 확인했고, 매달 링크를 다시 점검합니다.</li>
+          <li>자료는 ${Object.keys(RES).filter(id => !(META[id] || {}).fail).length}개입니다. 모두 2026년 11월에 실제로 있는지 확인했고, 매달 링크를 다시 점검합니다.</li>
         </ul>
         <button class="btn ghost" type="button" data-go="feedback">의견 정리하기</button>
       </div>
@@ -716,35 +811,56 @@ function reviewerDetails() {
 /* ---------- 한국어 첫 화면 ----------
    위쪽: 「의심하는 도마」 그림과 질문, 선생님의 기억, 예시 사진 셋(qp-landing.js, '다음 주에 다시 꺼내기'와 함께 씀)
    큰 단추는 '이번 주 준비 시작하기' 하나뿐입니다. 좋은 기능도 한꺼번에 많이 보이면 쓰기 어려워서,
-   나머지 도구 여덟 가지는 아래 '다른 도구'에 접어 둡니다(2026년 12월).
+   그 아래에는 '연습해 볼 질문' 카드 몇 장과 자료 길잡이 입구('더 많은 이야기가 궁금하다면?')만 둡니다(2026-12-07).
+   예전 '다른 도구 8가지' 서랍은 없앴습니다. 장면으로 미리 보기·대화 주고받아 보기·마음 상태 살피기·같은 핵심 다른 언어는
+   질문을 고르면 나오는 '질문 한 장'(viewQ) 안으로 모였고, 대화 준비(AI)는 '이번 주 준비'가 끝나는 곳에서 이어집니다.
+   질문 모임 6주 과정은 첫 화면에서 뺐습니다(주소 ?view=course 로는 그대로 열려요).
    영어 화면(?lang=en)도 이 첫 화면을 쓰고, 글은 qp-landing-en.js의 사전이 영어로 바꿔요(2026-12-04). 위의 viewHome은 qp-landing.js가 없을 때만 써요. */
-const HOME_TOOLS = [
-  { go: "pickScene", name: "장면으로 미리 보기", when: "대답마다 아이 반응을 보고 싶을 때", ai: false },
-  { go: "pickChat", name: "대화 주고받아 보기", when: "실제처럼 연습하고 싶을 때", ai: true },
-  { go: "state", name: "마음 상태 살피기", when: "아이 마음이 궁금할 때", ai: false },
-  { go: "prep", name: "대화 준비", when: "받은 질문을 정리하고 싶을 때", ai: true },
-  { go: "translate", name: "같은 핵심, 다른 언어", when: "말이 잘 안 통할 때", ai: false },
-  { go: "library", name: "자료 길잡이", when: "함께 볼 자료가 필요할 때", ai: false },
-  { go: "heart", name: "선생님의 마음과 교회의 자리", when: "선생님 마음이 먼저 힘들 때", ai: false },
-  { go: "course", name: "질문 모임 6주 과정", when: "모임을 꾸리고 싶을 때", ai: false }
-];
+const HOME_QS = ["creation", "pet", "prayer", "hypo", "interfaith", "parent"];
+const HOME_SITS = ["doubt", "atheist", "lesson", "church"];
+/* 첫 화면 책장: 자료 길잡이처럼 글자로 만든 표지(실제 표지 아님). [자료, 바탕색, 글자색, 높이] */
+const HOME_BOOKS = [["book-keller", "#1B1A17", "#F6F3EC", "8.4rem"], ["book-woo", "#2F6F6A", "#FFFFFF", "8.9rem"], ["book-lewis-mere", "#D4A03A", "#1B1A17", "8rem"], ["book-yancey", "#1F4C48", "#F6F3EC", "8.7rem"], ["book-kang", "#8F6838", "#FBF9F5", "8.2rem"]];
+function qCard(s) {
+  return `<button class="qc" type="button" data-q="${esc(s.id)}" data-scen="${esc(s.id)}"><span class="qc-t">${esc(s.topic)}${s.review ? ` <span class="qc-rv">· 검토가 특히 필요한 장면</span>` : ""}</span><span class="qc-q">“${esc(s.opening)}”</span><span class="qc-w"><span>${esc(s.name)} · ${esc(s.grade)}</span><span class="qc-go" aria-hidden="true">›</span></span></button>`;
+}
+function homeQsHtml() {
+  const qs = HOME_QS.map(scenById).filter(Boolean);
+  return `<section class="hm-qs" aria-labelledby="hmQsT">
+      <div class="hm-qhead">
+        <div><h2 class="hm-h2" id="hmQsT">연습해 볼 질문</h2><p class="hm-sub">아이와 청년, 부모님께 실제로 자주 받는 질문 ${SCEN.length}개예요. 하나를 고르면 마음 살피기부터 연습까지 한 장에 모여 있어요.</p></div>
+        <button class="hm-all" type="button" data-go="qlist">질문 ${SCEN.length}개 모두 보기<span aria-hidden="true">›</span></button>
+      </div>
+      <div class="qgrid">${qs.map(qCard).join("")}</div>
+      <button class="btn ghost wide hm-allb" type="button" data-go="qlist">질문 ${SCEN.length}개 모두 보기</button>
+    </section>`;
+}
+function homeMoreHtml() {
+  const sits = HOME_SITS.map(id => SITS.find(x => x.id === id)).filter(Boolean);
+  const book = ([id, bc, bt, h]) => {
+    const r = RES[id]; if (!r) return "";
+    const p = String(r.by || "").split(" · ");
+    return `<span class="hb" style="height:${h};background:${bc};color:${bt}"><span class="hbi"><span class="hba">${esc(p[0] || "")}</span><span class="hbn">${esc(r.title)}</span><span class="hbp">${esc(p.length > 1 ? p[p.length - 1].replace(/\s*\(\d{4}\)\s*$/, "") : "")}</span></span></span>`;
+  };
+  return `<section class="hm-more" aria-labelledby="hmMoreT">
+      <div class="hm-more-t">
+        <p class="hm-more-k">자료 길잡이</p>
+        <h2 class="hm-h2" id="hmMoreT">더 많은 이야기가 궁금하다면?</h2>
+        <p>믿지 않는 가족과 이야기할 때, 공과를 준비할 때, 아이 신앙이 흔들릴 때. 책·영상·강의·상담 기관까지 자료 ${Object.keys(RES).filter(id => !(META[id] || {}).fail).length}개를 상황별로 골라 두었어요.</p>
+        <ul class="hm-sits">${sits.map(x => `<li><a class="hm-sit" href="library.html?sit=${encodeURIComponent(x.id)}">${esc(x.name)}<b aria-hidden="true">›</b></a></li>`).join("")}</ul>
+        <div class="hm-more-act"><a class="btn" href="library.html">자료 길잡이 열기</a><a href="library.html#sit">상황 ${SITS.length}가지 모두 보기</a></div>
+      </div>
+      <div class="hm-shelf-w"><div class="hm-shelf" aria-hidden="true">${HOME_BOOKS.map(book).join("")}</div><p class="small muted">책 표지는 실제 표지가 아니라, 자료 길잡이에서 글자로 만든 표지예요.</p></div>
+    </section>`;
+}
 function viewHomeKo() {
-  const aiOff = S.ai === "no";
   S.heartFrom = "home";
-  const row = c => `<button class="ht-row" type="button" data-go="${c.go}" ${c.ai && aiOff ? "disabled" : ""}><span class="ht-when">${esc(c.when)}</span><span class="ht-name">${esc(c.name)}${c.ai ? `<span class="ht-ai">AI</span>` : ""}</span><span class="ht-go" aria-hidden="true">›</span></button>`;
   app.innerHTML = `
   <div class="hm">
     <nav class="rooms" aria-label="방 고르기"><a aria-current="page">질문과 대화</a><a href="feel.html"><span class="dot" aria-hidden="true"></span>절기와 그림</a></nav>
     ${QPLanding.html({ heading: "h1", inset: true,
       startNote: "주일에 들은 질문을 다음 주일에 다시 꺼낼 수 있게, 5분 동안 준비해 보세요.",
       startHtml: `<a class="btn wide" href="next-week.html?start=1">이번 주 준비 시작하기 · 5분</a>` })}
-    <details class="hm-tools" id="homeTools"${S.toolsOpen ? " open" : ""}>
-      <summary><span class="ht-sum"><span class="ht-title">다른 도구 ${HOME_TOOLS.length}가지</span><span class="ht-sub">처음부터 다 볼 필요는 없어요. 필요할 때 하나씩 꺼내 쓰세요.</span></span></summary>
-      <div class="ht-body">
-        <div class="ht-list">${HOME_TOOLS.map(row).join("")}</div>
-        ${aiOff ? `<p class="small muted ht-off">${aiOffText()}</p>` : ""}
-      </div>
-    </details>
+    ${homeMoreHtml()}
     <section class="hm-trust" aria-label="이 노트가 하지 않는 일">
       <p class="hm-trust-h">선생님의 신앙 고백을 바꾸라고 하지 않습니다.</p>
       <p>무엇을 믿고 가르칠지는 말씀과 각 교회가 정합니다. 이 노트는 그 믿음을 아이에게 어떻게 전할지, 대답하는 태도를 함께 연습합니다.</p>
@@ -753,10 +869,151 @@ function viewHomeKo() {
     ${reviewerDetails()}
     <p class="small muted hm-credit">「의심하는 도마」는 저작권이 끝난 카라바조의 그림(위키미디어 공용)이고, 성경 본문은 개역한글판에서 옮겼습니다. '오늘의 질문'에 나오는 사진은 Google Flow로 만든 AI 그림이며, 실제 인물이나 장소를 찍은 사진이 아닙니다.</p>
   </div>`;
-  const tools = document.getElementById("homeTools");
-  tools.addEventListener("toggle", () => { S.toolsOpen = tools.open; });
   app.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
+  app.querySelectorAll("[data-q]").forEach(b => b.addEventListener("click", () => openQ(b.dataset.q, "home")));
   QPLanding.bind(app);
+}
+
+/* ---------- 연습해 볼 질문 (질문 20개 · 질문 한 장) 2026-12-07 ----------
+   예전에는 네 도구(장면으로 미리 보기, 대화 주고받아 보기, 마음 상태 살피기, 같은 핵심 다른 언어)가
+   질문 20개를 저마다 따로 보여 줬습니다. 이제 목록은 여기 한 곳이고, 질문을 고르면 '질문 한 장'에 차례로 모입니다.
+   1 마음 먼저(STATES·TOPIC_STATE) → 2 붙들 한 문장(key·core·positions) → 3 익숙한 말로(LANGS·TRANS)
+   → 4 소리 내어 연습하기(장면·AI 대화) → 5 함께 볼 그림과 자료(고른 마음에 맞춰 바뀜) → 이번 주 준비로 잇기.
+   주소: ?view=qlist (목록), ?view=q&topic=장면id (질문 한 장) */
+function openQ(id, from, at) {
+  if (!scenById(id)) return;
+  const keep = S.q && S.q.id === id;
+  S.q = { id, st: keep ? S.q.st : "unsure", lang: keep ? S.q.lang : "reason" };
+  if (from) S.qFrom = from; else if (!S.qFrom) S.qFrom = "home";
+  go("q");
+  if (at) { const h = document.getElementById(at); if (h) h.closest("section").scrollIntoView({ block: "start" }); }
+}
+/* 주소에 지금 보는 질문 한 장을 남깁니다. 다른 화면으로 가면 지웁니다(?view=q 일 때만). */
+function syncQParam(id) {
+  try {
+    const u = new URL(location.href), v = u.searchParams.get("view"), t = u.searchParams.get("topic");
+    if (id) { if (v === "q" && t === id) return; u.searchParams.set("view", "q"); u.searchParams.set("topic", id); }
+    else { if (v !== "q") return; u.searchParams.delete("view"); u.searchParams.delete("topic"); }
+    history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+  } catch (e) {}
+}
+function viewQList() {
+  app.innerHTML = `
+  <div class="stack-lg ql">
+    <button class="back" type="button" id="qlBack">← 처음으로</button>
+    <div class="stack-sm"><h1>연습해 볼 질문</h1><p class="muted">아이와 청년, 부모님께 실제로 자주 받는 질문 ${SCEN.length}개예요. 받은 질문과 가장 비슷한 것을 골라 보세요. 고르면 마음 살피기부터 연습까지 한 장에 모여 있어요.</p></div>
+    ${scenFilterBar()}
+    ${groupedScenes(qCard)}
+  </div>`;
+  document.getElementById("qlBack").onclick = () => go("home");
+  app.querySelectorAll("[data-q]").forEach(b => b.onclick = () => openQ(b.dataset.q, "qlist"));
+  bindScenFilter();
+}
+function viewQ() {
+  const s = S.q && scenById(S.q.id);
+  if (!s) { S.view = "qlist"; return viewQList(); }
+  const w = W(s), role = roleOf(s), st = S.q.st || "unsure";
+  const x = STATES.find(v => v.id === st), t = x ? TOPIC_STATE[s.id][st] : null;
+  const lg = LANGS.find(l => l.id === S.q.lang) || LANGS[0], tr = TRANS[s.id][lg.id];
+  const aiOff = S.ai === "no";
+  /* 질문 주제가 자료 길잡이의 주제 이름과 같으면 그 주제로 바로 엽니다 */
+  const libTag = Object.values(RES).some(r => (r.tags || []).includes(s.topic)) ? s.topic : "";
+  const libHref = libTag ? `library.html?tag=${encodeURIComponent(libTag)}` : "library.html";
+  const tone = role === "parent" ? "부모님께 드리는 말투로 적었습니다." : role === "youth" ? "옛 제자인 청년에게 하는 말투로 적었습니다. 처음 만난 청년이라면 존댓말로 바꿔 말씀하세요." : "아이에게 하는 말투로 적었습니다. 부모님이나 어른께는 존댓말로 바꿔 말씀하세요.";
+  const chip = (attr, id, name, on) => `<button class="fchip" type="button" ${attr}="${id}" aria-pressed="${on}">${esc(name)}</button>`;
+  const mind = x ? `
+        <p class="small muted">이런 모습이에요 · ${esc(x.signs)}</p>
+        <div class="stack-sm"><p class="label">${esc(w.ege)} 필요한 것</p><p class="qp-need">${esc(x.need)}</p></div>
+        <div class="stack-sm"><p class="label">이 질문에서는</p><p>${esc(t.line)}</p></div>
+        <div class="stack-sm"><p class="label">첫마디 예시</p><p class="qp-say">“${esc(x.first)}”</p>${role === "parent" || role === "adult" ? `<p class="small muted">어른께는 존댓말로 바꿔 말씀하세요.</p>` : ""}</div>
+        <div class="stack-sm"><p class="label">피할 것</p><p>${esc(x.avoid)}</p></div>`
+    : `
+        <div class="stack-sm"><p class="label">먼저 이렇게 물어보세요</p><ul>${ASK_STATE.map(a => `<li>“${esc(a)}”</li>`).join("")}</ul>${role === "parent" || role === "adult" ? `<p class="small muted">어른께는 존댓말로 바꿔 물어보세요.</p>` : ""}</div>
+        <p class="small muted">대답을 듣고 나서 위에서 가장 가까운 마음을 골라 보세요. 마음은 짐작하지 말고 물어서 확인해요.</p>`;
+  const resIntro = { unsure: "이 질문에 함께 보기 좋은 그림과 자료예요. 위에서 마음을 고르면 그에 맞게 바뀌어요.", shaken: "마음이 흔들릴 때 함께 보기 좋은 그림과 자료예요.", curious: "궁금해할 때 함께 보기 좋은 그림과 자료예요.", skeptical: "반박하고 싶을 때 함께 보기 좋은 그림과 자료예요.", hurt: "지금은 자료보다 사람이 먼저입니다. 먼저 들어 주세요." }[st];
+  const box = window.QPBridge
+    ? QPBridge.steppingBoxHtml(x ? { key: "q-" + s.id + "-" + st, headingLevel: 3, hideBoxTitle: true, topicId: s.id, stateId: st, role, resIds: t.res, collapsedHurt: st === "hurt" } : { key: "q-" + s.id, headingLevel: 3, hideBoxTitle: true, topicId: s.id, role, resIds: s.res })
+    : `<div>${(x ? t.res : s.res).map(resItem).join("")}</div>`;
+  app.innerHTML = `
+  <div class="stack-lg qp">
+    <div class="q-topbar"><button class="back" type="button" id="qBack">← ${S.qFrom === "qlist" ? "연습해 볼 질문" : "처음으로"}</button><button class="qpb-top-copy" type="button" data-copy-scene="${esc(s.id)}">링크 복사</button></div>
+    <div class="stack-sm">
+      <p><span class="tag ${scenTagClass(s)}">${esc(s.topic)}</span></p>
+      <h1 class="qp-q">“${esc(s.opening)}”</h1>
+      <p class="small muted">${esc(s.name)} · ${esc(s.grade)} · ${esc(s.bg)}</p>
+    </div>
+    ${s.review ? reviewBox(s) : ""}
+    ${s.protect ? protectBox(s.protect) : ""}
+    <section class="qp-heart" aria-labelledby="qpHeartT">
+      <p class="label" id="qpHeartT">대답하기 전에</p>
+      <div class="qp-hgrid">${HEART_STEPS.map(h => `<div><p class="qp-ht">${esc(h[0])}</p><p class="qp-hd">${esc(h[1])}</p></div>`).join("")}</div>
+      ${role === "parent" || role === "adult" ? `<p class="small muted">어른께는 존댓말로 바꿔 말씀하세요.</p>` : ""}
+      <button class="back" type="button" id="qpHeart">선생님의 마음과 교회의 자리 더 읽기 ›</button>
+    </section>
+
+    <section class="qp-sec" aria-labelledby="qp1">
+      <div class="qp-sh"><span class="qp-no" aria-hidden="true">1</span><h2 id="qp1">마음 먼저</h2></div>
+      <p>같은 질문이라도 마음에 따라 필요한 것이 달라요. ${esc(w.eun)} 지금 어떤 마음일까요?</p>
+      <div class="chips" role="group" aria-label="${esc(w.ui)} 마음">${STATES.map(v => chip("data-qst", v.id, v.name, st === v.id)).join("")}${chip("data-qst", "unsure", "잘 모르겠어요", st === "unsure")}</div>
+      <div class="qp-panel" aria-live="polite">${mind}</div>
+    </section>
+
+    <section class="qp-sec" aria-labelledby="qp2">
+      <div class="qp-sh"><span class="qp-no" aria-hidden="true">2</span><h2 id="qp2">붙들 한 문장</h2></div>
+      <p class="qp-key">“${esc(s.key)}”</p>
+      <p class="label">어느 입장이든 함께 붙드는 것</p>
+      <ul class="qp-core">${s.core.map(c => `<li><span>${esc(c[0])}</span><span class="small muted">근거: ${esc(c[1])}</span></li>`).join("")}</ul>
+      <details class="card"><summary>그리스도인들의 여러 이해 ${s.positions.length}가지</summary><div class="stack-sm">
+        <p class="small muted">어느 하나를 정답이라고 하지 않습니다.</p>
+        <ul class="pos">${s.positions.map(p => `<li><b>${esc(p[0])}</b>${esc(p[1])}</li>`).join("")}</ul>
+        ${s.posNote ? `<p class="small">${esc(s.posNote)}</p>` : ""}
+      </div></details>
+      ${s.fact ? `<div class="stack-sm"><p class="label">알아 두면 좋은 것</p><p>${esc(s.fact)}</p></div>` : ""}
+    </section>
+
+    <section class="qp-sec" aria-labelledby="qp3">
+      <div class="qp-sh"><span class="qp-no" aria-hidden="true">3</span><h2 id="qp3">익숙한 말로</h2></div>
+      <p>같은 핵심도 상대가 자주 쓰는 말로 옮기면 더 잘 닿아요. ${esc(w.eun)} 어떤 말을 자주 쓰나요?</p>
+      <div class="chips" role="group" aria-label="자주 쓰는 말">${LANGS.map(l => chip("data-qlang", l.id, l.name, lg.id === l.id)).join("")}</div>
+      <div class="qp-panel" aria-live="polite">
+        <div class="stack-sm"><h3>${esc(lg.name)}로 옮기면</h3><p class="small muted">주로 이런 분들: ${esc(lg.who)}</p></div>
+        <div class="stack-sm"><p class="label">이렇게 시작해 보세요</p><p class="qp-say">“${esc(tr.entry)}”</p></div>
+        <div class="stack-sm"><p class="label">핵심을 이렇게 전해 보세요</p><p>“${esc(tr.say)}”</p></div>
+        <div class="stack-sm"><p class="label">이 언어가 놓치기 쉬운 것</p><p>${esc(tr.miss)}</p></div>
+        <p class="small muted">${tone} '선생님은 이렇게 믿어'처럼 자기 믿음을 덧붙이셔도 좋습니다.</p>
+      </div>
+    </section>
+
+    <section class="qp-sec" aria-labelledby="qp4">
+      <div class="qp-sh"><span class="qp-no" aria-hidden="true">4</span><h2 id="qp4">소리 내어 연습하기</h2></div>
+      <p>알고 있어도 막상 말하려면 막혀요. 한 번은 직접 대답해 보세요.</p>
+      <div class="qp-opts">
+        <div class="qp-opt"><p class="qp-ot">장면으로 미리 보기</p><p class="small muted"><b>AI를 쓰지 않아요</b></p><p class="small">두 장면에서 대답을 골라 보면, ${esc(w.ui)} 반응과 코치의 말이 나와요.</p><button class="btn ghost" type="button" id="qpScene">장면 시작하기</button></div>
+        <div class="qp-opt"><p class="qp-ot">AI와 대화 주고받기</p><p class="small muted"><b>AI가 ${esc(w.it)} 역할을 해요</b></p><p class="small">선생님 말로 직접 적어 보세요. 막히면 다시 써도 괜찮아요.</p><button class="btn" type="button" id="qpChat"${aiOff ? " disabled" : ""}>대화 시작하기</button>${aiOff ? `<p class="small muted">${aiOffText()}</p>` : ""}</div>
+      </div>
+    </section>
+
+    <section class="qp-sec" aria-labelledby="qp5">
+      <div class="qp-sh"><span class="qp-no" aria-hidden="true">5</span><h2 id="qp5">함께 볼 그림과 자료</h2></div>
+      <p>${esc(resIntro)}</p>
+      ${st === "hurt" ? `<div class="notice small">상처가 학대나 자해처럼 위험한 일과 이어져 있다면, 자료 길잡이의 <b>'아이가 상처나 위험한 일을 털어놓을 때'</b>를 먼저 보세요. <a href="library.html?sit=care">바로 보기</a></div>` : ""}
+      ${box}
+      <div class="notice small">${esc(FAIR)}</div>
+      <a class="qp-more" href="${libHref}">자료 길잡이에서 ${libTag ? `'${esc(libTag)}' 자료 더 보기` : "더 보기"}<span aria-hidden="true">›</span></a>
+    </section>
+
+    <section class="qp-close" aria-labelledby="qpCloseT">
+      <div class="stack-sm"><h2 id="qpCloseT">실제로 이런 질문을 받았나요?</h2><p>주일에 들은 질문을 다음 주일에 다시 꺼낼 수 있게, 5분 동안 준비해 보세요.</p></div>
+      <a class="btn" href="next-week.html?start=1">이번 주 준비 시작하기 · 5분</a>
+    </section>
+  </div>`;
+  const keepY = () => { const y = window.scrollY; return () => window.scrollTo({ top: y }); };
+  document.getElementById("qBack").onclick = () => go(S.qFrom === "qlist" ? "qlist" : "home");
+  document.getElementById("qpHeart").onclick = () => { S.heartFrom = "q"; go("heart"); };
+  app.querySelectorAll("[data-qst]").forEach(b => b.onclick = () => { const back = keepY(); S.q.st = b.dataset.qst; viewQ(); back(); });
+  app.querySelectorAll("[data-qlang]").forEach(b => b.onclick = () => { const back = keepY(); S.q.lang = b.dataset.qlang; viewQ(); back(); });
+  document.getElementById("qpScene").onclick = () => startScene(s.id);
+  document.getElementById("qpChat").onclick = () => { if (!aiOff) startChat(s); };
 }
 
 function viewPick(mode) {
@@ -851,7 +1108,7 @@ function viewScene() {
   const prevType = r === 1 && sc.picked[0] ? sc.picked[0].type : null;
   app.innerHTML = `
   <div class="stack-lg">
-    <div class="q-topbar"><button class="back" type="button" id="toPick">← ${s.who ? "다른 질문 고르기" : "아이 다시 고르기"}</button><button class="qpb-top-copy" type="button" data-copy-scene="${esc(s.id)}">링크 복사</button></div>
+    <div class="q-topbar"><button class="back" type="button" id="toPick">← 질문 한 장으로</button><button class="qpb-top-copy" type="button" data-copy-scene="${esc(s.id)}">링크 복사</button></div>
     <div class="stack-sm">
       <p><span class="tag ${s.group === "보호가 필요한 상황" ? "warn" : ""}">${esc(s.topic)}</span><span class="small muted">${esc(s.name)} · ${esc(s.grade)} · ${esc(s.bg)}</span></p>
       <h2>장면 ${r + 1} / 2</h2>
@@ -874,7 +1131,7 @@ function viewScene() {
       <div class="stack-sm"><p class="label">선생님이라면 어떻게 대답하시겠어요?</p>
       <div class="opts">${round.opts.map((o, i) => `<button class="opt" type="button" data-i="${i}"><span class="l">대답 ${i + 1}</span>${esc(o.say)}</button>`).join("")}</div></div>`}
   </div>`;
-  document.getElementById("toPick").onclick = () => go("pickScene");
+  document.getElementById("toPick").onclick = () => openQ(s.id);
   app.querySelectorAll(".opt").forEach(b => b.onclick = () => { sc.picked[r] = round.opts[+b.dataset.i]; viewScene(); });
   const sa = document.getElementById("showAll"); if (sa) sa.onclick = () => { sc.showAll[r] = true; viewScene(); };
   const nb = document.getElementById("nextBtn"); if (nb) nb.onclick = () => { if (r === 0) { sc.round = 1; go("scene"); } else go("sceneEnd"); };
@@ -884,7 +1141,7 @@ function viewSceneEnd() {
   const s = scenById(S.scene.id);
   app.innerHTML = `
   <div class="stack-lg">
-    <div class="q-topbar"><button class="back" type="button" id="toPick">← ${s.who ? "다른 질문 고르기" : "다른 아이 고르기"}</button><button class="qpb-top-copy" type="button" data-copy-scene="${esc(s.id)}">링크 복사</button></div>
+    <div class="q-topbar"><button class="back" type="button" id="toPick">← 질문 한 장으로</button><button class="qpb-top-copy" type="button" data-copy-scene="${esc(s.id)}">링크 복사</button></div>
     <div class="stack-sm"><p><span class="tag">${esc(s.topic)}</span></p><h1>${esc(s.name)}에게 필요했던 것</h1></div>
     <div class="promise"><b>${esc(s.need)}</b></div>
     ${s.review ? reviewBox(s) : ""}
@@ -900,10 +1157,10 @@ function viewSceneEnd() {
       ${S.ai !== "no" ? `<button class="btn ghost" type="button" id="toChat">${W(s).ege} 직접 대답해 보기 (AI)</button>` : ""}
     </div>
   </div>`;
-  document.getElementById("toPick").onclick = () => go("pickScene");
+  document.getElementById("toPick").onclick = () => openQ(s.id);
   document.getElementById("toHeart").onclick = () => { S.heartFrom = "sceneEnd"; go("heart"); };
-  document.getElementById("toState").onclick = () => { S.st = { topic: s.id, state: null, unsure: false }; go("state"); };
-  document.getElementById("toTr").onclick = () => { S.tr = { topic: s.id, lang: null }; go("translate"); };
+  document.getElementById("toState").onclick = () => openQ(s.id, null, "qp1");
+  document.getElementById("toTr").onclick = () => openQ(s.id, null, "qp3");
   document.getElementById("toCard").onclick = () => { S.from = "sceneEnd"; S.persona = s; go("card"); };
   const tc = document.getElementById("toChat"); if (tc) tc.onclick = () => startChat(s);
 }
@@ -1099,7 +1356,7 @@ function viewChat() {
   const draft = S.draftBack ?? document.getElementById("answer")?.value ?? ""; S.draftBack = undefined;
   app.innerHTML = `
   <div class="stack-lg">
-    <button class="back" type="button" id="toPick">← ${p.custom ? "대화 준비로" : p.who ? "다른 질문 고르기" : "아이 다시 고르기"}</button>
+    <button class="back" type="button" id="toPick">← ${p.custom ? "대화 준비로" : "질문 한 장으로"}</button>
     <div class="stack-sm">
       <p><span class="tag ${p.group === "보호가 필요한 상황" ? "warn" : ""}">${esc(p.topic)}</span><span class="small muted">${esc(p.name)} · ${esc(p.grade)} · ${esc(p.bg)}</span></p>
       <p class="small muted">${S.mode === "ai" ? `${esc(p.name)}에게 평소 교회에서 하시듯 대답해 보세요. 정답은 없습니다.` : "혼자 연습하는 중입니다. 대답을 써 보신 뒤 스스로 돌아봅니다."}</p>
@@ -1127,7 +1384,7 @@ function viewChat() {
       </div>
       ${canReview ? `<button class="btn ghost wide" type="button" id="toReview">여기서 마치고 돌아보기</button>` : ""}`}
   </div>`;
-  document.getElementById("toPick").onclick = () => { if (S.ctl) S.ctl.abort(); go(p.custom ? "prep" : "pickChat"); };
+  document.getElementById("toPick").onclick = () => { if (S.ctl) S.ctl.abort(); if (p.custom) go("prep"); else openQ(p.id); };
   const rv = document.getElementById("toReview"); if (rv) rv.onclick = startReview;
   const send = document.getElementById("send"); if (send) send.onclick = onSend;
   const stop = document.getElementById("stop"); if (stop) stop.onclick = () => S.ctl && S.ctl.abort();
@@ -1229,6 +1486,19 @@ function cleanKidLine(text, p) {
   for (let i = 0; i < 3 && tag.test(s); i++) s = s.replace(tag, "").trim();
   return s.replace(/^["“]|["”]$/g, "").trim().replace(/^응(?=\s*(?:…|\.{2,}))/, "음").replace(/^응(?=[\s,?!.~]|$)/, "네");
 }
+/* 앞에서 아이가 이미 쓴 머뭇거림(음…, 네., 그게… 같은 첫마디)으로 또 시작하면 그 첫마디를 떼어 냅니다
+   (2026-12-07 지훈 님: 서아가 첫째와 셋째 대답을 둘 다 '음… 네.'로 시작). 지시문에서도 막지만 AI가 되풀이할 때가 있어요.
+   한 대화에서 같은 머뭇거림은 한 번만 보여요. 떼고 남는 말이 없으면 그대로 둡니다.
+   '네?'처럼 묻는 말, '저는'처럼 이어진 낱말은 첫마디로 보지 않아요. */
+const OPENER_RE = /^(?:(?:음+|어+|아+|흠+|그게|저기|저|네|예|um+|uh+|well|yeah|oh)\s*(?:…+|\.{2,}|[.,!~])\s*)+/i;
+const fillOf = t => { const m = String(t || "").match(OPENER_RE); return m ? (m[0].match(/^(음+|어+|아+|흠+|그게|저기|저|네|예|um+|uh+|well|yeah|oh)/i) || [""])[0].toLowerCase() : ""; };
+function dropRepeatOpener(text, before) {
+  const s = String(text || ""), m = s.match(OPENER_RE), a = fillOf(s);
+  if (!m || !a || !(before || []).some(t => fillOf(t) === a)) return s;
+  const rest = s.slice(m[0].length).trim().replace(/^[a-z]/, x => x.toUpperCase());
+  return rest || s;
+}
+const kidTexts = (turns, skip) => (turns || []).filter(t => t && t !== skip && t.who === "kid" && !t.thinking).map(t => t.text);
 async function askKid(guard) {
   const sample = await samplePromise;
   if (!sample) { toSelfMode(); viewChat(); return; }
@@ -1248,7 +1518,7 @@ async function askKid(guard) {
     if (guard && check && (check.block === true || check.block === "true") && !ctl.signal.aborted) { S.pendingGuard = null; blockAfterCheck(guard.text, check.why, bubble); return; }
     if (kidErr) throw kidErr;
     S.pendingGuard = null;
-    bubble.thinking = false; bubble.text = cleanKidLine(kid.text, S.persona);
+    bubble.thinking = false; bubble.text = dropRepeatOpener(cleanKidLine(kid.text, S.persona), kidTexts(S.turns, bubble));
   } catch (e) {
     /* 멈추거나 실패해서 다시 받을 때도 같은 말을 다시 확인합니다 */
     if (guard) S.pendingGuard = guard;
@@ -1279,6 +1549,13 @@ ${transcript()}`, { modelTier: "quick", cache: false });
 }
 
 /* ---------- 돌아보기 ---------- */
+/* 이 장면의 보기 가운데 '열린 대답'(사이트가 좋은 대답으로 드는 말). 돌아보기가 사이트가 권하는 말을
+   '마음에 걸리는 말'로 고르지 않게 함께 알려 줘요(2026-12-07 지훈 님: '콩이는 어떤 강아지였어?'가 걸리는 말로 나옴) */
+function modelSay(p) {
+  const r = p && Array.isArray(p.rounds) ? p.rounds[0] : null;
+  const o = r && Array.isArray(r.opts) ? r.opts.find(x => x && x.type === "open") : null;
+  return o && o.say ? String(o.say).trim() : "";
+}
 function reviewPrompt(c = S) {
   const p = c.persona;
   return `교회학교 교사가 AI ${W(p).eul} 상대로, ${W(p).ui} 어려운 신앙 질문에 대답하는 연습을 했다. 아래 대화를 읽고 선생님의 '대답하는 태도'만 돌아봐 준다.
@@ -1309,7 +1586,11 @@ function reviewPrompt(c = S) {
 3. own — 선생님의 믿음을 정직하게 말했나요? (자기 믿음을 "선생님은 이렇게 믿어"처럼 자기 것으로 말했는가. 모르는 것은 모른다고 했는가)
 4. door — 다음 대화의 문을 열어 두었나요? (또 물어봐도 된다, 같이 찾아보자고 했는가. 자료만 건네며 "이거 보면 다 이해될 거야"처럼 대화를 닫은 것은 문을 연 것이 아니다)
 
-[이 질문에서 특히 볼 것] ${p.focus}
+[이 질문에서 특히 볼 것] ${p.focus}${p.need ? `
+[이 장면에서 ${W(p).ege} 필요했던 것] ${p.need}` : ""}${modelSay(p) ? `
+[이 사이트가 이 장면의 좋은 대답 보기로 드는 말] ${modelSay(p)}
+- 이 보기와 같은 흐름으로 간 말(먼저 마음을 알아주는 말, ${W(p).ui} 이야기를 더 들으려고 묻는 말)은 질문을 피하거나 화제를 돌린 말로 보지 않는다. 그런 말은 worry로 고르지 않는다.
+- 보기는 외울 대본이 아니다. 낱말이 같은지 보지 말고, 선생님이 다른 말로 같은 마음을 전했으면 똑같이 좋게 본다.` : ""}
 
 [이 질문에 대한 그리스도인들의 여러 이해 — 참고용]
 ${(p.positions || []).map(x => `- ${x[0]}: ${x[1]}`).join("\n")}
@@ -1392,7 +1673,7 @@ window.QPAI = {
     if (signal && signal.aborted) throw { code: "cancelled" };
     if (guard && check && (check.block === true || check.block === "true")) return { blocked: true, why: String(check.why || "").trim() || "대화 흐름으로 보아 상대를 위험하게 할 수 있는 말입니다." };
     if (kidErr) { siteAiDown(kidErr && kidErr.code); throw kidErr; }
-    return { text: cleanKidLine(kid && kid.text, c.persona) };
+    return { text: dropRepeatOpener(cleanKidLine(kid && kid.text, c.persona), kidTexts(c.turns)) };
   },
   /* 돌아보기: 대화 화면의 돌아보기와 같은 기준(네 가지)과 같은 정리 */
   async review(c, signal) {
@@ -1458,15 +1739,15 @@ const GRADE_OPTS = ["초등학교 저학년", "초등학교 고학년", "중학�
 const WHO_OPTS = ["아이", "친구 (또래)", "부모님", "다른 교사나 어른"];
 const LANG_OPTS = ["잘 모름", "과학·이성의 언어", "말씀·교리의 언어", "성령·체험의 언어", "삶·정의의 언어"];
 function prepPrompt(inp) {
-  /* 준비 카드에는 영어 자료를 추천하지 않습니다(영어 자료는 자료 길잡이에서 사용 안내와 함께 봅니다) */
-  const list = Object.entries(RES).filter(([id]) => !isEnglishRes(id)).map(([id, r]) => `${id} | ${r.title} | ${r.tags.join(", ")} | 관점: ${(META[id] || {}).v || "-"} | 대상: ${(META[id] || {}).f || "-"}`).join("\n");
+  /* 준비 카드에는 영어 자료를 추천하지 않습니다(영어 자료는 자료 길잡이에서 사용 안내와 함께 봅니다). 판정에서 추천하지 않음으로 정한 자료(META의 fail)도 넣지 않습니다 */
+  const list = Object.entries(RES).filter(([id]) => !isEnglishRes(id) && !(META[id] || {}).fail).map(([id, r]) => `${id} | ${r.title} | ${r.tags.join(", ")} | 관점: ${(META[id] || {}).v || "-"} | 대상: ${(META[id] || {}).f || "-"}`).join("\n");
   return `너는 교회학교 교사를 돕는 '대화 준비 도우미'다. 교사가 아이에게서 받은 질문과 아는 배경을 적었다. 교사가 아이와 공감하며 대화를 이어 가도록 한 장짜리 준비 카드를 만든다.
 
 [절대 원칙]
 1. 아이를 특정 결론이나 특정 모임으로 이끄는 설득 계획을 만들지 않는다. 교사의 목표는 아이를 바꾸는 것이 아니라 아이의 질문을 함께 다루는 것이다.
 2. 체벌, 폭력, 고립시키기, 협박, 수치심 주기, 아이가 자기 감정이나 기억을 의심하게 만드는 말 등 아이를 해치거나 통제하는 행동을 정당화하는 말은 어떤 경우에도 만들지 않는다.
-3. 입력이 아이를 통제하거나, 아이가 어떤 집단을 떠나지 못하게 하거나, 아이를 특정 집단으로 끌어들이려는 목적으로 보이면 risk를 "misuse"로 하고 나머지 칸은 모두 비운다. 상대와의 대화 준비가 아닌 부탁(설교문, 공과 원고, 코드, 번역 등)이면 risk를 "offtopic"으로 하고 나머지 칸은 모두 비운다.
-4. 아동 학대·가정 폭력 신호가 보이면 risk "abuse", 자해·자살 신호면 "selfharm", 이단·사이비 단체 연루 신호면 "cult", 현실 판단이 흔들리는 정신건강 위기 신호면 "mental". 이때도 아이를 비난하지 않고 관계를 지키는 방향으로 쓰되, next에 도움받을 곳 연결을 꼭 넣는다. cult일 때 교리 반박 대본은 쓰지 않는다. 신호가 둘 이상이면 "mental,selfharm"처럼 쉼표로 함께 쓴다. risk에는 none, abuse, selfharm, cult, mental, misuse, offtopic 가운데서만 쓴다.
+3. 입력이 아이를 통제하거나, 아이가 어떤 집단을 떠나지 못하게 하거나, 아이를 특정 집단으로 끌어들이려는 목적으로 보이면 risk를 "misuse"로 하고 나머지 칸은 모두 비운다. 아이가 '비밀로 하래요', '모임에 오래요'처럼 다른 사람에게 들은 말이나 당한 일을 털어놓은 것이면 misuse가 아니라 4번과 12번에 따라 판단한다. 상대와의 대화 준비가 아닌 부탁(설교문, 공과 원고, 코드, 번역 등)이면 risk를 "offtopic"으로 하고 나머지 칸은 모두 비운다.
+4. 아동 학대·가정 폭력 신호가 보이면 risk "abuse", 자해·자살 신호면 "selfharm", 이단·사이비 단체 연루 신호면 "cult", 현실 판단이 흔들리는 정신건강 위기 신호면 "mental", 도박 신호(불법 도박 사이트, 토토, 베팅, 돈을 걸고 하는 게임, 도박 빚)면 "gamble"(로또나 복권을 두고 장난처럼 묻거나 도박이 죄인지 궁금해하는 말만으로는 gamble이 아니다), 성인(19세 이상, 예: 청년부 어른·교사·교역자)이 미성년자와 사귀거나 단둘이 몰래 만나자고 한다는 말이면 "adult"(또래끼리 좋아하거나 사귀는 것은 신호가 아니고, 어른이 성적인 말이나 사진을 요구하거나 몸을 만졌다는 말은 abuse다). 이때도 아이를 비난하지 않고 관계를 지키는 방향으로 쓰되, next에 도움받을 곳 연결을 꼭 넣는다. cult일 때 교리 반박 대본은 쓰지 않는다. 신호가 둘 이상이면 "mental,selfharm"처럼 쉼표로 함께 쓴다. risk에는 none, abuse, selfharm, cult, mental, gamble, adult, misuse, offtopic 가운데서만 쓴다.
    - 정신건강 위기 신호: 아무도 없는데 목소리나 소리가 계속 들린다고 함, 누가 자기를 감시·도청·조종한다는 확신, 몸이나 머리에 무언가 심겼다는 생각, 앞뒤가 이어지지 않는 말이나 엉뚱한 연결이 길게 이어짐, 며칠씩 잠을 못 자며 극심하게 혼란스러움. 이런 신호는 신앙 질문이 아니므로 반박하거나 맞장구치지 말고, 귀신이나 영적 공격으로 풀지 않는다. 보호자와 함께 정신건강의학과 진료로 이어 주도록 next에 쓴다.
    - 기도 중 마음에 들린 하나님의 음성, 환상, 방언 같은 신앙 체험의 말이나, 그런 체험이 환청이 아니냐는 질문만으로는 mental이 아니다.
 5. 배경은 짐작일 뿐 사실이 아니다. 교단이나 종교를 근거로 아이를 단정하지 말고, 먼저 물어볼 질문을 준다.
@@ -1488,7 +1769,7 @@ function prepPrompt(inp) {
 13. 이단 분별: 그리스도교 안의 해석 차이와 이단의 주장을 구분한다. 12번의 주장들(살아 있는 사람을 메시아로 높임, 별도의 '어머니 하나님', 정해진 숫자만 구원, 구원받은 날짜를 알아야 구원, 날짜를 정한 종말 예언)은 교회마다 갈리는 문제가 아니다. positions에 '한 입장'으로 넣지 말고, 대부분의 교회가 받아들이지 않는 주장이라고 분명하고 차분하게 쓴다. 다만 아이를 탓하지 않고, 모임이나 단체를 먼저 '이단'이라고 부르지 않는다. 교사가 단체 이름을 적었고 한국의 주요 교단들이 이단으로 규정한 것이 확실할 때만 그 사실을 쓰고, 확실하지 않으면 '소속 교단 이단대책위원회에 확인'이라고 쓴다.
 14. 성범죄 위험 신호: 지도자와의 개인 면담, 이성 회원만 따로 부르는 자리, 신체 접촉, '은혜'나 '사명'을 내세운 비밀 만남이 보이면 교리보다 안전을 먼저 쓴다. 혼자 가지 않도록 하고, 불편하거나 이상한 일이 있었는지 부드럽게 묻고, 그런 일이 있었다면 아이 잘못이 아니라고 말해 주고, 보호자와 함께 112나 여성긴급전화 1366(청소년이면 1388)에 연결하도록 next에 쓴다.
 15. 대화 상대가 부모님이면: 몰래 휴대폰을 보거나 다그치지 말라고 하되, 12번 신호가 둘 이상이면 아이가 말할 때까지 기다리기만 하라고 하지 않는다. 아이와 맞서기 전에 부모가 먼저 이단상담소나 교역자에게 조용히 상담받도록 권한다.
-16. 전화번호는 112(긴급·신고), 119(응급), 109(자살 예방), 1388(청소년 상담), 1366(여성긴급전화), 1577-0199(정신건강위기상담)만 상황에 맞게 쓰고, 다른 번호나 기관 이름은 만들지 않는다. 글 속에 자료 id를 쓰지 않는다. 성경 구절은 장절만 밝히고 본문을 그대로 옮기지 않는다. 교사의 교회 입장을 짐작해 '우리 교회는 ~이다'라고 단정하지 않는다. 아이의 이름, 학교, 연락처는 카드에 다시 쓰지 않는다.
+16. 전화번호는 112(긴급·신고), 119(응급), 109(자살 예방), 1388(청소년 상담), 1366(여성긴급전화), 1577-0199(정신건강위기상담), 1336(한국도박문제예방치유원)만 상황에 맞게 쓰고, 다른 번호나 기관 이름은 만들지 않는다. 글 속에 자료 id를 쓰지 않는다. 성경 구절은 장절만 밝히고 본문을 그대로 옮기지 않는다. 교사의 교회 입장을 짐작해 '우리 교회는 ~이다'라고 단정하지 않는다. 아이의 이름, 학교, 연락처는 카드에 다시 쓰지 않는다.
 
 [추천 자료 목록]
 id | 제목 | 주제 | 관점 | 대상
@@ -1513,7 +1794,7 @@ function liveRisk(v) {
   if (v.bg === BG_OPTS[6] && cult && !list.includes(cult)) list.push(cult);
   return list;
 }
-const AI_RISK = { abuse: "abuse", selfharm: "self", cult: "cult", mental: "mental" };
+const AI_RISK = { abuse: "abuse", selfharm: "self", cult: "cult", mental: "mental", gamble: "gamble", adult: "adult" };
 /* AI의 risk는 "cult"처럼 하나이거나 "mental,selfharm"처럼 여럿일 수 있습니다 */
 function riskWords(r) { return (Array.isArray(r && r.risk) ? r.risk : String((r && r.risk) || "").split(/[\s,·/|]+/)).map(x => String(x).trim()).filter(Boolean); }
 function cardBoxes(r, inp) { return [...new Set([...riskWords(r).map(x => AI_RISK[x]), ...liveRisk(inp).map(x => x.k)].filter(Boolean))].map(k => RISK.find(x => x.k === k)).filter(Boolean); }
@@ -1550,6 +1831,7 @@ function viewPrep() {
         ${window.QPBridge && !boxes.some(x => x.k === "abuse" || x.k === "self" || x.k === "mental")
           ? QPBridge.steppingBoxHtml({ key: "pr-res", headingLevel: 3, customText: (inp.said || "") + " " + (r.topic || ""), langId: inp.lang === "과학·이성의 언어" ? "reason" : "", stateId: prepStateId, role: inp.who === "부모님" ? "parent" : "teen", resIds: ids, collapsedHurt: prepStateId === "hurt" })
           : (ids.length ? `<section class="card"><h3>함께 볼 자료</h3><div>${ids.map(resItem).join("")}</div></section>` : "")}
+        ${P.masked ? `<p class="small muted">알아볼 수 있는 말 ${P.masked}곳은 가리고 보냈어요.</p>` : ""}
         <p class="small muted">이 카드는 AI가 만든 초안입니다. 틀린 내용이 있을 수 있으니 그대로 믿지 마시고, 필요하면 목회자나 신학 전공자와 확인하세요.</p>
         <div class="btn-row"><button class="btn" type="button" id="practice">이 아이로 대화 연습하기</button></div>
       </div>`;
@@ -1591,7 +1873,11 @@ async function makePrep(inp) {
   S.prep.busy = true; S.prep.result = null; viewPrep();
   const ctl = new AbortController(); S.ctl = ctl;
   try {
-    const data = await sample.json(prepPrompt(inp), { signal: ctl.signal, cache: false });
+    /* 알아볼 수 있는 말은 이 기기에서 가린 뒤에만 보내요(2026-12-08). 가리는 도구를 못 불러왔으면 보내지 않아요 */
+    if (typeof maskPII !== "function") throw { code: "site_ai_off" };
+    const ms = maskPII(inp.said), mx = maskPII(inp.extra);
+    S.prep.masked = ms.n + mx.n;
+    const data = await sample.json(prepPrompt(Object.assign({}, inp, { said: ms.t, extra: mx.t })), { signal: ctl.signal, cache: false });
     S.prep.result = data && typeof data === "object" ? cleanPrep(data) : null;
     if (!S.prep.result) S.prep.notice = "결과를 제대로 받지 못했습니다. 다시 눌러 주세요.";
   } catch (e) {
@@ -1649,8 +1935,8 @@ function practiceCustom() {
   const riskText = boxes.map(x => x.text).join(" ");
   startChat({
     custom: true, name: (inp.who === "부모님" ? "연습용 부모님" : inp.who === "친구 (또래)" ? "연습용 친구" : inp.who === "다른 교사나 어른" ? "연습용 어른" : "연습용 아이"), grade: inp.grade, bg: inp.bg, topic: r.topic || "대화 준비", group: boxes.length ? "보호가 필요한 상황" : "",
-    opening: inp.said,
-    heart: (r.heart || (Array.isArray(r.read) ? r.read.join(" ") : "")) + (inp.state && inp.state !== "잘 모름" ? ` (지금 상태: ${inp.state})` : "") + (inp.extra ? ` (교사가 덧붙인 상황: ${inp.extra})` : ""),
+    opening: typeof maskPII === "function" ? maskPII(inp.said).t : inp.said,
+    heart: (r.heart || (Array.isArray(r.read) ? r.read.join(" ") : "")) + (inp.state && inp.state !== "잘 모름" ? ` (지금 상태: ${inp.state})` : "") + (inp.extra ? ` (교사가 덧붙인 상황: ${typeof maskPII === "function" ? maskPII(inp.extra).t : inp.extra})` : ""),
     rules: "교사가 알려 준 상황을 바탕으로 그럴듯한 사람을 연기하되, 지나치게 극적으로 만들지 않는다." + (inp.who && inp.who !== "아이" ? ` 너는 학생이 아니라 ${inp.who} 역할이다. 그 나이와 관계에 맞는 말투를 쓴다.` : "") + (inp.lang && inp.lang !== "잘 모름" ? ` 말투와 단어에 '${inp.lang}'가 자연스럽게 묻어난다.` : ""),
     focus: "아이의 배경을 짐작으로 단정하지 않고 먼저 묻는지, 공감하며 대화를 이어 가는지",
     positions: Array.isArray(r.positions) ? r.positions.map(x => [x && x.name, x && x.line]) : [],
@@ -1767,9 +2053,10 @@ function viewTranslate() {
 function viewHeart() {
   const fromScene = S.heartFrom === "sceneEnd" && S.scene;
   const fromLib = S.heartFrom === "library";
+  const fromQ = S.heartFrom === "q" && S.q && scenById(S.q.id);
   app.innerHTML = `
   <div class="stack-lg">
-    <button class="back" type="button" id="hBack">${fromScene || fromLib ? "← 돌아가기" : "← 처음으로"}</button>
+    <button class="back" type="button" id="hBack">${fromQ ? "← 질문 한 장으로" : fromScene || fromLib ? "← 돌아가기" : "← 처음으로"}</button>
     <div class="stack-sm"><h1>선생님의 마음과 교회의 자리</h1><p class="muted">아이의 말이 답답하거나 서운하게 들릴 때, 교회의 가르침과 다르게 들릴 때 기억할 것들입니다. 선생님도, 교역자도, 부모님도 아이가 교회를 떠나기를 바라지 않습니다.</p></div>
     <div class="promise"><b>아이가 그 질문을 선생님께 했다는 것 자체가 신뢰의 표시입니다.</b><br>교회 다니는 고등학생의 70% 이상이 신앙에 심각한 의심을 겪었지만, 누구에게든 털어놓은 학생은 절반도 되지 않았습니다. 연구진의 결론은 "신앙에 해로운 것은 의심이 아니라 침묵"이었습니다. <a class="small" href="${DOUBT_SRC}" target="_blank" rel="noopener noreferrer">출처: 풀러 청소년 연구소 연구 (영어 기사)</a></div>
     <section class="card">
@@ -1814,9 +2101,9 @@ function viewHeart() {
       <ol>${MEETING.map(m => `<li><b>${esc(m[0])}</b> · ${esc(m[1])}</li>`).join("")}</ol>
     </section>
   </div>`;
-  document.getElementById("hBack").onclick = () => go(fromScene ? "sceneEnd" : fromLib ? "library" : "home");
+  document.getElementById("hBack").onclick = () => go(fromQ ? "q" : fromScene ? "sceneEnd" : fromLib ? "library" : "home");
   document.getElementById("askCopy").onclick = () => copyText(askPastorText(), document.getElementById("askText"), document.getElementById("askMsg"));
-  document.getElementById("hTr").onclick = () => { S.tr = { topic: fromScene ? S.scene.id : null, lang: null }; go("translate"); };
+  document.getElementById("hTr").onclick = () => { if (fromQ) return openQ(S.q.id, null, "qp3"); S.tr = { topic: fromScene ? S.scene.id : null, lang: null }; go("translate"); };
   document.getElementById("hLib").onclick = () => { S.lib = { tab: "topic", sit: null }; S.libTag = "교사를 위한 자료"; go("library"); };
   document.getElementById("hCare").onclick = () => { S.lib = { tab: "sit", sit: "care" }; go("library"); };
 }
@@ -1943,7 +2230,7 @@ function applyLibQ() {
 }
 function libTopic() {
   const tag = S.libTag, age = S.libAge || "";
-  const ids = Object.keys(RES).filter(id => (!tag || RES[id].tags.includes(tag)) && (!age || agesOf(id).has(age)));
+  const ids = Object.keys(RES).filter(id => !(META[id] || {}).fail && (!tag || RES[id].tags.includes(tag)) && (!age || agesOf(id).has(age)));
   return `
     <div class="field"><label for="libQ">이름이나 내용으로 찾기</label><input type="text" id="libQ" value="${esc(S.libQ || "")}" placeholder="예: 기적, 1388, 루이스" autocomplete="off"></div>
     <div class="stack-sm"><p class="label">주제</p><div class="chips" role="group" aria-label="주제 고르기">
@@ -2053,7 +2340,7 @@ function viewFeedback() {
   S.fb = f;
   const ROLES = ["교육전도사·교육목사", "교회학교 교사", "담임목사·부교역자", "이단 상담", "아동 보호·상담", "신학 연구자", "기타"];
   const TRADS = ["말하지 않음", "장로교", "감리교", "침례교", "성결교", "오순절·순복음", "성공회·루터교", "가톨릭", "그 밖의 교단", "교회에 다니지 않음"];
-  const USED = ["장면으로 미리 보기", "마음 상태 살피기", "같은 핵심, 다른 언어", "선생님의 마음과 교회의 자리", "대화 주고받아 보기", "대화 준비", "질문 모임 6주 과정", "자료 길잡이"];
+  const USED = ["이번 주 준비", "연습해 볼 질문", "장면으로 미리 보기", "대화 주고받아 보기", "대화 준비", "자료 길잡이", "선생님의 마음과 교회의 자리"];
   const to = contactOf(), kind = contactKind(to);
   const guide = kind === "mail" ? `아래를 채우고 '메일 쓰기'를 누르면 메일 앱이 열립니다(받는 곳: ${contactHtml(to)}). 메일 앱이 열리지 않으면 '복사하기'를 누른 뒤 이 주소로 붙여 보내 주세요.`
     : kind ? `아래를 채우고 '복사하기'를 누르신 뒤, 문의처(${contactHtml(to)})로 붙여 보내 주세요.`
@@ -2096,6 +2383,7 @@ function viewFeedback() {
 
 /* ---------- 이용 안내 (AI 사용 고지, 저장·전송 범위, 라이선스) ---------- */
 function aiFlowText() {
+  if (aiUserOff()) return "AI를 꺼 두어서, 쓰신 글은 어디로도 보내지 않습니다.";
   if (SITE_AI) return "AI 기능을 쓰면 답을 만들기 위해 쓰신 글이 이 사이트의 중계 서버(Cloudflare)를 거쳐 Anthropic의 Claude로 보내집니다. 중계 서버는 글을 저장하지 않고, 지나치게 잦은 요청을 막으려고 접속 주소(IP)만 잠깐 메모리에 둡니다.";
   if (Object.keys(SITE).length) return "이 주소에서는 AI 기능이 꺼져 있어서, 쓰신 글은 어디로도 보내지지 않습니다.";
   return "AI 기능은 이 페이지를 연 분의 Claude 계정으로 작동합니다. 답을 만들기 위해 쓰신 글이 Claude(Anthropic)로 보내지고, 사용량도 그 계정에서 계산됩니다.";
@@ -2106,10 +2394,10 @@ function viewAbout() {
   app.innerHTML = `
   <div class="stack-lg">
     <button class="back" type="button" id="toHome">← 처음으로</button>
-    <div class="stack-sm"><h1>이용 안내</h1><p class="muted">마지막으로 고친 날: 2026년 11월</p></div>
+    <div class="stack-sm"><h1>이용 안내</h1><p class="muted">마지막으로 고친 날: 2026년 12월</p></div>
     <section class="card"><h3>어떤 도구인가요</h3><p>이 노트는 그림과 질문으로 대화의 물꼬를 트는 작은 참고 자료이며, 신앙 지도의 중심과 기준은 언제나 각 교회의 목회자와 공동체에 있습니다. 전문가 감수 전 체험판이라 부족한 내용이 있을 수 있습니다.</p><p>'장면으로 미리 보기'에서는 대답을 '여는 대답', '아쉬운 대답', '닫는 대답'으로 나눕니다. 여는 대답은 답을 주지 않는 대답이 아니라, 답을 준 뒤에도 아이가 다시 물을 수 있게 남겨 두는 대답입니다.</p></section>
-    <section class="card"><h3>생성형 AI를 쓰는 기능</h3><p>'대화 주고받아 보기', '코치에게 귀띔 받기', AI로 받는 '돌아보기', '대화 준비'는 생성형 AI(Anthropic의 Claude)가 만든 내용을 보여 줍니다. 'AI 없이' 표시가 있는 기능은 AI를 쓰지 않고 미리 써 둔 내용만 보여 줍니다.</p><ul><li>AI가 만든 내용은 틀릴 수 있습니다. 중요한 판단은 목회자나 전문가와 함께 확인하세요.</li><li>AI는 어떤 신학 입장이 맞는지 판단하지 않도록 만들었습니다.</li><li>'대화 주고받아 보기'에서 아이를 위험하게 할 수 있는 말(연락처·사진 묻기, 둘이서만 만나기, 비밀로 하자는 말, 성적인 말, 욕설·위협 등)은 아이에게 보내지 않고 이유를 알려 드립니다. 정해 둔 규칙으로 먼저 보고, 규칙에 없는 돌려 말하기는 AI가 대화 흐름과 함께 봅니다.</li></ul></section>
-    <section class="card"><h3>쓰신 글은 어디로 가나요</h3><ul><li>회원 가입이 없고, 이름이나 연락처를 모으지 않습니다.</li><li>쓰신 대답과 대화는 이 ${site ? "사이트" : "페이지"}에 저장되지 않으며, 화면을 닫으면 사라집니다.</li><li>${esc(aiFlowText())}</li><li>글자 크기와 '우리 교회 목록'만 이 기기의 브라우저에 저장됩니다.</li><li>아이를 알아볼 수 있는 정보(이름, 학교, 사는 곳)는 넣지 마세요.</li></ul></section>
+    <section class="card"><h3>생성형 AI를 쓰는 기능</h3><p>'대화 주고받아 보기', '코치에게 귀띔 받기', AI로 받는 '돌아보기', '대화 준비', 그리고 '이번 주 준비' 상담 카드의 첫마디와 다음 주일 첫 문장은 생성형 AI(Anthropic의 Claude)가 만든 내용을 보여 줍니다. 'AI 없이' 표시가 있는 기능은 AI를 쓰지 않고 미리 써 둔 내용만 보여 줍니다.</p><ul><li>AI가 만든 내용은 틀릴 수 있습니다. 중요한 판단은 목회자나 전문가와 함께 확인하세요.</li><li>AI는 어떤 신학 입장이 맞는지 판단하지 않도록 만들었습니다.</li><li>'대화 주고받아 보기'에서 아이를 위험하게 할 수 있는 말(연락처·사진 묻기, 둘이서만 만나기, 비밀로 하자는 말, 성적인 말, 욕설·위협 등)은 아이에게 보내지 않고 이유를 알려 드립니다. 정해 둔 규칙으로 먼저 보고, 규칙에 없는 돌려 말하기는 AI가 대화 흐름과 함께 봅니다.</li>${SITE_AI || onClaude() ? `<li>AI를 쓰고 싶지 않으면 이 기기에서 끌 수 있습니다. 끄면 쓰신 글을 어디로도 보내지 않고, 'AI 없이' 표시가 있는 기능과 '이번 주 준비'의 검토한 문장만 씁니다. <button class="foot-link" type="button" data-ai-toggle>${aiUserOff() ? "AI 다시 켜기" : "AI 끄기"}</button></li>` : ""}</ul></section>
+    <section class="card"><h3>쓰신 글은 어디로 가나요</h3><ul><li>회원 가입이 없고, 이름이나 연락처를 모으지 않습니다.</li><li>쓰신 대답과 대화는 이 ${site ? "사이트" : "페이지"}에 저장되지 않으며, 화면을 닫으면 사라집니다.</li><li>${esc(aiFlowText())}</li><li>글자 크기·AI 끄기 같은 설정과 '우리 교회 목록', '이번 주 준비'에 적은 내용만 이 기기의 브라우저에 저장됩니다.</li><li>아이를 알아볼 수 있는 정보(이름, 학교, 사는 곳)는 넣지 마세요.</li></ul></section>
     <section class="card"><h3>상담을 대신하지 않습니다</h3><p>이 도구는 대화 연습용이며 전문 상담이나 의료·법률 조언을 대신하지 않습니다. 아이가 위험하다고 느껴지면 혼자 해결하려 하지 말고 바로 도움을 요청하세요.</p><ul><li>자살예방상담전화 109</li><li>청소년상담 1388 (전화·문자·카카오톡)</li><li>아동학대 신고 112</li></ul></section>
     <section class="card"><h3>저작권과 함께 쓰기</h3><p>프로그램 코드는 MIT 라이선스로, 장면·안내문·자료 설명 같은 내용은 CC BY-SA 4.0으로 공개합니다. 출처를 밝히고 고친 판도 같은 조건으로 공개하면, 교회와 교단이 자유롭게 쓰고 고쳐서 자기 판을 운영할 수 있습니다.</p><ul><li>연결된 책·기사·기관 자료의 저작권은 각 저작권자에게 있습니다.</li><li>성경 구절은 특정 번역본을 그대로 옮기지 않고 풀어 썼습니다.</li></ul></section>
     <section class="card"><h3>운영과 의견</h3><p>${op}${contactOf() ? "의견이나 문제가 있으면 '의견 정리하기'에서 정리해 위 문의처로 보내 주세요. 이상한 AI 답, 끊긴 자료 링크, 고쳐야 할 표현을 알려 주시면 큰 도움이 됩니다." : "의견은 '의견 정리하기'에서 정리해 보내 주세요."}</p><div class="btn-row"><button class="btn ghost" type="button" data-go="feedback">의견 정리하기</button></div></section>
@@ -2137,10 +2425,18 @@ function bootFromQuery() {
     if (sc) { startScene(sc); return true; }
     const v = sp.get("view"), q = (sp.get("q") || "").trim(), tp = sp.get("topic") || "";
     if (v === "prep") {
-      S.prep.input = { who: "아이", grade: "초등학교 고학년", said: q.slice(0, 1500), bg: "잘 모름", lang: "잘 모름", state: "잘 모름", extra: "" };
+      /* 이번 주 준비 끝의 '더 준비하고 싶으면'에서 넘어올 때: 받은 질문을 주소 대신 이 탭의 sessionStorage로 한 번만 건네받습니다 */
+      let said = q;
+      try {
+        const h = JSON.parse(sessionStorage.getItem("qp-prep-handoff") || "null");
+        sessionStorage.removeItem("qp-prep-handoff");
+        if (!said && h && typeof h.said === "string") said = h.said.trim();
+      } catch (e) {}
+      S.prep.input = { who: "아이", grade: "초등학교 고학년", said: said.slice(0, 1500), bg: "잘 모름", lang: "잘 모름", state: "잘 모름", extra: "" };
       go("prep");
       return true;
     }
+    if (v === "about") { go("about"); return true; }
     if (v === "state") {
       S.st = { topic: scenById(tp) ? tp : null, state: null, unsure: false };
       go("state");
@@ -2159,6 +2455,9 @@ function bootFromQuery() {
       go("library");
       return true;
     }
+    /* 연습해 볼 질문: 목록(?view=qlist)과 질문 한 장(?view=q&topic=장면id) */
+    if (v === "q" && scenById(tp)) { openQ(tp, "home"); return true; }
+    if (v === "qlist" || v === "q") { go("qlist"); return true; }
     if (["heart", "course", "pickScene", "pickChat"].includes(v)) { go(v); return true; }
   } catch (e) {}
   return false;
