@@ -208,6 +208,14 @@ h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 700; letter-spac
 .bitem .bcr { margin: 8px 14px 0; color: var(--muted); font-size: 12px; }
 .rcover { display: flex; align-items: flex-end; gap: 14px; margin: 16px 0 2px; }
 .rcover img { flex: none; width: 128px; height: auto; border: 1px solid var(--line); }
+.chead { display: block; margin: 16px 0 4px; color: inherit; text-decoration: none; }
+.chead .cban { display: block; width: 100%; height: auto; aspect-ratio: 1707 / 283; object-fit: cover; border-radius: 12px; background: var(--shade); }
+.chead:hover .cban { filter: brightness(.96); }
+.chead .cme { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.chead .cava { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--shade); }
+.chead .cme b { display: block; font-size: 16px; font-weight: 700; line-height: 1.35; }
+.chead .cme small { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; }
+.chead .ccap { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; }
 .rcover figcaption { color: var(--muted); font-size: 12.5px; line-height: 1.6; }
 .thumb.shot { border-bottom: 9px solid var(--plank); background: var(--shade); }
 .thumb.shot .bk { position: absolute; bottom: 0; left: 50%; height: 84%; transform: translateX(-50%); }
@@ -502,6 +510,13 @@ dialog#sheet::backdrop { background: rgba(27, 26, 23, .5); }
 .w-who { color: #2C5682; font-size: 12.5px; font-weight: 600; }
 .w-air b { font-family: var(--serif); font-size: 17px; font-weight: 700; line-height: 1.4; }
 .w-d { color: var(--ink2); font-size: 14px; line-height: 1.6; }
+.w-air { position: relative; }
+.w-par { position: absolute; top: 12px; right: 12px; padding: 3px 7px; background: #2C5682; color: #FBF9F5; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; transform: rotate(3deg); }
+.w-air .w-who { padding-right: 72px; }
+.w-ps { font-size: 14px; line-height: 1.75; }
+.w-ps b { margin-right: 6px; color: #B5452F; font-weight: 700; }
+.w-ps mark { color: inherit; background: linear-gradient(transparent 52%, #F6DA6B 52%, #F6DA6B 92%, transparent 92%) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: wswipe 1s ease-out forwards; animation-delay: var(--d, .4s); }
+@media (prefers-reduced-motion: reduce) { .w-ps mark { animation: none; background-size: 100% 100%; } }
 .w-pm { align-self: flex-start; margin-top: auto; padding: 2px 10px; border: 1.5px solid #B5452F; border-radius: 999px; color: #B5452F; font-size: 12px; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .w-hl mark { animation: none; background-size: 100% 100%; } .w-scw, .w-env, .w-sign, .w-air { transition: none; } }
 /* 같은 실물을 작게 (모든 자료 카드, 오늘은 이것 하나) */
@@ -787,6 +802,13 @@ if (!(LOCAL || /[?&]draft\b/.test(location.search))) document.documentElement.cl
 /* 유튜브 표지: 유튜브가 보여 주는 그림을 그대로 씁니다(내려받아 올리지 않음) */
 const THUMB = window.__THUMB || (yt => `https://i.ytimg.com/vi/${yt}/maxresdefault.jpg`);
 const thumbImg = id => { const yt = ytOf(id); return yt ? `<img src="${esc(THUMB(yt))}" data-yt="${yt}" alt="" loading="lazy" decoding="async">` : ""; };
+/* 유튜브 채널 첫 화면: 채널 배너와 로고를 유튜브가 보여 주는 그대로 불러옵니다(내려받아 올리지 않음, 영상 표지와 같은 방식).
+   주소는 2026-12-08 채널 첫 화면에서 확인한 것. 채널이 배너를 바꾸면 그림이 안 뜰 수 있는데, 그러면 그 그림만 저절로 빠져요 */
+const CH_HEAD = {
+  "yt-gwasin": { name: "과신Tube", ban: "https://yt3.googleusercontent.com/zPG5svD8UPf-F3-UCHRU9NnAQOuqfX-TaXWfnz2sE8LepS0InxldxPnBCgKZymi0-h5-6I12yg=w1707-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj", ava: "https://yt3.googleusercontent.com/qGrfWCaesIiOg3KdEwO8egcOmxqesjcVT-x88VGJCCSpr3NEP-UtoyzB1WjLhBz-GBay2tMI=s160-c-k-c0x00ffffff-no-rj" },
+  "yt-kim": { name: "잘잘법 : 잘 믿고 잘 사는 법", ban: "https://yt3.googleusercontent.com/EF1-MGyjUwwzCBVFfjtsA7r-MPyFulNK3DwA1DuyBJHh85anvGDu_uoX8P3jaLIRi5NXlV2C8R0=w1707-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj", ava: "https://yt3.googleusercontent.com/ytc/AIdro_nihur7vq8nyK3mJ4Kr-LmLjXi6Yqn5DiCIxm6zcK8JVw=s160-c-k-c0x00ffffff-no-rj" }
+};
+const chHead = id => { const h = CH_HEAD[id]; return `<a class="chead" href="${esc(RES[id].url)}" target="_blank" rel="noopener"><img class="cban" src="${esc(h.ban)}" alt="${esc(h.name)} 채널 첫 화면 배너" loading="lazy" decoding="async"><span class="cme"><img class="cava" src="${esc(h.ava)}" alt="" loading="lazy" decoding="async"><span><b>${esc(h.name)}</b><small>${esc(chanOf(id))} · 유튜브 채널</small></span></span><span class="ccap">채널 배너와 로고는 유튜브에서 그대로 불러와요.</span></a>`; };
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12.3-7.4a1 1 0 0 0 0-1.72L8.5 3.74A1 1 0 0 0 7 4.6z"/></svg>';
 const embed = yt => `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&playsinline=1" title="유튜브 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
 const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>';
@@ -829,6 +851,7 @@ document.addEventListener("load", e => { const t = e.target; if (t.tagName === "
 document.addEventListener("error", e => {
   const t = e.target; if (t.tagName !== "IMG") return;
   const a = t.closest(".art"); if (a) { a.classList.add("empty"); return; }
+  if (t.closest(".chead")) { t.remove(); return; }
   if (!t.dataset.yt) return;
   if (!t.dataset.tried) { t.dataset.tried = "1"; t.src = `https://i.ytimg.com/vi/${t.dataset.yt}/hqdefault.jpg`; } else t.remove();
 }, true);
@@ -913,12 +936,14 @@ const SIGN = {
   "web-tgck": { sub: "교리를 내 말로 정리할 때", first: "궁금한 주제를 낱말로 찾기", tags: ["개혁주의 성향"] },
   "media-hd": { sub: "요즘 이단의 움직임", first: "교역자가 동향을 확인할 때", tags: ["교역자용"] }
 };
+/* 영어 자료(항공 우편): 소개는 말하듯이, '추신'은 그곳에서 꼭 건질 것 한 줄(형광펜). 추신은 직접 확인한 내용만 써요
+   (베리타스: 2017년 뉴욕대 'The Closing of the Modern Mind' — 베리타스 팟캐스트 소개로 확인, 2026-12-08) */
 const AIR = {
-  "bp-canaan": { d: "가나안 정복 본문을 정면으로 다룬 교사용 글", pm: "영어 글 · 교사용" },
-  "fuller-doubt": { d: "의심하는 청소년과 대화하는 법", pm: "영어 글 · 교사용" },
-  "web-veritas": { d: "믿음이 다른 사람들이 큰 질문을 함께 나누는 대학 대화 모임", pm: "영상 · 팟캐스트" },
-  "web-bodyssey": { d: "성서학자들이 여러 해석을 나란히 소개해요", pm: "영어 사이트" },
-  "web-thetorah": { d: "유대교 학자들의 학문적 성서 연구", pm: "길고 학문적인 글" }
+  "bp-canaan": { d: "하나님이 전쟁을 명령하셨다는 본문, 피하지 않고 정면으로 다뤄요", ps: "영상관의 「여호수아 개요」 그림 영상과 같이 보면 더 잘 보여요.", pm: "영어 글 · 교사용" },
+  "fuller-doubt": { d: "의심하는 청소년과 어떻게 이야기하면 좋을지 알려 줘요", ps: "신앙에 해로운 건 의심이 아니라 침묵이래요. 이 연구가 글의 바탕이에요.", pm: "영어 글 · 교사용" },
+  "web-veritas": { d: "믿음이 다른 사람들이 대학에 모여 큰 질문을 함께 나눠요", ps: "팀 켈러 목사와 무신론자 심리학자 조너선 하이트가 2017년 뉴욕대에서 나눈 대화도 여기 있어요.", pm: "영상 · 팟캐스트" },
+  "web-bodyssey": { d: "성서학자들이 여러 해석을 나란히 소개해요", ps: "어느 교단에도 기대지 않고, 한 가지 읽기만 권하지도 않아요.", pm: "영어 사이트" },
+  "web-thetorah": { d: "유대교 학자들이 학문과 신앙을 함께 놓고 성경을 읽어요", ps: "‘모세오경은 누가 썼을까’ 같은 어려운 질문도 피하지 않아요.", pm: "길고 학문적인 글" }
 };
 const firstSent = s => (String(s || "").match(/^.*?[.?!](?=\s|$)/) || [String(s || "")])[0];
 const scrapMini = id => { const x = SCRAP[id]; return `<span class="m-scrap"><span class="m-mast"><b>${esc(x.paper)}</b><span>${esc(x.date.split(" · ")[0])}</span></span><span class="m-h">${esc(RES[id].title)}</span><span class="m-l"><mark>${esc(x.line)}</mark></span></span>`; };
@@ -940,7 +965,7 @@ const envItem = id => { const x = LETTER[id], r = RES[id]; return `<button class
   <span class="w-lately"><b>이런 편지가 와요</b>${esc(x.lately)}</span></span>${qLine(id)}<span class="bti">${esc(r.title)} · ${esc(host(r.url))}</span></button>`; };
 const signItem = id => { const x = SIGN[id]; return `<button class="oitem wi" type="button" data-res="${id}"><span class="w-sgw"><span class="w-rail" aria-hidden="true"></span><span class="w-sign"><b>${esc(x.name || RES[id].title)}</b><span>${esc(x.sub)}</span></span></span>
   <span class="w-first"><b>처음엔</b>${esc(x.first)}</span><span class="w-tags">${x.tags.map(t => `<span>${esc(t)}</span>`).join("")}</span></button>`; };
-const airItem = id => `<button class="oitem wi" type="button" data-res="${id}"><span class="w-air"><span class="w-who">${esc(byFirst(id))}</span><b>${esc(RES[id].title)}</b><span class="w-d">${esc(AIR[id].d)}</span><span class="w-pm">${esc(AIR[id].pm)}</span></span></button>`;
+const airItem = (id, i = 0) => { const x = AIR[id]; return `<button class="oitem wi" type="button" data-res="${id}"><span class="w-air"><span class="w-par" aria-hidden="true">항공 우편</span><span class="w-who">${esc(byFirst(id))}</span><b>${esc(RES[id].title)}</b><span class="w-d">${esc(x.d)}</span>${x.ps ? `<span class="w-ps"><b>추신</b><mark style="--d:${(.35 + (i % 6) * .3).toFixed(2)}s">${esc(x.ps)}</mark></span>` : ""}<span class="w-pm">${esc(x.pm)}</span></span></button>`; };
 function thumbHTML(id) {
   const r = RES[id], yt = ytOf(id), v = VID[id], k = kindOf(r.kind);
   if (yt) return `<span class="thumb">${thumbImg(id)}<span class="play">${PLAY}</span>${v ? `<span class="len">${len(v[0])}</span>` : ""}</span>`;
@@ -962,7 +987,7 @@ const H = ["88%", "84%", "92%", "86%", "90%"];
 const qLine = id => `<span class="bq">${esc(Q(id))}</span>`;
 const shelfItem = (id, i) => `<button class="bitem" type="button" data-res="${id}"><span class="stand">${cover(id, H[i % H.length])}</span>${coverCredit(id, "bcr")}${qLine(id)}<span class="bti">${esc(RES[id].title)} · ${esc(byFirst(id))}</span></button>`;
 const reelItem = id => { const v = VID[id]; return `<button class="oitem" type="button" data-res="${id}">${frameObj(id)}${qLine(id)}<span class="bti">${esc(RES[id].title)} · ${v ? lenKo(v[0]) : chanOf(id) ? "유튜브 채널" : "유튜브 검색"}</span></button>`; };
-const webItem = (id, i) => SCRAP[id] ? scrapItem(id, i) : LETTER[id] ? envItem(id) : SIGN[id] ? signItem(id) : AIR[id] ? airItem(id) : `<button class="oitem" type="button" data-res="${id}">${winObj(id)}${qLine(id)}<span class="bti">${esc(byFirst(id))}</span></button>`;
+const webItem = (id, i) => SCRAP[id] ? scrapItem(id, i) : LETTER[id] ? envItem(id) : SIGN[id] ? signItem(id) : AIR[id] ? airItem(id, i) : `<button class="oitem" type="button" data-res="${id}">${winObj(id)}${qLine(id)}<span class="bti">${esc(byFirst(id))}</span></button>`;
 const hotItem = id => `<article class="citem">${hotObj(id)}<span class="hot-act"><a href="tel:${HOT[id][0]}">${HOT[id][0]} 전화 걸기</a><button type="button" data-res="${id}">자세히</button></span>${qLine(id)}</article>`;
 const bizItem = id => `<button class="oitem" type="button" data-res="${id}">${bizObj(id)}${qLine(id)}</button>`;
 const deskItem = id => `<button class="oitem" type="button" data-res="${id}"><span class="stand2">${appObj(id)}</span>${qLine(id)}<span class="bti">${esc(RES[id].title)} · ${esc(byFirst(id))}</span></button>`;
@@ -1362,6 +1387,7 @@ function openRes(id, fromSit) {
     <p class="kick">${NO(id)} · ${esc(r.kind)}</p><p class="rq">${esc(Q(id))}</p><h3 id="shT">${esc(r.title)}</h3><p class="who">${esc(r.by)}</p>
     ${rc ? `<figure class="rcover"><img src="${rc.src}" alt="${esc(rc.alt || `『${r.title}』 표지`)}" width="400" height="${rc.h || 592}" loading="lazy" decoding="async"><figcaption>${rc.note ? `${esc(rc.note)}<br>` : ""}${creditOf(id)}</figcaption></figure>` : ""}
     ${yt ? `<div class="dplayer"><button class="facade" type="button" data-dplay="${id}" aria-label="${esc(r.title)} 재생">${thumbImg(id)}<span class="play">${PLAY}</span></button></div>` : ""}
+    ${CH_HEAD[id] ? chHead(id) : ""}
     <div class="shs"><h4>이런 자료예요</h4><p style="margin:0">${esc(T(id))}</p></div>
     ${(() => { const x = seriesOf(id); if (!x || !ytOf(id)) return ""; const others = x.ids.filter(o => o !== id); return others.length ? `<div class="shs"><h4>${esc(x.maker)} · ${esc(x.name)} · ${x.ids.length}편 중 ${x.ids.indexOf(id) + 1}번째</h4><div class="rows">${others.map(row).join("")}</div></div>` : ""; })()}
     ${(() => { const f = familyOf(id); if (!f) return ""; const bp = f.name === "바이블프로젝트";
