@@ -6,7 +6,9 @@
  * 주소 끝의 #3 은 3장. 휴대폰에서는 옆으로 밀어 넘기고, PC에서는 ← → 키로도 넘깁니다.
  *
  * PC판: 같은 장의 가로 판이 <template id="jg-p1"> … 와 JG.pcSlides[n] 으로 함께 들어 있으면,
- * 넓은 가로 화면(PC·교회 TV)에서는 1280×720 판을, 휴대폰·세로 화면에서는 390×844 판을 보여 줘요.
+ * 폭이 넉넉한 화면(1000px 이상: PC·교회 TV·큰 태블릿)에서는 창 모양과 상관없이 1280×720 판을,
+ * 그보다 좁은 화면(휴대폰·세워 든 태블릿)에서는 390×844 판을 보여 줘요.
+ * (2026-12-08 고침: 예전에는 가로가 세로보다 1.15배 넘게 길 때만 PC판이라, 정사각형에 가까운 창에서도 휴대폰판이 작게 떴어요.)
  * PC판은 1.5배(1920×1080)보다 크게 키우지 않아요. 그림이 원래 크기보다 커지지 않게 하려는 거예요.
  */
 (function () {
@@ -14,6 +16,7 @@
 
   var SIZE = { phone: { w: 390, h: 844, tpl: 'jg-s', slides: 'slides' }, pc: { w: 1280, h: 720, tpl: 'jg-p', slides: 'pcSlides' } };
   var PC_MAX = 1.5;
+  var TALL_MAX = 1.6;   // 세워 든 태블릿처럼 큰 세로 화면에서 휴대폰판을 키우는 한도
   var HOLE = /\{\{(\w+)\}\}/g;
   var WHOLE = /^\{\{(\w+)\}\}$/;
 
@@ -107,12 +110,11 @@
     var cur = null;
     var mode = pickMode();
 
-    /* 넓은 가로 화면이면 PC판 */
+    /* 폭이 넉넉한 화면(1000px 이상)이면 창 모양과 상관없이 PC판 */
     function pickMode() {
       if (!hasPC) return 'phone';
       var vw = document.documentElement.clientWidth || window.innerWidth;
-      var vh = window.innerHeight || 1;
-      return vw >= 1000 && vw / vh >= 1.15 ? 'pc' : 'phone';
+      return vw >= 1000 ? 'pc' : 'phone';
     }
     function applyMode() {
       var z = SIZE[mode];
@@ -218,8 +220,9 @@
     }, { passive: true });
 
     /* 화면에 맞추기
-       휴대폰판(390×844): 줄여서 맞추되, 너무 작아지면 위아래로 밀어 보게 하고, 키우지는 않아요.
-       PC판(1280×720): 화면에 꽉 차게 맞추되 1.5배까지만 키워요. */
+       휴대폰판(390×844): 줄여서 맞추되, 너무 작아지면 위아래로 밀어 보게 해요.
+         휴대폰(폭 600px 미만)에서는 키우지 않고, 세워 든 태블릿처럼 큰 화면에서는 높이에 맞게 1.6배까지 키워요.
+       PC판(1280×720): 화면에 꽉 차게 맞추되 1.5배까지만 키워요. 위아래나 양옆에 남는 곳은 어둡게 둬요. */
     function fit() {
       var next = pickMode();
       if (next !== mode) {
@@ -233,7 +236,7 @@
       var wf = vw / z.w, hf = vh / z.h;
       var s = Math.min(wf, hf);
       if (mode === 'pc') s = Math.min(s, PC_MAX);
-      else { s = Math.max(s, Math.min(wf, 1) * 0.84); s = Math.min(s, 1); }
+      else { s = Math.max(s, Math.min(wf, 1) * 0.84); s = Math.min(s, vw >= 600 ? TALL_MAX : 1); }
       box.style.width = Math.floor(z.w * s) + 'px';
       box.style.height = Math.floor(z.h * s) + 'px';
       stage.style.transform = 'scale(' + s + ')';
