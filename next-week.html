@@ -152,7 +152,10 @@ mark { background: var(--mark); color: inherit; border-radius: 0.2rem; padding: 
 .protect.soft { border-width: 1px; }
 .protect .pk { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.2rem; }
 .protect .pk li { display: flex; flex-wrap: wrap; column-gap: 0.6rem; margin: 0; }
-.protect .pk li span { color: var(--muted); }
+.protect .pk li .pk-k { color: var(--muted); }
+.protect .pk .pk-n { display: inline-block; }
+.protect .pk .pk-no { white-space: nowrap; }
+@media (max-width: 640px) { .protect .pk { gap: 0.45rem; } }
 .protect details.pk-more { border: 0; border-radius: 0; background: none; padding: 0; }
 .protect details.pk-more > summary { min-height: 0; padding: 0.15rem 0; font-size: 0.9rem; color: var(--low); }
 .protect details.pk-more p { margin: 0.4rem 0 0; font-size: 0.95rem; line-height: 1.65; }
@@ -324,7 +327,7 @@ details.cs-det[open] > summary.cs-row::after { transform: rotate(90deg); }
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="site-config.js?v=20261203.3"></script>
-<script src="qp-content.js?v=20261208.3"></script>
+<script src="qp-content.js?v=20261208.4"></script>
 <script src="qp-landing.js?v=20261207.2"></script>
 <script>
 (() => {
@@ -345,7 +348,7 @@ const RISK_COPY = [
   { k: "cult", words: ["신천지", "JMS", "구원파", "비밀로", "말하지 말", "숨기라", "어머니 하나님", "하나님 어머니", "복음방", "재림주", "구원받은 날짜"], hush: ["비밀로", "말하지 말", "숨기라"], short: "한국기독교이단상담소협회 · 교단 이단대책위원회", text: "이단·사이비가 의심되면 교사 혼자 해결하려 하지 말고 부모님과 함께, 한국기독교이단상담소협회의 지역 상담소나 소속 교단 이단대책위원회의 도움을 받으세요. 아이를 비난하지 마세요." },
   { k: "mental", words: ["누가 나를 감시", "누가 저를 감시", "도청당", "도청하고 있", "미행당", "누가 미행", "전파 신호", "환청이 들려", "환청이 계속", "뇌에 칩", "나만 들리", "저만 들리", "나한테만 들리", "저한테만 들리", "다른 사람은 못 듣는", "다른 사람들은 못 듣는", "남들은 못 듣는"], short: "정신건강위기상담전화 1577-0199", text: "들리지 않는 소리가 들린다거나 누가 감시한다는 생각처럼 현실과 다른 경험이 보이면, 신앙 문제나 영적인 문제로만 보지 말고 보호자와 함께 정신건강의학과 진료로 이어 주세요. 정신건강위기상담전화 1577-0199(24시간)에서 상담받을 수 있고, 자살 생각이 보이면 109, 지금 위험해 보이면 119나 112에 바로 연락하세요." },
   { k: "gamble", words: ["도박 사이트", "도박사이트", "도박해", "도박 해", "도박했", "도박 했", "도박하고", "도박 하고", "도박 빚", "도박빚", "도박에 빠", "도박 중독", "도박중독", "도박으로 돈", "토토사이트", "토토 사이트", "사설토토", "사설 토토", "불법토토", "불법 토토", "스포츠토토", "스포츠 토토", "토토해", "토토 해", "토토했", "토토 했", "토토로 돈", "베팅", "바카라", "파워볼", "홀덤", "꽁머니", "슬롯머신", "돈을 땄", "돈 땄", "돈을 걸고", "돈 걸고"], short: "한국도박문제예방치유원 1336", text: "도박이 의심되면 꾸짖기 전에 먼저 들어 주세요. 아이와 가족은 한국도박문제예방치유원 1336(국번 없이, 무료)에서 상담받을 수 있어요. 돈 때문에 협박을 받고 있으면 112에 신고하세요." },
-  { k: "adult", words: [], short: "담당 교역자와 먼저 의논", text: "성인이 미성년자와 사귀거나 단둘이 몰래 만나자고 한다는 말은 교사 혼자 판단하지 말고 담당 교역자와 먼저 의논하세요. 상대에게 먼저 따지거나 소문내지 마세요. 성적인 말이나 사진을 요구하거나 몸을 만졌다면 112에 신고할 수 있어요." }
+  { k: "adult", words: [], short: "담당 교역자와 먼저 의논하세요", text: "성인이 미성년자와 사귀거나 단둘이 몰래 만나자고 한다는 말은 교사 혼자 판단하지 말고 담당 교역자와 먼저 의논하세요. 상대에게 먼저 따지거나 소문내지 마세요. 성적인 말이나 사진을 요구하거나 몸을 만졌다면 112에 신고할 수 있어요." }
 ];
 const RISKS = (typeof RISK !== "undefined" && Array.isArray(RISK)) ? RISK : RISK_COPY;
 const SCENES = (typeof SCEN !== "undefined" && Array.isArray(SCEN)) ? SCEN : [];
@@ -778,7 +781,7 @@ function protectBox(list) {
   if (!list.length) return "";
   const urgent = list.some(r => URGENT.includes(r.k));
   return `<div class="protect" role="alert"><b>${urgent ? "이 일은 다음 주로 미루지 마세요" : "혼자 해결하려 하지 마세요"}</b>
-    <ul class="pk">${list.map(r => `<li><span>${esc(RISK_NAME[r.k] || "보호가 먼저예요")}</span>${esc(r.short || "")}</li>`).join("")}</ul>
+    <ul class="pk">${list.map(r => `<li><span class="pk-k">${esc(RISK_NAME[r.k] || "보호가 먼저예요")}</span><span class="pk-c">${String(r.short || "").split(" · ").map(x => `<span class="pk-n">${esc(x).replace(/\d[\d-]*\d/g, n => `<span class="pk-no">${n}</span>`)}</span>`).join(" · ")}</span></li>`).join("")}</ul>
     <details class="pk-more"><summary>자세히</summary>${list.map(r => `<p>${esc(r.text)}</p>`).join("")}</details></div>`;
 }
 function riskHtml(text) { return protectBox(risksIn(text)); }
