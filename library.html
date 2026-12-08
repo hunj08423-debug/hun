@@ -3,8 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>/* 영어판(?lang=en): 이 페이지의 영어판을 만들기 전까지는 본 화면 안의 영어 자료 길잡이(상황별로 찾기)로 보내요 (2026-12-09). 영어판을 만들면 이 줄을 지워요 */
-if (/(?:^|[?&])lang=en(?:&|$)/.test(location.search.slice(1))) location.replace("./?view=library&tab=sit&lang=en");</script>
 <title>자료 길잡이 · 그림과 질문 노트</title>
 <meta name="description" content="교사와 부모가 질문 앞에서 꺼내 볼 자료. 상황별로 골라 두고, 출처를 하나하나 확인했어요.">
 <meta property="og:type" content="website">
@@ -633,7 +631,7 @@ dialog#sheet::backdrop { background: rgba(27, 26, 23, .5); }
     <a class="brand" href="index.html">그림과 질문 노트</a>
     <nav aria-label="이 페이지 안에서"><a href="#sit">상황별로 찾기</a><a href="#pick">이번 주 추천</a><a href="#check">확인 기준</a><a href="#all">모든 자료</a></nav>
     <span class="here">자료 길잡이</span>
-    <a class="lang" href="./?view=library&amp;tab=sit&amp;lang=en" lang="en" hreflang="en">English</a>
+    <a class="lang" id="langBtn" href="?lang=en" lang="en" hreflang="en">English</a>
   </div>
 </header>
 
@@ -730,8 +728,15 @@ dialog#sheet::backdrop { background: rgba(27, 26, 23, .5); }
 
 <noscript><p style="padding:24px;text-align:center">자료 목록을 보려면 자바스크립트를 켜 주세요.</p></noscript>
 <script src="qp-content.js?v=20261207.1"></script>
+<!-- 영어판(?lang=en): qp-en.js가 영어 내용과 번역 엔진(qp-content-en.js)을 부르고, 이 페이지 사전(library-en.js)을 더 불러와요. 한국어 화면에는 아무 영향이 없어요 -->
+<script src="qp-en.js?v=20261209.2"></script>
+<script>if (window.QP_LANG === "en") document.write('<script src="library-en.js?v=20261209.1"><\/script>');</script>
 <script>
 {
+/* 영어판(?lang=en): 화면 글은 library-en.js와 qp-content-en.js가 영어로 바꿔요. 찾기 · 복사처럼 화면 밖에서 쓰는 글만 TR로 바꾸고,
+   한국어 화면에서는 LB_EN이 없고 TR은 받은 글을 그대로 돌려줘요 (2026-12-09) */
+const LB_EN = window.QP_LANG === "en" && window.QP_LIB_EN ? window.QP_LIB_EN : null;
+const TR = s => (LB_EN && typeof window.QP_T === "function") ? window.QP_T(s) : s;
 /* ── 자료마다 '먼저 던지는 질문(q)'과 '편하게 소개하는 말(t)' ──
    질문은 누구나 한 번쯤 품어 볼 고민에서 시작하고, 소개는 말하듯 짧게 씁니다. */
 const HOOK = {
@@ -1128,14 +1133,14 @@ function renderGrid() {
     const r = RES[id], m = M(id);
     if (F.kind !== "all" && kindOf(r.kind) !== F.kind) return false;
     if (F.tag && !(r.tags || []).includes(F.tag)) return false;
-    return !q || [r.title, r.by, r.note, r.kind, m.v, m.f, Q(id), T(id), ...(r.tags || [])].join(" ").toLowerCase().includes(q);
+    return !q || [r.title, r.by, r.note, r.kind, m.v, m.f, Q(id), T(id), ...(r.tags || [])].map(TR).join(" ").toLowerCase().includes(q);
   });
   const view = VIEW[F.kind] || "", g = $("grid");
   const lim = matchMedia("(min-width: 1040px)").matches ? 9 : 6;
   const cut = !view && !F.all && !q && F.kind === "all" && !F.tag && ids.length > lim;
   $("count").textContent = view && ids.length ? SAY[F.kind](ids) : `${LIST.length}개 중 ${ids.length}개${cut ? ` · 먼저 ${lim}개만 보여 드려요` : ""}`;
   g.className = view === "shelf" || view === "webs" ? "groups" : (view || "grid");
-  const nr = q ? NR_IDS.filter(id => (NR_KEYS[id] || [RES[id].title.toLowerCase()]).some(k => q.includes(k))) : [];
+  const nr = q ? NR_IDS.filter(id => (NR_KEYS[id] || [RES[id].title.toLowerCase()]).concat(LB_EN ? LB_EN.nrKeys(id) : []).some(k => q.includes(k))) : [];
   $("nrBox").innerHTML = nr.length ? nrHTML(nr) : "";
   if (!ids.length) g.innerHTML = nr.length ? `<p class="empty-msg">맞는 추천 자료는 없어요. 아래에서 판정 까닭을 볼 수 있어요.</p>` : `<p class="empty-msg">맞는 자료가 없어요. 다른 말로 찾아볼까요?</p>`;
   else if (view === "series") {
@@ -1232,7 +1237,7 @@ function openSit(id) {
   if (box) show(0);
   $("shCopy").onclick = () => {
     const ok = () => { $("shMsg").textContent = "복사했어요. 단톡방에 붙여 넣어 보내 주세요."; };
-    try { navigator.clipboard.writeText(sitText(s)).then(ok, () => { $("shMsg").textContent = "자동 복사가 안 됐어요. 잠깐 뒤에 다시 눌러 주세요."; }); }
+    try { navigator.clipboard.writeText(TR(sitText(s))).then(ok, () => { $("shMsg").textContent = "자동 복사가 안 됐어요. 잠깐 뒤에 다시 눌러 주세요."; }); }
     catch (e) { $("shMsg").textContent = "이 브라우저에서는 자동 복사가 안 돼요."; }
   };
 }
@@ -1478,7 +1483,7 @@ function openRes(id, fromSit) {
   const form = v ? `${r.kind} · ${lenKo(v[0])}` : ((g && g.form) || r.kind);
   const back = fromSit && lastSit ? SITS.find(x => x.id === lastSit) : null;
   const isBook = kindOf(r.kind) === "book";
-  const find = !r.url && isBook ? `https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=Book&SearchWord=${encodeURIComponent(r.title.replace(/\s*\(.*?\)\s*/g, " ").trim())}` : "";
+  const find = !r.url && isBook ? `https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=Book&SearchWord=${encodeURIComponent(((LB_EN && LB_EN.koTitle(id)) || r.title).replace(/\s*\(.*?\)\s*/g, " ").trim())}` : "";
   const rc = REAL_COVER[id], vd = vOf(id);
   const vbtn = vd ? `<button class="btn line" type="button" data-verdict aria-expanded="false" aria-controls="vd">${vd.cls === "fail" ? "까닭 보기 · 판정표" : "믿을 만한 자료인가요?"}</button>` : "";
   const aladin = rc ? (rc.item ? [`https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=${rc.item}`, "알라딘 책 정보 ↗"] : [`https://www.aladin.co.kr/shop/common/wseriesitem.aspx?SRID=${rc.series}`, "알라딘에서 시리즈 보기 ↗"]) : null;
