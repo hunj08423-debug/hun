@@ -800,7 +800,7 @@ function reviewerDetails() {
           <li>장면을 고를 때 받은 질문의 낱말로 찾거나, 초등부·중고등부·청년·어른으로 골라 볼 수 있습니다.</li>
           <li>우울, 성 정체성처럼 특히 신중해야 할 장면에는 '검토가 특히 필요한 장면'이라고 표시해 두었습니다. 전문가 검토 전에는 연습용으로만 써 주세요.</li>
           <li>자료 길잡이에서 상황 8가지로 찾고, 이름이나 대상(초등부터 교역자까지)으로 걸러 볼 수 있습니다. 아이가 상처나 위험한 일을 털어놓을 때 어떻게 들어 주고 어디에 알릴지도 안내합니다.</li>
-          <li>자료는 ${Object.keys(RES).length}개입니다. 모두 2026년 11월에 실제로 있는지 확인했고, 매달 링크를 다시 점검합니다.</li>
+          <li>자료는 ${Object.keys(RES).filter(id => !(META[id] || {}).fail).length}개입니다. 모두 2026년 11월에 실제로 있는지 확인했고, 매달 링크를 다시 점검합니다.</li>
         </ul>
         <button class="btn ghost" type="button" data-go="feedback">의견 정리하기</button>
       </div>
@@ -845,7 +845,7 @@ function homeMoreHtml() {
       <div class="hm-more-t">
         <p class="hm-more-k">자료 길잡이</p>
         <h2 class="hm-h2" id="hmMoreT">더 많은 이야기가 궁금하다면?</h2>
-        <p>믿지 않는 가족과 이야기할 때, 공과를 준비할 때, 아이 신앙이 흔들릴 때. 책·영상·강의·상담 기관까지 자료 ${Object.keys(RES).length}개를 상황별로 골라 두었어요.</p>
+        <p>믿지 않는 가족과 이야기할 때, 공과를 준비할 때, 아이 신앙이 흔들릴 때. 책·영상·강의·상담 기관까지 자료 ${Object.keys(RES).filter(id => !(META[id] || {}).fail).length}개를 상황별로 골라 두었어요.</p>
         <ul class="hm-sits">${sits.map(x => `<li><a class="hm-sit" href="library.html?sit=${encodeURIComponent(x.id)}">${esc(x.name)}<b aria-hidden="true">›</b></a></li>`).join("")}</ul>
         <div class="hm-more-act"><a class="btn" href="library.html">자료 길잡이 열기</a><a href="library.html#sit">상황 ${SITS.length}가지 모두 보기</a></div>
       </div>
@@ -1739,8 +1739,8 @@ const GRADE_OPTS = ["초등학교 저학년", "초등학교 고학년", "중학�
 const WHO_OPTS = ["아이", "친구 (또래)", "부모님", "다른 교사나 어른"];
 const LANG_OPTS = ["잘 모름", "과학·이성의 언어", "말씀·교리의 언어", "성령·체험의 언어", "삶·정의의 언어"];
 function prepPrompt(inp) {
-  /* 준비 카드에는 영어 자료를 추천하지 않습니다(영어 자료는 자료 길잡이에서 사용 안내와 함께 봅니다) */
-  const list = Object.entries(RES).filter(([id]) => !isEnglishRes(id)).map(([id, r]) => `${id} | ${r.title} | ${r.tags.join(", ")} | 관점: ${(META[id] || {}).v || "-"} | 대상: ${(META[id] || {}).f || "-"}`).join("\n");
+  /* 준비 카드에는 영어 자료를 추천하지 않습니다(영어 자료는 자료 길잡이에서 사용 안내와 함께 봅니다). 판정에서 추천하지 않음으로 정한 자료(META의 fail)도 넣지 않습니다 */
+  const list = Object.entries(RES).filter(([id]) => !isEnglishRes(id) && !(META[id] || {}).fail).map(([id, r]) => `${id} | ${r.title} | ${r.tags.join(", ")} | 관점: ${(META[id] || {}).v || "-"} | 대상: ${(META[id] || {}).f || "-"}`).join("\n");
   return `너는 교회학교 교사를 돕는 '대화 준비 도우미'다. 교사가 아이에게서 받은 질문과 아는 배경을 적었다. 교사가 아이와 공감하며 대화를 이어 가도록 한 장짜리 준비 카드를 만든다.
 
 [절대 원칙]
@@ -2230,7 +2230,7 @@ function applyLibQ() {
 }
 function libTopic() {
   const tag = S.libTag, age = S.libAge || "";
-  const ids = Object.keys(RES).filter(id => (!tag || RES[id].tags.includes(tag)) && (!age || agesOf(id).has(age)));
+  const ids = Object.keys(RES).filter(id => !(META[id] || {}).fail && (!tag || RES[id].tags.includes(tag)) && (!age || agesOf(id).has(age)));
   return `
     <div class="field"><label for="libQ">이름이나 내용으로 찾기</label><input type="text" id="libQ" value="${esc(S.libQ || "")}" placeholder="예: 기적, 1388, 루이스" autocomplete="off"></div>
     <div class="stack-sm"><p class="label">주제</p><div class="chips" role="group" aria-label="주제 고르기">
