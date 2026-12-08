@@ -369,15 +369,12 @@ h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 700; letter-spac
 .caud { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); color: var(--ink2); font-size: 13px; }
 .caud b { margin-right: 6px; color: var(--muted); font-weight: 600; }
 .more { margin-top: 30px; text-align: center; }
-.posbox { margin-top: 34px; padding: 18px 16px 16px; border: 1px solid rgba(27, 26, 23, .2); background: var(--sheet); }
-.posbox h3 { margin: 0; font-size: 18px; }
-.pos-sub { margin: 4px 0 14px; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
-.pos-list { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
-.pos-it { display: flex; flex-direction: column; gap: 3px; padding: 12px 12px 11px; border: 1px solid rgba(27, 26, 23, .2); background: var(--paper); color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.pos-l { color: var(--teal); font-size: 12.5px; font-weight: 700; }
-.pos-t { font-size: 15.5px; font-weight: 700; line-height: 1.4; }
-.pos-b { color: var(--muted); font-size: 13px; }
-.pos-n { margin-top: 4px; color: var(--ink2); font-size: 12.5px; }
+.nrbox { margin-top: 28px; padding: 12px 14px 8px; border: 1px solid rgba(27, 26, 23, .16); background: #F3F0E8; }
+.nrbox h3 { margin: 0 0 2px; color: var(--ink2); font-size: 13.5px; font-weight: 700; }
+.nr-it { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; width: 100%; padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.nr-t { font-size: 15px; font-weight: 700; }
+.nr-n { color: var(--ink2); font-size: 13.5px; }
+.nr-go { color: var(--teal); font-size: 13.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .mine-link { margin: 40px 0 0; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 .mine-link a { color: var(--ink); font-weight: 600; }
 .empty-msg { padding: 40px 0; color: var(--muted); text-align: center; }
@@ -699,7 +696,7 @@ dialog#sheet::backdrop { background: rgba(27, 26, 23, .5); }
     <p class="count" id="count" aria-live="polite"></p>
     <div class="grid" id="grid"></div>
     <div class="more" id="moreBox"></div>
-    <div id="posBox"></div>
+    <div id="nrBox"></div>
     <p class="mine-link">우리 교회에서 쓸 자료 목록을 따로 만들거나, 잘못된 정보·더 좋은 자료를 알려 주시려면 <a href="index.html?view=library&amp;tab=mine">우리 교회 목록·의견 보내기</a></p>
   </div>
 </section>
@@ -809,15 +806,12 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const $ = id => document.getElementById(id);
 const IDS = Object.keys(RES);
 const NO = id => "No." + String(IDS.indexOf(id) + 1).padStart(2, "0");
-/* 창조와 과학, 여러 입장 — 같은 질문을 다르게 보는 자료를 같은 기준으로 나란히(지훈님 2026-12-08). POS_ONLY는 추천 목록에 넣지 않고 이 칸에서만 소개해요. */
-const POSITIONS = { tag: "창조와 과학", title: "창조와 과학, 여러 입장", sub: "같은 질문을 서로 다르게 보는 자료를 같은 기준으로 나란히 놓았어요. 어느 입장이 정답이라는 뜻은 아니에요.", items: [
-  ["org-kacr", "창조과학 (젊은 지구 창조론)"],
-  ["book-woo", "진화 창조론 · 그리스도인 천문학자의 책"],
-  ["yt-gwasin", "과학과 신앙을 함께 고민하는 그리스도인 과학자·신학자 모임"],
-  ["web-pressian-dialog", "신학자·과학철학자·종교학자의 공개 대화"]
-] };
-const POS_ONLY = ["org-kacr"];
-const LIST = IDS.filter(id => !POS_ONLY.includes(id));
+/* 추천하지 않는 자료 — 판정에서 필수 칸이 ✗인 자료(qp-content.js META의 fail)는 추천 목록·주제·첫 화면에 넣지 않아요.
+   이름으로 찾을 때만 목록 맨 아래에 한 줄로 판정 까닭을 보여 줘요. 다른 입장과 나란히 놓지 않아요(지훈님 2026-12-08). */
+const NR_KEYS = { "org-kacr": ["창조과학", "창조 과학", "creation.kr"] };
+const NR_NOTE = { "org-kacr": "과학 설명이 확인된 연구와 달라요" };
+const NR_IDS = IDS.filter(id => META[id] && META[id].fail);
+const LIST = IDS.filter(id => !NR_IDS.includes(id));
 const Q = id => (HOOK[id] && HOOK[id].q) || RES[id].title;
 const T = id => (HOOK[id] && HOOK[id].t) || RES[id].note;
 const ytOf = id => ((RES[id] && RES[id].url) || "").match(/[?&]v=([\w-]{11})/)?.[1] || "";
@@ -949,7 +943,7 @@ const searchMock = id => { const ch = chanOf(id), h = CH_HEAD[id];
 const frameObj = id => { const v = VID[id], yt = ytOf(id); return `<span class="strip"><span class="frame">${yt ? `${thumbImg(id)}<span class="play">${PLAY}</span>${v ? `<span class="len">${len(v[0])}</span>` : ""}` : searchMock(id)}</span></span>`; };
 const winObj = id => { const r = RES[id]; return `<span class="win"><span class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-url">${esc(host(r.url) || "주소 없음")}</span>${isEn(r) ? `<span class="win-en">영어</span>` : ""}</span><span class="win-page"><span class="win-kind">${esc(r.kind)}</span><span class="win-title">${esc(r.title)}</span><span class="win-lines"><i></i><i></i><i></i></span></span></span>`; };
 const hotObj = id => { const [n, l, sub] = HOT[id]; return `<span class="hot-card"><span class="hn">${n}</span><span class="hl">${esc(l)}</span><span class="hs">${esc(sub)}</span></span>`; };
-const bizObj = id => { const r = RES[id]; return `<span class="biz">${M(id).fail ? `<span class="zfail">과학 설명은 주류 연구와 달라요</span>` : ""}<span class="zk">${esc(r.kind)}</span><span class="zn">${esc(r.title)}</span><span class="zs">${esc(r.by)}</span>${r.url ? `<span class="zw">${esc(host(r.url))}</span>` : ""}</span>`; };
+const bizObj = id => { const r = RES[id]; return `<span class="biz">${M(id).fail ? `<span class="zfail">과학 설명이 확인된 연구와 달라요</span>` : ""}<span class="zk">${esc(r.kind)}</span><span class="zn">${esc(r.title)}</span><span class="zs">${esc(r.by)}</span>${r.url ? `<span class="zw">${esc(host(r.url))}</span>` : ""}</span>`; };
 const appObj = id => { const r = RES[id]; return /앱/.test(r.kind)
   ? `<span class="phone"><span class="app-on"><span class="ic">${BOOK_SVG}</span><span class="al">${esc(r.title.replace(/\s*\(.*?\)\s*/g, ""))}</span></span><span class="apps"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>`
   : `<span class="booklet"><i></i><i></i><span class="bc"><span class="bck">${esc(r.kind)}</span><span class="bcn">${esc(r.title)}</span><span class="bcs">${esc(byFirst(id))}</span></span></span>`; };
@@ -960,7 +954,7 @@ const SCRAP = {
   "art-disclose": { paper: "위키트리", date: "2026년 11월 2일", line: "끝까지 듣고 “말해 줘서 고마워.” 비밀로 해 주겠다는 약속은 하지 않아요.", src: "국가아동권리보장원 등의 안내를 정리한 기사", time: "읽는 데 7분쯤" },
   "art-bridge": { paper: "국민일보", date: "2025년 5월 · 기획 ‘믿음의 다리를 잇다’", line: "부모와 신앙 이야기를 ‘자주’ 나눈다는 교회 출석 청소년은 12%뿐이에요.", src: "기사가 인용한 목회데이터연구소 조사", time: "기획 기사" },
   "art-jesa": { paper: "경향신문", date: "2011년 1월 29일", line: "천주교는 절과 차례 음식은 허용하고, 신주·지방과 미신 행위는 금해요.", time: "읽는 데 3분" },
-  "web-pressian-dialog": { paper: "프레시안", date: "2008년 6~9월 · 연재 17편", line: "생각이 다른 세 학자가 석 달 동안 17편에 걸쳐 과학과 종교를 따져 봤어요.", src: "신학자 신재식, 과학철학자 장대익, 종교학자 김윤성", time: "한 편씩 골라 읽기" }
+  "web-pressian-dialog": { paper: "프레시안", date: "2008년 4~9월 · 연재 17편", line: "생각이 다른 세 학자가 다섯 달 가까이 17편에 걸쳐 과학과 종교를 따져 봤어요.", src: "신학자 신재식, 과학철학자 장대익, 종교학자 김윤성", time: "한 편씩 골라 읽기" }
 };
 const LETTER = {
   "news-sangsin": { stamp: ["뉴스", "레터"], from: "서정원 · 상식과 신앙 연구소", to: "상식도 신앙도 놓고 싶지 않은 당신께", lately: "바벨탑, 과부의 두 렙돈처럼 익숙한 본문을 새 눈으로 다시 읽어요." },
@@ -1117,10 +1111,9 @@ const MIX = (() => {
   const out = []; for (let i = 0, more = true; more; i++) { more = false; for (const k of ["video", "book", "web", "org", "etc"]) { const a = by[k] || []; if (i < a.length) { out.push(a[i]); more = true; } } }
   return out;
 })();
-const posItem = ([id, label]) => { const r = RES[id]; if (!r) return "";
-  const n = POS_ONLY.includes(id) ? "과학 설명은 주류 연구와 달라요 · 까닭 보기" : "";
-  return `<button class="pos-it" type="button" data-res="${id}"><span class="pos-l">${esc(label)}</span><span class="pos-t">${esc(r.title)}</span><span class="pos-b">${esc(r.by)}</span>${n ? `<span class="pos-n">${esc(n)}</span>` : ""}</button>`; };
-const posHTML = () => `<section class="posbox" aria-labelledby="posT"><h3 id="posT">${esc(POSITIONS.title)}</h3><p class="pos-sub">${esc(POSITIONS.sub)}</p><div class="pos-list">${POSITIONS.items.map(posItem).join("")}</div></section>`;
+const nrItem = id => { const r = RES[id]; if (!r) return ""; const n = NR_NOTE[id] || "판정 기준에 못 미쳤어요";
+  return `<button class="nr-it" type="button" data-res="${id}" data-why aria-label="${esc(`${r.title}, 추천하지 않는 자료. ${n}. 까닭 보기`)}"><span class="nr-t">${esc(r.title)}</span><span class="nr-n">— ${esc(n)}</span><span class="nr-go">까닭 보기</span></button>`; };
+const nrHTML = a => `<section class="nrbox" aria-labelledby="nrT"><h3 id="nrT">추천하지 않는 자료</h3>${a.map(nrItem).join("")}</section>`;
 function renderGrid() {
   const q = F.q.trim().toLowerCase();
   const ids = (F.kind === "all" && !F.tag && !q ? MIX : LIST).filter(id => {
@@ -1134,10 +1127,9 @@ function renderGrid() {
   const cut = !view && !F.all && !q && F.kind === "all" && !F.tag && ids.length > lim;
   $("count").textContent = view && ids.length ? SAY[F.kind](ids) : `${LIST.length}개 중 ${ids.length}개${cut ? ` · 먼저 ${lim}개만 보여 드려요` : ""}`;
   g.className = view === "shelf" || view === "webs" ? "groups" : (view || "grid");
-  const posHit = !!q && POSITIONS.items.some(([id]) => { const r = RES[id], m = M(id); return r && [r.title, r.by, r.note, m.v, Q(id), T(id)].join(" ").toLowerCase().includes(q); });
-  const posShow = F.tag === POSITIONS.tag || posHit || (F.kind === "all" && !F.tag && !q);
-  $("posBox").innerHTML = posShow ? posHTML() : "";
-  if (!ids.length) g.innerHTML = posHit ? `<p class="empty-msg">맞는 추천 자료는 없어요. 아래 ‘${esc(POSITIONS.title)}’에서 찾아보세요.</p>` : `<p class="empty-msg">맞는 자료가 없어요. 다른 말로 찾아볼까요?</p>`;
+  const nr = q ? NR_IDS.filter(id => (NR_KEYS[id] || [RES[id].title.toLowerCase()]).some(k => q.includes(k))) : [];
+  $("nrBox").innerHTML = nr.length ? nrHTML(nr) : "";
+  if (!ids.length) g.innerHTML = nr.length ? `<p class="empty-msg">맞는 추천 자료는 없어요. 아래에서 판정 까닭을 볼 수 있어요.</p>` : `<p class="empty-msg">맞는 자료가 없어요. 다른 말로 찾아볼까요?</p>`;
   else if (view === "series") {
     const found = SERIES.map(x => [x, x.ids.filter(id => ids.includes(id))]).filter(([, a]) => a.length);
     const rest = ids.filter(id => !seriesOf(id));
@@ -1242,17 +1234,17 @@ function openSit(id) {
    표시 칸은 점수 없이 출처와 함께 적어요. 근거 보고서: 조사 자료\딥리서치 보고서 (2026-12-08) */
 const VMK = { y: ["✓", "충족"], p: ["△", "부분 확인"], n: ["—", "확인 못 함"], x: ["✗", "기준 미달"] };
 const VERDICT = {
-  /* 한국창조과학회: 같은 기준으로 판정 → ③ 미달로 '추천하지 않음(소개는 함)'. 도장·띠 없이 '창조와 과학, 여러 입장' 칸에 소개하고 까닭은 접어 둬요(지훈님 2026-12-08).
+  /* 한국창조과학회: 같은 기준으로 판정 → ③ 미달로 '추천하지 않음 (까닭 공개)'. 추천 목록에 넣지 않고, 이름으로 찾을 때만 '추천하지 않는 자료' 한 줄로 까닭을 보여 줘요(지훈님 2026-12-08).
      ✗는 '확인했더니 기준에 못 미침'이에요. 신앙 고백은 판정하지 않고, 과학 사실로 내놓은 주장만 봤어요. 근거 보고서: 조사 자료\딥리서치 보고서\한국창조과학회_기관조사_1차.md */
   "org-kacr": {
-    std: "자료 기준", state: "추천하지 않음 (소개는 함)", cls: "fail", date: "2026.12",
-    bar: "많은 교회에서 듣게 되는 입장이라 소개해요. 창조 신앙은 판단하지 않았고, 과학 사실로 소개하는 설명만 다른 자료와 같은 기준으로 봤어요. 그 설명은 주류 과학 연구와 달라서 추천 자료에는 넣지 않았어요. 학회가 새 근거를 내면 같은 기준으로 다시 볼게요.",
+    std: "자료 기준", state: "추천하지 않음 (까닭 공개)", cls: "fail", date: "2026.12",
+    bar: "교회에서 자주 만나는 단체라, 찾는 분께 판정 까닭을 보여 드려요. 창조 신앙은 판단하지 않았어요. 과학 사실로 내놓은 설명만 다른 자료와 같은 기준으로 봤는데, 그 설명이 확인된 연구와 달라서 추천하지 않아요. 학회가 새 근거를 내면 같은 기준으로 다시 볼게요.",
     lead: "다른 자료와 똑같이 필수 칸 ①②③이 모두 ✓여야 실어요. ③은 단체가 과학 사실로 내놓은 주장을 골라 과학계 1차 자료(국가 지질조사국, NASA, 동료 검토 학술지)와 맞춰 보는 칸이에요.",
     notes: [
       ["판단하지 않은 것", "하나님이 세상을 창조하셨다는 믿음, 성경을 하나님의 말씀으로 믿는 신앙 고백은 판단하지 않았어요. 과학 사실로 내놓은 설명만 봤어요."],
       ["단체가 밝힌 목적", "하주헌 회장은 2026년 8월 기자회견에서, 학회의 목적이 ‘과학으로 창조를 증명하는 것이 아니라’ 진화론이 창조 신앙에 걸림돌이 되지 않게 돕고 창조 신앙을 지키는 것이라고 밝혔어요."],
       ["무엇이 달랐나요", "①만든 곳과 ②공식 채널은 충족했어요. ③에서는 공식 교재·발행물·인터뷰에서 고른 대표 설명 8개 가운데 7개가 과학계 1차 자료와 달랐고, 나머지 1개는 일부만 맞았어요."],
-      ["왜 추천 자료에 넣지 않았나요", "이 길잡이는 교사가 아이들에게 건넬 자료를 고르는 곳이라, 사실 주장이 원래 출처로 확인되지 않는 자료는 추천하지 않아요. 그래도 많은 교회에서 듣게 되는 입장이라, 이 단체의 자료를 만났을 때 무엇을 확인하면 되는지 함께 보여 드려요. 어떤 자료든 같은 기준으로 봐요."],
+      ["왜 추천 자료에 넣지 않았나요", "이 길잡이는 교사가 아이들에게 건넬 자료를 고르는 곳이라, 사실 주장이 원래 출처로 확인되지 않는 자료는 추천하지 않아요. 그래도 교회에서 자주 만나는 단체라, 이름으로 찾는 분께 판정 까닭과 확인할 점을 보여 드려요. 어떤 자료든 같은 기준으로 봐요."],
       ["다시 보기", "학회가 새 근거를 내면 같은 기준으로 다시 볼게요."]
     ],
     rows: [
@@ -1507,7 +1499,7 @@ function openRes(id, fromSit) {
     ${g && g.steps ? `<div class="shs"><h4>처음 쓰는 법</h4><ol>${g.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>` : ""}
     ${g && g.tricky ? `<div class="shs"><h4>헷갈리기 쉬운 점</h4><ul>${g.tricky.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
     ${sits.length ? `<div class="shs"><h4>이 자료가 나오는 상황</h4><div class="chips">${sits.map(s => `<button type="button" data-sit="${s.id}">${esc(s.name)}</button>`).join("")}</div></div>` : ""}
-    ${HOT[id] ? `<div class="sh-btns"><a class="btn" href="tel:${HOT[id][0]}">${HOT[id][0]} 전화 걸기</a>${r.url ? `<a class="btn line" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">안내 페이지 ↗</a>` : ""}${vbtn}</div>`
+    ${vd && vd.cls === "fail" ? (vbtn ? `<div class="sh-btns">${vbtn}</div>` : "") : HOT[id] ? `<div class="sh-btns"><a class="btn" href="tel:${HOT[id][0]}">${HOT[id][0]} 전화 걸기</a>${r.url ? `<a class="btn line" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">안내 페이지 ↗</a>` : ""}${vbtn}</div>`
       : r.url ? `<div class="sh-btns"><a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${kindOf(r.kind) === "video" && !yt ? (chanOf(id) ? "유튜브 채널 열기 ↗" : "유튜브에서 찾아보기 ↗") : "자료 열기 ↗"}</a>${vbtn}</div>`
       : aladin ? `<div class="sh-btns"><a class="btn" href="${esc(aladin[0])}" target="_blank" rel="noopener noreferrer">${aladin[1]}</a>${vbtn}</div>`
       : find ? `<div class="sh-btns"><a class="btn" href="${esc(find)}" target="_blank" rel="noopener noreferrer">알라딘에서 찾아보기 ↗</a>${vbtn}</div>` : vbtn ? `<div class="sh-btns">${vbtn}</div>` : ""}
@@ -1537,7 +1529,7 @@ document.addEventListener("click", e => {
   if (t.dataset.play) { showPick(true); $("pmedia").scrollIntoView({ block: "center" }); }
   else if (t.dataset.dplay) t.parentElement.innerHTML = embed(ytOf(t.dataset.dplay));
   else if (t.dataset.sit) openSit(t.dataset.sit);
-  else if (t.dataset.res) openRes(t.dataset.res, !!t.closest("dialog"));
+  else if (t.dataset.res) { openRes(t.dataset.res, !!t.closest("dialog")); if (t.hasAttribute("data-why")) { const p = $("vd"), b = $("sheet").querySelector("[data-verdict]"); if (p) { p.hidden = false; if (b) b.setAttribute("aria-expanded", "true"); } } }
 });
 }
 </script>
