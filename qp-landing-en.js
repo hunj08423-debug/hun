@@ -3,7 +3,7 @@
    2026-12-04: 영어판도 한국어와 같은 첫 화면(오늘의 질문 · 「의심하는 도마」 · 다른 도구, qp-landing.js와 index.html의 viewHomeKo)을 쓰게 하면서 만들었어요.
    - 화면에 보이는 한국어 글을 통째로 찾아 영어로 바꿔요(qp-content-en.js의 사전과 같은 방식). 한국어 글을 고치면 여기 사전도 같이 고쳐야 그 줄이 영어로 나와요.
    - 성경 본문(요한복음 20장)은 World English Bible(퍼블릭 도메인)에서 옮겼어요.
-   - '이번 주 준비 시작하기'(next-week.html)는 아직 한국어만 있어서, 단추 글에 '(in Korean)'을 붙였어요. */
+   - '이번 주 준비 시작하기'(next-week.html)에도 영어판이 생겨서(2026-12-06, next-week-en.js), 단추 글의 '(in Korean)'을 뗐어요. */
 (function () {
   var T = QP_EN.T;
   function cap(s) { s = String(s || ""); return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -45,8 +45,8 @@
     "어렵게 꺼낸 질문에 돌아온 한마디, 기억나세요?": "Do you remember the words you got back when you finally dared to ask a hard question?",
     "그 말 덕분에 다시 물을 수 있었나요, 아니면 그 뒤로 묻지 않게 됐나요? 그때 정말 듣고 싶었던 말은 무엇이었나요?": "Did those words help you ask again, or did you stop asking after that? What did you really want to hear back then?",
     "그 한마디를 한 사람은, 자기 말이 이렇게 오래 남을 줄 알았을까요?": "Did the person who said them know their words would stay with you this long?",
-    "주일에 들은 질문을 다음 주일에 다시 꺼낼 수 있게, 5분 동안 준비해 보세요.": "Take five minutes to get ready to bring a question you heard on Sunday back up next Sunday. (This page is in Korean for now.)",
-    "이번 주 준비 시작하기 · 5분": "Start this week's prep · 5 min (in Korean)",
+    "주일에 들은 질문을 다음 주일에 다시 꺼낼 수 있게, 5분 동안 준비해 보세요.": "Take five minutes to get ready to bring a question you heard on Sunday back up next Sunday.",
+    "이번 주 준비 시작하기 · 5분": "Start this week's prep · 5 min",
     "처음부터 다 볼 필요는 없어요. 필요할 때 하나씩 꺼내 쓰세요.": "You don't need to see everything at first. Take out one tool at a time when you need it.",
     "대답마다 아이 반응을 보고 싶을 때": "When you want to see the child's reaction to each answer",
     "실제처럼 연습하고 싶을 때": "When you want to practice as if it were real",
@@ -65,7 +65,7 @@
     "'다른 도구'": "'Other tools'",
     "에 접어 두었습니다. 기능은 그대로입니다.": "at the bottom of the home page. Everything works as before.",
     "'다음 주에 다시 꺼내기'를 더했습니다(12월).": "Added 'Bring It Up Again Next Week' (December).",
-    "주일에 들은 질문을 다음 주일에 다시 꺼낼 수 있게 5분 동안 준비하는 화면입니다. 첫 화면 맨 위에는 카라바조의 「의심하는 도마」와 요한복음 20장을 두었습니다.": "A screen for spending five minutes getting ready to bring a question from Sunday back up the following Sunday (in Korean for now). The top of the home page now shows Caravaggio's The Incredulity of Saint Thomas with John 20.",
+    "주일에 들은 질문을 다음 주일에 다시 꺼낼 수 있게 5분 동안 준비하는 화면입니다. 첫 화면 맨 위에는 카라바조의 「의심하는 도마」와 요한복음 20장을 두었습니다.": "A screen for spending five minutes getting ready to bring a question from Sunday back up the following Sunday. The top of the home page now shows Caravaggio's The Incredulity of Saint Thomas with John 20.",
     "「의심하는 도마」는 저작권이 끝난 카라바조의 그림(위키미디어 공용)이고, 성경 본문은 개역한글판에서 옮겼습니다. '오늘의 질문'에 나오는 사진은 Google Flow로 만든 AI 그림이며, 실제 인물이나 장소를 찍은 사진이 아닙니다.": "The Incredulity of Saint Thomas is a public-domain painting by Caravaggio (Wikimedia Commons). Bible quotations in English are from the World English Bible (public domain). The pictures in 'Today's question' are AI images made with Google Flow, not photos of real people or places.",
     "서아": "Seoa",
     "현우": "Hyunwoo",
