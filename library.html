@@ -670,7 +670,7 @@ dialog#sheet::backdrop { background: rgba(27, 26, 23, .5); }
     <ul>
       <li>‘AI 그림’ 표시가 붙은 그림은 Google Flow로 만들었어요.</li>
       <li>BibleProject 영상은 유튜브에서 바로 재생돼요. 이 사이트에 따로 올려 두지 않았어요.</li>
-      <li>책장의 책 표지는 대부분 실제 표지가 아니라, 자료 길잡이에서 글자로 만든 표지예요. ‘표지 제공’이 붙은 책만 출판사가 보내 준 실제 표지예요.</li>
+      <li>책장의 책 표지는 대부분 실제 표지가 아니라, 자료 길잡이에서 글자로 만든 표지예요. ‘표지 제공’이 붙은 책만 출판사가 허락한 실제 표지예요.</li>
       <li>각 자료의 저작권은 만든 곳에 있어요.</li>
     </ul>
     <a href="index.html">← 처음으로</a>
@@ -806,7 +806,9 @@ const creditOf = id => `표지 제공: ${(REAL_COVER[id] && REAL_COVER[id].pub) 
 const REAL_COVER = {
   "book-theodicy": { src: "img/library/book-theodicy.jpg", item: "242427147" },
   "book-women": { src: "img/library/book-women.jpg", item: "127690239" },
-  "book-spectrum": { src: "img/library/book-spectrum.jpg", series: "78431", alt: "『지옥 논쟁』 표지", note: "시리즈 가운데 『지옥 논쟁』의 표지예요." }
+  "book-spectrum": { src: "img/library/book-spectrum.jpg", series: "78431", alt: "『지옥 논쟁』 표지", note: "시리즈 가운데 『지옥 논쟁』의 표지예요." },
+  "book-barclay-gift": { src: "img/library/book-barclay-gift.jpg", item: "190239242" },
+  "book-dunn-jr": { src: "img/library/book-dunn-jr.jpg", item: "14515331", alt: "『예수와 기독교의 기원』 상권 표지", note: "상권 표지예요. 알라딘 책 정보는 상·하권 세트로 열려요." }
 };
 const coverCredit = (id, cls) => REAL_COVER[id] ? `<span class="${cls}">${creditOf(id)}</span>` : "";
 function cover(id, h) {
