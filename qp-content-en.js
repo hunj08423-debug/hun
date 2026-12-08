@@ -1871,31 +1871,31 @@ QP_EN.data.SITS = {
   atheist: { name: "Talking with friends or family who don't believe", who: "Young adults · teachers · parents",
     advice: ["Aim for a conversation where you listen to each other's questions, not a debate to win.", "First ask why they don't believe. What to say and which resource to offer depend on whether it's because of science or because of hurt from a church.", "Rather than arguments, tell why you believe in your own story. It's fine to say you don't know what you don't know."],
     first: "Ask, \"What bothers you the most?\" Then pick just one resource that deals with that question.",
-    links: [[null, "Same core, different languages"], [null, "Conversation prep (AI)"]] },
+    links: [[null, "Practice questions"], [null, "Conversation prep (AI)"]] },
   wary: { name: "Talking with someone who strongly dislikes church language", who: "Teachers of young adults and adults, ministers, family",
     advice: ["Don't try to persuade. Aim to find shared words for talking about the same question together.", "University courses or scholars' resources that don't assume faith can actually be a comfortable entry point. Say first what you're handing over, like \"This isn't the church's position; it's a scholarly perspective.\"", "Academic resources also reach conclusions different from what's taught in church. Read them yourself first, and if the person is a minor, tell the guardians first.", "Don't just send a link; point out one part you've already looked at. If a site isn't in their language, also show them how to translate it. Each resource's 'How to start' has a message you can send."],
     first: "Ask, \"Of all the things you heard at church, what bothered you most?\" Then choose just one resource that fits that question.",
-    links: [[null, "Same core, different languages"], [null, "Conversation prep (AI)"]] },
+    links: [[null, "Practice questions"], [null, "Conversation prep (AI)"]] },
   doubt: { name: "When a child's faith is wavering", who: "Teachers of youth and young adults",
     advice: ["Don't see doubt as a failure of faith. What harms faith is not doubt but silence.", "First check the child's state. If hurt is the cause, people come before resources.", "Offer only one resource at a time: \"Shall we look at this together?\" And set a time to talk after watching or reading it."],
     first: "Ask without judgment, \"What are you thinking about faith these days?\"",
-    links: [[null, "Reading the child's state"], [null, "The Teacher's Heart and the Church's Place"]] },
+    links: [[null, "Practice questions"], [null, "The Teacher's Heart and the Church's Place"]] },
   church: { name: "When churches and denominations think differently", who: "Teachers who meet children from families of other churches or denominations",
     advice: ["First confirm what you believe together. Many churches confess the same faith in the Apostles' Creed. Talk about differences on top of that.", "Don't put down other churches; introduce them as \"That church sees it this way for these reasons.\"", "Check your denomination's official position in its constitution or confession of faith, and talk it over with the minister in charge ahead of time."],
     first: "Try saying it in this order: \"Our church teaches it this way. That church sometimes sees it this way.\"",
-    links: [[null, "The Teacher's Heart and the Church's Place"], [null, "Same core, different languages"]] },
+    links: [[null, "The Teacher's Heart and the Church's Place"], [null, "Practice questions"]] },
   study: { name: "For young adults and teachers who want to learn more theology", who: "Young adults · teachers · ministers",
     advice: ["Rather than listening to just one person's lectures, look at resources that fairly present several positions.", "Short, steady resources like newsletters suit busy volunteers.", "Sharing what you've learned for 10 minutes at a teachers' meeting lasts longer than studying alone."],
     first: "Choose one newsletter, subscribe, and read it for a month.",
-    links: [[null, "Six-week question group"]] },
+    links: [[null, "Practice questions"]] },
   lesson: { name: "When preparing a lesson or Bible study", who: "Church-school teachers",
     advice: ["Ask about the passage in three parts: 'record and fact / interpretation / confession.' Then what is written, how it can be read, and what we believe don't get mixed up.", "Read the same verse in two or three translations, and ask with the children why they might have been translated differently.", "Rather than changing your curriculum, start by adding one question to the curriculum you have now."],
     first: "Read the passage for your next lesson once more in a different translation, and write down one question to ask the children.",
-    links: [[null, "Six-week question group"], [null, "Scene practice"]] },
+    links: [[null, "Practice questions"]] },
   care: { name: "When a child discloses hurt or danger", who: "All teachers",
     advice: ["Don't act shocked or angry; listen all the way through. Keep questions to a minimum, and don't change the words the child used.", "Your first words are \"Thank you for telling me\" and \"It's not your fault.\"", "Don't promise to keep it a secret. Instead, say honestly, \"To keep you safe, I'll tell only the adults who really need to know.\"", "Don't press for details, and don't confront the suspected person in front of the child. Write down the child's words and the date exactly, tell the minister in charge, and report it without delay."],
     first: "\"Thank you for telling me. It's not your fault.\"",
-    links: [[null, "Reading the child's state"], [null, "The Teacher's Heart and the Church's Place"]] },
+    links: [[null, "The Teacher's Heart and the Church's Place"]] },
   cult: { name: "When you suspect a cult", who: "Ministers · teachers · parents",
     advice: ["Don't blame the child. The child may be a victim.", "A healthy Bible study doesn't ask you to hide it. Gently ask whether the group demands secrecy.", "Don't try to handle it alone as a teacher; get help from a specialist organization together with the minister in charge and the parents."],
     first: "Ask without pressing, \"Can you tell me more about that group?\" Then tell the minister in charge.",
@@ -2564,6 +2564,11 @@ Object.assign(QP_EN.ui, {
     finally { S.hintBusy = false; if (S.view === "chat") viewChat(); }
   };
 
+  /* 이 장면의 '열린 대답' 보기(index.html의 modelSay와 같은 일): 돌아보기가 사이트가 권하는 말을 나무라지 않게(2026-12-07) */
+  function openSay(p) {
+    var r = p && p.rounds && p.rounds[0], o = r && r.opts ? r.opts.filter(function (x) { return x && x.type === "open"; })[0] : null;
+    return o && o.say ? String(o.say).trim() : "";
+  }
   O.reviewPrompt = function () {
     var p = S.persona, e = E(p), kid = isKidRole(p), n = nm(p), B = S.blocked || [];
     var lastKid = S.turns.length && S.turns[S.turns.length - 1].who === "kid";
@@ -2592,7 +2597,11 @@ Object.assign(QP_EN.ui, {
       "2. separate — Did you separate what's certain from what's debated? (distinguished what the Bible says, what Christians disagree on, and what the church confesses together; didn't present a debated matter as the only answer)\n" +
       "3. own — Did you speak honestly about your own faith? (shared it as their own, like \"This is what I believe\"; said \"I don't know\" when they didn't know)\n" +
       "4. door — Did you leave the door open for the next conversation? (said it's okay to ask again or offered to look for answers together; handing over a resource with \"Watch this and you'll understand everything\" is not leaving it open)\n\n" +
-      "[What to watch for with this question] " + p.focus + "\n\n" +
+      "[What to watch for with this question] " + p.focus + "\n" +
+      (p.need ? "[What the " + e.w + " needed in this scene] " + p.need + "\n" : "") +
+      (openSay(p) ? "[The answer this site gives as a good example for this scene] " + openSay(p) + "\n" +
+        "- Words that go the same way as this example (first recognizing feelings, or asking to hear more of the " + e.w + "'s story) are not dodging the question or changing the subject. Don't put them in worry.\n" +
+        "- The example is not a script to memorize. Don't compare wording; if the teacher conveyed the same heart in other words, judge it just as well.\n" : "") + "\n" +
       "[Christians' different understandings of this question — for reference]\n" + (p.positions || []).map(function (x) { return "- " + x[0] + ": " + x[1]; }).join("\n") + "\n\n" +
       "[Conversation]\n" + transcript() +
       (lastKid ? "\n(The conversation ended with " + n + "'s last line above. The teacher had no turn to answer it.)" : "") +

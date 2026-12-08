@@ -621,6 +621,7 @@ body[data-view="events"] #page > .stage, body[data-view="events"] #page > .sec:n
 <div class="page" id="page">
   <header class="top"><span class="brand" data-t>그림과 질문 노트</span><span class="tools"><a class="pill" id="langBtn" href="#en" hreflang="en" lang="en">English</a><button class="pill" id="sizeBtn" type="button" aria-pressed="false">글자 크게</button></span></header>
   <nav class="rooms" aria-label="탭 고르기" data-ta><a href="./" data-practice data-t>질문과 대화</a><a aria-current="page" data-t>절기와 그림</a></nav>
+  <section class="sec" id="jinggeom" aria-labelledby="jgb-title" hidden></section>
 
   <section class="stage" id="stage" aria-live="polite"></section>
 
@@ -1779,5 +1780,6 @@ renderPlan();renderStamps();renderOwnAll();
 loadOwn().then(()=>{if(OWN.size){if(!EVPAGE){renderAll();renderGo();}renderPlan();}renderOwnAll();});
 </script>
 <script src="a4-motion-video-guard.js" defer></script>
+<script src="jinggeomdari/feel-block.js?v=20261207"></script>
 </body>
 </html>

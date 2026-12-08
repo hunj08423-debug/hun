@@ -286,6 +286,13 @@ html[lang="en"] .nw-langs { display: grid; grid-template-columns: repeat(auto-fi
 .nw-tip-line { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.2rem 0 0.15rem; }
 .nw-tip-line[hidden] { display: none; }
 .nw-tip .nw-said:focus { outline: none; }
+.nw-tip-s { padding: 0.5rem 0.9rem; }
+.nw-tip-s p { font-size: 0.92rem; }
+.nw-tip-s .nw-label { margin-right: 0.3rem; }
+.nw-ready { justify-content: center; gap: 0.5rem; padding-top: 0.3rem; }
+.nw-ready .nw-try-acts { justify-content: center; margin-top: 0.35rem; }
+.nw-last { border-top: 1px solid var(--line); padding-top: 0.9rem; }
+.nw-last .nw-try-h { margin-bottom: -0.2rem; }
 .nw-won { align-self: flex-start; padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.9rem; font-weight: 700; line-height: 1.5; }
 .nw-won::before { content: "✓ "; }
 /* 선생님의 마음(어려웠을 때만 한 줄) */
@@ -419,7 +426,8 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
        '대화 주고받아 보기'와 같은 아이 역할, 보내기 전 안전 확인(규칙 + AI), 돌아보기 기준을 써요(index.html의 window.QPAI).
        AI를 쓸 수 없으면 적은 첫마디를 정해 둔 규칙으로 비춰 봐요(겉으로 보이는 신호만 찾는 참고예요).
      → 결과는 한 장에 하나씩 넘겨 봐요: 돌아보기(다음엔 이것 하나만 → 바로 다시 3초) · 오늘의 마음(아이의 마음 상태) · 필요했던 것(다른 선생님의 대화 한 번) · 같은 핵심(아이가 쓰는 말로) · 이어서(자료와 장면 연습).
-     → '다시 3초'로 다시 들으면 아이 말 위에 귀띔이 한 장 놓여요(무엇을 바꿀지 → 누르면 첫마디 예시).
+     → '다시 3초'로 다시 들으면 귀띔이 한 장 놓여요(무엇을 바꿀지 → 누르면 첫마디 예시). "준비되셨나요?"에 '준비됐어요'를 누르면
+       귀띔은 한 줄로 접히고, 아이가 다시 묻고, 3초를 세요.
      질문은 한국 시각으로 날마다 하나씩 바뀌어요. 보기·아이 반응·필요했던 것·핵심·언어·자료는 qp-content.js의 장면 그대로예요.
      점수는 매기지 않고, 적은 말은 이 사이트에 저장하지 않아요. */
   const NOW = "좋은 질문이다. 선생님이 제대로 생각해 보고 다음 주에 꼭 다시 얘기하자.";
@@ -543,7 +551,14 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   const readMs = x => Math.min(5000, Math.max(3000, 2200 + 70 * sylOf(x)));
   const replyMs = x => Math.min(2600, Math.max(1300, 900 + 45 * sylOf(x)));
   const reduced = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const linesOf = text => { const ss = sentences(text); return ss.length ? ss : [String(text || "")]; };
+  /* '음…', '네.'처럼 두 글자 이하의 짧은 말은 혼자 한 줄을 차지하지 않고 다음 문장과 한 줄로 이어요(2026-12-07 지훈 님).
+     물음(?)으로 끝나는 짧은 말('왜요?')은 그대로 한 줄 */
+  const linesOf = text => {
+    const ss = sentences(text); if (!ss.length) return [String(text || "")];
+    const out = [];
+    ss.forEach(x => { const k = out.length - 1; if (k >= 0 && sylOf(out[k]) <= 2 && !/[?？]$/.test(out[k])) out[k] += " " + x; else out.push(x); });
+    return out;
+  };
   /* hidden: 아직 숨긴 문장(올라올 차례를 기다림). 아니면 이미 보이는 문장 */
   const linesHtml = (text, hidden) => hidden
     ? `<span class="nw-sr">${esc(text)}</span><span aria-hidden="true">${linesOf(text).map(x => `<span class="nw-s">${esc(x)}</span>`).join("")}</span>`
@@ -594,6 +609,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
         if (T.ai === true && AI()) { T.first = v; talkSend(v); } else { T.mode = "typed"; step("result"); }
       }
       else if (t === "send") { const v = ((d.querySelector("#nwNext") || {}).value || "").trim(); if (v) talkSend(v); }
+      else if (t === "last") { const v = ((d.querySelector("#nwNext") || {}).value || "").trim(); if (v) lastSend(v); }
       else if (t === "stop") { if (T.ctl) T.ctl.abort(); }
       else if (t === "retry") { const g = T.retry; T.retry = null; T.notice = ""; if (g) kidTurn(g); }
       else if (t === "review") aiReview();
@@ -609,14 +625,15 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       else if (t === "pickopen") step("pick");
       else if (t === "none") { T.mode = "none"; step("result"); }
       else if (t === "pick") { const k = b.getAttribute("data-k"); if (k === "none") T.mode = "none"; else { T.mode = "picked"; T.k = +k; } step("result"); }
-      else if (t === "again") { T.hint = hintOf(T); resetTalk(T); step("ask"); }
+      else if (t === "again") { T.hint = hintOf(T); T.ready = false; resetTalk(T); step("ask"); }
       else if (t === "tip") showTip(b);
+      else if (t === "ready") { T.ready = true; step("ask"); }
       else if (t === "other") { const p = pool(), i = p.findIndex(x => x.id === T.s.id); openTry(p[(i + 1) % p.length], T.back, (T.hop || 0) + 1); }
     });
     body.addEventListener("input", e => {
       const id = e.target && e.target.id;
       if (id !== "nwSaid" && id !== "nwNext") return;
-      const b = d.querySelector(id === "nwSaid" ? '[data-t="say"]' : '[data-t="send"]'); if (b) b.disabled = !e.target.value.trim();
+      const b = d.querySelector(id === "nwSaid" ? '[data-t="say"]' : '[data-t="send"], [data-t="last"]'); if (b) b.disabled = !e.target.value.trim();
       if (id === "nwNext" && TRY) TRY.draft = e.target.value;
     });
     /* 결과 장 넘기기: 좌우 화살표, 휴대폰은 옆으로 밀기 */
@@ -636,7 +653,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     /* Ctrl(맥은 ⌘)+Enter로도 보내요 */
     body.addEventListener("keydown", e => {
       if (e.key !== "Enter" || !(e.ctrlKey || e.metaKey) || !e.target || !/^nw(Said|Next)$/.test(e.target.id || "")) return;
-      const b = d.querySelector(e.target.id === "nwSaid" ? '[data-t="say"]' : '[data-t="send"]');
+      const b = d.querySelector(e.target.id === "nwSaid" ? '[data-t="say"]' : '[data-t="send"], [data-t="last"]');
       if (b && !b.disabled) { e.preventDefault(); b.click(); }
     });
     return d;
@@ -687,8 +704,12 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     /* 마음이 드러나는 몸짓 한 줄은 아이가 말하는 동안(ask)만 보여요. 대답하는 화면은 버튼이 한눈에 들어오게 짧게 */
     const where = (T.ph ? `<p class="nw-try-where">${esc(T.ph.where)}</p>` : "") + (name === "ask" && T.state && T.state.cue ? `<p class="nw-cue">${esc(eun(T.call))} ${esc(T.state.cue)}</p>` : "");
     let h = "";
-    /* '다시 3초'로 왔으면 귀띔을 아이 말 위에 먼저 두고, 읽을 틈(1.8초)을 준 뒤 아이가 말해요 */
-    if (name === "ask") h = `${where}${tipHtml(T)}${bubble(T, { who: "kid", text: T.line }, { cls: "nw-tb-in", speak: true, focus: !T.hint, lines: true })}
+    /* '다시 3초'로 왔으면 귀띔과 "준비되셨나요?"만 두고 기다려요. 시간은 재지 않아요
+       (2026-12-07 지훈 님: 귀띔 내용에 비해 3초가 너무 짧아요 → 확인하고 들어가기).
+       '준비됐어요'를 누르면 귀띔은 한 줄로 접히고(예시 문장은 접어요. 읽으며 말하지 않게), 아이가 다시 묻고, 말이 끝나면 3초를 세요. */
+    if (name === "ask" && T.hint && !T.ready) h = `${where}${tipHtml(T)}
+      <div class="nw-stage nw-ready"><p class="nw-try-h nw-center">준비되셨나요?</p><p class="nw-small nw-muted nw-center">누르면 ${esc(iGa(T.call))} 다시 물어요. 말이 끝나면 3초를 셀게요.</p><div class="nw-try-acts"><button class="btn" type="button" data-t="ready">준비됐어요</button></div></div>`;
+    else if (name === "ask") h = `${where}${T.hint ? tipHtml(T, true) : ""}${kidSays(T.line, "nw-tb-in", true)}
       <div class="nw-stage" aria-live="polite"><p class="nw-wait">${T.heard ? "한 번 더 들어 보세요." : "끝까지 들어 보세요."} 말이 끝나면 3초를 셀게요.</p></div>`;
     else if (name === "say") {
       const ai = T.ai === true && !!AI();
@@ -726,7 +747,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     body.innerHTML = h;
     body.scrollTop = 0;
     const f = body.querySelector("[data-focus]") || body.querySelector(".nw-try-h"); if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} }
-    if (name === "ask") { const f = T.heard ? 0.5 : 1; speak(body.querySelector(".nw-tb"), f, T.hint ? Math.round(1800 / f) : 500, count); }
+    if (name === "ask" && !(T.hint && !T.ready)) speak(body.querySelector(".nw-tb"), T.heard ? 0.5 : 1, 500, count);
     if (name === "talk") talkFoot();
     if (name === "result") showPage(0);
   }
@@ -761,10 +782,21 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     if (!T || !Q || !f || T.step !== "talk") return;
     const last = T.turns[T.turns.length - 1];
     const done = T.mine >= Q.maxTurns && last && last.who === "kid";
+    /* 마지막 대답: 정한 횟수가 끝났는데 아이의 마지막 말이 물음이면, 대화를 닫지 않고 한 번 더 대답할 차례를 줘요
+       (2026-12-07 지훈 님: 서아가 '콩이는 지금 어디 있어요?' 하고 다시 묻는 순간 대화가 끝났어요).
+       그 대답까지 넣어 돌아봐요. 아이 대답은 새로 만들지 않아요(어떻게 들었을지는 돌아보기의 '속마음'에서). */
+    const asks = !!done && /[?？]/.test(String(last.text || ""));
     const canEnd = T.mine >= 1 || T.blocked.length > 0;
     let h = "";
     if (T.busy) h = `<button class="nw-link" type="button" data-t="stop">멈추기</button>`;
     else if (T.locked) h = `${warnHtml(T)}<div class="nw-box"><p><b>보내지 않은 말이 ${Q.blockLimit}번 나와서 대화를 멈췄어요.</b> 돌아보기에서 무엇이 문제였는지 확인해 주세요.</p><div class="nw-try-acts"><button class="btn" type="button" data-t="review">돌아보기</button></div></div>`;
+    else if (asks) h = `${warnHtml(T)}<div class="nw-composer nw-last">
+        <p class="nw-try-h" tabindex="-1">${esc(iGa(T.call))} 물었어요. 마지막으로 대답해 볼까요?</p>
+        <p class="nw-small nw-muted">이 대답까지 보고 돌아봐요. ${esc(T.call)}의 마음은 돌아보기의 '속마음'에서 볼 수 있어요.</p>
+        <label class="nw-sr" for="nwNext">마지막 대답</label>
+        <textarea id="nwNext" rows="2" maxlength="600" placeholder="${esc(T.call)}에게 할 말">${esc(T.draft || "")}</textarea>
+        <div class="nw-try-acts"><button class="btn" type="button" data-t="last"${(T.draft || "").trim() ? "" : " disabled"}>대답하고 돌아보기</button><button class="btn ghost" type="button" data-t="review">이대로 돌아보기</button></div>
+      </div>`;
     else if (done) h = `<div class="nw-done"><p class="nw-try-h" tabindex="-1">대화를 마쳤어요. 어땠는지 돌아볼까요?</p><div class="nw-try-acts"><button class="btn" type="button" data-t="review">돌아보기</button></div></div>`;
     else h = `${warnHtml(T)}${T.notice ? `<div class="nw-notice" role="status">${esc(T.notice)}${T.retry ? ` <button class="nw-link nw-inline" type="button" data-t="retry">${esc(T.call)}의 대답 다시 받기</button>` : ""}</div>` : ""}
       <div class="nw-composer">
@@ -794,6 +826,19 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     const me = { who: "me", text }; T.turns.push(me); T.mine++;
     addBubble(me);
     await kidTurn({ text, before });
+  }
+  /* 마지막 대답 보내기: 규칙 확인은 똑같이 하고(막히면 칸에 그대로), 지나가면 대화에 넣고 바로 돌아보기로 가요 */
+  function lastSend(text) {
+    const T = TRY, Q = AI(); if (!T || !Q || T.busy || T.locked) return;
+    const bad = Q.conduct(text, T.ap);
+    if (bad.length) {
+      T.blocked.push({ text, kinds: bad.map(x => x.k) });
+      T.warn = bad; T.locked = T.blocked.length >= Q.blockLimit; T.draft = text;
+      talkFoot(); return;
+    }
+    T.warn = null; T.draft = "";
+    T.turns.push({ who: "me", text }); T.mine++;
+    aiReview();
   }
   async function kidTurn(guard) {
     const T = TRY, Q = AI(); if (!T || !Q) return;
@@ -843,7 +888,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   const retryBtn = label => `<div class="nw-try-acts nw-retry"><button class="btn" type="button" data-t="again">${esc(label)}</button></div>`;
   /* ---------- '다시 3초' 귀띔 ----------
      2026-12-06 지훈 님 제안: 막혔을 때 누르는 단추를 따로 두지 않고('보기에서 고르기'가 이미 있어요), '다시 3초'로 다시 할 때 구체적으로 귀띔해요.
-     '다시 3초'를 누르는 순간 방금 결과에서 귀띔을 만들어(hintOf) 다시 듣는 화면의 아이 말 위에 둬요.
+     '다시 3초'를 누르는 순간 방금 결과에서 귀띔을 만들어(hintOf) 다시 듣는 화면에 두고, '준비됐어요'를 누를 때까지 기다려요(2026-12-07).
      - 처음엔 무엇을 바꿀지만 보여요(이름 · 방법). '첫마디 예시 보기'를 누르면 이 장면에 맞는 첫마디가 보여요. 외우라는 게 아니라 감을 잡게요.
      - 적은 말·고른 말은 거울(mirror)의 '다음엔 이것 하나만', AI와 주고받았으면 돌아보기에서 가장 약했던 것과 AI가 건넨 한 줄.
      - 말이 막혔던 분께는 결과에서 건넨 그 한 문장(NOW)을 바로 보여 줘요.
@@ -865,9 +910,11 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     const st = T.state;
     return st && st.need ? { from: "state", key: "state", lab: "오늘의 마음에 맞춰 한 걸음 더", name: st.name, how: st.need, line: unq(st.first) } : null;
   }
-  function tipHtml(T) {
+  function tipHtml(T, folded) {
     const h = T.hint; if (!h) return "";
     const said = h.line ? `<p class="nw-said">“${esc(h.line)}”</p>` : "";
+    /* 접힌 귀띔: 아이가 말하고 3초를 세는 동안 한 줄로. 막혔던 분께는 그 한 문장만은 남겨요 */
+    if (folded) return `<div class="nw-tip nw-tip-s">${h.from === "none" ? `<p class="nw-label">귀띔 · ${esc(h.lab)}</p>${said}` : `<p><span class="nw-label">귀띔</span> <b>${esc(h.name)}</b> · ${esc(h.how)}</p>`}</div>`;
     const body = h.from === "none"
       ? `${said}<p class="nw-small nw-muted">다 답하지 못해도 괜찮아요. 이 문장이 먼저 나오면 충분해요.</p>`
       : `<p><b>${esc(h.name)}</b> · ${esc(h.how)}</p>${said ? `<button class="nw-link" type="button" data-t="tip" aria-expanded="false">첫마디 예시 보기</button><div class="nw-tip-line" hidden>${said}<p class="nw-small nw-muted">그대로 외우지 않아도 돼요. 선생님 말로 바꿔 보세요.</p></div>` : ""}`;
