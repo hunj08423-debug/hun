@@ -328,6 +328,9 @@ details.cs-det[open] > summary.cs-row::after { transform: rotate(90deg); }
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="site-config.js?v=20261203.3"></script>
 <script src="qp-content.js?v=20261208.4"></script>
+<!-- 영어판: 주소 끝에 ?lang=en 이 있을 때만 영어 사전(qp-content-en.js · qp-landing-en.js · next-week-en.js)을 불러와요. 한국어 화면에는 아무 영향이 없어요. -->
+<script src="qp-en.js?v=20261209.1"></script>
+<script>if (window.QP_LANG === "en") document.write('<script src="next-week-en.js?v=20261209.1"><\/script>');</script>
 <script src="qp-landing.js?v=20261207.2"></script>
 <script>
 (() => {
@@ -340,6 +343,10 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&a
 const short = (s, n) => { s = String(s || "").trim().replace(/\s+/g, " "); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
 const batchim = w => { const c = String(w).charCodeAt(String(w).length - 1); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0; };
 const eul = w => w + (batchim(w) ? "을" : "를");
+/* 영어판(?lang=en): next-week-en.js가 화면 글을 영어로 바꿔요. 복사·캘린더로 나가는 글과 처음 채워 주는 문장은 TR로 바꾸고,
+   낱말을 보는 일(위험 신호 · 비슷한 장면 · 거울 · 바쁜 형편 · 보호자의 말)과 상담 카드 AI 지시문은 NW_EN이 영어로 맡아요. 한국어 화면에서는 둘 다 아무 일도 하지 않아요. */
+const NW_EN = window.QP_LANG === "en" && window.QP_NW_EN ? window.QP_NW_EN : null;
+const TR = s => (NW_EN && typeof window.QP_T === "function") ? window.QP_T(s) : s;
 
 /* ---------- 본 사이트 내용(qp-content.js)을 함께 씁니다. 파일이 없을 때는 아래 사본으로 동작합니다. ---------- */
 const RISK_COPY = [
@@ -357,8 +364,8 @@ const CHURCH_LINE = (typeof CHURCH_SCRIPT === "string" && CHURCH_SCRIPT) ? CHURC
 /* 학대가 함께 잡히고 이단 쪽은 입막음 말(hush: 비밀로·말하지 말·숨기라)에만 걸렸으면 이단 안내는 빼요. 해친 사람이 입막음한 말일 때가 많아요(2026-12-08, qp-content.js의 riskOf와 같아요) */
 const risksIn = t => {
   t = String(t || "");
-  const list = RISKS.filter(r => Array.isArray(r.words) && r.words.some(w => t.includes(w)));
-  const hushOnly = r => Array.isArray(r.hush) && r.words.filter(w => t.includes(w)).every(w => r.hush.includes(w));
+  const list = RISKS.filter(r => (Array.isArray(r.words) && r.words.some(w => t.includes(w))) || !!(NW_EN && NW_EN.risk(r.k, t)));
+  const hushOnly = r => Array.isArray(r.hush) && r.words.filter(w => t.includes(w)).every(w => r.hush.includes(w)) && !(NW_EN && NW_EN.cultStrong(r.k, t));
   return list.some(r => r.k === "abuse") ? list.filter(r => !hushOnly(r)) : list;
 };
 const RISK_NAME = { abuse: "학대가 의심될 때", self: "자해나 자살이 걱정될 때", cult: "이단·사이비가 의심될 때", mental: "현실과 다른 경험을 말할 때", gamble: "도박이 의심될 때", adult: "어른과의 교제가 걱정될 때" };
@@ -469,6 +476,7 @@ const aiKey = d => [String(d.said || "").trim(), d.age || "", d.mood || ""].join
 const clip = (s, n) => String(s || "").replace(/\s+/g, " ").trim().slice(0, n);
 function cardPrompt(d) {
   const m = MOODS.find(x => x.k === d.mood), adult = isAdult(d), sc = matchScenes(d.said)[0];
+  if (NW_EN) return NW_EN.cardPrompt(d, { mood: m, adult, scene: sc, res: RESX, meta: METAX });
   const list = Object.entries(RESX).filter(([, r]) => !/영어/.test(String(r.kind || ""))).map(([id, r]) => `${id} | ${r.title} | ${(r.tags || []).join(", ")} | 관점: ${(METAX[id] || {}).v || "-"} | 대상: ${(METAX[id] || {}).f || "-"}`).join("\n");
   return `너는 교회학교 교사를 돕는 '상담 카드' 도우미다. 교사가 지난 주일에 받은 말을 적고, 누가 어떤 마음으로 말한 것 같은지 골랐다. 다음 주일에 교사가 그 이야기를 다시 꺼낼 수 있게, 상대가 실제로 한 말에 맞춘 짧은 문장 둘을 쓰고 함께 볼 자료를 고른다.
 
@@ -643,7 +651,7 @@ const SCENE_KEYS = {
 function matchScenes(text) {
   const t = String(text || "");
   return Object.keys(SCENE_KEYS)
-    .map(id => [id, SCENE_KEYS[id].filter(k => t.includes(k)).length])
+    .map(id => [id, SCENE_KEYS[id].filter(k => t.includes(k)).length + (NW_EN ? NW_EN.sceneHits(id, t) : 0)])
     .filter(x => x[1] > 0).sort((a, b) => b[1] - a[1])
     .map(x => SCENES.find(s => s.id === x[0])).filter(Boolean).slice(0, 1);
 }
@@ -663,12 +671,14 @@ function stems(text) {
   return out;
 }
 function uptake(child, mine) {
+  if (NW_EN) return NW_EN.uptake(child, mine);
   const list = stems(child), t = String(mine || "");
   const hit = list.filter(s => t.includes(s.w));
   const sugg = list.find(s => s.noun && !hit.includes(s)) || null;
   return { hit, sugg };
 }
 function markHits(text, hit) {
+  if (NW_EN) return NW_EN.markHits(text, hit, esc);
   let h = esc(text);
   hit.map(s => s.w).sort((a, b) => b.length - a.length).forEach(w => { h = h.split(esc(w)).join(`<mark>${esc(w)}</mark>`); });
   return h;
@@ -697,7 +707,7 @@ function guardianOf(d) {
   if (!d) return false;
   if (d.ai && d.ai.status === "done" && d.ai.who) return d.ai.who === "guardian";
   const t = String(d.said || "");
-  return GUARD_WORDS.some(w => { for (let i = t.indexOf(w); i >= 0; i = t.indexOf(w, i + 1)) if (!"들디돌콘패폰템".includes(t[i + w.length] || " ")) return true; return false; });
+  return GUARD_WORDS.some(w => { for (let i = t.indexOf(w); i >= 0; i = t.indexOf(w, i + 1)) if (!"들디돌콘패폰템".includes(t[i + w.length] || " ")) return true; return false; }) || !!(NW_EN && NW_EN.guardian(t));
 }
 const GUARD = {
   first: "걱정이 많으셨겠어요. 아이는 요즘 어때 보여요?",
@@ -721,7 +731,7 @@ function defaultSentence(d) {
   if (d.grief) return adult ? "지난주에 해 주신 이야기, 계속 생각났어요. 요즘은 좀 어떠세요?" : "지난주에 네가 한 이야기, 선생님이 계속 생각났어. 요즘은 좀 어때?";
   const T = TYPES.find(x => x.k === d.type) || TYPES.find(x => x.k === "unsure");
   if (T.full) {
-    const busy = BUSY.test(String(d.said || ""));
+    const busy = BUSY.test(String(d.said || "")) || !!(NW_EN && NW_EN.busy.test(String(d.said || "")));
     const now = adult ? (busy ? "요즘 많이 바쁘시죠?" : "요즘은 좀 어떠세요?") : (busy ? "요즘 많이 바쁘지?" : "요즘은 좀 어때?");
     return (adult ? T.lineP : T.line).replace("{now}", now);
   }
@@ -737,6 +747,7 @@ const shareText = it => ["[교사 모임 · 지난주 장면]", `${who(it)}${it.
 let toastTimer;
 function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 2400); }
 function copy(text, msg) {
+  text = TR(text);
   const fallback = () => {
     const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "0"; ta.style.opacity = "0";
     document.body.appendChild(ta); ta.select();
@@ -763,8 +774,8 @@ function icsFor(it) {
   const e = s => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
   return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//note.christculture.net//next-week//KO", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
     "BEGIN:VEVENT", `UID:${it.id}-${day}@note.christculture.net`, `DTSTAMP:${stamp}`, `DTSTART:${day}T090000`, `DTEND:${day}T093000`,
-    `SUMMARY:${e(`지난주 그 ${noun(it)}, 다시 꺼내기`)}`, `DESCRIPTION:${e("꺼낼 말: " + (it.sentence || ""))}`,
-    "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${e(`지난주 그 ${noun(it)}, 다시 꺼내기`)}`, "TRIGGER:-PT30M", "END:VALARM",
+    `SUMMARY:${e(TR(`지난주 그 ${noun(it)}, 다시 꺼내기`))}`, `DESCRIPTION:${e(TR("꺼낼 말: " + (it.sentence || "")))}`,
+    "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${e(TR(`지난주 그 ${noun(it)}, 다시 꺼내기`))}`, "TRIGGER:-PT30M", "END:VALARM",
     "END:VEVENT", "END:VCALENDAR"].map(fold).join("\r\n") + "\r\n";
 }
 function downloadIcs(it) {
@@ -1165,7 +1176,7 @@ function commit() {
   const d = S.d;
   const aiOk = d.ai && d.ai.status === "done" && d.ai.key === aiKey(d);
   if (aiOk && d.ai.sentence && !d.sentenceEdited) { d.sentence = d.ai.sentence; d.sentenceFromAi = true; }
-  else if (!String(d.sentence || "").trim()) { d.sentence = defaultSentence(d); d.sentenceFromAi = false; }
+  else if (!String(d.sentence || "").trim()) { d.sentence = TR(defaultSentence(d)); d.sentenceFromAi = false; }
   const id = d.editOf || d.id;
   const old = byId(id) || {};
   const it = Object.assign({}, old, {
@@ -1229,7 +1240,7 @@ const ACT = {
   resSwap() { S.resAt = (S.resAt || 0) + 1; render(false); },
   sentEdit() {
     const it = byId(S.itemId);
-    if (S.sentEdit && it && !String(it.sentence || "").trim()) { it.sentence = defaultSentence(it); it.sentenceEdited = false; it.sentenceFromAi = false; save(); }
+    if (S.sentEdit && it && !String(it.sentence || "").trim()) { it.sentence = TR(defaultSentence(it)); it.sentenceEdited = false; it.sentenceFromAi = false; save(); }
     S.sentEdit = !S.sentEdit; render(false);
     if (S.sentEdit) { const ta = document.getElementById("sentence"); if (ta) ta.focus(); }
   },
@@ -1258,7 +1269,7 @@ const ACT = {
   edit() { const it = byId(S.itemId); if (!it) return; S.d = Object.assign(newDraft(), JSON.parse(JSON.stringify(it)), { editOf: it.id, sentenceEdited: true, spokeOnce: false }); keep(); go("s1"); },
   meetWith() { go("meet", { meetId: S.itemId }); },
   /* 받은 질문을 주소에 싣지 않고, 이 탭의 sessionStorage로 '대화 준비'에 한 번만 건넵니다(index.html의 bootFromQuery가 읽고 지움) */
-  toPrep() { const it = byId(S.itemId); if (!it) return; try { sessionStorage.setItem("qp-prep-handoff", JSON.stringify({ said: it.said })); } catch (e) {} location.href = "./?view=prep"; },
+  toPrep() { const it = byId(S.itemId); if (!it) return; try { sessionStorage.setItem("qp-prep-handoff", JSON.stringify({ said: it.said })); } catch (e) {} location.href = "./?view=prep" + (NW_EN ? "&lang=en" : ""); },
   meetPick(el) { S.meetId = el.dataset.id; render(false); },
   copyShare() { const it = byId(S.meetId); if (it) copy(shareText(it), "모임에 나눌 글을 복사했어요"); },
   res(el) { S.afterPick = el.dataset.k; render(false); },

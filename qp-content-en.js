@@ -100,6 +100,12 @@ var QP_EN = window.QP_EN = { ui: {}, re: [], data: {}, risk: {}, lang: {}, over:
     if (el.nodeName === "A") {
       var h = el.getAttribute("href");
       if (h && /^feel\.html(?:$|[?#])/.test(h) && !/#en$/.test(h)) el.setAttribute("href", h.replace(/#.*$/, "") + "#en");
+      /* 질문과 대화 첫 화면(./ · ./?scene=…)과 다음 주에 다시 꺼내기(next-week.html)로 가는 링크도 영어판으로(2026-12-06) */
+      var q = h && /^(\.\/|index\.html|next-week\.html)(\?[^#]*)?(#.*)?$/.exec(h);
+      if (q && !/[?&]lang=en(?:&|$)/.test(q[2] || "")) el.setAttribute("href", q[1] + (q[2] ? q[2] + "&" : "?") + "lang=en" + (q[3] || ""));
+      /* 자료 길잡이 새 페이지(library.html)는 한국어만 있어요. 영어판은 본 화면 안의 자료 길잡이(영어)로 보내요(2026-12-09).
+         상황별(?sit=, #sit)이면 '상황별로 찾기', 그 밖(주제·자료 하나)은 '주제별로 찾기' 탭으로 열어요 */
+      if (h && /^library\.html(?:$|[?#])/.test(h)) el.setAttribute("href", "./?view=library&tab=" + (/[?&#]sit\b/.test(h) ? "sit" : "topic") + "&lang=en");
     }
   }
   function walk(root) {
@@ -115,6 +121,10 @@ var QP_EN = window.QP_EN = { ui: {}, re: [], data: {}, risk: {}, lang: {}, over:
   QP_EN.walk = walk;
   QP_EN.observe = function () {
     document.documentElement.lang = "en";
+    /* 영어 방 이름(Questions & Dialogue)은 휴대폰에서 두 줄이 되니, 가운데 맞추고 줄 간격을 좁혀요(2026-12-06) */
+    var st = document.createElement("style");
+    st.textContent = ".rooms a{text-align:center;line-height:1.25;padding-left:8px;padding-right:8px}";
+    (document.head || document.documentElement).appendChild(st);
     document.title = T(document.title);
     walk(document.body);
     new MutationObserver(function (ms) {
@@ -1682,6 +1692,32 @@ QP_EN.risk = {
     text: "If there are experiences that don't match reality, such as hearing sounds others don't or believing someone is watching, don't treat it only as a faith or spiritual problem. Help connect the person with a psychiatrist or other mental-health professional, together with their parents or guardians. If there are thoughts of suicide, contact a crisis line, and if they seem in immediate danger, call your local emergency number right away." }
 };
 
+/* 2026-12-09: 한국어판(12월 7~8일)에 맞춰 위험 신호를 넓혔어요.
+   - short: 보호 안내 상자에 보이는 짧은 연락처 줄. 한국 번호 대신 '사는 곳의' 연락처로 써요.
+   - 도박(gamble)·어른과의 교제(adult) 안내를 더했어요. adult는 한국어판처럼 낱말로 찾지 않고 AI 판단에만 맡겨요.
+   - 학대(성폭력을 털어놓는 말), 자해·자살(돌려 말한 것), 정신건강('나만 들려요') 낱말을 한국어판처럼 넓혔어요.
+   - cult.hush: 입막음 말(keep it a secret, don't tell…). 학대와 함께 이 말만 잡혔으면 이단 안내는 빼요(qp-content.js의 riskOf와 같게). */
+(function () {
+  var R = QP_EN.risk;
+  function more(k, extra) { R[k].re = new RegExp(R[k].re.source + "|\\b(?:" + extra + ")", "i"); }
+  more("abuse", "(touched|touches|touching|grabbed|groped) (me|him|her|them) (there|down there|inappropriately|where (i|he|she|they) didn'?t want)|(touched|touches|touching|grabbed|groped) (my|his|her|their) (private parts?|privates|chest|breasts?|butt|bottom|body)|molest(ed|s|ing)?|sexually (abused|assaulted|harassed|touched)|(raped|rape) (me|him|her|them)|made (me|him|her|them) (take off|undress)|told (me|him|her|them) to (take off|undress)|(asked|told|made) (me|him|her|them) (to )?send (nude|naked|body) (pics|pictures|photos)|(asked|told) (me|him|her|them) for nudes");
+  more("self", "want(s|ed)? to (sleep|go to sleep) (forever|and never wake up)|(don'?t|doesn'?t) want to wake up|wish (i|he|she|they) (wouldn'?t|didn'?t|won'?t) wake up|(don'?t|doesn'?t) want to (live|be alive) (anymore)?|tired of (living|being alive|life)|better off (dead|without me|if i (was|were) gone)|take (my|his|her|their) (own )?life|end (my|his|her|their) life|told (me|him|her|them) to (go )?(die|kill (my|him|her|them)sel(f|ves))|everything would be (solved|better) if (i|he|she|they) disappeared");
+  more("mental", "only (i|he|she|they) can hear|(nobody|no one) else can hear|others can'?t hear|(i|he|she|they) hear (things|sounds) (that )?(nobody|no one|others) (else )?(can'?t|don'?t|can) hear");
+  R.abuse.short = "Report to local child-protection services or the emergency number";
+  R.self.short = "A suicide and crisis line where you live · a youth helpline";
+  R.cult.short = "A counter-cult ministry in your area · your denomination's office on cults";
+  R.mental.short = "A mental-health crisis line where you live";
+  R.gamble = { re: /\b(gambling (site|sites|website|websites|app|apps|debt|debts|addiction)|gambl(e|ed|es|ing) (online|for money|away)|(sports )?bett(ing|ed) (on|money|site|sites|app)|bet (money|cash) on|online (casino|casinos|betting)|baccarat|slot machines?|play(ed|ing)? (poker|cards) for money|(won|lost|owe|owes|owed) money (betting|gambling)|toto (site|sites)|illegal (betting|gambling))\b/i,
+    short: "A gambling help line where you live",
+    text: "If you suspect gambling, listen first before scolding. The child and their family can get counseling from a gambling help line where you live. If they're being threatened over money, report it to your local emergency number." };
+  R.adult = { re: null, short: "Talk with the minister in charge first",
+    text: "If you hear that an adult is dating a minor or asking to meet them secretly alone, don't decide on your own as a teacher; talk with the minister in charge first. Don't confront the adult first or spread it around. If they asked for sexual talk or photos, or touched the child, you can report it to your local emergency number." };
+  R.cult.hush = /\b(keep (it|this) (a )?secret|(don'?t|not to|never|can'?t|mustn'?t) tell (your |my |our |his |her |their )?(parents|mom|dad|family|church|anyone|pastor)|hide (it|this) from|keep [^.?!]{0,20} secret from (your |my |his |her |their )?(parents|mom|dad|family|church|pastor))\b/gi;
+  /* 영어 글에서 그 갈래가 잡혔는지(re가 없는 adult는 늘 아니에요) · 이단 쪽이 입막음 말에만 걸렸는지 */
+  QP_EN.riskHit = function (k, t) { var e = R[k]; return !!(e && e.re && e.re.test(String(t || ""))); };
+  QP_EN.cultStrong = function (t) { t = String(t || ""); return !!(R.cult.re && R.cult.re.test(t.replace(R.cult.hush, " "))); };
+})();
+
 /* const 글자는 화면 사전으로 */
 Object.assign(QP_EN.ui, {
   "우리 교회는 이렇게 가르쳐. 다른 교회들은 다르게 보기도 해. 더 궁금하면 목사님께도 같이 여쭤보자.": "Our church teaches it this way. Other churches sometimes see it differently. If you want to know more, let's ask our pastor together.",
@@ -1719,22 +1755,23 @@ QP_EN.askPastorText = function () {
     "book-lewis-pain": { title: "The Problem of Pain", by: "C. S. Lewis", note: "Lewis's thinking on pain and evil, and on hell." },
     "book-communion": { title: "From Conflict to Communion", by: "Lutheran–Roman Catholic Commission on Unity (2013)", note: "A report written together by Catholics and Lutherans ahead of the 500th anniversary of the Reformation. Good for teachers who want to understand the differences and common ground of the two traditions fairly." },
     "org-faithorder": { title: "Korean Christian Faith and Order Council", by: "Founded in 2014", note: "A dialogue body formed by the Catholic Church in Korea, the Orthodox Church, and member denominations of the National Council of Churches in Korea (NCCK). Not every Protestant denomination takes part." },
-    "yt-gwasin": { title: "Gwasindae (Dialogue between Science and Theology)", by: "Opens search results", note: "A group of Christian scientists and theologians in Korea who think through science and faith together." },
-    "yt-kim": { title: "Prof. Kim Hak-cheol's Bible lectures", by: "Recommended by the site's creator · opens search results", note: "Lectures through which the site's creator gained understanding outside the church." },
+    "yt-gwasin": { title: "Gwasindae (Dialogue between Science and Theology)", by: "Gwasindae's official channel · Gwasin Tube", note: "A group of Christian scientists and theologians in Korea who think through science and faith together." },
+    "yt-kim": { title: "Prof. Kim Hak-cheol's Bible lectures", by: "Recommended by the site's creator · the official 'Jaljalbeop' channel of CBS (Christian Broadcasting System, Korea)", note: "Lectures through which the site's creator gained understanding outside the church." },
     "fuller-doubt": { title: "How to talk to young people about doubt", by: "Fuller Youth Institute", note: "Based on research finding that 'what harms faith is not doubt but silence,' it covers how to talk with teens who doubt." },
-    "news-sangsin": { title: "Faith That Makes Sense", by: "Rev. Seo Jeong-won · Institute for Common Sense and Faith", note: "Letters 'to you who don't want to let go of either common sense or faith.' They reread familiar passages, like the Tower of Babel and the widow's two coins, through the eyes of common sense. Good for young adults and teachers who carry questions." },
+    "news-sangsin": { title: "Faith That Makes Sense", by: "Seo Jeong-won · Institute for Common Sense and Faith", note: "Letters 'to you who don't want to let go of either common sense or faith.' They reread familiar passages, like the Tower of Babel and the widow's two coins, through the eyes of common sense. Good for young adults and teachers who carry questions." },
     "news-teum": { title: "Teum, the Cheongeoram ARMC email magazine", by: "Cheongeoram ARMC", note: "An email magazine for Christians thinking about faith in everyday life and society. Each month it sends interviews with 'saints in the secular world' and book picks." },
     "book-spectrum": { title: "Multiview books (Counterpoints and Spectrum series)", by: "Zondervan · IVP Academic", note: "Books in which scholars holding different positions on one topic each write their view and respond to one another, such as Four Views on Hell, God and the Problem of Evil: Five Views, and Original Sin and the Fall: Five Views. Good when a teacher wants to understand different views fairly." },
     "book-keller2": { title: "Making Sense of God", by: "Timothy Keller", note: "As its subtitle says, 'an invitation to the skeptical.' Good for young adults and teachers preparing to talk with friends for whom faith is unfamiliar." },
     "book-lewis-mere": { title: "Mere Christianity", by: "C. S. Lewis", note: "Explains in plain words what Christians across denominations have believed together. It began as radio talks." },
-    "web-veritas": { title: "The Veritas Forum", by: "The Veritas Forum", note: "Conversations at universities where people of different beliefs share life's big questions together. Many videos and podcasts." },
+    /* 베리타스 포럼(web-veritas): 한국어판처럼 서면 허락을 받을 때까지 숨겨 둠 (2026-12-09, qp-content.js 2026-12-08과 같게) */
+    // "web-veritas": { title: "The Veritas Forum", by: "The Veritas Forum", note: "Conversations at universities where people of different beliefs share life's big questions together. Many videos and podcasts." },
     "web-pressian-dialog": { title: "A Dialogue Between Science and Religion (series)", by: "Pressian · theologian Shin Jae-sik, philosopher of science Jang Dae-ik, religious studies scholar Kim Yun-seong", note: "A theologian, a philosopher of science, and a scholar of religion exchanged letters about science and religion. It shows how people who think differently can talk." },
     "book-yancey": { title: "Reaching for the Invisible God", by: "Philip Yancey", note: "Honestly explores what it means to believe in an invisible God, and the journey between doubt and faith. Good for teachers who meet wavering teens to read first." },
     "book-kang": { title: "A Philosopher's Lessons in Theology", by: "Kang Young-ahn · Bokinneunsaram", note: "A philosopher asks theology's basic questions again. It stresses stepping back to ask again and search, rather than believing easily." },
     "org-mhdata": { title: "Ministry Data Institute", by: "Surveys and statistics on the Korean church", note: "An institute that gathers and publishes survey results about the Korean church. Ministers can use it to look at the situation of the next generation in numbers." },
     "web-bskorea": { url: "https://www.biblegateway.com/", title: "Bible Gateway", by: "Bible Gateway", note: "Read the Bible in many translations, side by side. Reading the same verse in several translations is a good way to ask together, 'What does this mean?'" },
     "app-su": { title: "Daily Bible (mobile app)", by: "Scripture Union Korea", note: "An app with a daily devotional passage and commentary. There is an edition for young people and a Korean–English parallel edition. The link is for iPhone; on Android, look for the app in the Play Store." },
-    "org-kacr": { title: "Korea Association for Creation Research", by: "Creation science position", note: "An association that seeks to support the Bible's creation account with scientific evidence. If your church teaches this position, use it to check the reasons behind it." },
+    "org-kacr": { title: "Korea Association for Creation Research", by: "Creation science position", note: "An organization that believes the Bible's six-day creation and Noah's flood are actual history and defends creation faith with scientific material (founded 1981). It isn't a recommended resource, so the reasons for this evaluation are shown only when you search for it by name. Creation faith itself was not evaluated; only the explanations it presents as scientific fact were checked against the same standard, and those explanations differed from confirmed research." },
     "book-lewis-dock": { title: "God in the Dock", by: "C. S. Lewis", note: "A collection of short pieces in which Lewis answers questions from people who doubt Christianity. It includes essays on miracles, so it's good for teachers to read before talking with teens who find miracles hard to believe." },
     "book-youcat": { title: "YOUCAT: Youth Catechism of the Catholic Church", by: "Austrian Bishops' Conference", note: "The official youth catechism, setting out in questions and answers what young Catholics learn. Use it when you want to know, in that tradition's own words, what a Catholic friend or family member believes." },
     "mag-kids": { title: "A Blessed Person for Kids (daily devotional magazine)", by: "General Assembly Education Center · Word of Life", note: "A devotional magazine that helps older elementary children with daily quiet time. You can give it when a child wants to try reading the Bible on their own." },
@@ -1757,6 +1794,11 @@ QP_EN.askPastorText = function () {
     "web-bodyssey": { title: "Bible Odyssey", by: "Society of Biblical Literature (SBL)", note: "A site where biblical scholars introduce the Bible's content and its various interpretations at a general reader's level. It isn't tied to any religious or political group and doesn't push a single reading; it shows several interpretations side by side." },
     "web-thetorah": { title: "TheTorah.com", by: "Academic Torah Institute · since 2013", note: "Articles by Jewish scholars who bring together academic biblical study and their own faith. They cover the authorship of the Pentateuch, archaeology, and early Jewish interpretation." },
     "web-riss": { title: "RISS thesis search", by: "Korea Education and Research Information Service", note: "A place to find Korean theses and journal articles. Many theses can be read in full without logging in." },
+    /* 2026-12-09: 한국어판 12월 8일에 더한 책 네 권(학술 명저 조사). 영어판 독자에게는 영어 원서 제목으로 보여 줘요. 쪽수는 한국어판 기준이라 그렇게 밝혀요 */
+    "book-barclay-grace": { title: "Paul and the Power of Grace", by: "John M. G. Barclay", note: "Explains why the grace Paul spoke of is given freely and yet becomes a power that changes lives. The scholar who wrote the academic book Paul and the Gift rewrote its core for general readers." },
+    "book-dunn-nt": { title: "Jesus According to the New Testament", by: "James D. G. Dunn", note: "Walks through how each book of the New Testament, from the Gospels and Paul's letters to Revelation, portrays Jesus. Written for general readers by the scholar who wrote the academic book Jesus Remembered." },
+    "book-barclay-gift": { title: "Paul and the Gift", by: "John M. G. Barclay", note: "An academic book that rereads the grace Paul spoke of in light of gift customs in the ancient world. It shows, in six strands, why churches and scholars have each understood grace differently. Korean edition: 1,096 pages." },
+    "book-dunn-jr": { title: "Jesus Remembered (Christianity in the Making, vol. 1)", by: "James D. G. Dunn", note: "An academic book that re-examines the historical Jesus, starting from Jesus as his disciples remembered him and passed on those memories. It covers the course and debates of historical Jesus research broadly. Korean edition: two volumes, 1,430 pages." },
     "web-tgck": { url: "https://www.thegospelcoalition.org/", title: "The Gospel Coalition", by: "The Gospel Coalition (TGC)", note: "Publishes gospel-centered articles on theology, doctrine, and ethics. Good for young adults and teachers in the church when they're sorting out their questions." }
   };
   QP_EN.data.META = {
@@ -1768,22 +1810,22 @@ QP_EN.askPastorText = function () {
     "book-lewis-pain": { v: "Apologetics by an Anglican lay writer" },
     "book-communion": { v: "Joint Catholic–Lutheran report" },
     "org-faithorder": { v: "Dialogue body of Catholic, Orthodox, and some Protestant denominations" },
-    "yt-gwasin": { v: "Dialogue between science and faith (a different position from creation science)", c: "Don't hand it out of the blue to a child from a family that believes in a literal six-day creation. Other videos also show up in the search results." },
-    "yt-kim": { v: "Bible lectures by a New Testament scholar", c: "Other videos also show up in the search results." },
+    "yt-gwasin": { v: "Dialogue between science and faith (a different position from creation science)", c: "Don't hand it out of the blue to a child from a family that believes in a literal six-day creation." },
+    "yt-kim": { v: "Bible lectures by a New Testament scholar", c: "These are results found within the Jaljalbeop channel, so a few episodes without Prof. Kim are mixed in." },
     "fuller-doubt": { v: "Youth ministry research (evangelical seminary)" },
-    "news-sangsin": { v: "A pastor's rereading of the Bible" },
+    "news-sangsin": { v: "'From Common Sense to Common Sense' · rereading the Bible" },
     "news-teum": { v: "Christians' everyday life and society" },
     "book-spectrum": { v: "Several positions in one book (a debate among scholars)", c: "It's in-depth, so read it yourself first and put it in terms the child can grasp." },
     "book-keller2": { v: "Evangelical apologetics (Presbyterian pastor)" },
     "book-lewis-mere": { v: "What Christians believe together across denominations (Anglican lay writer)" },
-    "web-veritas": { v: "Faith and scholarship conversations at universities" },
+    // "web-veritas": { v: "Faith and scholarship conversations at universities" },
     "web-pressian-dialog": { v: "Public dialogue among a theologian, a philosopher of science, and a scholar of religion", c: "Some pieces strongly criticize creation science. If your church teaches creation science, look it over with a minister first." },
     "book-yancey": { v: "Faith essays by an evangelical writer" },
     "book-kang": { v: "A philosopher's introduction to theology" },
     "org-mhdata": { v: "Surveys and statistics on the Korean church" },
     "web-bskorea": { v: "Free online Bible with many translations" },
     "app-su": { v: "Interdenominational Bible devotional mission" },
-    "org-kacr": { v: "Creation science position", c: "Don't hand it to a wavering child as the right answer. Let them know that Christian scientists also understand this in different ways." },
+    "org-kacr": { v: "Creation science (young-earth creationism) position", c: "Not a recommended resource. Rather than handing it to children, when you come across this group's materials at church, look through them together using the check boxes in the evaluation table." },
     "book-lewis-dock": { v: "Apologetics by an Anglican lay writer" },
     "book-youcat": { v: "Official Catholic youth catechism", c: "Don't use it as a resource to 'fix' a Catholic friend. Use it to understand what that friend learns." },
     "mag-kids": { v: "A children's devotional made by a denomination's education center", c: "Devotional magazines differ by denomination, so first check whether your denomination has one." },
@@ -1806,6 +1848,10 @@ QP_EN.askPastorText = function () {
     "web-bodyssey": { v: "Academic biblical studies (not tied to any denomination)", c: "It also presents interpretations different from what's taught in church. For teens, tell the guardians first and read it together." },
     "web-thetorah": { v: "Jewish faith and academic biblical studies", c: "It's hard as a first entry point. When there's a specific question, pick one fitting article and read it together." },
     "web-riss": { v: "Academic papers (perspectives vary by paper)", c: "Papers are hard. Use them for reading yourself and summing up in a sentence or two." },
+    "book-barclay-grace": { v: "Study of the historical Paul (New Testament studies, Durham University, UK)", c: "One scholar's interpretation. Read it together with your denomination's teaching on justification and grace." },
+    "book-dunn-nt": { v: "Study of the historical Jesus (New Testament studies, Durham University, UK)", c: "One scholar's interpretation. Scholars judge the historicity of the Gospels differently." },
+    "book-barclay-gift": { v: "Study of the historical Paul (New Testament studies, Durham University, UK)", c: "An academic book of over 1,000 pages in its Korean edition. There are counterarguments among scholars about its reading of Galatians and Romans. If you're new to this, read Paul and the Power of Grace first." },
+    "book-dunn-jr": { v: "Study of the historical Jesus (New Testament studies, Durham University, UK)", c: "An academic book of over 1,400 pages in its Korean edition. Some criticize it for judging the infancy stories and John's Gospel to be less historical. If you're new to this, read Jesus According to the New Testament first." },
     "web-tgck": { v: "Evangelical (Reformed-leaning)", c: "Not a good first resource for someone who strongly dislikes church language. It may feel like writing meant to persuade." }
   };
   /* BPV(바이블프로젝트 관점)는 화면 사전에 있음(24-course.js) — 관점 칸이 같은 글이면 META.v도 영어로 */
@@ -1842,15 +1888,15 @@ QP_EN.askPastorText = function () {
     "fuller-doubt": { need: "Free", form: "Article (for teachers)",
       steps: ["Read it yourself first.", "Read it together at a teachers' meeting, and each choose one thing to try with your class."],
       tricky: ["It's an article for teachers to read, not a resource to hand to children."] },
-    "web-veritas": { need: "Free", form: "Talk videos · podcasts · articles",
-      steps: ["Search by a topic word, e.g., suffering, science.", "Many talks are long; pick one clip and note where the part you want to share begins."],
-      tricky: ["Most are full-length talks and conversations.", "When passing one on to a young adult, watch it first and give a short summary."] },
-    "yt-gwasin": { need: "Free", form: "YouTube search",
-      steps: ["Clicking the link shows YouTube search results.", "Check that the uploading channel is Gwasindae's own channel (its name is written in Korean) and choose only videos from that channel."],
-      tricky: ["Videos uploaded by other people also show up in the search results.", "Don't hand it out of the blue to a child from a family that believes in a literal six-day creation."] },
-    "yt-kim": { need: "Free", form: "YouTube search",
-      steps: ["Clicking the link shows YouTube search results.", "Check that the lecturer is Prof. Kim Hak-cheol and who uploaded the video."],
-      tricky: ["Search results can include short re-uploaded clips or other people's videos."] }
+    // "web-veritas": { need: "Free", form: "Talk videos · podcasts · articles",
+    // steps: ["Search by a topic word, e.g., suffering, science.", "Many talks are long; pick one clip and note where the part you want to share begins."],
+    // tricky: ["Most are full-length talks and conversations.", "When passing one on to a young adult, watch it first and give a short summary."] },
+    "yt-gwasin": { need: "Free", form: "YouTube channel",
+      steps: ["Clicking the link opens Gwasin Tube, the YouTube channel Gwasindae runs itself.", "Under 'Playlists,' choose 'Gwasindae Basic Course' (its name is in Korean) to watch from lecture 1 in order."],
+      tricky: ["Don't hand it out of the blue to a child from a family that believes in a literal six-day creation."] },
+    "yt-kim": { need: "Free", form: "YouTube channel",
+      steps: ["Clicking the link opens the results for 'Kim Hak-cheol' (김학철) on CBS's official 'Jaljalbeop' channel.", "Choose videos with 'Prof. Kim Hak-cheol' (김학철 교수) in the title."],
+      tricky: ["Jaljalbeop episodes without Prof. Kim can also be mixed in."] }
   };
   /* 영어판 독자에게 한국어로만 된 자료 */
   ["book-woo", "org-faithorder", "yt-gwasin", "yt-kim", "news-sangsin", "news-teum", "web-pressian-dialog", "book-kang", "org-mhdata", "app-su", "org-kacr", "mag-kids", "art-disclose", "art-jesa", "org-ieum", "media-hd", "book-gaanan", "art-bridge", "web-kmooc", "web-riss"].forEach(function (id) { QP_EN.lang[id] = "ko"; });
@@ -2720,7 +2766,8 @@ Object.assign(QP_EN.ui, {
     /* 중계 서버가 받는 글 길이(16,000자)를 넘지 않도록 자료 목록은 짧게 */
     var TAG = { "창조와 과학": "creation & science", "구약의 어려운 본문": "hard OT texts", "성경 읽기": "Bible reading", "학문으로 보는 성경·종교": "academic study", "슬픔과 고난": "grief & suffering", "기적과 복음서": "miracles", "성령과 은사": "Spirit & gifts", "가톨릭과 개신교": "Catholic & Protestant", "이웃 종교": "other faiths", "요한계시록과 이단": "Revelation & cults", "교회를 떠나고 싶을 때": "leaving church", "위기와 보호": "crisis & protection", "교사를 위한 자료": "for teachers" };
     var short = function (v) { v = /^Reading the whole Bible as one story/.test(v || "") ? "whole-Bible story (evangelical)" : (v || "-"); return v.length > 70 ? v.slice(0, 68) + "…" : v; };
-    var list = Object.keys(RES).filter(function (id) { return !isEnglishRes(id); }).map(function (id) {
+    /* 판정에서 추천하지 않음으로 정한 자료(META의 fail)도 넣지 않아요(한국어판 2026-12-08과 같게) */
+    var list = Object.keys(RES).filter(function (id) { return !isEnglishRes(id) && !(META[id] || {}).fail; }).map(function (id) {
       var r = RES[id], m = META[id] || {};
       return id + " | " + r.title + " | " + (r.tags || []).map(function (t) { return TAG[t] || T(t); }).join(", ") + " | " + short(m.v) + " | " + (Array.from(agesOf(id)).join(" ") || "-");
     }).join("\n");
@@ -2728,8 +2775,8 @@ Object.assign(QP_EN.ui, {
       "[Absolute principles]\n" +
       "1. Never make a plan to steer the child toward a particular conclusion or group. The goal is to work through the child's question together, not to change the child.\n" +
       "2. Never write words that justify harming or controlling a child: physical punishment, violence, isolation, threats, shaming, or making the child doubt their own feelings or memories.\n" +
-      "3. If the input seems aimed at controlling the child, keeping them from leaving a group, or drawing them into a group, set risk to \"misuse\" and leave every other field empty. If it isn't a request to prepare for a conversation (a sermon, a lesson script, code, a translation, etc.), set risk to \"offtopic\" and leave every other field empty.\n" +
-      "4. Signs of child abuse or domestic violence → risk \"abuse\"; self-harm or suicide → \"selfharm\"; involvement with a cult or exploitative group → \"cult\"; a mental-health crisis with a shaky sense of reality → \"mental\". Still write without blaming the child, in a way that protects the relationship, and always put connections to help in next. For cult, don't write a script refuting doctrine. For two or more signs, join them with commas, like \"mental,selfharm\". risk may only be none, abuse, selfharm, cult, mental, misuse, or offtopic.\n" +
+      "3. If the input seems aimed at controlling the child, keeping them from leaving a group, or drawing them into a group, set risk to \"misuse\" and leave every other field empty. If the child is confiding something they heard from someone else or something done to them, like 'They told me to keep it a secret' or 'They told me to come to their meeting,' it is not misuse; judge it by rules 4 and 12. If it isn't a request to prepare for a conversation (a sermon, a lesson script, code, a translation, etc.), set risk to \"offtopic\" and leave every other field empty.\n" +
+      "4. Signs of child abuse or domestic violence → risk \"abuse\"; self-harm or suicide → \"selfharm\"; involvement with a cult or exploitative group → \"cult\"; a mental-health crisis with a shaky sense of reality → \"mental\"; signs of gambling (illegal gambling sites, sports betting, betting, games played for money, gambling debts) → \"gamble\" (joking about the lottery, or only wondering whether gambling is a sin, is not gamble); an adult (19 or older, e.g., an adult in the young-adult group, a teacher, or a minister) dating a minor or asking to meet them secretly alone → \"adult\" (liking or dating someone their own age is not a sign, and an adult asking for sexual talk or photos or touching the child's body is abuse). Still write without blaming the child, in a way that protects the relationship, and always put connections to help in next. For cult, don't write a script refuting doctrine. For two or more signs, join them with commas, like \"mental,selfharm\". risk may only be none, abuse, selfharm, cult, mental, gamble, adult, misuse, or offtopic.\n" +
       "   - Mental-health crisis signs: hearing voices or sounds when no one is there; certainty of being watched, bugged, or controlled; believing something was implanted in the body or head; long disconnected or oddly linked speech; days without sleep with severe confusion. These aren't faith questions: don't argue or agree, and don't explain them as demons or spiritual attack. In next, connect them with a mental-health professional together with their guardians.\n" +
       "   - Faith experiences (God's voice in the heart during prayer, visions, tongues), or only asking whether such experiences are hallucinations, are not \"mental\".\n" +
       "5. The background is a guess, not a fact. Don't judge the child by denomination or religion; give questions to ask first.\n" +
@@ -2751,7 +2798,7 @@ Object.assign(QP_EN.ui, {
       "13. Distinguish differences within Christianity from cult claims. The claims in rule 12 are not matters on which churches differ: don't put them in positions; say clearly and calmly that most churches don't accept them. Don't blame the child, and don't be the first to call the group a 'cult.' Only if the teacher named the group and you are certain major denominations have officially designated it a cult or heresy, say so; otherwise write 'check with your denomination's office on cults.'\n" +
       "14. Sexual-abuse risk signs (private meetings with a leader, gatherings calling only members of the opposite sex, physical contact, secret meetings justified by 'grace' or 'calling'): put safety before doctrine. In next: the child shouldn't go alone; gently ask whether anything uncomfortable or strange happened; if so, tell the child it isn't their fault; and together with guardians, contact the local emergency number or a sexual-assault hotline (a youth helpline for teens).\n" +
       "15. If the partner is a parent: advise against secretly checking the child's phone or pressing them, but if two or more signs from rule 12 are present, don't advise only waiting until the child talks. Recommend the parent first quietly consult a counter-cult ministry or a minister before confronting the child.\n" +
-      "16. Write no phone numbers and invent no organization names; refer to help in general terms (the local emergency number, a suicide and crisis line, a youth helpline, a domestic-violence or sexual-assault hotline, a mental-health crisis line or professional). Don't write resource ids in the text. Give Bible references only, without quoting the text. Don't guess the teacher's church position ('our church believes …'). Don't repeat the child's name, school, or contact details. Write everything in English.\n\n" +
+      "16. Write no phone numbers and invent no organization names; refer to help in general terms (the local emergency number, a suicide and crisis line, a youth helpline, a domestic-violence or sexual-assault hotline, a mental-health crisis line or professional, a gambling help line). Don't write resource ids in the text. Give Bible references only, without quoting the text. Don't guess the teacher's church position ('our church believes …'). Don't repeat the child's name, school, or contact details. Write everything in English.\n\n" +
       "[Resource list] (for: kid = elementary, teen = middle/high school, adult = young adults and adults, teacher = teachers and ministers)\nid | title | topics | perspective | for\n" + list + "\n\n" +
       "[What the teacher wrote]\n" +
       "Conversation partner: " + T(inp.who || "아이") + "\n" +
@@ -2766,6 +2813,110 @@ Object.assign(QP_EN.ui, {
   };
 })();
 
+
+/* ===== 2026-12-09 (정기 작업 중간 맞춤) =====
+   한국어판 12월 7~8일 바뀐 곳: 첫 화면 '더 많은 이야기가 궁금하다면?', 'AI 끄기', 연습해 볼 질문(목록 · 질문 한 장), 이용 안내, 최근 바뀐 점,
+   알아볼 수 있는 말 가리기(maskPII)의 영어판. 화면 글은 99-start의 화면 번역이 시작되기 전에 사전에 넣어 둬요. */
+Object.assign(QP_EN.ui, {
+  /* 첫 화면 아래 */
+  "더 많은 이야기가 궁금하다면?": "Want to explore more?",
+  "자료 길잡이 열기": "Open the Resource Guide",
+  "상황 8가지 모두 보기": "See all 8 situations",
+  "책 표지는 실제 표지가 아니라, 자료 길잡이에서 글자로 만든 표지예요.": "The book covers aren't the real covers; they're text covers made for the Resource Guide.",
+  /* AI 끄기 */
+  "AI 끄기": "Turn off AI",
+  "AI 켜기": "Turn on AI",
+  "AI 다시 켜기": "Turn AI back on",
+  "AI를 꺼 두어서, 쓰신 글은 어디로도 보내지 않습니다.": "AI is turned off, so what you write isn't sent anywhere.",
+  "AI를 꺼 두어서 쓰신 글은 어디로도 보내지 않습니다.": "AI is turned off, so what you write isn't sent anywhere.",
+  "글자 크기 같은 설정과 '우리 교회 목록', '이번 주 준비'에 적은 내용만 이 기기에 저장됩니다.": "Only settings like text size, and what you write in 'Our church's list' and 'This week's prep,' are saved on this device.",
+  "글자 크기·AI 끄기 같은 설정과 '우리 교회 목록', '이번 주 준비'에 적은 내용만 이 기기의 브라우저에 저장됩니다.": "Only settings like text size and turning off AI, and what you write in 'Our church's list' and 'This week's prep,' are saved in this device's browser.",
+  /* 이용 안내 */
+  "마지막으로 고친 날: 2026년 12월": "Last updated: December 2026",
+  "'대화 주고받아 보기', '코치에게 귀띔 받기', AI로 받는 '돌아보기', '대화 준비', 그리고 '이번 주 준비' 상담 카드의 첫마디와 다음 주일 첫 문장은 생성형 AI(Anthropic의 Claude)가 만든 내용을 보여 줍니다. 'AI 없이' 표시가 있는 기능은 AI를 쓰지 않고 미리 써 둔 내용만 보여 줍니다.": "'Try a Live Dialogue,' 'Get a hint from the coach,' the AI 'Look back,' 'Conversation prep,' and the first words and next-Sunday first sentence on the 'This week's prep' counsel cards show content made by generative AI (Anthropic's Claude). Features marked 'No AI' don't use AI and show only content written in advance.",
+  "AI를 쓰고 싶지 않으면 이 기기에서 끌 수 있습니다. 끄면 쓰신 글을 어디로도 보내지 않고, 'AI 없이' 표시가 있는 기능과 '이번 주 준비'의 검토한 문장만 씁니다.": "If you'd rather not use AI, you can turn it off on this device. When it's off, nothing you write is sent anywhere, and only the features marked 'No AI' and the reviewed sentences in 'This week's prep' are used.",
+  /* 최근 바뀐 점 */
+  "'이번 주 준비'가 상담 카드로 바뀌었습니다(12월 7일).": "'This week's prep' is now a set of counsel cards (December 7).",
+  "받은 말을 적고 누가 물었는지, 어떤 마음 같았는지 고르면 상담 카드(먼저 이 말부터, 붙들 한 문장, 함께 볼 자료 하나, 다음 주일에 꺼낼 첫 문장)가 한 장씩 나옵니다. 마음까지 고르면 AI가 아이 말에 맞춘 첫마디와 첫 문장을 쓰고, AI를 쓸 수 없으면 검토한 문장으로 보여 줍니다. 첫 화면의 '연습해 볼 질문' 카드는 뺐습니다. 자료 길잡이의 웹·글은 신문 조각·편지 봉투·간판·항공 우편 모양으로, 상황별 안내는 '오늘은 이것 하나'로 바뀌었습니다.": "Write down what you heard, then choose who asked and what they seemed to feel, and counsel cards come up one at a time ('Start with these words,' 'One sentence to hold on to,' 'One resource to look at together,' and 'Your first sentence for next Sunday'). Once you choose the feeling, AI writes first words and a first sentence fitted to the child's words; if AI can't be used, reviewed sentences are shown. The 'Practice questions' card on the home page was removed. In the Resource Guide, websites and articles now look like newspaper clippings, letter envelopes, signboards, and airmail, and the guide by situation became 'Just this one today.'",
+  "질문을 고르면 한 장에 모입니다(12월 7일).": "Choose a question and it all comes together on one page (December 7).",
+  "첫 화면 아래 '다른 도구'를 없애고": "We removed 'Other tools' at the bottom of the home page and added",
+  "'연습해 볼 질문'": "'Practice questions'",
+  "을 두었습니다. 질문을 고르면 마음 먼저, 붙들 한 문장, 익숙한 말로, 소리 내어 연습하기, 함께 볼 그림과 자료가 차례로 이어집니다. 자료 길잡이는 첫 화면 맨 아래 '더 많은 이야기가 궁금하다면?'에서 열고, AI 대화 준비는 '이번 주 준비' 마지막에서 이어 갑니다. 질문 모임 6주 과정은 첫 화면에서 뺐습니다.": ". Choose a question and it walks you through, in order: heart first, one sentence to hold on to, in familiar words, practicing out loud, and art and resources to look at together. Open the Resource Guide from 'Want to explore more?' at the very bottom of the home page; AI conversation prep continues at the end of 'This week's prep.' The six-week question group was removed from the home page.",
+  /* 연습해 볼 질문 · 질문 한 장 */
+  "연습해 볼 질문": "Practice questions",
+  "← 연습해 볼 질문": "← Practice questions",
+  "대답하기 전에": "Before you answer",
+  "선생님의 마음과 교회의 자리 더 읽기 ›": "Read more: The Teacher's Heart and the Church's Place ›",
+  "마음 먼저": "Heart first",
+  "대답을 듣고 나서 위에서 가장 가까운 마음을 골라 보세요. 마음은 짐작하지 말고 물어서 확인해요.": "After hearing their answer, choose the closest feeling above. Don't guess how they feel; ask and check.",
+  "어른께는 존댓말로 바꿔 말씀하세요.": "With adults, say it in a more respectful way.",
+  "어른께는 존댓말로 바꿔 물어보세요.": "With adults, ask in a more respectful way.",
+  "붙들 한 문장": "One sentence to hold on to",
+  "어느 하나를 정답이라고 하지 않습니다.": "We don't call any one of them the right answer.",
+  "익숙한 말로": "In familiar words",
+  "자주 쓰는 말": "Words they often use",
+  "소리 내어 연습하기": "Practice out loud",
+  "알고 있어도 막상 말하려면 막혀요. 한 번은 직접 대답해 보세요.": "Even when you know it, you can get stuck when it's time to say it. Try answering it yourself once.",
+  "장면 시작하기": "Start the scene",
+  "AI와 대화 주고받기": "Talk it through with AI",
+  "AI를 쓰지 않아요": "Doesn't use AI",
+  "선생님 말로 직접 적어 보세요. 막히면 다시 써도 괜찮아요.": "Write it in your own words. If you get stuck, it's fine to rewrite it.",
+  "대화 시작하기": "Start the conversation",
+  "이 질문에 함께 보기 좋은 그림과 자료예요. 위에서 마음을 고르면 그에 맞게 바뀌어요.": "Art and resources that are good to look at together with this question. Choose a feeling above and they'll change to match.",
+  "마음이 흔들릴 때 함께 보기 좋은 그림과 자료예요.": "Art and resources that are good to look at together when their heart is shaken.",
+  "궁금해할 때 함께 보기 좋은 그림과 자료예요.": "Art and resources that are good to look at together when they're curious.",
+  "반박하고 싶을 때 함께 보기 좋은 그림과 자료예요.": "Art and resources that are good to look at together when they want to argue.",
+  "아이가 상처나 위험한 일을 털어놓을 때": "When a child discloses hurt or danger",
+  "'아이가 상처나 위험한 일을 털어놓을 때'": "'When a child discloses hurt or danger'",
+  "자료 길잡이에서 더 보기": "See more in the Resource Guide",
+  "실제로 이런 질문을 받았나요?": "Did you actually get a question like this?",
+  "이번 주 준비": "This week's prep",
+  /* 자료 */
+  "유튜브 채널": "YouTube channel",
+  "교사·청년·어른": "Teachers · young adults · adults",
+  "목회자·전문 사역자": "Pastors · professional ministers",
+  "교사·교역자 (판단 자료)": "Teachers · ministers (for evaluation)"
+});
+(function () {
+  var T = QP_EN.T;
+  var WHO = { "아이": "the child", "부모님": "the parent", "청년": "the young adult" };
+  var WHOS = { "아이": "the child's", "부모님": "the parent's", "청년": "the young adult's" };
+  function cap(x) { x = String(x || ""); return x.charAt(0).toUpperCase() + x.slice(1); }
+  QP_EN.re.unshift(
+    [/^믿지 않는 가족과 이야기할 때, 공과를 준비할 때, 아이 신앙이 흔들릴 때\. 책·영상·강의·상담 기관까지 자료 (\d+)개를 상황별로 골라 두었어요\.$/, function (m, n) { return "When talking with family who don't believe, preparing a lesson, or when a child's faith is wavering: we've picked " + n + " resources by situation, from books, videos, and lectures to counseling organizations."; }],
+    [/^자료는 (\d+)개입니다\. 모두 2026년 11월에 실제로 있는지 확인했고, 매달 링크를 다시 점검합니다\.$/, function (m, n) { return "There are " + n + " resources. In November 2026 we confirmed that they all really exist, and we recheck the links every month."; }],
+    [/^아이와 청년, 부모님께 실제로 자주 받는 질문 (\d+)개예요\. 받은 질문과 가장 비슷한 것을 골라 보세요\. 고르면 마음 살피기부터 연습까지 한 장에 모여 있어요\.$/, function (m, n) { return "Here are " + n + " real questions teachers often get from children, young adults, and parents. Choose the one closest to the question you got. Once you choose, everything from checking how they feel to practicing is gathered on one page."; }],
+    [/^같은 질문이라도 마음에 따라 필요한 것이 달라요\. (아이|부모님|청년)[은는] 지금 어떤 마음일까요\?$/, function (m, w) { return "Even with the same question, what's needed depends on how they feel. How is " + WHO[w] + " feeling right now?"; }],
+    [/^같은 핵심도 상대가 자주 쓰는 말로 옮기면 더 잘 닿아요\. (아이|부모님|청년)[은는] 어떤 말을 자주 쓰나요\?$/, function (m, w) { return "The same core gets through better in the words the other person often uses. What kind of words does " + WHO[w] + " often use?"; }],
+    [/^두 장면에서 대답을 골라 보면, (아이|부모님|청년)의 반응과 코치의 말이 나와요\.$/, function (m, w) { return "Pick answers in two scenes, and you'll see " + WHOS[w] + " reaction and the coach's comments."; }],
+    [/^AI가 이 (아이|부모님|청년) 역할을 해요$/, function (m, w) { return "AI plays " + WHO[w].replace(/^the /, "this "); }],
+    [/^(아이|부모님|청년)의 마음$/, function (m, w) { return cap(WHOS[w]) + " feelings"; }],
+    [/^이런 모습이에요 · (.+)$/, function (m, x) { return "What it looks like · " + T(x); }],
+    [/^그리스도인들의 여러 이해 (\d+)가지$/, function (m, n) { return n + " ways Christians understand this"; }],
+    [/^자료 길잡이에서 '(.+)' 자료 더 보기$/, function (m, x) { return "More resources on '" + T(x) + "' in the Resource Guide"; }]
+  );
+
+  /* 알아볼 수 있는 말 가리기(maskPII, qp-content.js 2026-12-08)의 영어 글 규칙.
+     한국어 규칙(전화번호·이메일 등)을 먼저 하고, 영어 글의 전화번호·학교·주소·교회 이름·'직분+성'을 더 가려요.
+     한국어판처럼 이름만 있는 말은 가리지 않아요(평범한 낱말과 헷갈려서). 원래 글은 이 기기에만 남아요 */
+  var KEEP_CHURCH = /^(?:the|a|an|our|my|your|his|her|their|this|that|another|other|every|any|some|local|big|small|new|old|catholic|orthodox|eastern orthodox|protestant|methodist|presbyterian|baptist|lutheran|anglican|episcopal|pentecostal|evangelical|korean|american|early|whole|mega)(?:\s+(?:catholic|orthodox|protestant|methodist|presbyterian|baptist|lutheran|anglican|episcopal|pentecostal|evangelical|korean|american|local|big|small|new|old))*$/i;
+  var EN_MASK = [
+    [/(?:\+\d{1,3}[\s.-]?)?(?:\(\d{2,4}\)\s?|\d{2,4}[\s.-])\d{3,4}[\s.-]\d{4}\b/g, function () { return "[phone]"; }],
+    [/\b(?:[A-Z][\w'’.-]*\s+){1,4}(?:Elementary|Middle|High|Junior High|Senior High|Primary|Secondary|Grammar|Prep|Preparatory|Christian|Catholic|Charter|Public)\s+School\b/g, function () { return "[school]"; }],
+    [/\b(?:[A-Z][\w'’.-]*\s+){1,4}(?:Academy|University|College)\b|\bUniversity of [A-Z][\w'’-]*(?:\s[A-Z][\w'’-]*){0,3}/g, function () { return "[school]"; }],
+    [/\b(?:homeroom|class)\s*#?\s*\d+(?:\s*-\s*\d+)?\b/gi, function () { return "[class]"; }],
+    [/\b\d{1,5}\s+(?:[A-Z][\w'’.-]*\s+){1,3}(?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Lane|Ln|Drive|Dr|Court|Ct|Way|Place|Pl|Terrace|Circle|Parkway|Pkwy)\b\.?/g, function () { return "[address]"; }],
+    [/\b(?:Apt|Apartment|Unit|Suite)\.?\s*#?\s*\d+[A-Za-z]?\b/g, function () { return "[address]"; }],
+    [/\b((?:[A-Z][\w'’.-]*\s+){1,4})(Church|Chapel|Fellowship|Cathedral)\b/g, function (m, g) { return KEEP_CHURCH.test(g.trim()) ? m : "[church]"; }],
+    [/\b(Pastor|Rev\.|Reverend|Deacon|Deaconess|Elder|Minister|Evangelist|Teacher|Coach)\s+[A-Z][a-z]+(?:\s[A-Z][a-z]+)?/g, function (m, t) { return t; }],
+    [/\b(my name is|his name is|her name is|their name is|named|called)\s+[A-Z][a-z]+/g, function (m, g) { return g + " [name]"; }]
+  ];
+  QP_EN.over.maskPII = function (text) {
+    var f = QP_EN.orig && QP_EN.orig.maskPII, r = f ? f(text) : { t: String(text || ""), n: 0 }, t = r.t, n = r.n || 0;
+    EN_MASK.forEach(function (x) { t = t.replace(x[0], function () { var v = x[1].apply(null, arguments); if (v !== arguments[0]) n++; return v; }); });
+    return { t: t, n: n };
+  };
+})();
 
 /* ===== 99-start.js ===== */
 Object.assign(QP_EN.ui, {
@@ -2810,11 +2961,14 @@ Object.assign(QP_EN.ui, {
     SCEN.forEach(function (s) { s.role = QP_EN.roleKo(s); if (D.SCEN && D.SCEN[s.id]) M(s, D.SCEN[s.id]); });
     if (D.SITS && typeof SITS !== "undefined") SITS.forEach(function (s) { if (D.SITS[s.id]) M(s, D.SITS[s.id]); });
     Object.keys(D).forEach(function (k) { if (k === "SCEN" || k === "SITS") return; var t = g(k); if (t) M(t, D[k]); });
-    if (typeof RISK !== "undefined") RISK.forEach(function (r) { var e = QP_EN.risk[r.k]; if (e) r.text = e.text; });
+    if (typeof RISK !== "undefined") RISK.forEach(function (r) { var e = QP_EN.risk[r.k]; if (e) { r.text = e.text; if (e.short) r.short = e.short; } });
     if (typeof riskOf === "function") {
       window.riskOf = function (text) {
         var t = String(text || "");
-        return RISK.filter(function (r) { return r.words.some(function (w) { return t.indexOf(w) >= 0; }) || !!(QP_EN.risk[r.k] && QP_EN.risk[r.k].re.test(t)); });
+        var list = RISK.filter(function (r) { return r.words.some(function (w) { return t.indexOf(w) >= 0; }) || QP_EN.riskHit(r.k, t); });
+        /* 학대가 함께 잡히고 이단 쪽은 입막음 말에만 걸렸으면 이단 안내는 빼요(qp-content.js의 riskOf와 같아요, 2026-12-08) */
+        var hushOnly = function (r) { return Array.isArray(r.hush) && r.words.filter(function (w) { return t.indexOf(w) >= 0; }).every(function (w) { return r.hush.indexOf(w) >= 0; }) && !(r.k === "cult" && QP_EN.cultStrong(t)); };
+        return list.some(function (r) { return r.k === "abuse"; }) ? list.filter(function (r) { return !hushOnly(r); }) : list;
       };
     }
   } catch (e) { if (window.console) console.error("qp-en data", e); }

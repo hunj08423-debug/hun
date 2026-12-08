@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 영어판(?lang=en): 이 페이지의 영어판을 만들기 전까지는 본 화면 안의 영어 자료 길잡이(상황별로 찾기)로 보내요 (2026-12-09). 영어판을 만들면 이 줄을 지워요 */
+if (/(?:^|[?&])lang=en(?:&|$)/.test(location.search.slice(1))) location.replace("./?view=library&tab=sit&lang=en");</script>
 <title>자료 길잡이 · 그림과 질문 노트</title>
 <meta name="description" content="교사와 부모가 질문 앞에서 꺼내 볼 자료. 상황별로 골라 두고, 출처를 하나하나 확인했어요.">
 <meta property="og:type" content="website">
@@ -57,6 +59,11 @@ h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 700; letter-spac
 .top nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .top .here { font-size: 14px; color: var(--muted); }
 @media (min-width: 900px) { .top nav { display: flex; } .top .here { display: none; } }
+/* 영어판 단추 (2026-12-09): 머리줄 오른쪽 끝, 본 화면의 'English' 단추처럼 */
+.top nav, .top .here { margin-left: auto; }
+.top .lang { display: inline-flex; align-items: center; min-height: 44px; margin-left: 4px; font-size: 14.5px; font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.top .lang:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 900px) { .top .lang { margin-left: 10px; } }
 
 /* 그림 자리 (Google Flow로 만든 그림이 들어갈 곳) */
 .art { position: relative; margin: 0; overflow: hidden; background: var(--shade); }
@@ -626,6 +633,7 @@ dialog#sheet::backdrop { background: rgba(27, 26, 23, .5); }
     <a class="brand" href="index.html">그림과 질문 노트</a>
     <nav aria-label="이 페이지 안에서"><a href="#sit">상황별로 찾기</a><a href="#pick">이번 주 추천</a><a href="#check">확인 기준</a><a href="#all">모든 자료</a></nav>
     <span class="here">자료 길잡이</span>
+    <a class="lang" href="./?view=library&amp;tab=sit&amp;lang=en" lang="en" hreflang="en">English</a>
   </div>
 </header>
 
