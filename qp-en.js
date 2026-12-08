@@ -18,9 +18,21 @@
         var u = new URL(location.href);
         if (on) u.searchParams.delete("lang"); else u.searchParams.set("lang", "en");
         e.preventDefault();
-        location.href = u.pathname + u.search + u.hash;
+        var lib = on ? libKo() : "";
+        location.href = lib || (u.pathname + u.search + u.hash);
       } catch (x) {}
     });
+  }
+  /* 영어판의 자료 길잡이(상황별 · 주제별)를 보다가 '한국어'를 누르면, 한국어판처럼 자료 길잡이 새 페이지(library.html)로 가요.
+     주소를 만드는 방법은 index.html의 libToPage와 같아요. 우리 교회 목록과 다른 화면은 전처럼 그 자리의 한국어판으로 가요 (2026-12-09) */
+  function libKo() {
+    try {
+      if (typeof S === "undefined" || !S || S.view !== "library" || !S.lib) return "";
+      var L = S.lib;
+      if (L.tab === "sit") return "library.html" + (L.sit ? "?sit=" + encodeURIComponent(L.sit) : "");
+      if (L.tab === "topic") return "library.html" + (S.libTag ? "?tag=" + encodeURIComponent(S.libTag) : "");
+    } catch (x) {}
+    return "";
   }
   if (!on) return;
   document.documentElement.lang = "en";
