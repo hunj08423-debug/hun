@@ -100,12 +100,9 @@ var QP_EN = window.QP_EN = { ui: {}, re: [], data: {}, risk: {}, lang: {}, over:
     if (el.nodeName === "A") {
       var h = el.getAttribute("href");
       if (h && /^feel\.html(?:$|[?#])/.test(h) && !/#en$/.test(h)) el.setAttribute("href", h.replace(/#.*$/, "") + "#en");
-      /* 질문과 대화 첫 화면(./ · ./?scene=…)과 다음 주에 다시 꺼내기(next-week.html)로 가는 링크도 영어판으로(2026-12-06) */
-      var q = h && /^(\.\/|index\.html|next-week\.html)(\?[^#]*)?(#.*)?$/.exec(h);
+      /* 질문과 대화 첫 화면(./ · ./?scene=…), 다음 주에 다시 꺼내기(next-week.html), 자료 길잡이(library.html, 2026-12-09)로 가는 링크도 영어판으로(2026-12-06) */
+      var q = h && /^(\.\/|index\.html|next-week\.html|library\.html)(\?[^#]*)?(#.*)?$/.exec(h);
       if (q && !/[?&]lang=en(?:&|$)/.test(q[2] || "")) el.setAttribute("href", q[1] + (q[2] ? q[2] + "&" : "?") + "lang=en" + (q[3] || ""));
-      /* 자료 길잡이 새 페이지(library.html)는 한국어만 있어요. 영어판은 본 화면 안의 자료 길잡이(영어)로 보내요(2026-12-09).
-         상황별(?sit=, #sit)이면 '상황별로 찾기', 그 밖(주제·자료 하나)은 '주제별로 찾기' 탭으로 열어요 */
-      if (h && /^library\.html(?:$|[?#])/.test(h)) el.setAttribute("href", "./?view=library&tab=" + (/[?&#]sit\b/.test(h) ? "sit" : "topic") + "&lang=en");
     }
   }
   function walk(root) {
@@ -2918,6 +2915,20 @@ Object.assign(QP_EN.ui, {
   };
 })();
 
+/* 자료 길잡이: 한국어판처럼 영어판도 새 페이지(library.html?lang=en)에서 열어요 (2026-12-09).
+   index.html의 libToPage와 같은 순서로 보고, 주소 끝에 lang=en만 붙여요. 우리 교회 목록은 지금처럼 이 안에서 열어요 */
+QP_EN.over.libToPage = function () {
+  try {
+    if (S.libStay) { S.libStay = false; return false; }
+    if (S.view === "library") return false;
+    var L = S.lib || {}, fromHome = S.view === "home";
+    if (!fromHome && L.tab === "mine") return false;
+    var q = fromHome ? "" : L.tab === "sit" && L.sit ? "?sit=" + encodeURIComponent(L.sit) : L.tab === "topic" && S.libTag ? "?tag=" + encodeURIComponent(S.libTag) : "";
+    location.href = "library.html" + (q ? q + "&" : "?") + "lang=en";
+    return true;
+  } catch (e) { return false; }
+};
+
 /* ===== 99-start.js ===== */
 Object.assign(QP_EN.ui, {
   "제목·저자 복사": "Copy title & author",
@@ -2956,6 +2967,8 @@ Object.assign(QP_EN.ui, {
     }
     return null;
   }
+  /* 영어로 덮기 전의 한국어 자료 정보를 한 벌 남겨 둬요. 자료 길잡이 새 페이지(library-en.js)가 한국어판과 같은 영상 주소 · 한국어 책 제목을 쓸 때 봐요 (2026-12-09) */
+  try { QP_EN.ko = { RES: typeof RES !== "undefined" ? JSON.parse(JSON.stringify(RES)) : {} }; } catch (e) { QP_EN.ko = { RES: {} }; }
   try {
     /* 이름·학년을 영어로 바꾸기 전에 질문한 사람의 역할을 붙잡아 둡니다(roleOf가 한국어 학년·이름을 봄) */
     SCEN.forEach(function (s) { s.role = QP_EN.roleKo(s); if (D.SCEN && D.SCEN[s.id]) M(s, D.SCEN[s.id]); });
