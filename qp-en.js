@@ -37,5 +37,5 @@
   }
   if (!on) return;
   document.documentElement.lang = "en";
-  document.write('<script src="qp-content-en.js?v=20261209.2"><\/script><script src="qp-landing-en.js?v=20261209.1"><\/script>');
+  document.write('<script src="qp-content-en.js?v=20261209.3"><\/script><script src="qp-landing-en.js?v=20261209.1"><\/script>');
 })();
