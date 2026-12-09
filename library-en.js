@@ -12,7 +12,7 @@
 
   /* ===== 사전 (한국어 → 영어) ===== */
   Object.assign(UI, {
-    "'가나안 성도'를 설문과 심층 면담으로 살펴본 연구서예요. 청년들이 왜 떠나는지 이해하고 싶은 선생님과 교역자께 좋아요.": "A study of 'Canaan Christians' (believers who no longer attend church) based on surveys and in-depth interviews. Good for teachers and ministers who want to understand why young adults leave.",
+    "'가나안 성도'를 설문과 심층 면담으로 살펴본 연구서예요. 청년부터 장년까지, 사람들이 왜 떠나는지 이해하고 싶은 선생님과 교역자께 좋아요.": "A study of 'Canaan Christians' (believers who no longer attend church) based on surveys and in-depth interviews. Good for teachers and ministers who want to understand why people, from young adults to middle-aged adults, leave.", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 자료 소개(HOOK) 한국어가 바뀌어 사전도 함께 */
     "'과학을 알면 신을 믿을 수 없다'는 말, 정말일까요?": "'If you know science, you can't believe in God.' Is that really true?",
     "'그냥 믿어' 대신, 한 번쯤 멈춰서 다시 물어봐도 괜찮을까요?": "Instead of 'just believe,' is it okay to stop for once and ask again?",
     "'그냥 믿어' 말고, 상식으로도 고개가 끄덕여지는 신앙 이야기는 없을까요?": "Instead of 'just believe,' isn't there a way of talking about faith that common sense can nod along to, too?",
@@ -28,7 +28,7 @@
     "1981년에 세운 비영리 사단법인이에요. 기획재정부 공익법인 고시에 주무 관청이 서울특별시교육청으로 올라 있고, 지금 회장은 하주헌 경희대 의대 교수예요. 다만 사단법인 인가 해가 단체 문서마다 1990년과 2000년으로 다르게 적혀 있고, 이사 명단과 정관 전문은 공개된 것을 찾지 못했어요.": "A nonprofit incorporated association founded in 1981. The Ministry of Economy and Finance's public notice on public-interest corporations lists its supervising authority as the Seoul Metropolitan Office of Education. Its current president is Ha Ju-heon, a professor at Kyung Hee University's College of Medicine. However, the year it was approved as an incorporated association is given differently in its documents, as 1990 and as 2000, and we couldn't find a published list of its directors or the full text of its articles of incorporation.",
     "2014년 미국에서 세운 비영리 단체예요. 공동 설립자 팀 매키는 히브리 성경·유대학 박사(위스콘신대 매디슨)이고, 단체 안의 성경학자 팀이 대본을 써요.": "A nonprofit founded in the U.S. in 2014. Co-founder Tim Mackie has a PhD in Hebrew Bible and Jewish studies (University of Wisconsin–Madison), and a team of biblical scholars within the organization writes the scripts.",
     "365일 24시간 · 문자도 돼요": "Find the one where you live",
-    "9~24세 청소년과 부모가 전화나 문자(1388), 카카오톡 '청소년상담1388' 채널, 웹(1388.go.kr)으로 상담받을 수 있어요. 365일 24시간, 무료예요.": "Many places have free helplines where young people and their parents can get counseling by phone, text, or chat. Look up the one where you live.",
+    "9~24세 청소년과 부모가 전화나 문자(1388), 카카오톡 '청소년상담1388' 채널, 웹(1388.go.kr)으로 상담받을 수 있어요. 365일 24시간, 무료예요. 휴대전화로 걸 때는 지역번호를 먼저 눌러요(예: 02-1388).": "Many places have free helplines where young people and their parents can get counseling by phone, text, or chat. Look up the one where you live.", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 자료 소개(HOOK) 한국어가 바뀌어 사전도 함께 */
     "<p style=\"padding:24px;text-align:center\">자료 목록을 보려면 자바스크립트를 켜 주세요.</p>": "<p style=\"padding:24px;text-align:center\">Turn on JavaScript to see the list of resources.</p>",
     "AP · 『위대한 설계』 출간 보도 (2010)": "AP · Report on the publication of The Grand Design (2010)",
     "BiblePlaces · 게헨나 쓰레기장 설 검토 (2011)": "BiblePlaces · Examining the Gehenna garbage-dump theory (2011)",
@@ -89,14 +89,14 @@
     "같은 저자가 일반 독자를 위해 쓴 『바울과 은혜의 능력』(감은사)": "Paul and the Power of Grace, written by the same author for general readers (Korean edition: Gameunsa)",
     "같은 저자가 일반 독자를 위해 쓴 『신약성경이 말하는 예수』(비아토르)": "Jesus According to the New Testament, written by the same author for general readers (Korean edition: Viator)",
     "같이 살펴볼 출발점이에요. 자료마다 붙은 입장·대상·조심할 점은 기획자가 적은 거라 아직 검토 전이에요. 아이에게 건네기 전에 담당 교역자와 한번 같이 봐 주세요.": "It's a starting point for looking things over together. The position, audience, and cautions attached to each resource were written by the site's creator and haven't been reviewed yet. Before handing one to a child, please look it over once with the minister in charge.",
-    "개역개정, 새번역, 공동번역 개정판, 새한글성경 등으로 성경을 읽을 수 있는 곳이에요. 같은 구절을 여러 번역으로 읽다 보면 '이게 무슨 뜻일까?' 하는 질문이 저절로 생겨요.": "A place where you can read the Bible in many translations. As you read the same verse in several translations, the question 'What does this mean?' comes up on its own.",
+    "개역개정, 새번역, 공동번역 개정판 등 여러 번역으로 성경을 읽을 수 있는 곳이에요(새한글성경은 따로 마련된 메뉴에). 같은 구절을 여러 번역으로 읽다 보면 '이게 무슨 뜻일까?' 하는 질문이 저절로 생겨요.": "A place where you can read the Bible in many translations. As you read the same verse in several translations, the question 'What does this mean?' comes up on its own.", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 자료 소개(HOOK) 한국어가 바뀌어 사전도 함께 */
     "개인 채널은 없고, CBS가 운영하는 '잘잘법' 채널에 강의가 올라와 있어요. 이 채널 안에서 '김학철'로 찾은 결과로 연결해요.": "He has no personal channel; his lectures are posted on the 'Jaljalbeop' channel run by CBS (Christian Broadcasting System, a Korean Christian broadcaster). We link to the results of searching for 'Kim Hak-cheol' (김학철) within that channel.",
     "개혁주의 성향": "Reformed-leaning",
     "건넬 때 이렇게 말해 보세요": "When you share it, try saying",
     "건질 한 줄": "The line to take away",
     "검수 과정": "Review process",
     "경향신문": "Kyunghyang Shinmun",
-    "계시록을 박해받던 교회에 보낸 위로와 소망의 편지로 읽게 도와주는 영상이에요. 계시록을 엉뚱하게 푸는 말에 흔들리지 않으려면 이 큰 그림부터 보세요.": "A video that helps you read Revelation as a letter of comfort and hope sent to persecuted churches. To avoid being shaken by far-fetched interpretations of Revelation, start with this big picture.",
+    "계시록을 박해받던 교회에 보낸 위로와 소망의 편지로 읽게 도와주는 영상이에요. 계시록을 엉뚱하게 푸는 말에 흔들리지 않으려면 이 큰 그림부터 보세요. 계시록과 종말을 읽는 방식은 교회마다 달라요. 이 영상은 계시록의 문학 구조와 흐름으로 읽어요.": "A video that helps you read Revelation as a letter of comfort and hope sent to persecuted churches. To avoid being shaken by far-fetched interpretations of Revelation, start with this big picture. Churches read Revelation and the end times differently; this video reads it through its literary structure and flow.", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 자료 소개(HOOK) 한국어가 바뀌어 사전도 함께 */
     "고대 세계의 선물 관습에 비추어 바울의 은혜를 다시 읽는 학술서예요. 은혜를 둘러싼 오랜 논쟁을 깊이 공부하려는 목회자와 전문 사역자에게 권해요.": "An academic book that rereads what Paul says about grace in light of gift customs in the ancient world. Recommended for pastors and ministry professionals who want to study the long debate over grace in depth.",
     "고등부·청년·교사": "High schoolers · young adults · teachers",
     "고르시면 오늘 해 볼 일 하나와 맞는 자료를 같이 보여 드려요.": "Choose one, and we'll show you one thing to try today along with resources that fit.",
@@ -127,7 +127,7 @@
     "교회 밖 일상에서 신앙을 고민하는 당신께": "You who wrestle with faith in everyday life outside the church",
     "교회 사람들에게 실망했을 때, 그래도 함께 살아야 할 이유가 있을까요?": "When you're disappointed in church people, is there still a reason to share life with them?",
     "교회 선별": "Selection by each church",
-    "교회 안 여성 리더십을 두고 입장이 다른 학자들이 각자 글을 쓰고 서로 답하는 책이에요. 여러 입장을 공정하게 알고 싶을 때 선생님이 먼저 읽어 보세요.": "A book in which scholars with different positions on women's leadership in the church each write an essay and respond to one another. When you want to understand the various positions fairly, read it yourself first.",
+    "교회 안 여성 리더십을 두고 평등주의와 상보주의, 두 입장의 학자 넷이 각자 글을 쓰고 서로 답하는 책이에요. 여러 입장을 공정하게 알고 싶을 때 선생님이 먼저 읽어 보세요.": "A book in which four scholars from two positions (egalitarian and complementarian) on women's leadership in the church each write an essay and respond to one another. When you want to understand the positions fairly, read it yourself first.", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 자료 소개(HOOK) 한국어가 바뀌어 사전도 함께 */
     "교회 예배(대면·온라인)에서 틀 수 있어요. 예배 시간의 3분의 1보다 짧게, 내용을 고치지 않고 써야 해요.": "The videos may be shown in church services (in person or online). They must take up less than a third of the service time and be used without changes.",
     "교회 이야기라면 고개를 젓는 친구도, 대학 강의라면 들어 볼까요?": "Might a friend who shakes their head at church talk listen to a university lecture?",
     "교회는 떠났지만 신앙은 놓지 않은 사람들, 왜 떠났고 지금은 어떻게 믿을까요?": "People who have left church but not their faith: why did they leave, and how do they believe now?",
@@ -137,7 +137,12 @@
     "교회에서 자주 만나는 단체라, 찾는 분께 판정 까닭을 보여 드려요. 창조 신앙은 판단하지 않았어요. 과학 사실로 내놓은 설명만 다른 자료와 같은 기준으로 봤는데, 그 설명이 확인된 연구와 달라서 추천하지 않아요. 학회가 새 근거를 내면 같은 기준으로 다시 볼게요.": "Because this is an organization people often come across at church, we show the reasons for our evaluation to those who search for it. We did not judge creation faith. We looked only at the explanations it presents as scientific fact, by the same standard as other resources, and because those explanations differ from established research, we don't recommend it. If the association presents new evidence, we'll look again by the same standard.",
     "구독하면 메일로 와요": "They come by email when you subscribe",
     "구약 각 권 개요": "Old Testament book overviews",
-    "국가아동권리보장원 등의 안내를 정리한 기사": "An article summarizing guidance from Korea's National Center for the Rights of the Child and others",
+    "복음과도시": "The Gospel Coalition", /* 2026-12-09: 간판 이름 */
+    /* 2026-12-09 지훈님 요청(판정표 고칠 점 반영): 오전에 여호수아서 가이드로 바꾼 자료의 한국어 글에 맞는 영어가 빠져 있어 더함 */
+    "바이블프로젝트의 여호수아서 안내예요. 가나안 정복 본문을 어떻게 읽을지도 다뤄요. 영어라서 번역 기능을 켜고 선생님이 먼저 읽어 보세요.": "BibleProject's guide to the book of Joshua. It also covers how to read the conquest of Canaan passages. Read it yourself first.",
+    "여호수아서 흐름 안에서 가나안 정복 본문도 다뤄요": "Covers the conquest of Canaan passages within the flow of Joshua",
+    "영어 안내 · 교사용": "Guide in English · for teachers",
+    "국가아동권리보장원 등의 안내를 정리한 생활정보 기사": "A lifestyle article summarizing guidance from Korea's National Center for the Rights of the Child and others", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 신문 조각 출처 한 줄 */
     "국내 학술지 논문 · 창조과학 비판 (한국학술지인용색인)": "Korean journal article · A critique of creation science (Korea Citation Index)",
     "국내 학위논문과 학술지 논문을 찾을 수 있는 곳이에요. 학위논문은 로그인 없이 원문을 볼 수 있는 경우가 많아요.": "A place to find Korean theses, dissertations, and journal articles. Many theses can be read in full without logging in.",
     "국민일보": "Kukmin Ilbo",
@@ -148,7 +153,7 @@
     "근거": "Sources",
     "급할 때 바로 거는 번호": "Call right away when it's urgent",
     "기도해도 아무 대답이 없는 것 같을 때, 내 믿음이 없는 걸까요?": "When it feels like there's no answer even though you pray, does that mean you lack faith?",
-    "기독교를 의심하는 사람들의 질문에 C. S. 루이스가 답한 짧은 글 모음이에요. 기적을 다룬 글도 있어서, 기적을 믿기 힘들어하는 청소년과 이야기하기 전에 읽어 두면 좋아요.": "A collection of short pieces in which C. S. Lewis answers questions from people who doubt Christianity. Some deal with miracles, so they're good to read before talking with a teen who finds miracles hard to believe.",
+    "신학과 윤리에 관한 질문을 다룬 C. S. 루이스의 에세이와 편지를, 그가 세상을 떠난 뒤 엮은 선집이에요. 기적을 다룬 글도 있어서, 기적을 믿기 힘들어하는 청소년과 이야기하기 전에 읽어 두면 좋아요.": "A collection, compiled after C. S. Lewis's death, of his essays and letters on questions of theology and ethics. Some deal with miracles, so they're good to read before talking with a teen who finds miracles hard to believe.", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 자료 소개(HOOK) 한국어가 바뀌어 사전도 함께 */
     "기독일보 · 양승훈 박사의 회고 (2024)": "Christian Daily (Korea) · Dr. Yang Seung-hoon's reflections (2024)",
     "기사가 인용한 목회데이터연구소 조사": "A Ministry Data Institute survey cited in the article",
     "기사는 노랗게 칠한 한 줄만 읽어도 무엇을 건질지 보여요.": "For articles, just reading the one highlighted line shows you what to take away.",
@@ -195,7 +200,7 @@
     "대본과 스터디 노트, 참고 도서 목록은 공개해요. 영상 속 주장마다 출처를 달지는 않아요.": "It publishes scripts, study notes, and lists of recommended reading. It doesn't cite a source for each claim in the videos.",
     "대상": "Audience",
     "대학 강의를 무료로": "University courses for free",
-    "대학 교수들의 강의를 누구나 무료로 듣는 곳이에요. '종교', '그리스도교'로 찾으면 종교사나 그리스도교 역사 강좌가 나와요. 신앙을 전제하지 않아서 거부감이 덜해요.": "A place where anyone can take university professors' courses for free. Searching for 'religion' (종교) or 'Christianity' (그리스도교) brings up courses on the history of religion or of Christianity. Because they don't presuppose faith, they feel less off-putting.",
+    "대학 교수들의 강의를 누구나 무료로 듣는 곳이에요. '종교', '그리스도교'로 찾으면 종교사나 그리스도교 역사 강좌가 나와요. 학문의 시선으로 다루는 강좌를 고르면 거부감이 덜해요.": "A place where anyone can take university professors' courses for free. Searching for 'religion' (종교) or 'Christianity' (그리스도교) brings up courses on the history of religion or of Christianity. If you pick a course taught from an academic perspective, it feels less off-putting.", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 자료 소개(HOOK) 한국어가 바뀌어 사전도 함께 */
     "더 깊이": "Go deeper",
     "더 찾아보기": "Explore more",
     "던의 다른 책": "More books by Dunn",
@@ -215,7 +220,7 @@
     "맞는 자료가 없어요. 다른 말로 찾아볼까요?": "No matching resources. Try different words?",
     "맞는 추천 자료는 없어요. 아래에서 판정 까닭을 볼 수 있어요.": "No matching recommended resources. You can see the reasons for our evaluation below.",
     "매달": "Each",
-    "매일 묵상 본문과 해설을 볼 수 있는 앱이에요. 젊은 세대를 위한 「새번역 순」, 영어와 함께 읽는 「영한대조 매일성경」도 있어요. 링크는 아이폰용이고, 안드로이드는 플레이 스토어에서 '매일성경'을 찾으세요.": "An app with a daily devotional passage and commentary. There's also Saebeonyeok Sun for young people and the English–Korean Parallel Daily Bible for reading alongside English. The link is for iPhone; on Android, search the Play Store for '매일성경' (Daily Bible).",
+    "매일 묵상 본문과 해설을 볼 수 있는 앱이에요. 젊은 세대를 위한 「새번역 순」, 영어와 함께 읽는 「영한대조 매일성경」도 있어요. 앱은 무료로 받지만 본문을 보려면 회원가입과 정기 구독이 필요해요. 링크는 아이폰용이고, 안드로이드는 플레이 스토어에서 '매일성경'을 찾으세요.": "An app with a daily devotional passage and commentary. There's also Saebeonyeok Sun for young people and the English–Korean Parallel Daily Bible for reading alongside English. The app is free to download, but reading requires sign-up and a subscription. The link is for iPhone; on Android, search the Play Store for '매일성경' (Daily Bible).", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 자료 소개(HOOK) 한국어가 바뀌어 사전도 함께 */
     "맨 아래 학술 명저 서가의 학자들이 일반 독자를 위해 쓴 책": "Books written for general readers by the scholars on the scholarly classics shelf at the bottom",
     "맨 아래에는 목회자·전문 사역자용 서가를 따로 두었어요.": "At the very bottom there's a separate shelf for pastors and ministry professionals.",
     "먼저": "Teacher first",
@@ -229,7 +234,7 @@
     "목회자·전문 사역자": "Pastors · ministry professionals",
     "목회자·전문 사역자용": "For pastors and ministry professionals",
     "무료": "Free",
-    "무신론자 기자가 따져 묻고 그리스도인 천문학자가 답하는 대화 형식이라 술술 읽혀요. 과학 좋아하는 학생과 이야기하기 전에 읽어 두세요.": "An atheist reporter presses with questions and a Christian astronomer answers, so this dialogue reads easily. Read it before talking with a student who loves science.",
+    "가상의 무신론자 기자가 따져 묻고 그리스도인 천문학자가 답하는 대화 형식이라 술술 읽혀요. 과학 좋아하는 학생과 이야기하기 전에 읽어 두세요.": "An imagined atheist reporter presses with questions and a Christian astronomer answers, so this dialogue reads easily. Read it before talking with a student who loves science.", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 자료 소개(HOOK) 한국어가 바뀌어 사전도 함께 */
     "무엇이 달랐나요": "What didn't match?",
     "뭐라고 건넬지 보기": "See what to say when you share it",
     "미국 국립공원관리청 · 그랜드캐니언 지질": "U.S. National Park Service · Grand Canyon geology",
@@ -258,10 +263,10 @@
     "보호 안내부터 보여 드려요": "Shows protection guidance first",
     "보호가 먼저예요": "Protection comes first",
     "복사했어요. 단톡방에 붙여 넣어 보내 주세요.": "Copied. Paste it into your group chat and send it.",
-    "복음 중심의 신학·교리·윤리 글을 한국어로 싣는 곳이에요. 교회 안 청년과 선생님이 질문을 정리할 때 좋아요.": "A site that publishes gospel-centered articles on theology, doctrine, and ethics. Good for young adults and teachers in the church when they're sorting out their questions.",
+    "복음 중심의 신학·교리·윤리 글을 한국어로 싣는 곳이에요. (사)복음과도시가 TGC 코리아·CTC 코리아와 함께 운영해요. 교회 안 청년과 선생님이 질문을 정리할 때 좋아요.": "A site that publishes gospel-centered articles on theology, doctrine, and ethics. Good for young adults and teachers in the church when they're sorting out their questions.", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 자료 소개(HOOK) 한국어가 바뀌어 사전도 함께 */
     "복음서의 예수와 바울이 전한 예수, 같은 분 이야기 맞나요?": "The Jesus of the Gospels and the Jesus Paul proclaimed: are they really the same person?",
     "복음서의 유아기 이야기와 요한복음의 역사성을 낮게 봤다는 비판이 있어요(블롬버그). 전승 속 목격자의 역할을 놓쳤다는 지적도 있어요(『Memories of Jesus』의 필자들). 학계에서 논쟁 중이에요.": "Some criticize it for taking a low view of the historicity of the Gospels' infancy stories and of John's Gospel (Blomberg). Others point out that it overlooks the role of eyewitnesses in the tradition (the contributors to Memories of Jesus). It's under debate among scholars.",
-    "본회퍼가 신학교 공동체를 이끌며 그리스도인이 함께 사는 삶에 대해 쓴 고전이에요. 실망스러운 공동체를 어떻게 바라볼지, 공동체가 왜 선물인지 생각하게 해요.": "A classic Bonhoeffer wrote about Christians' life together while leading a seminary community. It makes you think about how to see a disappointing community, and why community is a gift.",
+    "신학교 공동체를 이끌던 본회퍼가, 그 신학원이 문을 닫은 뒤(1938) 그리스도인이 함께 사는 삶에 대해 쓴 고전이에요. 실망스러운 공동체를 어떻게 바라볼지, 공동체가 왜 선물인지 생각하게 해요.": "A classic on Christians' life together that Bonhoeffer, who had led a seminary community, wrote after that seminary was shut down (1938). It makes you think about how to see a disappointing community, and why community is a gift.", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 자료 소개(HOOK) 한국어가 바뀌어 사전도 함께 */
     "부모와 신앙 이야기를 ‘자주’ 나눈다는 교회 출석 청소년은 12%뿐이에요.": "Only 12% of church-going teens say they ‘often’ talk about faith with their parents.",
     "부분 확인": "Partly confirmed",
     "비신자의 구원, 지옥, 부활처럼 교회 안에서도 생각이 갈리는 주제를 다뤄요. 강의의 해석은 여러 견해 가운데 하나예요.": "It covers topics on which views divide even within the church, such as the salvation of non-believers, hell, and resurrection. The lectures' interpretations are one view among several.",
@@ -273,7 +278,7 @@
     "사랑하는 사람을 잃었을 때, 하나님께 화가 나도 괜찮을까요?": "When you lose someone you love, is it okay to be angry at God?",
     "사실 주장": "Factual claims",
     "상권 표지예요. 알라딘 책 정보는 상·하권 세트로 열려요.": "This is the cover of volume 1. The Aladin book page opens as a two-volume set.",
-    "상식도 신앙도 놓고 싶지 않은 당신께": "You who don't want to let go of either common sense or faith",
+    "상식으로도 성경을 읽고 싶은 당신께": "You who want to read the Bible with common sense too", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 편지 봉투 받는 이 */
     "상황별 안내": "Guide by situation",
     "상황별로 찾기": "Find by situation",
     "새물결플러스": "Saemulgyeol Plus (Korean publisher)",
@@ -282,7 +287,7 @@
     "서로 다른 학술지의 서평 2건(E1)과 저자와 다른 신학 전통의 인정(E2)이 꼭 있어야 하고, E3~E6 가운데 하나를 더 갖춰야 해요.": "It must have two reviews in different academic journals (E1) and recognition from a theological tradition different from the author's (E2), plus one more of E3–E6.",
     "서로 다른 학술지의 서평 2건과, 저자와 다른 신학 전통의 인정이 꼭 있어야 해요. 여기에 상·교재·학계 논의·인용 가운데 하나를 더 갖춰야 해요. 출판사 소개와 추천사, 판매 순위는 근거로 치지 않았어요. 책을 누르고 '믿을 만한 자료인가요?'를 누르면 판정표가 나와요.": "Each needs two reviews in different academic journals and recognition from a theological tradition different from the author's. On top of that, it needs one more of these: an award, use as a textbook, scholarly discussion, or citations. We didn't count publisher descriptions, endorsements, or sales rankings as evidence. Tap a book, then 'Is this a reliable resource?' to see the evaluation table.",
     "서정원 · 상식과 신앙 연구소": "Seo Jeong-won · Institute for Common Sense and Faith",
-    "서정원(상식과 신앙 연구소)이 '상식도 신앙도 놓고 싶지 않은 당신께' 보내는 편지예요. 바벨탑이나 과부의 두 렙돈처럼 익숙한 본문을 새로운 눈으로 다시 읽어 줘요.": "Letters from Seo Jeong-won (Institute for Common Sense and Faith) 'to you who don't want to let go of either common sense or faith.' They reread familiar passages, like the Tower of Babel and the widow's two coins, with fresh eyes.",
+    "서정원(상식과 신앙 연구소)이 '성경에 정말 그렇게 쓰여 있을까요?' 하고 묻는 뉴스레터예요. 바벨탑이나 과부의 두 렙돈처럼 익숙한 본문을 새로운 눈으로 다시 읽어 줘요.": "Seo Jeong-won (Institute for Common Sense and Faith) asks, 'Is that really what the Bible says?' The newsletter rereads familiar passages, like the Tower of Babel and the widow's two coins, with fresh eyes.", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 자료 소개(HOOK) 한국어가 바뀌어 사전도 함께 */
     "선생님에게도, 부모님에게도 말 못 할 고민이 아이에게 있다면요?": "What if a child has a worry they can't tell a teacher or their parents?",
     "선생님이 먼저 볼 자료": "For the teacher to look at first",
     "선하신 하나님과 세상의 악과 고통을 두고 입장이 다른 학자들이 각자 글을 쓰고 서로 답하는 책이에요. 선생님이 먼저 읽고 아이 눈높이로 옮겨 주세요.": "A book in which scholars with different positions on a good God and the evil and suffering in the world each write an essay and respond to one another. Read it first, then put it in terms a child can understand.",
@@ -308,16 +313,16 @@
     "시리즈 가운데 『지옥 논쟁』의 표지예요.": "This is the cover of the series volume on hell (Korean edition).",
     "시리즈를 누르면 펼쳐져요.": "Tap a series to open it.",
     "신앙 입장": "Faith position",
-    "신앙에 해로운 건 의심이 아니라 침묵이라는 연구를 바탕으로, 의심하는 청소년과 대화하는 법을 알려 주는 글이에요. 영어라서 번역 기능을 켜고 읽어 보세요.": "Based on research finding that what harms faith isn't doubt but silence, this article shows how to talk with teens who doubt.",
-    "신앙에 해로운 건 의심이 아니라 침묵이래요. 이 연구가 글의 바탕이에요.": "Research says what harms faith isn't doubt but silence. The article is built on that research.",
+    "연구를 바탕으로 '신앙에 해로운 건 의심이 아니라 침묵'이라고 정리하고, 의심하는 청소년과 대화하는 법을 알려 주는 글이에요(2019). 영어라서 번역 기능을 켜고 읽어 보세요.": "Drawing on research, the author sums up that what harms faith isn't doubt but silence, and shows how to talk with teens who doubt (2019).", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 자료 소개(HOOK) 한국어가 바뀌어 사전도 함께 */
+    "'신앙에 해로운 건 의심이 아니라 침묵'이래요. 연구를 바탕으로 글쓴이가 정리한 말이에요.": "'What harms faith isn't doubt but silence.' It's the author's summary of the research.", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 항공 우편 한 줄 */
     "신약 각 권 개요": "New Testament book overviews",
     "신약성경의 책들이 저마다 그린 예수의 모습을 차례로 짚어 주는 책이에요. 흩어진 성경 이야기를 큰 그림으로 엮을 때 좋아요.": "A book that walks through, one by one, how each New Testament book portrays Jesus. Good for weaving scattered Bible stories into a big picture.",
     "신학자 신재식, 과학철학자 장대익, 종교학자 김윤성": "Theologian Shin Jae-sik, philosopher of science Jang Dae-ik, and religious studies scholar Kim Yun-seong",
     "신학자 신재식, 과학철학자 장대익, 종교학자 김윤성이 과학과 종교를 두고 주고받은 편지 연재예요. 생각이 다른 사람끼리 어떻게 대화하는지 보여 줘요.": "A series of letters on science and religion exchanged by theologian Shin Jae-sik, philosopher of science Jang Dae-ik, and religious studies scholar Kim Yun-seong. It shows how people who think differently can talk with each other.",
     "신학자와 과학철학자가 편지를 주고받으며 토론하면, 어떤 이야기가 오갈까요?": "When a theologian and a philosopher of science debate by exchanging letters, what gets said?",
-    "아내를 잃은 C. S. 루이스가 슬픔 속에서 하나님께 던진 질문을 꾸밈없이 적은 짧은 책이에요. 슬퍼하는 아이를 만나기 전에 선생님이 먼저 읽어 보세요.": "A short book in which C. S. Lewis, after losing his wife, plainly writes down the questions he threw at God in his grief. Read it yourself before meeting a grieving child.",
+    "아내를 잃은 C. S. 루이스가 슬픔 속에서 하나님께 던진 질문을 꾸밈없이 적은 짧은 책이에요(처음엔 가명으로 냈어요). 슬퍼하는 아이를 만나기 전에 선생님이 먼저 읽어 보세요.": "A short book in which C. S. Lewis, after losing his wife, plainly writes down the questions he threw at God in his grief (first published under a pseudonym). Read it yourself before meeting a grieving child.", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 자료 소개(HOOK) 한국어가 바뀌어 사전도 함께 */
     "아동학대 신고": "Report child abuse",
-    "아동학대가 의심되면 112로 신고할 수 있어요. 신고 전에 상담이 먼저 필요하면 보건복지상담센터 129에 물어볼 수 있어요.": "If you suspect child abuse, you can report it to your local emergency number or child-protection services. If you need advice before reporting, many places have a hotline you can ask.",
+    "아동학대가 의심되면 국번 없이 112로 신고할 수 있어요. 신고 전에 상담이 먼저 필요하면 보건복지상담센터 129에 물어보세요. 129의 아동학대 상담은 24시간이에요.": "If you suspect child abuse, you can report it to your local emergency number or child-protection services. If you need advice before reporting, many places have a hotline you can ask.", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 자료 소개(HOOK) 한국어가 바뀌어 사전도 함께 */
     "아이가 '죽고 싶다'고 말했다면, 지금 어디에 전화해야 할까요?": "If a child has said 'I want to die,' where should you call right now?",
     "아이가 '하나님은 왜 전쟁을 하라고 하셨어요?' 하고 물으면, 뭐라고 하실 건가요?": "If a child asks, 'Why did God tell them to go to war?' what will you say?",
     "아이가 '하나님이 진짜 있는지 모르겠어요' 하면, 덜컥 겁부터 나시나요?": "When a child says, 'I don't know if God is real,' does fear grip you first?",
@@ -330,7 +335,7 @@
     "알라딘 책 정보": "Book info on Aladin (Korean bookstore)",
     "알라딘에서 시리즈 보기": "See the series on Aladin (Korean bookstore)",
     "알라딘에서 찾아보기": "Find it on Aladin (Korean bookstore)",
-    "앞 영상에 이어 계시록 12~22장을 정리해요. 1편을 먼저 보고 이어서 보세요.": "Following the previous video, it sums up Revelation 12–22. Watch part 1 first, then this one.",
+    "앞 영상에 이어 계시록 12~22장을 정리해요. 1편을 먼저 보고 이어서 보세요. 계시록과 종말을 읽는 방식은 교회마다 달라요. 이 영상은 계시록의 문학 구조와 흐름으로 읽어요.": "Following the previous video, it sums up Revelation 12–22. Watch part 1 first, then this one. Churches read Revelation and the end times differently; this video reads it through its literary structure and flow.", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 자료 소개(HOOK) 한국어가 바뀌어 사전도 함께 */
     "앱·큐티지": "Apps & devotionals",
     "어느 교단에도 기대지 않고, 한 가지 읽기만 권하지도 않아요.": "It doesn't lean on any denomination or push a single reading.",
     "어떤 입장": "Position",
@@ -434,7 +439,7 @@
     "자료 종류": "Resource types",
     "자료 찾기": "Search resources",
     "자살예방상담": "Suicide and crisis line",
-    "자살을 생각하는 사람이나 그 곁에 있는 사람 누구나 걸 수 있는 상담 번호예요. 아이가 위험해 보이면 혼자 판단하지 말고 보호자와 전문가에게 바로 알려 주세요.": "A line that anyone thinking about suicide, or anyone close to them, can call. Look up the one where you live. If a child seems to be in danger, don't try to judge the situation by yourself; tell their parents or guardians and a professional right away.",
+    "자살을 생각하는 사람이나 그 곁에 있는 사람 누구나 24시간 걸 수 있는 상담 번호예요. 전화가 어렵다면 SNS 상담 '마들랜'도 있어요. 아이가 위험해 보이면 혼자 판단하지 말고 보호자와 전문가에게 바로 알려 주세요.": "A line that anyone thinking about suicide, or anyone close to them, can call. Look up the one where you live. If a child seems to be in danger, don't try to judge the situation by yourself; tell their parents or guardians and a professional right away.", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 자료 소개(HOOK) 한국어가 바뀌어 사전도 함께 */
     "자세히": "Details",
     "자세히 보기": "See details",
     "자유일보 · 산성교회 초청 논란 (2026)": "Jayu Ilbo · Controversy over the Sanseong Church invitation (2026)",
@@ -490,7 +495,7 @@
     "청어람ARMC 메일 매거진 「틈」": "Teum, the Cheongeoram ARMC email magazine",
     "초등 고학년~어른": "Upper elementary to adults",
     "초등 교사용 교재 『씨앗』, 월간 『기도월력』(해외 단체 글 번역 포함), 전 회장 인터뷰에서 과학 사실로 내놓은 주장 8개를 미국·영국 지질조사국, 미국 국립공원관리청, NASA, 동료 검토 학술지와 맞춰 봤어요. 7개가 달랐어요: 지구 나이와 방사성 연대 측정, 빅뱅, 그랜드캐니언과 수평 지층, 조개 화석, 석탄이 생긴 과정, 중간 단계 화석(전이 화석), 공룡과 사람이 함께 살았다는 주장. 나머지 1개(대륙 이동)는 옛날에 대륙이 하나였다는 전제만 맞고, 홍수 때 땅덩이가 1초에 몇 미터씩 움직였다는 핵심은 달랐어요(지금 판은 1년에 1~10cm 움직여요).": "We checked eight claims presented as scientific fact, taken from Ssiat (Seed), a textbook for elementary teachers; the monthly Gido Wollyeok (Prayer Calendar), which includes translated articles from overseas organizations; and an interview with a former president. We compared them with the U.S. and British Geological Surveys, the U.S. National Park Service, NASA, and peer-reviewed journals. Seven differed: the age of the earth and radiometric dating, the Big Bang, the Grand Canyon and its horizontal rock layers, shell fossils, how coal formed, intermediate (transitional) fossils, and the claim that dinosaurs and people lived together. In the remaining one (continental drift), only the premise that the continents were once a single landmass was correct; the core claim, that landmasses moved several meters per second during the Flood, differed (today the plates move 1–10 cm a year).",
-    "초등학교 고학년 어린이의 큐티를 돕는 큐티지예요. 교단마다 큐티지가 다르니 우리 교단 것이 있는지 먼저 확인해 보세요.": "A devotional magazine that helps upper-elementary children with their daily quiet time. Devotional magazines differ from denomination to denomination, so first check whether yours has one.",
+    "초등학생의 큐티를 돕는 큐티지예요(권당 4,500원). 교단마다 큐티지가 다르니 우리 교단 것이 있는지 먼저 확인해 보세요.": "A devotional magazine that helps elementary schoolers with their daily quiet time (4,500 won per issue). Devotional magazines differ from denomination to denomination, so first check whether yours has one.", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 자료 소개(HOOK) 한국어가 바뀌어 사전도 함께 */
     "초등학생부터 교역자까지, 누구에게 맞는지 적었어요.": "From elementary schoolers to ministers, we noted who each one fits.",
     "추신": "P.S.",
     "추천하지 않는 자료": "Not recommended",
@@ -541,7 +546,7 @@
     "한겨레 · 한국과학기술한림원 시조새·말 진화 검증 (2012)": "Hankyoreh · Korean Academy of Science and Technology review of Archaeopteryx and horse evolution (2012)",
     "한국 교회에 관한 여러 조사 결과를 모아 알려 주는 연구소예요. 다음세대 상황을 숫자로 살펴보고 싶은 교역자께 좋아요.": "A research institute that gathers and shares survey results about the Korean church. Good for ministers who want to look at the next generation's situation in numbers.",
     "한국 천주교, 정교회, 그리고 NCCK 회원 교단들이 2014년에 함께 만든 대화 기구예요. 모든 개신교 교단이 참여하는 건 아니에요.": "A dialogue body formed in 2014 by the Catholic Church and the Orthodox Church in Korea, together with member denominations of the National Council of Churches in Korea (NCCK). Not every Protestant denomination takes part.",
-    "한국 천주교회가 제사를 어디까지 허용하고 무엇을 금하는지, 가톨릭식 차례 순서를 소개한 기사예요.": "An article on how far the Catholic Church in Korea permits ancestral rites, what it forbids, and the order of a Catholic-style holiday memorial rite.",
+    "불교와 천주교의 명절 차례를 함께 소개한 2011년 기사예요. 한국 천주교회가 제사를 어디까지 허용하고 무엇을 금하는지, 가톨릭식 차례 순서를 담았어요.": "A 2011 article introducing the holiday memorial rites of Buddhists and Catholics. It covers how far the Catholic Church in Korea permits ancestral rites, what it forbids, and the order of a Catholic-style holiday memorial rite.", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 자료 소개(HOOK) 한국어가 바뀌어 사전도 함께 */
     "한국창조과학회 · 2025 사역보고서": "Korea Association for Creation Research · 2025 ministry report",
     "한국창조과학회 · 『기도월력』 2020년 7월": "Korea Association for Creation Research · Gido Wollyeok (Prayer Calendar), July 2020",
     "한국창조과학회 · 『기도월력』 2022년 11월": "Korea Association for Creation Research · Gido Wollyeok (Prayer Calendar), November 2022",
