@@ -1740,7 +1740,8 @@ QP_EN.askPastorText = function () {
     "bp-image": { kind: "유튜브 검색", url: bp("Image of God"), title: "The Image of God", by: "BibleProject", note: "The Bible's big picture that every person is made in God's image. Also a good basis for respecting neighbors of other faiths." + BPN },
     "bp-joshua": { kind: "유튜브 검색", url: bp("Overview Joshua"), title: "Overview: Joshua", by: "BibleProject", note: "Summarizes the whole flow of the book of Joshua, helping you see hard passages within the larger story." + BPN },
     "bp-justice": { kind: "유튜브 검색", url: bp("Justice"), title: "Justice", by: "BibleProject", note: "A theme video on God's justice as the Bible describes it." + BPN },
-    "bp-canaan": { title: "Why Did God Command the Invasion of Canaan in the Book of Joshua?", by: "BibleProject", note: "An article for teachers on the conquest of Canaan passages." },
+    /* 2026-12-09 지훈님 요청(근거 확인 결과): 원래 글 주소가 여호수아서 가이드로 넘어가서 가이드로 바꿈 */
+    "bp-canaan": { title: "Guide to the Book of Joshua", by: "BibleProject", note: "BibleProject's guide to the book of Joshua, including how to read the conquest of Canaan passages." },
     "bp-john": { kind: "유튜브 검색", url: bp("Overview John 1-12"), title: "Overview: John 1–12", by: "BibleProject", note: "Shows how the signs, including the loaves and fish, reveal who Jesus is." + BPN },
     "bp-spirit": { kind: "유튜브 검색", url: bp("Holy Spirit"), title: "The Holy Spirit", by: "BibleProject", note: "How the Holy Spirit appears across the whole Bible." + BPN },
     "bp-rev1": { kind: "유튜브 검색", url: bp("Overview Revelation 1-11"), title: "Overview: Revelation 1–11", by: "BibleProject", note: "Helps you read Revelation not as a secret code but as a book of comfort and hope given to a persecuted church." + BPN },
@@ -1812,12 +1813,14 @@ QP_EN.askPastorText = function () {
     "fuller-doubt": { v: "Youth ministry research (evangelical seminary)" },
     "news-sangsin": { v: "'From Common Sense to Common Sense' · rereading the Bible" },
     "news-teum": { v: "Christians' everyday life and society" },
-    "book-spectrum": { v: "Several positions in one book (a debate among scholars)", c: "It's in-depth, so read it yourself first and put it in terms the child can grasp." },
+    /* 2026-12-09 지훈님 요청(근거 확인 결과): 교단마다 공식 입장이 다른 주제가 있어 교역자와 먼저 상의할 자료임을 밝힘 */
+    "book-spectrum": { v: "Several positions in one book (a debate among scholars)", c: "It's in-depth, so read it yourself first and put it in terms the child can grasp. Some books in the series take up topics on which denominations officially differ, such as women's ordination. If your church belongs to a denomination that does not ordain women (in Korea, for example, the Hapdong and Kosin Presbyterian churches), talk with your pastor first." },
     "book-keller2": { v: "Evangelical apologetics (Presbyterian pastor)" },
     "book-lewis-mere": { v: "What Christians believe together across denominations (Anglican lay writer)" },
     // "web-veritas": { v: "Faith and scholarship conversations at universities" },
     "web-pressian-dialog": { v: "Public dialogue among a theologian, a philosopher of science, and a scholar of religion", c: "Some pieces strongly criticize creation science. If your church teaches creation science, look it over with a minister first." },
-    "book-yancey": { v: "Faith essays by an evangelical writer" },
+    /* 2026-12-09 지훈님 요청(근거 확인 결과): 저자의 2026년 1월 고백·은퇴를 짧게 — 사생활 부분은 빼고, 자세한 건 판정표 시트에만 */
+    "book-yancey": { v: "Faith essays by an evangelical writer", c: "In January 2026 the author stepped away from writing and speaking over conduct he himself called wrong. Know this yourself before passing the book on." },
     "book-kang": { v: "A philosopher's introduction to theology" },
     "org-mhdata": { v: "Surveys and statistics on the Korean church" },
     "web-bskorea": { v: "Free online Bible with many translations" },
@@ -1836,7 +1839,8 @@ QP_EN.askPastorText = function () {
     "edu-gatekeeper": { v: "Public suicide-prevention training" },
     "org-cult": { v: "Cult counseling" },
     "org-ieum": { v: "Recovery community for people who have left cults" },
-    "media-hd": { v: "Cult information magazine" },
+    /* 2026-12-09 지훈님 요청(근거 확인 결과): 이단 자료를 수업에 옮길 때 조심할 점 — 사람 얼굴이 나오는 사진·영상 쓰지 않기, 낙인 대신 확인된 사실 */
+    "media-hd": { v: "Cult information magazine", c: "Cult information carries judgments about specific groups and people. When you bring it into a lesson, don't use photos or videos that show people's faces (especially children's), and pass on only verified facts instead of labels." },
     "book-gaanan": { v: "Sociology of religion research (surveys and interviews of 'Canaan Christians')" },
     "book-bonhoeffer": { v: "A classic by a Lutheran pastor and theologian (Confessing Church)" },
     "book-rediscover": { v: "Evangelical pastors who stress the need for the local church", c: "Handed straight to a young adult who has left church, it can sound like a lecture. Read it yourself first, and share it only after you've listened well to that young adult's story." },
@@ -1879,7 +1883,7 @@ QP_EN.askPastorText = function () {
       steps: ["Go to the site and choose from lists such as the Old Testament and New Testament book overviews and the Bible's themes.", "Videos can be watched on YouTube, and many can be downloaded. If the internet in your classroom is weak, download them ahead of time.", "Watch it yourself first, then after watching together, open the conversation with \"What part was newest to you?\""],
       tricky: ["They're short but packed with information. Watch just one at a time.", "Some interpretations, such as of Genesis 1, are accepted to different degrees by different churches. Look at the caution notes attached to each resource here as well."],
       say: "There's a short video that talks about something like what you asked. Shall we watch it together next week and talk about it?" },
-    "bp-canaan": { need: "Free", form: "Article (for teachers)",
+    "bp-canaan": { need: "Free", form: "Guide (for teachers)", /* 2026-12-09 지훈님 요청: 글 → 안내 */
       steps: ["Read it yourself first.", "Instead of this article, give the children the videos on the same topic ('Overview: Joshua,' 'Justice')."],
       tricky: ["It's long. It isn't a resource to hand to children but an article for teachers to read while preparing."] },
     "fuller-doubt": { need: "Free", form: "Article (for teachers)",
