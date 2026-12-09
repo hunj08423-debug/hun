@@ -1810,7 +1810,7 @@ QP_EN.askPastorText = function () {
     "book-communion": { v: "Joint Catholic–Lutheran report (not a final doctrinal agreement)" }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 표시 */
     "org-faithorder": { v: "Dialogue body of Catholic, Orthodox, and some Protestant denominations" },
     "yt-gwasin": { v: "Dialogue between science and faith (a different position from creation science)", c: "Don't hand it out of the blue to a child from a family that believes in a literal six-day creation." },
-    "yt-kim": { v: "Bible lectures by a New Testament scholar", c: "These are results found within the Jaljalbeop channel, so a few episodes without Prof. Kim are mixed in." },
+    "yt-kim": { v: "Bible lectures by a New Testament scholar", c: "These are results found within the Jaljalbeop channel, so a few episodes without Prof. Kim are mixed in. Only a few lectures, including the two representative lectures and the hell episode (no. 211), have been fact-checked." }, /* 2026-12-09 지훈님 요청(13:25): 사실을 확인한 범위 */
     "fuller-doubt": { v: "Youth ministry research (evangelical seminary)", c: "'Not doubt but silence' is the author's summary of the research. Sharing the whole article needs permission, so pass on the link." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 조심할 점 */
     "news-sangsin": { v: "'From Common Sense to Common Sense' · rereading the Bible" },
     "news-teum": { v: "Christians' everyday life and society" },
@@ -1897,8 +1897,9 @@ QP_EN.askPastorText = function () {
     "yt-gwasin": { need: "Free", form: "YouTube channel",
       steps: ["Clicking the link opens Gwasin Tube, the YouTube channel Gwasindae runs itself.", "Under 'Playlists,' choose 'Gwasindae Basic Course' (its name is in Korean) to watch from lecture 1 in order."],
       tricky: ["Don't hand it out of the blue to a child from a family that believes in a literal six-day creation."] },
-    "yt-kim": { need: "Free", form: "YouTube channel",
-      steps: ["Clicking the link opens the results for 'Kim Hak-cheol' (김학철) on CBS's official 'Jaljalbeop' channel.", "Choose videos with 'Prof. Kim Hak-cheol' (김학철 교수) in the title."],
+    "yt-kim": { need: "Free", form: "YouTube channel", /* 2026-12-09 지훈님 요청(13:25): 대표 강의 두 편(picks) */
+      picks: [["Basic concepts of heaven, resurrection and hell (Jaljalbeop compilation · 2 h 52 min · in Korean)", "https://www.youtube.com/watch?v=QppRHVKBPP0"], ["The art of living learned from the wisdom books (Jaljalbeop public lecture, full version · 3 h 32 min · in Korean)", "https://www.youtube.com/watch?v=sZ3lGWtxnmY"]],
+      steps: ["Start with the two representative lectures we fact-checked, above. They are long, so you can pick just the parts you need (Korean only; turn on auto-translated captions).", "For other lectures, the button below opens the results for 'Kim Hak-cheol' (김학철) on CBS's official 'Jaljalbeop' channel. Choose videos with 'Prof. Kim Hak-cheol' (김학철 교수) in the title."],
       tricky: ["Jaljalbeop episodes without Prof. Kim can also be mixed in."] }
   };
   /* 영어판 독자에게 한국어로만 된 자료 */
