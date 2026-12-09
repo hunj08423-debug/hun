@@ -448,6 +448,10 @@ h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 700; letter-spac
 .vd-marks dt { color: var(--muted); }
 .vd-marks dd { margin: 0; color: var(--ink2); }
 .vd-src { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.7; }
+/* 2026-12-09 지훈님 요청(15:05): ③을 두괄식으로(결론 → 핵심 주장 → 곁가지), 근거도 나눠 보여 줌 */
+.vd-rows p.vd-sub { margin-top: 8px; white-space: pre-line; }
+.vd-k { display: block; margin-bottom: 1px; color: var(--ink); font-size: 13px; font-weight: 600; }
+.vd-sg { margin: 10px 0 4px; color: var(--ink2); font-size: 12.5px; font-weight: 600; }
 .vd-src a { color: var(--ink2); text-underline-offset: 3px; }
 .vd-foot { margin: 16px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
 
@@ -735,7 +739,7 @@ dialog#sheet::backdrop { background: rgba(27, 26, 23, .5); }
 <script src="qp-content.js?v=20261209.6"></script><!-- 2026-12-09 지훈님 요청(13:25): 김학철 대표 강의 ③ — 판 번호 올림 --><!-- 2026-12-09 지훈님 요청(13:25): 바이블프로젝트 '기준 통과' — 판 번호 올림 · 2026-12-09 지훈님 요청: 창조과학회 판정 까닭을 '입장 차이 / 사실 오류'로 나눠 설명 — 바뀐 글이 바로 보이게 판 번호 올림 -->
 <!-- 영어판(?lang=en): qp-en.js가 영어 내용과 번역 엔진(qp-content-en.js)을 부르고, 이 페이지 사전(library-en.js)을 더 불러와요. 한국어 화면에는 아무 영향이 없어요 -->
 <script src="qp-en.js?v=20261209.5"></script><!-- 2026-12-09 지훈님 요청(13:25): 김학철 대표 강의 ③ — 판 번호 올림 --><!-- 2026-12-09 지훈님 요청(13:25): 바이블프로젝트 '기준 통과' — 판 번호 올림 · 2026-12-09 지훈님 요청: 창조과학회 판정 까닭을 '입장 차이 / 사실 오류'로 나눠 설명 — 영어 자료 판 번호 올림 -->
-<script>if (window.QP_LANG === "en") document.write('<script src="library-en.js?v=20261209.6"><\/script>');</script><!-- 2026-12-09 지훈님 요청(13:25): 김학철 대표 강의 ③ — 영어 사전 판 번호 올림 · 2026-12-09 지훈님 요청(14:15): 비아토르 표지 — 영어 사전 판 번호 올림 · 2026-12-09 지훈님 요청: 창조과학회 판정 까닭을 '입장 차이 / 사실 오류'로 나눠 설명 — 영어 사전 판 번호 올림 -->
+<script>if (window.QP_LANG === "en") document.write('<script src="library-en.js?v=20261209.8"><\/script>');</script><!-- 2026-12-09 지훈님 요청(15:14): ③을 김학철과 같은 두괄식 틀로(결론 → 핵심 주장 → 곁가지), 근거도 묶음으로 — 영어 사전 판 번호 올림 · 2026-12-09 지훈님 요청(15:05): ③을 두괄식으로(결론 → 핵심 주장 → 곁가지), 근거도 나눠 보여 줌 — 영어 사전 판 번호 올림 · 2026-12-09 지훈님 요청(13:25): 김학철 대표 강의 ③ — 영어 사전 판 번호 올림 · 2026-12-09 지훈님 요청(14:15): 비아토르 표지 — 영어 사전 판 번호 올림 · 2026-12-09 지훈님 요청: 창조과학회 판정 까닭을 '입장 차이 / 사실 오류'로 나눠 설명 — 영어 사전 판 번호 올림 -->
 <script>
 {
 /* 영어판(?lang=en): 화면 글은 library-en.js와 qp-content-en.js가 영어로 바꿔요. 찾기 · 복사처럼 화면 밖에서 쓰는 글만 TR로 바꾸고,
@@ -1394,7 +1398,7 @@ const VERDICT = {
     rows: [
       ["①", "만든 사람·곳", "y", "김학철 교수는 연세대 학부대학에서 신약성서와 기독교 교양을 가르치는 신약학자이고, 한국신약학회 편집위원장을 지냈어요. 소설가 김학철과는 다른 사람이에요."],
       ["②", "공식 채널", "y", "개인 채널은 없고, CBS가 운영하는 '잘잘법' 채널에 강의가 올라와 있어요. 사실을 확인한 대표 강의 두 편과, 이 채널 안에서 '김학철'로 찾은 결과로 연결해요."],
-      ["③", "사실 주장", "y", "앞서 본 강의 5편과 대표 강의 두 편(천국·부활·지옥 몰아보기, 지혜서 공개 강연)의 자막에서 사실 주장을 골라 원래 출처와 맞춰 봤어요. 칼뱅이 요한계시록 주석을 쓰지 않았다는 것, 1997년 미국 여론조사 수치(로랑 베그의 책 『도덕적 인간은 왜 나쁜 사회를 만드는가』에 소개됨), 강의에서 읽은 성경 본문이 맞았어요. 곁가지 착오가 몇 곳 있어요(자막 기준): 힌놈 골짜기가 '늘 불타는 쓰레기장'이었다는 설명(옛 기록이나 발굴로 확인되지 않음), 조선에 콜레라가 처음 돈 때를 '18세기'라 함(1821년), 송과선이 '존재하지 않는다'고 함(실제로 있는 뇌 속 기관), 우주의 '97%'가 암흑물질·암흑에너지라 함(약 95%), 달마의 면벽 수행을 '10년'이라 함(전승은 9년), 고대 도시에서는 시민이 아니면 법정에 호소할 수 없었다고 함(로마에는 외국인 소송을 맡는 법무관이 있었음). 모두 예화나 배경 설명이라 강의의 결론과는 상관없어요. 채널의 다른 강의는 아직 확인하지 않았어요."],
+      ["③", "사실 주장", "y", ["대표 강의 두 편과 앞서 본 강의 5편의 사실 주장을 원래 출처와 맞춰 봤어요. 강의의 핵심 주장을 받치는 사실은 맞았고, 그 밖에 예화와 배경 설명에서 곁가지 착오가 몇 곳 있었어요(자막 기준). 채널의 다른 강의는 아직 확인하지 않았어요.", ["핵심 주장 — 맞음", "· 부활 — 고린도전서 15장의 목격자 목록, 마가복음이 16장 8절에서 끝난다는 학계 다수설(가장 오래된 사본에는 9~20절이 없음 — NIV 난외주)\n· 영혼 — 히브리어 '네페쉬'와 헬라어 '프쉬케'가 생명·목숨·사람 자신을 두루 가리킨다는 것(BDB·스트롱 사전), 영혼불멸 사상이 그리스의 오르페우스교·피타고라스학파와 플라톤 쪽에서 자랐다는 설명(스탠퍼드 철학 백과)\n· 지혜서 — '호크마'의 첫 뜻이 '기술'이라는 것과 잠언 31장 '현숙한 여인'의 '하일'이 '능력'이라는 것(BDB), 전도서 1장 2절과 12장 8절이 같은 말 '헤벨'로 책의 앞뒤를 감싼다는 것(Bible Hub)\n· 앞서 본 강의 — 칼뱅이 요한계시록 주석을 쓰지 않았다는 것(CCEL)"], ["곁가지 착오 — 결론과 상관없음", "· 힌놈 골짜기가 '늘 불타는 쓰레기장'이었다는 설명 → 옛 기록이나 발굴로 확인되지 않음(BiblePlaces)\n· 조선에 콜레라가 처음 돈 때를 '18세기'라 함 → 1821년(한국민족문화대백과사전)\n· 송과선이 '존재하지 않는다'고 함 → 실제로 있는 뇌 속 기관(NCBI)\n· 우주의 '97%'가 암흑물질·암흑에너지라 함 → 약 95%(ESA)\n· 달마의 면벽 수행을 '10년'이라 함 → 전승은 9년(한국민족문화대백과사전)\n· 고대 도시에서는 시민이 아니면 법정에 호소할 수 없었다고 함 → 로마에는 외국인 소송을 맡는 법무관이 있었음(브리태니커)"]]], /* 2026-12-09 지훈님 요청(15:05): ③을 두괄식으로(결론 → 핵심 주장 → 곁가지), 근거도 나눠 보여 줌 */,
       ["④", "참고 문헌", "n", "영상 설명란에 참고 문헌 목록이 없어요."],
       ["⑤", "검수 과정", "p", "요한계시록 특강은 한국신약학회와 함께 만들었어요. 다른 회차를 누가 검토하는지는 밝힌 것이 없어요."]
     ],
@@ -1405,25 +1409,38 @@ const VERDICT = {
       ["이용 조건", "CBS가 만든 영상이에요. 외부 링크나 교회 상영에 대해 따로 밝힌 허락 범위를 찾지 못해, 유튜브 링크로만 소개해요."],
       ["대상", "청년·교사·어른"]
     ],
-    src: [
-      ["잘잘법 요한계시록 특강 1강 · 한국신약학회와 함께 (2020)", "https://www.youtube.com/watch?v=vRy6NLzzAF8"],
-      ["잘잘법 요한계시록 특강 4강 · 강사 소개 (2020)", "https://www.youtube.com/watch?v=f5POjfEQCDU"],
-      ["크리스천투데이 · 『교양으로 읽는 기독교』 서평 (2026)", "https://www.christiantoday.co.kr/news/372797"],
-      ["손현보 목사의 비난과 이를 반박한 기사 (2026)", "https://www.logosian.com/news/articleView.html?idxno=13835"],
-      ["자유일보 · 산성교회 초청 논란 (2026)", "https://www.jayupress.com/news/articleView.html?idxno=54338"],
-      ["잘잘법 채널 (CBS)", "https://www.youtube.com/@jaljalroad"],
-      ["잘잘법 몰아보기 · 천국·부활·지옥에 대한 기본개념 (2024)", "https://www.youtube.com/watch?v=QppRHVKBPP0"], /* 2026-12-09 지훈님 요청(13:25): 대표 강의 ③ */
-      ["잘잘법 공개 강연회 풀버전 · 지혜서를 통해 배우는 삶의 기술 (2025)", "https://www.youtube.com/watch?v=sZ3lGWtxnmY"], /* 2026-12-09 지훈님 요청(13:25): 대표 강의 ③ */
-      ["한국민족문화대백과사전 · 콜레라 (1821년 첫 대유행)", "https://encykorea.aks.ac.kr/Article/E0058644"], /* 2026-12-09 지훈님 요청(13:25): 대표 강의 ③ 근거 */
-      ["NCBI StatPearls · 송과선 (Physiology, Pineal Gland)", "https://www.ncbi.nlm.nih.gov/books/NBK525955/"], /* 2026-12-09 지훈님 요청(13:25): 대표 강의 ③ 근거 */
-      ["ESA · 암흑 우주 (암흑물질·암흑에너지가 95%)", "https://www.esa.int/articles/about-us/directorates/science/euclid/the-dark-universe"], /* 2026-12-09 지훈님 요청(13:25): 대표 강의 ③ 근거 */
-      ["한국민족문화대백과사전 · 달마의 면벽구년", "https://encykorea.aks.ac.kr/Article/E0078280"], /* 2026-12-09 지훈님 요청(13:25): 대표 강의 ③ 근거 */
-      ["브리태니커 · 로마 법무관 (외국인 소송)", "https://www.britannica.com/topic/praetor"], /* 2026-12-09 지훈님 요청(13:25): 대표 강의 ③ 근거 */
-      ["예스24 · 로랑 베그 『도덕적 인간은 왜 나쁜 사회를 만드는가』 (부키, 2013)", "https://www.yes24.com/product/goods/128568656"], /* 2026-12-09 지훈님 요청(13:25): 대표 강의 ③ 근거 */
-      ["잘잘법 211회 '지옥은 정말 있나요?'", "https://www.youtube.com/watch?v=MkI_5im80Lg"],
-      ["CCEL · 칼뱅 주석 목록 (요한계시록은 없음)", "https://ccel.org/ccel/calvin/calcom/calcom.iv.html"],
-      ["Deseret News · U.S. News 여론조사 보도 (1997)", "https://www.deseret.com/1997/3/23/19302090/americans-heaven-bound-for-sure/"],
-      ["BiblePlaces · 게헨나 쓰레기장 설 검토 (2011)", "https://www.bibleplaces.com/blog/2011/04/myth-of-burning-garbage-dump-of-gehenna/"]
+    srcGroups: [ /* 2026-12-09 지훈님 요청(15:05): ③을 두괄식으로(결론 → 핵심 주장 → 곁가지), 근거도 나눠 보여 줌 */
+      ["핵심 주장 근거", [
+        ["CCEL · 칼뱅 주석 목록 (요한계시록은 없음)", "https://ccel.org/ccel/calvin/calcom/calcom.iv.html"],
+        ["NIV · 마가복음 16장 (9~20절 앞 난외주)", "https://www.biblegateway.com/passage/?search=Mark+16&version=NIV"],
+        ["Bible Hub · 네페쉬(נֶפֶשׁ) — BDB·스트롱 사전", "https://biblehub.com/hebrew/5315.htm"],
+        ["Bible Hub · 프쉬케(ψυχή) — 사전", "https://biblehub.com/greek/5590.htm"],
+        ["스탠퍼드 철학 백과 · 고대의 영혼론", "https://plato.stanford.edu/entries/ancient-soul/"],
+        ["Bible Hub · 호크마(חָכְמָה) — BDB", "https://biblehub.com/hebrew/2451.htm"],
+        ["Bible Hub · 하일(חַיִל) — BDB", "https://biblehub.com/hebrew/2428.htm"],
+        ["Bible Hub · 헤벨(הֶבֶל) — 전도서 1:2·12:8", "https://biblehub.com/hebrew/1892.htm"]
+      ]],
+      ["곁가지 착오 근거", [
+        ["BiblePlaces · 게헨나 쓰레기장 설 검토 (2011)", "https://www.bibleplaces.com/blog/2011/04/myth-of-burning-garbage-dump-of-gehenna/"],
+        ["한국민족문화대백과사전 · 콜레라 (1821년 첫 대유행)", "https://encykorea.aks.ac.kr/Article/E0058644"],
+        ["NCBI StatPearls · 송과선 (Physiology, Pineal Gland)", "https://www.ncbi.nlm.nih.gov/books/NBK525955/"],
+        ["ESA · 암흑 우주 (암흑물질·암흑에너지가 95%)", "https://www.esa.int/articles/about-us/directorates/science/euclid/the-dark-universe"],
+        ["한국민족문화대백과사전 · 달마의 면벽구년", "https://encykorea.aks.ac.kr/Article/E0078280"],
+        ["브리태니커 · 로마 법무관 (외국인 소송)", "https://www.britannica.com/topic/praetor"]
+      ]],
+      ["강의 · 바깥 평가 · 그 밖의 근거", [
+        ["잘잘법 몰아보기 · 천국·부활·지옥에 대한 기본개념 (2024)", "https://www.youtube.com/watch?v=QppRHVKBPP0"],
+        ["잘잘법 공개 강연회 풀버전 · 지혜서를 통해 배우는 삶의 기술 (2025)", "https://www.youtube.com/watch?v=sZ3lGWtxnmY"],
+        ["잘잘법 211회 '지옥은 정말 있나요?'", "https://www.youtube.com/watch?v=MkI_5im80Lg"],
+        ["잘잘법 요한계시록 특강 1강 · 한국신약학회와 함께 (2020)", "https://www.youtube.com/watch?v=vRy6NLzzAF8"],
+        ["잘잘법 요한계시록 특강 4강 · 강사 소개 (2020)", "https://www.youtube.com/watch?v=f5POjfEQCDU"],
+        ["잘잘법 채널 (CBS)", "https://www.youtube.com/@jaljalroad"],
+        ["Deseret News · U.S. News 여론조사 보도 (1997)", "https://www.deseret.com/1997/3/23/19302090/americans-heaven-bound-for-sure/"],
+        ["예스24 · 로랑 베그 『도덕적 인간은 왜 나쁜 사회를 만드는가』 (부키, 2013)", "https://www.yes24.com/product/goods/128568656"],
+        ["크리스천투데이 · 『교양으로 읽는 기독교』 서평 (2026)", "https://www.christiantoday.co.kr/news/372797"],
+        ["손현보 목사의 비난과 이를 반박한 기사 (2026)", "https://www.logosian.com/news/articleView.html?idxno=13835"],
+        ["자유일보 · 산성교회 초청 논란 (2026)", "https://www.jayupress.com/news/articleView.html?idxno=54338"]
+      ]]
     ]
   },
   "yt-gwasin": {
@@ -1432,7 +1449,7 @@ const VERDICT = {
     rows: [
       ["①", "만든 사람·곳", "y", "과학과 신학을 연구하고 가르치는 비영리 단체예요(2026년 10주년). 이사장은 팽동국 교수(제주대 해양시스템공학)이고, 서울대 우종학 교수를 비롯한 과학자·신학자들이 이사와 자문위원으로 참여해요."],
       ["②", "공식 채널", "y", "단체가 직접 운영하는 공식 채널 '과신Tube'로 연결해요."],
-      ["③", "사실 주장", "y", "기초과정 5편의 자막에서 사실 주장을 골라 원래 출처와 맞춰 봤어요. 우주 나이 약 138억 년, 태양계가 은하 중심에서 약 2만 5천 광년 떨어져 있다는 것, 어셔가 창조를 기원전 4004년 10월로 계산했다는 것이 맞았어요. 해왕성 발견(1846년)을 1848년으로, 호킹의 『위대한 설계』(2010년)를 2012년 책으로 말한 작은 착오가 있어요(자막 기준). 강의의 결론과는 상관없는 곁가지예요."],
+      ["③", "사실 주장", "y", ["기초과정 5편의 자막에서 사실 주장을 골라 원래 출처와 맞춰 봤어요. 강의의 핵심 주장을 받치는 사실은 맞았고, 그 밖에 곁가지 착오가 두 곳 있었어요(자막 기준). 채널의 다른 강의는 아직 확인하지 않았어요.", ["핵심 주장 — 맞음", "· 우주의 나이 — 약 138억 년(NASA · 플랑크 위성)\n· 태양계의 자리 — 은하 중심에서 약 2만 5천 광년(NASA)\n· 젊은 지구 연대의 역사 — 어셔가 창조를 기원전 4004년 10월로 계산했다는 것(오하이오주립대 · 어셔 발췌)"], ["곁가지 착오 — 결론과 상관없음", "· 해왕성 발견을 '1848년'이라 함 → 1846년(NASA)\n· 호킹의 『위대한 설계』를 '2012년' 책이라 함 → 2010년(AP 보도)"]]] /* 2026-12-09 지훈님 요청(15:14): ③을 김학철과 같은 두괄식 틀로(결론 → 핵심 주장 → 곁가지), 근거도 묶음으로 */,
       ["④", "참고 문헌", "n", "영상 설명란에 참고 문헌을 다는지 확인하지 못했어요."],
       ["⑤", "검수 과정", "n", "영상을 누가 어떤 절차로 검토하는지 밝힌 것이 없어요. 번역 글 일부에만 감수자를 적어요."]
     ],
@@ -1443,17 +1460,23 @@ const VERDICT = {
       ["이용 조건", "외부 링크나 교회 상영에 대해 따로 밝힌 허락 범위를 찾지 못해, 유튜브 링크로만 소개해요."],
       ["대상", "고등부·청년·교사"]
     ],
-    src: [
-      ["과신대 비전", "https://www.scitheo.or.kr/vision"],
-      ["과신대 섬기는 사람들 (2026)", "https://www.scitheo.or.kr/team"],
-      ["뉴스앤조이 · 과신대 10주년 포럼 (2026)", "https://www.newsnjoy.or.kr/news/articleView.html?idxno=400566"],
-      ["컵뉴스 · 한국창조과학회의 반박 (2020)", "http://www.cupnews.kr/news/articleView.html?idxno=14190"],
-      ["과신Tube 채널", "https://www.youtube.com/@scitheotube"],
-      ["NASA · 플랑크 위성이 잰 우주 나이 (2018)", "https://science.nasa.gov/image-article/apod-2018-july-22-planck-maps-the-microwave-background/"],
-      ["NASA · 우리은하 (Imagine the Universe)", "https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html"],
-      ["오하이오주립대 · 어셔의 창조 연대 발췌", "https://www.astronomy.ohio-state.edu/pogge.1/Ast161/Unit5/ussher.html"],
-      ["NASA · 해왕성 발견 175년 (2021)", "https://www.nasa.gov/history/175-years-ago-astronomers-discover-neptune-the-eighth-planet"],
-      ["AP · 『위대한 설계』 출간 보도 (2010)", "https://m.washingtontimes.com/news/2010/sep/2/hawking-says-god-not-needed-for-creation/"]
+    srcGroups: [ /* 2026-12-09 지훈님 요청(15:14): ③을 김학철과 같은 두괄식 틀로(결론 → 핵심 주장 → 곁가지), 근거도 묶음으로 */
+      ["핵심 주장 근거", [
+        ["NASA · 플랑크 위성이 잰 우주 나이 (2018)", "https://science.nasa.gov/image-article/apod-2018-july-22-planck-maps-the-microwave-background/"],
+        ["NASA · 우리은하 (Imagine the Universe)", "https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html"],
+        ["오하이오주립대 · 어셔의 창조 연대 발췌", "https://www.astronomy.ohio-state.edu/pogge.1/Ast161/Unit5/ussher.html"]
+      ]],
+      ["곁가지 착오 근거", [
+        ["NASA · 해왕성 발견 175년 (2021)", "https://www.nasa.gov/history/175-years-ago-astronomers-discover-neptune-the-eighth-planet"],
+        ["AP · 『위대한 설계』 출간 보도 (2010)", "https://m.washingtontimes.com/news/2010/sep/2/hawking-says-god-not-needed-for-creation/"]
+      ]],
+      ["단체 · 바깥 평가 · 그 밖의 근거", [
+        ["과신대 비전", "https://www.scitheo.or.kr/vision"],
+        ["과신대 섬기는 사람들 (2026)", "https://www.scitheo.or.kr/team"],
+        ["뉴스앤조이 · 과신대 10주년 포럼 (2026)", "https://www.newsnjoy.or.kr/news/articleView.html?idxno=400566"],
+        ["컵뉴스 · 한국창조과학회의 반박 (2020)", "http://www.cupnews.kr/news/articleView.html?idxno=14190"],
+        ["과신Tube 채널", "https://www.youtube.com/@scitheotube"]
+      ]]
     ]
   },
   bp: {
@@ -1462,7 +1485,7 @@ const VERDICT = {
     rows: [
       ["①", "만든 사람·곳", "y", "2014년 미국에서 세운 비영리 단체예요. 공동 설립자 팀 매키는 히브리 성경·유대학 박사(위스콘신대 매디슨)이고, 단체 안의 성경학자 팀이 대본을 써요."],
       ["②", "공식 채널", "y", "BibleProject 공식 사이트의 한국어 페이지가 한국어 영상을 소개해요. 영상은 'BibleProject - Korean' 채널에 올라와 있어요."],
-      ["③", "사실 주장", "y", "영상 8편의 한국어 자막과 영어 원본에서 사실 주장 67개를 골라 성경 본문과 학술 자료로 맞춰 봤어요(2026.12). 영상의 결론을 흔드는 오류는 없었어요. 곁가지 착오는 6곳이에요. 요한복음을 '가장 이른 기록 가운데 하나'라고 한 것(학계 다수는 네 복음서 가운데 가장 늦게 쓰였다고 봐요) · 여섯째 나팔이 '네 기수'를 풀어 놓는다고 한 것(계 9:14는 '유브라데에 결박된 네 천사') · 바벨탑의 '벽돌이라는 새 기술'(진흙 벽돌은 훨씬 오래됐고, 구운 벽돌은 비싸서 중요한 건물에만 썼어요) · '미쉬파트'가 성경에서 가장 자주 회복적 정의를 뜻한다는 말(사전의 기본 뜻은 재판·판결이고, 이 빈도를 뒷받침하는 자료를 찾지 못했어요) · 예수의 죽음을 말하며 처형한 로마 총독을 뺀 것(성령 편) · 한국어 더빙에서 '음행'을 '신전의 창기들과 관계'로 옮긴 것(영어 원본에 없는 말이고, 신전 매춘이 있었다는 설명 자체가 학계에서 흔들려요)."], /* 2026-12-09 지훈님 요청(13:25 '넵 그렇게 하죠'): 바이블프로젝트 ③ 근거 확인 끝 → '기준 통과', 곁가지 착오 6곳과 해석 표시 — ③ ✓ — 근거: 판정_만들기\2_근거확인\결과\judge-bp-ot.md·judge-bp-nt.md */
+      ["③", "사실 주장", "y", ["영상 8편의 한국어 자막과 영어 원본에서 사실 주장 67개를 골라 성경 본문과 학술 자료로 맞춰 봤어요(2026.12). 영상의 핵심 주장을 받치는 사실은 맞았고, 그 밖에 곁가지 착오가 6곳 있었어요. 여러 해석 가운데 하나를 단정한 곳은 아래 '해석의 합의 수준'에 따로 적었어요.", ["핵심 주장 — 맞음", "· 성경 본문 — 8편이 요약한 본문(창세기 1~11장의 흐름, 여호수아의 '진멸' 본문과 15장의 다른 서술, 요한복음의 표적과 절기, 성령에 관한 구약·신약 본문, 요한계시록의 짜임)이 본문과 맞음(성경 본문 대조)\n· 배경 사실 — 가나의 물 항아리 여섯 개가 약 450리터(요 2:6의 2~3메트레테스), 수전절은 유다 마카비가 성전을 다시 봉헌한 날(마카비상 4장), 판다는 절반쯤 쌍둥이를 낳고 어미는 대개 한 마리만 돌봄(스미스소니언 국립동물원)\n· 계산 — '네로 황제'를 히브리 글자로 쓰고 글자 값을 더하면 666"], ["곁가지 착오 — 결론과 상관없음", "· 요한복음을 '가장 이른 기록 가운데 하나'라고 함 → 학계 다수는 네 복음서 가운데 가장 늦게 쓰였다고 봄(Wenham)\n· 여섯째 나팔이 '네 기수'를 풀어 놓는다고 함 → 계 9:14는 '유브라데에 결박된 네 천사'(NIV)\n· 바벨탑의 '벽돌이라는 새 기술' → 진흙 벽돌은 훨씬 오래됐고, 구운 벽돌은 비싸서 중요한 건물에만 씀(Penley · JETS)\n· '미쉬파트'가 성경에서 가장 자주 회복적 정의를 뜻한다는 말 → 사전의 기본 뜻은 재판·판결이고, 이 빈도를 뒷받침하는 자료를 찾지 못함(BDB · 바이블프로젝트 팟캐스트 대본)\n· 예수의 죽음을 말하며 처형한 로마 총독을 뺌(성령 편) → 유대인 전체의 책임으로 들리지 않게 조심하라는 교회 문서가 있음(제2차 바티칸 공의회 「우리 시대」 4항)\n· 한국어 더빙에서 '음행'을 '신전의 창기들과 관계'로 옮김 → 영어 원본에 없는 말이고, 신전 매춘이 있었다는 설명 자체가 학계에서 흔들림(Budin 서평)"]]], /* 2026-12-09 지훈님 요청(15:14): ③을 김학철과 같은 두괄식 틀로(결론 → 핵심 주장 → 곁가지), 근거도 묶음으로 */ /* 2026-12-09 지훈님 요청(13:25 '넵 그렇게 하죠'): 바이블프로젝트 ③ 근거 확인 끝 → '기준 통과', 곁가지 착오 6곳과 해석 표시 — ③ ✓ — 근거: 판정_만들기\2_근거확인\결과\judge-bp-ot.md·judge-bp-nt.md */
       ["④", "참고 문헌", "p", "대본과 스터디 노트, 참고 도서 목록은 공개해요. 영상 속 주장마다 출처를 달지는 않아요."],
       ["⑤", "검수 과정", "p", "번역본은 '언어 자문위원'이 검토한다고 밝혀요. 영어 원본 대본을 누가 학술 검수하는지는 밝힌 것이 없어요."]
     ],
@@ -1473,37 +1496,48 @@ const VERDICT = {
       ["이용 조건", "교회 예배(대면·온라인)에서 틀 수 있어요. 예배 시간의 3분의 1보다 짧게, 내용을 고치지 않고 써야 해요."],
       ["대상", "초등 고학년~어른"]
     ],
-    src: [
-      ["BibleProject 신앙 고백 안내", "https://help.bibleproject.com/hc/en-us/articles/4479369701015-Where-can-I-find-BibleProject-s-statement-of-beliefs"],
-      ["번역(현지화)과 언어 자문위원", "https://help.bibleproject.com/hc/en-us/articles/5277737497367-How-does-the-localization-process-work"],
-      ["대본·스터디 노트 공개", "https://help.bibleproject.com/hc/en-us/articles/5607919672471-Printable-study-notes-and-annotated-video-scripts"],
-      ["교회에서 영상 틀기", "https://help.bibleproject.com/hc/en-us/articles/4479167243031-Can-we-show-your-videos-at-our-church"],
-      ["노던 신학교 학점 인정 (2024)", "https://www.seminary.edu/news/bibleproject-classroom/"],
-      ["장로회신학대학교 교사용 자료 안내 (2023)", "https://www.switch.or.kr/resource/34"],
-      ["호주 복음연합 서평 (2018)", "https://au.thegospelcoalition.org/article/review-bible-project-brilliant-flawed/"],
-      ["BibleProject 한국어 페이지", "https://bibleproject.com/ko/"],
-      ["Penley · JETS 50/4 · 창세기 11장의 역사적 읽기 (구운 벽돌)", "https://etsjets.org/wp-content/uploads/2010/06/files_JETS-PDFs_50_50-4_JETS_50-4_693-714_Penley.pdf"], /* 2026-12-09 지훈님 요청(13:25 '넵 그렇게 하죠'): 바이블프로젝트 ③ 근거 확인 끝 → '기준 통과', 곁가지 착오 6곳과 해석 표시 — 근거 확인에서 직접 연 원문 */
-      ["BDB 히브리어 사전 · 미쉬파트(4941)", "https://biblehub.com/bdb/4941.htm"],
-      ["바이블프로젝트 팟캐스트 '정의' 1편 대본", "https://d1bsmz3sdihplr.cloudfront.net/media/Podcast%20Transcripts/TBP%20Transcripts/justice-p1-whats-the-biblical-vision-of-justice.pdf"],
-      ["Wenham · 요한복음 연구의 합의 (Mohr Siebeck, 2006)", "https://cdn.mohrsiebeck.com/ec,2fc52bd592415ab24dcc95b65f0a58.pdf"],
-      ["요한계시록 9:14 (NIV)", "https://www.biblegateway.com/verse/en/Revelation%209%3A14"],
-      ["제2차 바티칸 공의회 「우리 시대」 4항 (1965)", "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651028_nostra-aetate_en.html"],
-      ["Budin 『신전 매춘이라는 신화』 서평 · The Journal of Religion", "https://scispace.com/pdf/the-myth-of-sacred-prostitution-in-antiquity-3zql8sp0wk.pdf"],
-      ["Amadasi Guzzo · Zamora López · 토펫 비문 (2013)", "https://digital.csic.es/bitstream/10261/197736/3/epigraphy_topet.pdf"],
-      ["Bowen · 가나안 정복 과장법 읽기 반박 (2023)", "https://bibleinterp.arizona.edu/node/5870"]
+    srcGroups: [ /* 2026-12-09 지훈님 요청(15:14): ③을 김학철과 같은 두괄식 틀로(결론 → 핵심 주장 → 곁가지), 근거도 묶음으로 */
+      ["핵심 주장 근거", [
+        ["스미스소니언 국립동물원 · 판다 소식 (2015)", "https://nationalzoo.si.edu/animals/news/giant-panda-update-aug-26-2015"]
+      ]],
+      ["곁가지 착오 근거", [
+        ["Wenham · 요한복음 연구의 합의 (Mohr Siebeck, 2006)", "https://cdn.mohrsiebeck.com/ec,2fc52bd592415ab24dcc95b65f0a58.pdf"],
+        ["요한계시록 9:14 (NIV)", "https://www.biblegateway.com/verse/en/Revelation%209%3A14"],
+        ["Penley · JETS 50/4 · 창세기 11장의 역사적 읽기 (구운 벽돌)", "https://etsjets.org/wp-content/uploads/2010/06/files_JETS-PDFs_50_50-4_JETS_50-4_693-714_Penley.pdf"],
+        ["BDB 히브리어 사전 · 미쉬파트(4941)", "https://biblehub.com/bdb/4941.htm"],
+        ["바이블프로젝트 팟캐스트 '정의' 1편 대본", "https://d1bsmz3sdihplr.cloudfront.net/media/Podcast%20Transcripts/TBP%20Transcripts/justice-p1-whats-the-biblical-vision-of-justice.pdf"],
+        ["제2차 바티칸 공의회 「우리 시대」 4항 (1965)", "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651028_nostra-aetate_en.html"],
+        ["Budin 『신전 매춘이라는 신화』 서평 · The Journal of Religion", "https://scispace.com/pdf/the-myth-of-sacred-prostitution-in-antiquity-3zql8sp0wk.pdf"]
+      ]],
+      ["해석 표시 근거", [
+        ["Amadasi Guzzo · Zamora López · 토펫 비문 (2013)", "https://digital.csic.es/bitstream/10261/197736/3/epigraphy_topet.pdf"],
+        ["Bowen · 가나안 정복 과장법 읽기 반박 (2023)", "https://bibleinterp.arizona.edu/node/5870"]
+      ]],
+      ["단체 · 바깥 평가 · 그 밖의 근거", [
+        ["BibleProject 신앙 고백 안내", "https://help.bibleproject.com/hc/en-us/articles/4479369701015-Where-can-I-find-BibleProject-s-statement-of-beliefs"],
+        ["번역(현지화)과 언어 자문위원", "https://help.bibleproject.com/hc/en-us/articles/5277737497367-How-does-the-localization-process-work"],
+        ["대본·스터디 노트 공개", "https://help.bibleproject.com/hc/en-us/articles/5607919672471-Printable-study-notes-and-annotated-video-scripts"],
+        ["교회에서 영상 틀기", "https://help.bibleproject.com/hc/en-us/articles/4479167243031-Can-we-show-your-videos-at-our-church"],
+        ["노던 신학교 학점 인정 (2024)", "https://www.seminary.edu/news/bibleproject-classroom/"],
+        ["장로회신학대학교 교사용 자료 안내 (2023)", "https://www.switch.or.kr/resource/34"],
+        ["호주 복음연합 서평 (2018)", "https://au.thegospelcoalition.org/article/review-bible-project-brilliant-flawed/"],
+        ["BibleProject 한국어 페이지", "https://bibleproject.com/ko/"]
+      ]]
     ]
   }
 };
 const vOf = id => VERDICT[id] || (/^bp-/.test(id) ? VERDICT.bp : null);
+/* 2026-12-09 지훈님 요청(15:05): ③을 두괄식으로(결론 → 핵심 주장 → 곁가지), 근거도 나눠 보여 줌 — 확인 칸 글이 배열이면 [결론, [제목, 글], …]로, srcGroups가 있으면 근거를 묶음별로 */
 function verdictHTML(v) {
   return `<section class="vd${v.cls === "fail" ? " fail" : ""}" id="vd" hidden aria-label="판정표">
     <div class="vd-top"><h4>판정표</h4><span class="vd-st${v.cls ? " " + v.cls : ""}">${esc(v.state)}</span><span class="vd-date">${esc(v.std)} · ${esc(v.date)} 확인</span></div>
     <p class="vd-lead">${esc(v.lead)}</p>
     ${v.notes ? v.notes.map(([h, x]) => `<p class="vd-h">${esc(h)}</p><p class="vd-note">${esc(x)}</p>`).join("") : ""}
     <p class="vd-h">확인 칸</p>
-    <ul class="vd-rows">${v.rows.map(([no, name, mk, note]) => `<li><span class="vm ${mk}" role="img" aria-label="${VMK[mk][1]}">${VMK[mk][0]}</span><div><b>${esc(name)}<small>${esc(no)}</small></b><p>${esc(note)}</p></div></li>`).join("")}</ul>
+    <ul class="vd-rows">${v.rows.map(([no, name, mk, note]) => `<li><span class="vm ${mk}" role="img" aria-label="${VMK[mk][1]}">${VMK[mk][0]}</span><div><b>${esc(name)}<small>${esc(no)}</small></b>${Array.isArray(note) ? `<p>${esc(note[0])}</p>${note.slice(1).map(([h, x]) => `<p class="vd-sub"><span class="vd-k">${esc(h)}</span>${esc(x)}</p>`).join("")}` : `<p>${esc(note)}</p>`}</div></li>`).join("")}</ul>
     <p class="vd-key">✓ 충족 · △ 부분 확인 · — 확인 못 함${v.rows.some(x => x[2] === "x") ? " · ✗ 기준 미달" : ""}</p>
     ${v.marks && v.marks.length ? `<p class="vd-h">표시 칸 · 점수 없이 적어요</p><dl class="vd-marks">${v.marks.map(([k, x]) => `<div><dt>${esc(k)}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>` : ""}
+    ${v.srcGroups ? `<p class="vd-h">근거</p>${v.srcGroups.map(([g, list]) => `<p class="vd-sg">${esc(g)}</p><ol class="vd-src">${list.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a></li>`).join("")}</ol>`).join("")}` : ""}
     ${v.src && v.src.length ? `<p class="vd-h">근거</p><ol class="vd-src">${v.src.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a></li>`).join("")}</ol>` : ""}
     <p class="vd-foot">자료 기준표 1판 초안으로 판정했어요. 기준표는 전문가 검토를 받고 있어서 바뀔 수 있어요. 잘못된 곳을 알려 주시면 고칠게요.</p>
   </section>`;
