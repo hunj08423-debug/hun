@@ -73,6 +73,17 @@
     return sisterBases().bibleJourney + "?passage=" + encodeURIComponent(passage || "");
   }
 
+  /* 2026-12-09 지훈 님 요청 — 자매 사이트 '성경 본문 여정'(bible-journey)은 아직 만들기 전이라(몇 달 걸림) 주소를 열면 404가 떠요
+     (성 루치아의 날 카드의 [본문 배경 보기]에서 발견, '성경 본문' 칸 87곳이 모두 같은 주소).
+     공개될 때까지 '성경 본문' 칸에서 [본문 배경 보기]를 숨기고, [성서공회 본문]을 그 자리(주 단추)에 두고,
+     [링크 복사]도 성서공회 주소를 복사해요. 영어판은 같은 자리에 [Read Bible].
+     공개되면 site-config.js에 bibleJourneyLive: true 한 줄을 넣으면 예전 단추로 돌아와요.
+     (로컬에서 자매 사이트를 함께 띄워 시험할 때 — ?localSisters=1 — 는 예전처럼 보여요.) */
+  function bibleJourneyLive() {
+    var cfg = window.QP_SITE || {};
+    return cfg.bibleJourneyLive === true || useLocalSisters();
+  }
+
   function bskoreaBookUrl(passage) {
     var m = /^([A-Z0-9]+)\.(\d+)/.exec(String(passage || ""));
     if (!m) return "https://www.bskorea.or.kr/";
@@ -802,16 +813,18 @@
     if (kind === "bj") {
       var tb = Object.values(TOPIC_BRIDGE).find(function (x) { return x.bj && x.bj[0] === id; });
       var label = tb ? (en ? tb.bj[2] : tb.bj[1]) : id;
+      var live = bibleJourneyLive(), readUrl = en ? webBibleUrl(id) : bskoreaBookUrl(id), readLabel = en ? "Read Bible ↗" : "성서공회 본문 ↗";
       return {
         token: tok, kind: "bj", id: id,
         badge: en ? "Scripture Passage" : "성경 본문",
         title: label,
         desc: en ? "Read this passage alongside its surrounding context." : "질문과 맞닿은 성경 본문을 앞뒤 맥락과 함께 천천히 읽어 봅니다.",
-        primaryUrl: bibleJourneyUrl(id),
-        primaryLabel: en ? "Passage Context ↗" : "본문 배경 보기 ↗",
-        secondaryUrl: en ? webBibleUrl(id) : bskoreaBookUrl(id),
-        secondaryLabel: en ? "Read Bible ↗" : "성서공회 본문 ↗",
-        copyUrl: bibleJourneyUrl(id)
+        /* 2026-12-09 지훈 님 요청: 성경 본문 여정이 공개되기 전에는 성서공회 본문이 주 단추(위 bibleJourneyLive 설명) */
+        primaryUrl: live ? bibleJourneyUrl(id) : readUrl,
+        primaryLabel: live ? (en ? "Passage Context ↗" : "본문 배경 보기 ↗") : readLabel,
+        secondaryUrl: live ? readUrl : "",
+        secondaryLabel: live ? readLabel : "",
+        copyUrl: live ? bibleJourneyUrl(id) : readUrl
       };
     }
     if (kind === "res" && typeof RES !== "undefined" && RES[id]) {
