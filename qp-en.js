@@ -37,5 +37,5 @@
   }
   if (!on) return;
   document.documentElement.lang = "en";
-  document.write('<script src="qp-content-en.js?v=20261209.6"><\/script><script src="qp-landing-en.js?v=20261209.1"><\/script>'); /* 2026-12-09 지훈님 요청(13:25): 김학철 대표 강의 ③ — 판 번호 올림 · 2026-12-09 지훈님 요청: 창조과학회 판정 까닭을 '입장 차이 / 사실 오류'로 나눠 설명 — 영어 자료 판 번호 올림 */
+  document.write('<script src="qp-content-en.js?v=20261209.7"><\/script><script src="qp-landing-en.js?v=20261209.1"><\/script>'); /* 2026-12-09 지훈님 요청(13:25): 김학철 대표 강의 ③ — 판 번호 올림 · 2026-12-09 지훈님 요청: 창조과학회 판정 까닭을 '입장 차이 / 사실 오류'로 나눠 설명 — 영어 자료 판 번호 올림 */
 })();
