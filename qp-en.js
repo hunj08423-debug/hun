@@ -37,5 +37,5 @@
   }
   if (!on) return;
   document.documentElement.lang = "en";
-  document.write('<script src="qp-content-en.js?v=20261209.3"><\/script><script src="qp-landing-en.js?v=20261209.1"><\/script>');
+  document.write('<script src="qp-content-en.js?v=20261209.4"><\/script><script src="qp-landing-en.js?v=20261209.1"><\/script>'); /* 2026-12-09 지훈님 요청: 창조과학회 판정 까닭을 '입장 차이 / 사실 오류'로 나눠 설명 — 영어 자료 판 번호 올림 */
 })();
