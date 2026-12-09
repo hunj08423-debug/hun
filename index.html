@@ -2,6 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- 들어올 때 도우미 (qp-entry.js, 2026-12-09): 카톡 안 창이면 기본 브라우저로 넘기고, 넘어오면 '홈 화면에 두기' 안내.
+     휴대폰판 이동 스크립트보다 먼저 와야 해요. 지훈님: 지저스월드처럼 "해볼께요" -->
+<script src="qp-entry.js?v=20261209.1"></script>
 <!-- 휴대폰판(m/)으로 자동 이동: 휴대폰이면 m/ 폴더의 같은 이름 페이지로 넘겨요. 휴대폰판에서 'PC 화면으로 보기'를 누른 휴대폰은 넘기지 않고, 이 페이지 맨 아래에 '휴대폰 화면으로 보기'를 보여 줘요. 검색 로봇은 넘기지 않아요. -->
 <script>
 (function () {
@@ -18,6 +21,9 @@
     if (f && f.indexOf(".") < 0) f += ".html";
     return p.slice(0, i) + "m/" + f + location.search + location.hash;
   }
+  /* 카톡에서 기본 브라우저로 넘기는 중이면(qp-entry.js) 1.5초 기다렸다 이동해요.
+     두 이동이 한꺼번에 일어나면 넘기기가 묻힐 수 있어서예요. (2026-12-09) */
+  if (!pc && window.QP_KAKAO_OUT) { document.documentElement.style.visibility = "hidden"; setTimeout(function () { location.replace(mUrl()); }, 1500); return; }
   if (!pc) { location.replace(mUrl()); return; }
   document.addEventListener("DOMContentLoaded", function () {
     var en = /(?:^|[?&])lang=en(?:&|$)/.test(location.search.slice(1)) || location.hash === "#en";
@@ -46,6 +52,7 @@
 <meta property="og:image:height" content="630">
 <meta name="theme-color" content="#F6F3EC">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -392,6 +399,28 @@ details.guide .g-h { font-weight: 700; font-size: 0.85rem; color: var(--muted); 
 .foot { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); }
 .foot-link { background: none; border: 0; padding: 0.2rem 0; color: var(--accent); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) { .bubble, .coach { animation: rise 0.25s ease-out; } @keyframes rise { from { transform: translateY(4px); opacity: 0.6 } to { transform: none; opacity: 1 } } }
+
+/* 이용 안내 한 장 (2026-12-09) — 지저스월드 '부모님 안내'처럼: 30초 요약 → 번호 붙은 칸 → 무엇이 어디로 가는지 표 */
+.ab-sum { background: var(--accent); color: var(--accent-ink); border-radius: 18px; padding: 1.25rem 1.3rem; }
+.ab-sum p { margin: 0; font-size: 1.06rem; line-height: 1.75; }
+.ab-sum .ab-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.85rem; }
+.ab-tags span { display: inline-block; padding: 0.26rem 0.68rem; border-radius: 999px; background: rgba(251, 249, 245, 0.15); font-size: 0.85rem; line-height: 1.5; }
+.ab-toc { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.ab-toc button { min-height: 40px; padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: 0.88rem; cursor: pointer; }
+.ab-no { display: inline-block; margin-right: 0.45rem; color: var(--accent); font-size: 0.82em; letter-spacing: 0.04em; }
+.ab-flow { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.6; }
+.ab-flow th, .ab-flow td { text-align: left; vertical-align: top; padding: 0.6rem 0.45rem; border-top: 1px solid var(--line); }
+.ab-flow thead th { border-top: 0; padding-top: 0; font-size: 0.8rem; font-weight: 500; color: var(--muted); }
+.ab-flow tbody th { width: 40%; font-weight: 600; }
+@media (max-width: 560px) {
+  .ab-flow thead { display: none; }
+  .ab-flow tr { display: block; padding: 0.55rem 0; border-top: 1px solid var(--line); }
+  .ab-flow th, .ab-flow td { display: block; width: auto !important; padding: 0.1rem 0; border: 0; }
+  .ab-flow td:last-child { color: var(--muted); font-size: 0.88rem; }
+}
+.ab-faq dt { margin-top: 0.85rem; font-weight: 600; }
+.ab-faq dt:first-child { margin-top: 0; }
+.ab-faq dd { margin: 0.25rem 0 0; color: var(--muted); }
 </style>
 <link rel="stylesheet" href="editorial-theme.css?v=20261203.3">
 </head>
@@ -2342,7 +2371,10 @@ function viewFeedback() {
   const TRADS = ["말하지 않음", "장로교", "감리교", "침례교", "성결교", "오순절·순복음", "성공회·루터교", "가톨릭", "그 밖의 교단", "교회에 다니지 않음"];
   const USED = ["이번 주 준비", "연습해 볼 질문", "장면으로 미리 보기", "대화 주고받아 보기", "대화 준비", "자료 길잡이", "선생님의 마음과 교회의 자리"];
   const to = contactOf(), kind = contactKind(to);
-  const guide = kind === "mail" ? `아래를 채우고 '메일 쓰기'를 누르면 메일 앱이 열립니다(받는 곳: ${contactHtml(to)}). 메일 앱이 열리지 않으면 '복사하기'를 누른 뒤 이 주소로 붙여 보내 주세요.`
+  /* 2026-12-09: 의견 보내기 2판(구글 시트)이 켜져 있으면 '보내기' 한 번으로 — 지훈님 "이 방식이 훨씬 낫다는 거죠? 그럼 이것도 진행하죠" */
+  const direct = !!(window.CCFeedback && CCFeedback.direct);
+  const guide = direct ? `아래를 채우고 '보내기'를 누르면 운영자에게 바로 전해져요(의견 모음 시트에 쌓이고 알림 메일이 가요). 이름이나 연락처는 받지 않아요.${to ? ` 보내기가 안 되면 '복사하기'를 누른 뒤 ${contactHtml(to)}로 보내 주세요.` : ""}`
+    : kind === "mail" ? `아래를 채우고 '메일 쓰기'를 누르면 메일 앱이 열립니다(받는 곳: ${contactHtml(to)}). 메일 앱이 열리지 않으면 '복사하기'를 누른 뒤 이 주소로 붙여 보내 주세요.`
     : kind ? `아래를 채우고 '복사하기'를 누르신 뒤, 문의처(${contactHtml(to)})로 붙여 보내 주세요.`
     : "아래를 채우고 '복사하기'를 누르신 뒤, 이 도구를 보내 드린 분께 메일이나 메시지로 붙여 보내 주세요.";
   app.innerHTML = `
@@ -2358,7 +2390,9 @@ function viewFeedback() {
       <div class="field"><label for="fFix">고쳤으면 하는 점</label><textarea id="fFix" style="min-height:4.5rem">${esc(f.fix)}</textarea></div>
       <p class="label">보낼 내용 미리 보기</p>
       <div class="copybox" id="fbText">${esc(fbText(f))}</div>
-      ${kind === "mail"
+      ${direct
+        ? `<div class="btn-row"><button class="btn" type="button" id="sendBtn">보내기</button>${kind === "mail" ? `<a class="btn ghost" id="mailBtn" href="${esc(fbMail(to, fbText(f)).href)}">메일 앱으로 보내기</a>` : ""}<button class="btn ghost" type="button" id="copyBtn">복사하기</button></div>`
+        : kind === "mail"
         ? `<div class="btn-row"><a class="btn" id="mailBtn" href="${esc(fbMail(to, fbText(f)).href)}">메일 쓰기</a><button class="btn ghost" type="button" id="copyBtn">복사하기</button></div>`
         : `<button class="btn" type="button" id="copyBtn">복사하기</button>`}
       <p class="small muted" id="copyMsg"></p>
@@ -2379,9 +2413,21 @@ function viewFeedback() {
     sync();
     copyText(fbText(f), document.getElementById("fbText"), document.getElementById("copyMsg"));
   };
+  const sendBtn = document.getElementById("sendBtn");
+  if (sendBtn) sendBtn.onclick = () => {
+    sync();
+    if (sendBtn.disabled) return;
+    sendBtn.disabled = true; sendBtn.textContent = "보내는 중…";
+    CCFeedback.send({ form: "체험 의견", subject: "[그림과 질문 노트] 체험 의견", area: "질문과 대화", page: "의견 정리하기", kinds: ["체험 의견"], content: fbText(f), role: f.role })
+      .then(() => { sendBtn.textContent = "보냈어요"; document.getElementById("copyMsg").textContent = "보냈어요. 고맙습니다!"; },
+        err => { sendBtn.disabled = false; sendBtn.textContent = "보내기"; document.getElementById("copyMsg").textContent = err && err.message === "too-soon" ? "조금 전에 보내셨어요. 잠시 뒤에 다시 보내 주세요." : "보내지 못했어요. '복사하기'를 누른 뒤 메일로 보내 주세요."; });
+  };
 }
 
-/* ---------- 이용 안내 (AI 사용 고지, 저장·전송 범위, 라이선스) ---------- */
+/* ---------- 이용 안내 (AI 사용 고지, 저장·전송 범위, 라이선스) ----------
+   2026-12-09 한 장으로 다시 짬: 지저스월드 '부모님 안내'처럼 30초 요약 → 번호 붙은 칸 → '무엇이 어디로 가는지' 표 → 내 기록 FAQ.
+   지훈님 ③ "이것도 좋네요" · 아는 분이 첫인상이 "좀 딥하다"고 함 → 맨 위 요약은 짧고 가볍게.
+   예전 칸(어떤 도구·생성형 AI·상담·저작권·운영과 의견)의 글은 빼지 않고 옮겼어요. */
 function aiFlowText() {
   if (aiUserOff()) return "AI를 꺼 두어서, 쓰신 글은 어디로도 보내지 않습니다.";
   if (SITE_AI) return "AI 기능을 쓰면 답을 만들기 위해 쓰신 글이 이 사이트의 중계 서버(Cloudflare)를 거쳐 Anthropic의 Claude로 보내집니다. 중계 서버는 글을 저장하지 않고, 지나치게 잦은 요청을 막으려고 접속 주소(IP)만 잠깐 메모리에 둡니다.";
@@ -2390,20 +2436,48 @@ function aiFlowText() {
 }
 function viewAbout() {
   const site = Object.keys(SITE).length > 0;
-  const op = opLine() ? `${opLine()}<br>` : "";
+  const op = opLine();
+  /* 의견 보내기 2판(jinggeomdari/feedback.js)은 맨 끝에 늦게(defer) 불러와요. 주소로 이용 안내를 바로 열면 그보다 먼저 그려지니, 다 불러온 뒤 한 번 더 그려요 */
+  if (!window.CCFeedback && document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { if (S.view === "about") viewAbout(); }, { once: true });
+  const fbDirect = !!(window.CCFeedback && CCFeedback.direct);
+  const aiWhere = aiUserOff() ? "AI를 꺼 두어서 어디로도 보내지 않아요"
+    : SITE_AI ? "중계 서버(Cloudflare)를 거쳐 Anthropic의 Claude로"
+    : site ? "이 주소에서는 AI가 꺼져 있어서 보내지 않아요"
+    : "이 페이지를 연 분의 Claude 계정으로 Claude(Anthropic)에";
+  const rows = [
+    [`대화 연습·대화 준비에 쓰신 글${SITE_AI && !aiUserOff() ? `<br><span class="small muted">AI 기능을 쓸 때만</span>` : ""}`, aiWhere, "저장하지 않아요"],
+    ["'이번 주 준비'·'우리 교회 목록'·한 해 행사 계획에 적은 내용, 순례 수첩 도장, 글자 크기 같은 설정", "어디로도 보내지 않아요", "이 기기의 브라우저 안"],
+    [`틀린 곳·의견 보내기<br><span class="small muted">보낼 때만</span>`, fbDirect ? "운영자의 의견 모음(구글 시트)과 알림 메일" : "보내는 분의 메일 앱에서 운영자 메일로", fbDirect ? "운영자의 시트" : "운영자의 메일함"],
+    ["글꼴", "구글 글꼴(Google Fonts)에서 불러와요", "—"],
+    ["회원 가입 · 광고 · 방문 분석 도구", "없어요", "—"]
+  ];
+  const canGuide = !!(window.QPEntry && QPEntry.canGuide());
+  const sec = (id, no, title, body) => `<section class="card" id="ab-${id}"><h3><span class="ab-no">${no}</span>${title}</h3>${body}</section>`;
+  const toc = [["what", "무엇이 있나요"], ["how", "이렇게 써 보세요"], ["who", "누가 만드나요"], ["flow", "쓰신 글은 어디로"], ["ai", "AI를 쓰는 기능"], ["faq", "내 기록 FAQ"], ["help", "상담"], ["copy", "저작권"], ["contact", "의견과 문의"]];
   app.innerHTML = `
   <div class="stack-lg">
     <button class="back" type="button" id="toHome">← 처음으로</button>
-    <div class="stack-sm"><h1>이용 안내</h1><p class="muted">마지막으로 고친 날: 2026년 12월</p></div>
-    <section class="card"><h3>어떤 도구인가요</h3><p>이 노트는 그림과 질문으로 대화의 물꼬를 트는 작은 참고 자료이며, 신앙 지도의 중심과 기준은 언제나 각 교회의 목회자와 공동체에 있습니다. 전문가 감수 전 체험판이라 부족한 내용이 있을 수 있습니다.</p><p>'장면으로 미리 보기'에서는 대답을 '여는 대답', '아쉬운 대답', '닫는 대답'으로 나눕니다. 여는 대답은 답을 주지 않는 대답이 아니라, 답을 준 뒤에도 아이가 다시 물을 수 있게 남겨 두는 대답입니다.</p></section>
-    <section class="card"><h3>생성형 AI를 쓰는 기능</h3><p>'대화 주고받아 보기', '코치에게 귀띔 받기', AI로 받는 '돌아보기', '대화 준비', 그리고 '이번 주 준비' 상담 카드의 첫마디와 다음 주일 첫 문장은 생성형 AI(Anthropic의 Claude)가 만든 내용을 보여 줍니다. 'AI 없이' 표시가 있는 기능은 AI를 쓰지 않고 미리 써 둔 내용만 보여 줍니다.</p><ul><li>AI가 만든 내용은 틀릴 수 있습니다. 중요한 판단은 목회자나 전문가와 함께 확인하세요.</li><li>AI는 어떤 신학 입장이 맞는지 판단하지 않도록 만들었습니다.</li><li>'대화 주고받아 보기'에서 아이를 위험하게 할 수 있는 말(연락처·사진 묻기, 둘이서만 만나기, 비밀로 하자는 말, 성적인 말, 욕설·위협 등)은 아이에게 보내지 않고 이유를 알려 드립니다. 정해 둔 규칙으로 먼저 보고, 규칙에 없는 돌려 말하기는 AI가 대화 흐름과 함께 봅니다.</li>${SITE_AI || onClaude() ? `<li>AI를 쓰고 싶지 않으면 이 기기에서 끌 수 있습니다. 끄면 쓰신 글을 어디로도 보내지 않고, 'AI 없이' 표시가 있는 기능과 '이번 주 준비'의 검토한 문장만 씁니다. <button class="foot-link" type="button" data-ai-toggle>${aiUserOff() ? "AI 다시 켜기" : "AI 끄기"}</button></li>` : ""}</ul></section>
-    <section class="card"><h3>쓰신 글은 어디로 가나요</h3><ul><li>회원 가입이 없고, 이름이나 연락처를 모으지 않습니다.</li><li>쓰신 대답과 대화는 이 ${site ? "사이트" : "페이지"}에 저장되지 않으며, 화면을 닫으면 사라집니다.</li><li>${esc(aiFlowText())}</li><li>글자 크기·AI 끄기 같은 설정과 '우리 교회 목록', '이번 주 준비'에 적은 내용만 이 기기의 브라우저에 저장됩니다.</li><li>아이를 알아볼 수 있는 정보(이름, 학교, 사는 곳)는 넣지 마세요.</li></ul></section>
-    <section class="card"><h3>상담을 대신하지 않습니다</h3><p>이 도구는 대화 연습용이며 전문 상담이나 의료·법률 조언을 대신하지 않습니다. 아이가 위험하다고 느껴지면 혼자 해결하려 하지 말고 바로 도움을 요청하세요.</p><ul><li>자살예방상담전화 109</li><li>청소년상담 1388 (전화·문자·카카오톡)</li><li>아동학대 신고 112</li></ul></section>
-    <section class="card"><h3>저작권과 함께 쓰기</h3><p>프로그램 코드는 MIT 라이선스로, 장면·안내문·자료 설명 같은 내용은 CC BY-SA 4.0으로 공개합니다. 출처를 밝히고 고친 판도 같은 조건으로 공개하면, 교회와 교단이 자유롭게 쓰고 고쳐서 자기 판을 운영할 수 있습니다.</p><ul><li>연결된 책·기사·기관 자료의 저작권은 각 저작권자에게 있습니다.</li><li>성경 구절은 특정 번역본을 그대로 옮기지 않고 풀어 썼습니다.</li></ul></section>
-    <section class="card"><h3>운영과 의견</h3><p>${op}${contactOf() ? "의견이나 문제가 있으면 '의견 정리하기'에서 정리해 위 문의처로 보내 주세요. 이상한 AI 답, 끊긴 자료 링크, 고쳐야 할 표현을 알려 주시면 큰 도움이 됩니다." : "의견은 '의견 정리하기'에서 정리해 보내 주세요."}</p><div class="btn-row"><button class="btn ghost" type="button" data-go="feedback">의견 정리하기</button></div></section>
+    <div class="stack-sm"><h1>이용 안내</h1><p class="muted">마지막으로 고친 날: 2026년 12월 9일</p></div>
+    <section class="ab-sum">
+      <p>그림과 질문 노트는 아이와 청소년·청년이 신앙에 대해 물어 올 때, 주일학교 선생님과 부모님이 그 질문을 반갑게 받고 대화를 이어 가도록 돕는 작은 노트예요.</p>
+      <p class="ab-tags"><span>선생님·부모님용</span><span>무료</span><span>회원 가입 없음</span><span>광고 없음</span><span>비영리</span><span>전문가 검토 전 체험판</span></p>
+    </section>
+    <nav class="ab-toc" aria-label="이용 안내 차례">${toc.map(([id, t], i) => `<button type="button" data-ab="${id}">${String(i + 1).padStart(2, "0")} ${t}</button>`).join("")}</nav>
+    ${sec("what", "01", "무엇이 있나요", `<ul><li><b>질문과 대화</b> — 아이가 할 법한 질문에 대답해 보는 '오늘의 질문'(3분)과, 주일에 들은 질문을 다음 주에 다시 꺼내도록 준비하는 '이번 주 준비'(5분), 장면으로 미리 보기와 대화 연습이 있어요.</li><li><b>절기와 그림</b> — 교회의 한 해를 그림·활동·이야기로 준비해요. 이번 달 '징검다리'와 절기 코스가 있어요.</li><li><b>자료 길잡이</b> — 기준표로 하나하나 확인해 고른 책·영상·기관을 모았어요.</li></ul><p class="small muted">'장면으로 미리 보기'에서는 대답을 '여는 대답', '아쉬운 대답', '닫는 대답'으로 나눕니다. 여는 대답은 답을 주지 않는 대답이 아니라, 답을 준 뒤에도 아이가 다시 물을 수 있게 남겨 두는 대답입니다.</p>`)}
+    ${sec("how", "02", "선생님이라면 이렇게 써 보세요", `<ol><li>주일에 아이에게 들은 질문을 '이번 주 준비'에 적어 두세요.</li><li>한 주 동안 틈틈이 '오늘의 질문'으로 3분씩 대답을 연습해 보세요.</li><li>다음 주일, 준비한 한 문장으로 그 질문을 다시 꺼내 보세요.</li></ol><p>부모님도 같은 순서로 쓰실 수 있어요. 휴대폰 홈 화면에 아이콘으로 두면 다음 주에 다시 열기 쉬워요.</p>`)}
+    ${sec("who", "03", "누가, 어떻게 만드나요", `<ul>${op ? `<li>${op}</li>` : ""}<li>교단이나 기관이 아닌 개인이 비영리로 만들어요.</li><li>생성형 AI(Anthropic의 Claude)의 도움을 받아 자료를 찾고 초안을 쓰고, 사람이 하나하나 확인해요. 아직 전문가 검토 전 체험판이라 부족한 내용이 있을 수 있어요.</li><li>이 노트는 그림과 질문으로 대화의 물꼬를 트는 작은 참고 자료이며, 신앙 지도의 중심과 기준은 언제나 각 교회의 목회자와 공동체에 있습니다.</li></ul>`)}
+    ${sec("flow", "04", "쓰신 글은 어디로 가나요", `<table class="ab-flow"><thead><tr><th scope="col">무엇</th><th scope="col">어디로</th><th scope="col">남는 곳</th></tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table><ul><li>${esc(aiFlowText())}</li><li>쓰신 대답과 대화는 이 ${site ? "사이트" : "페이지"}에 저장되지 않으며, 화면을 닫으면 사라집니다.</li><li>아이를 알아볼 수 있는 정보(이름, 학교, 사는 곳)는 넣지 마세요.</li></ul>`)}
+    ${sec("ai", "05", "생성형 AI를 쓰는 기능", `<p>'대화 주고받아 보기', '코치에게 귀띔 받기', AI로 받는 '돌아보기', '대화 준비', 그리고 '이번 주 준비' 상담 카드의 첫마디와 다음 주일 첫 문장은 생성형 AI(Anthropic의 Claude)가 만든 내용을 보여 줍니다. 'AI 없이' 표시가 있는 기능은 AI를 쓰지 않고 미리 써 둔 내용만 보여 줍니다.</p><ul><li>AI가 만든 내용은 틀릴 수 있습니다. 중요한 판단은 목회자나 전문가와 함께 확인하세요.</li><li>AI는 어떤 신학 입장이 맞는지 판단하지 않도록 만들었습니다.</li><li>'대화 주고받아 보기'에서 아이를 위험하게 할 수 있는 말(연락처·사진 묻기, 둘이서만 만나기, 비밀로 하자는 말, 성적인 말, 욕설·위협 등)은 아이에게 보내지 않고 이유를 알려 드립니다. 정해 둔 규칙으로 먼저 보고, 규칙에 없는 돌려 말하기는 AI가 대화 흐름과 함께 봅니다.</li>${SITE_AI || onClaude() ? `<li>AI를 쓰고 싶지 않으면 이 기기에서 끌 수 있습니다. 끄면 쓰신 글을 어디로도 보내지 않고, 'AI 없이' 표시가 있는 기능과 '이번 주 준비'의 검토한 문장만 씁니다. <button class="foot-link" type="button" data-ai-toggle>${aiUserOff() ? "AI 다시 켜기" : "AI 끄기"}</button></li>` : ""}</ul>`)}
+    ${sec("faq", "06", "내 기록 FAQ", `<dl class="ab-faq"><dt>기록은 어디에 저장되나요?</dt><dd>이 기기의 브라우저 안에만 저장돼요. 다른 기기나 다른 브라우저에서는 보이지 않고, 옮길 수도 없어요.</dd><dt>적어 둔 내용이 갑자기 사라졌어요.</dt><dd>방문 기록·사이트 데이터를 지우거나 시크릿 창을 쓰면 사라질 수 있어요. 카카오톡·밴드 같은 앱 안의 창에서 적은 내용은 그 창에만 남아요. 아이폰·아이패드의 사파리는 한동안 들르지 않은 사이트의 기록을 지우기도 해요.</dd><dt>오래 남기려면 어떻게 하나요?</dt><dd>휴대폰 홈 화면에 아이콘으로 두고, 앞으로 그 아이콘으로 여세요. ${canGuide ? `<button class="foot-link" type="button" data-home-guide>홈 화면에 두는 법 보기</button>` : "휴대폰에서 이 안내를 열면 두는 법을 보여 드려요."}</dd><dt>기록을 지우려면요?</dt><dd>브라우저 설정에서 이 사이트(${esc(location.host || "이 주소")})의 데이터를 지우면 돼요.</dd></dl>`)}
+    ${sec("help", "07", "상담을 대신하지 않습니다", `<p>이 도구는 대화 연습용이며 전문 상담이나 의료·법률 조언을 대신하지 않습니다. 아이가 위험하다고 느껴지면 혼자 해결하려 하지 말고 바로 도움을 요청하세요.</p><ul><li>자살예방상담전화 109</li><li>청소년상담 1388 (전화·문자·카카오톡)</li><li>아동학대 신고 112</li></ul>`)}
+    ${sec("copy", "08", "저작권과 함께 쓰기", `<p>프로그램 코드는 MIT 라이선스로, 장면·안내문·자료 설명 같은 내용은 CC BY-SA 4.0으로 공개합니다. 출처를 밝히고 고친 판도 같은 조건으로 공개하면, 교회와 교단이 자유롭게 쓰고 고쳐서 자기 판을 운영할 수 있습니다.</p><ul><li>연결된 책·기사·기관 자료의 저작권은 각 저작권자에게 있습니다.</li><li>성경 구절은 특정 번역본을 그대로 옮기지 않고 풀어 썼습니다.</li></ul>`)}
+    ${sec("contact", "09", "의견과 문의", `<p>${op ? `${op}<br>` : ""}틀린 곳이나 고쳤으면 하는 곳을 알려 주세요. 근거를 확인해서 고치고, 고친 기록도 남길게요. 이상한 AI 답, 끊긴 자료 링크, 고쳐야 할 표현을 알려 주시면 큰 도움이 됩니다.</p><div class="btn-row">${window.CCFeedback ? `<button class="btn" type="button" data-fb-open>틀린 곳·의견 보내기</button>` : ""}<button class="btn ghost" type="button" data-go="feedback">의견 정리하기</button></div>`)}
   </div>`;
   document.getElementById("toHome").onclick = () => go("home");
   app.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
+  app.querySelectorAll("[data-ab]").forEach(b => b.addEventListener("click", () => { const t = document.getElementById("ab-" + b.dataset.ab); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }));
+  const hg = app.querySelector("[data-home-guide]"); if (hg) hg.addEventListener("click", () => QPEntry.homeGuide());
+  const fo = app.querySelector("[data-fb-open]"); if (fo) fo.addEventListener("click", () => CCFeedback.open({ area: "질문과 대화", page: "이용 안내" }));
 }
 
 /* 장면 바로 열기 및 맞춤 소통 카드(?pack=...) · 대화 준비(?view=prep&q=...) · 상태 읽기(?view=state&topic=...) 라우팅 */
@@ -2465,5 +2539,7 @@ function bootFromQuery() {
 if (!bootFromQuery()) render();
 </script>
 <script src="a4-motion-video-guard.js?v=20261203.3" defer></script>
+<!-- 오른쪽 아래 '의견 보내기' 단추 (의견 양식 2판, 2026-12-09 · 지저스월드 버그 신고 단추처럼) -->
+<script src="jinggeomdari/feedback.js?v=2" data-fab data-area="질문과 대화" defer></script>
 </body>
 </html>

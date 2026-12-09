@@ -8,6 +8,8 @@
    - cardbookUrl     : 자매 사이트 '기독교 문화 카드북'(cardbook) 주소 (?kid=1#c-카드ID, deep/카드ID.html?kid=1 연결).
    - vcsKoUrl        : 자매 사이트 '그림으로 읽는 성경'(vcs-ko) 주소 (annunciation.html 등 미술 해설 연결).
    - bibleJourneyUrl : 자매 사이트 '성경 본문 여정'(bible-journey) 주소 (?passage=LUK.1.26-38 형식으로 연결).
+   - welcomeNote     : 처음 온 기기의 첫 화면(질문과 대화·절기와 그림)에 '처음 오셨나요? 30초 안내' 한 줄을 띄울지.
+                       끄려면 false. (qp-entry.js, 2026-12-09 — 아는 분이 첫인상이 "좀 딥하다"고 해서)
    - useLocalSisters : 로컬(localhost / 127.0.0.1)에서 자매 사이트도 로컬 서버로 띄워 함께 테스트할 때 true로 바꾸세요.
                        (코드를 안 고치고 주소창 뒤에 ?localSisters=1 을 붙여도 로컬 자매 주소로 전환됩니다.) */
 window.QP_SITE = {
@@ -15,6 +17,7 @@ window.QP_SITE = {
   contact: "askjihun@gmail.com",
   claudeUrl: "https://claude.ai/artifact/7Ld15z5DcujWTbEJQD3Lsd",
   aiEndpoint: "https://ap-ai.hunji08423.workers.dev",
+  welcomeNote: true,
 
   /* 자매 사이트 기본 배포 주소 */
   cardbookUrl: "https://christculture.net/",

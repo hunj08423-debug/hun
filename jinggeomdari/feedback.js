@@ -1,7 +1,18 @@
 /*
- * 의견 보내기 · feedback.js (2026-12-02, 1판)
+ * 의견 보내기 · feedback.js (2026-12-02, 1판 · 2026-12-09, 2판)
  *
  * 사이트 어디서나 '틀린 곳·의견 보내기' 양식을 띄워서, 보내는 분의 메일 앱으로 보내게 해요.
+ *
+ * 2판에서 바뀐 것 (2026-12-09, 지훈님: 지저스월드 버그 신고 단추처럼 "이 방식이 훨씬 낫다는 거죠? 그럼 이것도 진행하죠")
+ * - 아래 ENDPOINT 에 구글 시트(Apps Script 웹 앱) 주소를 넣으면 '보내기' 한 번으로 시트에 바로 쌓이고 알림 메일이 가요.
+ *   왜: 메일 앱을 거치면 휴대폰·카톡 안 창에서 한 단계가 더 있고, 메일 앱이 설정되지 않은 기기에서는 막혀요.
+ *   알림 메일 제목은 1판과 같은 꼬리표('[의견] [분야] …')라서 지금 쓰는 메일 정리 필터가 그대로 맞아요.
+ * - 주소가 비어 있으면 1판과 똑같이 메일 앱으로 보내요. '메일 앱으로 보내기'·'내용 복사하기'도 늘 남겨 둬요(시트가 막힐 때 대비).
+ * - 바로 보낼 때는 보내는 분 메일 주소가 따라가지 않으니, 답장을 원하시는 분만 '답장받을 메일' 칸에 적어요.
+ * - 최근 오류 3개(qp-entry.js 가 모아 둔 window.QP_ERRS)를 함께 보내서 고장을 빨리 찾아요. 그 밖에는 기기 밖으로 나가지 않아요.
+ * - 스크립트 태그에 data-fab 을 붙이면 오른쪽 아래에 작은 '의견 보내기' 단추가 떠요. data-area="질문과 대화" 처럼 분야를 정해 둬요.
+ *     <script src="jinggeomdari/feedback.js?v=2" data-fab data-area="절기와 그림" defer></script>
+ *   '이번 주 준비'(next-week.html)는 휴대폰 아래쪽 넘김 단추와 겹쳐서 붙이지 않았어요.
  * - 사이트는 적은 내용을 저장하지 않아요. 메일은 보내는 분의 메일 앱에서 나가요.
  * - 메일 앱이 열리지 않으면 '내용 복사하기'를 누른 뒤 받는 곳으로 붙여 보내면 돼요.
  *
@@ -21,7 +32,14 @@
 
   var CFG = window.CC_FEEDBACK || {};
   var TO = CFG.to || 'askjihun@gmail.com';
-  var FORM_VER = '의견 양식 1판';
+  var FORM_VER = '의견 양식 2판';
+  /* ★ 의견을 받는 구글 시트(Apps Script 웹 앱) 주소 — https://script.google.com/macros/s/…/exec
+     만드는 법: tools/feedback-sheet.gs 맨 위 안내. 아래 따옴표 안에 넣으면 사이트 모든 쪽(징검다리 포함)에 함께 적용돼요.
+     비워 두면('') 1판처럼 메일 앱으로 보내요. */
+  var SHEET_URL = '';
+  var ENDPOINT = CFG.endpoint || SHEET_URL;
+  var DIRECT = /^https:\/\/\S+$/.test(ENDPOINT) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(ENDPOINT);
+  var ME = document.currentScript;   /* data-fab 이 붙어 있으면 오른쪽 아래 작은 단추를 띄워요 */
 
   /* 분야: 제목 꼬리표 [분야] 로 메일을 나눠요. where = '어느 부분' 칸 안내 */
   var AREAS = [
@@ -52,7 +70,10 @@
     '.ccfb .ccfb-x{float:right;min-height:40px;border:0;border-radius:999px;padding:8px 14px;background:rgba(244,238,223,.1);color:inherit;font-family:inherit;font-weight:600;font-size:13.5px;cursor:pointer}' +
     '.ccfb label,.ccfb .ccfb-lab{display:block;margin:14px 0 6px;font-weight:600;font-size:14px}' +
     '.ccfb .ccfb-opt{font-weight:400;color:#a9a293;font-size:12.5px}' +
-    '.ccfb input[type=text],.ccfb select,.ccfb textarea{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid rgba(244,238,223,.25);background:#0f1322;color:#f4eedf;font-family:inherit;font-size:16px;line-height:1.5}' +
+    /* 2판: 노트 쪽 공통 꾸밈(editorial-theme.css)이 칸 바탕을 !important 로 밝게 바꿔 글씨가 안 보였어요 → 이 양식 안에서는 다시 어둡게 (2026-12-09) */
+    '.ccfb input[type=text],.ccfb input[type=email],.ccfb select,.ccfb textarea{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border-radius:10px !important;border:1px solid rgba(244,238,223,.25) !important;background:#0f1322 !important;color:#f4eedf !important;font-family:inherit;font-size:16px;line-height:1.5}' +
+    '.ccfb ::placeholder{color:#8f897b;opacity:1}' +
+    '.ccfb select option{background:#0f1322;color:#f4eedf}' +
     '.ccfb textarea{min-height:120px;resize:vertical}' +
     '.ccfb .ccfb-row{display:flex;gap:8px}.ccfb .ccfb-row>*{flex:1}' +
     '.ccfb .ccfb-chips{display:flex;flex-wrap:wrap;gap:8px}' +
@@ -67,12 +88,22 @@
     '.ccfb .ccfb-note b{color:#f4eedf}' +
     '.ccfb .ccfb-err{margin:10px 0 0;color:#ffb4a8;font-size:13.5px}' +
     '.ccfb .ccfb-done{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:rgba(214,180,106,.15);font-size:13.5px}' +
-    '.ccfb textarea.ccfb-copy{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0}';
+    '.ccfb textarea.ccfb-copy{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0}' +
+    '.ccfb .ccfb-go button:disabled{opacity:.6;cursor:default}' +
+    '.ccfb input.ccfb-hp{position:absolute !important;left:-9999px !important;width:1px !important;height:1px !important;min-height:0 !important;padding:0 !important;border:0 !important;opacity:0}' +
+    /* 오른쪽 아래 작은 단추 (2판). 노트의 진초록 · 휴대폰에서는 동그라미만 */
+    '.ccfb-fab{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:45;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:48px;min-height:48px;padding:0 16px 0 13px;border:0;border-radius:999px;background:#1E3830;color:#FBF9F5;font:600 14.5px/1 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;box-shadow:0 6px 18px rgba(27,26,23,.22);cursor:pointer;opacity:.92}' +
+    '.ccfb-fab:hover,.ccfb-fab:focus-visible{opacity:1}' +
+    '.ccfb-fab svg{width:20px;height:20px;flex:none}' +
+    '.ccfb-fab-gap{height:72px}' +
+    '@media (max-width:640px){.ccfb-fab{padding:0;width:48px}.ccfb-fab span{display:none}}' +
+    '@media print{.ccfb-fab,.ccfb-fab-gap{display:none}}';
+  function styleOnce() { if (document.getElementById('ccfbCss')) return; var st = document.createElement('style'); st.id = 'ccfbCss'; st.textContent = CSS; document.head.appendChild(st); }
 
   var root = null, ctx = {};
   function build() {
     if (root) return root;
-    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+    styleOnce();
     root = document.createElement('div'); root.className = 'ccfb'; root.hidden = true;
     root.innerHTML =
       '<div class="ccfb-in" role="dialog" aria-modal="true" aria-labelledby="ccfbT">' +
@@ -89,12 +120,18 @@
         '<span class="ccfb-lab">보내는 분 <span class="ccfb-opt">(적지 않아도 돼요)</span></span>' +
         '<div class="ccfb-row"><input type="text" id="ccfbN" placeholder="이름 또는 별명" autocomplete="name"><select id="ccfbR">' + ROLES.map(function (r) { return '<option>' + esc(r) + '</option>'; }).join('') + '</select></div>' +
         '<input type="text" id="ccfbF" placeholder="전공·소속 (전공자·연구자이시면)" style="margin-top:8px" autocomplete="organization">' +
+        (DIRECT ? '<input type="email" id="ccfbR2" placeholder="답장받을 메일 (원하실 때만)" style="margin-top:8px" autocomplete="email" inputmode="email">' : '') +
+        '<input type="text" id="ccfbHp" class="ccfb-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
         '<span class="ccfb-lab">고친 기록에 알려 주신 분 이름을 밝혀도 될까요?</span>' +
         '<div class="ccfb-radios"><label><input type="radio" name="ccfbOk" value="밝히지 말아 주세요" checked> 밝히지 말아 주세요</label><label><input type="radio" name="ccfbOk" value="밝혀도 돼요"> 밝혀도 돼요</label></div>' +
         '<p class="ccfb-err" id="ccfbE" hidden></p>' +
-        '<div class="ccfb-go"><a class="ccfb-main" id="ccfbM" href="#">메일로 보내기</a><button type="button" id="ccfbY">내용 복사하기</button></div>' +
+        (DIRECT
+          ? '<div class="ccfb-go"><button type="button" class="ccfb-main" id="ccfbSend">보내기</button><a id="ccfbM" href="#">메일 앱으로 보내기</a><button type="button" id="ccfbY">내용 복사하기</button></div>'
+          : '<div class="ccfb-go"><a class="ccfb-main" id="ccfbM" href="#">메일로 보내기</a><button type="button" id="ccfbY">내용 복사하기</button></div>') +
         '<p class="ccfb-done" id="ccfbD" hidden></p>' +
-        '<p class="ccfb-note">받는 곳: <b>' + esc(TO) + '</b> (의견 전용 메일)<br>메일 앱이 열리지 않으면 \'내용 복사하기\'를 누른 뒤 이 주소로 붙여 보내 주세요.<br>사이트는 적으신 내용을 저장하지 않아요. 보내 주신 이름과 메일 주소는 의견을 확인하고 답장하는 데만 써요.</p>' +
+        (DIRECT
+          ? '<p class="ccfb-note">\'보내기\'를 누르면 운영자의 의견 모음(구글 시트)에 바로 쌓이고, 운영자에게 알림 메일이 가요. 이름·메일은 적지 않아도 돼요.<br>아이를 알아볼 수 있는 정보(이름·학교·사는 곳)는 적지 말아 주세요.<br>보내기가 안 되면 \'메일 앱으로 보내기\'나 \'내용 복사하기\'를 써 주세요(받는 곳: <b>' + esc(TO) + '</b>). 보내 주신 이름과 메일 주소는 의견을 확인하고 답장하는 데만 써요.</p>'
+          : '<p class="ccfb-note">받는 곳: <b>' + esc(TO) + '</b> (의견 전용 메일)<br>메일 앱이 열리지 않으면 \'내용 복사하기\'를 누른 뒤 이 주소로 붙여 보내 주세요.<br>사이트는 적으신 내용을 저장하지 않아요. 보내 주신 이름과 메일 주소는 의견을 확인하고 답장하는 데만 써요.</p>') +
       '</div>';
     document.body.appendChild(root);
     root.addEventListener('click', function (e) { if (e.target === root || e.target.hasAttribute('data-x')) close(); });
@@ -102,6 +139,19 @@
     $('#ccfbK', root).addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); });
     $('#ccfbM', root).addEventListener('click', function (e) { var m = compose(); if (!m) { e.preventDefault(); return; } if (m.href.length > 6000) { e.preventDefault(); copy(m); note('내용이 길어서 메일 앱에 다 담기지 않을 수 있어요. 내용을 복사했어요. ' + TO + ' 로 붙여 보내 주세요.'); return; } this.href = m.href; note('메일 앱이 열렸으면 보내기만 누르면 돼요. 열리지 않았으면 \'내용 복사하기\'를 눌러 주세요.'); });
     $('#ccfbY', root).addEventListener('click', function () { var m = compose(); if (!m) return; copy(m); });
+    var sendBtn = $('#ccfbSend', root);
+    if (sendBtn) sendBtn.addEventListener('click', function () {
+      var m = compose(); if (!m || sendBtn.disabled) return;
+      sendBtn.disabled = true; sendBtn.textContent = '보내는 중…';
+      send(m.data).then(function () {
+        sendBtn.textContent = '보냈어요';
+        $('#ccfbC', root).value = ''; $('#ccfbS', root).value = '';
+        note('보냈어요. 고맙습니다! 근거를 확인해서 고치고, 고친 기록도 남길게요.');
+      }, function (err) {
+        sendBtn.disabled = false; sendBtn.textContent = '보내기';
+        fail(err && err.message === 'too-soon' ? '조금 전에 보내셨어요. 잠시 뒤에 다시 보내 주세요.' : '보내지 못했어요. 아래 \'메일 앱으로 보내기\'나 \'내용 복사하기\'로 보내 주세요.');
+      });
+    });
     document.addEventListener('keydown', function (e) { if (!root.hidden && e.key === 'Escape') close(); });
     return root;
   }
@@ -117,6 +167,7 @@
     var area = val('#ccfbA'), page = val('#ccfbP'), part = val('#ccfbW');
     var kinds = [].slice.call(root.querySelectorAll('#ccfbK button[aria-pressed=true]')).map(function (b) { return b.textContent; });
     var name = val('#ccfbN'), role = val('#ccfbR'), aff = val('#ccfbF');
+    var reply = DIRECT ? val('#ccfbR2') : '';
     var ok = (root.querySelector('input[name=ccfbOk]:checked') || {}).value || '밝히지 말아 주세요';
     var a = areaOf(area);
     var subject = ('[의견] [' + area + '] ' + (page || a.site || '') + (part ? ' · ' + part : '') + ' · ' + (kinds.length ? kinds.join('/') : '의견')).slice(0, 140);
@@ -133,11 +184,15 @@
       val('#ccfbS') || '-',
       '■ 보내는 분: ' + who,
       '■ 이름 밝히기: ' + ok,
+      reply ? '■ 답장받을 메일: ' + reply : null,
       '■ 쪽 주소: ' + (ctx.url || location.href),
       '■ 판: ' + (ctx.ver || '-'),
       '■ 보낸 때: ' + stamp()
-    ].join('\n');
-    return {subject: subject, body: body, href: 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)};
+    ].filter(function (x) { return x !== null; }).join('\n');
+    var data = {form: FORM_VER, subject: subject, area: area, site: a.site, page: page, part: part, kinds: kinds, content: content,
+      source: val('#ccfbS'), name: name, role: role, aff: aff, ok: ok, reply: reply, url: ctx.url || location.href, ver: ctx.ver || '',
+      at: stamp(), ua: device(), errs: (window.QP_ERRS || []).slice(-3), hp: val('#ccfbHp')};
+    return {subject: subject, body: body, data: data, href: 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)};
   }
   function copy(m) {
     var text = '받는 곳: ' + TO + '\n제목: ' + m.subject + '\n\n' + m.body;
@@ -156,6 +211,7 @@
     [].forEach.call(root.querySelectorAll('#ccfbK button'), function (b) { b.setAttribute('aria-pressed', String((o.kind || []).indexOf(b.textContent) >= 0)); });
     if (o.role) $('#ccfbR', root).value = o.role;
     $('#ccfbD', root).hidden = true; fail('');
+    var sb = $('#ccfbSend', root); if (sb) { sb.disabled = false; sb.textContent = '보내기'; }
     root.hidden = false; $('.ccfb-in', root).scrollTop = 0;
     setTimeout(function () { $('#ccfbC', root).focus({preventScroll: true}); }, 50);
     if (typeof o.onOpen === 'function') o.onOpen();
@@ -167,5 +223,46 @@
     if (!b) return; e.preventDefault();
     open({area: b.getAttribute('data-fb-area'), page: b.getAttribute('data-fb-page'), part: b.getAttribute('data-fb-part'), ver: b.getAttribute('data-fb-ver')});
   });
-  window.CCFeedback = {open: open, close: close, to: TO, areas: AREAS.map(function (a) { return a.k; }), kinds: KINDS.slice()};
+  /* ---------- 2판: 구글 시트로 바로 보내기 ----------
+     Apps Script 웹 앱은 다른 주소에서 온 요청의 답을 읽게 해 주지 않아서(no-cors), 보내지기만 하면 '보냈어요'로 봐요.
+     같은 기기에서 15초 안에 다시 보내면 잠시 기다리게 해요(실수로 두 번 누르기 막기). */
+  function send(d) {
+    if (!DIRECT) return Promise.reject(new Error('no-endpoint'));
+    d = d || {};
+    if (d.hp) return Promise.resolve(true);   /* 사람 눈에 안 보이는 칸이 채워져 있으면 로봇이에요 */
+    var last = 0; try { last = +localStorage.getItem('ccfb-last') || 0; } catch (e) {}
+    if (Date.now() - last < 15000) return Promise.reject(new Error('too-soon'));
+    if (!d.form) d.form = FORM_VER;
+    if (!d.at) d.at = stamp();
+    if (!d.ua) d.ua = device();
+    if (!d.errs) d.errs = (window.QP_ERRS || []).slice(-3);
+    if (!d.url) d.url = location.href;
+    return fetch(ENDPOINT, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(d), keepalive: true})
+      .then(function () { try { localStorage.setItem('ccfb-last', String(Date.now())); } catch (e) {} return true; });
+  }
+  /* 기기 정보는 고장 찾기에 필요한 만큼만: 기기 종류 · 브라우저 · 화면 너비 */
+  function device() {
+    var u = navigator.userAgent || '';
+    var os = /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac OS X/.test(u) ? 'Mac' : '기타';
+    var br = /KAKAOTALK/i.test(u) ? '카톡 안 창' : /BAND\//.test(u) ? '밴드 안 창' : /NAVER\(inapp/.test(u) ? '네이버 안 창' : /SamsungBrowser/.test(u) ? '삼성 인터넷' : /Edg\//.test(u) ? 'Edge' : /CriOS|Chrome\//.test(u) ? 'Chrome' : /Firefox|FxiOS/.test(u) ? 'Firefox' : /Safari/.test(u) ? 'Safari' : '기타';
+    var app = '';
+    try { if ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone) app = ' · 홈 화면'; } catch (e) {}
+    return os + ' · ' + br + app + ' · ' + (window.innerWidth || 0) + 'px';
+  }
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-9l-4.5 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z"/><path d="M8 10.5h8M8 13.5h5"/></svg>';
+  function addFab(area) {
+    if (document.querySelector('.ccfb-fab')) return;
+    styleOnce();
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'ccfb-fab'; b.title = '틀린 곳·의견 보내기'; b.setAttribute('aria-label', '틀린 곳·의견 보내기');
+    b.innerHTML = ICON + '<span>의견 보내기</span>';
+    b.addEventListener('click', function () { open({area: area, page: String(document.title || '').split(' · ')[0]}); });
+    var gap = document.createElement('div'); gap.className = 'ccfb-fab-gap'; gap.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(gap);   /* 맨 아래 글이 단추에 가려지지 않게 빈자리 */
+    document.body.appendChild(b);
+  }
+  function onReady(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
+  if (ME && ME.hasAttribute('data-fab')) { var fabArea = ME.getAttribute('data-area') || '그 밖에'; onReady(function () { addFab(fabArea); }); }
+
+  window.CCFeedback = {open: open, close: close, send: send, direct: DIRECT, to: TO, areas: AREAS.map(function (a) { return a.k; }), kinds: KINDS.slice()};
 })();
