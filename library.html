@@ -2,6 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- 들어올 때 도우미 (qp-entry.js, 2026-12-09): 카톡 안 창이면 기본 브라우저로 넘기고, 넘어오면 '홈 화면에 두기' 안내.
+     휴대폰판 이동 스크립트보다 먼저 와야 해요. 지훈님: 지저스월드처럼 "해볼께요" -->
+<script src="qp-entry.js?v=20261209.1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>자료 길잡이 · 그림과 질문 노트</title>
 <meta name="description" content="교사와 부모가 질문 앞에서 꺼내 볼 자료. 상황별로 골라 두고, 출처를 하나하나 확인했어요.">
@@ -14,6 +17,8 @@
 <meta property="og:image:height" content="630">
 <meta name="theme-color" content="#F6F3EC">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
@@ -1546,5 +1551,7 @@ document.addEventListener("click", e => {
 });
 }
 </script>
+<!-- 오른쪽 아래 '의견 보내기' 단추 (의견 양식 2판, 2026-12-09 · 지저스월드 버그 신고 단추처럼) -->
+<script src="jinggeomdari/feedback.js?v=2" data-fab data-area="질문과 대화" defer></script>
 </body>
 </html>
