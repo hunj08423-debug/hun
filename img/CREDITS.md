@@ -528,3 +528,21 @@ Unsplash (무료로 쓸 수 있고 출처 표기 의무는 없음. 찍은 사람
 - library/book-theodicy.jpg — 『신정론 논쟁』(스펙트럼 시리즈, 새물결플러스) 표지 — https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=242427147
 - library/book-women.jpg — 『여성 리더십 논쟁』(스펙트럼 시리즈, 새물결플러스) 표지 — https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=127690239
 - library/book-spectrum.jpg — 『지옥 논쟁』(스펙트럼 시리즈, 새물결플러스) 표지. 자료 길잡이의 '스펙트럼 시리즈' 카드에 시리즈 대표 표지로 씀 — https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=202469602
+- library/book-barclay-gift.jpg — 『바울과 선물』(존 M. G. 바클레이, 새물결플러스) 표지 — https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=190239242 (새물결플러스 허락 범위)
+- library/book-dunn-jr.jpg — 『예수와 기독교의 기원』 상권(제임스 D. G. 던, 새물결플러스) 표지 — https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=14515331 (새물결플러스 허락 범위)
+
+(2026년 12월 10일 Claude가 빠져 있던 기록을 채움 — 아래 홍성사·비아토르 표지는 사이트 코드(library.html)의 주석과 같은 내용)
+홍성사 편집부가 2026년 12월 8일, 온라인 서점의 표지를 받아 써도 된다고 알려 옴. 표지 아래에 '표지 제공: 홍성사'를 적음.
+- library/book-lewis-grief.jpg — 『헤아려 본 슬픔』(C. S. 루이스, 홍성사) 표지 — https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=220625826
+- library/book-lewis-pain.jpg — 『고통의 문제』(C. S. 루이스, 홍성사) 표지 — https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=177183747
+- library/book-lewis-mere.jpg — 『순전한 기독교』(C. S. 루이스, 홍성사) 표지 — https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=177184523
+- library/book-lewis-dock.jpg — 『피고석의 하나님』(C. S. 루이스, 홍성사) 표지 — https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=236711472
+
+비아토르가 2026년 12월 9일 표지 이미지 사용을 허락함. 표지 아래에 '표지 제공: 비아토르'를 적음.
+- library/book-dunn-nt.jpg — 『신약성경이 말하는 예수』(제임스 D. G. 던, 비아토르) 표지 — https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=249331400
+
+IVP(한국기독학생회출판부) 정모세 대표가 2026년 12월 10일 메일로, 부탁드린 방식 그대로 표지 사용을 허락함 — 가로 400px 이하로 줄여 싣기, 자르거나 고치지 않기, '표지 제공: IVP'와 책 정보 링크 달기, 자료 길잡이의 책 소개에만 쓰기, 내려 달라면 바로 내리기. 저작권 문제가 생기면 게재 내용을 바꿔 달라고 할 수 있다고 덧붙임.
+- 알라딘 미리보기 표지(cover500, 가로 500px)를 받아, 자르거나 덧칠하지 않고 가로 400px로만 줄여 실음(2026년 12월 10일)
+- library/book-woo.jpg — 『무신론 기자, 크리스천 과학자에게 따지다』(확대 개정판, 우종학, IVP 2014) 표지 — https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=48806011
+- library/book-yancey.jpg — 『아, 내안에 하나님이 없다』(필립 얀시, 차성구 옮김, IVP 2011) 표지 — https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=12795463
+- library/book-gaanan.jpg — 『교회 안 나가는 그리스도인』(정재영, IVP 2015) 표지 — https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=68416796
