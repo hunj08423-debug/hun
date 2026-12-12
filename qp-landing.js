@@ -307,6 +307,52 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
 .nw-copy { grid-area: go; min-height: 40px; padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--accent); font: inherit; font-size: 0.85rem; font-weight: 700; white-space: nowrap; cursor: pointer; }
 .nw-copy:hover { border-color: var(--accent); }
 .nw-copy:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* 지난 연습 (2026-12-12 지훈 님 요청: 오늘의 질문 연습을 이 기기에만 남겨 다시 보기 · 같은 날 13:37: 질문별로 정리하고 변화가 보이게) */
+.nw-logbtn { margin-top: 0.4rem; min-height: 44px; padding: 0.3rem 0.7rem; border: 0; border-radius: 6px; background: none; color: rgba(239, 232, 220, 0.86); font: inherit; font-size: 0.9rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.22em; cursor: pointer; }
+.nw-logbtn:hover { color: #FBF6EC; }
+.nw-logbtn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.nw-logbtn[hidden] { display: none; }
+.nw-keep { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; padding-top: 0.75rem; border-top: 1px dashed var(--line); }
+.nw-keep:focus, .nw-logwhen:focus, .nw-try .nw-notice:focus { outline: none; }
+.nw-keep .nw-link:not(.nw-inline) { min-height: 44px; }
+.nw-keepup { display: flex; flex-direction: column; gap: 0.25rem; }
+.nw-loghead { display: flex; flex-direction: column; gap: 0.3rem; }
+.nw-logwhen { font-family: var(--font-head); font-size: 1.12rem; font-weight: 700; line-height: 1.45; color: var(--ink); }
+.nw-logl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.55rem; }
+.nw-logl li { margin: 0; }
+.nw-logi { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "top go" "q go" "who go"; column-gap: 0.75rem; row-gap: 0.25rem; align-items: center; padding: 0.8rem 0.9rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.nw-logi:hover { border-color: var(--accent); background: var(--accent-soft); }
+.nw-logi:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.nw-logi-top { grid-area: top; display: flex; flex-wrap: wrap; gap: 0.15rem 0.6rem; font-size: 0.8rem; font-weight: 700; color: var(--warm, #7A5424); }
+.nw-logi-mode { color: var(--muted); font-weight: 600; }
+.nw-logi-q { grid-area: q; font-family: var(--font-head); font-size: 1rem; font-weight: 600; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.nw-logi-who { grid-area: who; font-size: 0.85rem; color: var(--muted); }
+.nw-logi .nw-row-go { grid-area: go; }
+.nw-logacts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.nw-logacts > .btn { flex: 1 1 10rem; }
+.nw-logfoot { display: flex; flex-direction: column; gap: 0.55rem; padding-top: 0.9rem; border-top: 1px solid var(--line); }
+.nw-logfoot p { line-height: 1.65; }
+.nw-won-s { color: var(--accent); font-weight: 700; }
+/* 변화 보기: 점수 대신 네 가지의 모양만(잘함 꽉 찬 점 · 조금 반 찬 점 · 아직 빈 점, 색을 못 봐도 구별돼요) */
+.nw-pill { display: inline-block; padding: 0.05rem 0.55rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; line-height: 1.6; }
+.nw-pill.nw-ok { background: var(--accent-soft); color: var(--accent); }
+.nw-pill.nw-mid { background: var(--mid-soft, #F2E9D8); color: var(--mid, #7B531E); }
+.nw-pill.nw-low { background: var(--low-soft, #F2E3DE); color: var(--low, #8A2E22); }
+.nw-chg { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.3rem; }
+.nw-chg li { margin: 0; line-height: 1.75; }
+.nw-chg b { margin-right: 0.35rem; }
+.nw-grid { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.95rem 1.05rem; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
+.nw-grow { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr); align-items: center; column-gap: 0.6rem; }
+html[lang="en"] .nw-grow { grid-template-columns: 9.6rem minmax(0, 1fr); }
+.nw-gname { font-size: 0.9rem; line-height: 1.4; }
+.nw-gdots { display: flex; flex-wrap: wrap; gap: 6px; }
+.nw-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; flex: none; box-sizing: border-box; }
+.nw-dot.nw-ok { background: var(--accent); }
+.nw-dot.nw-mid { background: linear-gradient(90deg, var(--mid, #7B531E) 50%, transparent 50%); box-shadow: inset 0 0 0 2px var(--mid, #7B531E); }
+.nw-dot.nw-low { background: transparent; box-shadow: inset 0 0 0 2px var(--low, #8A2E22); }
+.nw-glegend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin-top: 0.15rem !important; font-size: 0.8rem; color: var(--muted); }
+.nw-glegend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.nw-glegend .nw-dot { width: 11px; height: 11px; }
 @media (max-width: 640px) {
   .nw-try[data-photo="1"] .nw-try-top { height: calc(var(--tw) * 9 / 16); height: min(calc(var(--tw) * 9 / 16), 36dvh); }
   .nw-try[data-photo="1"]:not([data-step="ask"]) .nw-try-top { height: calc(var(--tw) * 5 / 16); height: min(calc(var(--tw) * 5 / 16), 18dvh); }
@@ -382,6 +428,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
         <p class="nw-line">아이의 말이 끝나면 3초가 흘러가요. 그 안에 소리 내어 대답해 보세요.</p>
         <button class="nw-cta" type="button" data-nw-live>질문 듣기</button>
         <p class="nw-cta-note">3분이면 충분해요 · 질문은 날마다 하나씩 바뀌어요</p>
+        ${logLinkHtml() /* 2026-12-12 지훈 님 요청: 이 기기에 남겨 둔 연습이 있을 때만 '지난 연습 N개 보기' */}
       </div>` : "";
     const doubtHead = live
       ? `<${H2} class="nw-title nw-title2" id="nwDoubtT"><span>의심하는 아이는 믿음에서</span> <span>멀어지는 중일까요, 다가오는 중일까요?</span></${H2}>`
@@ -433,7 +480,8 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
      → '다시 3초'로 다시 들으면 귀띔이 한 장 놓여요(무엇을 바꿀지 → 누르면 첫마디 예시). "준비되셨나요?"에 '준비됐어요'를 누르면
        귀띔은 한 줄로 접히고, 아이가 다시 묻고, 3초를 세요.
      질문은 한국 시각으로 날마다 하나씩 바뀌어요. 보기·아이 반응·필요했던 것·핵심·언어·자료는 qp-content.js의 장면 그대로예요.
-     점수는 매기지 않고, 적은 말은 이 사이트에 저장하지 않아요. */
+     점수는 매기지 않고, 적은 말은 이 사이트(서버)에 저장하지 않아요.
+     선생님이 결과 화면에서 '이 기기에 남겨 두기'를 켜면 연습이 이 기기의 브라우저에만 남아요(아래 '지난 연습', 2026-12-12 지훈 님 요청). */
   const NOW = "좋은 질문이다. 선생님이 제대로 생각해 보고 다음 주에 꼭 다시 얘기하자.";
   /* 아이 말에서 되돌려 줄 만한 낱말: 거울에서 '아이 말을 되돌려 줬어요'를 찾을 때 써요 */
   const ECHO = {
@@ -600,11 +648,14 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     d.querySelector(".nw-try-x").addEventListener("click", () => d.close());
     /* 창 바깥을 눌러도 닫히지 않아요. 실수로 눌러 적던 글이 사라지지 않게요(2026-12-04 지훈 님 요청). 닫기는 × 단추로 해요.
        적은 글이나 나눈 대화가 있으면 Esc로도 닫히지 않아요. */
-    const hasWork = () => !!TRY && (!!TRY.text || TRY.mine > 0 || [...d.querySelectorAll("textarea")].some(t => t.value.trim()));
+    const hasWork = () => !!TRY && TRY.step !== "log" && (!!TRY.text || TRY.mine > 0 || [...d.querySelectorAll("textarea")].some(t => t.value.trim())); /* 2026-12-12: '지난 연습'을 보는 중에는 잃을 글이 없어요 */
     d.addEventListener("cancel", e => { if (hasWork()) e.preventDefault(); });
-    d.addEventListener("close", () => { clearTimers(); if (TRY && TRY.ctl) { try { TRY.ctl.abort(); } catch (e) {} } const back = TRY && TRY.back; TRY = null; if (back && back.isConnected) { try { back.focus(); } catch (e) {} } });
+    /* 2026-12-12 지난 연습: 첫 화면에서 열었으면(연습 없이) 그 단추로 돌아가고, 닫을 때 '지난 연습 N개 보기'를 다시 세요 */
+    d.addEventListener("close", () => { clearTimers(); if (TRY && TRY.ctl) { try { TRY.ctl.abort(); } catch (e) {} } const back = (TRY && TRY.back) || (LOGV && LOGV.back); TRY = null; LOGV = null; paintLogLinks(); if (back && back.isConnected) { try { back.focus(); } catch (e) {} } });
     const body = d.querySelector(".nw-try-body");
     body.addEventListener("click", e => {
+      /* 지난 연습(2026-12-12): 첫 화면에서 열면 연습(TRY) 없이도 움직여요 */
+      const lg = e.target.closest("[data-lg]"); if (lg) { logAct(lg.getAttribute("data-lg"), lg); return; }
       const b = e.target.closest("[data-t]"); if (!b || !TRY) return;
       const t = b.getAttribute("data-t"), T = TRY;
       if (t === "say") {
@@ -633,6 +684,8 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       else if (t === "tip") showTip(b);
       else if (t === "ready") { T.ready = true; step("ask"); }
       else if (t === "other") { const p = pool(), i = p.findIndex(x => x.id === T.s.id); openTry(p[(i + 1) % p.length], T.back, (T.hop || 0) + 1); }
+      else if (t === "keep") keepNow(); /* 2026-12-12: '이 기기에 남겨 두기' */
+      else if (t === "log") { LOGV = { back: T.back, from: "result", ask: "", msg: "" }; logShow("q", T.s.id); }
     });
     body.addEventListener("input", e => {
       const id = e.target && e.target.id;
@@ -664,6 +717,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   }
   function openTry(s, back, hop) {
     if (!s) return;
+    LOGV = null; /* 2026-12-12: 지난 연습에서 '이 질문 다시 연습하기'로 왔으면 목록 상태는 비워요 */
     const ph = EVERY.find(e => e.scene === s.id) || null, anon = !!(ph && ph.anon);
     const fix = x => anon ? anonName(x, s.name) : String(x || "");
     clearTimers();
@@ -699,7 +753,8 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   function resetTalk(T) {
     if (T.ctl) { try { T.ctl.abort(); } catch (e) {} }
     Object.assign(T, { text: "", first: "", mode: null, k: null, turns: [{ who: "kid", text: T.line }], mine: 0, blocked: [], locked: false, warn: null,
-      notice: "", retry: null, draft: "", busy: false, ctl: null, review: null, rvBusy: false, rvErr: null, aiNote: "", lang: null, heartDone: false, heartHtml: "" });
+      notice: "", retry: null, draft: "", busy: false, ctl: null, review: null, rvBusy: false, rvErr: null, aiNote: "", lang: null, heartDone: false, heartHtml: "",
+      logId: null, logAt: 0, logErr: false, logGone: false }); /* 2026-12-12 지난 연습: '다시 3초'도 새 기록으로 남아요 */
   }
   function step(name) {
     const d = dialogEl(), body = d.querySelector(".nw-try-body"), T = TRY, s = T.s;
@@ -717,6 +772,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       <div class="nw-stage" aria-live="polite"><p class="nw-wait">${T.heard ? "한 번 더 들어 보세요." : "끝까지 들어 보세요."} 말이 끝나면 3초를 셀게요.</p></div>`;
     else if (name === "say") {
       const ai = T.ai === true && !!AI();
+      const keep = logOn() && canStore(); /* 2026-12-12: '지난 연습'을 켜 두었으면 이 기기에 남는다고 알려요 */
       h = `${where}${kidSays(T.line)}
       <div class="nw-rise">
         <p class="nw-after">3초가 지났어요</p>
@@ -725,7 +781,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
         <label class="nw-sr" for="nwSaid">방금 한 말</label>
         <textarea id="nwSaid" rows="3" maxlength="400" placeholder="방금 한 말을 그대로"></textarea>
         <div class="nw-try-acts"><button class="btn" type="button" data-t="say" disabled>${ai ? `${esc(T.call)}에게 말하기` : "비춰 보기"}</button><button class="btn ghost" type="button" data-t="none">말이 안 나왔어요</button></div>
-        <p class="nw-small nw-muted">휴대폰은 자판의 마이크를 누르고 말해도 글자로 바뀌어요. ${ai ? `보낸 말은 ${esc(T.call)}의 대답을 만들려고 AI(Claude)에게 가고, 이 사이트에는 저장하지 않아요.` : "적은 말은 어디에도 보내지 않고 저장하지 않아요."}</p>
+        <p class="nw-small nw-muted">휴대폰은 자판의 마이크를 누르고 말해도 글자로 바뀌어요. ${ai ? `보낸 말은 ${esc(T.call)}의 대답을 만들려고 AI(Claude)에게 가고, 이 사이트에는 저장하지 않아요.` : keep ? "적은 말은 어디에도 보내지 않아요." : "적은 말은 어디에도 보내지 않고 저장하지 않아요."}${keep ? " 이 연습은 '지난 연습'으로 이 기기에만 남아요." : ""}</p>
         <button class="nw-link" type="button" data-t="pickopen">적기 어렵다면, 보기에서 고르기</button>
       </div>`;
     }
@@ -753,7 +809,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     const f = body.querySelector("[data-focus]") || body.querySelector(".nw-try-h"); if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} }
     if (name === "ask" && !(T.hint && !T.ready)) speak(body.querySelector(".nw-tb"), T.heard ? 0.5 : 1, 500, count);
     if (name === "talk") talkFoot();
-    if (name === "result") showPage(0);
+    if (name === "result") { logAuto(T); showPage(0); } /* 2026-12-12: 켜 두었으면 결과가 나올 때 이 기기에 남겨요(지난 연습) */
   }
   /* 아이의 말이 끝나면 3초 */
   function count() {
@@ -1071,7 +1127,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
           ${st.line ? `<p class="nw-label">이 질문에서는</p><p>${esc(T.fix(st.line))}</p>` : ""}</div>
         ${r ? `<div class="nw-rows">${resRow(r, `이 마음일 때 함께 볼 ${r.kind} · ${r.by}`)}</div>` : ""}`;
     }
-    if (id === "mine") return mineHtml(T);
+    if (id === "mine") return mineHtml(T) + keepHtml(T); /* 2026-12-12: 첫 장 맨 아래 '이 기기에 남겨 두기' · 지난번과 견주면 */
     if (id === "need") {
       const openPicked = T.mode === "picked" && T.opts[T.k] && T.opts[T.k].type === "open";
       return `${T.need ? `<p class="nw-label">${esc(T.call)}에게 필요했던 것</p><p class="nw-need">${esc(T.need)}</p>` : ""}
@@ -1133,6 +1189,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     T.rvBusy = false;
     if (code && Q.down(code)) { aiFallback(T, code); return; }
     T.review = res; T.rvErr = code;
+    logAuto(T); /* 2026-12-12: 돌아보기가 도착하면 같은 기록에 더해요(지난 연습) */
     if (T.pages && T.pages[T.page] === "mine") showPage(T.page, true);
   }
   function reviewHtml(T) {
@@ -1198,9 +1255,387 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       <p class="nw-label">핵심을 이렇게 전해 보세요</p><p class="nw-lsay">${esc(T.fix(l.say))}</p>
       ${l.miss ? `<p class="nw-miss"><b>이 언어가 놓치기 쉬운 것</b> · ${esc(T.fix(l.miss))}</p>` : ""}` : "";
   }
+  /* ---------- 지난 연습: 이 기기에만 남겨 다시 보기 ----------
+     2026-12-12 지훈 님 요청(13:13): "그동안 내가 했던 대화들을 자기 기기 안에서만 따로 저장해서 볼 수 있나요?"
+     - 이 기기의 브라우저(localStorage)에만 남겨요. 서버로는 아무것도 보내지 않고, 다른 기기·다른 브라우저에서는 보이지 않아요.
+     - 처음엔 꺼 둬요(지훈 님 정함). 결과 첫 장의 '이 기기에 남겨 두기'를 한 번 누르면 그 연습이 남고, 그 뒤 연습은 결과가 나올 때 저절로 남아요.
+       교회 공용 컴퓨터와 대화 속 아이 이야기를 생각해서 처음부터 남기지는 않아요. 끄기는 '지난 연습' 목록에서 해요.
+     - 최근 150개까지(처음엔 50개로 정했다가 13:37에 지훈 님이 150개로: 질문이 스무 가지 가까이라 대여섯 번씩만 해도 100개를 넘어요).
+       넘치면 가장 오래된 것부터 지워요. 저장 칸이 모자라도 오래된 것부터 빼며 자리를 만들어요.
+     - 결과가 나온 연습만 남겨요(주고받다가 닫은 대화는 남지 않아요). AI 돌아보기는 도착하면 같은 기록에 더해요.
+     - 따로 보관하기: 복사하기와 글 파일(.txt)로 받기 둘 다(지훈 님 정함). 영어판에서는 파일 속 이름표도 영어 사전(QP_T)으로 바꿔요.
+     - 지우기: 하나씩, 그리고 모두. 되돌릴 수 없다고 먼저 물어요('이번 주 준비'와 같은 모양).
+     - 기록에는 화면에 보였던 글을 그대로 담아요(한국어판은 한국어, 영어판은 영어). '다음엔' 같은 이름표는 볼 때 사전이 바꿔요.
+     - 목록은 질문별로 묶어요(13:37 지훈 님: 잘 정리할 필요가 있어요). 질문을 누르면 그 질문으로 한 연습이 차례로 나와요. */
+  const LOG_KEY = "qp-practice-log", LOG_ON_KEY = "qp-practice-keep", LOG_MAX = 150;
+  let LOGV = null;
+  function canStore() { try { const k = "qp-practice-test"; localStorage.setItem(k, "1"); localStorage.removeItem(k); return true; } catch (e) { return false; } }
+  function logOn() { try { return localStorage.getItem(LOG_ON_KEY) === "1"; } catch (e) { return false; } }
+  function setLogOn(on) { try { if (on) localStorage.setItem(LOG_ON_KEY, "1"); else localStorage.removeItem(LOG_ON_KEY); } catch (e) {} }
+  function logLoad() {
+    try {
+      const v = JSON.parse(localStorage.getItem(LOG_KEY) || "null");
+      return (v && Array.isArray(v.items) ? v.items : []).filter(x => x && typeof x.id === "string" && Array.isArray(x.turns));
+    } catch (e) { return []; }
+  }
+  /* 새것이 앞. 넣을 자리가 모자라면 가장 오래된 것부터 하나씩 빼며 다시 써 봐요. 끝내 못 쓰면 false */
+  function logWrite(items) {
+    let list = items.slice(0, LOG_MAX);
+    for (;;) {
+      try {
+        if (list.length) localStorage.setItem(LOG_KEY, JSON.stringify({ v: 1, items: list })); else localStorage.removeItem(LOG_KEY);
+        return true;
+      } catch (e) { if (list.length <= 1) return false; list = list.slice(0, -1); }
+    }
+  }
+  function logPut(rec) { const a = logLoad(), i = a.findIndex(x => x.id === rec.id); if (i >= 0) a[i] = rec; else a.unshift(rec); return logWrite(a) && logLoad().some(x => x.id === rec.id); }
+  function logDel(id) { const ok = logWrite(logLoad().filter(x => x.id !== id)); if (ok && TRY && TRY.logId === id) { TRY.logId = null; TRY.logGone = true; } return ok; }
+  function logClear() { try { localStorage.removeItem(LOG_KEY); } catch (e) { return false; } if (TRY && TRY.logId) { TRY.logId = null; TRY.logGone = true; } return true; }
+  const logCount = () => canStore() ? logLoad().length : 0;
+  const logBtnText = n => `지난 연습 ${n}개 보기`;
+  /* 첫 화면 '질문 듣기' 아래: 남겨 둔 연습이 있을 때만 보여요 */
+  function logLinkHtml() { const n = logCount(); return `<button class="nw-logbtn" type="button" data-nw-log data-n="${n}"${n ? "" : " hidden"}>${esc(logBtnText(n))}</button>`; }
+  function paintLogLinks() {
+    const n = logCount();
+    document.querySelectorAll("[data-nw-log]").forEach(b => { b.hidden = !n; if (b.getAttribute("data-n") !== String(n)) { b.setAttribute("data-n", String(n)); b.textContent = logBtnText(n); } });
+  }
+  const newId = () => "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const cleanTurns = T => (T.turns || []).filter(x => x && !x.thinking && String(x.text || "").trim()).map(x => ({ who: x.who === "me" ? "me" : "kid", text: String(x.text) }));
+  /* 기록 한 개: 화면에 보였던 그대로 */
+  function recOf(T) {
+    const s = T.s;
+    const rec = { v: 1, id: T.logId || newId(), at: T.logAt || Date.now(), lang: EN() ? "en" : "ko", scene: s.id, who: T.who, where: T.ph ? T.ph.where : "",
+      call: T.call, mood: T.state ? T.state.name : "", line: T.line, mode: T.mode, turns: cleanTurns(T) };
+    if (T.hint) rec.hint = { name: T.hint.name || T.hint.lab || "", won: !!wonHtml(T) };
+    if (T.mode === "ai") {
+      const r = T.review, w = r ? nextOf(r) : null;
+      rec.blocked = (T.blocked || []).map(b => String(b.text || "").slice(0, 300));
+      rec.review = r ? { summary: r.summary || "", kid: r.kid || "", next: w && NEXT[w.key] ? w.key : "", from: r.fromLine || "", tryLine: r.tryLine || "",
+        checks: (r.checks || []).map(c => ({ key: c.key, status: c.status, note: c.note || "" })), conduct: r.conduct || "",
+        worry: (r.worry || []).map(v => ({ say: v.say || "", why: v.why || "" })), good: r.good || "" } : null;
+    } else if (T.mode === "typed") {
+      if (rec.turns.length < 2) rec.turns = [{ who: "kid", text: T.line }, { who: "me", text: T.text }];
+      const m = mirror(T.text, s);
+      rec.mirror = { seen: m.seen, next: m.next || "", ex: m.next ? example(m.next, T) : "" };
+      if (T.aiNote) rec.note = T.aiNote;
+    } else if (T.mode === "picked") {
+      const o = T.opts[T.k] || {};
+      rec.turns = [{ who: "kid", text: T.line }, { who: "me", text: o.say || "" }, { who: "kid", text: o.kid || "" }];
+      rec.coach = o.coach || "";
+    } else rec.turns = [{ who: "kid", text: T.line }];
+    return rec;
+  }
+  function logKeep(T) {
+    if (!T || !T.mode) return false;
+    const rec = recOf(T);
+    if (!logPut(rec)) { T.logErr = true; return false; }
+    T.logId = rec.id; T.logAt = rec.at; T.logErr = false; T.logGone = false;
+    paintLogLinks();
+    return true;
+  }
+  /* 결과가 나올 때와 AI 돌아보기가 도착할 때: 켜 두었으면 저절로 남겨요(이 연습을 지웠으면 다시 남기지 않아요) */
+  function logAuto(T) { if (T && T.mode && !T.logGone && logOn()) logKeep(T); }
+
+  /* ---------- 변화 보기 ----------
+     2026-12-12 13:37 지훈 님: "실제로 내가 변하고 있고, 그게 기록으로 남는다는 것" — 지난번 대화에 비해 무엇이 달라졌는지,
+     그게 오래 남는지를 보고 싶다(중독시키려는 게 아니라). 그래서 점수·연속 기록·배지는 두지 않아요.
+     AI 돌아보기의 네 가지(반기기·나누기·정직하게·문 열어 두기)가 연습마다 어땠는지를 점으로만 보여 주고,
+     처음과 가장 최근, 바로 앞 연습과 이번을 견줘요. 이미 받은 돌아보기만 쓰니 AI를 더 쓰지 않아요.
+     모든 질문을 모아 보는 줄은 '다시 3초'(귀띔을 받고 바로 한 연습)를 빼고 세요. 귀띔 없이도 이어지는지가 '오래 남는지'에 가까워서요. */
+  const CHK = ["welcome", "separate", "own", "door"], RANK = { "아직": 0, "조금": 1, "잘함": 2 };
+  function statOf(x) {
+    const r = x && x.mode === "ai" ? x.review : null; if (!r || !Array.isArray(r.checks)) return null;
+    const o = {}; r.checks.forEach(c => { if (c && CHK.includes(c.key) && Object.prototype.hasOwnProperty.call(RANK, c.status)) o[c.key] = c.status; });
+    return CHK.every(k => o[k]) ? o : null;
+  }
+  const diffOf = (a, b) => { const A = statOf(a), B = statOf(b); return A && B ? CHK.filter(k => A[k] !== B[k]).map(k => ({ key: k, from: A[k], to: B[k], up: RANK[B[k]] > RANK[A[k]] })) : []; };
+  /* 같은 질문에서 이 기록 바로 앞의 AI 연습 */
+  const prevOf = (x, items) => items.filter(y => y.scene === x.scene && y.at < x.at && statOf(y)).sort((a, b) => b.at - a.at)[0] || null;
+  const pill = s => `<span class="nw-pill nw-${STC[s] || "mid"}">${esc(s)}</span>`;
+  const chgHtml = list => `<ul class="nw-chg">${list.map(c => `<li><b>${esc(NEXT[c.key][0])}</b>${pill(c.from)} → ${pill(c.to)}</li>`).join("")}</ul>`;
+  /* 두 연습의 때: 같은 날이면 뒤쪽은 시각만 */
+  const sameDay = (a, b) => new Date(a).toDateString() === new Date(b).toDateString();
+  const spanHtml = (a, b) => `<p class="nw-small nw-muted"><span>${esc(whenOf(a.at))}</span> → <span>${esc(sameDay(a.at, b.at) ? timeOf(b.at) : whenOf(b.at))}</span></p>`;
+  /* 네 가지 × 연습(왼쪽이 오래된 것, 최근 12번까지). cap: 무엇을 셌는지 한 줄 */
+  function gridHtml(recs, cap) {
+    const cols = recs.filter(x => statOf(x)).sort((a, b) => a.at - b.at).slice(-12);
+    if (cols.length < 2) return "";
+    return `<div class="nw-grid"><p class="nw-label">네 가지가 어떻게 달라지고 있나요</p><p class="nw-small nw-muted">${esc(cap)} · 왼쪽이 오래된 것</p>
+      ${CHK.map(k => `<div class="nw-grow"><b class="nw-gname">${esc(NEXT[k][0])}</b><span class="nw-gdots" aria-hidden="true">${cols.map(x => `<i class="nw-dot nw-${STC[statOf(x)[k]]}" title="${esc(whenOf(x.at))} · ${esc(statOf(x)[k])}"></i>`).join("")}</span><span class="nw-sr">${esc(cols.map(x => statOf(x)[k]).join(" · "))}</span></div>`).join("")}
+      <p class="nw-glegend" aria-hidden="true"><span><i class="nw-dot nw-ok"></i>잘함</span><span><i class="nw-dot nw-mid"></i>조금</span><span><i class="nw-dot nw-low"></i>아직</span></p></div>`;
+  }
+  /* 질문별로 묶기: 최근에 연습한 질문이 앞, 묶음 안은 오래된 것부터 */
+  function groupsOf(items) {
+    const m = new Map();
+    items.forEach(x => { if (!m.has(x.scene)) m.set(x.scene, []); m.get(x.scene).push(x); });
+    return [...m.entries()].map(([scene, list]) => { list.sort((a, b) => a.at - b.at); const last = list[list.length - 1]; return { scene, list, last: last.at, line: last.line, who: last.who }; }).sort((a, b) => b.last - a.last);
+  }
+  /* 결과 첫 장 맨 아래 한 줄. 돌아보기를 기다리는 동안에는 '지난 연습 보기'를 숨겨요(돌아보기가 도착할 자리를 지키려고).
+     같은 질문의 바로 앞 연습보다 나아진 것이 있으면 그것만 두 줄까지(13:37 지훈 님: 지난번에 비해 어떤 변화가 있었는지) */
+  function keepHtml(T) {
+    if (!T.mode || !canStore()) return "";
+    if (T.logId) {
+      let up = "";
+      if (T.review) {
+        const items = logLoad(), me = items.find(x => x.id === T.logId), p = me ? prevOf(me, items) : null, u = p ? diffOf(p, me).filter(c => c.up).slice(0, 2) : [];
+        if (u.length) up = `<div class="nw-keepup"><p class="nw-label">지난번과 견주면</p>${chgHtml(u)}</div>`;
+      }
+      return `<div class="nw-keep" tabindex="-1">${up}<p class="nw-small nw-muted">✓ 이 연습은 이 기기에만 남겨 두었어요.${T.rvBusy ? "" : ` <button class="nw-link nw-inline" type="button" data-t="log">지난 연습 보기</button>`}</p></div>`;
+    }
+    if (T.logErr) return `<div class="nw-keep" tabindex="-1"><p class="nw-small nw-muted">이 브라우저에서는 남겨 둘 수 없었어요. 시크릿 창이거나 저장 공간이 모자랄 수 있어요.</p></div>`;
+    return `<div class="nw-keep"><button class="nw-link" type="button" data-t="keep">이 기기에 남겨 두기</button><p class="nw-small nw-muted">이 연습을 이 기기에만 남겨 두고 나중에 다시 볼 수 있어요. 한 번 남겨 두면 앞으로 하는 연습도 저절로 남아요.</p></div>`;
+  }
+  function keepNow() {
+    const T = TRY; if (!T || !T.mode) return;
+    setLogOn(true); T.logGone = false;
+    logKeep(T);
+    if (T.step === "result") {
+      showPage(T.page, true);
+      const k = dialogEl().querySelector(".nw-keep"); if (k) { try { k.focus({ preventScroll: true }); } catch (e) {} }
+    }
+  }
+  const MODE_NAME = { ai: "AI와 주고받은 대화", typed: "첫마디 비춰 보기", picked: "보기에서 고른 말", none: "말이 안 나왔어요" };
+  const pad2 = n => String(n).padStart(2, "0");
+  /* 언제: 이 기기의 시각으로. 영어판은 여기서 바로 영어로 만들어요(사전을 거치지 않게). 올해가 아니거나 full이면 연도까지 */
+  function whenOf(at, full) {
+    const d = new Date(at), yr = full || d.getFullYear() !== new Date().getFullYear(), h = d.getHours(), hm = `${(h % 12) || 12}:${pad2(d.getMinutes())}`;
+    if (EN()) return `${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getDay()]}, ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.getMonth()]} ${d.getDate()}${yr ? `, ${d.getFullYear()}` : ""} · ${hm} ${h < 12 ? "AM" : "PM"}`;
+    return `${yr ? `${d.getFullYear()}년 ` : ""}${d.getMonth() + 1}월 ${d.getDate()}일 (${"일월화수목금토"[d.getDay()]}) ${h < 12 ? "오전" : "오후"} ${hm}`;
+  }
+  const timeOf = at => { const d = new Date(at), h = d.getHours(), hm = `${(h % 12) || 12}:${pad2(d.getMinutes())}`; return EN() ? `${hm} ${h < 12 ? "AM" : "PM"}` : `${h < 12 ? "오전" : "오후"} ${hm}`; };
+  const checkQ = k => { const Q = AI(); return ((((Q && Q.checks) || []).find(c => c[0] === k)) || [])[1] || LBL[k] || k; };
+  const nextName = x => { const k = x.mode === "ai" ? (x.review && x.review.next) : x.mode === "typed" ? (x.mirror && x.mirror.next) : ""; return k && x.mode === "ai" && NEXT[k] ? NEXT[k][0] : k && DO[k] ? DO[k][0] : ""; };
+  function logTop() {
+    const d = dialogEl();
+    d.setAttribute("data-step", "log");
+    d.setAttribute("data-photo", "0");
+    d.querySelector(".nw-try-kicker").textContent = "지난 연습";
+    d.setAttribute("aria-label", "지난 연습");
+  }
+  /* 지난 연습에서 방금 연습 결과로 돌아갈 때: 사진과 머리 글을 되돌려요 */
+  function topFor(T) {
+    const d = dialogEl();
+    d.setAttribute("data-photo", T.ph ? "1" : "0");
+    d.querySelector(".nw-try-kicker").textContent = `오늘의 질문 · ${todayLabel()}`;
+    d.setAttribute("aria-label", `오늘의 질문 · ${T.who}`);
+  }
+  /* 첫 화면의 '지난 연습 N개 보기'로 열 때(연습 없이) */
+  function openLog(back) {
+    const d = dialogEl();
+    clearTimers();
+    if (TRY && TRY.ctl) { try { TRY.ctl.abort(); } catch (e) {} }
+    TRY = null;
+    LOGV = { back: back || null, from: "home", ask: "", msg: "" };
+    logShow("list");
+    if (!d.open) d.showModal();
+  }
+  /* view: list(질문별 목록) · q(한 질문의 연습들, id = 장면) · item(연습 한 개, id = 기록)
+     o.stay: 스크롤을 그대로 두고(묻기·켜고 끄기) · o.focus: 그 단추로 초점 */
+  function logShow(view, id, o) {
+    o = o || {};
+    const d = dialogEl(), body = d.querySelector(".nw-try-body");
+    if (!LOGV) LOGV = { back: TRY ? TRY.back : null, from: TRY ? "result" : "home", ask: "", msg: "" };
+    clearTimers();
+    if (TRY) TRY.step = "log";
+    logTop();
+    if (id && view === "q") LOGV.q = id;
+    if (id && view === "item") LOGV.id = id;
+    const items = logLoad();
+    let h = "";
+    if (view === "item") { const x = items.find(y => y.id === LOGV.id); if (x) { LOGV.q = x.scene; h = logItemHtml(x, items); } else view = "q"; }
+    if (view === "q") { const g = groupsOf(items).find(y => y.scene === LOGV.q); if (g) h = logQHtml(g); else view = "list"; }
+    if (view === "list") h = logListHtml(items);
+    LOGV.view = view;
+    const y = body.scrollTop;
+    body.innerHTML = h;
+    body.scrollTop = o.stay ? y : 0;
+    const f = body.querySelector(o.focus || "[data-focus]");
+    if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} if (o.stay) { try { f.scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" }); } catch (e) {} } }
+  }
+  const msgHtml = (msg, focus) => msg ? `<p class="nw-notice" role="status" tabindex="-1"${focus ? " data-focus" : ""}>${esc(msg)}</p>` : "";
+  function logListHtml(items) {
+    const V = LOGV, on = logOn(), msg = V.msg, ask = V.ask === "clear"; V.msg = "";
+    const gs = groupsOf(items);
+    const rows = gs.map(g => `<li><button class="nw-logi" type="button" data-lg="q" data-s="${esc(g.scene)}"><span class="nw-logi-top"><span>${esc(whenOf(g.last))}</span><span class="nw-logi-mode">연습 ${g.list.length}번</span></span><span class="nw-logi-q">“${esc(g.line)}”</span><span class="nw-logi-who">${esc(g.who)}</span><span class="nw-row-go" aria-hidden="true">›</span></button></li>`).join("");
+    return `${V.from === "result" && TRY && TRY.mode ? `<button class="nw-link" type="button" data-lg="result">‹ 방금 연습 결과로</button>` : ""}
+      <div class="nw-loghead"><p class="nw-try-h nw-try-q" tabindex="-1"${msg || ask ? "" : " data-focus"}>지난 연습</p>
+        <p class="nw-small nw-muted">이 기기의 브라우저에만 남아 있어요. 다른 기기나 다른 브라우저에서는 보이지 않아요. 여럿이 쓰는 컴퓨터라면 다 본 뒤 지워 주세요.</p></div>
+      ${msgHtml(msg, !ask)}
+      ${gridHtml(items.filter(x => !x.hint), "귀띔 없이 한 AI 대화만")}
+      ${items.length ? `<p class="nw-label">질문별로</p><ul class="nw-logl">${rows}</ul>` : `<div class="nw-box"><p><b>아직 남겨 둔 연습이 없어요.</b></p><p class="nw-small nw-muted">${on ? "연습을 마치면 저절로 여기에 남아요." : "'오늘의 질문'을 마치고 결과 화면에서 '이 기기에 남겨 두기'를 누르면 여기에 남아요."}</p></div>`}
+      <div class="nw-logfoot">
+        <p class="nw-small">${on ? "연습을 마치면 저절로 이 기기에 남아요." : `지금은 연습을 남기지 않아요.${items.length ? " 남겨 둔 연습은 지우기 전까지 그대로 있어요." : ""}`} <button class="nw-link nw-inline" type="button" data-lg="${on ? "off" : "on"}">${on ? "남기기 끄기" : "저절로 남기기 켜기"}</button></p>
+        <p class="nw-small nw-muted">최근 ${LOG_MAX}개까지 남아요. 더 오래된 연습은 저절로 지워져요.</p>
+        ${!items.length ? "" : ask
+          ? `<div class="nw-notice" role="alert" tabindex="-1" data-focus><p>남겨 둔 연습을 모두 지울까요? 지운 것은 되돌릴 수 없어요.</p><div class="nw-try-acts"><button class="btn" type="button" data-lg="clearyes">모두 지우기</button><button class="btn ghost" type="button" data-lg="clearno">취소</button></div></div>`
+          : `<div class="nw-logacts"><button class="btn ghost" type="button" data-lg="fileall">모두 글 파일로 받기</button><button class="btn ghost" type="button" data-lg="clear">모두 지우기</button></div><p class="nw-small nw-muted" role="status" id="nwLogSt"></p>`}
+      </div>`;
+  }
+  /* 한 질문: 처음과 가장 최근을 견주고, 네 가지의 흐름, 연습한 차례(오래된 것부터) */
+  function logQHtml(g) {
+    const V = LOGV, msg = V.msg; V.msg = "";
+    const ai = g.list.filter(x => statOf(x)), first = ai[0], last = ai[ai.length - 1];
+    const d = ai.length >= 2 ? diffOf(first, last) : null;
+    const rows = g.list.map(x => { const nx = nextName(x); return `<li><button class="nw-logi" type="button" data-lg="open" data-id="${esc(x.id)}"><span class="nw-logi-top"><span>${esc(whenOf(x.at))}</span>${x.hint ? `<span class="nw-logi-mode">다시 3초</span>` : ""}</span><span class="nw-logi-who"><span>${esc(MODE_NAME[x.mode] || "")}</span>${nx ? ` · <span>다음엔</span> <b>${esc(nx)}</b>` : ""}</span><span class="nw-row-go" aria-hidden="true">›</span></button></li>`; }).join("");
+    /* 방금 연습 결과에서 왔으면 그 결과로 돌아가는 길과 모든 질문으로 가는 길을 함께 둬요 */
+    const fromRes = V.from === "result" && TRY && TRY.mode;
+    return `${fromRes ? `<button class="nw-link" type="button" data-lg="result">‹ 방금 연습 결과로</button>` : `<button class="nw-link" type="button" data-lg="list">‹ 지난 연습</button>`}
+      <div class="nw-loghead"><p class="nw-try-h nw-try-q" tabindex="-1"${msg ? "" : " data-focus"}>“${esc(g.line)}”</p><p class="nw-small nw-muted"><span>${esc(g.who)}</span> · <span>연습 ${g.list.length}번</span></p></div>
+      ${msgHtml(msg, true)}
+      ${d ? `<div class="nw-box"><p class="nw-label">처음과 가장 최근</p>${spanHtml(first, last)}${d.length ? chgHtml(d) : `<p>네 가지 모두 처음과 같아요.</p>`}</div>` : ""}
+      ${gridHtml(g.list, "이 질문으로 AI와 나눈 대화")}
+      <p class="nw-label">연습한 차례</p><ul class="nw-logl">${rows}</ul>
+      ${scenOf(g.scene) ? `<div class="nw-try-acts"><button class="btn" type="button" data-lg="redo" data-s="${esc(g.scene)}">이 질문 다시 연습하기</button></div>` : ""}
+      ${fromRes ? `<button class="nw-link" type="button" data-lg="list">지난 연습 모두 보기</button>` : ""}`;
+  }
+  /* 연습 한 개: 읽기만 하는 화면. 바로 앞 연습과 견준 것 → 대화(그때 모양 그대로) → 결과 첫 장(돌아보기) */
+  function logItemHtml(x, items) {
+    const V = LOGV, ask = V.ask === "del", Tl = { who: x.who };
+    const meta = [MODE_NAME[x.mode] ? `<span>${esc(MODE_NAME[x.mode])}</span>` : "", x.mood ? `<span>오늘의 마음</span> · <span>${esc(x.mood)}</span>` : ""].filter(Boolean).join(" · ");
+    const hint = x.hint && x.hint.name ? `<p class="nw-small nw-muted"><span>다시 3초</span> · <span>귀띔</span> <b>${esc(x.hint.name)}</b>${x.hint.won ? ` · <span class="nw-won-s">✓ 이번엔 들어갔어요</span>` : ""}</p>` : "";
+    const p = statOf(x) ? prevOf(x, items) : null, dd = p ? diffOf(p, x) : null;
+    const cmp = p ? `<div class="nw-box"><p class="nw-label">바로 앞 연습과 견주면</p>${spanHtml(p, x)}${dd.length ? chgHtml(dd) : `<p>네 가지가 바로 앞 연습과 같아요.</p>`}</div>` : "";
+    return `<button class="nw-link" type="button" data-lg="q" data-s="${esc(x.scene)}">‹ 이 질문의 연습</button>
+      <div class="nw-loghead"><p class="nw-logwhen" tabindex="-1"${ask ? "" : " data-focus"}>${esc(whenOf(x.at, true))}</p>
+        ${x.where ? `<p class="nw-try-where">${esc(x.where)}</p>` : ""}${meta ? `<p class="nw-small nw-muted">${meta}</p>` : ""}${hint}</div>
+      ${cmp}
+      <div class="nw-chat">${x.turns.map(t => bubble(Tl, t, { lines: t.who === "kid" })).join("")}</div>
+      ${logResHtml(x)}
+      ${scenOf(x.scene) ? `<div class="nw-try-acts"><button class="btn" type="button" data-lg="redo" data-s="${esc(x.scene)}">이 질문 다시 연습하기</button></div>` : ""}
+      <div class="nw-logacts"><button class="btn ghost" type="button" data-lg="copy">대화 복사하기</button><button class="btn ghost" type="button" data-lg="file">글 파일로 받기</button></div>
+      <p class="nw-small nw-muted" role="status" id="nwLogSt"></p>
+      ${ask ? `<div class="nw-notice" role="alert" tabindex="-1" data-focus><p>이 연습을 지울까요? 지운 것은 되돌릴 수 없어요.</p><div class="nw-try-acts"><button class="btn" type="button" data-lg="delyes">지우기</button><button class="btn ghost" type="button" data-lg="delno">취소</button></div></div>`
+        : `<button class="nw-link" type="button" data-lg="del">이 연습 지우기</button>`}`;
+  }
+  function logResHtml(x) {
+    if (x.mode === "typed") {
+      const m = x.mirror || {}, seen = Array.isArray(m.seen) ? m.seen : [];
+      return `<div class="nw-box">${x.note ? `<p class="nw-small nw-muted">${esc(x.note)}</p>` : ""}${seen.length ? `<ul class="nw-seen">${seen.map(([k, v]) => `<li class="nw-${k === "ok" ? "ok" : "warn"}">${esc(v)}</li>`).join("")}</ul>` : `<p class="nw-small nw-muted">말에서 겉으로 보이는 신호는 찾지 못했어요. 그래도 소리 내어 해 본 것이 첫걸음이에요.</p>`}
+        ${m.next && DO[m.next] ? `<div class="nw-next"><p class="nw-label">다음엔, 이것 하나만</p><p><b>${esc(DO[m.next][0])}</b> · ${esc(DO[m.next][1])}</p>${m.ex ? `<p class="nw-said">“${esc(m.ex)}”</p>` : ""}</div>` : `<p class="nw-next">좋은 시작이에요. 아이 앞에서도 이렇게 시작해 보세요.</p>`}</div>`;
+    }
+    if (x.mode === "picked") return x.coach ? `<div class="nw-box"><p class="nw-coach">${esc(x.coach)}</p></div>` : "";
+    if (x.mode === "none") return `<div class="nw-box"><p>그 자리에서는 이 한 문장이면 충분해요.</p><p class="nw-say">“${esc(NOW)}”</p></div>`;
+    const r = x.review, B = x.blocked || [], cut = t => (t.length > 60 ? t.slice(0, 60) + "…" : t);
+    const alert = (B.length || (r && r.conduct)) ? `<div class="nw-alert"><b>아이를 지키는 원칙에 어긋난 말이 있었어요</b>${r && r.conduct ? `<span>${esc(r.conduct)}</span>` : ""}${B.length ? `<span>보내기 전에 막은 말 ${B.length}개</span><ul>${B.map(b => `<li>“${esc(cut(b))}”</li>`).join("")}</ul>` : ""}</div>` : "";
+    if (!r) return `${alert}<p class="nw-small nw-muted">이 대화의 돌아보기는 남아 있지 않아요.</p>`;
+    const w = r.next && NEXT[r.next] ? NEXT[r.next] : null;
+    return `${alert}${r.kid ? `<div class="nw-inner"><p class="nw-label">${esc(x.call)}의 속마음</p>${bubble({ who: x.who }, { who: "kid", text: r.kid })}</div>` : ""}
+      <div class="nw-box"><p class="nw-label">${esc(wa(x.call))} 나눈 대화</p>
+        ${r.summary ? `<p class="nw-sum">${esc(r.summary)}</p>` : ""}
+        <div class="nw-next"><p class="nw-label">다음엔, 이것 하나만</p>${w ? `<p><b>${esc(w[0])}</b> · ${esc(w[1])}</p>` : `<p>좋은 대화였어요. 아이 앞에서도 이렇게 해 보세요.</p>`}${r.tryLine ? (r.from ? fixHtml(r.from, r.tryLine, "다음엔 이렇게") : `<p class="nw-said">${esc(r.tryLine)}</p>`) : ""}</div>
+        <details class="nw-more"><summary>자세히 보기</summary>
+          <ul class="nw-seen">${(r.checks || []).map(c => `<li class="nw-${STC[c.status] || "mid"}">${esc(LBL[c.key] || c.key)} · ${esc(c.status)}</li>`).join("")}</ul>
+          ${(r.worry || []).length ? `<div class="nw-sub"><p class="nw-label">마음에 걸리는 말</p>${r.worry.map(v => `<p class="nw-said">“${esc(v.say)}”</p>${v.why ? `<p class="nw-small nw-muted">${esc(v.why)}</p>` : ""}`).join("")}</div>` : ""}
+          ${r.good ? `<div class="nw-sub"><p class="nw-label">좋았던 말</p><p class="nw-said">“${esc(String(r.good).replace(/^["“]|["”]$/g, ""))}”</p></div>` : ""}
+          ${(r.checks || []).map(c => `<p><b>${esc(checkQ(c.key))}</b> · ${esc(c.status)}${c.note ? `<br>${esc(c.note)}` : ""}</p>`).join("")}
+        </details>
+      </div>
+      <p class="nw-small nw-muted">이 돌아보기는 AI가 쓴 것이라 틀릴 수 있어요. 참고로만 보세요.</p>`;
+  }
+  /* 글로 옮기기(복사·글 파일): 화면과 같은 차례로. 영어판은 이름표를 영어 사전으로 바꿔요 */
+  const trq = v => { const s = String(v == null ? "" : v); return EN() && typeof window.QP_T === "function" ? window.QP_T(s) : s; };
+  function recText(x, items) {
+    const L = [], q = v => `“${String(v).replace(/^["“]|["”]$/g, "")}”`;
+    L.push(whenOf(x.at, true));
+    const top = [x.where, x.who].filter(Boolean).map(trq).join(" · ");
+    if (top) L.push(top);
+    const meta = [MODE_NAME[x.mode] ? trq(MODE_NAME[x.mode]) : "", x.mood ? `${trq("오늘의 마음")}: ${trq(x.mood)}` : "", x.hint && x.hint.name ? `${trq("다시 3초")} · ${trq("귀띔")}: ${trq(x.hint.name)}` : ""].filter(Boolean).join(" · ");
+    if (meta) L.push(meta);
+    const p = items && statOf(x) ? prevOf(x, items) : null, dd = p ? diffOf(p, x) : [];
+    if (p) L.push(`${trq("바로 앞 연습과 견주면")} · ${whenOf(p.at)}`, `  ${dd.length ? dd.map(c => `${trq(NEXT[c.key][0])} ${trq(c.from)} → ${trq(c.to)}`).join(", ") : trq("네 가지가 바로 앞 연습과 같아요.")}`);
+    L.push("");
+    const kid = trq(x.call || x.who), me = trq("선생님 (나)");
+    x.turns.forEach(t => L.push(`${t.who === "me" ? me : kid}: ${trq(t.text)}`));
+    L.push("");
+    if (x.mode === "typed") {
+      const m = x.mirror || {};
+      (Array.isArray(m.seen) ? m.seen : []).forEach(([k, v]) => L.push(`${k === "ok" ? "✓" : "!"} ${trq(v)}`));
+      if (m.next && DO[m.next]) { L.push(`${trq("다음엔, 이것 하나만")}: ${trq(DO[m.next][0])} · ${trq(DO[m.next][1])}`); if (m.ex) L.push(q(trq(m.ex))); }
+      else L.push(trq("좋은 시작이에요. 아이 앞에서도 이렇게 시작해 보세요."));
+    } else if (x.mode === "picked") { if (x.coach) L.push(trq(x.coach)); }
+    else if (x.mode === "none") { L.push(trq("그 자리에서는 이 한 문장이면 충분해요.")); L.push(q(trq(NOW))); }
+    else {
+      const r = x.review, B = x.blocked || [];
+      if (r && r.conduct) L.push(`! ${trq("아이를 지키는 원칙에 어긋난 말이 있었어요")}: ${r.conduct}`);
+      if (B.length) { L.push(trq(`보내기 전에 막은 말 ${B.length}개`)); B.forEach(b => L.push(`- ${q(b)}`)); }
+      if (!r) L.push(trq("이 대화의 돌아보기는 남아 있지 않아요."));
+      else {
+        if (r.kid) L.push(`${trq(`${x.call}의 속마음`)}: ${r.kid}`);
+        if (r.summary) L.push(r.summary);
+        const w = r.next && NEXT[r.next];
+        L.push(`${trq("다음엔, 이것 하나만")}: ${w ? `${trq(w[0])} · ${trq(w[1])}` : trq("좋은 대화였어요. 아이 앞에서도 이렇게 해 보세요.")}`);
+        if (r.tryLine) { if (r.from) L.push(`${trq("아까 하신 말")}: ${q(r.from)}`); L.push(`${trq("다음엔 이렇게")}: ${q(r.tryLine)}`); }
+        (r.checks || []).forEach(c => L.push(`- ${trq(LBL[c.key] || c.key)} · ${trq(c.status)}${c.note ? ` — ${c.note}` : ""}`));
+        (r.worry || []).forEach(v => L.push(`${trq("마음에 걸리는 말")}: ${q(v.say)}${v.why ? ` — ${v.why}` : ""}`));
+        if (r.good) L.push(`${trq("좋았던 말")}: ${q(r.good)}`);
+        L.push(trq("이 돌아보기는 AI가 쓴 것이라 틀릴 수 있어요. 참고로만 보세요."));
+      }
+    }
+    return L.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  }
+  const fileHead = () => `${trq("그림과 질문 노트")} · ${trq("지난 연습")}${location.host ? ` · ${location.host}` : ""}`;
+  function fileName(at, all) {
+    const d = new Date(at), s = `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}_${pad2(d.getHours())}-${pad2(d.getMinutes())}`;
+    return EN() ? `past-practice${all ? "-all" : ""}_${s}.txt` : `지난연습${all ? "_모두" : ""}_${s}.txt`;
+  }
+  /* 복사: 클립보드를 쓸 수 없는 곳(오래된 사파리·앱 안 창)에서는 대화 상자 안에 글을 잠깐 두고 골라서 복사해요 */
+  function copyText(v) {
+    return new Promise(done => {
+      const old = () => {
+        try {
+          const t = document.createElement("textarea");
+          t.value = v; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.top = "0"; t.style.left = "0"; t.style.opacity = "0";
+          dialogEl().appendChild(t); t.focus(); t.select(); t.setSelectionRange(0, v.length);
+          const ok = document.execCommand("copy"); t.remove(); done(!!ok);
+        } catch (e) { done(false); }
+      };
+      try { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(() => done(true), old); else old(); } catch (e) { old(); }
+    });
+  }
+  /* 글 파일: 윈도 메모장에서도 한글이 깨지지 않게 BOM과 CRLF로 */
+  function saveFile(name, text) {
+    try {
+      const blob = new Blob(["﻿" + text.replace(/\r?\n/g, "\r\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = name; a.style.display = "none";
+      dialogEl().appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      return true;
+    } catch (e) { return false; }
+  }
+  function logAct(a, el) {
+    const V = LOGV || (LOGV = { back: TRY ? TRY.back : null, from: TRY ? "result" : "home", ask: "", msg: "" });
+    const st = msg => { const p = dialogEl().querySelector("#nwLogSt"); if (p) p.textContent = msg; };
+    const saved = "글 파일을 만들었어요. 내려받은 파일(다운로드)에서 찾을 수 있어요.", fail = "파일을 만들지 못했어요.";
+    if (a === "open") { V.ask = ""; logShow("item", el.getAttribute("data-id")); }
+    else if (a === "q") { V.ask = ""; logShow("q", el.getAttribute("data-s")); }
+    else if (a === "list") { V.ask = ""; logShow("list"); }
+    else if (a === "result") { const T = TRY; LOGV = null; if (!T || !T.mode) { openLog(V.back); return; } topFor(T); step("result"); }
+    else if (a === "redo") { const s = scenOf(el.getAttribute("data-s")); if (s) openTry(s, V.back, 0); }
+    else if (a === "del" || a === "clear") { V.ask = a; logShow(V.view, null, { stay: true }); }
+    else if (a === "delno" || a === "clearno") { const was = V.ask; V.ask = ""; logShow(V.view, null, { stay: true, focus: `[data-lg="${was}"]` }); }
+    else if (a === "delyes") { V.ask = ""; V.msg = logDel(V.id) ? "지웠어요." : "지우지 못했어요."; paintLogLinks(); logShow("q"); }
+    else if (a === "clearyes") { V.ask = ""; V.msg = logClear() ? "모두 지웠어요." : "지우지 못했어요."; paintLogLinks(); logShow("list"); }
+    else if (a === "on" || a === "off") { setLogOn(a === "on"); logShow("list", null, { stay: true, focus: `[data-lg="${a === "on" ? "off" : "on"}"]` }); }
+    else if (a === "copy" || a === "file") {
+      const items = logLoad(), x = items.find(y => y.id === V.id); if (!x) return;
+      const text = `${fileHead()}\n\n${recText(x, items)}`;
+      if (a === "file") { st(saveFile(fileName(x.at), text + "\n") ? saved : fail); return; }
+      copyText(text).then(ok => { try { el.focus({ preventScroll: true }); } catch (e) {} st(ok ? "대화를 복사했어요. 메모나 카톡 '나와의 채팅'에 붙여 넣어 두세요." : "복사하지 못했어요. '글 파일로 받기'를 써 보세요."); });
+    }
+    else if (a === "fileall") {
+      const items = logLoad(); if (!items.length) return;
+      /* 모두 받기: 질문별로 묶고, 묶음 안은 오래된 것부터 */
+      const text = groupsOf(items).map(g => `■ “${trq(g.line)}” (${trq(g.who)})\n\n${g.list.map(x => recText(x, items)).join("\n\n──────────\n\n")}`).join("\n\n══════════\n\n");
+      st(saveFile(fileName(Date.now(), true), `${fileHead()}\n\n${text}\n`) ? saved : fail);
+    }
+  }
   /* '오늘의 질문' 단추와 '연습 메뉴로 바로 가기' 단추 */
   function bind(root) {
     (root || document).querySelectorAll("[data-nw-live]").forEach(b => b.addEventListener("click", () => openTry(todayScene(), b)));
+    /* 2026-12-12 지훈 님 요청: '지난 연습 N개 보기' — 이 기기에 남겨 둔 연습 목록 */
+    (root || document).querySelectorAll("[data-nw-log]").forEach(b => b.addEventListener("click", () => openLog(b)));
+    paintLogLinks();
     (root || document).querySelectorAll("[data-nw-skip]").forEach(b => b.addEventListener("click", () => {
       const t = document.getElementById(b.getAttribute("data-nw-skip"));
       if (!t) return;
@@ -1210,5 +1645,5 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       if (h) { h.tabIndex = -1; try { h.focus({ preventScroll: true }); } catch (e) {} }
     }));
   }
-  window.QPLanding = { html, compact, bind, ensureCss, openToday: back => openTry(todayScene(), back) };
+  window.QPLanding = { html, compact, bind, ensureCss, openToday: back => openTry(todayScene(), back), openLog: back => openLog(back) };
 })();
