@@ -900,7 +900,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     if (T.mode === "none") return { from: "none", key: "now", lab: "막히면 이 한 문장", line: NOW };
     const o = T.mode === "picked" ? T.opts[T.k] : null;
     if (T.mode === "ai" && T.review) {
-      const w = T.review.checks.find(c => c.status === "아직") || T.review.checks.find(c => c.status === "조금");
+      const w = nextOf(T.review);
       if (w && NEXT[w.key]) return { from: "ai", key: w.key, lab: "이번엔 이것 하나만", name: NEXT[w.key][0], how: NEXT[w.key][1], line: unq(T.review.tryLine) };
     } else if (!(o && o.type === "open")) {
       const text = o ? o.say : T.text;
@@ -991,7 +991,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   }
   function skillOf(T) {
     if (T.mode === "typed") { const m = mirror(T.text, T.s); return m.next ? DO[m.next][0] : ""; }
-    if (T.mode === "ai" && T.review) { const w = T.review.checks.find(c => c.status === "아직") || T.review.checks.find(c => c.status === "조금"); return w && NEXT[w.key] ? NEXT[w.key][0] : ""; }
+    if (T.mode === "ai" && T.review) { const w = nextOf(T.review); return w && NEXT[w.key] ? NEXT[w.key][0] : ""; }
     return "";
   }
   function warmLine(T) {
@@ -1105,6 +1105,10 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     own: ["정직하게", "선생님의 믿음은 '선생님은 이렇게 믿어'처럼 자기 말로, 모르는 것은 모른다고 말해요."],
     door: ["문 열어 두기", "다 답하지 못해도, 다음 대화를 약속하고 지켜요."]
   };
+  /* 2026-12-12 지훈 님 요청(예린 대화: 이름은 '나누기'인데 예시는 마음을 받아 주는 말이었음):
+     '다음엔, 이것 하나만'은 돌아보기 AI가 고른 하나(r.next)를 먼저 써요. 그래서 이름과 AI가 쓴 예시 문장(r.tryLine)이 같은 판단에서 나와요.
+     AI가 고르지 않았으면 예전처럼 '아직' → '조금' 순서로 골라요. '다시 3초' 귀띔(hintOf)과 skillOf도 같은 것을 써요. */
+  const nextOf = r => (r && r.next && NEXT[r.next] && r.checks.find(c => c.key === r.next)) || (r ? (r.checks.find(c => c.status === "아직") || r.checks.find(c => c.status === "조금")) : null);
   const STC = { "잘함": "ok", "조금": "mid", "아직": "low" };
   async function aiReview() {
     const T = TRY, Q = AI(); if (!T || !Q) return;
@@ -1129,7 +1133,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     const head = `<p class="nw-label">${esc(wa(T.call))} 나눈 대화</p>`;
     if (T.rvBusy) return `${alert}<div class="nw-box" role="status">${head}<p><b>대화를 돌아보는 중이에요.</b> 20~40초쯤 걸릴 수 있어요.</p><p class="nw-small nw-muted">그동안 다음 장을 먼저 넘겨 보셔도 돼요.</p><div class="nw-bar" aria-hidden="true"><span></span></div><button class="nw-link" type="button" data-t="stop">멈추기</button></div>`;
     if (!r) return `${alert}<div class="nw-box">${head}<p>${esc(T.rvErr === "cancelled" ? "돌아보기를 멈췄어요." : Q.errText(T.rvErr))}</p><div class="nw-try-acts"><button class="btn" type="button" data-t="review">돌아보기 다시 받기</button></div></div>`;
-    const weak = r.checks.find(c => c.status === "아직") || r.checks.find(c => c.status === "조금");
+    const weak = nextOf(r);
     const qOf = k => ((Q.checks || []).find(c => c[0] === k) || [])[1] || LBL[k] || k;
     return `${alert || wonHtml(T)}${r.kid ? `<div class="nw-inner"><p class="nw-label">${esc(T.call)}의 속마음</p>${bubble(T, { who: "kid", text: r.kid })}</div>` : ""}
     <div class="nw-box">${head}
