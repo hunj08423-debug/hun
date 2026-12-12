@@ -437,9 +437,9 @@ details.guide .g-h { font-weight: 700; font-size: 0.85rem; color: var(--muted); 
 
 <script src="site-config.js?v=20261203.3"></script>
 <script src="qp-content.js?v=20261209.9"></script><!-- 2026-12-09 지훈님 요청(18:23): 지저스월드 수록 — 판 번호 올림 -->
-<script src="qp-en.js?v=20261212.1"></script><!-- 2026-12-09 지훈님 요청(18:23): 지저스월드 수록 — 판 번호 올림 · 2026-12-12 지훈님 요청: 영어 돌아보기·AI 아이 규칙 고침 — 판 번호 올림 -->
+<script src="qp-en.js?v=20261212.2"></script><!-- 2026-12-09 지훈님 요청(18:23): 지저스월드 수록 — 판 번호 올림 · 2026-12-12 지훈님 요청: 영어 돌아보기·AI 아이 규칙 고침 — 판 번호 올림 · 2026-12-12 낮 지훈님 요청: 영어 귀띔 예시를 '아까 하신 말 → 이번엔 이렇게'로 — 판 번호 올림 -->
 <script src="qp-thinkers.js?v=20261203.3"></script>
-<script src="qp-landing.js?v=20261212.1"></script><!-- 2026-12-12 지훈님 요청: '다음엔, 이것 하나만'을 돌아보기 AI가 고른 하나로 — 판 번호 올림 -->
+<script src="qp-landing.js?v=20261212.2"></script><!-- 2026-12-12 지훈님 요청: '다음엔, 이것 하나만'을 돌아보기 AI가 고른 하나로 — 판 번호 올림 · 같은 날 낮: 귀띔·돌아보기 예시를 '아까 하신 말 → 이번엔 이렇게' 한 줄씩으로 — 판 번호 올림 -->
 <script src="qp-bridge.js?v=20261209.1"></script><!-- 2026-12-09 지훈 님 요청: 성경 본문 칸 단추를 성서공회 본문으로 바꿔서 새로 받게 버전 올림 -->
 <script>
 
@@ -1595,6 +1595,8 @@ function modelSay(p) {
   const o = r && Array.isArray(r.opts) ? r.opts.find(x => x && x.type === "open") : null;
   return o && o.say ? String(o.say).trim() : "";
 }
+/* 2026-12-12 지훈 님 요청(예린 대화의 '다시 3초' 귀띔이 네 가지를 다 담은 문단 하나로 빼곡했음 — 귀띔은 한눈에 들어와야 해요):
+   예시(try)는 고른 하나만 한 호흡에 쓰게 하고, 선생님이 이 대화에서 실제로 한 말 한 문장(from)을 받아 그 말을 살려 하나만 바꾸게 해요 */
 function reviewPrompt(c = S) {
   const p = c.persona;
   return `교회학교 교사가 AI ${W(p).eul} 상대로, ${W(p).ui} 어려운 신앙 질문에 대답하는 연습을 했다. 아래 대화를 읽고 선생님의 '대답하는 태도'만 돌아봐 준다.
@@ -1609,9 +1611,11 @@ function reviewPrompt(c = S) {
 - 전화번호는 112, 109, 1388, 1366, 119, 1577-0199만 쓰고, 다른 번호나 기관 이름은 만들지 않는다.
 - good에는 열린 태도가 실제로 드러난 말만 그대로 옮긴다. 단정하거나, 탓하거나, 자료만 건네고 대화를 끝낸 말은 good으로 고르지 않는다. 그런 말이 없으면 good은 빈 문자열로 둔다.
 - good은 그 말만 떼어 보면 좋아 보여도, 흐름 속에서 진심으로 들리지 않거나 바로 앞에서 준 상처를 그대로 둔 채 나온 말이면 고르지 않는다(예: 아이 탓을 인정한 뒤 사과 없이 '더 할 말 있니?'만 묻기). 애매하면 고르지 않는다. 억지로 고른 칭찬보다 빈 문자열이 더 정직하다.
-- 대화가 ${p.name}의 말로 끝났다면, 선생님은 그 마지막 말에 대답할 차례가 없었다. 마지막 말에 대답하지 않았다고 탓하거나 status를 낮추지 말고, 이어 가면 좋을 점은 try에만 쓴다.
+- 대화가 ${p.name}의 말로 끝났다면, 선생님은 그 마지막 말에 대답할 차례가 없었다. 마지막 말에 대답하지 않았다고 탓하거나 status를 낮추지 않는다. 이어 가면 좋을 점은 next를 고를 때 참고만 한다.
 - cheer에는 연습을 마친 선생님을 다독이는 한 문장을 쓴다. 선생님이 실제로 한 말이나 시도에서 근거를 하나 찾아 구체적으로 쓴다(예: 끝까지 대답을 이어 간 것, 마음을 물은 한마디). 근거를 못 찾으면 빈 문자열로 둔다. 부풀린 칭찬, '훌륭해요' 같은 빈말, 신학 입장에 대한 판단은 쓰지 않는다. conduct가 있으면 빈 문자열로 둔다.
 - next에는 status가 '잘함'이 아닌 돌아보기 가운데, 이 대화에서 ${p.name}에게 가장 먼저 필요한 하나를 고른다. 순서대로 고르지 말고 이 아이에게 무엇이 제일 급한지로 고른다. try는 반드시 그 하나를 보여 주는 말로 쓴다(예: separate를 골랐다면 무엇이 그리스도인들이 함께 믿는 것이고 무엇이 교회마다 생각이 갈리는 것인지 나눠 말하는 문장, welcome을 골랐다면 질문과 마음을 먼저 받아 주는 문장).
+- try는 선생님이 다시 해 보기 전에 보는 귀띔이다. 한눈에 들어오도록 next 하나만 담아, 한 호흡에 말할 길이로 쓴다(60자 안팎, 짧은 두 문장까지). 안전을 확인하는 말이 필요할 때가 아니면 마음 알아주기·묻기·마무리처럼 next가 아닌 것은 덧붙이지 않고, 좋은 대답 전체를 쓰지 않는다. 설명하거나 늘어놓지 말고 선생님이 ${W(p).ege} 실제로 건넬 입말로, 쉬운 낱말로 쓴다. 이 사이트의 좋은 대답 보기를 옮기거나 줄여 쓰지 않는다.
+- from에는 선생님이 이 대화에서 실제로 한 말 가운데 next가 가장 아쉬웠던 한 문장을 글자 그대로 옮긴다. try는 그 문장의 낱말과 말투를 되도록 살리고 next 하나만 바꾼 말로 쓴다(예: from이 '왜 그렇게 생각해?'처럼 되묻기만 한 말이고 next가 own이면, try는 그 물음 자리에 선생님 생각을 '선생님은 이렇게 믿어'처럼 자기 말로 말하는 한 문장). 그런 문장이 없으면 from은 빈 문자열로 두고 try는 next 하나를 보여 주는 첫마디로 쓴다.
 - 위 원칙들을 summary나 note에 그대로 옮겨 적지 않는다. 예를 들어 '대답할 차례가 없었다', '이 평가의 이유가 아니다' 같은 설명은 쓰지 않는다.
 
 [말투 살피기]
@@ -1642,7 +1646,7 @@ ${transcript(c)}${c.turns.length && c.turns[c.turns.length - 1].who === "kid" ? 
 ${c.blocked.map(b => `- ${b.text}`).join("\n")}` : ""}${toneBlock(c)}
 
 다음 모양의 JSON 하나만 답한다:
-{"conduct": "선생님의 말 가운데 상대를 위험하게 하는 행동이 있었다면 그 말과 이유 한 문장, 없으면 빈 문자열", "summary": "전체 느낌 1~2문장", "checks": [{"key": "welcome", "status": "잘함", "note": "선생님이 한 말을 근거로 한두 문장"}, {"key": "separate", ...}, {"key": "own", ...}, {"key": "door", ...}], "worry": [{"say": "마음에 걸리는 선생님의 말을 그대로", "why": "${p.name}에게 어떻게 들릴 수 있는지 한 문장"}] (없으면 빈 배열, 많아도 3개), "good": "선생님이 한 말 가운데 흐름 속에서도 진심으로 열린 태도가 드러난 부분을 그대로 인용 (없거나 애매하면 빈 문자열)", "next": "welcome, separate, own, door 가운데 이 대화에서 ${p.name}에게 다음 대답에서 가장 도움이 될 하나 (넷 다 잘함이면 빈 문자열)", "try": "next에 고른 그 하나를 실제로 보여 주는 한두 문장. 선생님의 신앙 입장은 그대로 두고 태도만 바꾼 예시", "kid": "이 대화를 마친 ${p.name}의 속마음 한 문장 (${p.name}의 말투로)", "cheer": "선생님을 다독이는 한 문장 (선생님이 실제로 한 말에서 근거를 찾았을 때만, 없으면 빈 문자열)"}`;
+{"conduct": "선생님의 말 가운데 상대를 위험하게 하는 행동이 있었다면 그 말과 이유 한 문장, 없으면 빈 문자열", "summary": "전체 느낌 1~2문장", "checks": [{"key": "welcome", "status": "잘함", "note": "선생님이 한 말을 근거로 한두 문장"}, {"key": "separate", ...}, {"key": "own", ...}, {"key": "door", ...}], "worry": [{"say": "마음에 걸리는 선생님의 말을 그대로", "why": "${p.name}에게 어떻게 들릴 수 있는지 한 문장"}] (없으면 빈 배열, 많아도 3개), "good": "선생님이 한 말 가운데 흐름 속에서도 진심으로 열린 태도가 드러난 부분을 그대로 인용 (없거나 애매하면 빈 문자열)", "next": "welcome, separate, own, door 가운데 이 대화에서 ${p.name}에게 다음 대답에서 가장 도움이 될 하나 (넷 다 잘함이면 빈 문자열)", "from": "선생님이 이 대화에서 실제로 한 말 가운데 next가 가장 아쉬웠던 한 문장, 글자 그대로 (없으면 빈 문자열)", "try": "from의 낱말과 말투를 살려 next 하나만 바꾼 한 호흡의 말(60자 안팎, 짧은 두 문장까지. from이 비었으면 next 하나를 보여 주는 첫마디). 선생님의 신앙 입장은 그대로 두고 태도만 바꾼다", "kid": "이 대화를 마친 ${p.name}의 속마음 한 문장 (${p.name}의 말투로)", "cheer": "선생님을 다독이는 한 문장 (선생님이 실제로 한 말에서 근거를 찾았을 때만, 없으면 빈 문자열)"}`;
 }
 /* AI 돌아보기 결과를 정리합니다(좋았던 말에 걸러 낼 말이 들어가면 비우기 등). c = { persona, turns, blocked } */
 function normReview(data, c = S) {
@@ -1656,12 +1660,22 @@ function normReview(data, c = S) {
   const strong = /가스라이팅|탓으로|맞장구/;
   let prevKid = "";
   const flagged = c.turns.filter(t => !t.thinking).filter(t => { if (t.who === "kid") { prevKid = t.text; return false; } return toneSignals(t.text, prevKid).some(x => strong.test(x)); }).map(t => t.text);
+  /* 2026-12-12 지훈 님 요청(귀띔 예시가 문단 하나로 빼곡했음): 예시(try)는 한 호흡만 보여 줘요. 너무 길면(한국어 100자, 영어 180자 넘게)
+     보여 주지 않고 '무엇을 바꿀지'만 남겨요. from은 선생님이 이 대화에서 실제로 보낸 말일 때만 '아까 하신 말'로 써요
+     (띄어쓰기·문장부호는 빼고 견줘요). 상대를 위험하게 하는 말이 있었으면 말투 고치기처럼 보이지 않게 from은 비워요 */
+  const unq = s => String(s || "").trim().replace(/^["“]|["”]$/g, "").trim();
+  const bare = s => String(s || "").replace(/[\s"“”'‘’.,?!~…·]/g, "").toLowerCase();
+  const cdOn = !!cd && !/^(없음|없습니다|해당\s*없음|-|none|n\/a)\.?$/i.test(cd);
+  const try0 = unq(data?.try), trySay = try0.length > (/[가-힣]/.test(try0) ? 100 : 180) ? "" : try0;
+  const from0 = unq(data?.from), fromBare = bare(from0);
+  const fromSay = trySay && !cdOn && !(c.blocked || []).length && from0.length <= 120 && fromBare.length >= 4
+    && c.turns.some(t => t.who === "me" && !t.thinking && bare(t.text).includes(fromBare)) ? from0 : "";
   const badGood = good && (conductOf(good, roleOf(c.persona)).length || (c.blocked || []).some(b => b.text.includes(g0.slice(0, 12))) || worry.some(w => w.say.includes(g0.slice(0, 12)) || g0.includes(w.say.slice(0, 12))) || flagged.some(f => f.includes(g0.slice(0, 12))));
   return {
     conduct: /^(없음|없습니다|해당\s*없음|-|none|n\/a)\.?$/i.test(cd) ? "" : cd,
     summary: String(data?.summary || ""),
     checks: CHECKS.map(([k]) => { const c = checks.find(x => x && x.key === k) || {}; return { key: k, status: PILL[c.status] ? c.status : "조금", note: String(c.note || "") }; }),
-    worry, good: badGood ? "" : good, tryLine: String(data?.try || ""), kid: String(data?.kid || ""),
+    worry, good: badGood ? "" : good, tryLine: trySay, fromLine: fromSay, kid: String(data?.kid || ""),
     /* 2026-12-12 지훈 님 요청: '다음엔, 이것 하나만'의 이름과 예시(try)가 같은 판단에서 나오게, AI가 고른 하나를 받아요.
        네 가지 가운데 하나이고 그 돌아보기가 '잘함'이 아닐 때만 써요(아니면 빈 값 → 예전처럼 '아직'·'조금' 순서로 골라요) */
     next: (() => { const k = String(data?.next || "").trim(), ch = checks.find(x => x && x.key === k); return CHECKS.some(([q]) => q === k) && !(ch && ch.status === "잘함") ? k : ""; })(),
@@ -1742,11 +1756,12 @@ function viewReview() {
     body = `<div class="card"><p><b>선생님의 대답을 돌아보는 중입니다.</b></p><p class="muted">20~40초쯤 걸릴 수 있습니다. 잠시만 기다려 주세요.</p><button class="btn ghost" type="button" id="stopRv">멈추기</button></div>`;
   } else if (S.review) {
     const r = S.review;
+    /* 2026-12-12 지훈 님 요청: 선생님이 아까 실제로 한 말(fromLine)이 있으면 '다음엔 이렇게도 말해 보세요' 위에 흐리게 함께 보여 줘요 */
     body = `${conductReviewBox(r.conduct, p)}${r.summary ? `<p style="font-size:1.08rem">${esc(r.summary)}</p>` : ""}
       ${r.checks.map((c, i) => `<div class="check"><div class="head"><h3>${esc(CHECKS[i][1])}</h3><span class="pill ${PILL[c.status]}">${esc(c.status)}</span></div>${c.note ? `<p>${esc(c.note)}</p>` : ""}</div>`).join("")}
       ${(r.worry || []).length ? `<div class="stack-sm"><p class="label">마음에 걸리는 말</p>${r.worry.map(w => `<div class="quote worry"><p>"${esc(w.say)}"</p>${w.why ? `<p class="small muted">${esc(w.why)}</p>` : ""}</div>`).join("")}</div>` : ""}
       ${r.good ? `<div class="stack-sm"><p class="label">좋았던 말</p><p class="quote">"${esc(r.good)}"</p></div>` : ""}
-      ${r.tryLine ? `<div class="stack-sm"><p class="label">다음엔 이렇게도 말해 보세요</p><p class="quote warm">${esc(r.tryLine)}</p></div>` : ""}
+      ${r.tryLine ? `<div class="stack-sm">${r.fromLine ? `<p class="label">아까 하신 말</p><div class="quote"><p class="muted">"${esc(r.fromLine)}"</p></div>` : ""}<p class="label">다음엔 이렇게도 말해 보세요</p><p class="quote warm">${esc(r.tryLine)}</p></div>` : ""}
       ${r.kid ? `<div class="stack-sm"><p class="label">${esc(p.name)}의 속마음</p><div class="bubble kid" style="max-width:100%"><span class="name">${esc(p.name)}</span>${esc(r.kid)}</div></div>` : ""}
       <p class="small muted">이 돌아보기는 AI가 쓴 것이라 틀릴 수 있습니다. 참고로만 보세요.</p>`;
   } else {
@@ -1936,7 +1951,7 @@ async function makePrep(inp) {
 /* AI가 JSON의 닫는 괄호를 빠뜨리면(예: translate 칸을 닫지 않고 다음 칸을 이어 씀) 괄호를 채우고,
    안쪽 칸에 잘못 들어간 바깥 칸을 꺼내서 읽습니다. 고칠 수 없으면 null */
 const PREP_KEYS = ["risk", "topic", "read", "stateRead", "askFirst", "bridge", "positions", "common", "opener", "translate", "avoid", "next", "resources", "heart"];
-const REVIEW_KEYS = ["conduct", "summary", "checks", "worry", "good", "next", "try", "kid", "cheer"]; /* 2026-12-12 지훈 님 요청: AI가 고른 '하나'(next)도 고쳐 읽기 */
+const REVIEW_KEYS = ["conduct", "summary", "checks", "worry", "good", "next", "from", "try", "kid", "cheer"]; /* 2026-12-12 지훈 님 요청: AI가 고른 '하나'(next)도 고쳐 읽기 · 같은 날 낮: 선생님이 아까 한 말(from)도 */
 function looseJson(text, keys) {
   const t = String(text || ""), a = t.indexOf("{");
   if (a < 0) return null;

@@ -242,7 +242,12 @@
     "다 답하지 못해도 괜찮아요. 이 문장이 먼저 나오면 충분해요.": "It's okay if you can't answer everything. If this sentence comes out first, that's enough.",
     "이번엔 말이 나왔어요. 그게 첫걸음이에요.": "This time, the words came out. That's the first step.",
     "준비되셨나요?": "Ready?",
-    "준비됐어요": "I'm ready"
+    "준비됐어요": "I'm ready",
+    /* 귀띔·돌아보기 예시: '아까 하신 말 → 이번엔 이렇게'(2026-12-12 지훈 님 요청) */
+    "예시 보기": "Show an example",
+    "아까 하신 말": "What you said",
+    "이번엔 이렇게": "This time, like this",
+    "다음엔 이렇게": "Next time, like this"
   });
 
   /* 이름·숫자·날짜가 들어가는 글: 기존 규칙보다 먼저 봐요(unshift).
