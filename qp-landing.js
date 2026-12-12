@@ -285,7 +285,11 @@ html[lang="en"] .nw-langs { display: grid; grid-template-columns: repeat(auto-fi
 .nw-tip .nw-link { min-height: 40px; padding: 0.15rem 0; }
 .nw-tip-line { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.2rem 0 0.15rem; }
 .nw-tip-line[hidden] { display: none; }
-.nw-tip .nw-said:focus { outline: none; }
+.nw-tip .nw-said:focus, .nw-tip .nw-fix:focus { outline: none; }
+/* 예시: '아까 하신 말'(흐리게) 아래에 '이번엔 이렇게' — 2026-12-12 지훈 님 요청: 귀띔이 한눈에 들어오게 */
+.nw-fix { display: flex; flex-direction: column; gap: 0.1rem; }
+.nw-fix .nw-was + .nw-label { margin-top: 0.4rem; }
+.nw-was { color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
 .nw-tip-s { padding: 0.5rem 0.9rem; }
 .nw-tip-s p { font-size: 0.92rem; }
 .nw-tip-s .nw-label { margin-right: 0.3rem; }
@@ -890,18 +894,23 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
      2026-12-06 지훈 님 제안: 막혔을 때 누르는 단추를 따로 두지 않고('보기에서 고르기'가 이미 있어요), '다시 3초'로 다시 할 때 구체적으로 귀띔해요.
      '다시 3초'를 누르는 순간 방금 결과에서 귀띔을 만들어(hintOf) 다시 듣는 화면에 두고, '준비됐어요'를 누를 때까지 기다려요(2026-12-07).
      - 처음엔 무엇을 바꿀지만 보여요(이름 · 방법). '첫마디 예시 보기'를 누르면 이 장면에 맞는 첫마디가 보여요. 외우라는 게 아니라 감을 잡게요.
-     - 적은 말·고른 말은 거울(mirror)의 '다음엔 이것 하나만', AI와 주고받았으면 돌아보기에서 가장 약했던 것과 AI가 건넨 한 줄.
+     - 적은 말·고른 말은 거울(mirror)의 '다음엔 이것 하나만', AI와 주고받았으면 돌아보기 AI가 고른 하나와 AI가 건넨 한 줄.
+       선생님이 아까 실제로 한 말(fromLine)이 있으면 그 말 아래에 하나만 바꾼 말을 둬요(2026-12-12, fixHtml).
      - 말이 막혔던 분께는 결과에서 건넨 그 한 문장(NOW)을 바로 보여 줘요.
      - 잘했던 분께는 오늘의 마음에 맞춰 한 걸음 더(STATES의 need와 first).
      다시 한 결과에서 귀띔한 것이 들어갔으면 첫 장 맨 위에 한 줄로 알려 줘요(wonHtml). '다른 질문 받기'에는 귀띔이 없어요. */
   const ORDER = ["welcome", "ask", "short", "honest", "door"];
   const unq = x => String(x || "").trim().replace(/^["“]|["”]$/g, "").trim();
+  /* 2026-12-12 지훈 님 요청(예린 대화의 귀띔이 네 가지를 다 담은 문단 하나로 빼곡했음 — '귀띔이니까 한눈에'):
+     예시는 한 호흡만 보여 주고, 선생님이 아까 실제로 한 말(was)이 있으면 그 위에 흐리게 두어 무엇이 바뀌는지 한눈에 보이게 해요.
+     lab: '다시 3초' 귀띔에서는 '이번엔 이렇게', 돌아보기 첫 장에서는 '다음엔 이렇게' */
+  const fixHtml = (was, line, lab) => `<div class="nw-fix"><p class="nw-label">아까 하신 말</p><p class="nw-was">“${esc(was)}”</p><p class="nw-label">${esc(lab)}</p><p class="nw-said">“${esc(line)}”</p></div>`;
   function hintOf(T) {
     if (T.mode === "none") return { from: "none", key: "now", lab: "막히면 이 한 문장", line: NOW };
     const o = T.mode === "picked" ? T.opts[T.k] : null;
     if (T.mode === "ai" && T.review) {
       const w = nextOf(T.review);
-      if (w && NEXT[w.key]) return { from: "ai", key: w.key, lab: "이번엔 이것 하나만", name: NEXT[w.key][0], how: NEXT[w.key][1], line: unq(T.review.tryLine) };
+      if (w && NEXT[w.key]) return { from: "ai", key: w.key, lab: "이번엔 이것 하나만", name: NEXT[w.key][0], how: NEXT[w.key][1], line: unq(T.review.tryLine), was: unq(T.review.fromLine) };
     } else if (!(o && o.type === "open")) {
       const text = o ? o.say : T.text;
       const m = text ? mirror(text, T.s) : null;
@@ -917,14 +926,15 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     if (folded) return `<div class="nw-tip nw-tip-s">${h.from === "none" ? `<p class="nw-label">귀띔 · ${esc(h.lab)}</p>${said}` : `<p><span class="nw-label">귀띔</span> <b>${esc(h.name)}</b> · ${esc(h.how)}</p>`}</div>`;
     const body = h.from === "none"
       ? `${said}<p class="nw-small nw-muted">다 답하지 못해도 괜찮아요. 이 문장이 먼저 나오면 충분해요.</p>`
-      : `<p><b>${esc(h.name)}</b> · ${esc(h.how)}</p>${said ? `<button class="nw-link" type="button" data-t="tip" aria-expanded="false">첫마디 예시 보기</button><div class="nw-tip-line" hidden>${said}<p class="nw-small nw-muted">그대로 외우지 않아도 돼요. 선생님 말로 바꿔 보세요.</p></div>` : ""}`;
+      /* 아까 하신 말이 있으면 '예시 보기'로 펼쳐 '아까 하신 말 → 이번엔 이렇게'를 보여 줘요(2026-12-12 지훈 님 요청) */
+      : `<p><b>${esc(h.name)}</b> · ${esc(h.how)}</p>${said ? `<button class="nw-link" type="button" data-t="tip" aria-expanded="false">${h.was ? "예시 보기" : "첫마디 예시 보기"}</button><div class="nw-tip-line" hidden>${h.was ? fixHtml(h.was, h.line, "이번엔 이렇게") : said}<p class="nw-small nw-muted">그대로 외우지 않아도 돼요. 선생님 말로 바꿔 보세요.</p></div>` : ""}`;
     return `<div class="nw-tip" tabindex="-1" data-focus><p class="nw-label">귀띔 · ${esc(h.lab)}</p>${body}</div>`;
   }
   /* 첫마디 예시: 단추 자리에 펼치고, 읽는 자리를 그 문장으로 옮겨요 */
   function showTip(b) {
     const box = b.closest(".nw-tip"), line = box && box.querySelector(".nw-tip-line"); if (!line) return;
     line.hidden = false; b.remove();
-    const s = line.querySelector(".nw-said"); if (s) { s.setAttribute("tabindex", "-1"); try { s.focus({ preventScroll: true }); } catch (e) {} }
+    const s = line.querySelector(".nw-fix") || line.querySelector(".nw-said"); if (s) { /* 2026-12-12: '아까 하신 말'부터 읽히게 */ s.setAttribute("tabindex", "-1"); try { s.focus({ preventScroll: true }); } catch (e) {} }
   }
   /* 귀띔한 것이 이번엔 들어갔는지(겉으로 보이는 신호와 AI 돌아보기로만 봐요. 오늘의 마음에 맞췄는지는 규칙으로 알 수 없어 말하지 않아요) */
   function wonHtml(T) {
@@ -1138,7 +1148,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     return `${alert || wonHtml(T)}${r.kid ? `<div class="nw-inner"><p class="nw-label">${esc(T.call)}의 속마음</p>${bubble(T, { who: "kid", text: r.kid })}</div>` : ""}
     <div class="nw-box">${head}
       ${r.summary ? `<p class="nw-sum">${esc(r.summary)}</p>` : ""}
-      <div class="nw-next"><p class="nw-label">다음엔, 이것 하나만</p>${weak ? `<p><b>${esc(NEXT[weak.key][0])}</b> · ${esc(NEXT[weak.key][1])}</p>` : `<p>좋은 대화였어요. 아이 앞에서도 이렇게 해 보세요.</p>`}${r.tryLine ? `<p class="nw-said">${esc(r.tryLine)}</p>` : ""}</div>
+      <div class="nw-next"><p class="nw-label">다음엔, 이것 하나만</p>${weak ? `<p><b>${esc(NEXT[weak.key][0])}</b> · ${esc(NEXT[weak.key][1])}</p>` : `<p>좋은 대화였어요. 아이 앞에서도 이렇게 해 보세요.</p>`}${r.tryLine ? (r.fromLine ? fixHtml(r.fromLine, r.tryLine, "다음엔 이렇게") : `<p class="nw-said">${esc(r.tryLine)}</p>`) : ""}</div>
       <details class="nw-more"><summary>자세히 보기</summary>
         <ul class="nw-seen">${r.checks.map(c => `<li class="nw-${STC[c.status] || "mid"}">${esc(LBL[c.key] || c.key)} · ${esc(c.status)}</li>`).join("")}</ul>
         ${(r.worry || []).length ? `<div class="nw-sub"><p class="nw-label">마음에 걸리는 말</p>${r.worry.map(w => `<p class="nw-said">“${esc(w.say)}”</p>${w.why ? `<p class="nw-small nw-muted">${esc(w.why)}</p>` : ""}`).join("")}</div>` : ""}
