@@ -244,6 +244,19 @@
     "ksg-saebyeok": { deep: false, ko: ["성탄 새벽송", "등불을 들고 이웃 집 앞에서 캐럴을 부르던 한국 교회 풍습", "추운 성탄절 아침에 문밖에서 친구들이 부르는 따뜻한 노랫소리가 들려오면 어떤 기억으로 남을까?"], en: ["Korean Christmas Dawn Caroling (Saebyeok-song)", "Carrying lanterns door to door on Christmas morning", "How would you feel waking up on a frosty Christmas morning to friends singing softly outside your door?"] }
   };
 
+  /* 2026-12-12 지훈 님 요청 — 절기와 그림 「수태고지」 창의 '함께 펼쳐 볼 그림과 본문'에 같은 그림이 두 번 나오고,
+     '산 마르코 수도원의 「수태고지」'의 [쉽게 읽기]·[깊이 읽기]를 누르면 빈 화면·404가 떴어요.
+     까닭: 카드 사이트(christculture.net)에서 2026-11-30 카드 정리 때 내린 카드를 여기서 계속 이어 주고 있었어요.
+     내린 카드는 앞면 사진·깊이 읽기도 공개 주소에 올리지 않아서(cardbook/site/.assetsignore), 사진이 안 열리면
+     위 LOCAL_CB_FALLBACK의 대신 그림(산 마르코 자리에 프라도 수태고지 img/angelico.jpg)이 나와 같은 그림이 둘로 보였어요.
+     이제 내린 카드 11장은 어느 화면에서도 보여 주지 않고, 그 자리는 목록의 다음 카드가 채워요.
+     카드가 카드 사이트에 다시 올라오면 이 목록에서 그 줄만 지우면 돼요. */
+  var CB_RETIRED = {
+    "adv-annunciation": 1, "bet-star": 1, "mor-christingle": 1, "mor-star": 1, "sb-anne": 1, "jf-chosen": 1,
+    "cl-gods": 1, "gr-babette": 1, "an-jw": 1, "care-vangogh": 1, "kch-cheongna": 1
+  };
+  function cbLive(id) { return !!(CB[id] && !CB_RETIRED[id]); }
+
   /* ---------- 2. vcs-ko 성경 미술 해설 레지스트리 (실물 성화 썸네일 + 열린 질문) ---------- */
   var VCS = {
     "annun": {
@@ -516,7 +529,8 @@
   /* ---------- 5. 절기 코스 28장면 & 절기와 그림(feel.html) 자매 사이트 매핑 ---------- */
   var SEASON_BRIDGE = {
     "advent.html": {
-      week1: { cb: ["adv-annunciation", "hl-nazareth", "lig-wreath"], vcs: ["simone", "annun"], bj: ["LUK.1.26-38", "누가복음 1:26~38", "Luke 1:26–38"], prac: { scene: "prayer", qKo: "마리아는 왜 몸을 움츠렸을까요?", qEn: "Why did Mary shrink back?" } },
+      // 2026-12-12 지훈 님 요청 — 내린 산 마르코 수태고지 카드(adv-annunciation) 대신, 카드 사이트에 있는 프라 안젤리코 「수태고지」(프라도) 카드로 바꿈
+      week1: { cb: ["ren-annunciation", "hl-nazareth", "lig-wreath"], vcs: ["simone", "annun"], bj: ["LUK.1.26-38", "누가복음 1:26~38", "Luke 1:26–38"], prac: { scene: "prayer", qKo: "마리아는 왜 몸을 움츠렸을까요?", qEn: "Why did Mary shrink back?" } },
       week2: { cb: ["mad-vladimir", "lig-lucia", "adv-calendar"], vcs: ["comp"], bj: ["LUK.1.39-45", "누가복음 1:39~45", "Luke 1:39–45"], prac: { qKo: "엄마 배 속 아기도 기뻐할 수 있어요?", qEn: "Can a baby be glad before it is born?" } },
       week3: { cb: ["orth-nativity", "cus-greccio", "aa-kimkichang"], vcs: [], bj: ["LUK.2.1-7", "누가복음 2:1~7", "Luke 2:1–7"], prac: { qKo: "예수님은 정말 마구간에서 태어나셨어요?", qEn: "Was Jesus really born in a stable?" } },
       week4: { cb: ["nat-honthorst", "hl-olivewood", "ksg-saebyeok"], vcs: [], bj: ["LUK.2.8-20", "누가복음 2:8~20", "Luke 2:8–20"], prac: { qKo: "왜 목자들에게 제일 먼저 알려 주셨어요?", qEn: "Why were the shepherds told first?" } }
@@ -563,7 +577,8 @@
     "art:thomas":   { cb: ["bq-thomas", "dis-pilgrim"], vcs: [], bj: ["JHN.20.24-29", "요한복음 20:24~29", "John 20:24–29"] },
     "art:prodigal": { cb: ["hand-prodigal", "sh-forgive"], vcs: [], bj: ["LUK.15.11-32", "누가복음 15:11~32", "Luke 15:11–32"] },
     "art:isenheim": { cb: ["ren-isenheim", "ath-chora"], vcs: [], bj: ["MAT.27.45-50", "마태복음 27:45~50 · 부활", "Matthew 27:45–50 & Resurrection"] },
-    "art:angelico": { cb: ["ren-annunciation", "adv-annunciation", "hl-nazareth"], vcs: ["comp", "annun"], bj: ["LUK.1.26-38", "누가복음 1:26~38", "Luke 1:26–38"] },
+    // 2026-12-12 지훈 님 요청 — 같은 그림이 두 번 나오던 자리. 내린 산 마르코 카드를 빼서, 둘째 자리는 나사렛 수태고지 성당 카드가 채워요
+    "art:angelico": { cb: ["ren-annunciation", "hl-nazareth"], vcs: ["comp", "annun"], bj: ["LUK.1.26-38", "누가복음 1:26~38", "Luke 1:26–38"] },
     "art:latour":   { cb: ["nat-latour", "nat-honthorst"], vcs: [], bj: ["LUK.2.1-7", "누가복음 2:1~7", "Luke 2:1–7"] },
     "art:elgreco":  { cb: ["bq-elgreco", "pil-taize"], vcs: [], bj: ["ACT.2.1-13", "사도행전 2:1~13", "Acts 2:1–13"] },
     "art:millet":   { cb: ["bq-angelus", "hand-durer"], vcs: [], bj: ["PSA.141.2", "시편 141:2 · 저녁 기도", "Psalm 141:2 · Evening Prayer"] },
@@ -715,7 +730,7 @@
     var m = /^(cb|vcs|ext|bj|res|th):([A-Za-z0-9._-]+)$/.exec(String(tok || ""));
     if (!m) return false;
     var kind = m[1], id = m[2];
-    if (kind === "cb") return !!CB[id];
+    if (kind === "cb") return cbLive(id); // 2026-12-12 지훈 님 요청 — 예전에 공유한 묶음 주소에 내린 카드가 있어도 빈칸 없이 건너뛰어요
     if (kind === "vcs") return !!VCS[id];
     if (kind === "ext") return !!EXT[id];
     if (kind === "bj") return /^[A-Z0-9]+\.\d+/.test(id);
@@ -762,7 +777,7 @@
     if (!m) return null;
     var kind = m[1], id = m[2];
 
-    if (kind === "cb" && CB[id]) {
+    if (kind === "cb" && cbLive(id)) { // 2026-12-12 지훈 님 요청 — 카드 사이트에서 내린 카드는 건너뛰어요(위 CB_RETIRED 설명)
       var c = CB[id], tx = en ? c.en : c.ko;
       var tip = CB_TIP[id] ? (en ? CB_TIP[id][1] : CB_TIP[id][0]) : "";
       var fb = LOCAL_CB_FALLBACK[id] || "img/illum-2.jpg";
@@ -1238,7 +1253,8 @@
     var artPlates = [];
     var idxRows = [];
 
-    (spec.cb || []).slice(0, 2).forEach(function (id) {
+    // 2026-12-12 지훈 님 요청 — 예전엔 앞의 두 장을 먼저 자른 뒤 확인해서, 내린 카드가 끼면 빈자리가 됐어요. 이제 살아 있는 카드만 골라 두 장을 채워요
+    (spec.cb || []).filter(cbLive).slice(0, 2).forEach(function (id) {
       var item = resolveToken("cb:" + id, en);
       if (item) artPlates.push(artPlateHtml(item, { en: en, showTip: false }));
     });
