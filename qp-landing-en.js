@@ -301,6 +301,11 @@
     "처음보다 자란 것": "What has grown since the first time",
     "같은 질문을 다시 만나면, 처음의 나와 견줘 볼 수 있어요.": "Meet the same question again, and you can compare with your first try.",
     "이 질문에서 네 가지는": "What the four mean for this question",
+    /* 2026-12-13 11:34 지훈 님(가독성): 접어 둔 곳의 이름과 짧아진 줄 */
+    "자란 것": "What grew",
+    "지난번보다 나아진 것": "Better than last time",
+    "남기기 설정 · 파일 · 지우기": "Keeping · File · Delete",
+    "복사 · 파일 · 지우기": "Copy · File · Delete",
     "연습한 차례": "Your practice, in order",
     "다음엔": "Next time",
     "이 질문 다시 연습하기": "Practice this question again",

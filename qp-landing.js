@@ -349,8 +349,14 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
 .nw-look-l { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
 .nw-look-l li { position: relative; margin: 0; padding-left: 1.8rem; line-height: 1.65; }
 .nw-look-l li::before { content: "✓"; position: absolute; left: 0; top: 0.2em; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--mid-soft, #F2E9D8); color: var(--warm, #7A5424); font-size: 0.75rem; font-weight: 700; line-height: 1.3rem; text-align: center; }
-.nw-look-next { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.2rem; padding: 0.9rem 0.95rem 0.95rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.nw-look-next .nw-try-acts { margin-top: 0.3rem; }
+/* 2026-12-13 11:34 지훈 님: 다닥다닥 붙지 않게 — '다음에 해 볼 한 가지'는 이름만 보이고 누르면 펼쳐져요 */
+.nw-look-next { margin-top: 0.15rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.nw-try .nw-look-next > summary { gap: 0.4rem; min-height: 52px; padding: 0.35rem 0.95rem; }
+.nw-look-next > summary b { color: var(--ink); }
+.nw-look-next > summary::after { margin-left: auto; }
+.nw-look-next[open] > summary { border-bottom: 1px solid var(--line); }
+.nw-try .nw-look-next > .nw-look-in { display: flex; flex-direction: column; gap: 0.45rem; margin-top: 0; padding: 0.8rem 0.95rem 0.95rem; }
+.nw-look-in .nw-try-acts { margin-top: 0.3rem; }
 .nw-ex > summary { min-height: 40px; }
 /* 접어 둔 곳(자세히 보기 · 예시 보기 · 이 질문에서 네 가지는)은 누를 수 있다는 것이 보이게 작은 꺾쇠를 붙여요(2026-12-13) */
 .nw-more > summary { list-style: none; }
@@ -368,8 +374,23 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
 .nw-grew li::before { content: "✓ "; color: var(--warm, #7A5424); font-weight: 700; }
 .nw-then .nw-grew { margin-top: 0.3rem; padding-top: 0.6rem; border-top: 1px solid var(--line); }
 .nw-tips p { line-height: 1.75; }
-.nw-logi.nw-hi { grid-template-areas: "top go" "q go" "who go" "hi go"; }
-.nw-logi-hi { grid-area: hi; font-size: 0.85rem; font-weight: 700; color: var(--warm, #7A5424); }
+/* 지난 연습 화면은 덩어리 사이를 조금 더 띄워요 · 질문 화면의 질문은 머리글보다 한 단계 작게 */
+.nw-try[data-step="log"] .nw-try-body { gap: 1.1rem; }
+.nw-logk { font-size: 0.85rem; font-weight: 700; color: var(--warm, #7A5424); }
+.nw-try-q.nw-qline { font-size: 1.08rem; font-weight: 600; line-height: 1.65; }
+.nw-grew2 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.55rem; margin-top: 0.3rem; padding-top: 0.7rem; border-top: 1px solid var(--line); }
+.nw-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.nw-chips li { margin: 0; padding: 0.15rem 0.65rem; border-radius: 999px; background: var(--mid-soft, #F2E9D8); color: var(--warm, #7A5424); font-size: 0.88rem; font-weight: 700; line-height: 1.6; }
+.nw-chips li::before { content: "✓ "; }
+.nw-cmp1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.75rem; font-size: 0.92rem; line-height: 1.6; }
+.nw-tools > summary, .nw-sess > summary { color: var(--muted); }
+/* 질문별 목록 한 칸: 이름 · 연습 N번 · 날짜 / 질문 한 줄 / 자란 것 한 줄(학년은 질문 화면에서) */
+.nw-qrow { grid-template-areas: "top go" "q go"; padding: 0.75rem 0.9rem; }
+.nw-qrow.nw-hi { grid-template-areas: "top go" "q go" "hi go"; }
+.nw-logi-name { color: var(--ink); font-size: 0.95rem; }
+.nw-qrow .nw-logi-top { align-items: baseline; }
+.nw-qrow .nw-logi-q { -webkit-line-clamp: 1; font-size: 0.98rem; font-weight: 500; }
+.nw-logi-hi { grid-area: hi; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 0.85rem; font-weight: 700; color: var(--warm, #7A5424); }
 .nw-logi-hi.nw-plain { color: var(--muted); font-weight: 600; }
 @media (max-width: 640px) {
   .nw-try[data-photo="1"] .nw-try-top { height: calc(var(--tw) * 9 / 16); height: min(calc(var(--tw) * 9 / 16), 36dvh); }
@@ -1447,10 +1468,11 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     if (f) {
       const r = f.review, k = r.next && NEXT[r.next] ? r.next : "", all = statOf(f) && CHK.every(c => statOf(f)[c] === "잘함");
       const call = EN() ? trq(f.call || "") : (f.call || "");
-      if (k) next = `<div class="nw-look-next"><p class="nw-label">다음에 해 볼 한 가지</p><p class="nw-small nw-muted">${esc(EN() ? `From your conversation with ${call} · ${dayOf(f.at)}` : `${wa(call)} 나눈 대화에서 · ${dayOf(f.at)}`)}</p>
-        <p><b>${esc(NEXT[k][0])}</b> · ${esc(NEXT[k][1])}</p>${exHtml(r)}
-        ${scenOf(f.scene) ? `<div class="nw-try-acts"><button class="btn" type="button" data-lg="redo" data-s="${esc(f.scene)}">이 질문 다시 연습하기</button></div>` : ""}</div>`;
-      else if (all) next = `<div class="nw-look-next"><p>지난 대화에서는 네 가지를 모두 해냈어요. 다른 질문도 만나 보세요.</p></div>`;
+      if (k) next = `<details class="nw-more nw-look-next"><summary><span>다음에 해 볼 한 가지</span> · <b>${esc(NEXT[k][0])}</b></summary><div class="nw-look-in">
+        <p class="nw-small nw-muted">${esc(EN() ? `From your conversation with ${call} · ${dayOf(f.at)}` : `${wa(call)} 나눈 대화에서 · ${dayOf(f.at)}`)}</p>
+        <p>${esc(NEXT[k][1])}</p>${exHtml(r)}
+        ${scenOf(f.scene) ? `<div class="nw-try-acts"><button class="btn" type="button" data-lg="redo" data-s="${esc(f.scene)}">이 질문 다시 연습하기</button></div>` : ""}</div></details>`;
+      else if (all) next = `<p class="nw-small nw-muted">지난 대화에서는 네 가지를 모두 해냈어요. 다른 질문도 만나 보세요.</p>`;
     }
     /* 닫는 따옴표와 조사(‘문 열어 두기’가)가 줄에서 떨어지지 않게 사이에 줄 바꿈 막는 글자(U+2060)를 넣어요 */
     const nb = t => String(t).replace(/’(?=[가-힣])/g, "’\u2060");
@@ -1498,8 +1520,10 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
         /* 2026-12-13 지훈 님 요청(코칭을 받는다는 뿌듯함이 그때그때): 지난번 돌아보기가 짚어 준 한 가지가 이번에 올라갔으면
            결과 첫 장 맨 위(coachWinHtml)에서 먼저 말하고, 여기서는 그 밖에 나아진 것만 두 줄까지 */
         const items = logLoad(), me = items.find(x => x.id === T.logId), p = me ? prevOf(me, items) : null, w = coachWin(T);
-        const rest = p ? diffOf(p, me).filter(c => c.up && !(w && c.key === w.key)).slice(0, 2) : [];
-        if (rest.length) up = `<div class="nw-keepup"><p class="nw-label">지난번과 견주면</p>${chgHtml(rest)}</div>`;
+        /* 2026-12-13 11:34 지훈 님(가독성): 맨 위에서 이미 말한 것(귀띔한 한 가지 · 코치가 짚어 준 한 가지)은 여기서 다시 말하지 않아요 */
+        const said = w ? w.key : (T.hint && wonHtml(T) ? T.hint.key : "");
+        const rest = p ? diffOf(p, me).filter(c => c.up && c.key !== said).slice(0, 2) : [];
+        if (rest.length) up = `<p class="nw-small"><span class="nw-label">지난번보다 나아진 것</span> · ${rest.map(c => `<span>${esc(nameOf(c.key))}</span>`).join(", ")}</p>`; /* 2026-12-13 11:34: 낱말 몇 개로 짧게 */
       }
       return `<div class="nw-keep" tabindex="-1">${up}<p class="nw-small nw-muted">✓ 이 연습은 이 기기에만 남겨 두었어요.${T.rvBusy ? "" : ` <button class="nw-link nw-inline" type="button" data-t="log">지난 연습 보기</button>`}</p></div>`;
     }
@@ -1577,7 +1601,9 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   function logListHtml(items) {
     const V = LOGV, on = logOn(), msg = V.msg, ask = V.ask === "clear"; V.msg = "";
     const gs = groupsOf(items);
-    const rows = gs.map(g => { const hi = hiOf(g); return `<li><button class="nw-logi${hi ? " nw-hi" : ""}" type="button" data-lg="q" data-s="${esc(g.scene)}"><span class="nw-logi-top"><span>${esc(whenOf(g.last))}</span><span class="nw-logi-mode">연습 ${g.list.length}번</span></span><span class="nw-logi-q">“${esc(g.line)}”</span><span class="nw-logi-who">${esc(g.who)}</span>${hi}<span class="nw-row-go" aria-hidden="true">›</span></button></li>`; }).join("");
+    /* 2026-12-13 11:34 지훈 님(가독성): 한 칸에 다섯 줄이던 것을 세 줄로. 질문은 '선생님,'을 떼고 한 줄, 학년은 질문 화면에서 */
+    const rows = gs.map(g => { const hi = hiOf(g), nm = String(g.who || "").split(" · ")[0], q = String(g.line || "").replace(/^(?:선생님|Teacher)[,，]\s*/, "");
+      return `<li><button class="nw-logi nw-qrow${hi ? " nw-hi" : ""}" type="button" data-lg="q" data-s="${esc(g.scene)}"><span class="nw-logi-top"><b class="nw-logi-name">${esc(nm)}</b><span class="nw-logi-mode">연습 ${g.list.length}번</span><span class="nw-logi-mode">${esc(dayOf(g.last))}</span></span><span class="nw-logi-q">“${esc(q)}”</span>${hi}<span class="nw-row-go" aria-hidden="true">›</span></button></li>`; }).join("");
     return `${V.from === "result" && TRY && TRY.mode ? `<button class="nw-link" type="button" data-lg="result">‹ 방금 연습 결과로</button>` : ""}
       <div class="nw-loghead"><p class="nw-try-h nw-try-q" tabindex="-1"${msg || ask ? "" : " data-focus"}>지난 연습</p>
         <p class="nw-small nw-muted">이 기기의 브라우저에만 남아 있어요.</p></div>
@@ -1585,11 +1611,14 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       ${lookHtml(items) /* 2026-12-13: 점 지도 대신 되돌아보기 한 장 */}
       ${items.length ? `<p class="nw-label">질문별로</p><ul class="nw-logl">${rows}</ul>` : `<div class="nw-box"><p><b>아직 남겨 둔 연습이 없어요.</b></p><p class="nw-small nw-muted">${on ? "연습을 마치면 저절로 여기에 남아요." : "'오늘의 질문'을 마치고 결과 화면에서 '이 기기에 남겨 두기'를 누르면 여기에 남아요."}</p></div>`}
       <div class="nw-logfoot">
-        <p class="nw-small">${on ? "연습을 마치면 저절로 이 기기에 남아요." : `지금은 연습을 남기지 않아요.${items.length ? " 남겨 둔 연습은 지우기 전까지 그대로 있어요." : ""}`} <button class="nw-link nw-inline" type="button" data-lg="${on ? "off" : "on"}">${on ? "남기기 끄기" : "저절로 남기기 켜기"}</button></p>
+        <p class="nw-small nw-muted">${on ? "연습을 마치면 저절로 이 기기에 남아요." : "지금은 연습을 남기지 않아요."}</p>
+        <details class="nw-more nw-tools"${ask || V.tools ? " open" : ""}><summary>남기기 설정 · 파일 · 지우기</summary>
+        <p class="nw-small">${on ? "" : `${items.length ? "남겨 둔 연습은 지우기 전까지 그대로 있어요. " : ""}`}<button class="nw-link nw-inline" type="button" data-lg="${on ? "off" : "on"}">${on ? "남기기 끄기" : "저절로 남기기 켜기"}</button></p>
         <p class="nw-small nw-muted">최근 ${LOG_MAX}개까지 남아요. 더 오래된 연습은 저절로 지워져요. 다른 기기나 다른 브라우저에서는 보이지 않아요. 여럿이 쓰는 컴퓨터라면 다 본 뒤 지워 주세요.</p>
         ${!items.length ? "" : ask
           ? `<div class="nw-notice" role="alert" tabindex="-1" data-focus><p>남겨 둔 연습을 모두 지울까요? 지운 것은 되돌릴 수 없어요.</p><div class="nw-try-acts"><button class="btn" type="button" data-lg="clearyes">모두 지우기</button><button class="btn ghost" type="button" data-lg="clearno">취소</button></div></div>`
           : `<div class="nw-logacts"><button class="btn ghost" type="button" data-lg="fileall">모두 글 파일로 받기</button><button class="btn ghost" type="button" data-lg="clear">모두 지우기</button></div><p class="nw-small nw-muted" role="status" id="nwLogSt"></p>`}
+        </details>
       </div>`;
   }
   /* 한 질문 (2026-12-13 다시 만듦): 같은 질문에 처음 건넨 내 말과 가장 최근에 건넨 내 말 → 자란 것 → 코치의 다음 한 가지 → 주제별 풀이(접어 둠) → 연습한 차례(오래된 것부터).
@@ -1599,7 +1628,8 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     const ai = g.list.filter(x => statOf(x)), first = ai[0], last = ai[ai.length - 1], up = ai.length >= 2 ? upOf(first, last) : [];
     const own = g.list.filter(x => myLine(x)), oa = own[0], ob = own[own.length - 1];
     const rows = g.list.map(x => { const nx = nextName(x); return `<li><button class="nw-logi" type="button" data-lg="open" data-id="${esc(x.id)}"><span class="nw-logi-top"><span>${esc(whenOf(x.at))}</span>${x.hint ? `<span class="nw-logi-mode">다시 3초</span>` : ""}</span><span class="nw-logi-who"><span>${esc(MODE_NAME[x.mode] || "")}</span>${nx ? ` · <span>다음엔</span> <b>${esc(nx)}</b>` : ""}</span><span class="nw-row-go" aria-hidden="true">›</span></button></li>`; }).join("");
-    const grew = up.length ? `<ul class="nw-grew">${up.map(k => `<li><b>${esc(nameOf(k))}</b> · <span>${esc(statOf(first)[k])}</span> → <span>${esc(statOf(last)[k])}</span></li>`).join("")}</ul>` : "";
+    /* 2026-12-13 11:34: 자란 것은 '조금 → 잘함' 줄 넷 대신 이름 칩 한 줄로(자세한 단계는 연습 하나를 열면 '자세히 보기'에 있어요) */
+    const grew = up.length ? `<div class="nw-grew2"><span class="nw-label">자란 것</span><ul class="nw-chips">${up.map(k => `<li>${esc(nameOf(k))}</li>`).join("")}</ul></div>` : "";
     let then = "";
     if (own.length >= 2) {
       const same = sameDay(oa.at, ob.at), d1 = same ? timeOf(oa.at) : dayOf(oa.at), d2 = same ? timeOf(ob.at) : dayOf(ob.at);
@@ -1617,12 +1647,12 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     /* 방금 연습 결과에서 왔으면 그 결과로 돌아가는 길과 모든 질문으로 가는 길을 함께 둬요 */
     const fromRes = V.from === "result" && TRY && TRY.mode;
     return `${fromRes ? `<button class="nw-link" type="button" data-lg="result">‹ 방금 연습 결과로</button>` : `<button class="nw-link" type="button" data-lg="list">‹ 지난 연습</button>`}
-      <div class="nw-loghead"><p class="nw-try-h nw-try-q" tabindex="-1"${msg ? "" : " data-focus"}>“${esc(g.line)}”</p><p class="nw-small nw-muted"><span>${esc(g.who)}</span> · <span>연습 ${g.list.length}번</span></p></div>
+      <div class="nw-loghead"><p class="nw-logk"><span>${esc(g.who)}</span> · <span>연습 ${g.list.length}번</span></p><p class="nw-try-h nw-try-q nw-qline" tabindex="-1"${msg ? "" : " data-focus"}>“${esc(g.line)}”</p></div>
       ${msgHtml(msg, true)}
       ${then}
       ${coach}
       ${crit}
-      <p class="nw-label">연습한 차례</p><ul class="nw-logl">${rows}</ul>
+      <details class="nw-more nw-sess"${V.sess ? " open" : ""}><summary><span>연습한 차례</span>&nbsp;(${g.list.length})</summary><ul class="nw-logl">${rows}</ul></details>
       ${scenOf(g.scene) ? `<div class="nw-try-acts"><button class="btn" type="button" data-lg="redo" data-s="${esc(g.scene)}">이 질문 다시 연습하기</button></div>` : ""}
       ${fromRes ? `<button class="nw-link" type="button" data-lg="list">지난 연습 모두 보기</button>` : ""}`;
   }
@@ -1632,7 +1662,8 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     const meta = [MODE_NAME[x.mode] ? `<span>${esc(MODE_NAME[x.mode])}</span>` : "", x.mood ? `<span>오늘의 마음</span> · <span>${esc(x.mood)}</span>` : ""].filter(Boolean).join(" · ");
     const hint = x.hint && x.hint.name ? `<p class="nw-small nw-muted"><span>다시 3초</span> · <span>귀띔</span> <b>${esc(x.hint.name)}</b>${x.hint.won ? ` · <span class="nw-won-s">✓ 이번엔 들어갔어요</span>` : ""}</p>` : "";
     const p = statOf(x) ? prevOf(x, items) : null, dd = p ? diffOf(p, x) : null;
-    const cmp = p ? `<div class="nw-box"><p class="nw-label">바로 앞 연습과 견주면</p>${spanHtml(p, x)}${dd.length ? chgHtml(dd) : `<p>네 가지가 바로 앞 연습과 같아요.</p>`}</div>` : "";
+    /* 2026-12-13 11:34: 상자 대신 한 줄(바뀐 것만 이름과 두 낱말로) */
+    const cmp = p ? `<p class="nw-cmp1"><span class="nw-label">바로 앞 연습과 견주면</span>${dd.length ? dd.map(c => `<span><b>${esc(nameOf(c.key))}</b> <span>${esc(c.from)}</span> → <span>${esc(c.to)}</span></span>`).join("") : `<span>네 가지가 바로 앞 연습과 같아요.</span>`}</p>` : "";
     return `<button class="nw-link" type="button" data-lg="q" data-s="${esc(x.scene)}">‹ 이 질문의 연습</button>
       <div class="nw-loghead"><p class="nw-logwhen" tabindex="-1"${ask ? "" : " data-focus"}>${esc(whenOf(x.at, true))}</p>
         ${x.where ? `<p class="nw-try-where">${esc(x.where)}</p>` : ""}${meta ? `<p class="nw-small nw-muted">${meta}</p>` : ""}${hint}</div>
@@ -1640,10 +1671,12 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       <div class="nw-chat">${x.turns.map(t => bubble(Tl, t, { lines: t.who === "kid" })).join("")}</div>
       ${logResHtml(x)}
       ${scenOf(x.scene) ? `<div class="nw-try-acts"><button class="btn" type="button" data-lg="redo" data-s="${esc(x.scene)}">이 질문 다시 연습하기</button></div>` : ""}
+      <details class="nw-more nw-tools"${ask || V.tools ? " open" : ""}><summary>복사 · 파일 · 지우기</summary>
       <div class="nw-logacts"><button class="btn ghost" type="button" data-lg="copy">대화 복사하기</button><button class="btn ghost" type="button" data-lg="file">글 파일로 받기</button></div>
       <p class="nw-small nw-muted" role="status" id="nwLogSt"></p>
       ${ask ? `<div class="nw-notice" role="alert" tabindex="-1" data-focus><p>이 연습을 지울까요? 지운 것은 되돌릴 수 없어요.</p><div class="nw-try-acts"><button class="btn" type="button" data-lg="delyes">지우기</button><button class="btn ghost" type="button" data-lg="delno">취소</button></div></div>`
-        : `<button class="nw-link" type="button" data-lg="del">이 연습 지우기</button>`}`;
+        : `<button class="nw-link" type="button" data-lg="del">이 연습 지우기</button>`}
+      </details>`;
   }
   function logResHtml(x) {
     if (x.mode === "typed") {
@@ -1661,7 +1694,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       <div class="nw-box"><p class="nw-label">${esc(wa(x.call))} 나눈 대화</p>
         ${r.summary ? `<p class="nw-sum">${esc(r.summary)}</p>` : ""}
         ${r.good ? `<div class="nw-sub"><p class="nw-label">좋았던 말</p><p class="nw-said">“${esc(String(r.good).replace(/^["“]|["”]$/g, ""))}”</p></div>` /* 2026-12-13: 그날의 좋은 한마디가 접힌 곳 밖에서 먼저 보이게 */ : ""}
-        <div class="nw-next"><p class="nw-label">다음엔, 이것 하나만</p>${w ? `<p><b>${esc(w[0])}</b> · ${esc(w[1])}</p>` : `<p>좋은 대화였어요. 아이 앞에서도 이렇게 해 보세요.</p>`}${r.tryLine ? (r.from ? fixHtml(r.from, r.tryLine, "다음엔 이렇게") : `<p class="nw-said">${esc(r.tryLine)}</p>`) : ""}</div>
+        <div class="nw-next"><p class="nw-label">다음엔, 이것 하나만</p>${w ? `<p><b>${esc(w[0])}</b> · ${esc(w[1])}</p>` : `<p>좋은 대화였어요. 아이 앞에서도 이렇게 해 보세요.</p>`}${exHtml(r) /* 2026-12-13 11:34: 지난 연습에서는 예시를 접어 둬요 */}</div>
         <details class="nw-more"><summary>자세히 보기</summary>
           <ul class="nw-seen">${(r.checks || []).map(c => `<li class="nw-${STC[c.status] || "mid"}">${esc(LBL[c.key] || c.key)} · ${esc(c.status)}</li>`).join("")}</ul>
           ${(r.worry || []).length ? `<div class="nw-sub"><p class="nw-label">마음에 걸리는 말</p>${r.worry.map(v => `<p class="nw-said">“${esc(v.say)}”</p>${v.why ? `<p class="nw-small nw-muted">${esc(v.why)}</p>` : ""}`).join("")}</div>` : ""}
@@ -1745,16 +1778,17 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     const V = LOGV || (LOGV = { back: TRY ? TRY.back : null, from: TRY ? "result" : "home", ask: "", msg: "" });
     const st = msg => { const p = dialogEl().querySelector("#nwLogSt"); if (p) p.textContent = msg; };
     const saved = "글 파일을 만들었어요. 내려받은 파일(다운로드)에서 찾을 수 있어요.", fail = "파일을 만들지 못했어요.";
-    if (a === "open") { V.ask = ""; logShow("item", el.getAttribute("data-id")); }
-    else if (a === "q") { V.ask = ""; logShow("q", el.getAttribute("data-s")); }
-    else if (a === "list") { V.ask = ""; logShow("list"); }
+    /* 2026-12-13: 접어 둔 곳(연습한 차례 · 설정과 지우기)은 들어갔다 돌아올 때나 묻기·켜고 끄기 뒤에 열린 채로 둬요 */
+    if (a === "open") { V.ask = ""; V.tools = false; logShow("item", el.getAttribute("data-id")); }
+    else if (a === "q") { V.ask = ""; V.sess = V.view === "item"; V.tools = false; logShow("q", el.getAttribute("data-s")); }
+    else if (a === "list") { V.ask = ""; V.tools = false; logShow("list"); }
     else if (a === "result") { const T = TRY; LOGV = null; if (!T || !T.mode) { openLog(V.back); return; } topFor(T); step("result"); }
     else if (a === "redo") { const s = scenOf(el.getAttribute("data-s")); if (s) openTry(s, V.back, 0); }
-    else if (a === "del" || a === "clear") { V.ask = a; logShow(V.view, null, { stay: true }); }
+    else if (a === "del" || a === "clear") { V.ask = a; V.tools = true; logShow(V.view, null, { stay: true }); }
     else if (a === "delno" || a === "clearno") { const was = V.ask; V.ask = ""; logShow(V.view, null, { stay: true, focus: `[data-lg="${was}"]` }); }
-    else if (a === "delyes") { V.ask = ""; V.msg = logDel(V.id) ? "지웠어요." : "지우지 못했어요."; paintLogLinks(); logShow("q"); }
+    else if (a === "delyes") { V.ask = ""; V.tools = false; V.sess = true; V.msg = logDel(V.id) ? "지웠어요." : "지우지 못했어요."; paintLogLinks(); logShow("q"); }
     else if (a === "clearyes") { V.ask = ""; V.msg = logClear() ? "모두 지웠어요." : "지우지 못했어요."; paintLogLinks(); logShow("list"); }
-    else if (a === "on" || a === "off") { setLogOn(a === "on"); logShow("list", null, { stay: true, focus: `[data-lg="${a === "on" ? "off" : "on"}"]` }); }
+    else if (a === "on" || a === "off") { setLogOn(a === "on"); V.tools = true; logShow("list", null, { stay: true, focus: `[data-lg="${a === "on" ? "off" : "on"}"]` }); }
     else if (a === "copy" || a === "file") {
       const items = logLoad(), x = items.find(y => y.id === V.id); if (!x) return;
       const text = `${fileHead()}\n\n${recText(x, items)}`;
