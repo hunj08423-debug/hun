@@ -1436,11 +1436,11 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     const kick = EN() ? `Since ${dayOf(start)} · ${items.length} practice${items.length > 1 ? "s" : ""} · ${nq} question${nq > 1 ? "s" : ""}` : `${dayOf(start)}부터 · 연습 ${items.length}번 · 질문 ${nq}개`;
     const head = g.up.length ? (EN() ? `Compared with the beginning, ${andEn(g.up)} ${g.up.length > 1 ? "have" : "has"} grown.` : `처음보다 ${andKo(g.up)}가 자랐어요.`)
       : g.keep.length ? (EN() ? `You keep doing ${andEn(g.keep)} well.` : `${andKo(g.keep)}는 늘 잘하고 있어요.`)
-      : g.n >= 2 ? (EN() ? "Meet the same question again, and you'll see what has grown." : "같은 질문을 다시 만나면, 무엇이 자랐는지 보여요.")
-      : g.n === 1 ? (EN() ? "Your first conversation is kept. Meet the same question again to compare with your first try." : "첫 대화를 남겨 두었어요. 같은 질문을 다시 만나면, 처음의 나와 견줘 볼 수 있어요.")
+      : g.n >= 2 ? (EN() ? "Practice the same question again, and you'll see what has grown." : "같은 질문을 다시 만나면, 무엇이 자랐는지 보여요.")
+      : g.n === 1 ? (EN() ? "Your first conversation is kept. Practice the same question again to compare it with your first try." : "첫 대화를 남겨 두었어요. 같은 질문을 다시 만나면, 처음의 나와 견줘 볼 수 있어요.")
       : (EN() ? "Your practice is kept. When you talk with the AI, the coach's notes gather here too." : "연습을 남겨 두었어요. AI와 대화를 나누면 코치의 한마디도 여기에 모여요.");
     const li = [];
-    if (wins.length) li.push(EN() ? `In your next practice, you did what the coach pointed out ${wins.length === 1 ? "once" : `${wins.length} times`}.` : `코치가 짚어 준 것을 다음 연습에서 ${wins.length}번 해냈어요.`);
+    if (wins.length) li.push(EN() ? `In ${wins.length} practice${wins.length > 1 ? "s" : ""}, you followed through on what the coach had pointed out the time before.` /* 2026-12-13 영어판 정기 작업: 뜻이 둘로 읽히지 않게 */ : `코치가 짚어 준 것을 다음 연습에서 ${wins.length}번 해냈어요.`);
     if (firsts.length) li.push(EN() ? `First time you did ‘${nmEn(firsts[0].key)}’ well · ${dayOf(firsts[0].at)}` : `처음으로 ‘${nameOf(firsts[0].key)}’를 잘한 날 · ${dayOf(firsts[0].at)}`);
     const f = items.filter(x => x.mode === "ai" && x.review).sort((a, b) => b.at - a.at)[0];
     let next = "";

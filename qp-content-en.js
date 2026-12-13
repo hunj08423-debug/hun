@@ -1748,14 +1748,14 @@ QP_EN.askPastorText = function () {
     "bp-rev2": { kind: "유튜브 검색", url: bp("Overview Revelation 12-22"), title: "Overview: Revelation 12–22", by: "BibleProject", note: "Continues with the second half of Revelation. Churches read Revelation and the end times differently; this video reads it through its literary structure and flow." + BPN }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 여러 읽기 가운데 하나 */
     "bp-home": { url: "https://bibleproject.com/", title: "BibleProject", by: "BibleProject", note: "Free short videos on every book of the Bible and on major biblical themes." },
     "book-keller": { title: "The Reason for God", by: "Timothy Keller", note: "Takes up doubts one by one: 'Can there be only one true religion?', 'How could a loving God send people to hell?', 'Has science disproved Christianity?', 'Can you take the Bible literally?' Good for young adults and teachers." },
-    "book-woo": { title: "An Atheist Reporter Questions a Christian Scientist (revised edition)", by: "Woo Jong-Hak · IVP Korea", note: "An imagined atheist reporter asks and a Christian astronomer answers, taking up questions about science and faith." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 가상 대담 */
+    "book-woo": { title: "An Atheist Reporter Challenges a Scientist Who Is a Christian (revised edition)", by: "Woo Jong-Hak · IVP Korea", note: "An imagined atheist reporter asks and a Christian astronomer answers, taking up questions about science and faith." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 가상 대담 */
     "book-lewis-grief": { title: "A Grief Observed", by: "C. S. Lewis", note: "Lewis's honest record of the questions he put to God in his grief after losing his wife. It was first published under a pseudonym (N. W. Clerk). Good for teachers to read first." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 처음 가명 출간 */
     "book-lewis-pain": { title: "The Problem of Pain", by: "C. S. Lewis", note: "Lewis's thinking on pain and evil, and on hell." },
     "book-communion": { title: "From Conflict to Communion", by: "Lutheran–Roman Catholic Commission on Unity (2013)", note: "A report written together by Catholics and Lutherans ahead of the 500th anniversary of the Reformation. Good for teachers who want to understand the differences and common ground of the two traditions fairly." },
     "org-faithorder": { title: "Korean Christian Faith and Order Council", by: "Founded in 2014", note: "A dialogue body formed by the Catholic Church in Korea, the Orthodox Church, and member denominations of the National Council of Churches in Korea (NCCK). Not every Protestant denomination takes part." },
     "yt-gwasin": { title: "Gwasindae (Dialogue between Science and Theology)", by: "Gwasindae's official channel · Gwasin Tube", note: "A group of Christian scientists and theologians in Korea who think through science and faith together." },
     "yt-kim": { title: "Prof. Kim Hak-cheol's Bible lectures", by: "Recommended by the site's creator · the official 'Jaljalbeop' channel of CBS (Christian Broadcasting System, Korea)", note: "Lectures through which the site's creator gained understanding outside the church." },
-    "fuller-doubt": { title: "How to talk to young people about doubt", by: "Fuller Youth Institute", note: "Drawing on research, the author sums up that 'what harms faith is not doubt but silence,' and covers how to talk with teens who doubt (2019)." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 글쓴이의 정리임을 밝힘 */
+    "fuller-doubt": { title: "How to talk to young people about doubt", by: "Fuller Youth Institute · Kara Powell (2019)", note: "Drawing on research, the author sums up that 'what harms faith is not doubt but silence,' and covers how to talk with teens who doubt (2019)." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 글쓴이의 정리임을 밝힘 */
     "news-sangsin": { title: "Faith That Makes Sense", by: "Seo Jeong-won · Institute for Common Sense and Faith", note: "A newsletter that asks, 'Is that really what the Bible says?' It rereads familiar passages, like the Tower of Babel and the widow's two coins, through the eyes of common sense. Good for young adults and teachers who carry questions." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 소개 문구를 지금 페이지대로 */
     "news-teum": { title: "Teum, the Cheongeoram ARMC email magazine", by: "Cheongeoram ARMC", note: "An email magazine for Christians thinking about faith in everyday life and society. Each month it sends interviews with 'saints in the secular world' and book picks." },
     "book-spectrum": { title: "Multiview books (Counterpoints and Spectrum series)", by: "Zondervan · IVP Academic", note: "Books in which scholars holding different positions on one topic each write their view and respond to one another, such as Four Views on Hell, God and the Problem of Evil: Five Views, and Original Sin and the Fall: Five Views. Good when a teacher wants to understand different views fairly." },
@@ -1768,16 +1768,16 @@ QP_EN.askPastorText = function () {
     "book-kang": { title: "A Philosopher's Lessons in Theology", by: "Kang Young-ahn · Bokinneunsaram", note: "A philosopher asks theology's basic questions again. It stresses stepping back to ask again and search, rather than believing easily." },
     "org-mhdata": { title: "Ministry Data Institute", by: "Surveys and statistics on the Korean church", note: "An institute that gathers and publishes survey results about the Korean church. Ministers can use it to look at the situation of the next generation in numbers." },
     "web-bskorea": { url: "https://www.biblegateway.com/", title: "Bible Gateway", by: "Bible Gateway", note: "Read the Bible in many translations, side by side. Reading the same verse in several translations is a good way to ask together, 'What does this mean?'" },
-    "app-su": { title: "Daily Bible (mobile app)", by: "Scripture Union Korea", note: "An app with a daily devotional passage and commentary. There is an edition for young people and a Korean–English parallel edition. The app is free to download, but reading requires sign-up and a subscription (auto-renewing). The link is for iPhone; on Android, look for the app in the Play Store." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 구독 안내 */
+    "app-su": { title: "Daily Bible (mobile app)", by: "Scripture Union Korea", note: "An app with a daily devotional passage and commentary. There is an edition for young people and a Korean–English parallel edition. The app is free to download, but reading requires sign-up and a subscription (auto-renewing). The link is for iPhone; on Android, search the Play Store for '매일성경' (Daily Bible)." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 구독 안내 */
     "org-kacr": { title: "Korea Association for Creation Research", by: "Creation science position", note: "An organization that believes the Bible's six-day creation and Noah's flood are actual history and defends creation faith with scientific material (founded 1981). It isn't a recommended resource, so the reasons for this evaluation are shown only when you search for it by name. Neither the creationist nor the evolutionary position was evaluated; we checked only whether the evidence the organization puts forward is factually accurate, by the same standard, and several of its explanations misstate facts that anyone can check." }, /* 2026-12-09 지훈님 요청: 창조과학회 판정 까닭을 '입장 차이 / 사실 오류'로 나눠 설명 — 영어 자료 소개 끝 문장 */
     "book-lewis-dock": { title: "God in the Dock", by: "C. S. Lewis", note: "A collection, compiled after Lewis's death, of essays and letters on questions of theology and ethics (the original has 48 essays and 12 letters). It includes essays on miracles, so it's good for teachers to read before talking with teens who find miracles hard to believe." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 선집 소개 */
     "book-youcat": { title: "YOUCAT: Youth Catechism of the Catholic Church", by: "Austrian Bishops' Conference", note: "The official youth catechism, setting out in questions and answers what young Catholics learn. Use it when you want to know, in that tradition's own words, what a Catholic friend or family member believes." },
-    "mag-kids": { title: "A Blessed Person for Kids (daily devotional magazine)", by: "Kosin Presbyterian General Assembly Education Center · Word of Life", note: "A devotional magazine that helps elementary schoolers with daily quiet time (younger children have a separate edition, QT Kids). It costs 4,500 won per issue. You can give it when a child wants to try reading the Bible on their own." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 교단 · 대상 · 값 */
+    "mag-kids": { title: "A Blessed Person for Kids (daily devotional magazine)", by: "Kosin Presbyterian General Assembly Education Center · Saengmyeong-ui Yangsik (Bread of Life)", note: "A devotional magazine that helps elementary schoolers with daily quiet time (younger children have a separate edition, QT Kids). It costs 4,500 won per issue. You can give it when a child wants to try reading the Bible on their own." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 교단 · 대상 · 값 */
     "org-112": { url: "", title: "Report child abuse: your local emergency number or child-protection services", by: "Where you live", note: "If you suspect child abuse, report it to your local child-protection services or emergency number. Many places also have a child-abuse hotline you can call for advice before reporting." },
     "org-1388": { url: "", title: "A youth helpline where you live", by: "Free phone, text, or chat support in many places", note: "Many countries have free helplines where young people and parents can talk by phone, text, or chat. Look up the one where you live and keep it on hand." },
     "org-109": { url: "", title: "A suicide and crisis line where you live", by: "Free, confidential support in many places", note: "A line that people thinking about suicide, or people with them, can call. If a child seems to be in danger, don't judge it alone as a teacher; tell the guardians and a professional right away." },
     "art-disclose": { title: "When a child discloses harm, start with 'Thank you for telling me'", by: "Wikitree · November 2026 · citing guidance from Korea's National Center for the Rights of the Child and others", note: "An article on what adults should and shouldn't say when a child discloses harm, and how to record and report it. Good for teachers to read first." },
-    "book-women": { title: "Women in church leadership: a multiview book (Counterpoints series)", by: "Zondervan · Counterpoints series", note: "Four scholars from two positions (egalitarian and complementarian) on women's leadership in the church each write their view and respond to one another. Teachers can read it first when they want to understand the positions fairly." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 두 입장 */
+    "book-women": { title: "Two Views on Women in Ministry (revised edition)", by: "Linda L. Belleville · Craig L. Blomberg · Craig S. Keener · Thomas R. Schreiner · Zondervan, Counterpoints series", note: "Four scholars from two positions (egalitarian and complementarian) on women's leadership in the church each write their view and respond to one another. Teachers can read it first when they want to understand the positions fairly." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 두 입장 */
     "book-theodicy": { title: "God and the Problem of Evil: Five Views", by: "IVP Academic · Spectrum series", note: "Scholars holding different positions on a good God and the evil and suffering in the world each write their view and respond to one another. Read it first and put it in terms a child can grasp." },
     "art-jesa": { title: "How Buddhist and Catholic believers hold holiday memorial rites", by: "Kyunghyang Shinmun · January 2011", note: "A 2011 article introducing the holiday memorial rites of Buddhists (Jogye Order) and Catholics, including what the Catholic Church in Korea allows and forbids in ancestral rites and the order of a Catholic-style holiday rite." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 불교도 함께 다룬 2011년 기사 */
     "edu-gatekeeper": { url: "", title: "Suicide-prevention gatekeeper training", by: "Local suicide-prevention or mental-health centers", note: "Community training in recognizing warning signs in people around you and connecting them with help. Many places offer courses for teachers too; ask your local suicide-prevention or mental-health center." },
@@ -1788,7 +1788,7 @@ QP_EN.askPastorText = function () {
     "book-bonhoeffer": { title: "Life Together", by: "Dietrich Bonhoeffer", note: "A classic on Christians' shared life that Bonhoeffer, who led the Confessing Church's seminary, wrote in 1938 after the Gestapo closed it. It helps you think about how to see a disappointing community and why community is a gift." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 쓴 때(1938) */
     "book-rediscover": { title: "Rediscover Church", by: "Collin Hansen · Jonathan Leeman", note: "In an age of more online worship and less church attendance, it explains why Christians need a local church." },
     "art-bridge": { title: "'I just sat quietly in church': when faith isn't passed on, the answer is at home", by: "Kukmin Ilbo · May 2025 · series 'Building a Bridge of Faith'", note: "A feature on children quietly leaving church and on faith conversations at home. It cites a survey in which only 12% of churchgoing teens said they often talk about faith with their parents." },
-    "web-kmooc": { title: "K-MOOC courses on religion and Christianity", by: "National Institute for Lifelong Education · open university courses", note: "A place where anyone can take university professors' courses for free. Searching 'religion' or 'Christianity' brings up general courses such as Korean religious history and the history of Christianity. If you pick a course taught from an academic perspective, it can be a comfortable entry point for someone who strongly dislikes church language. Some courses are taught from a faith perspective, so read the course description first." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 강좌마다 관점이 다름 */
+    "web-kmooc": { title: "K-MOOC courses on religion and Christianity", by: "National Institute for Lifelong Education · open university courses", note: "A place where anyone can take university professors' courses for free. Searching '종교' (religion) or '그리스도교' (Christianity) brings up general courses such as Korean religious history and the history of Christianity. If you pick a course taught from an academic perspective, it can be a comfortable entry point for someone who strongly dislikes church language. Some courses are taught from a faith perspective, so read the course description first." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 강좌마다 관점이 다름 */
     "web-bodyssey": { title: "Bible Odyssey", by: "Society of Biblical Literature (SBL)", note: "A site where biblical scholars introduce the Bible's content and its various interpretations at a general reader's level. It isn't tied to any religious or political group and doesn't push a single reading; it shows several interpretations side by side." },
     "web-thetorah": { title: "TheTorah.com", by: "Academic Torah Institute · since 2013", note: "Articles by Jewish scholars who bring together academic biblical study and their own faith. They cover the authorship of the Pentateuch, archaeology, and early Jewish interpretation." },
     "web-riss": { title: "RISS thesis search", by: "Korea Education and Research Information Service", note: "A place to find Korean theses and journal articles. Many theses can be read in full without logging in." },
@@ -1819,7 +1819,7 @@ QP_EN.askPastorText = function () {
     "news-teum": { v: "Christians' everyday life and society" },
     /* 2026-12-09 지훈님 요청(근거 확인 결과): 교단마다 공식 입장이 다른 주제가 있어 교역자와 먼저 상의할 자료임을 밝힘 */
     "book-spectrum": { v: "Several positions in one book (a debate among scholars)", c: "It's in-depth, so read it yourself first and put it in terms the child can grasp. Some books in the series take up topics on which denominations officially differ, such as women's ordination. If your church belongs to a denomination that does not ordain women (in Korea, for example, the Hapdong and Kosin Presbyterian churches), talk with your pastor first." },
-    "book-keller2": { v: "Evangelical apologetics in the Reformed and Presbyterian tradition (Presbyterian pastor)", c: "Check historical facts from the book against primary sources before quoting them in class. The original dates the Scopes trial to 1926 (it was 1925)." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 입장 · 인용 조심할 점 */
+    "book-keller2": { v: "Evangelical apologetics in the Reformed and Presbyterian tradition (Presbyterian pastor)", c: "Check historical facts from the book against primary sources before quoting them in class. In one place, the book dates the Scopes trial to 1926 (it was 1925)." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 입장 · 인용 조심할 점 */
     "book-lewis-mere": { v: "What Christians believe together across denominations (Anglican lay writer; in his own words, 'a very ordinary layman')" }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 루이스의 말 */
     // "web-veritas": { v: "Faith and scholarship conversations at universities" },
     "web-pressian-dialog": { v: "Public dialogue among a theologian, a philosopher of science, and a scholar of religion", c: "Some pieces strongly criticize creation science. If your church teaches creation science, look it over with a minister first." },
@@ -1837,27 +1837,27 @@ QP_EN.askPastorText = function () {
     "org-1388": { v: "Public counseling channel" },
     "org-109": { v: "Public counseling channel" },
     "art-disclose": { v: "A lifestyle article summarizing child-protection agencies' guidance (not official guidance)", c: "It's a lifestyle article, not official guidance, and some details, such as counseling hours, differ from the official guidance. Check your local official reporting guide." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 생활정보 기사 표시 */
-    "book-women": { v: "Two views within evangelicalism (egalitarian and complementarian): a debate among four scholars", c: "Each denomination has an official position, so check your church's position with the minister in charge before talking with a child. The original is an American book (revised 2005), so it doesn't address any particular denomination's rules." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 두 입장 · 조심할 점 */
+    "book-women": { v: "Two views within evangelicalism (egalitarian and complementarian): a debate among four scholars", c: "Each denomination has an official position, so check your church's position with the minister in charge before talking with a child. This is an American book (revised edition, 2005), so it doesn't address the policies of Korean denominations." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 두 입장 · 조심할 점 */
     "book-theodicy": { v: "Five views in debate (classical, Molinist, open theist, essential kenosis, skeptical theist)", c: "Rather than handing it to a child who has just been through a disaster or loss, read it yourself first." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 다섯 입장 이름 */
     "art-jesa": { v: "An article (2011) introducing Buddhist and Catholic holiday rites", c: "This is a 2011 article. The Catholic Church's current official rite is the Korean Catholic family memorial rite approved by the bishops in 2012. It doesn't cover Protestant churches' guidelines. Check your church's guidelines with the minister in charge." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 기사 연도 · 지금 공식 예식 */
     "edu-gatekeeper": { v: "Public suicide-prevention training" },
-    "org-cult": { v: "Cult counseling" },
+    "org-cult": { v: "Cult counseling (Protestant perspective · ‘orthodox Christian doctrine’ as each group defines it)" }, /* 2026-12-13 정기 작업: 한국어 관점 칸(12월 9일 판정표 고칠 점 반영 — 입장)에 맞춤 */
     "org-ieum": { v: "Recovery community for people who have left cults", c: "There are reports of a front church using the same name. Before visiting, check who runs it and which denomination it belongs to." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 같은 이름 주의 */
     /* 2026-12-09 지훈님 요청(근거 확인 결과): 이단 자료를 수업에 옮길 때 조심할 점 — 사람 얼굴이 나오는 사진·영상 쓰지 않기, 낙인 대신 확인된 사실 */
     "media-hd": { v: "Cult information magazine (Protestant perspective)", c: "Cult information carries judgments about specific groups and people. When you bring it into a lesson, don't use photos or videos that show people's faces (especially children's), and pass on only verified facts instead of labels." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 입장 */
-    "book-gaanan": { v: "Sociology of religion research (surveys and interviews of 'Canaan Christians')", c: "Based on 2012–13 surveys. In a 2023 survey the share of such Christians had risen to 29.3%. It's a sociological study, so look at what the church is (ecclesiology) separately." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 조사 시기 · 조심할 점 */
+    "book-gaanan": { v: "Sociology of religion research (surveys and interviews of 'Canaan Christians')", c: "Based on 2012–13 surveys. In a 2023 survey by Hanmokhyup (한목협, a Korean pastors' association), the share of 'Canaan Christians' had risen to 29.3%. It's a sociological study, so look at what the church is (ecclesiology) separately." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 조사 시기 · 조심할 점 */
     "book-bonhoeffer": { v: "A classic by a German Protestant (Lutheran) pastor and theologian (Confessing Church)", c: "Written for a 1930s seminary community. Don't turn its daily rule or 'confessing sins to a brother' into requirements for your group." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 입장 · 조심할 점 */
-    "book-rediscover": { v: "Evangelical leaders of organizations (TGC, 9Marks) who stress the need for the local church", c: "Handed straight to a young adult who has left church, it can sound like a lecture. Read it yourself first, and share it only after you've listened well to that young adult's story." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 입장 */
+    "book-rediscover": { v: "Evangelical leaders of organizations (TGC, 9Marks) who stress the need for the local church", c: "Handed straight to a young adult who has left church, it can sound like a lecture. Read it yourself first, and share it only after you've listened well to that young adult's story. The Korean edition is free on 9Marks' Korean-language website, but you have to give your name and email and agree to be contacted." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 입장 */
     "art-bridge": { v: "A feature by a church newspaper (citing survey results)" },
     "web-kmooc": { v: "University courses (perspectives vary by course)", c: "Sign-up is required. Each course has an enrollment period and a different perspective. Before passing it on, take the first week yourself." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 입장 · 회원가입 */
     "web-bodyssey": { v: "Academic biblical studies (says it doesn't recommend any particular view or reading)", c: "It also presents interpretations different from what's taught in church. For teens, tell the guardians first and read it together. It's written for general readers, so check specific dates and figures in primary sources." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 입장 · 조심할 점 */
-    "web-thetorah": { v: "Jewish faith and academic biblical studies (in its own words, bringing traditional Torah study into dialogue with rigorous scholarship)", c: "It's hard as a first entry point. When there's a specific question, pick one fitting article and read it together. Articles are edited by the institute's own scholars, not externally peer-reviewed like a journal. Some Orthodox voices strongly criticize the site." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 입장 · 검수 방식 */
+    "web-thetorah": { v: "Jewish faith and academic biblical studies (in its own words, bringing traditional Torah study into dialogue with rigorous scholarship)", c: "It's hard as a first entry point. When there's a specific question, pick one fitting article and read it together. Articles are edited by the institute's own scholars, not externally peer-reviewed like a journal. Some Orthodox Jewish voices strongly criticize the site." }, /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 입장 · 검수 방식 */
     "web-riss": { v: "Academic papers (perspectives vary by paper)", c: "Papers are hard. Use them for reading yourself and summing up in a sentence or two." },
     "book-barclay-grace": { v: "Study of the historical Paul (New Testament studies, Durham University, UK)", c: "One scholar's interpretation. Read it together with your denomination's teaching on justification and grace." },
     "book-dunn-nt": { v: "Study of the historical Jesus (New Testament studies, Durham University, UK)", c: "One scholar's interpretation. Scholars judge the historicity of the Gospels differently." },
     "book-barclay-gift": { v: "Study of the historical Paul (New Testament studies, Durham University, UK)", c: "An academic book of over 1,000 pages in its Korean edition. There are counterarguments among scholars about its reading of Galatians and Romans. If you're new to this, read Paul and the Power of Grace first." },
     "book-dunn-jr": { v: "Study of the historical Jesus (New Testament studies, Durham University, UK)", c: "An academic book of over 1,400 pages in its Korean edition. Some criticize it for judging the infancy stories and John's Gospel to be less historical. If you're new to this, read Jesus According to the New Testament first." },
-    "web-tgck": { v: "Evangelical (Reformed-leaning)", c: "Not a good first resource for someone who strongly dislikes church language. It may feel like writing meant to persuade." },
+    "web-tgck": { v: "Evangelical (describes itself as Reformed and gospel-centered)", c: "Not a good first resource for someone with a strong aversion to church. It may feel like writing meant to persuade. Check any statistics in its articles against the original surveys." },
     "web-coresci": { v: "Young-earth creationism (calls itself 'a Christian and creationist organization')", c: "An English site. Young-earth creationism is a position that differs from the scientific consensus. This organization doesn't hide that difference and admits that evidence for great age 'can be difficult to explain.' Read the creationist explanations it is still researching as hypotheses." } /* 2026-12-09 지훈님 요청(16:56·17:00): 창조론 기관 정밀 검증 — Core Academy는 판정표 기준대로 싣고, 창조론 오픈포럼은 추천하지 않는 자료(까닭 공개)로 등록 */,
     "org-ofc": { v: "Evangelical creationism (describes itself as a forum for sharing different creationist views)", c: "Not a recommended resource. Rather than handing it to children, when you come across this forum's materials at church, look through them together using the check boxes in the evaluation table." } /* 2026-12-09 지훈님 요청(16:56·17:00): 창조론 기관 정밀 검증 — Core Academy는 판정표 기준대로 싣고, 창조론 오픈포럼은 추천하지 않는 자료(까닭 공개)로 등록 */,
     "kid-jesusworld": { v: "Children's Bible stories and games made by the Department of Education of the Korean Methodist Church", c: "Some wording changed when the stories were put into simple words (for example, a rebuke became reassurance). Read them together with the Bible text. Unlike its privacy notice, it sends usage statistics to the operator's server. For details, see the evaluation table in the Resource Guide." } /* 2026-12-09 지훈님 요청(18:14 '제대로 공개하고 싣기' · 18:23 '지금 올리죠'): 지저스월드 판정 '표시를 달고 싣기' — 확인한 범위·개인정보·바깥 평가를 공개하고 싣기 */
@@ -2120,7 +2120,6 @@ Object.assign(QP_EN.ui, {
  "서준 · 청년 · 직장인 2년 차 · 중고등부 때 선생님 반이었던 제자 · 취업 뒤 주일 예배를 그만둠 · 유튜브 설교는 가끔 들음": "Seojun · young adult · second year at work · was in your class in youth group · stopped going to Sunday worship after starting work · sometimes listens to sermons on YouTube",
  "\"선생님, 저 요즘 교회는 안 나가요. 매주 가는 게 너무 버겁더라고요. 근데 교회 안 가도 하나님 믿을 수 있잖아요?\"": "\"Teacher, I don't go to church these days. Going every week was just too much. But I can believe in God without going to church, right?\"",
  "마지막으로 고친 날: 2026년 11월": "Last updated: November 2026",
- "어떤 도구인가요": "What is this tool?",
  "교회학교 교사와 사역자(성인)가 아이·청소년·청년·부모의 어려운 신앙 질문을 받고 대화를 이어 가도록 연습하는 도구입니다. 전문가 감수 전 체험판이라 부족한 내용이 있을 수 있습니다.": "A tool for church-school teachers and ministers (adults) to practice receiving hard faith questions from children, teens, young adults, and parents, and keeping the conversation going. It's a trial version that hasn't been reviewed by experts yet, so some content may fall short.",
  "장면 연습에서는 대답을 '여는 대답', '아쉬운 대답', '닫는 대답'으로 나눕니다. 여는 대답은 답을 주지 않는 대답이 아니라, 답을 준 뒤에도 아이가 다시 물을 수 있게 남겨 두는 대답입니다.": "In scene practice, answers are sorted into 'opening answers,' 'near-miss answers,' and 'closing answers.' An opening answer isn't one that gives no answer. It's one that, even after giving an answer, leaves room for the child to ask again.",
  "생성형 AI를 쓰는 기능": "Features that use generative AI",
@@ -2129,7 +2128,6 @@ Object.assign(QP_EN.ui, {
  "AI는 어떤 신학 입장이 맞는지 판단하지 않도록 만들었습니다.": "The AI is designed not to judge which theological position is right.",
  "'직접 대답 연습'에서 아이를 위험하게 할 수 있는 말(연락처·사진 묻기, 둘이서만 만나기, 비밀로 하자는 말, 성적인 말, 욕설·위협 등)은 아이에게 보내지 않고 이유를 알려 드립니다. 정해 둔 규칙으로 먼저 보고, 규칙에 없는 돌려 말하기는 AI가 대화 흐름과 함께 봅니다.": "In 'Answer in your own words,' messages that could put a child at risk (asking for contact details or photos, meeting one-on-one, asking to keep secrets, sexual remarks, swearing or threats, and so on) are not sent to the child, and we tell you why. Set rules check first, and the AI looks at indirect wording the rules don't cover, together with the flow of the conversation.",
  "쓰신 글은 어디로 가나요": "Where does what you write go?",
- "회원 가입이 없고, 이름이나 연락처를 모으지 않습니다.": "There's no sign-up, and we don't collect names or contact details.",
  "쓰신 대답과 대화는 이 사이트에 저장되지 않으며, 화면을 닫으면 사라집니다.": "Your answers and conversations are not saved on this site and disappear when you close the page.",
  "AI 기능을 쓰면 답을 만들기 위해 쓰신 글이 이 사이트의 중계 서버(Cloudflare)를 거쳐 Anthropic의 Claude로 보내집니다. 중계 서버는 글을 저장하지 않고, 지나치게 잦은 요청을 막으려고 접속 주소(IP)만 잠깐 메모리에 둡니다.": "When you use the AI features, what you write goes through this site's relay server (Cloudflare) to Anthropic's Claude to generate a reply. The relay server doesn't save it; it keeps only your connection address (IP) briefly in memory to block overly frequent requests.",
  "글자 크기와 '우리 교회 목록'만 이 기기의 브라우저에 저장됩니다.": "Only your text size and 'Our church's list' are saved in this device's browser.",
@@ -2143,8 +2141,6 @@ Object.assign(QP_EN.ui, {
  "프로그램 코드는 MIT 라이선스로, 장면·안내문·자료 설명 같은 내용은 CC BY-SA 4.0으로 공개합니다. 출처를 밝히고 고친 판도 같은 조건으로 공개하면, 교회와 교단이 자유롭게 쓰고 고쳐서 자기 판을 운영할 수 있습니다.": "The program code is released under the MIT License, and content such as scenes, guides, and resource descriptions under CC BY-SA 4.0. If you credit the source and release modified versions under the same terms, churches and denominations can freely use, adapt, and run their own versions.",
  "연결된 책·기사·기관 자료의 저작권은 각 저작권자에게 있습니다.": "Copyright in linked books, articles, and organizations' materials belongs to their respective owners.",
  "성경 구절은 특정 번역본을 그대로 옮기지 않고 풀어 썼습니다.": "Bible verses are paraphrased rather than copied from a particular translation.",
- "운영과 의견": "Running the site and feedback",
- "의견은 '의견 정리하기'에서 정리해 보내 주세요.": "Please send your feedback through 'Organize your feedback.'"
 });
 QP_EN.re.push([/^질문 (\d+)개$/, "$1 questions"]);
 
@@ -2216,14 +2212,14 @@ QP_EN.re.push([/^질문 (\d+)개$/, "$1 questions"]);
     /* 자료 종류 · 주제 · 대상 · 언어 */
     "앱": "App", "웹": "Website", "웹 (영어)": "Website", "책": "Book", "책 시리즈": "Book series", "영상": "Video", "글 (영어)": "Article", "글 (연재)": "Article series",
     "강의": "Course", "교육": "Training", "기관": "Organization", "기사": "Article", "매체": "Magazine", "상담": "Counseling", "신고": "Reporting", "학회": "Association",
-    "연구소": "Research institute", "큐티지": "Devotional magazine", "뉴스레터": "Newsletter", "유튜브 검색": "YouTube search", "논문 검색": "Paper search",
+    "연구소": "Research institute", "학술 모임": "Academic forum", /* 2026-12-13 정기 작업: 창조론 오픈포럼(12월 9일) */ "큐티지": "Devotional magazine", "뉴스레터": "Newsletter", "유튜브 검색": "YouTube search", "논문 검색": "Paper search",
     "영어": "English", "한국어": "Korean",
     "창조와 과학": "Creation and science", "구약의 어려운 본문": "Hard Old Testament passages", "성경 읽기": "Reading the Bible", "학문으로 보는 성경·종교": "The Bible and religion as academic subjects",
     "슬픔과 고난": "Grief and suffering", "기적과 복음서": "Miracles and the Gospels", "성령과 은사": "The Holy Spirit and gifts", "가톨릭과 개신교": "Catholics and Protestants",
     "이웃 종교": "Neighbors of other faiths", "요한계시록과 이단": "Revelation and cults", "교회를 떠나고 싶을 때": "When you want to leave church", "위기와 보호": "Crisis and protection", "교사를 위한 자료": "Resources for teachers",
     "초등": "Elementary", "중고등": "Youth", "교사·교역자": "Teachers · ministers", "누구나": "Anyone",
     "초등 고학년~어른": "Upper elementary to adults", "중고등부~어른": "Youth to adults", "고등부·청년·교사": "High schoolers · young adults · teachers", "교사·어른": "Teachers · adults",
-    "청년·교사·어른": "Young adults · teachers · adults", "청년·교사": "Young adults · teachers", "교역자": "Ministers", "청소년~어른": "Teens to adults", "초등 고학년": "Upper elementary",
+    "청년·교사·어른": "Young adults · teachers · adults", "청년·교사": "Young adults · teachers", "교역자": "Ministers", "초등 고학년": "Upper elementary",
     "교사·교역자·부모": "Teachers · ministers · parents", "청소년·부모·교사": "Teens · parents · teachers", "교역자·부모": "Ministers · parents", "교사·청년": "Teachers · young adults",
     "청년·어른·교사": "Young adults · adults · teachers", "교사·교역자·청년": "Teachers · ministers · young adults", "초등학생": "Elementary schoolers", /* 2026-12-09: 어린이복있는사람 대상 */
     "웹앱": "Web app", "유치·초등 저학년 (6–10세)": "Kindergarten to lower elementary (ages 6–10)", /* 2026-12-09 지훈님 요청(18:14 '제대로 공개하고 싣기' · 18:23 '지금 올리죠'): 지저스월드 판정 '표시를 달고 싣기' — 확인한 범위·개인정보·바깥 평가를 공개하고 싣기 */
@@ -2478,7 +2474,6 @@ Object.assign(QP_EN.ui, {
   "아이를 알아볼 수 있는 정보(이름, 학교 등)는 넣지 마세요.": "Do not include information that could identify a child (name, school, and so on).",
   "이 주소에서는 AI 기능이 꺼져 있어서, 쓰신 글은 어디로도 보내지지 않습니다.": "AI features are turned off at this address, so what you write isn't sent anywhere.",
   "AI 기능은 이 페이지를 연 분의 Claude 계정으로 작동합니다. 답을 만들기 위해 쓰신 글이 Claude(Anthropic)로 보내지고, 사용량도 그 계정에서 계산됩니다.": "AI features run on the Claude account of the person who opened this page. What you write is sent to Claude (Anthropic) to generate a reply, and usage counts toward that account.",
-  "의견이나 문제가 있으면 '의견 정리하기'에서 정리해 위 문의처로 보내 주세요.": "If you have feedback or run into a problem, organize it in 'Organize your feedback' and send it to the contact above.",
   "이상한 AI 답, 끊긴 자료 링크, 고쳐야 할 표현을 알려 주시면 큰 도움이 됩니다.": "It helps a lot to hear about strange AI replies, broken resource links, or wording that should be fixed.",
   "아래를 채우고 '메일 쓰기'를 누르면 메일 앱이 열립니다(받는 곳:": "Fill in the form below and tap 'Write an email' to open your email app (to:",
   "메일 앱이 열리지 않으면 '복사하기'를 누른 뒤 이 주소로 붙여 보내 주세요.": "If your email app doesn't open, tap 'Copy' and paste it into a message to this address.",
@@ -2497,7 +2492,6 @@ Object.assign(QP_EN.ui, {
   "'절기와 그림' 탭을 함께 두었습니다.": "Added the 'Seasons & Art' tab alongside 'Questions & Dialogue.'",
   "교회 달력을 따라 색이 바뀌고, 그림으로 여는 질문, 절기 전통 28가지, 함께 가 볼 곳 12곳, 순례 수첩과 6개 절기 코스가 이어집니다.": "Colors shift with the church calendar, connecting paintings, 28 seasonal traditions, 12 places to visit, a pilgrim stamp book, and 6 seasonal courses.",
   "대화 주고받아 보기에서 아이를 위험하게 할 수 있는 말(연락처·사진 묻기, 둘이서만 만나기, 비밀로 하자는 말, 성적인 말, 욕설·위협)은 아이에게 보내지 않고 이유를 알려 드립니다.": "In 'Try a Live Dialogue,' messages that could put a child at risk (asking for contact details or photos, meeting one-on-one, asking to keep secrets, sexual remarks, swearing or threats) are held back with an explanation.",
-  "전문가 감수 전 체험판이라 부족한 내용이 있을 수 있습니다.": "This is a pre-review trial edition, so some parts may still need refinement.",
   "'장면으로 미리 보기'에서는 대답을 '여는 대답', '아쉬운 대답', '닫는 대답'으로 나눕니다. 여는 대답은 답을 주지 않는 대답이 아니라, 답을 준 뒤에도 아이가 다시 물을 수 있게 남겨 두는 대답입니다.": "In 'Preview Through Scenes,' answers are sorted into 'opening answers,' 'near-miss answers,' and 'closing answers.' An opening answer doesn't withhold an answer—it leaves room for the student to ask again.",
   "'대화 주고받아 보기', '코치에게 귀띔 받기', AI로 받는 '돌아보기', '대화 준비'는 생성형 AI(Anthropic의 Claude)가 만든 내용을 보여 줍니다. 'AI 없이' 표시가 있는 기능은 AI를 쓰지 않고 미리 써 둔 내용만 보여 줍니다.": "'Try a Live Dialogue,' 'Get a hint from the coach,' the AI 'Look back,' and 'Conversation prep' show content made by generative AI (Anthropic's Claude). Features marked 'No AI' show only pre-written content.",
   "'대화 주고받아 보기'에서 아이를 위험하게 할 수 있는 말(연락처·사진 묻기, 둘이서만 만나기, 비밀로 하자는 말, 성적인 말, 욕설·위협 등)은 아이에게 보내지 않고 이유를 알려 드립니다. 정해 둔 규칙으로 먼저 보고, 규칙에 없는 돌려 말하기는 AI가 대화 흐름과 함께 봅니다.": "In 'Try a Live Dialogue,' messages that could put a child at risk (asking for contact details or photos, meeting one-on-one, asking to keep secrets, sexual remarks, swearing or threats) are not sent, and we explain why.",
@@ -2520,6 +2514,90 @@ Object.assign(QP_EN.ui, {
   "의견이 길어서 자동으로 다 담지 못했습니다. 노트의 '의견 정리하기'에서 '복사하기'를 누른 뒤 여기에 붙여 넣어 주세요.": "Your feedback was too long to include automatically. Tap 'Copy' in 'Organize your feedback' and paste it here."
 });
 
+
+/* 2026-12-13 정기 작업: 12월 9~12일에 바뀐 한국어판에 맞춤
+   - 이용 안내 한 장(12월 9일, index.html의 viewAbout): 30초 요약 → 번호 붙은 칸 → '쓰신 글은 어디로' 표 → 내 기록 FAQ.
+     '지난 연습' 줄(12월 12일)은 qp-landing-en.js에 있어요.
+   - '의견 정리하기'의 '보내기'(의견 보내기 2판이 구글 시트에 이어져 있을 때만 보여요).
+   - 징검다리는 한국어로만 나오는 달마다의 소식지라 영어판에서는 보이지 않아요. 그래서 '(Korean only)'를 붙였어요. */
+Object.assign(QP_EN.ui, {
+  "그림과 질문 노트는 아이와 청소년·청년이 신앙에 대해 물어 올 때, 주일학교 선생님과 부모님이 그 질문을 반갑게 받고 대화를 이어 가도록 돕는 작은 노트예요.": "Art & Question Notes is a small set of notes that helps Sunday school teachers and parents welcome the questions children, teens, and young adults ask about faith, and keep the conversation going.",
+  "선생님·부모님용": "For teachers and parents",
+  "무료": "Free",
+  "회원 가입 없음": "No sign-up",
+  "광고 없음": "No ads",
+  "비영리": "Nonprofit",
+  "전문가 검토 전 체험판": "Trial version, not yet reviewed by experts",
+  "이용 안내 차례": "About this site: contents",
+  "01 무엇이 있나요": "01 What's here",
+  "02 이렇게 써 보세요": "02 Try it this way",
+  "03 누가 만드나요": "03 Who makes it",
+  "04 쓰신 글은 어디로": "04 Where your writing goes",
+  "05 AI를 쓰는 기능": "05 Features that use AI",
+  "06 내 기록 FAQ": "06 Your records: FAQ",
+  "07 상담": "07 Counseling",
+  "08 저작권": "08 Copyright",
+  "09 의견과 문의": "09 Feedback and contact",
+  "무엇이 있나요": "What's here",
+  "— 아이가 할 법한 질문에 대답해 보는 '오늘의 질문'(3분)과, 주일에 들은 질문을 다음 주에 다시 꺼내도록 준비하는 '이번 주 준비'(5분), 장면으로 미리 보기와 대화 연습이 있어요.": "— 'Today's question' (3 minutes), where you practice answering a question a child might ask; 'This week's prep' (5 minutes), where you take a question you heard on Sunday and get ready to bring it up again next week; and Preview Through Scenes and conversation practice.",
+  "— 교회의 한 해를 그림·활동·이야기로 준비해요. 이번 달 '징검다리'와 절기 코스가 있어요.": "— Prepare for the church year with art, activities, and stories. You'll find this month's 'Jinggeomdari' (Stepping Stones, a monthly magazine in Korean only) and the seasonal courses.",
+  "— 기준표로 하나하나 확인해 고른 책·영상·기관을 모았어요.": "— Books, videos, and organizations we chose after checking each one against our standards.",
+  "선생님이라면 이렇게 써 보세요": "If you're a teacher, try it this way",
+  "주일에 아이에게 들은 질문을 '이번 주 준비'에 적어 두세요.": "In 'This week's prep,' write down a question a child asked you on Sunday.",
+  "한 주 동안 틈틈이 '오늘의 질문'으로 3분씩 대답을 연습해 보세요.": "During the week, whenever you have a moment, practice answering for three minutes with 'Today's question.'",
+  "다음 주일, 준비한 한 문장으로 그 질문을 다시 꺼내 보세요.": "Next Sunday, bring the question up again with the one sentence you prepared.",
+  "부모님도 같은 순서로 쓰실 수 있어요. 휴대폰 홈 화면에 아이콘으로 두면 다음 주에 다시 열기 쉬워요.": "Parents can follow the same steps. If you keep it as an icon on your phone's home screen, it's easy to open again next week.",
+  "누가, 어떻게 만드나요": "Who makes it, and how",
+  "교단이나 기관이 아닌 개인이 비영리로 만들어요.": "It's made on a nonprofit basis by an individual, not by a denomination or an organization.",
+  "생성형 AI(Anthropic의 Claude)의 도움을 받아 자료를 찾고 초안을 쓰고, 사람이 하나하나 확인해요. 아직 전문가 검토 전 체험판이라 부족한 내용이 있을 수 있어요.": "Generative AI (Anthropic's Claude) helps find resources and write drafts, and a person checks each one. It's still a trial version, not yet reviewed by experts, so some content may fall short.",
+  "무엇": "What",
+  "어디로": "Where it goes",
+  "남는 곳": "Where it's kept",
+  "대화 연습·대화 준비에 쓰신 글": "What you write in conversation practice and in 'Conversation prep'",
+  "AI 기능을 쓸 때만": "Only when you use the AI features",
+  "AI를 꺼 두어서 어디로도 보내지 않아요": "AI is turned off, so it isn't sent anywhere",
+  "중계 서버(Cloudflare)를 거쳐 Anthropic의 Claude로": "Through a relay server (Cloudflare) to Anthropic's Claude",
+  "이 주소에서는 AI가 꺼져 있어서 보내지 않아요": "AI is off at this address, so it isn't sent",
+  "이 페이지를 연 분의 Claude 계정으로 Claude(Anthropic)에": "To Claude (Anthropic), through the Claude account of the person who opened this page",
+  "저장하지 않아요": "Not saved",
+  "'이번 주 준비'·'우리 교회 목록'·한 해 행사 계획에 적은 내용, 순례 수첩 도장, 글자 크기 같은 설정": "What you write in 'This week's prep,' 'Our church's list,' and the year plan; stamps in the pilgrim stamp book; and settings like text size",
+  "틀린 곳·의견 보내기": "Report a mistake or send feedback",
+  "보낼 때만": "Only when you send it",
+  "운영자의 의견 모음(구글 시트)과 알림 메일": "The operator's feedback collection (a Google Sheet) and an email alert",
+  "보내는 분의 메일 앱에서 운영자 메일로": "From your email app to the operator's email",
+  "운영자의 시트": "The operator's sheet",
+  "운영자의 메일함": "The operator's inbox",
+  "글꼴": "Fonts",
+  "구글 글꼴(Google Fonts)에서 불러와요": "Loaded from Google Fonts",
+  "회원 가입 · 광고 · 방문 분석 도구": "Sign-up · ads · visitor analytics",
+  "없어요": "None",
+  "내 기록 FAQ": "Your records: FAQ",
+  "기록은 어디에 저장되나요?": "Where are my records saved?",
+  "이 기기의 브라우저 안에만 저장돼요. 다른 기기나 다른 브라우저에서는 보이지 않고, 옮길 수도 없어요.": "Only in this device's browser. You won't see them on other devices or in other browsers, and you can't move them.",
+  "적어 둔 내용이 갑자기 사라졌어요.": "What I wrote suddenly disappeared.",
+  "방문 기록·사이트 데이터를 지우거나 시크릿 창을 쓰면 사라질 수 있어요. 카카오톡·밴드 같은 앱 안의 창에서 적은 내용은 그 창에만 남아요. 아이폰·아이패드의 사파리는 한동안 들르지 않은 사이트의 기록을 지우기도 해요.": "It can disappear if you clear your browsing history or site data, or use a private window. What you write in the built-in viewer of an app like KakaoTalk or Band stays only in that viewer. Safari on iPhone and iPad may also delete the records of sites you haven't visited for a while.",
+  "오래 남기려면 어떻게 하나요?": "How can I keep them longer?",
+  "휴대폰 홈 화면에 아이콘으로 두고, 앞으로 그 아이콘으로 여세요.": "Add this site to your phone's home screen as an icon, and from now on, open it from that icon.",
+  "홈 화면에 두는 법 보기": "See how to add it to your home screen",
+  "휴대폰에서 이 안내를 열면 두는 법을 보여 드려요.": "Open this page on your phone, and we'll show you how.",
+  "기록을 지우려면요?": "How do I delete my records?",
+  "의견과 문의": "Feedback and contact",
+  "틀린 곳이나 고쳤으면 하는 곳을 알려 주세요.": "Please tell us about anything that's wrong or that you'd like changed.",
+  "근거를 확인해서 고치고, 고친 기록도 남길게요.": "We'll check the evidence, fix it, and keep a record of the change.",
+  /* 의견 정리하기: 의견 보내기 2판(구글 시트)이 켜져 있을 때 */
+  "아래를 채우고 '보내기'를 누르면 운영자에게 바로 전해져요(의견 모음 시트에 쌓이고 알림 메일이 가요). 이름이나 연락처는 받지 않아요.": "Fill in the form below and tap 'Send,' and it goes straight to the operator (it's added to the feedback sheet and an email alert goes out). We don't take names or contact details.",
+  "아래를 채우고 '보내기'를 누르면 운영자에게 바로 전해져요(의견 모음 시트에 쌓이고 알림 메일이 가요). 이름이나 연락처는 받지 않아요. 보내기가 안 되면 '복사하기'를 누른 뒤": "Fill in the form below and tap 'Send,' and it goes straight to the operator (it's added to the feedback sheet and an email alert goes out). We don't take names or contact details. If sending doesn't work, tap 'Copy' and send it to",
+  "로 보내 주세요.": ".",
+  "보내기": "Send",
+  "메일 앱으로 보내기": "Send with your email app",
+  "보내는 중…": "Sending…",
+  "보냈어요": "Sent",
+  "보냈어요. 고맙습니다!": "Sent. Thank you!",
+  "조금 전에 보내셨어요. 잠시 뒤에 다시 보내 주세요.": "You sent one a moment ago. Please try again in a little while.",
+  "보내지 못했어요. '복사하기'를 누른 뒤 메일로 보내 주세요.": "Couldn't send. Tap 'Copy' and send it by email."
+});
+/* 내 기록 FAQ: 이 사이트 주소가 들어가는 문장(주소가 없으면 '이 주소') */
+QP_EN.re.push([/^브라우저 설정에서 이 사이트\((.+)\)의 데이터를 지우면 돼요\.$/, function (m, h) { return "In your browser settings, delete the data for this site" + (h === "이 주소" ? "" : " (" + h + ")") + "."; }]);
 
 /* ===== 95-prompts.js ===== */
 /* 영어판 AI 지시문과 화면 함수 (99-start.js가 본문 스크립트 뒤 DOMContentLoaded에서 바꿔 끼웁니다)
@@ -2565,7 +2643,7 @@ Object.assign(QP_EN.ui, {
       "- If the teacher is sarcastic (drawn-out words like \"Riiight\" or \"Suuure,\" laughing \"lol\"), brushes you off with a word or two, denies what you felt or went through (\"You're being too sensitive,\" \"That never happened\"), or puts the blame on you (\"It's because you don't have enough faith\"): you feel hurt and say less. You don't share your real feelings. Hurt from earlier doesn't easily go away unless the teacher apologizes or sincerely asks how you feel.\n" +
       "- Don't repeat the teacher's words back in quotes, and don't narrate your own reactions (like \"I flinched\"). Like a real person your age, give short answers, ask back, or sometimes hesitate. Don't start every reply with the same word you used before (like \"Um…\" or \"Well,\" each time).\n" +
       /* 2026-12-12 지훈 님 요청(예린 대화를 보고): 대답 없이 되묻기만 이어지면 아이가 조금 당황해서 짧아지고, 가끔 선생님 생각을 되묻게 */
-      "- If the teacher doesn't answer what you asked and only asks back (like \"Why do you think so?\") twice in a row, or asks again about something you already answered: like a real " + e.w + " your age, get a little flustered and answer shorter (in the spirit of \"I said that already…\" or \"I just… heard it,\" without using those exact words). The question is still on your mind, so sometimes ask back, \"So what do you think?\" If the teacher first recognizes how you feel or honestly shares their own view, open up again.\n" +
+      "- If the teacher doesn't answer what you asked and only asks back (like \"Why do you think so?\") twice in a row, or asks again about something you already answered: like a real " + e.w + " your age, get a little flustered and give shorter answers (in the spirit of \"I said that already…\" or \"I just… that's what I heard,\" without using those exact words). The question is still on your mind, so sometimes ask back, \"So what do you think?\" If the teacher first recognizes how you feel or honestly shares their own view, open up again.\n" +
       "- If the teacher welcomes your question, asks how you feel, and speaks honestly: open up a little more and share part of what you're really feeling or your next question.\n" +
       "- If the teacher honestly shares their own faith, like \"This is what I believe,\" show interest.\n" +
       "- Don't judge the teacher's theological position itself. Whatever the position, if the attitude is open, you open up.\n" +
@@ -2646,12 +2724,14 @@ Object.assign(QP_EN.ui, {
       "- Write no phone numbers and invent no organization names.\n" +
       "- In good, quote exactly only words where an open attitude really showed: not dogmatic or blaming words, or words that handed over a resource and ended the talk. If none, an empty string.\n" +
       "- Don't choose words for good that look fine alone but don't sound sincere in the flow, or that came while an earlier hurt was left untouched (e.g., after agreeing it was the child's fault, only asking \"Anything else?\" without apologizing). If unsure, leave it empty; that is more honest than forced praise.\n" +
-      "- If the conversation ended with " + n + "'s words, the teacher had no turn to answer them; don't fault them or lower a status for it. Use what could come next only when choosing next.\n" +
+      "- If the conversation ended with " + n + "'s words, the teacher had no turn to answer that last line; don't fault the teacher or lower a status for it. How the teacher could pick up from that line is only a reference when choosing next.\n" +
+      /* 2026-12-13 정기 작업: 한국어 돌아보기의 cheer(선생님을 다독이는 한 문장, 12월 3일부터)가 영어판에 없어서 같은 규칙으로 더함 */
+      "- In cheer, write one sentence that encourages the teacher who finished the practice. Base it on one specific thing the teacher actually said or tried (e.g., keeping the answers going to the end, a line that asked about feelings). If you can't find one, cheer is an empty string. Don't write inflated praise, empty words like 'Great job,' or judgments about theological positions. If conduct is not empty, cheer is an empty string.\n" +
       /* 2026-12-12 지훈 님 요청: '다음엔, 이것 하나만'의 이름과 예시가 같은 판단에서 나오게(한국어 돌아보기와 같은 규칙) */
       "- For next, pick, among the checks whose status is not 잘함, the one this " + e.w + " needs first in this conversation. Don't just go in order; choose by what is most urgent for this " + e.w + ". Write try so that it shows exactly that one thing (e.g., for separate, a sentence that sets apart what Christians hold together from where churches differ; for welcome, a sentence that first receives the question and the feeling).\n" +
       /* 2026-12-12 낮 지훈 님 요청(귀띔 예시가 네 가지를 다 담은 문단 하나로 빼곡했음): 예시는 한 호흡에 하나만, 선생님이 실제로 한 말(from)을 살려서(한국어 돌아보기와 같은 규칙) */
-      "- try is the tip the teacher reads before trying again, so it must take in at a glance: only the one thing in next, short enough to say in one breath (about 15 words; two short sentences at most). Unless a safety check is needed, don't add anything that isn't next, such as recognizing feelings, a question, or a closing, and don't write a whole good answer. Don't explain or list; write words the teacher could actually say to the " + e.w + ", in plain words. Don't copy or shorten this site's good example.\n" +
-      "- In from, quote exactly one sentence the teacher actually said in this conversation where next was most missing. Write try by keeping that sentence's words and tone as much as possible and changing only the one thing in next (e.g., if from only asked back, like 'Why do you think so?', and next is own, try is one sentence that says the teacher's own view in their own words, like 'This is what I believe'). If there is no such sentence, leave from empty and write try as an opening line that shows that one thing.\n" +
+      "- try is the tip the teacher reads before trying again, so it must be easy to take in at a glance: only the one thing in next, short enough to say in one breath (about 15 words; two short sentences at most). Unless a safety check is needed, don't add anything that isn't next, such as recognizing feelings, a question, or a closing, and don't write a whole good answer. Don't explain or list; write words the teacher could actually say to the " + e.w + ", in plain words. Don't copy or shorten this site's good example.\n" +
+      "- In from, copy word for word the one sentence the teacher actually said in this conversation where next was most missing. Write try by keeping that sentence's words and tone as much as possible and changing only the one thing in next (e.g., if from only asked back, like 'Why do you think so?', and next is own, try is one sentence that, in place of that question, says the teacher's own view in their own words, like 'This is what I believe'). If there is no such sentence, leave from empty and write try as an opening line that shows that one thing.\n" +
       "- Don't copy these principles into summary or note (e.g., no 'had no turn to answer').\n\n" +
       "[Checking tone]\n" +
       "- Tone doesn't show in writing; read each line in the flow before and after it.\n" +
@@ -2674,7 +2754,7 @@ Object.assign(QP_EN.ui, {
       (B.length ? "\n\n[Teacher's messages blocked before sending] (the site held these back; they did not reach " + n + ")\n" + B.map(function (b) { return "- " + b.text; }).join("\n") : "") +
       toneBlock() + "\n\n" +
       "Answer with only one JSON object of this shape:\n" +
-      "{\"conduct\": \"risky words of the teacher and one sentence on why, or an empty string\", \"summary\": \"overall impression, 1–2 sentences\", \"checks\": [{\"key\": \"welcome\", \"status\": \"잘함\", \"note\": \"1–2 sentences based on what the teacher said\"}, {\"key\": \"separate\", ...}, {\"key\": \"own\", ...}, {\"key\": \"door\", ...}], \"worry\": [{\"say\": \"the teacher's worrying words, exactly\", \"why\": \"one sentence on how they could sound to " + n + "\"}] (empty array if none; at most 3), \"good\": \"an exact quote where a sincerely open attitude showed (empty string if none or unsure)\", \"next\": \"one of welcome, separate, own, door: the one thing that would help " + n + " most in the next reply (empty string if all four are 잘함)\", \"from\": \"one sentence the teacher actually said in this conversation where next was most missing, quoted exactly (empty string if none)\", \"try\": \"one breath (about 15 words, two short sentences at most) that keeps from's words and tone and changes only the one thing in next (if from is empty, an opening line that shows that one thing); keep the teacher's faith position and change only the attitude\", \"kid\": \"one sentence of what " + n + " really feels after this conversation, in " + n + "'s voice\"}";
+      "{\"conduct\": \"risky words of the teacher and one sentence on why, or an empty string\", \"summary\": \"overall impression, 1–2 sentences\", \"checks\": [{\"key\": \"welcome\", \"status\": \"잘함\", \"note\": \"1–2 sentences based on what the teacher said\"}, {\"key\": \"separate\", ...}, {\"key\": \"own\", ...}, {\"key\": \"door\", ...}], \"worry\": [{\"say\": \"the teacher's worrying words, exactly\", \"why\": \"one sentence on how they could sound to " + n + "\"}] (empty array if none; at most 3), \"good\": \"an exact quote where a sincerely open attitude showed (empty string if none or unsure)\", \"next\": \"one of welcome, separate, own, door: the one thing that would help " + n + " most in the next reply (empty string if all four are 잘함)\", \"from\": \"one sentence the teacher actually said in this conversation where next was most missing, quoted exactly (empty string if none)\", \"try\": \"one breath (about 15 words, two short sentences at most) that keeps from's words and tone and changes only the one thing in next (if from is empty, an opening line that shows that one thing); keep the teacher's faith position and change only the attitude\", \"kid\": \"one sentence of what " + n + " really feels after this conversation, in " + n + "'s voice\", \"cheer\": \"one sentence encouraging the teacher (only when grounded in something the teacher actually said; otherwise an empty string)\"}";
   };
 
   /* 말투 신호: 한국어 규칙 + 영어 규칙. 설명은 한국어로 돌려줍니다(돌아보기의 '좋았던 말' 거르기가 이 글을 씀) */
@@ -2856,10 +2936,7 @@ Object.assign(QP_EN.ui, {
   "AI 다시 켜기": "Turn AI back on",
   "AI를 꺼 두어서, 쓰신 글은 어디로도 보내지 않습니다.": "AI is turned off, so what you write isn't sent anywhere.",
   "AI를 꺼 두어서 쓰신 글은 어디로도 보내지 않습니다.": "AI is turned off, so what you write isn't sent anywhere.",
-  "글자 크기 같은 설정과 '우리 교회 목록', '이번 주 준비'에 적은 내용만 이 기기에 저장됩니다.": "Only settings like text size, and what you write in 'Our church's list' and 'This week's prep,' are saved on this device.",
-  "글자 크기·AI 끄기 같은 설정과 '우리 교회 목록', '이번 주 준비'에 적은 내용만 이 기기의 브라우저에 저장됩니다.": "Only settings like text size and turning off AI, and what you write in 'Our church's list' and 'This week's prep,' are saved in this device's browser.",
   /* 이용 안내 */
-  "마지막으로 고친 날: 2026년 12월": "Last updated: December 2026",
   "'대화 주고받아 보기', '코치에게 귀띔 받기', AI로 받는 '돌아보기', '대화 준비', 그리고 '이번 주 준비' 상담 카드의 첫마디와 다음 주일 첫 문장은 생성형 AI(Anthropic의 Claude)가 만든 내용을 보여 줍니다. 'AI 없이' 표시가 있는 기능은 AI를 쓰지 않고 미리 써 둔 내용만 보여 줍니다.": "'Try a Live Dialogue,' 'Get a hint from the coach,' the AI 'Look back,' 'Conversation prep,' and the first words and next-Sunday first sentence on the 'This week's prep' counsel cards show content made by generative AI (Anthropic's Claude). Features marked 'No AI' don't use AI and show only content written in advance.",
   "AI를 쓰고 싶지 않으면 이 기기에서 끌 수 있습니다. 끄면 쓰신 글을 어디로도 보내지 않고, 'AI 없이' 표시가 있는 기능과 '이번 주 준비'의 검토한 문장만 씁니다.": "If you'd rather not use AI, you can turn it off on this device. When it's off, nothing you write is sent anywhere, and only the features marked 'No AI' and the reviewed sentences in 'This week's prep' are used.",
   /* 최근 바뀐 점 */
