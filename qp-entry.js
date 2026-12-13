@@ -101,7 +101,8 @@
     samSteps: ["Tap the ≡ menu at the bottom.", "Tap “Add page to” → “Home screen”."],
     install: "Add to Home screen",
     ok: "Got it",
-    later: "Maybe later"
+    later: "Maybe later",
+    share: "Share"
   } : {
     kakaoBar: "카카오톡 안의 창에서 열려 있어요. 여기서 적은 내용은 이 창에만 남아요.",
     kakaoBtn: "크롬·사파리로 열기",
@@ -117,7 +118,8 @@
     samSteps: ["아래쪽 ≡ 메뉴를 누르세요.", "'현재 페이지 추가' → '홈 화면'을 누르세요."],
     install: "홈 화면에 추가하기",
     ok: "알겠어요",
-    later: "다음에 할게요"
+    later: "다음에 할게요",
+    share: "공유"
   };
 
   /* 지저스월드 '부모님 안내'처럼 차분하게: 노트의 색(바탕 #F6F3EC · 진초록 #1E3830)을 그대로 씀 */
@@ -140,7 +142,7 @@
     ".qpe-main{border:0;background:#1E3830;color:#FBF9F5}" +
     ".qpe-sub{border:1px solid rgba(27,26,23,.18);background:transparent;color:#1B1A17}" +
     "@media print{.qpe-bar,.qpe-sheet{display:none!important}}";
-  var SHARE = '<svg class="qpe-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="공유"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+  var SHARE = '<svg class="qpe-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="' + T.share + '"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function ready(fn) { if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", fn); else setTimeout(fn, 0); }
