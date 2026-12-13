@@ -290,12 +290,17 @@
     "‹ 지난 연습": "‹ Past practice",
     "‹ 이 질문의 연습": "‹ Practice on this question",
     "지난 연습 모두 보기": "See all past practice",
-    "처음과 가장 최근": "First and most recent",
-    "네 가지 모두 처음과 같아요.": "All four are the same as the first time.",
-    "네 가지가 어떻게 달라지고 있나요": "How the four are changing",
-    "귀띔 없이 한 AI 대화만": "AI conversations without a tip only",
-    "왼쪽이 오래된 것": "Oldest on the left",
-    "이 질문으로 AI와 나눈 대화": "AI conversations on this question",
+    /* 2026-12-13 되돌아보기(점 지도 대신): 지훈 님 요청 — 되돌아봤을 때 자라고 있고 코칭을 받는다는 뿌듯함이 들게.
+       이름·날짜·숫자가 들어가는 문장은 qp-landing.js가 영어판에서 바로 영어로 만들어요(여기 사전을 거치지 않아요) */
+    "다음에 해 볼 한 가지": "One thing to try next",
+    "지난 대화에서는 네 가지를 모두 해냈어요.": "In your last conversation, you did all four well.",
+    "다른 질문도 만나 보세요.": "Try meeting other questions too.",
+    "같은 질문, 처음의 나와 지금의 나": "Same question: your first words and your words now",
+    "네 가지는 처음과 같아요.": "The four are the same as the first time.",
+    "말이 어떻게 달라졌는지 견줘 보세요.": "Compare how your words have changed.",
+    "처음보다 자란 것": "What has grown since the first time",
+    "같은 질문을 다시 만나면, 처음의 나와 견줘 볼 수 있어요.": "Meet the same question again, and you can compare with your first try.",
+    "이 질문에서 네 가지는": "What the four mean for this question",
     "연습한 차례": "Your practice, in order",
     "다음엔": "Next time",
     "이 질문 다시 연습하기": "Practice this question again",
@@ -329,6 +334,22 @@
     "질문별로 모아 보고, AI 돌아보기의 네 가지가 처음과 견주어 어떻게 달라졌는지 볼 수 있습니다.": "You can see it by question, and how the four points of the AI review have changed since the first time.",
     "서버로는 보내지 않으며, 복사하거나 글 파일로 받아 따로 둘 수 있습니다.": "Nothing is sent to a server, and you can copy it or download it as a text file to keep elsewhere."
   });
+
+  /* 2026-12-13 주제별 풀이 영어판(qp-landing.js의 TIPS와 같은 차례: Welcome · Separate · Be honest · Leave the door open).
+     한국어 초안을 지훈 님이 고치면 여기도 함께 고쳐요. 없는 장면은 영어판에서 풀이를 숨겨요(한국어가 섞여 나오지 않게) */
+  QP_EN.tips = {
+    creation: ["Welcome their love of science, and first acknowledge the worry that if science is right, they might have to give up their faith.", "Separate the shared confession that God made the world from the different ways Christians read the six days.", "Whatever your view, say it in your own words, and admit what you don't know about the science.", "Offer to read together next time what Genesis is trying to say."],
+    war: ["Receive their stopping as a sign of a living conscience, and listen to the feeling that God has become frightening.", "Separate the shared confession that God is good and fully revealed in Jesus from the different ways Christians understand this command.", "If this passage is hard for you too, say so, and share in your own words how you understand it now.", "Offer to read Joshua again together next time."],
+    inerrancy: ["Welcome the question as a good catch, and acknowledge the fear that if one thing is wrong, everything falls apart.", "Separate the confession that the Bible is God's word from the different explanations Christians give for the differing numbers.", "Admit plainly that the two passages give different numbers, and share your own faith in your own words.", "Tell them to bring videos like that to you next time, so you can watch them together."],
+    loaves: ["First acknowledge how embarrassing it was to have nothing to say in front of the friend.", "Separate who Jesus is, which Christians confess together, from the different ways this miracle is understood.", "Don't dodge whether you really believe it; say in your own words that this isn't a lab fact but the Bible's testimony received in faith.", "Offer to practice together next time what to say if the friend asks again."],
+    pet: ["Before any answer, grieve with them over losing Kongi, and ask what kind of dog Kongi was.", "Gently separate that God cares for Kongi too from the fact that the Bible doesn't say clearly what happens after.", "Say what you don't know, but give one short line you believe, like 'God doesn't forget even one sparrow.'", "Ask again next week, 'Do you still think about Kongi a lot?'"],
+    suffer: ["Before any explanation, share the heaviness they feel from the news and their urge to argue.", "Separate the confession that God suffered in Jesus from the different ways Christians understand the reasons for suffering.", "Instead of easy answers like 'It's all God's will,' honestly say that you can't know everything either.", "Say you can talk anytime the heaviness comes back, and offer to look together for ways to help those affected."],
+    hypo: ["Don't brush it off with 'That's only a few'; respect their disappointment and anger as they are.", "Admit the church's wrongs as wrongs, while helping them think of the church and Jesus separately.", "Admit the church's wrongs without making excuses. If you feel ashamed at times too, you can say so.", "Say you'll listen more, slowly, next time, in case they've been hurt in church themselves."],
+    jesa: ["Before any rule, acknowledge their love for Grandpa and the worry of keeping peace with family.", "Separate honoring parents, which all Christians keep, from bowing at memorial rites, where churches give different guidance.", "Share in your own words what you have done at the holidays, and if you don't know your church's guidance, say so.", "After the holiday, ask again, 'How was it at your uncle's?'"],
+    tongues: ["First acknowledge the hurt of feeling left out and the worry that their faith might be fake.", "Separate the shared confession that calling Jesus Lord is the Spirit's work from the different views of tongues across churches, without putting down the friend's church.", "Whether or not you speak in tongues, share your own experience and faith as they are.", "Offer to read 1 Corinthians 12 together next time."],
+    catholic: ["First acknowledge their love for Mom and the worry about having to choose a side.", "Separate that both parents confess the same Apostles' Creed from the different ways the two traditions see prayer to Mary.", "Don't rush to judge Mom's salvation; share in your own words what you believe.", "Suggest reading the Apostles' Creed side by side with Mom if they'd like, and offer to talk again."],
+    interfaith: ["First affirm their love and respect for the friend, without speaking of the friend as dangerous.", "Separate the confession that every person bears God's image from the different ways Christians see the salvation of people of other faiths.", "Share honestly what you believe, while keeping your respect for the friend.", "Encourage asking the friend what Ramadan means and sharing Sua's own faith, and offer to talk again."]
+  };
 
   /* 이름·숫자·날짜가 들어가는 글: 기존 규칙보다 먼저 봐요(unshift).
      이름 뒤의 한국어 조사(은/는/이/가/에게/의/와/과)는 영어판 이름(로마자)에 그대로 붙어 나와서, 여기서 함께 떼어 내요. */
