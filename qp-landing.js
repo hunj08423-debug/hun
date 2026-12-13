@@ -353,10 +353,63 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
 .nw-look-next { margin-top: 0.15rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .nw-try .nw-look-next > summary { gap: 0.4rem; min-height: 52px; padding: 0.35rem 0.95rem; }
 .nw-look-next > summary b { color: var(--ink); }
+.nw-sumt { min-width: 0; overflow-wrap: normal; }
 .nw-look-next > summary::after { margin-left: auto; }
 .nw-look-next[open] > summary { border-bottom: 1px solid var(--line); }
 .nw-try .nw-look-next > .nw-look-in { display: flex; flex-direction: column; gap: 0.45rem; margin-top: 0; padding: 0.8rem 0.95rem 0.95rem; }
 .nw-look-in .nw-try-acts { margin-top: 0.3rem; }
+/* 2026-12-14 05:03 지훈 님 요청: 되돌아보기 제목 오른쪽 빈자리에 네 잎(12/13 시안 A, 크게 · 금빛 테).
+   잎 하나가 한 가지(위 반기기 · 오른쪽 나누기 · 아래 정직하게 · 왼쪽 문 열어 두기) · 채워질수록 잘함 · 금빛 테는 처음보다 자란 잎.
+   누르면 처음 모양으로 잠깐 돌아갔다가 지금 모양으로 자라고, 아래에 달라진 점이 펼쳐져요(한 번 더 누르면 접혀요) */
+.nw-try { --leaf: var(--good, #1E4735); --leaf-bg: var(--good-soft, #E5EBE5); --leaf-rim: #B9862B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nw-try { --leaf-rim: #E0B45F; } }
+:root[data-theme="dark"] .nw-try { --leaf-rim: #E0B45F; }
+.nw-look-top { display: flow-root; overflow-wrap: normal; } /* 잎 옆이 좁아도 낱말 가운데서 끊지 않고 다음 줄로 */
+.nw-look-top > .nw-look-h, .nw-look-top > .nw-look-l { margin-top: 0.75rem; }
+.nw-look-top > .nw-look-l { display: block; }
+.nw-look-top > .nw-look-l li + li { margin-top: 0.4rem; }
+.nw-nq { white-space: nowrap; }
+/* 잎은 오른쪽에 띄워 두고 글은 그 옆을 돌아 흘러요(잎 아래로 내려가면 다시 넓게) — 휴대폰에서 제목이 좁아지지 않게 */
+.nw-look-top > .nw-leaf { float: right; max-width: 34vw; margin: -0.4rem -0.45rem 0.4rem 0.6rem; }
+.nw-leaf { --cut: var(--bg); display: flex; flex-direction: column; align-items: center; gap: 0.2rem; padding: 0.4rem 0.45rem 0.45rem; border: 0; border-radius: 14px; background: none; color: var(--accent); font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { .nw-leaf:hover { --cut: var(--accent-soft); background: var(--accent-soft); } }
+.nw-leaf:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.nw-leaf > svg { display: block; width: min(5rem, 25vw); height: min(5rem, 25vw); overflow: visible; } /* 큰 글씨여도 화면의 4분의 1을 넘지 않게 */
+.nw-leaf-cap { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; font-weight: 700; line-height: 1.3; text-align: center; text-wrap: balance; }
+.nw-leaf-cap::after { content: ""; flex: none; width: 0.4rem; height: 0.4rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-0.12rem) rotate(45deg); transition: transform 0.2s ease; }
+.nw-leaf[aria-expanded="true"] .nw-leaf-cap::after { transform: translateY(0.1rem) rotate(-135deg); }
+@media (min-width: 600px) {
+  .nw-look-top > .nw-leaf { margin-left: 1.1rem; }
+  .nw-leaf > svg { width: min(7.2rem, 22vw); height: min(7.2rem, 22vw); }
+}
+.nw-lf-bg { fill: var(--leaf-bg); }
+.nw-lf-f, .nw-lf-m { fill: var(--leaf); transform-box: view-box; transform-origin: 0 0; }
+.nw-lf-f { transform: scale(var(--b)); transition: transform 0.75s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.nw-lf-o { fill: none; stroke: var(--leaf); stroke-opacity: 0.45; stroke-width: 0.8; }
+.nw-lf-x { fill: none; stroke: var(--cut, var(--bg)); stroke-width: 1.5; }
+.nw-lf-k { fill: none; stroke: var(--leaf); stroke-width: 1.5px; stroke-linejoin: round; }
+.nw-lf-g { fill: none; stroke: var(--leaf-rim); stroke-width: 3.5px; stroke-linecap: round; opacity: var(--g, 1); transition: opacity 0.45s ease; }
+.nw-leaf.nw-leaf-a .nw-lf-f { transform: scale(var(--a)); transition-duration: 0.3s; transition-delay: 0s !important; }
+.nw-leaf.nw-leaf-a .nw-lf-g { opacity: 0; transition-duration: 0.2s; transition-delay: 0s !important; }
+/* 펼친 곳: 네 가지마다 처음 → 지금(작은 잎 둘)과 한마디, 맨 아래는 읽는 법 */
+.nw-leafcmp { --cut: var(--surface); display: flex; flex-direction: column; gap: 0.6rem; padding: 0.85rem 0.95rem 0.9rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.nw-leafcmp[hidden] { display: none; }
+.nw-lfrows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.nw-lfrows li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.65rem; margin: 0; padding: 0.5rem 0; border-top: 1px solid var(--line); }
+.nw-lfrows li:first-child { border-top: 0; padding-top: 0.15rem; }
+.nw-lfrows b { color: var(--ink); }
+.nw-lfpair { display: inline-flex; align-items: center; gap: 0.2rem; flex: none; }
+.nw-lfm { display: block; width: 1.8rem; height: 1.8rem; flex: none; }
+.nw-lfm .nw-lf-o { stroke-width: 1.4; }
+.nw-lfm .nw-lf-x { stroke-width: 2.6; }
+.nw-lfm .nw-lf-g { stroke-width: 2.2px; }
+.nw-lfto { color: var(--muted); font-size: 0.85rem; line-height: 1; }
+.nw-lfv, .nw-lfrows .nw-pill { margin-left: auto; }
+.nw-lfv { font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+.nw-lfv.nw-up { color: var(--warm, #7A5424); }
+.nw-lfkey { display: flex; flex-wrap: wrap; gap: 0.2rem 0.85rem; padding-top: 0.55rem; border-top: 1px dashed var(--line); font-size: 0.8rem; color: var(--muted); }
+.nw-lfkey > span { display: inline-flex; align-items: center; gap: 0.3rem; }
+.nw-lfkey svg { display: block; width: 0.95rem; height: 0.95rem; flex: none; }
 .nw-ex > summary { min-height: 40px; }
 /* 접어 둔 곳(자세히 보기 · 예시 보기 · 이 질문에서 네 가지는)은 누를 수 있다는 것이 보이게 작은 꺾쇠를 붙여요(2026-12-13) */
 .nw-more > summary { list-style: none; }
@@ -397,7 +450,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   .nw-try[data-photo="1"]:not([data-step="ask"]) .nw-try-top { height: calc(var(--tw) * 5 / 16); height: min(calc(var(--tw) * 5 / 16), 18dvh); }
   .nw-try-body { padding: 1rem 1rem 1.2rem; }
 }
-@media (prefers-reduced-motion: reduce) { .nw-count circle, .nw-tb-in, .nw-rise, .nw-stage > *, .nw-bar span, .nw-page.nw-flip, .nw-tip { animation: none; } .nw-s { transition: none; } .nw-try .nw-try-top { transition: none; } .nw-more > summary::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .nw-count circle, .nw-tb-in, .nw-rise, .nw-stage > *, .nw-bar span, .nw-page.nw-flip, .nw-tip { animation: none; } .nw-s { transition: none; } .nw-try .nw-try-top { transition: none; } .nw-more > summary::after { transition: none; } .nw-lf-f, .nw-lf-g, .nw-leaf-cap::after { transition: none; } }
 @media (min-width: 1000px) {
   .nw-band { padding: 2.9rem 2rem 8.2rem; }
   .nw-title { font-size: clamp(2rem, 3.2vw, 2.55rem); }
@@ -1419,12 +1472,14 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
      평균이 반 단계 넘게 오른 것만 '자랐다'고 해요. 늘 잘하는 것은 따로 */
   function growthOf(items) {
     const A = items.filter(x => statOf(x) && !x.hint).sort((a, b) => a.at - b.at);
-    if (A.length < 2) return { n: A.length, up: [], keep: [] };
-    const m = Math.max(1, Math.min(3, Math.floor(A.length / 2)));
     const avg = (L, k) => L.reduce((t, x) => t + RANK[statOf(x)[k]], 0) / L.length;
+    /* 2026-12-14 05:03 지훈 님 요청(네 잎): 처음(a)과 지금(b)의 평균도 돌려줘요 — 잎과 맨 위 한 줄이 같은 셈을 쓰게 */
+    const lv = L => { const o = {}; CHK.forEach(k => { o[k] = avg(L, k); }); return o; };
+    if (A.length < 2) return { n: A.length, up: [], keep: [], m: 1, a: A.length ? lv(A) : null, b: A.length ? lv(A) : null };
+    const m = Math.max(1, Math.min(3, Math.floor(A.length / 2)));
     const early = A.slice(0, m), late = A.slice(-m);
     const up = CHK.filter(k => avg(late, k) - avg(early, k) >= 0.5);
-    return { n: A.length, up, keep: CHK.filter(k => !up.includes(k) && avg(late, k) >= 1.6) };
+    return { n: A.length, up, keep: CHK.filter(k => !up.includes(k) && avg(late, k) >= 1.6), m, a: lv(early), b: lv(late) };
   }
   /* 코치가 짚어 준 것(돌아보기의 '다음엔, 이것 하나만')이 같은 질문의 다음 AI 연습에서 올라간 일 */
   function winsOf(items) {
@@ -1450,7 +1505,55 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     return c && RANK[c.status] > RANK[statOf(p)[k]] ? { key: k, to: c.status } : null;
   }
   const coachWinHtml = T => { const w = coachWin(T); return w ? `<p class="nw-won">${esc(EN() ? `Last time the coach pointed out ‘${nmEn(w.key)}’ — ${w.to === "잘함" ? "this time you did it" : "this time it partly came through"}.` : `지난번 코치가 짚어 준 ‘${nameOf(w.key)}’, 이번엔 ${w.to === "잘함" ? "해냈어요" : "조금 들어갔어요"}.`)}</p>` : ""; };
-  function lookHtml(items) {
+  /* ---------- 네 잎 (2026-12-14 05:03 지훈 님 요청: 되돌아보기 제목 오른쪽 빈자리에, 누르면 처음과 달라진 점이 보이게) ----------
+     12/13 시안 A의 네 잎 무늬. 잎 하나가 한 가지 — 위 반기기 · 오른쪽 나누기 · 아래 정직하게 · 왼쪽 문 열어 두기.
+     채움은 아직 0 · 조금 0.58 · 잘함 1(여러 번의 평균이면 그 사이), 금빛 테는 처음보다 자란 잎.
+     맨 위 한 줄 '처음보다 ○○가 자랐어요'와 같은 셈(growthOf)을 써서, 잎과 글이 서로 다른 말을 하지 않아요 */
+  const LF = { welcome: "M0 0 L-12 -12 A12 12 0 0 1 12 -12 Z", separate: "M0 0 L12 -12 A12 12 0 0 1 12 12 Z", own: "M0 0 L12 12 A12 12 0 0 1 -12 12 Z", door: "M0 0 L-12 12 A12 12 0 0 1 -12 -12 Z" };
+  const LF_RIM = { welcome: "M-12 -12 A12 12 0 0 1 12 -12", separate: "M12 -12 A12 12 0 0 1 12 12", own: "M12 12 A12 12 0 0 1 -12 12", door: "M-12 12 A12 12 0 0 1 -12 -12" };
+  const LF_ALL = "M-12 -12 A12 12 0 0 1 12 -12 A12 12 0 0 1 12 12 A12 12 0 0 1 -12 12 A12 12 0 0 1 -12 -12 Z", LF_X = "M-12 -12 L12 12 M12 -12 L-12 12";
+  const lfS = v => (v <= 1 ? 0.58 * v : 0.58 + 0.42 * (Math.min(v, 2) - 1)).toFixed(3);
+  const lfGrow = g => !!g && g.n >= 2 && (g.up.length > 0 || CHK.some(k => lfS(g.a[k]) !== lfS(g.b[k])));
+  /* 큰 잎: 처음(--a)과 지금(--b)을 둘 다 품고 있다가, 누르면 처음으로 잠깐 돌아갔다 지금으로 자라요 */
+  function leafSvg(g) {
+    const f = CHK.map((k, i) => `<path class="nw-lf-f" d="${LF[k]}" style="--a:${lfS(g.a[k])};--b:${lfS(g.b[k])};transition-delay:${120 * i}ms"/>`).join("");
+    const r = CHK.map((k, i) => `<path class="nw-lf-g" d="${LF_RIM[k]}" vector-effect="non-scaling-stroke" style="--g:${g.up.includes(k) ? 1 : 0};transition-delay:${650 + 120 * i}ms"/>`).join("");
+    return `<svg viewBox="-26 -26 52 52" aria-hidden="true" focusable="false"><path class="nw-lf-bg" d="${LF_ALL}"/>${f}<path class="nw-lf-o" d="${LF_ALL}"/><path class="nw-lf-x" d="${LF_X}"/>${r}</svg>`;
+  }
+  /* 작은 잎: 한 가지만 채우고 그 잎의 테두리를 진하게(아직이어도 어느 잎인지 보이게) */
+  const lfMini = (k, v, up) => `<svg class="nw-lfm" viewBox="-26 -26 52 52" aria-hidden="true" focusable="false"><path class="nw-lf-bg" d="${LF_ALL}"/><path class="nw-lf-m" d="${LF[k]}" style="transform:scale(${lfS(v)})"/><path class="nw-lf-o" d="${LF_ALL}"/><path class="nw-lf-x" d="${LF_X}"/><path class="nw-lf-k" d="${LF[k]}" vector-effect="non-scaling-stroke"/>${up ? `<path class="nw-lf-g" d="${LF_RIM[k]}" vector-effect="non-scaling-stroke"/>` : ""}</svg>`;
+  /* 읽는 법에 쓰는 잎 하나(위쪽 잎). v < 0 이면 금빛 테만 */
+  const lfKey = v => `<svg viewBox="-14 -26 28 28" aria-hidden="true" focusable="false">${v < 0 ? `<path class="nw-lf-g" d="${LF_RIM.welcome}" vector-effect="non-scaling-stroke" style="stroke-width:2.4px"/>` : `<path class="nw-lf-bg" d="${LF.welcome}"/><path class="nw-lf-m" d="${LF.welcome}" style="transform:scale(${lfS(v)})"/><path class="nw-lf-k" d="${LF.welcome}" vector-effect="non-scaling-stroke" style="stroke-width:1.2px"/>`}</svg>`;
+  /* 한 가지의 한마디: 맨 위 한 줄과 같은 기준(반 단계 넘게 오르면 자람 · 지금 1.6 넘으면 늘 잘함) */
+  function lfSay(g, k) {
+    if (g.up.includes(k)) return [EN() ? "Grew" : "자랐어요", 1];
+    if (g.keep.includes(k)) return [EN() ? "Kept strong" : "늘 잘해요", 0];
+    if (g.b[k] - g.a[k] <= -0.5) return [EN() ? "A bit lower" : "조금 줄었어요", 0];
+    return [EN() ? "Unchanged" : "그대로예요", 0];
+  }
+  function leafCmpHtml(g, open) {
+    const two = g.n >= 2, LVW = ["아직", "조금", "잘함"];
+    const cap = two
+      ? (EN() ? `${g.m === 1 ? "Your first and latest conversations" : `Your first ${g.m} and latest ${g.m} conversations`}, side by side. Only conversations with the AI, without a hint.`
+        : `${g.m === 1 ? "첫 연습과 가장 최근 연습을" : `처음 ${g.m}번과 최근 ${g.m}번을`} 견줬어요. 귀띔 없이 AI와 나눈 대화만 모았어요.`)
+      : (EN() ? "The four from your first conversation with the AI." : "AI와 나눈 첫 대화의 네 가지예요.");
+    const rows = CHK.map(k => {
+      const say = two ? lfSay(g, k) : null;
+      return `<li><span class="nw-lfpair" aria-hidden="true">${two ? `${lfMini(k, g.a[k], false)}<span class="nw-lfto">→</span>` : ""}${lfMini(k, g.b[k], two && g.up.includes(k))}</span><b>${esc(NEXT[k][0])}</b>${say ? `<span class="nw-lfv${say[1] ? " nw-up" : ""}">${esc(say[0])}</span>` : pill(LVW[Math.round(g.b[k])])}</li>`;
+    }).join("");
+    const key = `<p class="nw-lfkey" aria-hidden="true"><span>${lfKey(2)}<span>잘함</span></span><span>${lfKey(1)}<span>조금</span></span><span>${lfKey(0)}<span>아직</span></span>${two ? `<span>${lfKey(-1)}<span>${esc(EN() ? "Grew since the start" : "처음보다 자란 잎")}</span></span>` : ""}</p>`;
+    return `<div class="nw-leafcmp" id="nwLeafCmp" role="region" aria-label="${EN() ? "Compare with the start" : "처음과 견주기"}"${open ? "" : " hidden"}><p class="nw-small nw-muted">${esc(cap)}</p><ul class="nw-lfrows">${rows}</ul>${key}</div>`;
+  }
+  /* 누를 때: 처음 모양으로 잠깐(0.3초) 돌아갔다가 지금 모양으로 자라요. 움직임 줄이기 설정이면 바로 지금 모양 */
+  let LEAFT = 0;
+  function leafPlay(el, on) {
+    clearTimeout(LEAFT); el.classList.remove("nw-leaf-a");
+    if (!on || reduced() || el.getAttribute("data-grow") !== "1") return;
+    void el.getBoundingClientRect();
+    el.classList.add("nw-leaf-a");
+    LEAFT = setTimeout(() => el.classList.remove("nw-leaf-a"), 480);
+  }
+  function lookHtml(items, open) {
     if (!items.length) return "";
     const g = growthOf(items), wins = winsOf(items), firsts = firstsOf(items);
     const nq = new Set(items.map(x => x.scene)).size, start = Math.min(...items.map(x => x.at));
@@ -1468,7 +1571,8 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     if (f) {
       const r = f.review, k = r.next && NEXT[r.next] ? r.next : "", all = statOf(f) && CHK.every(c => statOf(f)[c] === "잘함");
       const call = EN() ? trq(f.call || "") : (f.call || "");
-      if (k) next = `<details class="nw-more nw-look-next"><summary><span>다음에 해 볼 한 가지</span> · <b>${esc(NEXT[k][0])}</b></summary><div class="nw-look-in">
+      /* 2026-12-14: 좁은 휴대폰(360px)에서 '다음에 해 볼 한 / 가지 · 정직하 / 게'처럼 끊겨서, 제목을 한 덩어리 글로 묶어 낱말 사이에서만 줄을 바꿔요 */
+      if (k) next = `<details class="nw-more nw-look-next"><summary><span class="nw-sumt"><span>다음에 해 볼 한 가지</span> · <b>${esc(NEXT[k][0])}</b></span></summary><div class="nw-look-in">
         <p class="nw-small nw-muted">${esc(EN() ? `From your conversation with ${call} · ${dayOf(f.at)}` : `${wa(call)} 나눈 대화에서 · ${dayOf(f.at)}`)}</p>
         <p>${esc(NEXT[k][1])}</p>${exHtml(r)}
         ${scenOf(f.scene) ? `<div class="nw-try-acts"><button class="btn" type="button" data-lg="redo" data-s="${esc(f.scene)}">이 질문 다시 연습하기</button></div>` : ""}</div></details>`;
@@ -1476,7 +1580,11 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     }
     /* 닫는 따옴표와 조사(‘문 열어 두기’가)가 줄에서 떨어지지 않게 사이에 줄 바꿈 막는 글자(U+2060)를 넣어요 */
     const nb = t => String(t).replace(/’(?=[가-힣])/g, "’\u2060");
-    return `<div class="nw-look"><p class="nw-look-k">${esc(kick)}</p><p class="nw-look-h">${esc(nb(head))}</p>${li.length ? `<ul class="nw-look-l">${li.map(v => `<li>${esc(nb(v))}</li>`).join("")}</ul>` : ""}${next}</div>`;
+    /* 2026-12-14 05:03 지훈 님 요청: 제목 오른쪽 빈자리에 네 잎. 귀띔 없는 AI 대화가 하나라도 있을 때만 */
+    const lf = g.n ? `<button class="nw-leaf" type="button" data-lg="leaf" data-grow="${lfGrow(g) ? 1 : 0}" aria-expanded="${open ? "true" : "false"}" aria-controls="nwLeafCmp">${leafSvg(g)}<span class="nw-leaf-cap">${esc(g.n >= 2 ? (EN() ? "Compare" : "처음과 견주기") : (EN() ? "The four" : "네 가지 보기"))}</span></button>` : "";
+    /* 2026-12-14: 잎 옆으로 글이 흐르면 ‘문 / 열어 두기’처럼 이름 가운데서 줄이 바뀌어서, 한국어는 ‘이름’과 조사를 한 덩어리로 묶어요 */
+    const tie = h => EN() ? h : h.replace(/‘([^‘’<]{1,24})’(\u2060?[가-힣]{0,3})/g, '<span class="nw-nq">‘$1’$2</span>');
+    return `<div class="nw-look"><div class="nw-look-top">${lf}<p class="nw-look-k">${esc(kick)}</p><p class="nw-look-h">${tie(esc(nb(head)))}</p>${li.length ? `<ul class="nw-look-l">${li.map(v => `<li>${tie(esc(nb(v)))}</li>`).join("")}</ul>` : ""}</div>${g.n ? leafCmpHtml(g, open) : ""}${next}</div>`;
   }
   /* 목록의 질문마다 한 줄: 자란 것이 있으면 그것, 없으면 코치가 짚어 준 다음 한 가지 */
   function hiOf(g) {
@@ -1580,7 +1688,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     o = o || {};
     const d = dialogEl(), body = d.querySelector(".nw-try-body");
     if (!LOGV) LOGV = { back: TRY ? TRY.back : null, from: TRY ? "result" : "home", ask: "", msg: "" };
-    clearTimers();
+    clearTimers(); clearTimeout(LEAFT); /* 2026-12-14: 네 잎 움직임 타이머도 */
     if (TRY) TRY.step = "log";
     logTop();
     if (id && view === "q") LOGV.q = id;
@@ -1608,7 +1716,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       <div class="nw-loghead"><p class="nw-try-h nw-try-q" tabindex="-1"${msg || ask ? "" : " data-focus"}>지난 연습</p>
         <p class="nw-small nw-muted">이 기기의 브라우저에만 남아 있어요.</p></div>
       ${msgHtml(msg, !ask)}
-      ${lookHtml(items) /* 2026-12-13: 점 지도 대신 되돌아보기 한 장 */}
+      ${lookHtml(items, !!V.leaf) /* 2026-12-13: 점 지도 대신 되돌아보기 한 장 · 2026-12-14: 네 잎을 펼쳐 둔 채인지 */}
       ${items.length ? `<p class="nw-label">질문별로</p><ul class="nw-logl">${rows}</ul>` : `<div class="nw-box"><p><b>아직 남겨 둔 연습이 없어요.</b></p><p class="nw-small nw-muted">${on ? "연습을 마치면 저절로 여기에 남아요." : "'오늘의 질문'을 마치고 결과 화면에서 '이 기기에 남겨 두기'를 누르면 여기에 남아요."}</p></div>`}
       <div class="nw-logfoot">
         <p class="nw-small nw-muted">${on ? "연습을 마치면 저절로 이 기기에 남아요." : "지금은 연습을 남기지 않아요."}</p>
@@ -1789,6 +1897,11 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     else if (a === "delyes") { V.ask = ""; V.tools = false; V.sess = true; V.msg = logDel(V.id) ? "지웠어요." : "지우지 못했어요."; paintLogLinks(); logShow("q"); }
     else if (a === "clearyes") { V.ask = ""; V.msg = logClear() ? "모두 지웠어요." : "지우지 못했어요."; paintLogLinks(); logShow("list"); }
     else if (a === "on" || a === "off") { setLogOn(a === "on"); V.tools = true; logShow("list", null, { stay: true, focus: `[data-lg="${a === "on" ? "off" : "on"}"]` }); }
+    else if (a === "leaf") { /* 2026-12-14 05:03 지훈 님 요청: 네 잎을 누르면 처음 → 지금으로 자라는 모습과 달라진 점(다시 누르면 접혀요) */
+      V.leaf = !V.leaf; el.setAttribute("aria-expanded", V.leaf ? "true" : "false");
+      const p = dialogEl().querySelector("#nwLeafCmp"); if (p) p.hidden = !V.leaf;
+      leafPlay(el, V.leaf);
+    }
     else if (a === "copy" || a === "file") {
       const items = logLoad(), x = items.find(y => y.id === V.id); if (!x) return;
       const text = `${fileHead()}\n\n${recText(x, items)}`;
