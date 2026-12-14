@@ -193,6 +193,7 @@
     "브리태니커 · 로마 법무관 (외국인 소송)": "Britannica · Praetor (suits involving foreigners)",
     "예스24 · 로랑 베그 『도덕적 인간은 왜 나쁜 사회를 만드는가』 (부키, 2013)": "Yes24 · Laurent Bègue, Psychologie du bien et du mal (Korean edition: Booki, 2013)",
     "비아토르": "Viator", /* 2026-12-09 지훈님 요청(14:15): 표지 제공 비아토르 */
+    "두란노": "Duranno", /* 2026-12-14 지훈님 요청(12:34): 표지 제공 두란노 */
     "'가나안 성도'를 설문과 심층 면담으로 살펴본 연구서예요. 청년부터 장년까지, 사람들이 왜 떠나는지 이해하고 싶은 선생님과 교역자께 좋아요.": "A study of 'Canaan Christians' (believers who no longer attend church) based on surveys and in-depth interviews. Good for teachers and ministers who want to understand why people, from young adults to middle-aged adults, leave.", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 자료 소개(HOOK) 한국어가 바뀌어 사전도 함께 */
     "'과학을 알면 신을 믿을 수 없다'는 말, 정말일까요?": "'If you know science, you can't believe in God.' Is that really true?",
     "'그냥 믿어' 대신, 한 번쯤 멈춰서 다시 물어봐도 괜찮을까요?": "Instead of 'just believe,' is it okay to stop for once and ask again?",
