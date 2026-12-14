@@ -2155,6 +2155,7 @@ Object.assign(QP_EN.ui, {
  "프로그램 코드는 MIT 라이선스로, 장면·안내문·자료 설명 같은 내용은 CC BY-SA 4.0으로 공개합니다. 출처를 밝히고 고친 판도 같은 조건으로 공개하면, 교회와 교단이 자유롭게 쓰고 고쳐서 자기 판을 운영할 수 있습니다.": "The program code is released under the MIT License, and content such as scenes, guides, and resource descriptions under CC BY-SA 4.0. If you credit the source and release modified versions under the same terms, churches and denominations can freely use, adapt, and run their own versions.",
  "연결된 책·기사·기관 자료의 저작권은 각 저작권자에게 있습니다.": "Copyright in linked books, articles, and organizations' materials belongs to their respective owners.",
  "성경 구절은 특정 번역본을 그대로 옮기지 않고 풀어 썼습니다.": "Bible verses are paraphrased rather than copied from a particular translation.",
+ "자료 길잡이의 책 표지는 출판사가 이 사이트의 책 소개에만 쓰도록 허락한 것이라 복사하거나 다시 배포할 수 없습니다. 자기 판을 만들 때는 빼 주세요.": "Book covers in the Resource Guide are used with their publishers' permission for this site's book introductions only, so they may not be copied or redistributed. Please leave them out when you make your own version.", /* 2026-12-14 지훈님 요청(12:49): 이용 안내 '저작권과 함께 쓰기'의 책 표지 줄 영어 */
  "운영과 의견": "Running the site and feedback",
  "의견은 '의견 정리하기'에서 정리해 보내 주세요.": "Please send your feedback through 'Organize your feedback.'"
 });
