@@ -27,7 +27,8 @@
   };
   /* 사진 속 질문은 본 화면 연습 장면(qp-content.js)의 첫 질문을 줄인 것입니다.
      누르면 '3초 연습'이 열리고, 보기·아이 반응·설명은 그 장면의 첫 장면을 그대로 씁니다.
-     who: 말을 거는 아이. anon: 사진 속 아이와 장면의 이름(성별)이 달라서 이름 대신 '아이'로 부릅니다. */
+     who: 말을 거는 아이. anon: 사진 속 아이와 장면의 이름(성별)이 달라서 이름 대신 '아이'로 부릅니다.
+     as: 사진 속 아이에 맞춰 장면의 이름을 바꿔 불러요(ko 한국어 이름 · en 영어판 이름 · she 영어판 글의 he/his/him을 she/her로). 2026-12-14 */
   const EVERY = [
     { src: "nextweek-steps", scene: "pet", where: "예배 끝난 교회 계단에서", who: "서아 · 초등학교 3학년",
       q: "우리 콩이가 죽었어요. 콩이도 천국에 갔어요?",
@@ -35,7 +36,7 @@
     { src: "nextweek-store", scene: "hypo", where: "학원 가는 길, 편의점 앞에서", who: "현우 · 고등학교 1학년",
       q: "교회 다니는 사람들이 더 나쁜 것 같아요. 저 교회 계속 다녀야 돼요?",
       alt: "교회 근처 편의점 앞 초록 탁자에서 학생이 손짓하며 이야기하고, 젊은 선생님이 탁자에 팔을 얹고 귀 기울인다." },
-    { src: "nextweek-cafe", scene: "creation", where: "주일 오후, 교회 카페에서", who: "학생", anon: true,
+    { src: "nextweek-cafe", scene: "creation", where: "주일 오후, 교회 카페에서", who: "채원 · 고등학교 1학년", as: { ko: "채원", en: "Chaewon", she: true }, /* 2026-12-14 10:17 지훈 님 요청('이 친구는 이름이 없네요'): 사진 속 여고생에 맞춰 이름을 붙였어요(전에는 anon으로 '학생') */
       q: "과학 시간에 지구가 46억 살이래요. 그럼 성경이 틀린 거예요?",
       alt: "카페에서 고등학생이 공룡과 행성을 그린 공책을 가리키며 묻고, 할머니 권사님이 웃으며 듣는다." },
     /* 아래 여덟 장(img/today-*.jpg)은 2026-12-04에 더했어요. 사진 속 아이의 성별·나이가 장면과 맞아서 anon 없이 이름을 그대로 써요. */
@@ -166,6 +167,16 @@
 .nw-cue { margin-top: -0.45rem !important; font-size: 0.9rem; color: var(--muted); }
 .nw-tb { align-self: flex-start; max-width: 94%; background: var(--accent-soft); border-radius: 16px 16px 16px 4px; padding: 0.7rem 0.95rem 0.8rem; }
 .nw-tb-who { font-size: 0.78rem; font-weight: 700; color: var(--accent); }
+/* 2026-12-14 목소리: 아이 이름 옆 작은 '듣기' 단추와 'AI 목소리' 표시(사진의 'AI 그림'처럼) */
+.nw-tb-who.nw-tb-vo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; }
+.nw-vo-g { display: inline-flex; align-items: center; gap: 0.45rem; margin: -0.35rem 0 0 auto; } /* 이름 길이와 상관없이 말풍선 오른쪽 위에 */
+.nw-vo { display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem; min-width: 5.2rem; min-height: 2.25rem; padding: 0 0.65rem 0 0.5rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--accent); font: inherit; font-size: 0.82rem; font-weight: 700; vertical-align: middle; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.nw-vo:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.nw-vo svg { width: 1rem; height: 1rem; flex: none; fill: currentColor; }
+.nw-vo .nw-vo-stop, .nw-vo[aria-pressed="true"] .nw-vo-play { display: none; }
+.nw-vo[aria-pressed="true"] .nw-vo-stop { display: block; }
+.nw-vo[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.nw-vo-ai { font-size: 0.72rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .nw-tb-line { font-family: var(--font-head); font-size: 1.15rem; font-weight: 600; line-height: 1.6; color: var(--ink); }
 .nw-tb-sm .nw-tb-line { font-size: 1rem; }
 .nw-tb-in { animation: nwIn 0.35s ease-out both; }
@@ -646,6 +657,17 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   const anonName = (text, name) => EN()
     ? String(text || "").replace(new RegExp(`\\b${reEsc(name)}\\b`, "g"), (m, i, all) => /(^|[.!?…]["”’]?\s+)$/.test(all.slice(0, i)) ? "The student" : "the student")
     : String(text || "").split(name + "이").join("아이").split(name).join("아이");
+  /* 2026-12-14 지훈 님 요청: 사진 속 아이에 맞춰 장면의 이름을 바꿔 불러요(as).
+     한국어는 이름만 바꿔요 — 새 이름도 받침이 있어서 '민준이가 → 채원이가'처럼 토씨가 그대로 맞아요.
+     영어판은 이름을 바꾸고, 원래 남학생이던 글의 he/his/him을 she/her로 바꿔요(이 장면 글에서는 모두 아이를 가리켜요) */
+  const SHE = { he: "she", He: "She", him: "her", Him: "Her", his: "her", His: "Her", himself: "herself", Himself: "Herself" };
+  const asName = (text, name, as) => {
+    const t = String(text || "");
+    if (!EN()) return t.split(name).join(as.ko);
+    const r = t.replace(new RegExp(`\\b${reEsc(name)}\\b`, "g"), as.en);
+    return as.she ? r.replace(/\b(he|He|him|Him|his|His|himself|Himself)\b/g, w => SHE[w]) : r;
+  };
+  const gradeOf = who => trq(String(who || "").split(" · ")[1] || "");
   function resOf(s) {
     try { const list = (s.res || []).map(id => typeof RES !== "undefined" ? RES[id] : null).filter(Boolean); return list.find(r => !/영어/.test(r.kind || "")) || list[0] || null; } catch (e) { return null; }
   }
@@ -723,12 +745,105 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   }
   let TRY = null;
   function clearTimers() { if (TRY) { TRY.timers.forEach(clearTimeout); TRY.timers = []; } }
+  /* ---------- 목소리 (2026-12-14 10:17 지훈 님 요청) ----------
+     "학생의 목소리가 실제처럼 들렸으면 … 매번 할 때마다 그러면 성가시니까, 처음 온 사람이 첫 기능으로 써 볼 때."
+     · 처음 온 분의 첫 '오늘의 질문'에서만 저절로 들려줘요: 아이의 첫 질문(자막을 소리에 맞춰 올려요)
+       → 3초를 셀 때 '지금, 소리 내어 대답해 보세요.' → 3초 뒤 '3초가 지났어요. 좋은 마음이면…'과 '방금 나온 말을…'
+     · 그다음부터는 소리 없이, 아이 이름 옆 작은 '듣기' 단추로만 첫 질문을 다시 들려줘요(지훈 님 정함)
+     · 소리 파일은 타입캐스트로 만든 AI 목소리예요(audio/ 폴더, 'AI 목소리'라고 표시). 파일이 준비된 장면과 안내만 VOICE에 적어요 —
+       적지 않은 장면은 지금처럼 소리 없이 돌아가요
+     · 영어판은 아직 목소리가 없어요. AI 아이가 이어서 하는 대답은 매번 달라서 글로 둬요 */
+  const VOICE = { scenes: [], narr: [], v: "20261214.1" };
+  const VOICE_KEY = "qp-voice-heard";
+  const voSrc = k => `audio/${k}.mp3?v=${VOICE.v}`;
+  const voHas = T => !!T && !EN() && VOICE.scenes.indexOf(T.s.id) >= 0;
+  const voFirst = () => { try { return localStorage.getItem(VOICE_KEY) !== "1"; } catch (e) { return false; } };
+  const voMark = () => { try { localStorage.setItem(VOICE_KEY, "1"); } catch (e) {} };
+  /* 소리는 하나만 써요. 아이폰 사파리는 누른 순간에 낸 소리만 나중에 다시 낼 수 있어서, 같은 소리에 파일만 바꿔 끼워요 */
+  let VO = null, VOK = "";
+  function voEl() { if (!VO) { VO = new Audio(); VO.preload = "auto"; } return VO; }
+  function voStop() { if (VO) { VO.onended = null; try { VO.pause(); } catch (e) {} } VOK = ""; voPaint(); }
+  function voPlay(k, end) {
+    const a = voEl();
+    a.onended = () => { VOK = ""; voPaint(); if (end) end(); };
+    if (a.getAttribute("src") !== voSrc(k)) a.src = voSrc(k);
+    try { a.currentTime = 0; } catch (e) {}
+    VOK = k; voPaint();
+    let p; try { p = a.play(); } catch (e) { p = Promise.reject(e); }
+    return Promise.resolve(p).catch(err => { if (VOK === k) { VOK = ""; voPaint(); } throw err; });
+  }
+  /* 안내 목소리: 처음 연습 중이고 멈추지 않았을 때만 차례로. last면 다 들려준 뒤 '처음 연습'을 끝내요 */
+  function voNarr(keys, last) {
+    const T = TRY; if (!T || !T.voice) return;
+    const list = keys.filter(k => VOICE.narr.indexOf(k) >= 0);
+    const go = i => {
+      if (!TRY || TRY !== T || !T.voice) return;
+      if (i >= list.length) { if (last) T.voice = false; return; }
+      voPlay("n-" + list[i], () => go(i + 1)).catch(() => { T.voice = false; });
+    };
+    go(0);
+  }
+  /* 3초 뒤 화면: 안내 두 마디. 먼저 적기 시작하면 안내는 멈춰요 */
+  function voSay(T) {
+    if (!T || !T.voice) return;
+    const ta = dialogEl().querySelector("#nwSaid");
+    if (ta) ta.addEventListener("input", () => { if (T.voice) { T.voice = false; if (VOK.indexOf("n-") === 0) voStop(); } }, { once: true });
+    voNarr(["say", "write"], true);
+  }
+  /* '듣기' 단추: 아이의 첫 질문이 나오는 중이면 '멈추기' */
+  const VO_ICON = '<svg class="nw-vo-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="nw-vo-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></svg>';
+  const voBtn = T => {
+    if (!voHas(T)) return "";
+    const on = VOK === "q-" + T.s.id; /* 그리는 순간에 이미 나오는 중이면(처음 연습) '멈추기'로 */
+    return `<span class="nw-vo-g"><button class="nw-vo" type="button" data-t="voice" aria-pressed="${on}" aria-label="${on ? "멈추기" : `${esc(T.call)}의 목소리로 듣기`}">${VO_ICON}<span class="nw-vo-l">${on ? "멈추기" : "듣기"}</span></button><span class="nw-vo-ai">AI 목소리</span></span>`;
+  };
+  function voPaint() {
+    const d = document.getElementById("nwTry"); if (!d) return;
+    const T = TRY, on = !!T && VOK === "q-" + T.s.id;
+    d.querySelectorAll(".nw-vo").forEach(b => {
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.setAttribute("aria-label", on ? "멈추기" : `${T ? T.call : ""}의 목소리로 듣기`);
+      const l = b.querySelector(".nw-vo-l"); if (l) l.textContent = on ? "멈추기" : "듣기";
+    });
+  }
+  function voToggle(T) {
+    const k = "q-" + T.s.id;
+    if (VOK === k) { T.voice = false; voStop(); return; } /* 멈추기: 처음 연습이면 안내 목소리도 그만 */
+    voStop();
+    voPlay(k).catch(() => {});
+  }
+  /* 목소리에 자막 맞추기: 소리가 흐른 만큼(글자 수 비율로) 다음 문장을 올려요.
+     소리가 2.5초 안에 시작되지 않으면 원래 속도로, 중간에 멈추면 남은 문장을 한꺼번에 보여 주고 3초로 넘어가요 */
+  function speakVoice(el, done) {
+    const T = TRY, a = VO;
+    if (!T || !el || !a) { speak(el, 1, 500, done); return; }
+    const ss = [...el.querySelectorAll(".nw-s")], w = ss.map(x => Math.max(1, sylOf(x.textContent))), tot = w.reduce((p, c) => p + c, 0) || 1;
+    let acc = 0; const at = w.map(v => { const r = acc / tot; acc += v; return r; });
+    const t0 = Date.now(); let fin = false;
+    const finish = () => {
+      if (fin || !TRY || TRY !== T) return; fin = true;
+      ss.forEach(x => x.classList.add("on"));
+      const ln = el.querySelector(".nw-tb-line"); if (ln && ln.querySelector(".nw-sr")) ln.innerHTML = ss.map(x => `<span class="nw-s on">${esc(x.textContent)}</span>`).join("");
+      if (done) T.timers.push(setTimeout(done, 400));
+    };
+    if (reduced()) ss.forEach(x => x.classList.add("on"));
+    const tick = () => {
+      if (fin || !TRY || TRY !== T || T.step !== "ask") return;
+      const now = a.currentTime || 0, d = a.duration;
+      if (a.ended && now > 0) { finish(); return; }
+      if (VOK !== "q-" + T.s.id) { if (now > 0) finish(); else { T.voice = false; speak(el, 1, 0, done); } return; }
+      if (now === 0 && Date.now() - t0 > 2500) { T.voice = false; voStop(); speak(el, 1, 0, done); return; }
+      if (now > 0 && d && isFinite(d)) { const pr = now / d; ss.forEach((x, i) => { if (pr >= at[i] - 0.03) x.classList.add("on"); }); }
+      T.timers.push(setTimeout(tick, 100));
+    };
+    tick();
+  }
   const AI = () => (window.QPAI && typeof window.QPAI.kid === "function") ? window.QPAI : null;
   const ctx = T => ({ persona: T.ap, turns: T.turns, mine: T.mine, blocked: T.blocked });
   /* 말풍선: 아이는 왼쪽, 선생님은 오른쪽. speak이면 낱말을 숨겨 두었다가 말하는 속도로 보여 줘요 */
   function bubble(T, turn, o = {}) {
     const me = turn.who === "me";
-    return `<div class="nw-tb${me ? " nw-me" : ""}${turn.thinking ? " nw-thinking" : ""}${o.cls ? " " + o.cls : ""}"${o.focus ? ' tabindex="-1" data-focus' : ""}><p class="nw-tb-who">${esc(o.label || (me ? "선생님 (나)" : T.who))}</p><p class="nw-tb-line">${o.speak ? linesHtml(turn.text, true) : o.lines ? linesHtml(turn.text, false) : esc(turn.text)}</p></div>`;
+    return `<div class="nw-tb${me ? " nw-me" : ""}${turn.thinking ? " nw-thinking" : ""}${o.cls ? " " + o.cls : ""}"${o.focus ? ' tabindex="-1" data-focus' : ""}><p class="nw-tb-who${o.voice && voHas(T) ? " nw-tb-vo" : ""}">${esc(o.label || (me ? "선생님 (나)" : T.who))}${o.voice ? voBtn(T) : ""}</p><p class="nw-tb-line">${o.speak ? linesHtml(turn.text, true) : o.lines ? linesHtml(turn.text, false) : esc(turn.text)}</p></div>`;
   }
   function dialogEl() {
     let d = document.getElementById("nwTry");
@@ -743,13 +858,14 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     const hasWork = () => !!TRY && TRY.step !== "log" && (!!TRY.text || TRY.mine > 0 || [...d.querySelectorAll("textarea")].some(t => t.value.trim())); /* 2026-12-12: '지난 연습'을 보는 중에는 잃을 글이 없어요 */
     d.addEventListener("cancel", e => { if (hasWork()) e.preventDefault(); });
     /* 2026-12-12 지난 연습: 첫 화면에서 열었으면(연습 없이) 그 단추로 돌아가고, 닫을 때 '지난 연습 N개 보기'를 다시 세요 */
-    d.addEventListener("close", () => { clearTimers(); if (TRY && TRY.ctl) { try { TRY.ctl.abort(); } catch (e) {} } const back = (TRY && TRY.back) || (LOGV && LOGV.back); TRY = null; LOGV = null; paintLogLinks(); if (back && back.isConnected) { try { back.focus(); } catch (e) {} } });
+    d.addEventListener("close", () => { clearTimers(); voStop(); /* 2026-12-14 목소리도 멈춰요 */ if (TRY && TRY.ctl) { try { TRY.ctl.abort(); } catch (e) {} } const back = (TRY && TRY.back) || (LOGV && LOGV.back); TRY = null; LOGV = null; paintLogLinks(); if (back && back.isConnected) { try { back.focus(); } catch (e) {} } });
     const body = d.querySelector(".nw-try-body");
     body.addEventListener("click", e => {
       /* 지난 연습(2026-12-12): 첫 화면에서 열면 연습(TRY) 없이도 움직여요 */
       const lg = e.target.closest("[data-lg]"); if (lg) { logAct(lg.getAttribute("data-lg"), lg); return; }
       const b = e.target.closest("[data-t]"); if (!b || !TRY) return;
       const t = b.getAttribute("data-t"), T = TRY;
+      if (t === "voice") { voToggle(T); return; } /* 2026-12-14 '듣기' 단추 */
       if (t === "say") {
         const v = ((d.querySelector("#nwSaid") || {}).value || "").trim(); if (!v) return;
         T.text = v;
@@ -810,15 +926,16 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   function openTry(s, back, hop) {
     if (!s) return;
     LOGV = null; /* 2026-12-12: 지난 연습에서 '이 질문 다시 연습하기'로 왔으면 목록 상태는 비워요 */
-    const ph = EVERY.find(e => e.scene === s.id) || null, anon = !!(ph && ph.anon);
-    const fix = x => anon ? anonName(x, s.name) : String(x || "");
-    clearTimers();
+    const ph = EVERY.find(e => e.scene === s.id) || null, anon = !!(ph && ph.anon), as = (ph && ph.as) || null;
+    const fix = x => as ? asName(x, s.name, as) : anon ? anonName(x, s.name) : String(x || ""); /* 2026-12-14: as = 이름을 바꿔 부르기 */
+    clearTimers(); voStop(); /* 2026-12-14: 앞 연습의 목소리가 남아 있으면 멈춰요 */
     if (TRY && TRY.ctl) { try { TRY.ctl.abort(); } catch (e) {} }
     const opts = s.rounds[0].opts.map(o => ({ type: o.type, say: fix(o.say), kid: fix(o.kid), coach: fix(o.coach) }));
     const line = fix(s.opening);
     const st = stateOf(s, hop || 0);
     /* AI가 맡을 아이(장면을 고치지 않게 복사): 사진 속 아이와 이름이 맞지 않는 장면은 이름을 빼고, 오늘의 마음을 더해 넘겨요 */
-    const ap = Object.assign({}, s, anon ? { name: "학생", opening: line, bg: fix(s.bg), heart: fix(s.heart), rules: fix(s.rules), focus: fix(s.focus) } : {});
+    const ap = Object.assign({}, s, as ? { name: EN() ? as.en : as.ko, grade: gradeOf(ph.who), opening: line, bg: fix(s.bg), heart: fix(s.heart), rules: fix(s.rules), focus: fix(s.focus) } /* 2026-12-14: AI 아이도 사진 속 아이의 이름과 학년으로 */
+      : anon ? { name: "학생", opening: line, bg: fix(s.bg), heart: fix(s.heart), rules: fix(s.rules), focus: fix(s.focus) } : {});
     if (st && EN()) {
       ap.rules = `${ap.rules || ""} Today your state of mind is '${st.name}'. ${st.signs} Let it show in how you talk and answer, but never name the state. If the teacher notices this feeling and responds to it well, open up little by little.`.trim();
       ap.focus = `${ap.focus || ""} Today this student's state of mind was '${st.name}' (what helps at such times: ${st.need}). Also look at whether the teacher noticed that feeling and responded to it well.`.trim();
@@ -827,7 +944,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       ap.focus = `${ap.focus || ""} 오늘 이 아이의 마음 상태는 '${st.name}'이었다(이럴 때 필요한 것: ${st.need}). 선생님이 그 마음을 알아차리고 맞게 대했는지도 함께 본다.`.trim();
     }
     const T = TRY = { s, ph, back, fix, hop: hop || 0, state: st, timers: [], opts, open: opts.find(o => o.type === "open") || opts[0],
-      who: ph && ph.who ? ph.who : `${s.name} · ${s.grade}`, call: anon ? (EN() ? "this student" : "이 아이") : s.name, line, need: fix(s.need || ""), ap,
+      who: ph && ph.who ? ph.who : `${s.name} · ${s.grade}`, call: as ? (EN() ? as.en : as.ko) : anon ? (EN() ? "this student" : "이 아이") : s.name, line, need: fix(s.need || ""), ap,
       ai: null, heard: false };
     resetTalk(T);
     const Q = AI();
@@ -838,6 +955,10 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     d.setAttribute("data-photo", ph ? "1" : "0");
     top.querySelector(".nw-try-kicker").textContent = `오늘의 질문 · ${todayLabel()}`;
     d.setAttribute("aria-label", `오늘의 질문 · ${T.who}`);
+    /* 2026-12-14 목소리: 처음 온 분의 첫 연습이면 누른 이 순간에 아이의 첫 질문을 틀어요(휴대폰은 누른 순간에만 소리를 낼 수 있어요).
+       '다시 3초'(귀띔)로 연 연습은 빼요. 소리가 시작되면 '들었음'을 이 기기에 적어 두고, 다음부터는 '듣기' 단추로만 */
+    T.voice = voHas(T) && !T.hint && voFirst();
+    if (T.voice) voPlay("q-" + s.id).then(voMark).catch(() => { T.voice = false; });
     step("ask");
     if (!d.open) d.showModal();
   }
@@ -851,7 +972,10 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   function step(name) {
     const d = dialogEl(), body = d.querySelector(".nw-try-body"), T = TRY, s = T.s;
     clearTimers();
-    const kidSays = (text, cls, spk) => bubble(T, { who: "kid", text }, { cls, speak: spk, focus: spk, lines: true });
+    /* 2026-12-14 목소리: 처음 연습의 안내는 '3초 뒤' 화면까지만. 대화·결과로 넘어가면 소리를 멈춰요 */
+    if (T.voice && name !== "say" && !(name === "ask" && VOK === "q-" + s.id)) T.voice = false;
+    if (name !== "ask" && name !== "say") voStop();
+    const kidSays = (text, cls, spk) => bubble(T, { who: "kid", text }, { cls, speak: spk, focus: spk, lines: true, voice: text === T.line }); /* 2026-12-14: 첫 질문 말풍선에만 '듣기' */
     /* 마음이 드러나는 몸짓 한 줄은 아이가 말하는 동안(ask)만 보여요. 대답하는 화면은 버튼이 한눈에 들어오게 짧게 */
     const where = (T.ph ? `<p class="nw-try-where">${esc(T.ph.where)}</p>` : "") + (name === "ask" && T.state && T.state.cue ? `<p class="nw-cue">${esc(eun(T.call))} ${esc(T.state.cue)}</p>` : "");
     let h = "";
@@ -899,7 +1023,11 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     body.innerHTML = h;
     body.scrollTop = 0;
     const f = body.querySelector("[data-focus]") || body.querySelector(".nw-try-h"); if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} }
-    if (name === "ask" && !(T.hint && !T.ready)) speak(body.querySelector(".nw-tb"), T.heard ? 0.5 : 1, 500, count);
+    if (name === "ask" && !(T.hint && !T.ready)) {
+      if (T.voice && VOK === "q-" + s.id) speakVoice(body.querySelector(".nw-tb"), count); /* 2026-12-14: 처음 연습이면 목소리에 맞춰 */
+      else speak(body.querySelector(".nw-tb"), T.heard ? 0.5 : 1, 500, count);
+    }
+    if (name === "say") voSay(T); /* 2026-12-14: 처음 연습이면 안내 목소리 */
     if (name === "talk") talkFoot();
     if (name === "result") { logAuto(T); showPage(0); } /* 2026-12-12: 켜 두었으면 결과가 나올 때 이 기기에 남겨요(지난 연습) */
   }
@@ -909,6 +1037,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     const st = dialogEl().querySelector(".nw-stage"); if (!st) return;
     T.heard = true;
     st.innerHTML = `<div class="nw-count" role="timer" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20"></circle></svg><b>3</b></div><p class="nw-try-h nw-center">지금, 소리 내어 대답해 보세요.</p>`;
+    voNarr(["now"], false); /* 2026-12-14: 처음 연습이면 '지금, 소리 내어 대답해 보세요.' */
     /* 작은 휴대폰에서 귀띔 때문에 3초가 화면 아래로 밀렸으면 보이게 올려요 */
     try { st.scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" }); } catch (e) {}
     const n = st.querySelector(".nw-count b");
@@ -1364,10 +1493,16 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   function canStore() { try { const k = "qp-practice-test"; localStorage.setItem(k, "1"); localStorage.removeItem(k); return true; } catch (e) { return false; } }
   function logOn() { try { return localStorage.getItem(LOG_ON_KEY) === "1"; } catch (e) { return false; } }
   function setLogOn(on) { try { if (on) localStorage.setItem(LOG_ON_KEY, "1"); else localStorage.removeItem(LOG_ON_KEY); } catch (e) {} }
+  /* 2026-12-14 지훈 님 요청으로 이름을 붙인 장면(as)의 옛 기록: '학생 · 이 아이'로 남은 것을 지금 이름으로 보여 줘요(나눈 말은 그대로) */
+  function asOld(x) {
+    const ph = EVERY.find(e => e.scene === x.scene);
+    if (!ph || !ph.as || !/^(학생|Student)$/.test(String(x.who || ""))) return x;
+    return Object.assign({}, x, { who: ph.who, call: x.lang === "en" ? ph.as.en : ph.as.ko });
+  }
   function logLoad() {
     try {
       const v = JSON.parse(localStorage.getItem(LOG_KEY) || "null");
-      return (v && Array.isArray(v.items) ? v.items : []).filter(x => x && typeof x.id === "string" && Array.isArray(x.turns));
+      return (v && Array.isArray(v.items) ? v.items : []).filter(x => x && typeof x.id === "string" && Array.isArray(x.turns)).map(asOld); /* 2026-12-14 */
     } catch (e) { return []; }
   }
   /* 새것이 앞. 넣을 자리가 모자라면 가장 오래된 것부터 하나씩 빼며 다시 써 봐요. 끝내 못 쓰면 false */
