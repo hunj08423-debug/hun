@@ -359,44 +359,76 @@ h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 700; letter-spac
 .stack .cnt { position: absolute; right: 6px; bottom: 6px; z-index: 2; padding: 2px 7px; background: rgba(27, 26, 23, .84); color: #fff; font-size: 12px; }
 /* 2026-12-14 지훈님 요청(14:07 '이런 걸 원한거예요' · 14:24 '대림절을 원하면 추천 영상을 즉각 띄우고, 고민을 입력하면 맞는 영상을 추천 — 챗GPT처럼, 엄선한 자료 안에서'): '자료 길잡이 도우미' 시험판 (주소 끝에 ?ask=1일 때만 보여요) */
 .askbox [hidden] { display: none !important; } /* 2026-12-14 지훈님 요청(14:24): 첫 질문 뒤 예시 단추가 숨지 않던 것 고침 */
-.askbox { margin: 6px 0 28px; padding: 20px 16px 16px; background: var(--teal-tint); border: 1px solid var(--line); }
-@media (min-width: 720px) { .askbox { padding: 26px 28px 22px; } }
-.ask-k { margin: 0; color: var(--teal-ink); font-size: 12.5px; font-weight: 600; }
-.ask-h { margin: 4px 0 12px; font-family: var(--serif); font-size: clamp(20px, 5vw, 25px); font-weight: 700; line-height: 1.3; }
-.ask-chips, .ask-ex, .ask-more { display: flex; flex-wrap: wrap; gap: 8px; }
-.ask-chips button, .ask-ex button, .ask-more button { min-height: 40px; padding: 7px 12px; border: 1px solid var(--line2); background: var(--sheet); color: var(--ink2); font: inherit; font-size: 14px; line-height: 1.4; text-align: left; cursor: pointer; }
+/* 2026-12-14 지훈님 요청(15:14 '쭉쭉 늘어지는 부분이 마음에 걸림 · 자료 화면에 끼어드는 것도 · 카톡창처럼 따로 옆 화면에 창을 띄우고 그 창에서 움직이게'):
+   도우미를 '모든 자료' 사이에서 빼서, 오른쪽 아래 '자료 도우미' 단추로 여닫는 대화창으로 옮겼어요. 대화는 창 안에서만 스크롤돼요.
+   PC: 카톡 창처럼 떠 있는 창 — 제목줄을 끌어 옮기고, 오른쪽 아래 모서리로 크기를 바꾸고, 접기(–)·크게(□)·닫기(✕) (지훈님 15:21 '플로팅 기능' · 15:23 '창을 움직이거나 키우고 늘리는 것도') · 휴대폰은 화면 가득 */
+.ask-fab[hidden], .askbox[hidden] { display: none !important; }
+.ask-fab { position: fixed; right: calc(14px + env(safe-area-inset-right, 0px)); bottom: calc(74px + env(safe-area-inset-bottom, 0px)); z-index: 46; display: inline-flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 16px 0 14px; border: 0; border-radius: 999px; background: var(--teal); color: #fff; font: 600 15px/1 var(--sans); box-shadow: 0 8px 22px rgba(27, 26, 23, .26); cursor: pointer; }
+.ask-fab:hover, .ask-fab:focus-visible { background: var(--teal-ink); }
+.ask-fab svg { width: 22px; height: 22px; flex: none; }
+.ask-fab em { padding: 4px 8px; border-radius: 999px; background: var(--ochre); color: var(--ink); font-size: 12px; font-style: normal; font-weight: 600; line-height: 1; }
+.ask-gap { height: 64px; }
+.askbox { position: fixed; right: 24px; bottom: 24px; z-index: 60; display: flex; flex-direction: column; width: min(400px, calc(100vw - 32px)); height: min(640px, calc(100dvh - 48px)); background: var(--teal-tint); border: 1px solid var(--line2); border-radius: 14px; box-shadow: 0 18px 48px rgba(27, 26, 23, .3); overflow: hidden; animation: askIn .18s ease-out; }
+@keyframes askIn { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { .askbox { animation: none; } }
+.askbox.max { left: 16px !important; top: 16px !important; width: calc(100vw - 32px) !important; height: calc(100dvh - 32px) !important; }
+.askbox.max .ask-log { padding-inline: max(12px, calc((100% - 860px) / 2)); }
+.askbox.max .ask-its { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.askbox.max .ask-f, .askbox.max .ask-note { padding-inline: max(12px, calc((100% - 860px) / 2)); }
+.askbox.max .ask-grip { display: none !important; }
+.askbox.min { height: auto !important; }
+.askbox.min > :not(.ask-top) { display: none !important; }
+.ask-grip { position: absolute; right: 0; bottom: 0; z-index: 2; width: 20px; height: 20px; cursor: nwse-resize; touch-action: none; background: linear-gradient(135deg, transparent 0 50%, var(--line2) 50% 57%, transparent 57% 68%, var(--line2) 68% 75%, transparent 75% 86%, var(--line2) 86% 93%, transparent 93%); }
+html.ask-drag, html.ask-drag * { cursor: grabbing !important; user-select: none !important; -webkit-user-select: none !important; }
+html.ask-size, html.ask-size * { cursor: nwse-resize !important; user-select: none !important; -webkit-user-select: none !important; }
+.ask-top { display: flex; align-items: center; gap: 4px; padding: 9px 6px 9px 16px; background: var(--teal); color: #fff; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.ask-top > div { flex: 1; min-width: 0; }
+.ask-k, .ask-h { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ask-k { margin: 0; color: rgba(255, 255, 255, .8); font-size: 12px; font-weight: 500; line-height: 1.4; }
+.ask-h { margin: 0; font-family: var(--serif); font-size: 17px; font-weight: 700; line-height: 1.35; }
+.ask-top button { flex: none; min-height: 36px; padding: 0 11px; border: 1px solid rgba(255, 255, 255, .45); border-radius: 999px; background: transparent; color: #fff; font: 600 13px/1 var(--sans); cursor: pointer; }
+.ask-top .ask-ic { display: inline-flex; align-items: center; justify-content: center; width: 34px; padding: 0; border: 0; border-radius: 8px; }
+.ask-top .ask-ic svg { width: 16px; height: 16px; }
+.ask-top button:hover, .ask-top button:focus-visible { background: rgba(255, 255, 255, .16); }
+.askbox.min .ask-top { border-radius: 14px; }
+@media (max-width: 719px) { .askbox, .askbox.max { top: var(--ask-top, 0px) !important; right: 0 !important; bottom: auto !important; left: 0 !important; width: auto !important; height: var(--ask-vh, 100dvh) !important; border: 0; border-radius: 0; box-shadow: none; } .ask-top { cursor: auto; } .ask-top .ask-mn, .ask-top .ask-mx, .ask-grip { display: none !important; } html.ask-open, html.ask-open body { overflow: hidden; } }
+.ask-chips, .ask-more { display: flex; flex-wrap: wrap; gap: 8px; }
+.ask-chips button, .ask-more button { min-height: 38px; padding: 7px 12px; border: 1px solid var(--line2); background: var(--sheet); color: var(--ink2); font: inherit; font-size: 14px; line-height: 1.4; text-align: left; cursor: pointer; }
+.ask-chips { flex: none; flex-wrap: nowrap; overflow-x: auto; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--sheet); scrollbar-width: thin; overscroll-behavior-x: contain; }
+.ask-chips button { flex: none; border-radius: 999px; white-space: nowrap; }
 .ask-chips .now { border-color: var(--teal); background: var(--teal); color: #fff; font-weight: 600; }
-@media (max-width: 719px) { .ask-chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 6px; scroll-snap-type: x proximity; } .ask-chips button { flex: none; scroll-snap-align: start; } }
-.ask-log { display: flex; flex-direction: column; gap: 12px; margin: 16px 0 0; }
-.ask-log:empty { display: none; }
-.ask-b.me { align-self: flex-end; max-width: 86%; padding: 10px 14px; background: var(--teal); color: #fff; border-radius: 14px 14px 4px 14px; }
-.ask-b.me p { margin: 0; }
-.ask-b.bot { padding: 14px 14px 12px; background: var(--sheet); border: 1px solid var(--line); border-radius: 4px 14px 14px 14px; }
-.ask-b.bot > p { margin: 0 0 10px; color: var(--ink2); font-size: 15.5px; line-height: 1.6; }
+.ask-log { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: 14px 12px 18px; overflow-y: auto; overscroll-behavior: contain; }
+.ask-b.me { align-self: flex-end; max-width: 86%; padding: 9px 13px; background: var(--teal); color: #fff; border-radius: 14px 14px 4px 14px; }
+.ask-b.me p { margin: 0; font-size: 15px; line-height: 1.55; }
+.ask-b.bot { padding: 12px 12px 10px; background: var(--sheet); border: 1px solid var(--line); border-radius: 4px 14px 14px 14px; }
+.ask-b.bot > p { margin: 0 0 10px; color: var(--ink2); font-size: 15px; line-height: 1.6; }
+.ask-b.bot > p:last-child { margin-bottom: 0; }
 .ask-b.wait > p { margin: 0; color: var(--muted); }
-.ask-its { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 720px) { .ask-its { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.ask-it { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.ask-card { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: start; width: 100%; padding: 8px; border: 1px solid var(--line); background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ask-b.bot > p.ask-fine { margin: 10px 0 0; color: var(--muted); font-size: 12.5px; }
+.ask-its { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+.ask-it { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ask-card { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 10px; align-items: start; width: 100%; padding: 7px; border: 1px solid var(--line); background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .ask-card:hover b { text-decoration: underline; text-underline-offset: 3px; }
-.ask-th { display: block; width: 112px; overflow: hidden; }
-.ask-th .play { width: 28px; height: 28px; } .ask-th .play svg { width: 12px; height: 12px; } .ask-th .len { font-size: 10.5px; }
-.ask-tx b { display: block; font-family: var(--serif); font-size: 16px; line-height: 1.35; }
-.ask-tx small { display: block; margin-top: 2px; color: var(--muted); font-size: 12.5px; }
-.ask-tx em { display: block; margin-top: 6px; color: var(--ink2); font-size: 14px; font-style: normal; line-height: 1.5; }
-.ask-go { align-self: flex-start; padding: 4px 2px; color: var(--teal-ink); font-size: 14px; font-weight: 600; }
+.ask-th { display: block; width: 100px; overflow: hidden; }
+.ask-th .play { width: 26px; height: 26px; } .ask-th .play svg { width: 11px; height: 11px; } .ask-th .len { font-size: 10.5px; }
+.ask-tx b { display: block; font-family: var(--serif); font-size: 15px; line-height: 1.35; }
+.ask-tx small { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+.ask-tx em { display: block; margin-top: 5px; color: var(--ink2); font-size: 13.5px; font-style: normal; line-height: 1.5; }
+.ask-go { align-self: flex-start; padding: 2px 2px 4px; color: var(--teal-ink); font-size: 13.5px; font-weight: 600; }
 .ask-b .ask-more { margin-top: 10px; }
-.ask-b .btn { margin-top: 10px; }
+.ask-b .btn { height: auto; min-height: 42px; margin-top: 10px; padding: 8px 14px; font-size: 14px; }
 .ask-about { margin: 0 0 12px; padding: 12px 14px; background: #fff; border: 1px solid var(--line2); }
 .ask-about h4 { margin: 0 0 8px; font-family: var(--serif); font-size: 17px; }
 .ask-about h4 span { display: inline-block; margin-left: 6px; padding: 1px 9px; border-radius: 999px; background: var(--teal); color: #fff; font-family: inherit; font-size: 12.5px; font-weight: 600; vertical-align: 2px; }
 .ask-about p { margin: 0 0 6px; color: var(--ink2); font-size: 14.5px; }
 .ask-about p b { margin-right: 6px; color: var(--ink); }
-.ask-f { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 14px; }
-.ask-f textarea { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--line2); background: #fff; color: var(--ink); font: inherit; font-size: 16px; line-height: 1.5; resize: vertical; }
-.ask-f .btn { min-height: 50px; }
-.askbox .ask-ex { margin-top: 10px; }
-.ask-note { margin: 12px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.ask-f { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; padding: 10px 12px 6px; border-top: 1px solid var(--line); background: var(--sheet); }
+.ask-f textarea { width: 100%; height: 46px; min-height: 46px; max-height: 120px; padding: 11px 12px; border: 1px solid var(--line2); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; line-height: 1.45; resize: none; }
+.ask-f .btn { height: 46px; padding: 0 16px; border-radius: 10px; font-size: 15px; }
+.ask-note { flex: none; margin: 0; padding: 2px 14px 10px; background: var(--sheet); color: var(--muted); font-size: 12px; line-height: 1.5; }
+@media (max-width: 719px) { .ask-note { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); } }
+html.ask-open .ccfb-fab { display: none !important; } /* 대화창이 열려 있는 동안은 '의견 보내기' 단추가 창 모서리 밑으로 비치지 않게 숨겨요 */
+@media print { .ask-fab, .askbox, .ask-gap { display: none !important; } }
 .ser-now { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--teal); color: #fff; font-size: 11.5px; font-weight: 600; line-height: 1.4; vertical-align: 1px; } /* 2026-12-14 지훈님 요청(14:07): '이번 절기' 표시 */
 .ser-k { display: block; color: var(--muted); font-size: 12.5px; font-weight: 600; }
 .ser-n { display: block; margin-top: 2px; font-family: var(--serif); font-size: clamp(19px, 4.6vw, 22px); font-weight: 700; line-height: 1.3; }
@@ -846,20 +878,7 @@ dialog#sheet::backdrop { background: rgba(27, 26, 23, .5); }
 <section class="sec" id="all">
   <div class="wrap">
     <div class="sec-head"><h2>모든 자료 <span data-n></span>개</h2><p>카드를 누르면 누구에게 맞는지, 조심할 점은 뭔지, 뭐라고 건네면 좋을지 나와요.</p></div>
-    <!-- 2026-12-14 지훈님 요청(14:07 '이런 걸 원한거예요' · 14:24 '대림절을 원하면 추천 영상을 즉각 띄우고, 고민을 입력하면 맞는 영상을 추천 — 챗GPT처럼, 엄선한 자료 안에서'): '자료 길잡이 도우미' 시험판 — 주소 끝에 ?ask=1을 붙였을 때만 보여요. 갈래 단추는 AI 없이 바로 뜨고, 대화창은 AI가 판정을 거친 이 길잡이 자료 안에서만 골라요 -->
-    <div class="askbox" id="askBox" hidden>
-      <p class="ask-k">시험판 · 자료 길잡이 도우미</p>
-      <h3 class="ask-h">어떤 자료가 필요하세요?</h3>
-      <div class="ask-chips" id="askChips" role="group" aria-label="바로 보기"></div>
-      <div class="ask-log" id="askLog" aria-live="polite"></div>
-      <form class="ask-f" id="askForm">
-        <label class="sr" for="askQ">고민이나 상황을 적기</label>
-        <textarea id="askQ" rows="2" maxlength="300" placeholder="고민이나 상황을 적어 주세요. 예: 아이가 &#39;하나님은 왜 전쟁을 하라고 하셨어요?&#39; 하고 물었어요"></textarea>
-        <button class="btn" type="submit" id="askGo">보내기</button>
-      </form>
-      <div class="ask-ex" id="askEx" role="group" aria-label="이렇게 물어보세요"></div>
-      <p class="ask-note">판정을 거친 이 길잡이 자료 안에서만 골라요. 아이 이름·학교·전화번호는 보내기 전에 가려요. AI가 고른 것이니, 건네기 전에 한 번 열어 봐 주세요.</p>
-    </div>
+    <!-- 2026-12-14 지훈님 요청(15:14 '쭉쭉 늘어지는 부분이 마음에 걸림 · 자료 화면에 끼어드는 것도 · 카톡창처럼 따로 옆 화면에 창을 띄우고 그 창에서 움직이게'): '자료 길잡이 도우미'는 여기서 빼서 오른쪽 아래 단추로 여는 대화창으로 옮겼어요(본문 main이 끝나는 곳 바로 뒤) -->
     <div class="tools">
       <label class="sr" for="q">자료 찾기</label><input class="search" id="q" type="search" placeholder="제목, 만든 곳, 궁금한 주제로 찾아보세요" autocomplete="off">
       <label class="sr" for="tag">주제</label><select class="tagsel" id="tag"></select>
@@ -873,6 +892,27 @@ dialog#sheet::backdrop { background: rgba(27, 26, 23, .5); }
   </div>
 </section>
 </main>
+<!-- 2026-12-14 지훈님 요청(15:14 '쭉쭉 늘어지는 부분이 마음에 걸림 · 자료 화면에 끼어드는 것도 · 카톡창처럼 따로 옆 화면에 창을 띄우고 그 창에서 움직이게'): '자료 길잡이 도우미' 대화창 — 주소 끝에 ?ask=1일 때만 오른쪽 아래에 단추가 보여요 -->
+<button class="ask-fab" id="askFab" type="button" aria-controls="askBox" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M8 9h8M8 12.5h5"/></svg><span>자료 도우미</span><em id="askFabNow" hidden></em></button>
+<div class="askbox" id="askBox" role="dialog" aria-modal="false" aria-labelledby="askTitle" hidden>
+  <div class="ask-top">
+    <div><p class="ask-k">시험판 · 엄선한 자료 안에서만 골라요</p><h2 class="ask-h" id="askTitle">자료 길잡이 도우미</h2></div>
+    <button type="button" id="askNew">새 대화</button>
+    <button type="button" class="ask-ic ask-mn" id="askMin" aria-label="창 접기" title="접기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <button type="button" class="ask-ic ask-mx" id="askMax" aria-label="창 크게" title="크게"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="10" height="10" rx="1.5"/></svg></button>
+    <button type="button" class="ask-ic" id="askX" aria-label="도우미 닫기" title="닫기"><svg viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="ask-chips" id="askChips" role="group" aria-label="바로 보기"></div>
+  <div class="ask-log" id="askLog" aria-live="polite"></div>
+  <form class="ask-f" id="askForm">
+    <label class="sr" for="askQ">고민이나 상황을 적기</label>
+    <textarea id="askQ" rows="1" maxlength="300" placeholder="고민이나 상황을 적어 주세요"></textarea>
+    <button class="btn" type="submit" id="askGo">보내기</button>
+  </form>
+  <div class="ask-ex" id="askEx" hidden></div>
+  <p class="ask-note">AI가 고른 자료예요. 아이에게 건네기 전에 한 번 열어 봐 주세요.</p>
+  <span class="ask-grip" id="askGrip" title="끌어서 크기 바꾸기" aria-hidden="true"></span>
+</div>
 
 <footer class="foot">
   <div class="wrap">
@@ -2876,7 +2916,10 @@ const askName = id => String(RES[id].title).split(/[\s(·,]/)[0];
 const askAbout = q => { const t = q.replace(/\s+/g, ""); return LIST.concat(NR_IDS).filter(id => { const n = askName(id); return n.length >= 3 && t.includes(n); }); };
 const askItem = (id, why) => { const r = RES[id], m = M(id), v = VID[id], st = ASK_START[id], yt = ytOf(id);
   return `<div class="ask-it"><button class="ask-card" type="button" data-res="${id}"><span class="ask-th">${thumbHTML(id)}</span><span class="ask-tx"><b>${esc(r.title)}</b><small>${esc([r.kind, v ? lenKo(v[0]) : byFirst(id), m.f].filter(Boolean).join(" · "))}</small>${why ? `<em>${esc(why)}</em>` : ""}</span></button>${st && yt ? `<a class="ask-go" href="https://www.youtube.com/watch?v=${yt}&amp;t=${st[1]}s" target="_blank" rel="noopener">${esc(st[0])}만 보기 ↗</a>` : ""}</div>`; };
-const askAdd = (who, html) => { const el = document.createElement("div"); el.className = "ask-b " + who; el.innerHTML = html; $("askLog").appendChild(el); el.scrollIntoView({ block: "nearest" }); return el; };
+/* 2026-12-14 지훈님 요청(15:14 '쭉쭉 늘어지는 부분이 마음에 걸림 · 자료 화면에 끼어드는 것도 · 카톡창처럼 따로 옆 화면에 창을 띄우고 그 창에서 움직이게'): 새 말은 대화창 안에서만 스크롤해요 — 답이 길면 선생님의 물음부터 보이게 */
+const askAdd = (who, html) => { const log = $("askLog"), el = document.createElement("div"); el.className = "ask-b " + who; el.innerHTML = html; log.appendChild(el);
+  const prev = el.previousElementSibling, top = who === "bot" && prev && prev.classList.contains("me") ? prev : el;
+  log.scrollTop = who === "bot" ? Math.max(0, top.offsetTop - 10) : log.scrollHeight; return el; };
 const askMe = t => askAdd("me", `<p>${esc(t)}</p>`);
 function askChip(key, quiet) {
   if (key.startsWith("s:")) {
@@ -2945,7 +2988,7 @@ const askAboutHTML = id => { const r = RES[id], v = vOf(id); if (!r) return "";
     <button class="btn line" type="button" data-res="${id}" data-why>판정 자세히 보기</button></div>`; };
 async function askRun(raw) {
   const q = String(raw || "").trim(); if (!q || askBusy) return; askBusy = true;
-  $("askQ").value = ""; $("askEx").hidden = true; $("askGo").disabled = true;
+  $("askQ").value = ""; $("askQ").style.height = ""; $("askEx").hidden = true; $("askGo").disabled = true;
   const mk = typeof maskPII === "function" ? maskPII(q) : { t: q, n: 0 };
   askMe(q);
   const nr = NR_IDS.filter(id => (NR_KEYS[id] || [RES[id].title.toLowerCase()]).some(k => q.toLowerCase().includes(k)));
@@ -2970,17 +3013,74 @@ async function askRun(raw) {
   askAdd("bot", `${say ? `<p>${esc(say)}</p>` : ""}${about ? askAboutHTML(about) : ""}${picks.length ? `<div class="ask-its">${picks.map(p => askItem(p.id, String(p.why || "").slice(0, 140))).join("")}</div>` : ""}${nrH}${more.length ? `<div class="ask-more">${more.map(x => `<button type="button" data-ask="${esc(x)}">${esc(x)}</button>`).join("")}</div>` : ""}`);
 }
 if (ASK_ON) {
-  $("askBox").hidden = false;
+  /* 2026-12-14 지훈님 요청(15:14 '쭉쭉 늘어지는 부분이 마음에 걸림 · 자료 화면에 끼어드는 것도 · 카톡창처럼 따로 옆 화면에 창을 띄우고 그 창에서 움직이게'):
+     처음엔 오른쪽 아래 '자료 도우미' 단추만 보이고, 누르면 대화창이 열려요. 대화는 창 안에서만 스크롤돼서 자료 화면이 늘어나거나 밀리지 않아요.
+     휴대폰은 화면 가득(✕나 '뒤로 가기'로 닫힘) · 창을 닫았다 열어도 대화는 그대로예요('새 대화'로 지움)
+     PC는 카톡 창처럼(지훈님 15:21 '플로팅 기능' · 15:23 '창을 움직이거나 키우고 늘리는 것도'): 제목줄을 끌어 옮기기 · 오른쪽 아래 모서리로 크기 바꾸기 ·
+     접기(–, 제목줄만 남김) · 크게(□, 제목줄 두 번 눌러도 돼요) · 둔 자리와 크기는 이 브라우저에 기억해요 */
+  const box = $("askBox"), fab = $("askFab"), FULL = window.matchMedia("(max-width: 719px)"), WKEY = "qp-ask-win";
+  let pushed = false, opened = false;
+  const num = v => parseFloat(v) || 0;
+  const loadWin = () => { try { const v = JSON.parse(localStorage.getItem(WKEY) || "null"); return v && v.w ? v : null; } catch (e) { return null; } };
+  const saveWin = () => { if (FULL.matches || box.hidden || box.classList.contains("max")) return; try { localStorage.setItem(WKEY, JSON.stringify({ x: num(box.style.left), y: num(box.style.top), w: num(box.style.width), h: num(box.dataset.h) })); } catch (e) {} };
+  const place = (x, y, w, h) => { const W = innerWidth, H = innerHeight; w = Math.max(320, Math.min(w, W - 16)); h = Math.max(360, Math.min(h, H - 16));
+    const vh = box.classList.contains("min") ? box.offsetHeight : h; x = Math.max(8, Math.min(x, W - w - 8)); y = Math.max(8, Math.min(y, H - vh - 8));
+    Object.assign(box.style, { left: x + "px", top: y + "px", right: "auto", bottom: "auto", width: w + "px", height: box.classList.contains("min") ? "" : h + "px" }); box.dataset.h = h; };
+  const placeStart = () => { if (FULL.matches) { box.classList.remove("min", "max"); box.removeAttribute("style"); return; }
+    const s = loadWin(), w = s ? s.w : 400, h = s ? s.h : Math.min(640, innerHeight - 48); place(s ? s.x : innerWidth - w - 24, s ? s.y : innerHeight - h - 24, w, h); };
+  const icons = () => { const mx = box.classList.contains("max"), mn = box.classList.contains("min");
+    $("askMax").setAttribute("aria-label", mx ? "원래 크기로" : "창 크게"); $("askMax").title = mx ? "원래 크기로" : "크게";
+    $("askMax").innerHTML = mx ? '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="5" width="8.5" height="8.5" rx="1.3"/><path d="M5.5 5V3.8c0-.7.6-1.3 1.3-1.3h5.4c.7 0 1.3.6 1.3 1.3v5.4c0 .7-.6 1.3-1.3 1.3H11"/></svg>' : '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="10" height="10" rx="1.5"/></svg>';
+    $("askMin").setAttribute("aria-label", mn ? "창 펼치기" : "창 접기"); $("askMin").title = mn ? "펼치기" : "접기"; };
+  const setMin = on => { if (FULL.matches) return; box.classList.toggle("min", on); if (on) box.classList.remove("max"); place(num(box.style.left), num(box.style.top), num(box.style.width), num(box.dataset.h)); icons(); saveWin(); };
+  const setMax = on => { if (FULL.matches) return; box.classList.toggle("max", on); if (on && box.classList.contains("min")) { box.classList.remove("min"); place(num(box.style.left), num(box.style.top), num(box.style.width), num(box.dataset.h)); } icons(); };
+  const drag = (el, cls, move) => el.addEventListener("pointerdown", e => {
+    if (FULL.matches || e.button !== 0 || e.target.closest("button") || box.classList.contains("max") || (cls === "ask-size" && box.classList.contains("min"))) return;
+    e.preventDefault(); const r = { x: num(box.style.left), y: num(box.style.top), w: num(box.style.width), h: num(box.dataset.h), sx: e.clientX, sy: e.clientY };
+    try { el.setPointerCapture(e.pointerId); } catch (er) {} document.documentElement.classList.add(cls);
+    const mv = ev => move(r, ev.clientX - r.sx, ev.clientY - r.sy);
+    const up = () => { el.removeEventListener("pointermove", mv); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up); document.documentElement.classList.remove(cls); saveWin(); };
+    el.addEventListener("pointermove", mv); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up); });
+  drag(box.querySelector(".ask-top"), "ask-drag", (r, dx, dy) => place(r.x + dx, r.y + dy, r.w, r.h)); /* 제목줄을 끌어 옮기기 */
+  drag($("askGrip"), "ask-size", (r, dx, dy) => place(r.x, r.y, r.w + dx, r.h + dy)); /* 오른쪽 아래 모서리로 크기 바꾸기 */
+  box.querySelector(".ask-top").addEventListener("dblclick", e => { if (!e.target.closest("button")) setMax(!box.classList.contains("max")); });
+  $("askMin").addEventListener("click", () => setMin(!box.classList.contains("min")));
+  $("askMax").addEventListener("click", () => setMax(!box.classList.contains("max")));
+  addEventListener("resize", () => { if (!box.hidden && !FULL.matches) place(num(box.style.left), num(box.style.top), num(box.style.width), num(box.dataset.h)); });
+  FULL.addEventListener("change", () => { if (!box.hidden) { placeStart(); icons(); } });
+  const fit = () => { const vv = window.visualViewport, st = document.documentElement.style; if (vv && FULL.matches && !box.hidden) { st.setProperty("--ask-vh", vv.height + "px"); st.setProperty("--ask-top", vv.offsetTop + "px"); } else { st.removeProperty("--ask-vh"); st.removeProperty("--ask-top"); } };
+  const open = () => { if (!box.hidden) return; box.hidden = false; fab.hidden = true; fab.setAttribute("aria-expanded", "true"); document.documentElement.classList.add("ask-open"); placeStart(); icons();
+    if (!opened) { opened = true; $("askLog").scrollTop = 0; }
+    if (FULL.matches) { try { history.pushState({ askPanel: 1 }, ""); pushed = true; } catch (e) { pushed = false; } } else $("askQ").focus({ preventScroll: true });
+    fit(); };
+  const close = fromPop => { if (box.hidden) return; saveWin(); box.hidden = true; fab.hidden = false; fab.setAttribute("aria-expanded", "false"); document.documentElement.classList.remove("ask-open"); fit();
+    if (pushed) { pushed = false; if (!fromPop) history.back(); }
+    fab.focus({ preventScroll: true }); };
+  window.addEventListener("popstate", e => { if (!pushed || (e.state && e.state.askPanel)) return;
+    if ($("sheet").open) { $("sheet").close(); try { history.pushState({ askPanel: 1 }, ""); } catch (er) { pushed = false; } return; } /* 휴대폰: 자료 창이 열려 있으면 '뒤로 가기'는 자료 창부터 닫아요 */
+    close(true); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden && !$("sheet").open) close(); });
+  if (window.visualViewport) { visualViewport.addEventListener("resize", fit); visualViewport.addEventListener("scroll", fit); }
   const inNow = new Set(SERIES.filter(inSeason).flatMap(x => x.ids)), tags = RES_TAGS.filter(t => { const a = LIST.filter(id => (RES[id].tags || []).includes(t)); return a.length && !a.every(id => inNow.has(id)); }); /* 이번 절기 단추와 겹치는 갈래(교회 절기)는 철에는 빼요 */
   $("askChips").innerHTML = seriesNow().filter(inSeason).map(x => `<button type="button" class="now" data-chip="s:${x.id}">이번 절기 · ${esc(sName(x))}</button>`).join("") + tags.map(t => `<button type="button" data-chip="t:${esc(t)}">${esc(t)}</button>`).join("");
-  $("askEx").innerHTML = ASK_EX.map(t => `<button type="button" data-ask="${esc(t)}">${esc(t)}</button>`).join("");
-  const s0 = seriesNow().find(inSeason); if (s0) askChip("s:" + s0.id, true);
+  const s0 = seriesNow().find(inSeason);
+  const intro = () => { if (s0) askChip("s:" + s0.id, true); /* 절기 철엔 이번 주에 볼 영상부터 */
+    askAdd("bot", `<p>${s0 ? "다른 고민이 있으세요? 상황을" : "어떤 자료가 필요하세요? 고민이나 상황을"} 적어 주시면, 판정을 거친 이 길잡이 자료 안에서만 골라 드려요.</p><div class="ask-more">${ASK_EX.map(t => `<button type="button" data-ask="${esc(t)}">${esc(t)}</button>`).join("")}</div><p class="ask-fine">아이 이름·학교·전화번호는 보내기 전에 가려요.</p>`); };
+  intro();
+  if (s0) { $("askFabNow").textContent = sName(s0); $("askFabNow").hidden = false; }
+  fab.hidden = false;
+  document.querySelector("main").insertAdjacentHTML("beforeend", '<div class="ask-gap" aria-hidden="true"></div>'); /* 단추가 맨 아래 글을 가리지 않게 */
+  fab.addEventListener("click", open);
+  $("askX").addEventListener("click", () => close());
+  $("askNew").addEventListener("click", () => { if (askBusy) return; askLog.length = 0; $("askLog").innerHTML = ""; intro(); $("askLog").scrollTop = 0; $("askQ").value = ""; $("askQ").style.height = ""; });
+  $("askQ").addEventListener("input", () => { const t = $("askQ"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight + 2, 120) + "px"; });
+  $("askChips").addEventListener("wheel", e => { const c = $("askChips"); if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && c.scrollWidth > c.clientWidth) { c.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false }); /* 마우스 휠로도 갈래 단추를 옆으로 넘겨요 */
   $("askForm").addEventListener("submit", e => { e.preventDefault(); askRun($("askQ").value); });
   $("askQ").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); askRun($("askQ").value); } });
-  $("askBox").addEventListener("click", e => {
+  box.addEventListener("click", e => {
     const c = e.target.closest("[data-chip]"); if (c) { askChip(c.dataset.chip); return; }
     const a = e.target.closest("[data-ask]"); if (a) { askRun(a.dataset.ask); return; }
-    const m = e.target.closest("[data-more]"); if (m) { $("tag").value = m.dataset.more; $("tag").dispatchEvent(new Event("change")); $("grid").scrollIntoView({ block: "start" }); }
+    const m = e.target.closest("[data-more]"); if (m) { const go = () => { $("tag").value = m.dataset.more; $("tag").dispatchEvent(new Event("change")); $("grid").scrollIntoView({ block: "start" }); }; if (FULL.matches) { close(); setTimeout(go, 80); } else go(); } /* 휴대폰은 창을 닫고 목록으로 */
   });
 }
 }
