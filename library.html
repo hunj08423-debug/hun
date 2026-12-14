@@ -210,7 +210,7 @@ h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 700; letter-spac
 .bk .ba { font-size: 8.2cqi; line-height: 1.35; opacity: .86; }
 .bk .bn { display: -webkit-box; overflow: hidden; margin-top: 8cqi; -webkit-line-clamp: 5; -webkit-box-orient: vertical; font-family: var(--serif); font-size: 13.6cqi; font-weight: 700; line-height: 1.3; }
 .bk .bp { margin-top: auto; font-size: 7.4cqi; opacity: .8; }
-/* 실제 표지: 출판사가 써도 된다고 알려 준 책만(새물결플러스 2026-12-07 · 홍성사 2026-12-08 · 비아토르 2026-12-09 · IVP 2026-12-10 · 두란노 2026-12-14). 표지마다 제 비율(h)로 보여요. 자르거나 덧칠하지 않고 그대로 보여 줘요 */
+/* 실제 표지: 출판사가 써도 된다고 알려 준 책만(새물결플러스 2026-12-07 · 홍성사 2026-12-08 · 비아토르 2026-12-09 · IVP 2026-12-10·12-14 · 두란노 2026-12-14). 표지마다 제 비율(h)로 보여요. 자르거나 덧칠하지 않고 그대로 보여 줘요 */
 .bk.real { aspect-ratio: 400 / 592; background: var(--shade); }
 .bk.real::before { content: none; }
 .bk.real img { display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -428,6 +428,28 @@ html.ask-size, html.ask-size * { cursor: nwse-resize !important; user-select: no
 .ask-note { flex: none; margin: 0; padding: 2px 14px 10px; background: var(--sheet); color: var(--muted); font-size: 12px; line-height: 1.5; }
 @media (max-width: 719px) { .ask-note { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); } }
 html.ask-open .ccfb-fab { display: none !important; } /* 대화창이 열려 있는 동안은 '의견 보내기' 단추가 창 모서리 밑으로 비치지 않게 숨겨요 */
+/* 2026-12-14 지훈님 요청(15:53 '옥에 티: 주제별 버튼이 과하게 많은 점 · 구석에 있어서 못 보고 넘어갈 뻔 · [모든 자료 65개] 칸으로 내려오면 자료 도우미가 10초 동안 두근두근하며 눈에 띄게'):
+   갈래 단추는 '갈래별로 보기'를 눌렀을 때만 펼쳐요 · 입력칸에 쓸데없는 스크롤바가 생기지 않게 · '모든 자료' 칸에 처음 닿으면 단추가 10초 동안 두근두근 + 말풍선 */
+.ask-chips { flex-wrap: wrap; overflow: visible; }
+.ask-chips .ask-tt { display: inline-flex; align-items: center; gap: 6px; }
+.ask-chips .ask-tt span { display: inline-block; transition: transform .15s; }
+.ask-chips .ask-tt[aria-expanded="true"] { border-color: var(--teal); color: var(--teal-ink); font-weight: 600; }
+.ask-chips .ask-tt[aria-expanded="true"] span { transform: rotate(180deg); }
+.ask-tags[hidden] { display: none !important; }
+.ask-tags { flex: none; display: flex; flex-wrap: wrap; gap: 6px; max-height: 45%; padding: 10px 12px 12px; overflow-y: auto; border-bottom: 1px solid var(--line); background: var(--sheet); }
+.ask-tags button { min-height: 34px; padding: 5px 11px; border: 1px solid var(--line2); border-radius: 999px; background: #fff; color: var(--ink2); font: inherit; font-size: 13.5px; line-height: 1.35; cursor: pointer; }
+.ask-tags button:hover, .ask-tags button:focus-visible { border-color: var(--teal); color: var(--teal-ink); }
+.ask-f textarea { padding: 10px 12px; overflow-y: hidden; }
+.ask-tip[hidden] { display: none !important; }
+.ask-tip { position: fixed; z-index: 46; max-width: calc(100vw - 24px); padding: 9px 13px; border-radius: 10px; background: var(--ink); color: #fff; font: 500 14px/1.45 var(--sans); white-space: nowrap; box-shadow: 0 8px 20px rgba(27, 26, 23, .25); pointer-events: none; animation: askIn .25s ease-out; }
+.ask-tip::after { content: ""; position: absolute; top: 50%; right: -5px; width: 10px; height: 10px; margin-top: -5px; background: var(--ink); transform: rotate(45deg); }
+.ask-tip.up::after { top: auto; right: 26px; bottom: -5px; margin-top: 0; }
+@keyframes askBeat { 0%, 40%, 100% { transform: scale(1); } 10% { transform: scale(1.13); } 20% { transform: scale(1); } 30% { transform: scale(1.09); } }
+@keyframes askRing { 0% { box-shadow: 0 8px 22px rgba(27, 26, 23, .26), 0 0 0 0 rgba(47, 111, 106, .6); } 65%, 100% { box-shadow: 0 8px 22px rgba(27, 26, 23, .26), 0 0 0 20px rgba(47, 111, 106, 0); } }
+.ask-fab.beat { animation: askBeat 1.3s ease-in-out infinite, askRing 1.3s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .ask-fab.beat { animation: none; outline: 3px solid var(--ochre); outline-offset: 3px; } .ask-tip { animation: none; } }
+/* 2026-12-14 지훈님 요청(15:53 ''전체' 목록에서는 시리즈 상자로만 보이게 — 필요해 보이네요'): '전체' 칸 아래에 바이블프로젝트 시리즈 묶음 */
+.all-ser { margin-top: 44px; }
 @media print { .ask-fab, .askbox, .ask-gap { display: none !important; } }
 .ser-now { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--teal); color: #fff; font-size: 11.5px; font-weight: 600; line-height: 1.4; vertical-align: 1px; } /* 2026-12-14 지훈님 요청(14:07): '이번 절기' 표시 */
 .ser-k { display: block; color: var(--muted); font-size: 12.5px; font-weight: 600; }
@@ -887,6 +909,7 @@ dialog#sheet::backdrop { background: rgba(27, 26, 23, .5); }
     <p class="count" id="count" aria-live="polite"></p>
     <div class="grid" id="grid"></div>
     <div class="more" id="moreBox"></div>
+    <div id="serBox"></div><!-- 2026-12-14 지훈님 요청(15:53 ''전체' 목록에서는 시리즈 상자로만'): 바이블프로젝트 시리즈 묶음 자리 -->
     <div id="nrBox"></div>
     <p class="mine-link">우리 교회에서 쓸 자료 목록을 따로 만들거나, 잘못된 정보·더 좋은 자료를 알려 주시려면 <a href="index.html?view=library&amp;tab=mine">우리 교회 목록·의견 보내기</a></p>
   </div>
@@ -894,6 +917,7 @@ dialog#sheet::backdrop { background: rgba(27, 26, 23, .5); }
 </main>
 <!-- 2026-12-14 지훈님 요청(15:14 '쭉쭉 늘어지는 부분이 마음에 걸림 · 자료 화면에 끼어드는 것도 · 카톡창처럼 따로 옆 화면에 창을 띄우고 그 창에서 움직이게'): '자료 길잡이 도우미' 대화창 — 주소 끝에 ?ask=1일 때만 오른쪽 아래에 단추가 보여요 -->
 <button class="ask-fab" id="askFab" type="button" aria-controls="askBox" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M8 9h8M8 12.5h5"/></svg><span>자료 도우미</span><em id="askFabNow" hidden></em></button>
+<span class="ask-tip" id="askTip" role="status" hidden>고민을 적으면 맞는 자료를 골라 드려요</span><!-- 2026-12-14 지훈님 요청(15:53) 두근두근할 때 뜨는 말풍선 -->
 <div class="askbox" id="askBox" role="dialog" aria-modal="false" aria-labelledby="askTitle" hidden>
   <div class="ask-top">
     <div><p class="ask-k">시험판 · 엄선한 자료 안에서만 골라요</p><h2 class="ask-h" id="askTitle">자료 길잡이 도우미</h2></div>
@@ -903,6 +927,7 @@ dialog#sheet::backdrop { background: rgba(27, 26, 23, .5); }
     <button type="button" class="ask-ic" id="askX" aria-label="도우미 닫기" title="닫기"><svg viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
   </div>
   <div class="ask-chips" id="askChips" role="group" aria-label="바로 보기"></div>
+  <div class="ask-tags" id="askTags" role="group" aria-label="갈래별로 바로 보기" hidden></div><!-- 2026-12-14 지훈님 요청(15:53 '주제별 버튼이 과하게 많은 점'): 갈래 단추는 여기에 접어 둬요 -->
   <div class="ask-log" id="askLog" aria-live="polite"></div>
   <form class="ask-f" id="askForm">
     <label class="sr" for="askQ">고민이나 상황을 적기</label>
@@ -1118,6 +1143,8 @@ const REAL_COVER = {
   "book-woo": { src: "img/library/book-woo.jpg", item: "48806011", h: 588, pub: "IVP" },
   "book-yancey": { src: "img/library/book-yancey.jpg", item: "12795463", h: 558, pub: "IVP" },
   "book-gaanan": { src: "img/library/book-gaanan.jpg", item: "68416796", h: 590, pub: "IVP" },
+  /* 2026-12-14 지훈님 요청(15:38 '정모세 담당자님께 메일이 왔습니다. 표지 이미지 싣어도 되겠습니다' · 15:42 '네 그러세요'): IVP 정모세 대표가 메일(12-14)로 『성경은 드라마다』 표지도 허락함('별다른 변화가 없다면 사용하시면 됩니다') → 알라딘 표지(cover500, 개정증보 3판)를 자르지 않고 400px로만 줄여 씀 */
+  "book-drama": { src: "img/library/book-drama.jpg", item: "371919803", h: 586, pub: "IVP" },
   /* 2026-12-14 지훈님 요청(12:34 '두란노 서원에서도 표지 사용 허가 내려왔습니다. 표지 업데이트 해주시고요'): 두란노서원 해외저작권팀이 메일(12-14)로 표지 파일을 보내 주며 허락함 → 보내 준 파일(886×1241)을 자르지 않고 400px로만 줄여 씀.
      출처를 밝히고, 자료 길잡이 책 소개 말고 다른 데 쓰거나 남에게 나눠 주지 말아 달라는 조건이 있어요 */
   "book-keller": { src: "img/library/book-keller.jpg", item: "111881691", h: 560, pub: "두란노" },
@@ -1626,9 +1653,13 @@ function renderGrid() {
     return !q || [r.title, r.by, r.note, r.kind, m.v, m.f, Q(id), T(id), ...(r.tags || [])].map(TR).join(" ").toLowerCase().includes(q);
   });
   const view = VIEW[F.kind] || "", g = $("grid");
+  /* 2026-12-14 지훈님 요청(15:53 ''전체' 목록에서는 시리즈 상자로만 보이게 — 필요해 보이네요'): 아무것도 고르지 않은 '전체'에서는 바이블프로젝트 시리즈 영상을 낱장 카드로 섞지 않고,
+     목록 아래 시리즈 상자로만 보여요 — 한 곳 자료가 목록을 덮지 않게 (찾기·주제를 고르거나 영상관에선 그대로 나와요) */
+  const plain = !view && F.kind === "all" && !F.tag && !q, bpSer = plain ? seriesNow().filter(x => x.maker === "바이블프로젝트").map(x => [x, x.ids.filter(id => ids.includes(id))]).filter(([, a]) => a.length) : [];
+  const cards = bpSer.length ? ids.filter(id => !bpSer.some(([, a]) => a.includes(id))) : ids, nSer = ids.length - cards.length;
   const lim = matchMedia("(min-width: 1040px)").matches ? 9 : 6;
-  const cut = !view && !F.all && !q && F.kind === "all" && !F.tag && ids.length > lim;
-  $("count").textContent = view && ids.length ? SAY[F.kind](ids) : `${LIST.length}개 중 ${ids.length}개${cut ? ` · 먼저 ${lim}개만 보여 드려요` : ""}`;
+  const cut = !view && !F.all && !q && F.kind === "all" && !F.tag && cards.length > lim;
+  $("count").textContent = view && ids.length ? SAY[F.kind](ids) : `${LIST.length}개 중 ${ids.length}개${cut ? ` · 먼저 ${lim}개만 보여 드려요` : ""}${nSer ? ` · 바이블프로젝트 영상 ${nSer}편은 맨 아래 시리즈 묶음에` : ""}`;
   g.className = view === "shelf" || view === "webs" ? "groups" : (view || "grid");
   const nr = q ? NR_IDS.filter(id => (NR_KEYS[id] || [RES[id].title.toLowerCase()]).concat(LB_EN ? LB_EN.nrKeys(id) : []).some(k => q.includes(k))) : [];
   $("nrBox").innerHTML = nr.length ? nrHTML(nr) : "";
@@ -1645,8 +1676,9 @@ function renderGrid() {
     g.innerHTML = (h.length ? `<div><p class="grp-t">급할 때 바로 거는 번호</p><div class="hots">${h.map(hotItem).join("")}</div></div>` : "") + (o.length ? `<div><p class="grp-t">도움받을 곳</p><div class="bizs">${o.map(bizItem).join("")}</div></div>` : "");
   }
   else if (view === "desk") g.innerHTML = ids.map(deskItem).join("");
-  else g.innerHTML = (cut ? ids.slice(0, lim) : ids).map(card).join("");
-  $("moreBox").innerHTML = cut ? `<button class="btn line" type="button" id="moreBtn">${ids.length}개 모두 보기</button>` : "";
+  else g.innerHTML = (cut ? cards.slice(0, lim) : cards).map(card).join("");
+  $("moreBox").innerHTML = cut ? `<button class="btn line" type="button" id="moreBtn">${cards.length}개 모두 보기</button>` : "";
+  $("serBox").innerHTML = nSer ? `<div class="all-ser"><p class="grp-t">바이블프로젝트 영상 ${nSer}편 · 시리즈로 묶었어요</p><div class="series">${bpSer.map(([x, a]) => seriesBox(x, a, false)).join("")}</div></div>` : "";
   if (cut) $("moreBtn").onclick = () => { F.all = true; renderGrid(); };
 }
 $("q").addEventListener("input", e => { F.q = e.target.value; renderGrid(); });
@@ -2572,11 +2604,14 @@ const VERDICT = {
     marks: [
       ["해석의 합의 수준", "여러 해석 가운데 하나를 단정해서 말하는 곳이 있어요. 하나님의 형상 = 왕 같은 대리자 · 창세기 3:15의 '상처 입은 승리자' · 여호수아서의 '진멸'은 분명히 과장법이고 '집단 학살'은 맞지 않는다 · 가나안에 아동 제사가 널리 퍼졌다 · 요한복음은 목격자 증언 · 144,000 = 모든 민족의 큰 무리 · 백마 탄 이의 옷의 피 = 그분 자신의 피. 다른 견해를 함께 소개한 곳도 많아요(하나님의 아들들 · 계시록의 세 가지 7 · 두 증인 · 아마겟돈 · 천 년). 대림절 편: '카바(기다리다)'를 '카브(줄)'와 잇는 어원 풀이는 사전도 '아마'로 적는 전통 설명이고, 사랑 편은 십자가를 주로 '원수까지 사랑하신 죽음'이라는 면에서 그려요. 성탄 편: 누가가 전하는 호적 등록(눅 2:1–3)을 구레뇨의 인구 조사(기원후 6년 무렵)·헤롯 대왕의 죽음(기원전 4년 무렵)과 어떻게 맞출지는 학자들 사이에 오래 논쟁 중이고, 영상은 본문 흐름만 따라가요."], /* 2026-12-09 지훈님 요청(13:25 '넵 그렇게 하죠'): 바이블프로젝트 ③ 근거 확인 끝 → '기준 통과', 곁가지 착오 6곳과 해석 표시 — 해석을 단정한 곳과 다른 견해를 함께 소개한 곳 */
       ["신앙 입장", "특정 교단에 속하지 않는다고 밝혀요. 삼위일체와 성경의 권위를 고백하고, 미국 복음주의권 신학교·교회와 가까워요."],
+      /* 2026-12-14 지훈님 요청(15:53 '판정표에 밝혀 두기 — 좋습니다'): 이 길잡이에서 바이블프로젝트가 차지하는 몫(목록에서 바로 셈)과 스스로 밝힌 읽는 틀 */
+      ["이 길잡이에서의 몫", (() => { const a = LIST.filter(id => /^bp-/.test(id)), nv = a.filter(id => String(RES[id].kind).includes("영상")).length; return `길잡이 자료 ${LIST.length}개 가운데 ${a.length}개(영상 ${nv}편 포함)가 바이블프로젝트 것이에요. 품질이 좋고 무료라 늘어나기 쉬운 만큼, 한 단체의 읽기라는 점을 기억해 주세요. 바이블프로젝트는 스스로 성경을 '예수께 이어지는 하나의 이야기'로 읽도록 돕는다고 밝히고, 영상마다 그 틀로 성경을 풀어요. 해석이 갈리는 대목은 다른 전통의 자료와 함께 보세요.`; })()],
       ["바깥 평가", "노던 신학교가 BibleProject 강좌를 학점으로 인정해요(2024). 장로회신학대학교 누리집의 교사용 자료 안내가 이 채널을 권했어요(2023). 한편 호주 복음연합의 서평(2018)은 영상이 십자가를 설명하면서 하나님의 진노를 다루지 않는다고 비판했어요."],
       ["이용 조건", "교회 예배(대면·온라인)에서 틀 수 있어요. 예배 시간의 3분의 1보다 짧게, 내용을 고치지 않고 써야 해요."],
       ["대상", "초등 고학년~어른"]
     ],
     srcGroups: [ /* 2026-12-09 지훈님 요청(15:14): ③을 김학철과 같은 두괄식 틀로(결론 → 핵심 주장 → 곁가지), 근거도 묶음으로 */
+      ["읽는 틀 근거", [["BibleProject · About — '예수께 이어지는 하나의 이야기' (영어)", "https://bibleproject.com/about/"]]], /* 2026-12-14 지훈님 요청(15:53) 위 '이 길잡이에서의 몫' 근거 */
       ["핵심 주장 근거", [
         ["스미스소니언 국립동물원 · 판다 소식 (2015)", "https://nationalzoo.si.edu/animals/news/giant-panda-update-aug-26-2015"],
         ["BibleProject · 대림절 「소망」 영어 원본 대본과 성경 구절 표시 (PDF)", "https://d1bsmz3sdihplr.cloudfront.net/media/advent/Advent%20Hope_SR.pdf"],
@@ -2948,7 +2983,9 @@ const askCat = (q, room) => {
   const qb = askBi(q + " " + askLog.slice(-3).map(x => x.q).join(" ")), past = new Set(askLog.slice(-3).flatMap(x => x.ids)), now = new Set(SERIES.filter(inSeason).flatMap(x => x.ids));
   const bis = LIST.map(id => { const r = RES[id]; return askBi([r.title, byFirst(id), (r.tags || []).join(" "), Q(id), T(id) || r.note, M(id).f].join(" ")); }), df = {};
   bis.forEach(b => qb.forEach(x => { if (b.has(x)) df[x] = (df[x] || 0) + 1; })); /* 여러 자료에 다 있는 글자(예: '까요')는 가볍게, 드문 글자(예: '대림')는 무겁게 */
-  const rank = LIST.map((id, i) => { let n = 0; qb.forEach(x => { if (bis[i].has(x)) n += Math.log(1 + LIST.length / df[x]); }); return [id, n + (past.has(id) ? 8 : 0) + (now.has(id) ? 1.5 : 0), i]; }).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(x => x[0]);
+  const seen = {}; /* 2026-12-14 지훈님 요청(15:53 '도우미가 한 곳 자료만 고르지 않게 — 좋은 의견' · '질문할 때마다 바이블프로젝트 이야기만 답으로 나온다면 문제'): 같은 곳 자료가 위에 몰리면 다음 것부터 점수를 조금씩 낮춰 다른 곳 자료도 자세히 보이게 */
+  const rank = LIST.map((id, i) => { let n = 0; qb.forEach(x => { if (bis[i].has(x)) n += Math.log(1 + LIST.length / df[x]); }); return [id, n + (past.has(id) ? 8 : 0) + (now.has(id) ? 1.5 : 0), i]; }).sort((a, b) => b[1] - a[1] || a[2] - b[2])
+    .map(([id, n, i]) => { const mk = /^bp-/.test(id) ? "bp" : byFirst(id), k = seen[mk] = (seen[mk] || 0) + 1; return [id, n * Math.pow(.85, k - 1), i]; }).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(x => x[0]);
   const line = {}; let used = 0;
   for (const id of rank) { const s = askShort(id); if (used + s.length + 1 > room) break; line[id] = s; used += s.length + 1; }
   for (const id of rank) { if (!line[id]) break; const f = askLine(id), add = f.length - line[id].length; if (add > 0 && used + add <= room) { line[id] = f; used += add; } }
@@ -2971,6 +3008,7 @@ const askPrompt = q => { const d = new Date(), s = seriesNow().filter(inSeason).
     "- 맞는 자료가 없으면 picks를 비우고 say에 솔직하게 '아직 맞는 자료가 없다'고 쓴다. say에는 id를 쓰지 않는다.",
     "- 사람 이름은 목록의 '만든 곳' 칸에 적힌 그대로만 쓰고, 영문 id를 우리말로 옮겨 쓰지 않는다.", /* 2026-12-14 Claude 더함(지훈님 요청 도우미 시험): 위 askLine 주석과 같은 까닭 */
     "- 목록은 물음과 가까운 자료부터 자세히 적혀 있다. 짧게(제목·만든 곳·갈래만) 적힌 자료도 물음에 분명히 맞으면 고를 수 있다.", /* 2026-12-14 Claude 더함: 위 askCat 주석과 같은 까닭 */
+    "- 한 곳(만든 곳)의 자료로만 채우지 않는다. 물음에 분명히 맞는 다른 곳의 자료가 목록에 있으면 함께 고른다. 맞는 자료가 한 곳 것뿐이면 그것만 고른다.", /* 2026-12-14 지훈님 요청(15:53 '도우미가 한 곳 자료만 고르지 않게') */
     "- 아이 이름·학교 같은 개인 정보는 답에 되풀이하지 않는다. 자료 찾기와 관계없는 부탁에는 picks를 비우고 say에 '이 도우미는 길잡이 자료를 찾는 일만 도와요.'라고 쓴다.",
     `- 오늘은 ${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일이다.${s ? ` 지금 교회 절기에 맞는 자료 묶음: ${s}.` : ""}${askWeek()}`, /* 2026-12-14 Claude 더함: 위 askWeek 주석과 같은 까닭 */
     '답은 JSON 하나: {"say":"","picks":[{"id":"자료 id","why":"","start":""}],"about":"","more":[]}',
@@ -3049,7 +3087,7 @@ if (ASK_ON) {
   addEventListener("resize", () => { if (!box.hidden && !FULL.matches) place(num(box.style.left), num(box.style.top), num(box.style.width), num(box.dataset.h)); });
   FULL.addEventListener("change", () => { if (!box.hidden) { placeStart(); icons(); } });
   const fit = () => { const vv = window.visualViewport, st = document.documentElement.style; if (vv && FULL.matches && !box.hidden) { st.setProperty("--ask-vh", vv.height + "px"); st.setProperty("--ask-top", vv.offsetTop + "px"); } else { st.removeProperty("--ask-vh"); st.removeProperty("--ask-top"); } };
-  const open = () => { if (!box.hidden) return; box.hidden = false; fab.hidden = true; fab.setAttribute("aria-expanded", "true"); document.documentElement.classList.add("ask-open"); placeStart(); icons();
+  const open = () => { if (!box.hidden) return; beatStop(); box.hidden = false; fab.hidden = true; fab.setAttribute("aria-expanded", "true"); document.documentElement.classList.add("ask-open"); placeStart(); icons();
     if (!opened) { opened = true; $("askLog").scrollTop = 0; }
     if (FULL.matches) { try { history.pushState({ askPanel: 1 }, ""); pushed = true; } catch (e) { pushed = false; } } else $("askQ").focus({ preventScroll: true });
     fit(); };
@@ -3062,7 +3100,9 @@ if (ASK_ON) {
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden && !$("sheet").open) close(); });
   if (window.visualViewport) { visualViewport.addEventListener("resize", fit); visualViewport.addEventListener("scroll", fit); }
   const inNow = new Set(SERIES.filter(inSeason).flatMap(x => x.ids)), tags = RES_TAGS.filter(t => { const a = LIST.filter(id => (RES[id].tags || []).includes(t)); return a.length && !a.every(id => inNow.has(id)); }); /* 이번 절기 단추와 겹치는 갈래(교회 절기)는 철에는 빼요 */
-  $("askChips").innerHTML = seriesNow().filter(inSeason).map(x => `<button type="button" class="now" data-chip="s:${x.id}">이번 절기 · ${esc(sName(x))}</button>`).join("") + tags.map(t => `<button type="button" data-chip="t:${esc(t)}">${esc(t)}</button>`).join("");
+  /* 2026-12-14 지훈님 요청(15:53 '주제별 버튼이 과하게 많은 점'): 맨 위엔 '이번 절기'와 '갈래별로 보기'만 — 갈래 단추는 눌렀을 때만 펼쳐요 */
+  $("askChips").innerHTML = seriesNow().filter(inSeason).map(x => `<button type="button" class="now" data-chip="s:${x.id}">이번 절기 · ${esc(sName(x))}</button>`).join("") + `<button type="button" class="ask-tt" id="askTagT" aria-expanded="false" aria-controls="askTags">갈래별로 보기 <span aria-hidden="true">▾</span></button>`;
+  $("askTags").innerHTML = tags.map(t => `<button type="button" data-chip="t:${esc(t)}">${esc(t)}</button>`).join("");
   const s0 = seriesNow().find(inSeason);
   const intro = () => { if (s0) askChip("s:" + s0.id, true); /* 절기 철엔 이번 주에 볼 영상부터 */
     askAdd("bot", `<p>${s0 ? "다른 고민이 있으세요? 상황을" : "어떤 자료가 필요하세요? 고민이나 상황을"} 적어 주시면, 판정을 거친 이 길잡이 자료 안에서만 골라 드려요.</p><div class="ask-more">${ASK_EX.map(t => `<button type="button" data-ask="${esc(t)}">${esc(t)}</button>`).join("")}</div><p class="ask-fine">아이 이름·학교·전화번호는 보내기 전에 가려요.</p>`); };
@@ -3070,15 +3110,26 @@ if (ASK_ON) {
   if (s0) { $("askFabNow").textContent = sName(s0); $("askFabNow").hidden = false; }
   fab.hidden = false;
   document.querySelector("main").insertAdjacentHTML("beforeend", '<div class="ask-gap" aria-hidden="true"></div>'); /* 단추가 맨 아래 글을 가리지 않게 */
+  /* 2026-12-14 지훈님 요청(15:53 '[모든 자료 65개] 칸으로 내려오면 밑에 있는 자료 도우미가 10초 동안 두근두근하며 눈에 띄게'): 그 칸 제목에 처음 닿으면 한 번, 10초 동안 단추가 두근두근 + 말풍선 (창을 열면 바로 멈춰요) */
+  const tip = $("askTip"); let beaten = false, beatT = 0;
+  const tipPlace = () => { const r = fab.getBoundingClientRect(), up = FULL.matches; tip.classList.toggle("up", up);
+    if (up) { tip.style.right = Math.max(8, innerWidth - r.right) + "px"; tip.style.bottom = (innerHeight - r.top + 12) + "px"; }
+    else { tip.style.right = (innerWidth - r.left + 14) + "px"; tip.style.bottom = (innerHeight - r.bottom + (r.height - tip.offsetHeight) / 2) + "px"; } };
+  const beatStop = () => { clearTimeout(beatT); fab.classList.remove("beat"); tip.hidden = true; };
+  const beat = () => { if (beaten || !box.hidden) return; beaten = true; fab.classList.add("beat"); tip.hidden = false; tipPlace(); beatT = setTimeout(beatStop, 10000); };
+  const allHead = document.querySelector("#all .sec-head");
+  if (allHead && "IntersectionObserver" in window) { const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); beat(); } }, { threshold: .5 }); io.observe(allHead); }
+  addEventListener("resize", () => { if (!tip.hidden) tipPlace(); });
   fab.addEventListener("click", open);
   $("askX").addEventListener("click", () => close());
   $("askNew").addEventListener("click", () => { if (askBusy) return; askLog.length = 0; $("askLog").innerHTML = ""; intro(); $("askLog").scrollTop = 0; $("askQ").value = ""; $("askQ").style.height = ""; });
-  $("askQ").addEventListener("input", () => { const t = $("askQ"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight + 2, 120) + "px"; });
+  $("askQ").addEventListener("input", () => { const t = $("askQ"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight + 2, 120) + "px"; t.style.overflowY = t.scrollHeight > 120 ? "auto" : "hidden"; }); /* 2026-12-14 지훈님 요청(15:53) 입력칸 스크롤바는 넘칠 때만 */
   $("askChips").addEventListener("wheel", e => { const c = $("askChips"); if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && c.scrollWidth > c.clientWidth) { c.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false }); /* 마우스 휠로도 갈래 단추를 옆으로 넘겨요 */
   $("askForm").addEventListener("submit", e => { e.preventDefault(); askRun($("askQ").value); });
   $("askQ").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); askRun($("askQ").value); } });
   box.addEventListener("click", e => {
-    const c = e.target.closest("[data-chip]"); if (c) { askChip(c.dataset.chip); return; }
+    const tt = e.target.closest("#askTagT"); if (tt) { const on = $("askTags").hidden; $("askTags").hidden = !on; tt.setAttribute("aria-expanded", String(on)); return; }
+    const c = e.target.closest("[data-chip]"); if (c) { if (c.closest("#askTags")) { $("askTags").hidden = true; $("askTagT").setAttribute("aria-expanded", "false"); } askChip(c.dataset.chip); return; }
     const a = e.target.closest("[data-ask]"); if (a) { askRun(a.dataset.ask); return; }
     const m = e.target.closest("[data-more]"); if (m) { const go = () => { $("tag").value = m.dataset.more; $("tag").dispatchEvent(new Event("change")); $("grid").scrollIntoView({ block: "start" }); }; if (FULL.matches) { close(); setTimeout(go, 80); } else go(); } /* 휴대폰은 창을 닫고 목록으로 */
   });
