@@ -612,6 +612,8 @@
     "이번 주 추천": "This week's pick",
     "이번 주 추천 보기": "See this week's pick",
     "이번 주 추천 자료": "This week's recommended resource",
+    "오늘의 한 편": "This week's pick", /* 2026-12-15 지훈님 요청(06:23 '지금 대림절처럼 매일이나 매주... 적당한 간격으로 추천 영상을 띄워드리는 것도 괜찮을 것 같아요 … 그날그날 새롭게 작게나마 시작하도록 도와야죠' → '매일 한 편 + 이번 주 목록'): 한국어 화면의 '이번 주 추천'이 '오늘의 한 편'(매일 한 편)으로 바뀜. 영어 화면은 지금처럼 한 주에 한 편이라 영어 이름은 그대로 둬요 */
+    "오늘의 한 편 보기": "See this week's pick",
     "이용 조건": "Terms of use",
     "인용": "Citations",
     "일상과 사회 속에서 신앙을 고민하는 사람들을 위한 메일 매거진이에요. 매달 세상 속에서 신앙을 살아 내는 사람들의 인터뷰와 책 추천이 와요.": "An email magazine for people who wrestle with faith in daily life and society. Each month brings interviews with people living out their faith in the world, along with book recommendations.",

@@ -906,13 +906,121 @@ dialog#sheet::backdrop { background: rgba(27, 26, 23, .5); }
 .vo-src { margin: 10px 0 0; color: var(--faint); font-size: 12px; line-height: 1.6; }
 .vo-src a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .ask-it .ask-vo { margin: 6px 0 0; font-size: 12.5px; }
+/* 2026-12-15 지훈님 요청(06:23 '지금 대림절처럼 매일이나 매주... 적당한 간격으로 추천 영상을 띄워드리는 것도 괜찮을 것 같아요. 실제로 다 보려고 하면 힘들거든요. 그날그날 새롭게 작게나마 시작하도록 도와야죠' → 고른 답 '매일 한 편 + 이번 주 목록' · '성경 한 바퀴'): 오늘의 한 편 — 오늘 날짜, 건너뛴 까닭, 이번 주 일곱 칸, 절기 · 1분 · 이어 보기 */
+.pick .kicker .pk-dt { margin-left: 2px; font-weight: 500; letter-spacing: 0; }
+.pskip { margin: 14px 0 0; padding: 10px 12px; border-left: 3px solid var(--ochre); background: rgba(251, 249, 245, .07); color: #ECE6DA; font-size: 14px; line-height: 1.6; }
+.pskip button { padding: 0; border: 0; background: none; color: var(--ochre); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.pday { margin-top: clamp(34px, 5vw, 52px); }
+.pday > .pd-h { padding-top: 26px; border-top: 1px solid rgba(251, 249, 245, .22); }
+.pd-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 14px; }
+.pd-h h3 { margin: 0; font-family: var(--serif); font-size: 21px; }
+.pd-h p { margin: 0; color: #BDB6A6; font-size: 13.5px; }
+.pweek { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(136px, 1fr); gap: 10px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
+@media (min-width: 960px) { .pweek { grid-auto-flow: row; grid-template-columns: repeat(7, minmax(0, 1fr)); overflow: visible; } }
+.pd-t { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 8px 8px 10px; border: 1px solid rgba(251, 249, 245, .18); background: rgba(251, 249, 245, .04); color: inherit; font: inherit; text-align: left; cursor: pointer; scroll-snap-align: start; }
+.pd-t:hover { border-color: rgba(251, 249, 245, .55); }
+.pd-t.now { border-color: var(--ochre); background: rgba(212, 160, 58, .13); }
+.pd-d { color: #BDB6A6; font-size: 12.5px; font-weight: 600; }
+.pd-d small { margin-left: 5px; font-size: 12px; font-weight: 500; }
+.pd-t.now .pd-d { color: var(--ochre); }
+.pd-th { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+.pd-th img { width: 100%; height: 100%; object-fit: cover; }
+.pd-n { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; color: #ECE6DA; font-size: 13px; line-height: 1.45; }
+.pmore { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.pchip { display: inline-flex; align-items: baseline; gap: 8px; max-width: 100%; padding: 8px 14px; border: 1px solid rgba(251, 249, 245, .32); border-radius: 999px; background: none; color: #ECE6DA; font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.pchip:hover { border-color: var(--ochre); }
+.pchip b { flex: none; color: var(--ochre); font-size: 12.5px; font-weight: 700; }
+.pchip span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pmem { margin: 14px 0 0; color: #A9A293; font-size: 12.5px; line-height: 1.6; }
+.pmem button { margin-left: 4px; padding: 0; border: 0; background: none; color: #ECE6DA; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* 2026-12-15 지훈님 요청(06:31 '이 서비스를 많이 쓰면 쓸수록 그 상황에 어느정도 맞춰들어가는 서비스도 있으면 좋겠어요. 예를들어, 지난주와 같은 영상을 이번주나 다음주에도 추천하면 곤란하잖아요. 개인 브라우저나 따로 그 안에서 저장하게 하면 되겠죠 … 맞춤 설정으로 하게되면 알고리즘을 정교화하지 않는다면 오히려 답변품질이 더 떨어질 것 같긴 한데' · 06:38 '재생만 몇번 눌러보고 안봤다가 다시 진지하게 보려는 경우도 있을텐데요'): 본 영상 표시 — 3분의 2 넘게 본 영상은 '✓ 봤어요', 덜 본 영상은 유튜브처럼 얇은 진행 막대 */
+.seen-mk { position: absolute; left: 6px; top: 6px; z-index: 2; padding: 1px 8px; border-radius: 999px; background: rgba(47, 111, 106, .94); color: #fff; font-size: 11.5px; font-weight: 600; line-height: 1.6; }
+.pbar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 4px; background: rgba(255, 255, 255, .38); }
+.pbar i { display: block; height: 100%; background: var(--ochre); }
+.wline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 10px 0 0; color: var(--muted); font-size: 13.5px; }
+.wline .ok { color: var(--teal-ink); font-weight: 600; }
+.wbtn { padding: 4px 12px; border: 1px solid var(--line2); border-radius: 999px; background: var(--sheet); color: var(--ink2); font: inherit; font-size: 13px; cursor: pointer; }
+.wbtn:hover { border-color: var(--ink); }
+.wbtn.go { border-color: var(--ochre); background: #FBF4E6; color: var(--ochre-ink); font-weight: 600; }
+.ser-seen { color: var(--teal-ink); font-weight: 600; }
+/* 2026-12-15 지훈님 요청(06:23 '바이블 프로젝트의 영상창이 너무 많아서 다른 채널들이 묻히는 감이 있어요. 바이블 프로젝트라는 한 범주안에 한번 더 묶는 게 어떨까 싶어요' → 고른 답 '채널 카드 한 줄' · 06:27 '직관적으로 딱 눈에 들어오게 배치를 업데이트 해주세요. 큰 그림이 한눈에 들어오고, 그 다음 곁가지까지 들어가야 해요'): 영상관 — 채널 카드 한 줄 → 바이블프로젝트 갈래 칸 → 시리즈 → 나눔 */
+.ser + .chan-h { margin-top: 30px; }
+.chan-h span { margin-left: 6px; color: var(--faint); font-weight: 500; }
+.chan-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 34px; }
+@media (min-width: 960px) { .chan-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.chan-row .bq, .chan-row .bti { margin-left: 14px; margin-right: 14px; }
+.chan-mos { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2px; }
+.chan-mos img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.chan-cnt { position: absolute; right: 6px; bottom: 6px; z-index: 2; padding: 2px 8px; background: rgba(27, 26, 23, .86); color: #fff; font-size: 12.5px; font-weight: 600; }
+.chan-tog { align-self: flex-start; margin: 10px 14px 0; padding: 6px 12px; border: 1.5px solid var(--ink); font-size: 13.5px; font-weight: 600; }
+.chan-bp[aria-expanded="true"] .chan-tog { background: var(--ink); color: var(--sheet); }
+.chan-bp[aria-expanded="true"] .strip { box-shadow: 0 0 0 3px var(--ochre); }
+.bp-pane { margin-top: 30px; padding: 20px 16px 22px; border: 1px solid var(--line2); background: var(--sheet); }
+.bp-pane > .grp-t, .bpf-body > .grp-t { margin-bottom: 12px; }
+.cat-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 720px) { .cat-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1040px) { .cat-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.cat-tile { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 11px; border: 1px solid var(--line2); background: var(--paper); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.cat-tile:hover { border-color: var(--ink); }
+.cat-tile[aria-pressed="true"] { border-color: var(--ochre); box-shadow: inset 0 0 0 1px var(--ochre); background: #FBF4E6; }
+.cat-th { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; }
+.cat-th span { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+.cat-th img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cat-n { font-family: var(--serif); font-size: 17px; font-weight: 700; line-height: 1.3; }
+.cat-n .ser-now { font-family: var(--sans); }
+.cat-m { color: var(--muted); font-size: 12.5px; }
+.cat-s { color: var(--ink2); font-size: 12.5px; line-height: 1.5; }
+.cat-body:not(:empty) { margin-top: 18px; }
+/* 시리즈 안 나눔: 나눔 이름만 먼저 보이고, 누르면 그 나눔의 영상이 나와요 */
+details.reel-part { border-top: 1px solid var(--line); }
+details.reel-part:last-of-type { border-bottom: 1px solid var(--line); }
+details.reel-part + details.reel-part { margin-top: 0; }
+.ser-body > details.reel-part:first-of-type, .ser-body > .ser-note + details.reel-part { margin-top: 16px; }
+details.reel-part > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 12px 2px; list-style: none; cursor: pointer; }
+details.reel-part > summary::-webkit-details-marker { display: none; }
+details.reel-part > summary:hover .rp-n { text-decoration: underline; text-underline-offset: 3px; }
+.rp-n { font-size: 15.5px; font-weight: 700; }
+.rp-m { grid-column: 1; color: var(--muted); font-size: 12.5px; }
+.rp-tog { grid-row: 1 / span 2; grid-column: 2; padding: 5px 10px; border: 1px solid var(--line2); color: var(--ink2); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.rp-tog::after { content: "펼치기 ▾"; }
+details.reel-part[open] > summary .rp-tog::after { content: "접기 ▴"; }
+details.reel-part > .reel { margin: 8px 0 26px; }
+/* 2026-12-15 지훈님 요청(06:27 '얘도 너무 길어요. 성경의 주제들 28개가 일렬로 이어져있어요. 사람들 안 볼겁니다. 직관적으로 딱 눈에 들어오게 배치를 업데이트 해주세요. 큰 그림이 한눈에 들어오고, 그 다음 곁가지까지 들어가야 해요'): 자세히 창의 시리즈 지도 */
+.smap-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.smn { display: block; min-width: 0; padding: 9px 12px; border: 1px solid var(--line2); background: var(--sheet); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; line-height: 1.45; text-align: left; cursor: pointer; }
+.smn.nx { text-align: right; }
+.smn:hover { border-color: var(--ink); }
+.smn small { display: block; color: var(--muted); font-size: 12px; font-weight: 600; }
+.smn span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.smp { border-top: 1px solid var(--line); }
+.smp:last-of-type { border-bottom: 1px solid var(--line); }
+.smp > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding: 11px 2px; list-style: none; cursor: pointer; }
+.smp > summary::-webkit-details-marker { display: none; }
+.smp-n { font-size: 15px; font-weight: 700; }
+.smp-m { grid-column: 1; color: var(--muted); font-size: 12.5px; }
+.smp-m b { color: var(--ochre-ink); }
+.smp-tog { grid-row: 1 / span 2; grid-column: 2; color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.smp-tog::after { content: "펼치기 ▾"; }
+.smp[open] > summary .smp-tog::after { content: "접기 ▴"; }
+.smt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; padding: 4px 0 16px; }
+@media (min-width: 560px) { .smt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.smt { display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.smt-th { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+.smt-th img { width: 100%; height: 100%; object-fit: cover; }
+.smt-th .len { right: 4px; bottom: 7px; padding: 1px 5px; font-size: 11px; }
+.smt-t { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 13px; line-height: 1.45; }
+.smt-t i { margin-right: 5px; color: var(--muted); font-style: normal; font-weight: 700; }
+button.smt:hover .smt-t { text-decoration: underline; text-underline-offset: 3px; }
+.smt.cur { cursor: default; }
+.smt.cur .smt-th { box-shadow: inset 0 0 0 3px var(--ochre); }
+.smt-now { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 2px 6px; background: rgba(212, 160, 58, .95); color: var(--ink); font-size: 11.5px; font-weight: 700; text-align: center; }
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="index.html">그림과 질문 노트</a>
-    <nav aria-label="이 페이지 안에서"><a href="#sit">상황별로 찾기</a><a href="#pick">이번 주 추천</a><a href="#check">확인 기준</a><a href="#all">모든 자료</a></nav>
+    <nav aria-label="이 페이지 안에서"><a href="#sit">상황별로 찾기</a><a href="#pick">오늘의 한 편</a><a href="#check">확인 기준</a><a href="#all">모든 자료</a></nav><!-- 2026-12-15 지훈님 요청(06:23 '지금 대림절처럼 매일이나 매주... 적당한 간격으로 추천 영상을 띄워드리는 것도 괜찮을 것 같아요. 실제로 다 보려고 하면 힘들거든요. 그날그날 새롭게 작게나마 시작하도록 도와야죠' → 고른 답 '매일 한 편 + 이번 주 목록' · '성경 한 바퀴'): 이번 주 추천 → 오늘의 한 편 (영어 화면은 library-en.js가 그대로 This week's pick으로 옮겨요) -->
     <span class="here">자료 길잡이</span>
     <a class="lang" id="langBtn" href="?lang=en" lang="en" hreflang="en">English</a>
   </div>
@@ -925,7 +1033,7 @@ dialog#sheet::backdrop { background: rgba(27, 26, 23, .5); }
       <p class="kicker">자료 길잡이</p>
       <h1>질문 앞에서<br>꺼내 볼 자료</h1>
       <p class="lede">믿지 않는 가족과 이야기할 때, 공과를 준비할 때, 아이 신앙이 흔들릴 때. 그때그때 꺼내 쓸 수 있게 자료 <span data-n></span>개를 상황별로 골라 뒀어요.</p>
-      <div class="cta"><a class="btn" href="#sit">내 상황에서 찾기</a><a class="tlink" href="#pick">이번 주 추천 보기</a></div>
+      <div class="cta"><a class="btn" href="#sit">내 상황에서 찾기</a><a class="tlink" href="#pick">오늘의 한 편 보기</a></div>
       <p class="trust"><span data-flag></span><span>출처는 하나하나 직접 확인했어요 · <a href="#check">어떻게 골랐는지 보기</a></span></p>
     </div>
     <figure class="art hero-art">
@@ -943,11 +1051,12 @@ dialog#sheet::backdrop { background: rgba(27, 26, 23, .5); }
   </div>
 </section>
 
-<section class="pick" id="pick" aria-label="이번 주 추천 자료">
+<section class="pick" id="pick" aria-label="오늘의 한 편">
   <div class="wrap pick-in">
     <div class="pmedia" id="pmedia"></div>
     <div id="pinfo"></div>
   </div>
+  <div class="wrap pday" id="pday" hidden></div><!-- 2026-12-15 지훈님 요청(06:23 '지금 대림절처럼 매일이나 매주... 적당한 간격으로 추천 영상을 띄워드리는 것도 괜찮을 것 같아요. 실제로 다 보려고 하면 힘들거든요. 그날그날 새롭게 작게나마 시작하도록 도와야죠' → 고른 답 '매일 한 편 + 이번 주 목록' · '성경 한 바퀴'): 이번 주 일곱 편 · 절기 · 바쁜 날엔 1분 · 이어 보기 (한국어 화면만) -->
 </section>
 
 <section class="sec" id="check">
@@ -1039,7 +1148,7 @@ dialog#sheet::backdrop { background: rgba(27, 26, 23, .5); }
 <script src="qp-content.js?v=20261215.21"></script><!-- 2026-12-15 지훈님 요청(00:47 '이 채널 자체를 소개하고 싶은데요 … 판정은 빡세게' · 01:16 '판정까지 끝났다면 기준대로 싣을께요 · 우선 글 카드라도 이렇게 씁시다' · 05:08 '올려주세요'): 베리타스 포럼 유튜브 채널(yt-veritas)을 글 카드로 실음 — 판 번호 올림 --><!-- 2026-12-15 지훈님 요청(00:36 '바이블 프로젝트는 판정 빡세게 … 영상 목록 전체를 만들어서 업로드 합시다' · 00:14 '쭉쭉 다 만드세요'): 1분 안팎의 짧은 영상 15편을 실음 — 낱말 영상 12편은 '성경 낱말 시리즈'에 갈래 둘로 더하고, 성경 베이직 3편은 '성경 읽는 법' 칸에 새 시리즈로 넣음. 한국어 영상에 자막이 없어 영어 원본 쇼츠의 자막을 끝까지 읽고 성경과 대조함. 내용을 확인하지 못한 3편(성경 번역의 역사 · 판단 · 좋은 열매)은 싣지 않음 — 판 번호 올림 --><!-- 2026-12-15 지훈님 요청(00:36 '바이블 프로젝트는 판정 빡세게 … 영상 목록 전체를 만들어서 업로드 합시다' · 00:14 '쭉쭉 다 만드세요'): 토라 시리즈 7편과 지혜서 시리즈 3편(사이트의 '구약 각 권 개요'와 다른, 먼저 만든 짧은 영상의 한국어판)을 '성경 각 권' 칸에 새 시리즈 둘로 실음 — 창세기 2편은 영어 원본 자막, 나머지 8편은 한국어 자동 자막을 끝까지 읽고 성경과 대조함 — 판 번호 올림 --><!-- 2026-12-15 지훈님 요청(00:36 '바이블 프로젝트는 판정 빡세게 … 영상 목록 전체를 만들어서 업로드 합시다' · 00:14 '쭉쭉 다 만드세요'): 쉐마 시리즈 6편과 나쁜 단어 3편 · 원어 2편을 새 시리즈 둘로 실음 — 한국어 영상에 자막이 없어 영어 원본 자막(옛 원본은 원본에 달린 한국어 자막, 뜻이 흐린 곳은 재생기의 영어 자막)을 끝까지 읽고 성경과 대조함 — 판 번호 올림 --><!-- 2026-12-15 지훈님 요청(00:36 '바이블 프로젝트는 판정 빡세게 … 영상 목록 전체를 만들어서 업로드 합시다' · 00:14 '쭉쭉 다 만드세요'): 영적 존재들 시리즈 7편과 왕 같은 제사장 시리즈 6편을 새 시리즈 둘로 실음 — 자막 없는 영상이라 영어 원본 자막(원본에 달린 한국어 자막 포함)을 끝까지 읽고 성경과 대조하고, 학자들 사이에 갈리는 읽기(천상 회의 · 주님의 천사 등)는 판정표에 따로 적음 — 판 번호 올림 --><!-- 2026-12-15 지훈님 요청(00:36 '바이블 프로젝트는 판정 빡세게 … 영상 목록 전체를 만들어서 업로드 합시다' · 00:14 '쭉쭉 다 만드세요'): 성경을 어떻게 읽을 것인가 시리즈 11~19편(시편 · 선지서 · 율법 · 솔로몬의 책 · 복음서 · 비유 · 신약 서신 2편 · 묵시문학)을 실어 이 시리즈 19편을 다 채움 — 자막 없는 영상이라 영어 원본 자막을 끝까지 읽고 성경과 대조하고, 판정표에 그렇게 적음 — 판 번호 올림 --><!-- 2026-12-15 지훈님 요청(00:36 '바이블 프로젝트는 판정 빡세게 … 영상 목록 전체를 만들어서 업로드 합시다' · 00:14 '쭉쭉 다 만드세요'): 성경을 어떻게 읽을 것인가 시리즈 1~10편(성경이란 · 이야기 · 문학 양식 · 묵상 문학 · 줄거리 · 등장인물 · 배경 · 구성 패턴 · 시의 기법 · 시의 은유)을 새 갈래 '성경 읽는 법'의 새 시리즈로 실음 — 자막 없는 영상이라 영어 원본 자막(원본에 달린 한국어 자막 포함)을 끝까지 읽고 성경과 대조하고, 판정표에 그렇게 적음 — 판 번호 올림 --><!-- 2026-12-15 지훈님 요청(00:36 '바이블 프로젝트는 판정 빡세게 … 영상 목록 전체를 만들어서 업로드 합시다' · 00:14 '쭉쭉 다 만드세요'): 성경의 주제들 나머지 13편(성전·추방·하늘과 땅·언약·제사와 속죄·거룩·나그네의 삶·여호와의 날·하나님 나라의 복음·메시아·율법·공동체 성경 읽기·관대함)을 실어 이 묶음 28편을 다 채움 — 자막 없는 영상이라 영어 원본 자막(원본에 달린 한국어 자막 포함)을 끝까지 읽고 성경과 대조하고, 판정표에 그렇게 적음 — 판 번호 올림 --><!-- 2026-12-15 지훈님 요청(00:36 '바이블 프로젝트는 판정 빡세게 … 영상 목록 전체를 만들어서 업로드 합시다' · 00:14 '쭉쭉 다 만드세요'): 성경의 주제들 12편(용·도시·기름 부음·하나님·나중 된 자·복과 저주·영생·시험·생명의 물·생명나무·인자·안식일)을 '성경의 주제들' 묶음에 갈래를 나눠 실음 — 자막 없는 10편은 영어 원본 자막을 끝까지 읽고 성경과 대조하고, 판정표에 그렇게 적음 — 판 번호 올림 --><!-- 2026-12-15 지훈님 요청(00:36 '바이블 프로젝트는 판정 빡세게 … 영상 목록 전체를 만들어서 업로드 합시다' · 00:14 '쭉쭉 다 만드세요'): 눈으로 보는 성경 해석 7편(창세기 1장 · 시편 8편 · 잠언 8장 · 시편 148편 · 요한복음 1장 · 시편 1편 · 이사야 61장)을 새 시리즈로 실음 — 이사야 61장은 한국어 자동 자막을, 나머지 6편은 한국어 영상에 자막이 없어 영어 원본 자막을 끝까지 읽고 성경과 대조하고, 판정표에 그렇게 적음 — 판 번호 올림 --><!-- 2026-12-15 지훈님 요청(00:36 '바이블 프로젝트는 판정 빡세게 … 영상 목록 전체를 만들어서 업로드 합시다' · 00:14 '쭉쭉 다 만드세요'): 하나님의 성품 시리즈 6편(출애굽기 34:6-7과 다섯 낱말)을 새 시리즈로 실음 — 한국어 영상에 자막이 없어 영어 원본 자막을 끝까지 읽고 성경과 대조하고, 판정표에 그렇게 적음 — 판 번호 올림 --><!-- 2026-12-15 지훈님 요청(00:36 '바이블 프로젝트는 판정 빡세게 … 영상 목록 전체를 만들어서 업로드 합시다' · 00:14 '쭉쭉 다 만드세요'): 눈으로 보는 성경 해석(산상수훈) 6편을 산상수훈 시리즈 안 두 번째 갈래로 실음 — 3편은 한국어 자동 자막을, 나머지 5편은 영어 원본 자막(유튜브에 없는 2편은 BibleProject 누리집 영상의 영어 자막)을 끝까지 읽고 대조. 먼저 볼 곳은 한국어 영상 설명의 장 시각을 따름 — 판 번호 올림 --><!-- 2026-12-15 지훈님 요청(00:36 '바이블 프로젝트는 판정 빡세게 … 영상 목록 전체를 만들어서 업로드 합시다' · 00:14 '쭉쭉 다 만드세요'): 산상수훈 시리즈 10편(예고편은 빼고)을 새 시리즈로 실음 — 4·5편은 한국어 자동 자막을, 나머지 8편은 한국어 영상에 자막이 없어 영어 원본 자막을 끝까지 읽고 마태복음 5~7장과 대조. 시리즈 갈래에 '성경 본문 깊이 읽기'를 새로 둠 — 판 번호 올림 --><!-- 2026-12-15 지훈님 요청(00:36 '바이블 프로젝트는 판정 빡세게 … 영상 목록 전체를 만들어서 업로드 합시다' · 00:14 '쭉쭉 다 만드세요'): 누가복음-사도행전 시리즈 나머지 8편(누가복음 3~24장 4편 · 사도행전 4편)을 실음 — 누가복음 4편은 한국어 자동 자막을 끝까지 읽고 성경과 대조, 사도행전 4편은 한국어 영상에 자막이 없어 영어 원본 자막으로 확인하고 판정표에 그렇게 적음. 시리즈가 아홉 편이 되어 성탄 철 표시는 새 '성탄 영상' 묶음(누가복음 1~2장 한 편)으로 옮김 — 판 번호 올림 --><!-- 2026-12-15 지훈님 요청(00:14 '계속 만듭시다. 쭉쭉 다 만드세요' · 00:36 '바이블 프로젝트는 판정 빡세게 … 영상 목록 전체를 만들어서 업로드 합시다'): 신약 개요 묶음 3(데살로니가전후서 · 디모데전후서 · 디도서 · 빌레몬서 · 히브리서 · 야고보서 · 베드로전후서 · 요한1~3서 · 유다서 12편) — 한국어 자동 자막을 끝까지 읽고 성경 본문과 맞춰 보고, 틀린 곳은 영어 원본에 붙은 한국어 자막과도 견줘 본 뒤 실음 — 판 번호 올림 --><!-- 2026-12-15 지훈님 요청(00:14 '계속 만듭시다. 쭉쭉 다 만드세요' · 00:36 '바이블 프로젝트는 판정 빡세게 … 영상 목록 전체를 만들어서 업로드 합시다'): 신약 개요 묶음 2(사도행전 2편 · 로마서 2편 · 고린도전후서 · 갈라디아서 · 에베소서 · 빌립보서 · 골로새서) — 한국어 자동 자막을 끝까지 읽고 성경 본문과 맞춰 본 뒤 실음 — 판 번호 올림 --><!-- 2026-12-15 지훈님 요청(00:14 '계속 만듭시다. 쭉쭉 다 만드세요' · 00:36 '바이블 프로젝트는 판정 빡세게 … 영상 목록 전체를 만들어서 업로드 합시다'): 신약 개요 묶음 1(신약 개요 · 마태 2편 · 마가 · 누가 2편 · 요한 13~21장) — 한국어 자동 자막을 끝까지 읽고 성경 본문과 맞춰 보고, 헷갈리는 대목은 영어 원본에 붙은 한국어 자막과도 견줘 본 뒤 실음 — 판 번호 올림 --><!-- 2026-12-15 지훈님 요청(00:14 '계속 만듭시다. 쭉쭉 다 만드세요' · 00:36 '바이블 프로젝트는 판정 빡세게 … 영상 목록 전체를 만들어서 업로드 합시다'): 구약 개요 묶음 5(구약/타나크 개요 1편, 구약 시리즈 맨 앞) — 한국어 자동 자막을 끝까지 읽고 성경 본문과 맞춰 보고, 헷갈리는 대목은 영어 원본에 붙은 한국어 자막과도 견줘 본 뒤 실음 — 판 번호 올림 --><!-- 2026-12-15 지훈님 요청(00:14 '계속 만듭시다. 쭉쭉 다 만드세요' · 00:36 '바이블 프로젝트는 판정 빡세게 … 영상 목록 전체를 만들어서 업로드 합시다'): 구약 개요 묶음 4(호세아~말라기, 열두 소예언서 12편) — 한국어 자동 자막을 끝까지 읽고 성경 본문과 맞춰 보고, 틀린 곳은 영어 원본에 붙은 한국어 자막과도 견줘 본 뒤 실음 — 판 번호 올림 --><!-- 2026-12-15 지훈님 요청(00:14 '계속 만듭시다. 쭉쭉 다 만드세요' · 00:36 '바이블 프로젝트는 판정 빡세게 … 영상 목록 전체를 만들어서 업로드 합시다'): 구약 개요 묶음 3(이사야 2편·예레미야·에스겔 2편·다니엘) — 한국어 자동 자막을 끝까지 읽고 성경 본문과 맞춰 본 뒤 실음 — 판 번호 올림 --><!-- 2026-12-15 지훈님 요청(00:14 '계속 만듭시다. 쭉쭉 다 만드세요' · 00:36 '바이블 프로젝트는 판정 빡세게 … 영상 목록 전체를 만들어서 업로드 합시다'): 구약 개요 묶음 2(욥기·시편·잠언·전도서·아가·예레미야애가 6편) — 한국어 자동 자막을 끝까지 읽고 성경 본문과 맞춰 본 뒤 실음 — 판 번호 올림 --><!-- 2026-12-15 지훈님 요청(00:14 '계속 만듭시다. 쭉쭉 다 만드세요' · 00:36 '바이블 프로젝트는 판정 빡세게 … 문제가 없거나 표지에 적고 싣을만하다면 기준에 따라서 영상 목록 전체를 만들어서 업로드 합시다'): 구약 개요 10편(민수기~에스더)을 넣어 판 번호 올림 --><!-- 2026-12-14 지훈님 요청(14:33 '좋습니다' — 성탄 자료를 대림절처럼 확인해서 넣기): 성탄 영상을 넣어 판 번호 올림 --><!-- 2026-12-14 지훈님 요청(14:07 '넵 좋습니다'): 대림절 시리즈 4편을 넣어 판 번호 올림 --><!-- 2026-12-14 판정표 12/9 메모('사생활 부분은 빼고, 자세한 건 이 시트에만')를 따라 사이트 표시는 '개인적인 잘못을 스스로 고백'으로 — 리폼드 저널 서평(비판)도 더함 — 판 번호 올림 --><!-- 2026-12-14 지훈님 요청(13:32 '켈러… 표기만 하고 넘기면 돼요' · 13:24 '저자 개인의 스캔들이라면 표기만 제대로'): 다시 판정한 책 3권 되살림 — 판 번호 올림 --><!-- 2026-12-14 지훈님 요청(13:24 '남은 기존 책 4권을 입문서 기준으로 정식 판정' → '네 좋습니다'): 기존 책 4권 정식 판정(만든 곳·조심할 점 보탬) — 판 번호 올림 --><!-- 2026-12-14 지훈님 요청(12:37 '판정에 걸릴 것 같다 싶은 것들은 가차없이 다시 보류로 바꾸고 내려버리세요. 정말 대다수가 동의할만한 검증된, 수준 높은 도서들만'): 책 13권 판정 보류로 내리고 새 책 7권 수록 — 판 번호 올림 --><!-- 2026-12-14 지훈님 요청(04:13): 대영박물관·사해 사본 도서관 수록 — 판 번호 올림 --><!-- 2026-12-09 지훈님 요청(13:25): 김학철 대표 강의 ③ — 판 번호 올림 --><!-- 2026-12-09 지훈님 요청(13:25): 바이블프로젝트 '기준 통과' — 판 번호 올림 · 2026-12-09 지훈님 요청: 창조과학회 판정 까닭을 '입장 차이 / 사실 오류'로 나눠 설명 — 바뀐 글이 바로 보이게 판 번호 올림 --><!-- 2026-12-09 지훈님 요청(18:01): 입문서 기준(초안)으로 쉬운 책 2권 정식 판정 — 『바울과 은혜의 능력』은 입문서 책장에 두고 '심화 · 교사·성경공부 인도자'로 표시 — 판 번호 올림 --><!-- 2026-12-09 지훈님 요청(18:23): 지저스월드 수록 — 판 번호 올림 -->
 <!-- 영어판(?lang=en): qp-en.js가 영어 내용과 번역 엔진(qp-content-en.js)을 부르고, 이 페이지 사전(library-en.js)을 더 불러와요. 한국어 화면에는 아무 영향이 없어요 -->
 <script src="qp-en.js?v=20261214.6"></script><!-- 2026-12-14 지훈님 요청(12:37 '판정에 걸릴 것 같다 싶은 것들은 가차없이 다시 보류로 바꾸고 내려버리세요. 정말 대다수가 동의할만한 검증된, 수준 높은 도서들만'): 영어 내용(qp-content-en.js)에서 내린 책 13권을 막음 — 판 번호 올림 --><!-- 2026-12-14 지훈님 요청(04:13): 대영박물관·사해 사본 도서관 수록 — 판 번호 올림 --><!-- 2026-12-09 지훈님 요청(13:25): 김학철 대표 강의 ③ — 판 번호 올림 --><!-- 2026-12-09 지훈님 요청(13:25): 바이블프로젝트 '기준 통과' — 판 번호 올림 · 2026-12-09 지훈님 요청: 창조과학회 판정 까닭을 '입장 차이 / 사실 오류'로 나눠 설명 — 영어 자료 판 번호 올림 --><!-- 2026-12-09 지훈님 요청(18:01): 입문서 기준(초안)으로 쉬운 책 2권 정식 판정 — 『바울과 은혜의 능력』은 입문서 책장에 두고 '심화 · 교사·성경공부 인도자'로 표시 — 판 번호 올림 --><!-- 2026-12-09 지훈님 요청(18:23): 지저스월드 수록 — 판 번호 올림 -->
-<script>if (window.QP_LANG === "en") document.write('<script src="library-en.js?v=20261215.1"><\/script>');</script><!-- 2026-12-15 지훈님 요청(00:00): 죠이북스 표지 — 영어판 '표지 제공' 출처 이름(Joy Books)을 영어 사전에 더함, 판 번호 올림 --><!-- 2026-12-14 지훈님 요청(12:34): 두란노 표지 — 영어판 '표지 제공' 출처 이름(Duranno)을 영어 사전에 더함, 판 번호 올림 · 2026-12-09 지훈님 요청(15:14): ③을 김학철과 같은 두괄식 틀로(결론 → 핵심 주장 → 곁가지), 근거도 묶음으로 — 영어 사전 판 번호 올림 · 2026-12-09 지훈님 요청(15:05): ③을 두괄식으로(결론 → 핵심 주장 → 곁가지), 근거도 나눠 보여 줌 — 영어 사전 판 번호 올림 · 2026-12-09 지훈님 요청(13:25): 김학철 대표 강의 ③ — 영어 사전 판 번호 올림 · 2026-12-09 지훈님 요청(14:15): 비아토르 표지 — 영어 사전 판 번호 올림 · 2026-12-09 지훈님 요청: 창조과학회 판정 까닭을 '입장 차이 / 사실 오류'로 나눠 설명 — 영어 사전 판 번호 올림 --><!-- 2026-12-09 지훈님 요청(18:01): 입문서 기준(초안)으로 쉬운 책 2권 정식 판정 — 『바울과 은혜의 능력』은 입문서 책장에 두고 '심화 · 교사·성경공부 인도자'로 표시 — 판 번호 올림 --><!-- 2026-12-09 지훈님 요청(18:23): 지저스월드 수록 — 판 번호 올림 --><!-- 2026-12-14 지훈님 요청(04:13): 대영박물관·사해 사본 도서관 수록 — 판 번호 올림 -->
+<script>if (window.QP_LANG === "en") document.write('<script src="library-en.js?v=20261215.2"><\/script>');</script><!-- 2026-12-15 지훈님 요청(00:00): 죠이북스 표지 — 영어판 '표지 제공' 출처 이름(Joy Books)을 영어 사전에 더함, 판 번호 올림 --><!-- 2026-12-14 지훈님 요청(12:34): 두란노 표지 — 영어판 '표지 제공' 출처 이름(Duranno)을 영어 사전에 더함, 판 번호 올림 · 2026-12-09 지훈님 요청(15:14): ③을 김학철과 같은 두괄식 틀로(결론 → 핵심 주장 → 곁가지), 근거도 묶음으로 — 영어 사전 판 번호 올림 · 2026-12-09 지훈님 요청(15:05): ③을 두괄식으로(결론 → 핵심 주장 → 곁가지), 근거도 나눠 보여 줌 — 영어 사전 판 번호 올림 · 2026-12-09 지훈님 요청(13:25): 김학철 대표 강의 ③ — 영어 사전 판 번호 올림 · 2026-12-09 지훈님 요청(14:15): 비아토르 표지 — 영어 사전 판 번호 올림 · 2026-12-09 지훈님 요청: 창조과학회 판정 까닭을 '입장 차이 / 사실 오류'로 나눠 설명 — 영어 사전 판 번호 올림 --><!-- 2026-12-09 지훈님 요청(18:01): 입문서 기준(초안)으로 쉬운 책 2권 정식 판정 — 『바울과 은혜의 능력』은 입문서 책장에 두고 '심화 · 교사·성경공부 인도자'로 표시 — 판 번호 올림 --><!-- 2026-12-09 지훈님 요청(18:23): 지저스월드 수록 — 판 번호 올림 --><!-- 2026-12-14 지훈님 요청(04:13): 대영박물관·사해 사본 도서관 수록 — 판 번호 올림 -->
 <script>
 {
 /* 영어판(?lang=en): 화면 글은 library-en.js와 qp-content-en.js가 영어로 바꿔요. 찾기 · 복사처럼 화면 밖에서 쓰는 글만 TR로 바꾸고,
@@ -1449,7 +1558,7 @@ const CH_HEAD = {
 };
 const chHead = id => { const h = CH_HEAD[id]; return `<a class="chead" href="${esc(RES[id].url)}" target="_blank" rel="noopener"><img class="cban" src="${esc(h.ban)}" alt="${esc(h.name)} 채널 첫 화면 배너" loading="lazy" decoding="async"><span class="cme"><img class="cava" src="${esc(h.ava)}" alt="" loading="lazy" decoding="async"><span><b>${esc(h.name)}</b><small>${esc(chanOf(id))} · 유튜브 채널</small></span></span><span class="ccap">채널 배너와 로고는 유튜브에서 그대로 불러와요.</span></a>`; };
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12.3-7.4a1 1 0 0 0 0-1.72L8.5 3.74A1 1 0 0 0 7 4.6z"/></svg>';
-const embed = yt => `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&playsinline=1" title="유튜브 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+const embed = (yt, start) => `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${start ? `&start=${Math.floor(start)}` : ""}" title="유튜브 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; /* 2026-12-15 지훈님 요청(06:31 '이 서비스를 많이 쓰면 쓸수록 그 상황에 어느정도 맞춰들어가는 서비스도 있으면 좋겠어요. 예를들어, 지난주와 같은 영상을 이번주나 다음주에도 추천하면 곤란하잖아요. 개인 브라우저나 따로 그 안에서 저장하게 하면 되겠죠 … 맞춤 설정으로 하게되면 알고리즘을 정교화하지 않는다면 오히려 답변품질이 더 떨어질 것 같긴 한데' · 06:38 '재생만 몇번 눌러보고 안봤다가 다시 진지하게 보려는 경우도 있을텐데요'): enablejsapi=1 — 재생기가 재생 위치를 알려 줘서 실제로 본 시간을 셀 수 있게 · start — 보다 만 곳부터 이어 보기 */
 const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>';
 const FLAG = (sm, id) => `<span class="flag${sm ? " sm" : ""}" title="진짜 있는 자료인지, 누가 만들었는지 확인했어요">${CHECK}출처 확인${sm ? "" : " · " + ((id && CHECKED_AT[id]) || CHECKED)}</span>`;
 
@@ -1524,20 +1633,73 @@ $("sits").innerHTML = SITS.map((s, i) => `<button class="sit" type="button" data
   <span class="arr" aria-hidden="true">→</span></button>`).join("");
 document.querySelectorAll(".art img").forEach(artState);
 
-/* 3 이번 주 추천 */
-const picks = PICKS.filter(id => RES[id] && ytOf(id));
+/* 2026-12-15 지훈님 요청(06:31 '이 서비스를 많이 쓰면 쓸수록 그 상황에 어느정도 맞춰들어가는 서비스도 있으면 좋겠어요. 예를들어, 지난주와 같은 영상을 이번주나 다음주에도 추천하면 곤란하잖아요. 개인 브라우저나 따로 그 안에서 저장하게 하면 되겠죠 … 맞춤 설정으로 하게되면 알고리즘을 정교화하지 않는다면 오히려 답변품질이 더 떨어질 것 같긴 한데' · 06:38 '재생만 몇번 눌러보고 안봤다가 다시 진지하게 보려는 경우도 있을텐데요'):
+   본 영상 기억 — 이 기기 브라우저(localStorage)에만 적고 서버로 보내지 않아요. 가입도 없어요.
+   '봤어요'는 재생을 누른 것으로 치지 않아요. 유튜브 재생기가 알려 주는 재생 위치(enablejsapi · postMessage — 실제 사이트에서 0.25초마다 들어오는 것을 2026-12-15에 확인)로
+   실제로 재생된 구간만 모아서(앞으로 건너뛴 곳은 빼고, 같은 곳을 다시 본 것은 한 번만) 영상 길이의 3분의 2를 넘으면 그때 적어요.
+   덜 본 영상은 어디까지 봤는지만 적어 두고(진행 막대 · '3:12부터 이어 보기'), 오늘의 한 편에서 건너뛰지 않아요.
+   쓰는 곳: ① 오늘의 한 편이 이미 본 영상이면 아직 안 본 다음 영상 ② 목록 · 시리즈 지도 · 도우미 답의 '✓ 봤어요'와 진행 막대 ③ 이어 보기 ④ 자세히 창에서 직접 붙이고 지우기 · 기록 지우기.
+   취향을 짐작해서 순서를 바꾸지는 않아요 — 자료가 몇백 개뿐이면 짐작이 빗나가 오히려 고른 순서보다 나빠지고, 비슷한 것만 보게 되니까요 */
+const SEEN_KEY = "qp-seen-v1";
+const loadSeen = () => { try { const v = JSON.parse(localStorage.getItem(SEEN_KEY) || "null"); if (v && v.ids && typeof v.ids === "object") return { ids: v.ids, pos: v.pos && typeof v.pos === "object" ? v.pos : {}, last: String(v.last || "") }; } catch (e) {} return { ids: {}, pos: {}, last: "" }; };
+let SEEN = loadSeen();
 const dayNo = d => Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5);
-const weeks = Math.floor((dayNo(new Date()) - dayNo(PICK_FROM)) / 7);
-const PICK = picks.length ? picks[((weeks % picks.length) + picks.length) % picks.length] : IDS[0];
-function showPick(play) {
-  const r = RES[PICK], v = VID[PICK], yt = ytOf(PICK);
-  $("pmedia").innerHTML = play ? embed(yt) : `<button class="facade" type="button" data-play="${PICK}" aria-label="${esc(r.title)} 재생">${thumbImg(PICK)}<span class="play">${PLAY}</span>${v ? `<span class="len">${len(v[0])}</span>` : ""}</button>`;
+const isSeen = id => !!SEEN.ids[id];
+const posOf = id => (!SEEN.ids[id] && SEEN.pos[id] && SEEN.pos[id][0]) || 0;
+const vlen = id => (VID[id] && VID[id][0]) || 0;
+let seenT = 0, seenDirty = false; /* 바뀐 것이 있을 때만 써요 — 창을 닫거나 새로 고칠 때 다른 탭의 기록을 덮어쓰지 않게 */
+const saveSeen = now => { seenDirty = true; clearTimeout(seenT); const w = () => { if (!seenDirty) return; seenDirty = false; try { localStorage.setItem(SEEN_KEY, JSON.stringify(SEEN)); } catch (e) {} }; if (now) w(); else seenT = setTimeout(w, 1500); };
+const seenMark = id => LB_EN ? "" : isSeen(id) ? `<span class="seen-mk">✓ 봤어요</span>` : posOf(id) && vlen(id) ? `<span class="pbar" aria-hidden="true"><i style="width:${Math.min(96, Math.max(4, Math.round(posOf(id) / vlen(id) * 100)))}%"></i></span>` : "";
+const wline = id => isSeen(id) ? `<span class="ok">✓ 봤어요</span><button class="wbtn" type="button" data-unsee="${id}">봤어요 표시 지우기</button>`
+  : `${posOf(id) ? `<button class="wbtn go" type="button" data-resume="${id}">${len(posOf(id))}부터 이어 보기</button>` : ""}<button class="wbtn" type="button" data-see="${id}">다 본 영상이면 '봤어요'로 표시</button>`;
+function paintSeen(id) { /* 이미 그려진 목록에서 그 영상의 표시만 바꿔요 */
+  document.querySelectorAll(`[data-res="${id}"] .frame, [data-res="${id}"] .smt-th, [data-res="${id}"] .pd-th`).forEach(f => { f.querySelectorAll(".seen-mk, .pbar").forEach(x => x.remove()); f.insertAdjacentHTML("beforeend", seenMark(id)); });
 }
-{
-  const r = RES[PICK], m = M(PICK), v = VID[PICK];
+function setSeen(id, on) {
+  if (!RES[id]) return;
+  if (on) { if (!SEEN.ids[id]) SEEN.ids[id] = dayNo(new Date()); } else delete SEEN.ids[id];
+  delete SEEN.pos[id]; saveSeen(true); paintSeen(id); seenChanged(id);
+}
+const addRange = (r, a, b) => { const out = []; let x = a, y = b, put = false; /* 재생된 구간 [a, b]를 겹치지 않게 더해요 */
+  for (const [p, q] of r) { if (q < x - .6) out.push([p, q]); else if (p > y + .6) { if (!put) { out.push([x, y]); put = true; } out.push([p, q]); } else { x = Math.min(x, p); y = Math.max(y, q); } }
+  if (!put) out.push([x, y]); return out; };
+const WATCH = new WeakMap();
+const watchHello = fr => { try { fr.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"); } catch (e) {} };
+function trackPlayer(box, id) { /* box 안에 방금 넣은 유튜브 재생기를 지켜봐요 */
+  const fr = box && box.querySelector("iframe"); if (!fr || !RES[id]) return;
+  const w = { id, dur: vlen(id), r: ((SEEN.pos[id] || [])[1] || []).map(x => [x[0], x[1]]), last: -1, got: false };
+  fr.addEventListener("load", () => { try { WATCH.set(fr.contentWindow, w); } catch (e) {} watchHello(fr); [700, 1600, 3200].forEach(t => setTimeout(() => { if (!w.got) watchHello(fr); }, t)); });
+  SEEN.last = id; saveSeen();
+}
+addEventListener("message", e => {
+  if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin) || !e.source) return;
+  const w = WATCH.get(e.source); if (!w) return;
+  let d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+  const i = d && d.event === "infoDelivery" && d.info; if (!i) return;
+  w.got = true; if (i.duration > 0) w.dur = i.duration;
+  if (typeof i.currentTime !== "number") return;
+  const t = i.currentTime; if (w.last >= 0 && t > w.last && t - w.last < 4) w.r = addRange(w.r, w.last, t); w.last = t;
+  if (isSeen(w.id) || !w.dur) return;
+  if (w.r.reduce((n, [p, q]) => n + q - p, 0) >= w.dur * 2 / 3) { setSeen(w.id, true); return; }
+  const sec = Math.floor(t); if (sec >= 5 && sec < w.dur - 15) { SEEN.pos[w.id] = [sec, w.r.map(([p, q]) => [Math.floor(p), Math.ceil(q)])]; SEEN.last = w.id; saveSeen(); }
+});
+addEventListener("pagehide", () => { if (seenDirty) saveSeen(true); });
+addEventListener("storage", e => { if (e.key === SEEN_KEY) { SEEN = loadSeen(); seenChanged(""); } }); /* 다른 탭에서 바뀌면 따라가요 */
+
+/* 3 이번 주 추천 — 2026-12-15 지훈님 요청(06:23 '지금 대림절처럼 매일이나 매주... 적당한 간격으로 추천 영상을 띄워드리는 것도 괜찮을 것 같아요. 실제로 다 보려고 하면 힘들거든요. 그날그날 새롭게 작게나마 시작하도록 도와야죠' → 고른 답 '매일 한 편 + 이번 주 목록' · '성경 한 바퀴'): 한국어 화면은 '오늘의 한 편'이에요. PICK은 아래 시리즈(SERIES) 뒤 '오늘의 한 편'에서 다시 정하고 그 자리에서 그려요. 영어 화면은 지금처럼 한 주에 한 편 */
+const picks = PICKS.filter(id => RES[id] && ytOf(id));
+const weeks = Math.floor((dayNo(new Date()) - dayNo(PICK_FROM)) / 7);
+let PICK = picks.length ? picks[((weeks % picks.length) + picks.length) % picks.length] : IDS[0];
+function showPick(play, start) {
+  const r = RES[PICK], v = VID[PICK], yt = ytOf(PICK);
+  $("pmedia").innerHTML = play ? embed(yt, start) : `<button class="facade" type="button" data-play="${PICK}" aria-label="${esc(r.title)} 재생">${thumbImg(PICK)}<span class="play">${PLAY}</span>${v ? `<span class="len">${len(v[0])}</span>` : ""}</button>`;
+  if (play) trackPlayer($("pmedia"), PICK);
+}
+function renderPick(kick) {
+  const r = RES[PICK], m = M(PICK), v = VID[PICK], note = LB_EN ? "" : pickNote();
   showPick(false);
-  $("pinfo").innerHTML = `<p class="kicker">이번 주 추천</p><p class="no">${NO(PICK)}</p><h2>${esc(Q(PICK))}</h2>
-    <p class="ptitle">${esc(r.title)}</p><p class="by">${esc(r.by)} · ${esc(r.kind)}${v ? ` ${lenKo(v[0])} · 무료` : ""}</p>
+  $("pinfo").innerHTML = `<p class="kicker">${kick}</p><p class="no">${NO(PICK)}</p><h2>${esc(Q(PICK))}</h2>
+    <p class="ptitle">${esc(r.title)}</p><p class="by">${esc(r.by)} · ${esc(r.kind)}${v ? ` ${lenKo(v[0])} · 무료` : ""}</p>${LB_EN ? "" : `<p class="pskip" id="pnote"${note ? "" : " hidden"}>${note}</p>`}
     <p class="note">${esc(T(PICK))}</p>
     <dl><div><dt>누구에게</dt><dd>${esc(m.f || "-")}</dd></div>${m.c ? `<div><dt>조심할 점</dt><dd>${esc(m.c)}</dd></div>` : ""}<div><dt>확인</dt><dd>${FLAG()}</dd></div></dl>
     <div class="cta"><button class="btn" type="button" data-play="${PICK}">여기서 보기</button><button class="btn line" type="button" data-res="${PICK}">뭐라고 건넬지 보기</button></div>`;
@@ -1567,7 +1729,7 @@ const CHAN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" 
 const searchMock = id => { const ch = chanOf(id), h = CH_HEAD[id];
   if (h) return `<span class="ysearch chp"><img class="chp-ban" src="${esc(h.ban)}" alt="" loading="lazy" decoding="async"><span class="chp-me"><img class="chp-ava" src="${esc(h.ava)}" alt="" loading="lazy" decoding="async"><span class="chp-t"><b>${esc(h.name)}</b><small>${esc(ch)} · 공식 채널로 연결돼요</small></span></span></span>`;
   return `<span class="ysearch"><span class="sbar">${ch ? CHAN_SVG : SEARCH_SVG}<span>${esc(ch || queryOf(id))}</span></span><span class="snote">${ch ? "공식 채널로 연결돼요" : "유튜브 검색 결과로 연결돼요"}</span></span>`; };
-const frameObj = id => { const v = VID[id], yt = ytOf(id); return `<span class="strip"><span class="frame">${yt ? `${thumbImg(id)}<span class="play">${PLAY}</span>${v ? `<span class="len">${len(v[0])}</span>` : ""}` : searchMock(id)}</span></span>`; };
+const frameObj = id => { const v = VID[id], yt = ytOf(id); return `<span class="strip"><span class="frame">${yt ? `${thumbImg(id)}<span class="play">${PLAY}</span>${v ? `<span class="len">${len(v[0])}</span>` : ""}` : searchMock(id)}${yt ? seenMark(id) : ""}</span></span>`; }; /* 2026-12-15 지훈님 요청(06:31 '이 서비스를 많이 쓰면 쓸수록 그 상황에 어느정도 맞춰들어가는 서비스도 있으면 좋겠어요. 예를들어, 지난주와 같은 영상을 이번주나 다음주에도 추천하면 곤란하잖아요. 개인 브라우저나 따로 그 안에서 저장하게 하면 되겠죠 … 맞춤 설정으로 하게되면 알고리즘을 정교화하지 않는다면 오히려 답변품질이 더 떨어질 것 같긴 한데' · 06:38 '재생만 몇번 눌러보고 안봤다가 다시 진지하게 보려는 경우도 있을텐데요'): 본 영상 표시 */
 const winObj = id => { const r = RES[id]; return `<span class="win"><span class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-url">${esc(host(r.url) || "주소 없음")}</span>${isEn(r) ? `<span class="win-en">영어</span>` : ""}</span><span class="win-page"><span class="win-kind">${esc(r.kind)}</span><span class="win-title">${esc(r.title)}</span><span class="win-lines"><i></i><i></i><i></i></span></span></span>`; };
 const hotObj = id => { const [n, l, sub] = HOT[id]; return `<span class="hot-card"><span class="hn">${n}</span><span class="hl">${esc(l)}</span><span class="hs">${esc(sub)}</span></span>`; };
 const bizObj = id => { const r = RES[id]; return `<span class="biz">${M(id).fail ? `<span class="zfail">사실과 다른 설명이 있어요</span>` : ""}<span class="zk">${esc(r.kind)}</span><span class="zn">${esc(r.title)}</span><span class="zs">${esc(r.by)}</span>${r.url ? `<span class="zw">${esc(host(r.url))}</span>` : ""}</span>`; }; /* 2026-12-09 지훈님 요청: 창조과학회 판정 까닭을 '입장 차이 / 사실 오류'로 나눠 설명 — 카드 표시도 같은 뜻으로 */
@@ -1695,6 +1857,64 @@ const adventWeek = d => { /* 다가오는 주일이 대림절 몇째 주일인�
 const sName = x => x.seasonName || x.name.replace(/ 시리즈$/, "");
 const seasonRank = x => x.id === "advent" && adventWeek(new Date())[0] < 0 ? 1 : 0;
 const seriesNow = () => SERIES.filter(inSeason).sort((a, b) => seasonRank(a) - seasonRank(b)).concat(SERIES.filter(x => !inSeason(x)));
+/* 2026-12-15 지훈님 요청(06:23 '지금 대림절처럼 매일이나 매주... 적당한 간격으로 추천 영상을 띄워드리는 것도 괜찮을 것 같아요. 실제로 다 보려고 하면 힘들거든요. 그날그날 새롭게 작게나마 시작하도록 도와야죠' → 고른 답 '매일 한 편 + 이번 주 목록' · '성경 한 바퀴'):
+   오늘의 한 편 — 2026년 12월 13일(주일)부터 하루 한 편씩 바이블프로젝트 영상으로 성경을 한 바퀴 돌아요.
+   구약 각 권 → 신약 각 권 → 성경의 주제 → 하나님의 성품 → 영적 존재 → 왕 같은 제사장 → 쉐마 → 낱말 → 읽는 법 → 베이직 → 토라 → 지혜서 → 누가복음-사도행전 → 산상수훈 → 눈으로 보는 성경 해석.
+   지금 207편이라 하루 한 편이면 2027년 7월 7일에 한 바퀴를 다 돌고, 다음 날부터 처음부터 다시 돌아요. 새 바이블프로젝트 시리즈는 SERIES에 넣으면 맨 뒤에 저절로 붙어요(절기 시리즈는 빼고 따로 한 줄로).
+   같은 날에는 누구에게나 같은 영상이라 반 아이들과 '오늘 영상' 이야기를 나눌 수 있어요. 이미 본 영상만 사람마다 건너뛰어요(위 '본 영상 기억').
+   아래 '이번 주'에는 주일~토요일 일곱 편과 절기 영상 · 바쁜 날엔 1분 · 이어 보기를 놓아요 */
+const DAILY_FROM = new Date(2026, 11, 13);
+const DAILY = (() => { const out = [], has = new Set();
+  ["ot", "nt", "theme", "character", "beings", "royalpriest", "shema", "words", "howto", "basics", "torah", "wisdom", "luke-acts", "sermon", "vc"].concat(SERIES.filter(x => x.maker === "바이블프로젝트").map(x => x.id))
+    .forEach(sid => { const x = SERIES.find(y => y.id === sid); if (x && !x.season) x.ids.forEach(id => { if (!has.has(id) && RES[id] && ytOf(id)) { has.add(id); out.push(id); } }); });
+  return out; })();
+const dIdx = d => dayNo(d) - dayNo(DAILY_FROM);
+const dailyAt = k => DAILY[((k % DAILY.length) + DAILY.length) % DAILY.length];
+const TODAY_K = dIdx(new Date()), TODAY_ID = DAILY.length ? dailyAt(TODAY_K) : "";
+const unseenFrom = (list, k) => { for (let j = 0; j < list.length; j++) { const id = list[(((k + j) % list.length) + list.length) % list.length]; if (!isSeen(id)) return id; } return ""; };
+const ONE_MIN = (SER_PARTS.words || []).filter(([t]) => t.includes("1분")).flatMap(([, a]) => a).concat((SERIES.find(x => x.id === "basics") || { ids: [] }).ids).filter(id => RES[id] && ytOf(id));
+const WD = ["주일", "월", "화", "수", "목", "금", "토"];
+const tShort = id => { const t = String(RES[id].title), m = t.match(/^.{1,24}?\s\d+\s·\s(.+)$/); return m ? m[1] : t; };
+let PICK_SKIP = "", CLR_ASK = false;
+if (!LB_EN && TODAY_ID) { PICK = TODAY_ID; if (isSeen(TODAY_ID) && SEEN.ids[TODAY_ID] < dayNo(new Date())) { const n = unseenFrom(DAILY, TODAY_K); if (n) { PICK = n; PICK_SKIP = TODAY_ID; } } }
+const kickKo = () => { const d = new Date(), w = d.getDay(); return `오늘의 한 편<span class="pk-dt"> · ${d.getMonth() + 1}월 ${d.getDate()}일 ${w ? WD[w] + "요일" : "주일"}</span>`; };
+function pickNote() {
+  if (LB_EN || !TODAY_ID) return "";
+  if (PICK_SKIP) return `✓ 오늘 차례인 「${esc(tShort(PICK_SKIP))}」 영상은 전에 보셔서, 아직 안 본 다음 영상을 띄웠어요. <button type="button" data-res="${PICK_SKIP}">원래 영상 보기</button>`;
+  if (isSeen(PICK)) return SEEN.ids[PICK] === dayNo(new Date()) ? `✓ 오늘 보셨어요. 내일은 「${esc(tShort(dailyAt(TODAY_K + 1)))}」 차례예요.` : `✓ 성경 한 바퀴를 다 보셨어요. 오늘부터는 두 번째로 보는 영상이에요.`;
+  const p = posOf(PICK); return p ? `지난번에 ${len(p)}까지 보셨어요. <button type="button" data-resume="${PICK}">${len(p)}부터 이어 보기</button>` : "";
+}
+const seasonPick = () => { const x = seriesNow().find(inSeason); if (!x) return null; const ids = x.ids.filter(id => RES[id] && ytOf(id)); if (!ids.length) return null;
+  if (x.id === "advent") { const [wk, sun] = adventWeek(new Date()); return wk >= 0 && ids[wk] ? { id: ids[wk], k: `대림절 ${["첫째", "둘째", "셋째", "넷째"][wk]} 주일(${sun.getMonth() + 1}월 ${sun.getDate()}일)` } : null; }
+  return { id: ids[0], k: `${sName(x)} 영상` }; };
+const contNext = () => { const l = SEEN.last; if (!l || !RES[l] || !ytOf(l)) return null; /* 보다 만 영상이 먼저, 다 봤으면 그 시리즈의 아직 안 본 다음 편 */
+  if (!isSeen(l)) { const p = posOf(l); return p && l !== PICK ? { id: l, p, k: "보다 만 영상", t: `${tShort(l)} · ${len(p)}부터` } : null; }
+  const x = seriesOf(l); if (!x) return null; const ids = x.ids.filter(id => RES[id] && ytOf(id));
+  for (let j = ids.indexOf(l) + 1; j < ids.length; j++) if (!isSeen(ids[j])) return ids[j] === PICK ? null : { id: ids[j], k: "이어 보기", t: `${x.name} ${j + 1}번째 · ${tShort(ids[j])}` };
+  return null; };
+function renderPday() {
+  const el = $("pday"); if (!el || LB_EN || !TODAY_ID) return;
+  const now = new Date(), t0 = dayNo(now), w0 = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay());
+  const tiles = WD.map((w, j) => { const d = new Date(w0.getFullYear(), w0.getMonth(), w0.getDate() + j), k = dIdx(d); if (k < 0) return ""; const id = dailyAt(k), td = dayNo(d) === t0;
+    return `<button class="pd-t${td ? " now" : ""}" type="button" data-res="${id}"${td ? ' aria-current="date"' : ""}><span class="pd-d">${td ? "오늘" : w}<small>${d.getMonth() + 1}.${d.getDate()}</small></span><span class="pd-th">${thumbImg(id)}${seenMark(id)}</span><span class="pd-n">${esc(tShort(id))}</span></button>`; }).join("");
+  const sp = seasonPick(), om0 = ONE_MIN.length ? unseenFrom(ONE_MIN, TODAY_K) || ONE_MIN[((TODAY_K % ONE_MIN.length) + ONE_MIN.length) % ONE_MIN.length] : "", om = om0 === PICK ? "" : om0, cn = contNext(), chips = [];
+  if (sp) chips.push(`<button class="pchip" type="button" data-res="${sp.id}"><b>${esc(sp.k)}</b><span>${esc(tShort(sp.id))}${isSeen(sp.id) ? " ✓" : ""}</span></button>`);
+  if (om) chips.push(`<button class="pchip" type="button" data-res="${om}"><b>바쁜 날엔 1분</b><span>${esc(tShort(om))}</span></button>`);
+  if (cn) chips.push(`<button class="pchip" type="button" data-res="${cn.id}"${cn.p ? " data-rs" : ""}><b>${esc(cn.k)}</b><span>${esc(cn.t)}</span></button>`);
+  const L = DAILY.length, round = Math.floor(TODAY_K / L) + 1, day = ((TODAY_K % L) + L) % L + 1, end = new Date(DAILY_FROM.getFullYear(), DAILY_FROM.getMonth(), DAILY_FROM.getDate() + round * L - 1);
+  const any = Object.keys(SEEN.ids).length + Object.keys(SEEN.pos).length;
+  el.innerHTML = `<div class="pd-h"><h3>이번 주</h3><p>성경 한 바퀴${round > 1 ? `(${round}바퀴째)` : ""} · ${L}편 중 ${day}번째 날 · 하루 한 편이면 ${end.getFullYear()}년 ${end.getMonth() + 1}월 ${end.getDate()}일에 한 바퀴를 다 돌아요</p></div>
+    <div class="pweek">${tiles}</div>${chips.length ? `<div class="pmore">${chips.join("")}</div>` : ""}
+    <p class="pmem">재생한 영상은 이 기기 브라우저에만 기억해요(서버로 보내지 않아요). 3분의 2 넘게 본 영상에 '✓ 봤어요'를 붙이고, 오늘의 한 편에서는 건너뛰어요.${any ? ` <button type="button" data-clr>${CLR_ASK ? "정말 지울까요? 한 번 더 누르면 지워요" : "기록 지우기"}</button>` : ""}</p>`;
+  el.hidden = false;
+}
+function seenChanged(id) { /* 봤어요가 바뀌면 이번 주 칸 · 오늘의 한 편 안내 · 자세히 창 줄만 다시 그려요(재생 중인 영상은 그대로) */
+  if (LB_EN) return; renderPday();
+  const n = $("pnote"); if (n) { const h = pickNote(); n.innerHTML = h; n.hidden = !h; }
+  const w = $("wline"); if (w && (!id || w.dataset.id === id)) w.innerHTML = wline(w.dataset.id);
+}
+renderPick(LB_EN ? "이번 주 추천" : kickKo());
+renderPday();
 /* 같은 곳·같은 저자·같은 시리즈 (자세히 창에서 이어 보기) */
 // 2026-12-14 지훈님 요청(12:37 '판정에 걸릴 것 같다 싶은 것들은 가차없이 다시 보류로 바꾸고 내려버리세요. 정말 대다수가 동의할만한 검증된, 수준 높은 도서들만'): 입문서 기준(필수 ①~④)으로 다시 보면 걸릴 것 같은 책 13권을 판정 보류로 바꾸고 내림. '내림 12-14' 표시를 풀면 되살아나요
 const FAMILY = [
@@ -1748,9 +1968,16 @@ function grouped(list, ids, inner) {
   }).join("");
 }
 const minutes = ids => Math.round(ids.reduce((a, id) => a + (VID[id] ? VID[id][0] : 0), 0) / 60);
-function serReel(x, ids) { /* 2026-12-14 지훈님 요청(23:57 '바이블 프로젝트 영상을 수십 개 넘게 만들게 되면 여기 창이 쭉 늘어지게 될 거예요. 깔끔하게 분류를 해서 접어 놓도록 하죠'): 큰 시리즈는 펼치면 안에서 다시 나눠요(SER_PARTS) */
+function serReelOld(x, ids) { /* 2026-12-14 지훈님 요청(23:57 '바이블 프로젝트 영상을 수십 개 넘게 만들게 되면 여기 창이 쭉 늘어지게 될 거예요. 깔끔하게 분류를 해서 접어 놓도록 하죠'): 큰 시리즈는 펼치면 안에서 다시 나눠요(SER_PARTS) */
   const P = SER_PARTS[x.id]; if (!P) return `<div class="reel">${ids.map(reelItem).join("")}</div>`;
   const used = new Set(), parts = P.map(([t, pids]) => { const a = pids.filter(id => ids.includes(id)); a.forEach(id => used.add(id)); return a.length ? `<div class="reel-part"><p class="grp-t">${esc(t)} <span>${a.length}편</span></p><div class="reel">${a.map(reelItem).join("")}</div></div>` : ""; }).join("");
+  const rest = ids.filter(id => !used.has(id)); return parts + (rest.length ? `<div class="reel-part"><div class="reel">${rest.map(reelItem).join("")}</div></div>` : ""); }
+const seenN = ids => LB_EN ? 0 : ids.filter(isSeen).length;
+function serReel(x, ids) { /* 2026-12-15 지훈님 요청(06:23 '바이블 프로젝트의 영상창이 너무 많아서 다른 채널들이 묻히는 감이 있어요. 바이블 프로젝트라는 한 범주안에 한번 더 묶는 게 어떨까 싶어요' → 고른 답 '채널 카드 한 줄' · 06:27 '직관적으로 딱 눈에 들어오게 배치를 업데이트 해주세요. 큰 그림이 한눈에 들어오고, 그 다음 곁가지까지 들어가야 해요'): 큰 시리즈의 나눔(토라 · 역사서…)은 이름만 먼저 보이게 접어 두고, 누르면 그 나눔의 영상이 나와요. 찾기 · 주제로 걸러졌을 땐 다 펼쳐요. 영어 화면은 전처럼(serReelOld) */
+  const P = SER_PARTS[x.id]; if (LB_EN || !P) return serReelOld(x, ids);
+  const open = ids.length < x.ids.filter(id => RES[id]).length, used = new Set();
+  const parts = P.map(([t, pids]) => { const a = pids.filter(id => ids.includes(id)); a.forEach(id => used.add(id)); if (!a.length) return ""; const k = seenN(a);
+    return `<details class="reel-part"${open ? " open" : ""}><summary><span class="rp-n">${esc(t)}</span><span class="rp-m">${a.length}편 · 모두 합쳐 약 ${minutes(a)}분${k ? ` · <b class="ser-seen">✓ ${k}편 봤어요</b>` : ""}</span><span class="rp-tog" aria-hidden="true"></span></summary><div class="reel">${a.map(reelItem).join("")}</div></details>`; }).join("");
   const rest = ids.filter(id => !used.has(id)); return parts + (rest.length ? `<div class="reel-part"><div class="reel">${rest.map(reelItem).join("")}</div></div>` : ""); }
 function seriesBox(x, ids, open, sm) { /* 2026-12-14 지훈님 요청(23:57 '바이블 프로젝트 영상을 수십 개 넘게 만들게 되면 여기 창이 쭉 늘어지게 될 거예요. 깔끔하게 분류를 해서 접어 놓도록 하죠'): sm = 한 줄짜리 접힌 칸 */
   const n = ids.filter(ytOf).length, first = ids[0];
@@ -1759,9 +1986,49 @@ function seriesBox(x, ids, open, sm) { /* 2026-12-14 지훈님 요청(23:57 '바
   const unit = n ? "편" : "개";
   return `<details class="ser${sm ? " sm" : ""}"${open ? " open" : ""}><summary>
     <span class="stack"><span class="sc">${ytOf(first) ? thumbImg(first) : searchMock(first)}</span><span class="cnt">${ids.length}${unit}</span></span>
-    <span><span class="ser-k">${esc(x.maker)}${inSeason(x) ? ' <span class="ser-now">이번 절기</span>' : ""}</span><span class="ser-n">${esc(x.name)}</span><span class="ser-m">${meta}</span>${sm ? "" : `<span class="ser-q">${esc(x.q)}</span>`}</span>
+    <span><span class="ser-k">${esc(x.maker)}${inSeason(x) ? ' <span class="ser-now">이번 절기</span>' : ""}</span><span class="ser-n">${esc(x.name)}</span><span class="ser-m">${meta}${seenN(ids) ? ` · <b class="ser-seen">✓ ${seenN(ids)}편 봤어요</b>` : ""}</span>${sm ? "" : `<span class="ser-q">${esc(x.q)}</span>`}</span>
     <span class="ser-tog"><span class="when-closed">${ids.length}${unit} 펼쳐 보기 ▾</span><span class="when-open">접기 ▴</span></span>
   </summary><div class="ser-body">${sm ? `<p class="ser-q in">${esc(x.q)}</p>` : ""}${x.note ? `<p class="ser-note">${esc(x.note)}</p>` : ""}${serReel(x, ids)}</div></details>`;
+}
+/* 2026-12-15 지훈님 요청(06:23 '바이블 프로젝트의 영상창이 너무 많아서 다른 채널들이 묻히는 감이 있어요. 바이블 프로젝트라는 한 범주안에 한번 더 묶는 게 어떨까 싶어요' → 고른 답 '채널 카드 한 줄' · 06:27 '직관적으로 딱 눈에 들어오게 배치를 업데이트 해주세요. 큰 그림이 한눈에 들어오고, 그 다음 곁가지까지 들어가야 해요'):
+   영상관 첫 화면은 채널 카드 한 줄(바이블프로젝트 · 과신대 · 김학철 · 베리타스)만 보여요. 바이블프로젝트 카드를 누르면 갈래 칸(교회 절기 · 성경 읽는 법 · 성경 각 권 · 본문 깊이 읽기 · 주제와 낱말)이 열리고,
+   갈래를 누르면 그 갈래의 시리즈가, 시리즈를 펼치면 나눔이 접힌 채로 나와요. '전체' 맨 아래 바이블프로젝트 묶음도 같은 갈래 칸을 써요. 영어 화면은 전처럼 */
+let BP_OPEN = false, BP_CAT = "", BP_LIST = [];
+const BP_CATS = () => SER_CATS.filter(([k]) => k !== "다른");
+function bpPane(list) { /* list = [[시리즈, ids]] — 바이블프로젝트 시리즈만 */
+  BP_LIST = list;
+  const cats = BP_CATS().map(([k, t]) => [k, t, list.filter(([x]) => catOf(x) === k)]).filter(([, , g]) => g.length);
+  const tiles = cats.map(([k, t, g]) => { const all = [...new Set(g.flatMap(([, a]) => a))], th = [...new Set(g.map(([, a]) => a[0]).concat(all))].slice(0, 3), now = g.some(([x]) => inSeason(x)), n = seenN(all);
+    return `<button class="cat-tile" type="button" data-bpcat="${k}" aria-pressed="${BP_CAT === k}"><span class="cat-th" aria-hidden="true">${th.map(id => `<span>${thumbImg(id)}</span>`).join("")}</span><span class="cat-n">${esc(t)}${now ? ' <span class="ser-now">이번 절기</span>' : ""}</span><span class="cat-m">${g.length}묶음 · ${all.length}편${n ? ` · <b class="ser-seen">✓ ${n}편 봤어요</b>` : ""}</span><span class="cat-s">${g.map(([x]) => esc(x.name.replace(/ 시리즈$/, ""))).join(" · ")}</span></button>`; }).join("");
+  const sel = cats.find(([k]) => k === BP_CAT);
+  return `<p class="grp-t">바이블프로젝트 · 갈래 ${cats.length}개 — 하나를 고르면 그 안의 시리즈가 나와요</p><div class="cat-tiles">${tiles}</div><div class="cat-body">${sel ? `<div class="series sm">${sel[2].map(([x, a]) => seriesBox(x, a, sel[2].length === 1, true)).join("")}</div>` : ""}</div>`;
+}
+function chanRow(found) { /* found = [[시리즈, ids]] — 영상관에서 찾기 · 주제를 고르지 않았을 때 */
+  const bp = found.filter(([x]) => x.maker === "바이블프로젝트"), chans = found.filter(([x]) => x.maker !== "바이블프로젝트").flatMap(([, a]) => a);
+  BP_LIST = bp; if (!bp.length) return chans.length ? `<div class="chan-row">${chans.map(reelItem).join("")}</div>` : "";
+  const all = [...new Set(bp.flatMap(([, a]) => a))], nCat = BP_CATS().filter(([k]) => bp.some(([x]) => catOf(x) === k)).length, n = seenN(all);
+  const mos = [...new Set(BP_CATS().map(([k]) => { const f = bp.find(([x]) => catOf(x) === k && !x.season); return f ? f[1][0] : ""; }).filter(Boolean).concat(all))].slice(0, 4);
+  const card = `<button class="oitem chan-bp" type="button" data-bpopen aria-expanded="${BP_OPEN}" aria-controls="bpPane"><span class="strip"><span class="frame"><span class="chan-mos" aria-hidden="true">${mos.map(id => thumbImg(id)).join("")}</span><span class="chan-cnt">${all.length}편</span></span></span><span class="bq">성경 전체를 짧은 그림 영상으로 — 어디서부터 볼까요?</span><span class="bti">바이블프로젝트 · 갈래 ${nCat}개 · 시리즈 ${bp.length}묶음${n ? ` · ✓ ${n}편 봤어요` : ""}</span><span class="chan-tog">${BP_OPEN ? "갈래 접기 ▴" : "갈래 펼쳐 보기 ▾"}</span></button>`;
+  return `<p class="grp-t chan-h">영상 채널<span>${1 + chans.length}곳</span></p><div class="chan-row">${card}${chans.map(reelItem).join("")}</div><div class="bp-pane" id="bpPane"${BP_OPEN ? "" : " hidden"}>${BP_OPEN ? bpPane(bp) : ""}</div>`;
+}
+/* 2026-12-15 지훈님 요청(06:27 '얘도 너무 길어요. 성경의 주제들 28개가 일렬로 이어져있어요. 사람들 안 볼겁니다. 직관적으로 딱 눈에 들어오게 배치를 업데이트 해주세요. 큰 그림이 한눈에 들어오고, 그 다음 곁가지까지 들어가야 해요'):
+   자세히 창의 '같은 시리즈' — 한 줄씩 늘어놓던 목록 대신, 앞 편 · 다음 편 단추와 시리즈 지도를 보여 줘요. 지도는 나눔 이름만 먼저 보이고, 지금 영상이 든 나눔만 펼쳐 둬요(펼치면 작은 썸네일 칸). 영어 화면은 전처럼 */
+function serListOld(id) { const x = seriesOf(id); if (!x || !ytOf(id)) return ""; const others = x.ids.filter(o => o !== id); return others.length ? `<div class="shs"><h4>${esc(x.maker)} · ${esc(x.name)} · ${x.ids.length}편 중 ${x.ids.indexOf(id) + 1}번째</h4><div class="rows">${others.map(row).join("")}</div></div>` : ""; }
+function serMap(id) {
+  if (LB_EN) return serListOld(id);
+  const x = seriesOf(id); if (!x || !ytOf(id)) return "";
+  const ids = x.ids.filter(o => RES[o] && ytOf(o)), i = ids.indexOf(id), n = ids.length; if (n < 2 || i < 0) return "";
+  const num = o => ids.indexOf(o) + 1;
+  const tile = o => o === id ? `<span class="smt cur" aria-current="true"><span class="smt-th">${thumbImg(o)}<span class="smt-now">지금 보는 영상</span></span><span class="smt-t"><i>${num(o)}</i>${esc(tShort(o))}</span></span>`
+    : `<button class="smt" type="button" data-res="${o}"><span class="smt-th">${thumbImg(o)}${VID[o] ? `<span class="len">${len(VID[o][0])}</span>` : ""}${seenMark(o)}</span><span class="smt-t"><i>${num(o)}</i>${esc(tShort(o))}</span></button>`;
+  const P = SER_PARTS[x.id], parts = P ? P.map(([t, a]) => [t, a.filter(o => ids.includes(o))]).filter(([, a]) => a.length) : [];
+  const used = new Set(parts.flatMap(([, a]) => a)), rest = ids.filter(o => !used.has(o)); if (parts.length && rest.length) parts.push(["그 밖의 영상", rest]);
+  const body = parts.length > 1 ? parts.map(([t, a]) => { const here = a.includes(id), k = seenN(a), ns = a.map(num), lo = Math.min(...ns), hi = Math.max(...ns);
+      return `<details class="smp"${here ? " open" : ""}><summary><span class="smp-n">${esc(t)}</span><span class="smp-m">${lo === hi ? `${lo}번째` : `${lo}~${hi}번째`} · ${a.length}편${k ? ` · ✓ ${k}편 봤어요` : ""}${here ? " · <b>지금 여기</b>" : ""}</span><span class="smp-tog" aria-hidden="true"></span></summary><div class="smt-grid">${a.map(tile).join("")}</div></details>`; }).join("")
+    : `<div class="smt-grid">${ids.map(tile).join("")}</div>`;
+  const prev = ids[i - 1], next = ids[i + 1];
+  const nav = `<div class="smap-nav">${prev ? `<button class="smn" type="button" data-res="${prev}"><small>← 앞 편 · ${i}번째</small><span>${esc(tShort(prev))}</span></button>` : "<span></span>"}${next ? `<button class="smn nx" type="button" data-res="${next}"><small>다음 편 · ${i + 2}번째 →</small><span>${esc(tShort(next))}</span></button>` : "<span></span>"}</div>`;
+  return `<div class="shs smap"><h4>${esc(x.maker)} · ${esc(x.name)} · ${n}편 중 ${i + 1}번째</h4>${nav}${body}</div>`;
 }
 /* 2026-12-14 지훈님 요청(13:24 '테마나 스펙트럼별로 묶어야겠네요' · 13:32 '어디까지나 재미로 보는 정도라고 밝혀야 할거예요' · '저자·출판사가 스스로 밝힌 자리에만' ·
    14:10 '테마별로 모인 자료 같은 항목에서 사용자가 직접 막대를 조작하면 그에 맞는 자료들이 뜨는 걸 원하는 거예요. 직접 그런 스펙트럼들을 보고 파악하는 재미를 느끼도록요'):
@@ -2053,7 +2320,7 @@ addEventListener("resize", (() => { let tm; return () => { clearTimeout(tm); tm 
 const KINDS = [["all", "전체"], ["video", "영상관"], ["book", "책장"], ["web", "웹·글"], ["org", "연락처"], ["etc", "앱·큐티지"], ["spec", "생각의 스펙트럼"]];
 const VIEW = { video: "series", book: "shelf", web: "webs", org: "contacts", etc: "desk" };
 const SAY = {
-  video: ids => { const n = ids.filter(ytOf).length, m = ids.length - n, k = SERIES.filter(x => x.ids.some(id => ytOf(id) && ids.includes(id))).length; return `영상 ${n}편을 시리즈 ${k}개로 묶었어요${m ? `. 채널로 연결되는 ${m}개는 따로 뒀어요` : ""}. 시리즈를 누르면 펼쳐져요.`; },
+  video: ids => { const n = ids.filter(ytOf).length, m = ids.length - n, k = SERIES.filter(x => x.ids.some(id => ytOf(id) && ids.includes(id))).length; if (!LB_EN && !F.q.trim() && !F.tag) return `영상 ${n}편을 채널별로 묶었어요. 바이블프로젝트 카드를 누르면 갈래 → 시리즈 → 나눔 순서로 들어가요.`; /* 2026-12-15 지훈님 요청(06:23 '바이블 프로젝트의 영상창이 너무 많아서 다른 채널들이 묻히는 감이 있어요. 바이블 프로젝트라는 한 범주안에 한번 더 묶는 게 어떨까 싶어요' → 고른 답 '채널 카드 한 줄' · 06:27 '직관적으로 딱 눈에 들어오게 배치를 업데이트 해주세요. 큰 그림이 한눈에 들어오고, 그 다음 곁가지까지 들어가야 해요') */ return `영상 ${n}편을 시리즈 ${k}개로 묶었어요${m ? `. 채널로 연결되는 ${m}개는 따로 뒀어요` : ""}. 시리즈를 누르면 펼쳐져요.`; },
   book: ids => `책 ${ids.length}권을 저자와 시리즈별로 칸을 나눠 꽂았어요. 마음에 걸리는 질문부터 골라 보세요.${ids.some(id => DEEP.includes(id)) ? " 맨 아래에는 목회자·전문 사역자용 서가를 따로 두었어요." : ""}`,
   web: ids => `사이트와 글 ${ids.length}개를 쓰는 방법에 따라 나눴어요. 기사는 노랗게 칠한 한 줄만 읽어도 무엇을 건질지 보여요.`,
   org: ids => `급할 때 거는 번호와 도움받을 곳 ${ids.length}곳이에요. 휴대폰에서는 번호를 누르면 바로 전화가 걸려요.`,
@@ -2104,7 +2371,8 @@ function renderGrid() {
     const rest = ids.filter(id => !seriesOf(id));
     /* 2026-12-14 지훈님 요청(23:57 '바이블 프로젝트 영상을 수십 개 넘게 만들게 되면 여기 창이 쭉 늘어지게 될 거예요. 깔끔하게 분류를 해서 접어 놓도록 하죠'): 찾기·주제를 고르지 않은 영상관은 이번 절기 시리즈 하나만 크게 펼치고, 나머지는 갈래별 한 줄 칸으로 접어 둬요 */
     const plainV = !q && !F.tag, feat = plainV ? found.find(([x]) => inSeason(x)) : null, tail = rest.length ? `<div class="reel">${rest.map(reelItem).join("")}</div>` : "";
-    g.innerHTML = plainV ? (feat ? seriesBox(feat[0], feat[1], true) : "") + serGroups(found.filter(f => f !== feat)) + tail
+    g.innerHTML = plainV && !LB_EN ? (feat ? seriesBox(feat[0], feat[1], false, true) : "") + chanRow(found) + tail /* 2026-12-15 지훈님 요청(06:23 '바이블 프로젝트의 영상창이 너무 많아서 다른 채널들이 묻히는 감이 있어요. 바이블 프로젝트라는 한 범주안에 한번 더 묶는 게 어떨까 싶어요' → 고른 답 '채널 카드 한 줄' · 06:27 '직관적으로 딱 눈에 들어오게 배치를 업데이트 해주세요. 큰 그림이 한눈에 들어오고, 그 다음 곁가지까지 들어가야 해요'): 이번 절기 시리즈는 맨 위 한 줄로 접어 두고, 그 아래 채널 카드 한 줄 */
+      : plainV ? (feat ? seriesBox(feat[0], feat[1], true) : "") + serGroups(found.filter(f => f !== feat)) + tail
       : found.map(([x, a], i) => seriesBox(x, a, i === 0 || !!q || !!F.tag)).join("") + tail;
   }
   else if (view === "shelf") { const deep = DEEP.filter(id => ids.includes(id)); g.innerHTML = grouped(SHELVES, ids.filter(id => !DEEP.includes(id)), a => `<div class="shelf">${a.map(shelfItem).join("")}</div>`) + (deep.length ? deepBox(deep, !!q || !!F.tag) : ""); }
@@ -2117,7 +2385,7 @@ function renderGrid() {
   else g.innerHTML = (cut ? cards.slice(0, lim) : cards).map(card).join("");
   $("moreBox").innerHTML = cut ? `<button class="btn line" type="button" id="moreBtn">${cards.length}개 모두 보기</button>` : "";
   /* 2026-12-14 지훈님 요청(23:57 '바이블 프로젝트 영상을 수십 개 넘게 만들게 되면 여기 창이 쭉 늘어지게 될 거예요. 깔끔하게 분류를 해서 접어 놓도록 하죠'): '전체' 맨 아래 바이블프로젝트 묶음은 통째로 접어 두고, 펼치면 갈래별 한 줄 칸이 나와요 */
-  $("serBox").innerHTML = nSer ? `<details class="bpf"><summary><span class="bpf-c" aria-hidden="true">${bpSer.slice(0, 3).map(([, a]) => `<span class="sc">${thumbImg(a[0])}</span>`).join("")}</span><span><span class="ser-k">바이블프로젝트 · 낱장 카드 대신 시리즈로 묶었어요</span><span class="bpf-n">영상 ${nSer}편 · ${bpSer.length}묶음</span><span class="ser-m">${[...new Set(bpSer.map(([x]) => (SER_CATS.find(c => c[0] === catOf(x)) || ["", ""])[1]))].join(" · ")}</span></span><span class="ser-tog"><span class="when-closed">펼쳐 보기 ▾</span><span class="when-open">접기 ▴</span></span></summary><div class="bpf-body">${serGroups(bpSer)}</div></details>` : "";
+  $("serBox").innerHTML = nSer ? `<details class="bpf"><summary><span class="bpf-c" aria-hidden="true">${bpSer.slice(0, 3).map(([, a]) => `<span class="sc">${thumbImg(a[0])}</span>`).join("")}</span><span><span class="ser-k">바이블프로젝트 · 낱장 카드 대신 시리즈로 묶었어요</span><span class="bpf-n">영상 ${nSer}편 · ${bpSer.length}묶음</span><span class="ser-m">${[...new Set(bpSer.map(([x]) => (SER_CATS.find(c => c[0] === catOf(x)) || ["", ""])[1]))].join(" · ")}</span></span><span class="ser-tog"><span class="when-closed">펼쳐 보기 ▾</span><span class="when-open">접기 ▴</span></span></summary><div class="bpf-body">${LB_EN ? serGroups(bpSer) : bpPane(bpSer) /* 2026-12-15 지훈님 요청(06:23 '바이블 프로젝트의 영상창이 너무 많아서 다른 채널들이 묻히는 감이 있어요. 바이블 프로젝트라는 한 범주안에 한번 더 묶는 게 어떨까 싶어요' → 고른 답 '채널 카드 한 줄' · 06:27 '직관적으로 딱 눈에 들어오게 배치를 업데이트 해주세요. 큰 그림이 한눈에 들어오고, 그 다음 곁가지까지 들어가야 해요'): 갈래 칸 */}</div></details>` : "";
   if (cut) $("moreBtn").onclick = () => { F.all = true; renderGrid(); };
 }
 $("q").addEventListener("input", e => { F.q = e.target.value; renderGrid(); });
@@ -3654,13 +3922,14 @@ function openRes(id, fromSit) {
     ${vd && vd.cls === "fail" ? `<div class="failbar" role="note"><p>${esc(vd.bar || "")}</p></div>` : ""}
     ${rc ? `<figure class="rcover"><img src="${rc.src}" alt="${esc(rc.alt || `『${r.title}』 표지`)}" width="400" height="${rc.h || 592}" loading="lazy" decoding="async"><figcaption>${rc.note ? `${esc(rc.note)}<br>` : ""}${creditOf(id)}</figcaption></figure>` : ""}
     ${yt ? `<div class="dplayer"><button class="facade" type="button" data-dplay="${id}" aria-label="${esc(r.title)} 재생">${thumbImg(id)}<span class="play">${PLAY}</span></button></div>` : ""}
+    ${yt && !LB_EN ? `<p class="wline" id="wline" data-id="${id}">${wline(id)}</p>` : "" /* 2026-12-15 지훈님 요청(06:31 '이 서비스를 많이 쓰면 쓸수록 그 상황에 어느정도 맞춰들어가는 서비스도 있으면 좋겠어요. 예를들어, 지난주와 같은 영상을 이번주나 다음주에도 추천하면 곤란하잖아요. 개인 브라우저나 따로 그 안에서 저장하게 하면 되겠죠 … 맞춤 설정으로 하게되면 알고리즘을 정교화하지 않는다면 오히려 답변품질이 더 떨어질 것 같긴 한데' · 06:38 '재생만 몇번 눌러보고 안봤다가 다시 진지하게 보려는 경우도 있을텐데요'): 봤어요 직접 붙이고 지우기 · 보다 만 곳부터 이어 보기 */}
     ${CH_HEAD[id] ? chHead(id) : ""}
     <div class="shs"><h4>이런 자료예요</h4><p style="margin:0">${esc(T(id))}</p></div>
     ${VO_ON ? voicesHTML(id) : "" /* 2026-12-15 지훈님 요청(00:21 '이 기능들 다 어디로 갔나요? 좋았는데 없어졌네' · 00:36 '바이블 프로젝트는 … 영상 목록 전체를 만들어서 업로드 합시다. 편향된 건 우리가 다른 곳의 좋은 자료들을 못 찾은거지'): 생각이 갈리는 대목(시험판) */}
-    ${(() => { const x = seriesOf(id); if (!x || !ytOf(id)) return ""; const others = x.ids.filter(o => o !== id); return others.length ? `<div class="shs"><h4>${esc(x.maker)} · ${esc(x.name)} · ${x.ids.length}편 중 ${x.ids.indexOf(id) + 1}번째</h4><div class="rows">${others.map(row).join("")}</div></div>` : ""; })()}
+    ${serMap(id) /* 2026-12-15 지훈님 요청(06:27 '얘도 너무 길어요. 성경의 주제들 28개가 일렬로 이어져있어요. 사람들 안 볼겁니다. 직관적으로 딱 눈에 들어오게 배치를 업데이트 해주세요. 큰 그림이 한눈에 들어오고, 그 다음 곁가지까지 들어가야 해요'): 시리즈 지도 */}
     ${(() => { const f = familyOf(id); if (!f) return ""; const bp = f.name === "바이블프로젝트";
       const others = f.ids.filter(o => o !== id && !(bp && ytOf(o)));
-      const go = bp ? `<button class="golink" type="button" data-go="video">바이블프로젝트 영상 ${f.ids.filter(ytOf).length}편, 시리즈로 보기 →</button>` : "";
+      const go = bp ? `<button class="golink" type="button" data-go="video" data-gocat="${seriesOf(id) ? catOf(seriesOf(id)) : ""}">바이블프로젝트 영상 ${f.ids.filter(ytOf).length}편, 시리즈로 보기 →</button>` : "";
       return others.length || go ? `<div class="shs"><h4>${esc(f.label)}</h4>${others.length ? `<div class="rows">${others.map(row).join("")}</div>` : ""}${go}</div>` : ""; })()}
     <div class="shs"><dl class="info">
       <div><dt>누구에게</dt><dd>${esc(m.f || "-")}</dd></div>
@@ -3703,14 +3972,36 @@ $("sheet").addEventListener("click", e => { const b = e.target.closest("[data-vo
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-play],[data-dplay],[data-sit],[data-res],[data-go],[data-verdict]"); if (!t) return;
   if (t.hasAttribute("data-verdict")) { const p = $("vd"); if (!p) return; const show = p.hidden; p.hidden = !show; t.setAttribute("aria-expanded", String(show)); if (show) p.scrollIntoView({ block: "nearest" }); return; }
-  if (t.dataset.go) { $("sheet").close(); setKind(t.dataset.go); $("all").scrollIntoView(); return; }
+  if (t.dataset.go) { if (t.dataset.gocat && !LB_EN) { BP_OPEN = true; BP_CAT = t.dataset.gocat; } /* 2026-12-15 지훈님 요청(06:23 '바이블 프로젝트의 영상창이 너무 많아서 다른 채널들이 묻히는 감이 있어요. 바이블 프로젝트라는 한 범주안에 한번 더 묶는 게 어떨까 싶어요' → 고른 답 '채널 카드 한 줄' · 06:27 '직관적으로 딱 눈에 들어오게 배치를 업데이트 해주세요. 큰 그림이 한눈에 들어오고, 그 다음 곁가지까지 들어가야 해요'): 바이블프로젝트 영상에서 왔으면 그 갈래를 펼쳐 둬요 */ $("sheet").close(); setKind(t.dataset.go); $("all").scrollIntoView(); return; }
   const pv = t.dataset.play || t.dataset.dplay;
   if (pv && LOCAL) { window.open(`https://www.youtube.com/watch?v=${ytOf(pv)}`, "_blank", "noopener"); return; }
   if (t.dataset.play) { showPick(true); $("pmedia").scrollIntoView({ block: "center" }); }
-  else if (t.dataset.dplay) t.parentElement.innerHTML = embed(ytOf(t.dataset.dplay));
+  else if (t.dataset.dplay) { const bx = t.parentElement, id = t.dataset.dplay; bx.innerHTML = embed(ytOf(id)); trackPlayer(bx, id); } /* 2026-12-15 지훈님 요청(06:31 '이 서비스를 많이 쓰면 쓸수록 그 상황에 어느정도 맞춰들어가는 서비스도 있으면 좋겠어요. 예를들어, 지난주와 같은 영상을 이번주나 다음주에도 추천하면 곤란하잖아요. 개인 브라우저나 따로 그 안에서 저장하게 하면 되겠죠 … 맞춤 설정으로 하게되면 알고리즘을 정교화하지 않는다면 오히려 답변품질이 더 떨어질 것 같긴 한데' · 06:38 '재생만 몇번 눌러보고 안봤다가 다시 진지하게 보려는 경우도 있을텐데요'): 재생 위치를 지켜봐요 */
   else if (t.dataset.sit) openSit(t.dataset.sit);
   else if (t.dataset.res) { openRes(t.dataset.res, !!t.closest("dialog")); if (t.hasAttribute("data-why")) { const p = $("vd"), b = $("sheet").querySelector("[data-verdict]"); if (p) { p.hidden = false; if (b) b.setAttribute("aria-expanded", "true"); } }
-    if (t.hasAttribute("data-vo")) { const v = $("shBody").querySelector(".vo"); if (v) v.scrollIntoView({ block: "start" }); } /* 2026-12-15 지훈님 요청(05:28 '일단 올리고 나서 기억해두도록 하죠. 빈칸으로 놓아도 되니까 … 눈에 띄어야 나중에 또 생각나서 만들죠' · '새 자료들도 추가하죠' · '네 시험판 괜찮네요. 카톡창 기능도 추가해주시고요'): 카톡창의 '생각이 갈리는 대목' 단추 */ }
+    if (t.hasAttribute("data-vo")) { const v = $("shBody").querySelector(".vo"); if (v) v.scrollIntoView({ block: "start" }); }
+    if (t.hasAttribute("data-rs") && !LOCAL) { const dp = $("shBody").querySelector(".dplayer"), id = t.dataset.res; if (dp) { dp.innerHTML = embed(ytOf(id), posOf(id)); trackPlayer(dp, id); } } /* 2026-12-15 지훈님 요청(06:31 '이 서비스를 많이 쓰면 쓸수록 그 상황에 어느정도 맞춰들어가는 서비스도 있으면 좋겠어요. 예를들어, 지난주와 같은 영상을 이번주나 다음주에도 추천하면 곤란하잖아요. 개인 브라우저나 따로 그 안에서 저장하게 하면 되겠죠 … 맞춤 설정으로 하게되면 알고리즘을 정교화하지 않는다면 오히려 답변품질이 더 떨어질 것 같긴 한데' · 06:38 '재생만 몇번 눌러보고 안봤다가 다시 진지하게 보려는 경우도 있을텐데요'): '보다 만 영상' — 본 곳부터 바로 이어 재생 */ /* 2026-12-15 지훈님 요청(05:28 '일단 올리고 나서 기억해두도록 하죠. 빈칸으로 놓아도 되니까 … 눈에 띄어야 나중에 또 생각나서 만들죠' · '새 자료들도 추가하죠' · '네 시험판 괜찮네요. 카톡창 기능도 추가해주시고요'): 카톡창의 '생각이 갈리는 대목' 단추 */ }
+});
+
+/* 2026-12-15 지훈님 요청(06:23 '바이블 프로젝트의 영상창이 너무 많아서 다른 채널들이 묻히는 감이 있어요. 바이블 프로젝트라는 한 범주안에 한번 더 묶는 게 어떨까 싶어요' → 고른 답 '채널 카드 한 줄' · 06:27 '직관적으로 딱 눈에 들어오게 배치를 업데이트 해주세요. 큰 그림이 한눈에 들어오고, 그 다음 곁가지까지 들어가야 해요') · 2026-12-15 지훈님 요청(06:31 '이 서비스를 많이 쓰면 쓸수록 그 상황에 어느정도 맞춰들어가는 서비스도 있으면 좋겠어요. 예를들어, 지난주와 같은 영상을 이번주나 다음주에도 추천하면 곤란하잖아요. 개인 브라우저나 따로 그 안에서 저장하게 하면 되겠죠 … 맞춤 설정으로 하게되면 알고리즘을 정교화하지 않는다면 오히려 답변품질이 더 떨어질 것 같긴 한데' · 06:38 '재생만 몇번 눌러보고 안봤다가 다시 진지하게 보려는 경우도 있을텐데요'):
+   영상관 채널 카드 · 갈래 칸, 그리고 본 영상 기억 단추(봤어요 붙이기 · 지우기, 이어 보기, 기록 지우기) */
+const nearTop = el => { if (!el) return; const y = el.getBoundingClientRect().top; if (y > innerHeight * .72) scrollBy({ top: y - innerHeight * .28, behavior: "smooth" }); };
+document.addEventListener("click", e => {
+  const bo = e.target.closest("[data-bpopen]");
+  if (bo) { BP_OPEN = !BP_OPEN; bo.setAttribute("aria-expanded", String(BP_OPEN)); const tg = bo.querySelector(".chan-tog"); if (tg) tg.textContent = BP_OPEN ? "갈래 접기 ▴" : "갈래 펼쳐 보기 ▾";
+    const pane = $("bpPane"); if (pane) { pane.hidden = !BP_OPEN; pane.innerHTML = BP_OPEN ? bpPane(BP_LIST) : ""; if (BP_OPEN) nearTop(pane); } return; }
+  const bc = e.target.closest("[data-bpcat]");
+  if (bc) { BP_CAT = BP_CAT === bc.dataset.bpcat ? "" : bc.dataset.bpcat; const pane = bc.closest(".bp-pane, .bpf-body"); if (pane) { pane.innerHTML = bpPane(BP_LIST); if (BP_CAT) nearTop(pane.querySelector(".cat-body")); } return; }
+  const sv = e.target.closest("[data-see],[data-unsee]");
+  if (sv) { setSeen(sv.dataset.see || sv.dataset.unsee, sv.hasAttribute("data-see")); return; }
+  const rs = e.target.closest("[data-resume]");
+  if (rs) { const id = rs.dataset.resume, p = posOf(id);
+    if (LOCAL) { window.open(`https://www.youtube.com/watch?v=${ytOf(id)}&t=${p}s`, "_blank", "noopener"); return; }
+    if (rs.closest("#pick") && id === PICK) { showPick(true, p); $("pmedia").scrollIntoView({ block: "center" }); return; }
+    const dp = $("shBody") && $("shBody").querySelector(".dplayer"); if (dp) { dp.innerHTML = embed(ytOf(id), p); trackPlayer(dp, id); } return; }
+  if (e.target.closest("[data-clr]")) {
+    if (!CLR_ASK) { CLR_ASK = true; renderPday(); setTimeout(() => { if (CLR_ASK) { CLR_ASK = false; renderPday(); } }, 6000); return; }
+    CLR_ASK = false; const ids = Object.keys(SEEN.ids).concat(Object.keys(SEEN.pos)); SEEN = { ids: {}, pos: {}, last: "" }; saveSeen(true); ids.forEach(paintSeen); seenChanged(""); }
 });
 
 /* ── 자료 길잡이 도우미 (시험판) ── 2026-12-14 지훈님 요청(14:07 '이런 걸 원한거예요' · 14:24 '대림절을 원하면 추천 영상을 즉각 띄우고, 고민을 입력하면 맞는 영상을 추천 — 챗GPT처럼, 엄선한 자료 안에서')
@@ -3730,7 +4021,7 @@ const askLog = []; let askBusy = false;
 const askName = id => String(RES[id].title).split(/[\s(·,]/)[0];
 const askAbout = q => { const t = q.replace(/\s+/g, ""); return LIST.concat(NR_IDS).filter(id => { const n = askName(id); return n.length >= 3 && t.includes(n); }); };
 const askItem = (id, why) => { const r = RES[id], m = M(id), v = VID[id], st = ASK_START[id], yt = ytOf(id);
-  return `<div class="ask-it"><button class="ask-card" type="button" data-res="${id}"><span class="ask-th">${thumbHTML(id)}</span><span class="ask-tx"><b>${esc(r.title)}</b><small>${esc([r.kind, v ? lenKo(v[0]) : byFirst(id), m.f].filter(Boolean).join(" · "))}</small>${why ? `<em>${esc(why)}</em>` : ""}</span></button>${st && yt ? `<a class="ask-go" href="https://www.youtube.com/watch?v=${yt}&amp;t=${st[1]}s" target="_blank" rel="noopener">${esc(st[0])}만 보기 ↗</a>` : ""}${VO_ON && VOICES[id] && voTopic(VOICES[id].sp) ? (() => { const vo = VOICES[id], t = voTopic(vo.sp), n = t.cols.length + (t.off ? 1 : 0) - (vo.me != null ? 1 : 0); return `<button class="vo-link ask-vo" type="button" data-res="${id}" data-vo><i></i>생각이 갈리는 대목 · ${vo.me != null ? "이 영상과 다른 읽기" : "여러 읽기"} ${n}개</button>`; })() : "" /* 2026-12-15 지훈님 요청(05:28 '일단 올리고 나서 기억해두도록 하죠. 빈칸으로 놓아도 되니까 … 눈에 띄어야 나중에 또 생각나서 만들죠' · '새 자료들도 추가하죠' · '네 시험판 괜찮네요. 카톡창 기능도 추가해주시고요'): 카톡창(자료 도우미)에서도 생각이 갈리는 대목이 있는 영상에 단추 — 누르면 자료 창의 그 상자로 바로 가요 */}</div>`; };
+  return `<div class="ask-it"><button class="ask-card" type="button" data-res="${id}"><span class="ask-th">${thumbHTML(id)}</span><span class="ask-tx"><b>${esc(r.title)}</b><small>${esc([r.kind, v ? lenKo(v[0]) : byFirst(id), m.f, !LB_EN && isSeen(id) ? "✓ 봤어요" : ""].filter(Boolean).join(" · ")) /* 2026-12-15 지훈님 요청(06:31 '이 서비스를 많이 쓰면 쓸수록 그 상황에 어느정도 맞춰들어가는 서비스도 있으면 좋겠어요. 예를들어, 지난주와 같은 영상을 이번주나 다음주에도 추천하면 곤란하잖아요. 개인 브라우저나 따로 그 안에서 저장하게 하면 되겠죠 … 맞춤 설정으로 하게되면 알고리즘을 정교화하지 않는다면 오히려 답변품질이 더 떨어질 것 같긴 한데' · 06:38 '재생만 몇번 눌러보고 안봤다가 다시 진지하게 보려는 경우도 있을텐데요'): 본 영상 표시 */}</small>${why ? `<em>${esc(why)}</em>` : ""}</span></button>${st && yt ? `<a class="ask-go" href="https://www.youtube.com/watch?v=${yt}&amp;t=${st[1]}s" target="_blank" rel="noopener">${esc(st[0])}만 보기 ↗</a>` : ""}${VO_ON && VOICES[id] && voTopic(VOICES[id].sp) ? (() => { const vo = VOICES[id], t = voTopic(vo.sp), n = t.cols.length + (t.off ? 1 : 0) - (vo.me != null ? 1 : 0); return `<button class="vo-link ask-vo" type="button" data-res="${id}" data-vo><i></i>생각이 갈리는 대목 · ${vo.me != null ? "이 영상과 다른 읽기" : "여러 읽기"} ${n}개</button>`; })() : "" /* 2026-12-15 지훈님 요청(05:28 '일단 올리고 나서 기억해두도록 하죠. 빈칸으로 놓아도 되니까 … 눈에 띄어야 나중에 또 생각나서 만들죠' · '새 자료들도 추가하죠' · '네 시험판 괜찮네요. 카톡창 기능도 추가해주시고요'): 카톡창(자료 도우미)에서도 생각이 갈리는 대목이 있는 영상에 단추 — 누르면 자료 창의 그 상자로 바로 가요 */}</div>`; };
 /* 2026-12-14 지훈님 요청(15:14 '쭉쭉 늘어지는 부분이 마음에 걸림 · 자료 화면에 끼어드는 것도 · 카톡창처럼 따로 옆 화면에 창을 띄우고 그 창에서 움직이게'): 새 말은 대화창 안에서만 스크롤해요 — 답이 길면 선생님의 물음부터 보이게 */
 const askAdd = (who, html) => { const log = $("askLog"), el = document.createElement("div"); el.className = "ask-b " + who; el.innerHTML = html; log.appendChild(el);
   const prev = el.previousElementSibling, top = who === "bot" && prev && prev.classList.contains("me") ? prev : el;
