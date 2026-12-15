@@ -1163,3 +1163,209 @@ Object.assign(FEEL_EN.captions, {
 Object.assign(FEEL_EN.ui, {
   "실제 사진 보기": "See the real photos"
 });
+
+/* 2026-12-15: '함께 가 볼 곳' 지도 · 새로 더한 19곳 · 정동길 하루 길의 영어 (지훈님 요청 15:06 — 새 화면에 한글이 섞여 보이지 않게).
+   한국어 자료는 feel-places.js예요. 거기서 글을 고치면 같은 이름의 영어도 여기서 고쳐 주세요. */
+Object.assign(FEEL_EN.ui, {
+  "지역을 누르면 그곳에 있는 교회와 성지, 박물관이 나와요. 곳마다 먼저 만나 볼 그림 카드가 있어요. 카드로 만난 다음 직접 가 보세요.": "Tap a region to see its churches, holy sites, and museums. Every place has a picture card to meet first. Meet it on the card, then go and see it yourself.",
+  "가기 전에 먼저 만나 볼 카드": "Meet it on a card before you go",
+  "카드 보기": "Open the card (in Korean)",
+  "함께 이어지는 카드": "More cards that lead here",
+  "먼저 만나 볼 카드": "Cards to meet first",
+  "카드 먼저 보기": "See the card first",
+  "가서 아이와 함께": "There, with the children",
+  "다녀와서 나눌 물음": "A question for after the visit",
+  "가기 전에 볼 카드": "Card to see before we go",
+  "카드 그림의 출처는 각 카드에 적혀 있어요.": "Credits for the card pictures are on each card.",
+  "모두": "All", "주일 오후에": "Sunday afternoon", "어린이와": "With children",
+  "장소 고르기": "Choose places", "지역 고르기": "Choose a region", "들르는 곳 고르기": "Choose a stop",
+  "서울": "Seoul", "인천": "Incheon", "경기": "Gyeonggi", "강원": "Gangwon", "충북": "Chungbuk", "대전·세종": "Daejeon·Sejong", "충남": "Chungnam", "전북": "Jeonbuk",
+  "전남광주": "Jeonnam-Gwangju", "경북": "Gyeongbuk", "대구": "Daegu", "경남": "Gyeongnam", "부산": "Busan", "울산": "Ulsan", "제주": "Jeju", "울릉도·독도": "Ulleungdo · Dokdo",
+  "이름만 적힌 곳은 지금 조사하고 있어요.": "We are still researching the regions shown by name only.",
+  "{n}곳": "{n} places", "{name} {n}곳": "{name}, {n} places", "{n}곳 더 보기": "Show {n} more", "해외 {n}곳": "{n} places overseas",
+  "주일 오후에 갈 수 있어요": "open on Sunday afternoons", "어린이와 가기 좋아요": "good with children", "고른 조건에 맞는 곳이 없어요": "No places match this filter",
+  "여는 때는 바뀔 수 있어요. 떠나기 전에 한 번 더 확인해 주세요.": "Opening hours can change. Please check once more before you leave.",
+  "하루 길": "Day walk", "준비 노트 보기": "Open the prep notes",
+  "실제 거리와 달라요. 색이 있는 곳에 교회 이야기가 있어요.": "Not to scale. Shaded stops have a church story.",
+  "가기 전 · 가서 · 다녀와서": "Before, there, and after", "가기 전 3분": "Before (3 min)", "가서": "There", "다녀와서": "After",
+  "아이들과 찾아볼 것 셋": "Three things to find together", "돌아오는 길에 물음 하나": "One question for the way home",
+  "미리 챙길 것": "Arrange ahead", "확인표": "What we checked", "{a}가지 확인 · {b}가지는 전화로": "{a} checked · {b} by phone", "전화로 확인": "Check by phone", "확인함": "Checked",
+  "{when}에 살펴봤어요.": "Checked in {when}.", "{when}에 확인했어요.": "Checked in {when}.",
+  "확인한 지 오래됐거나 공식 안내를 찾지 못했어요. 가기 전에 꼭 확인해 주세요.": "Our information is old, or we could not find an official notice. Please be sure to check before you go.",
+  "단톡방에 보낼 글 복사": "Copy a message for your group chat", "언제:   월   일(   )   시 · 만나는 곳:": "When:                · Meet at:",
+  "가기 전 3분 이야기와 찾아볼 것": "The 3-minute story and things to find",
+  "처음 만나는 기독교 문화": "A First Encounter with Christian Culture (in Korean)",
+  /* 사진과 출처 이름 */
+  "정동제일교회 벧엘예배당": "Bethel Chapel, Chungdong First Methodist Church", "명동대성당": "Myeongdong Cathedral", "언더우드 타자기": "Underwood typewriter", "대한성공회 서울주교좌성당": "Anglican Cathedral of Seoul",
+  "서소문역사공원 추모비": "Memorial at Seosomun Historic Park", "절두산 순교성지": "Jeoldusan Martyrs' Shrine", "숭실대학교 정문": "Main gate of Soongsil University", "『신약젼셔』(1904) 첫 쪽": "First page of the 1904 Korean New Testament",
+  "공세리성당": "Gongseri Church", "솔뫼성지 생가(일부)": "The birthplace at Solmoe (detail)", "해미국제성지": "Haemi International Shrine", "전동성당": "Jeondong Cathedral", "치명자산 성지": "Chimyeongjasan Shrine",
+  "두동교회 옛 예배당": "The old chapel of Dudong Church", "소록도 바닷가": "The shore of Sorokdo", "여수 애양원": "Aeyangwon, Yeosu", "목포 유달산": "Yudalsan, Mokpo", "계산성당": "Gyesan Cathedral", "맥그린치 신부의 무덤": "The grave of Father McGlinchey",
+  "성경번역자회": "Bible Committee of Korea", "전한(코리아넷)": "Jeon Han (Korea.net)", "기여자": "Wikimedia contributor", "저작자 표시": "Attribution",
+  "한국관광공사": "Korea Tourism Organization", "한국관광공사 정지훈": "Korea Tourism Organization, Jeong Ji-hun", "공공누리 제1유형": "KOGL Type 1",
+  "서울시 미디어허브: 명동성당, 알고 보면 더 새롭다": "Seoul Media Hub: Myeongdong Cathedral (Korean)", "서울 중구청: 순례역사길": "Jung-gu Office, Seoul: Pilgrimage History Walk (Korean)", "서울시 미디어허브: 한국기독교역사문화관": "Seoul Media Hub: Korea Christian History and Culture Museum (Korean)",
+  "한국정교회 대교구: 지역 성당 안내": "Orthodox Metropolis of Korea: our parishes (Korean)", "서울관광재단: 서울주교좌성당": "Seoul Tourism Organization: Anglican Cathedral (Korean)",
+  "서울시 미디어허브: 서울대성당": "Seoul Media Hub: Anglican Cathedral (Korean)", "서울시 미디어허브: 서소문성지역사박물관": "Seoul Media Hub: Seosomun Shrine History Museum (Korean)", "서울시 미디어허브: 절두산": "Seoul Media Hub: Jeoldusan (Korean)",
+  "대한성서공회: 전시실 소개": "Korean Bible Society: the exhibition room (Korean)", "연세대학교 박물관: 관람 안내": "Yonsei University Museum: visiting (Korean)", "서울신문: 공세리성당": "Seoul Shinmun: Gongseri Church (Korean)",
+  "아주경제: 교황이 찾은 성지": "Aju Business Daily: shrines the Pope visited (Korean)", "파이낸셜뉴스: 해미국제성지": "Financial News: Haemi International Shrine (Korean)", "서울신문: 전동성당": "Seoul Shinmun: Jeondong Cathedral (Korean)",
+  "한국민족문화대백과사전: 천주교 순교자 묘": "Encyclopedia of Korean Culture: tomb of Catholic martyrs (Korean)", "한국학중앙연구원: 두동교회 구 본당": "Academy of Korean Studies: the old chapel of Dudong Church (Korean)",
+  "위키백과: 소록도": "Wikipedia: Sorokdo (Korean)", "위키백과: 마가렛 피사렉": "Wikipedia: Margaritha Pissarek (Korean)", "다음 뉴스: 윤기 이사장 이야기(2025)": "Daum News: the story of her son Yun Ki, 2025 (Korean)", "서울신문: 계산성당": "Seoul Shinmun: Gyesan Cathedral (Korean)",
+  "서울 중구청: 정동 한바퀴 해설": "Jung-gu Office, Seoul: guided loop of Jeongdong (Korean)", "서울시 미디어허브: 배재학당역사박물관": "Seoul Media Hub: Pai Chai Hakdang History Museum (Korean)", "한국관광공사 정보: 중명전": "Korea Tourism Organization info: Jungmyeongjeon (Korean)", "한국관광공사 정보: 정동교회": "Korea Tourism Organization info: Chungdong Church (Korean)"
+});
+Object.assign(FEEL_EN.captions, {
+  "go-bethel": "Bethel Chapel, built of red brick, with a round window in its square bell tower.", "go-myeongdong": "A red-brick cathedral among tall buildings, with its clock tower on the left.", "go-history": "An Underwood typewriter (1945 model). This is not the museum itself, but a typewriter by the same company as one on display.",
+  "go-anglican": "A cathedral of stone and red brick, with Korean roof tiles on top.", "go-seosomun": "The martyrs' memorial in Seosomun Historic Park. The museum lies under this park.", "go-jeoldusan": "Jeoldusan seen from across the frozen Han River.", "go-soongsil": "The main gate of Soongsil University, where the museum is. This is not the museum itself.",
+  "go-bskorea": "The first page of the Korean New Testament printed in 1904. This is not a photo of the exhibition room.", "go-gongseri": "A red-brick church on a hill among great leafless trees.", "go-solmoe": "The rebuilt birthplace of Father Kim Dae-geon, with white flowers at the end of the porch (2014).", "go-haemi": "The domed church and its tall tower, with a great rock and a pavilion in the yard.",
+  "go-jeondong": "A cathedral of red brick and gray stone, with a round dome on each tower.", "go-chimyeong": "The round grave where the family rests together, with a stone cross behind it.", "go-dudong": "A small hanok chapel with a tiled roof.", "go-sorokdo": "A low island across a calm sea: the shore of Sorokdo (2018).", "go-aeyang": "The stone chapel of Aeyangwon, where Rev. Son Yang-won lived among the people.",
+  "go-gongsaeng": "A misty morning on Yudalsan in Mokpo, the hill where Gongsaengwon stands.", "go-gyesan": "Pointed bell towers and a round window behind the trees.", "go-isidore": "The grave of Father McGlinchey by a stone wall beside the ranch."
+});
+(function () {
+  var P = FEEL_EN.places, Q = { catholic: "My mom goes to the Catholic church. Does that mean she won't be saved?", jesa: "We do ancestral rites at Chuseok. Is it okay for me to bow?", suffer: "Why doesn't God heal sick people?" };
+  function set(id, o) { P[id] = Object.assign(P[id] || {}, o); }
+  /* 원래 있던 여덟 곳 */
+  set("ganghwa", { visit: "10:00–18:00 · open daily · free", asof: "November 2026" });
+  set("yanghwajin", { visit: "Mon–Sat 10:00–17:00 · closed Sundays · free", asof: "November 2026", how: "Mon–Sat 10:00–17:00, closed Sundays, free · Guided tours on weekdays at 10:00, 11:30, and 14:00, and on Saturdays at 10:00, 11:30, 13:30, and 15:00 (book online by 9 p.m. the day before) · Phone 02-332-9174", with: "Jeoldusan Martyrs' Shrine is right next door. Walk both and you meet the first stories of Catholics and Protestants in Korea together." });
+  set("jeongdong", { name: "Chungdong First Methodist Church and Jeongdong-gil", addr: "46 Jeongdong-gil, Jung-gu, Seoul", visit: "The street is always open · free", asof: "December 2026", mapq: "Chungdong First Methodist Church Seoul",
+    feel: "In 1885 the American missionary Appenzeller bought a small hanok and began a church here. In 1897 it consecrated this red-brick chapel, now a national Historic Site. The Pai Chai Hakdang History Museum and the Anglican Cathedral of Seoul stand on the same street.",
+    how: "You can walk the street at any time. To see inside Bethel Chapel, please ask the church (02-753-0001~3)." });
+  set("stnicholas", { addr: "43 Mapo-daero 18-gil, Mapo-gu, Seoul", visit: "9:00–18:00 · outside worship times", asof: "December 2026", how: "The official hours are 9:00–18:00. Worship is at 8:45 and 10:00 on Sundays, and at 9:00 and 17:00 on weekdays. It is a place of worship, so please call before you go · Phone 02-362-7005" });
+  set("cheongna", { cardNote: "This card is about Gyesan Cathedral across the road. You can walk to both.", visit: "Always open · free", with: "Eunhye Garden, the cemetery of the missionaries and their families, is here too. Gyesan Cathedral is across the road." });
+  set("kwon", { visit: "10:00–17:00 · closed Mondays · free", asof: "November 2026" });
+  set("geumsan", { addr: "407 Moak-ro, Geumsan-myeon, Gimje, North Jeolla", visit: "Outside worship times · free", asof: "November 2026", how: "It is listed as always open and free. People still worship here, so avoid worship times and contact the church before you go · Phone 063-548-4055", with: "Geumsansa Temple and Suryu Church are nearby, below Mount Moaksan." });
+  set("yangnim", { addr: "77 Jejung-ro, Nam-gu, Jeonnam-Gwangju", name: "Yangnim-dong Missionary Village and Cemetery, Gwangju", visit: "The lanes are always open · ask about the buildings", asof: "November 2026", how: "You can walk the village lanes at any time. Ask the Yangnim-dong tourist information center whether you can see inside the buildings (062-676-4486)." });
+  /* 새로 더한 열아홉 곳 */
+  set("myeongdong", { name: "Myeongdong Cathedral", area: "Jung-gu, Seoul", line: "Twenty kinds of brick in the middle of the city", addr: "74 Myeongdong-gil, Jung-gu, Seoul", visit: "Mon–Sat 9:00–19:00, Sun 7:00–20:00 · free", asof: "November 2026", q: Q.catholic,
+    feel: "The cornerstone was laid in 1892 and this Gothic cathedral was consecrated in 1898. It was built with twenty kinds of red and gray brick fired in Korea. In the 1970s and 80s, people working for democracy took shelter here. It is a national Historic Site.",
+    kids: "The clock tower is 45 m high, about as tall as a 15-story building. Tip your heads back to look up, and see how many colors of brick you can find.",
+    how: "Mon–Sat 9:00–19:00, Sun 7:00–20:00, free (as of November 2025) · Phone 02-774-1784",
+    with: "The Jung-gu Office's free Pilgrimage History Walk starts here on Wednesdays, Fridays, and Saturdays. It rests in July–August and December–February (02-3396-4643).",
+    keep: "A group photo in front of the cathedral", care: "Please be quiet during Mass. If you drive, you will need a paid parking lot nearby." });
+  set("history", { name: "Korea Christian History and Culture Museum", area: "Eunpyeong-gu, Seoul", line: "140 years of Protestant Korea in one place", addr: "94 Jingwan 1-ro, Eunpyeong-gu, Seoul", visit: "10:00–17:00 · closed Mondays · check the fee", mapq: "한국기독교역사문화관",
+    feel: "This museum opened in August 2025 at the foot of Bukhansan. It tells the story of Protestant Christianity in Korea in order, from the late 19th century to today. A Korean New Testament from 1887 and an early Korean–English dictionary have been on display.",
+    kids: "Look for the old typewriter. It was made by the company founded by the missionary Underwood's elder brother. Guess how people typed with it.",
+    how: "Tue–Sun 10:00–17:00 (last entry 16:30), closed Mondays · Adult admission was once announced as 3,000 won. Please check the current fee before you go.",
+    keep: "A drawing of one thing of yours that might be in a museum in 100 years", care: "The museum focuses on Protestant history. For the Catholic story, go on to Jeoldusan or Seosomun. Displays can change." });
+  set("anglican", { name: "Anglican Cathedral of Seoul", area: "Jung-gu, Seoul", line: "A cathedral that waited 70 years to be finished", addr: "15 Sejong-daero 21-gil, Jung-gu, Seoul", visit: "Mon–Sat 11:00–16:00 · worship only on Sundays", asof: "December 2026",
+    feel: "Building began in 1922, but the money ran out, and in 1926 the work stopped with only about half finished. It waited almost 70 years and was completed in 1996. Korean roof tiles rest on a Western building with round arches.",
+    kids: "Find the Korean roof tiles on top of the Western walls. Talk about how it would feel to wait 70 years.",
+    how: "You can see inside Mon–Sat 11:00–16:00 (the Seoul Tourism Organization says from 10:00). On Sundays it is open for worship only. Sources differ about Saturdays, so please call before you go · Near City Hall Station, exit 3 · No parking · Phone 02-730-6611",
+    with: "Follow the stone wall of Deoksugung Palace and you reach Jeongdong-gil.", keep: "One thing you have not finished yet, written down", care: "Avoid worship times, and look around quietly inside." });
+  set("seosomun", { name: "Seosomun Shrine History Museum", area: "Jung-gu, Seoul", line: "Looking up at the sky from under the ground", addr: "5 Chilpae-ro, Jung-gu, Seoul", visit: "9:30–17:30 · closed Mondays · free", asof: "November 2026",
+    feel: "The crossroads outside Seosomun, the West Small Gate, was a busy market and also an execution ground of the Joseon dynasty. Many Catholics lost their lives here in the persecutions of 1801, 1839, and 1866. Today there is a museum under the park, and on its third basement level a plaza opens to the sky.",
+    kids: "Look up at the sky from the sunken Sky Plaza, and say how it feels in one word.",
+    how: "9:30–17:30 (last entry 17:00), closed Mondays, January 1, and the days of Seollal and Chuseok, free",
+    with: "Jeongdong-gil and Myeongdong Cathedral are in the same district.", keep: "One word that came to you in the Sky Plaza", care: "This was an execution ground. With young children, please explain before you go." });
+  set("jeoldusan", { name: "Jeoldusan Martyrs' Shrine", area: "Mapo-gu, Seoul", line: "A church on a rocky hill by the Han River", addr: "6 Tojeong-ro, Mapo-gu, Seoul", visit: "9:30–17:00 · closed Mondays · free", asof: "November 2026",
+    feel: "This hill was once called Jamdubong, 'silkworm-head peak,' for its shape. Many Catholics lost their lives here in the persecution of 1866, and it came to be called Jeoldusan. A memorial church and a museum were built in 1966, one hundred years later.",
+    kids: "Look together and see whether the hill really looks like a silkworm.",
+    how: "9:30–17:00, closed Mondays, free · Near Hapjeong Station · Please check the museum's hours separately",
+    with: "Yanghwajin Foreign Missionary Cemetery is right next door. Walk both and you meet the first stories of Catholics and Protestants in Korea together.", keep: "A photo looking down on the Han River", care: "The story includes executions and martyrdom. Please explain to young children beforehand." });
+  set("soongsil", { name: "Korean Christian Museum at Soongsil University", area: "Dongjak-gu, Seoul", line: "Old Bibles and books one man gathered all his life", addr: "369 Sangdo-ro, Dongjak-gu, Seoul", visit: "Mon–Fri 10:00–16:30 · closed Sundays · free",
+    feel: "Professor Kim Yang-seon spent his life collecting materials on Korean Christianity, and his family donated them to make this museum. It holds the 1895 Korean 'Pilgrim's Progress,' whose pilgrims wear Korean horsehair hats.",
+    kids: "Look for the pilgrim in a Korean hat. It helps to ask ahead whether it is on display.",
+    how: "Mon–Fri 10:00–16:30; 2nd and 4th Saturdays in term time 10:00–15:00; closed Sundays and public holidays (and Saturdays in school vacations), free · Near Soongsil University Station, Line 7 · Groups please call ahead 02-820-0752",
+    keep: "One thing you would like to collect all your life, written down" });
+  set("bskorea", { name: "Bible Exhibition Room, Korean Bible Society", area: "Seocho-gu, Seoul", line: "The road the Korean Bible has traveled", addr: "2569 Nambusunhwan-ro, Seocho-gu, Seoul", visit: "Weekdays 9:00–17:00 · please call first", asof: "November 2026",
+    feel: "See how the Korean Bible changed, from the first Gospel of Luke in 1882 and the whole Bible of 1911 to the translation read today. There are also copies of very old Bibles such as the Dead Sea Scrolls.",
+    kids: "Find words in the old Bibles that are spelled differently today.",
+    how: "2nd floor of the Seocho building. Weekdays 9:00–17:00 (lunch break 12:00–13:00), closed Sundays and public holidays · Please call to check before you go 02-2103-8700", keep: "One old letter you like, copied by hand" });
+  set("underwood", { name: "Underwood Family Memorial, Yonsei University", area: "Seodaemun-gu, Seoul", line: "A house kept by three generations of missionaries", addr: "On the Yonsei University campus, Seodaemun-gu, Seoul", visit: "Please check before you go",
+    feel: "The son of Underwood, the missionary who laid the roots of Yonsei University, built this house in 1927. It was badly damaged in the Korean War. His grandson rebuilt it using the old stone walls, and gave it to the university in 1974. It became a registered cultural heritage site in 2021.",
+    kids: "Find the old stone walls laid in 1927.", how: "It is on Yonsei's Sinchon campus. Please check visiting hours on the Yonsei University Museum website.",
+    with: "Walk on to the Yun Dong-ju Memorial Hall on the same campus. The Underwood family rests at Yanghwajin Foreign Missionary Cemetery.", keep: "A story about one thing your family has handed down" });
+  set("gongseri", { name: "Gongseri Church, Asan", area: "Asan, South Chungcheong", line: "A red church that has grown old with its trees", addr: "Gongse-ri, Inju-myeon, Asan, South Chungcheong", visit: "Open daily · free · parking",
+    feel: "In the Joseon dynasty, grain paid as tax was stored on this site. The French priest Devise came in 1895 and stayed 34 years. The church was completed in 1922. Several films and dramas were shot here.",
+    kids: "Pick the biggest tree and look up at the church from under it.", how: "Open daily, free, parking available · Phone 041-533-8181",
+    with: "The old rectory is now a museum about the Catholic story of this area.", keep: "A drawing of the big trees and the church", care: "Please look around quietly during Mass." });
+  set("solmoe", { name: "Solmoe Shrine, Dangjin", area: "Dangjin, South Chungcheong", line: "The pine hill where Father Kim Dae-geon was born", addr: "132 Solmoe-ro, Ugang-myeon, Dangjin, South Chungcheong", visit: "10:00–17:00 · open daily", asof: "November 2026",
+    feel: "Kim Dae-geon, the first Korean Catholic priest, was born here in 1821. Four generations of his family, from his great-grandfather on, included martyrs. In 2014 Pope Francis came to pray at the rebuilt house.",
+    kids: "'Solmoe' means pines that make a mountain. Walk the pine path and notice what it smells like.", how: "Listed as 10:00–17:00, open every day. Please check the memorial hall's hours and fee separately.",
+    keep: "A photo on the pine path", care: "The story includes martyrdom. Please explain to young children beforehand." });
+  set("haemi", { name: "Haemi International Shrine, Seosan", area: "Seosan, South Chungcheong", line: "A field that remembers people without names", addr: "13 Seongji 1-ro, Haemi-myeon, Seosan, South Chungcheong", visit: "Open daily · free · parking", asof: "November 2026",
+    feel: "In the persecutions of the late Joseon dynasty, many Catholics were brought to Haemi and lost their lives. More than a thousand are said to have died, most of them farmers whose names were not kept. In 2020 the Holy See approved it as an international shrine.",
+    kids: "Talk about how we can remember people whose names were lost.", how: "Open daily, free, free parking · Sources differ about the hours, so please check before you go · Phone 041-688-3183",
+    with: "Haemieupseong Fortress is close by.", keep: "A one-line prayer for the people without names", care: "The story includes frightening executions. Please tell it carefully to young children. Pets are not allowed in the shrine." });
+  set("jeondong", { name: "Jeondong Cathedral, Jeonju", area: "Jeonju, North Jeolla", line: "A cathedral where Korea's first Catholic martyrs died", addr: "51 Taejo-ro, Wansan-gu, Jeonju, North Jeolla", visit: "9:00–17:00 · open daily · free", asof: "November 2026", q: Q.jesa,
+    feel: "In 1791 Yun Ji-chung and Kwon Sang-yeon were executed outside Jeonju's Pungnammun Gate for refusing ancestral rites. They are recorded as the first Catholic martyrs of Korea. About a hundred years later the land was bought, and the outside of the cathedral was finished in 1914.",
+    kids: "Count the round domes on the towers. The foundation is said to hold stones from the old city wall.", how: "9:00–17:00, open daily, free · No photos inside · Hard to see inside during Mass",
+    with: "It stands at the entrance to Jeonju Hanok Village. Chimyeongjasan Shrine goes well with it.", keep: "A drawing of the round domes", care: "The story includes an execution, so children will need an explanation. Please dress neatly." });
+  set("chimyeong", { name: "Chimyeongjasan Shrine, Jeonju", area: "Jeonju, North Jeolla", line: "A hill where seven of one family rest", addr: "120 Baramssoeneun-gil, Wansan-gu, Jeonju, North Jeolla", visit: "Always open · free · hill path",
+    feel: "Seven members of the family of Yu Hang-geom, who lost his life in the persecution of 1801, rest in one grave at the top of this hill. His eldest son Yu Jung-cheol and daughter-in-law Yi Sun-i are remembered as a couple who promised to live as brother and sister.",
+    kids: "From the top you can look down on Jeonju. Find the way you came.", how: "Listed as always open and free. Please check once before you go. You walk up to the memorial church on the hill. Parking available.",
+    with: "Jeondong Cathedral and Jeonju Hanok Village are nearby.", keep: "One promise you want to keep, written down", care: "It is a hill path, so wear comfortable shoes and bring water. Adults should explain the story of persecution and execution." });
+  set("dudong", { name: "The Old Chapel of Dudong Church, Iksan", area: "Iksan, North Jeolla", line: "An L-shaped chapel built of driftwood pine", addr: "17-1 Dudong-gil, Seongdang-myeon, Iksan, North Jeolla", visit: "Please ask the church before you go",
+    feel: "This L-shaped chapel was built in 1929. The members, most of them tenant farmers, found a site in a vegetable field and are said to have bought pine logs cheaply after a ship carrying them sank. Men sat on one side and women on the other.",
+    kids: "Find the corner where the building bends. That is where the preacher stood.", how: "People still worship here. Please ask the church when you can visit.",
+    with: "Geumsan Church in Gimje also has an L-shaped chapel. They are good to see together.", keep: "An L-shaped paper chapel", care: "The L shape is a trace of the days when men and women sat apart. Talk about that time together, too." });
+  set("sorokdo", { name: "Hansen's Disease Museum, Sorokdo", area: "Goheung, South Jeolla", line: "The island where Marianne and Margaritha lived", addr: "82 Sorokhaean-gil, Doyang-eup, Goheung, Jeonnam-Gwangju", visit: "9:30–16:30 · closed Mondays · free", asof: "November 2026", q: Q.suffer,
+    feel: "People with Hansen's disease once had to live together on this island. Marianne and Margaritha, nurses from Austria, cleaned wounds with their bare hands and grew old here without pay. In 2005 they left quietly, leaving one letter.",
+    kids: "Their letter said they did not want to be a burden. Talk about how those who leave and those who stay might feel.", how: "Tue–Sun 9:30–16:30, closed Mondays, free, free parking · No booking, enter on the day · Phone 061-840-0693",
+    keep: "A short letter to someone you are thankful for", care: "Patients here were confined and operated on against their will. People still live on the island, so please keep to the open areas and the photo rules." });
+  set("aeyang", { name: "Rev. Son Yang-won Martyrdom Memorial, Yeosu", area: "Yeosu, South Jeolla", line: "He lost two sons and still chose forgiveness", addr: "70-62 Sandol-gil, Yeosu, Jeonnam-Gwangju", visit: "9:00–17:00 · closed Wednesdays and Sundays · free", asof: "November 2026",
+    feel: "Rev. Son Yang-won lived at Aeyangwon among people with Hansen's disease. In 1948 he lost two sons, yet he pleaded for the life of a student who had taken part, and took him in as an adopted son.",
+    kids: "Why is it hard to forgive? Don't look for the right answer; let everyone share a thought.", how: "October–March 9:00–17:00, April–September 9:00–18:00, closed Wednesdays and Sundays, free · Phone 061-682-9534",
+    keep: "One thing you would like to forgive, written down and kept to yourself", care: "The story includes killings, so be careful with young children. Many people died in the Yeosu–Suncheon events, so please don't tell it from one side only." });
+  set("gongsaeng", { name: "Gongsaengwon, Mokpo", area: "Mokpo, South Jeolla", line: "Yun Hak-ja, the mother who never left the children", addr: "At the foot of Yudalsan, Mokpo, Jeonnam-Gwangju", visit: "Children live here · always contact them first", asof: "November 2026", mapq: "목포 공생원",
+    feel: "The young evangelist Yun Chi-ho founded this orphanage in 1928. When he did not come home during the war, his Japanese-born wife Yun Hak-ja (Tauchi Chizuko) stayed with the children. When she died in 1968, Mokpo held its first citizens' funeral.",
+    kids: "Talk about what it would mean to become someone's home in a place where you were not born.", how: "Children still live here. Please contact them first and ask whether there is anything you may visit.",
+    keep: "One thing to say first to a new friend", care: "This is the children's home. Please don't go in or take photos without permission." });
+  set("gyesan", { name: "Gyesan Cathedral, Daegu", area: "Jung-gu, Daegu", line: "Twin towers that rose again after a fire", addr: "10 Seoseong-ro, Jung-gu, Daegu", visit: "Outside Mass times · free", asof: "November 2026",
+    feel: "The first church here, a hanok built in 1899, burned down after only 40 days. People gathered money and in 1902 raised the present church, with two pointed bell towers and a round rose window. It is a national Historic Site.",
+    kids: "Find the two towers side by side and the round, flower-shaped window.", how: "Free · You cannot look around inside or take photos during Mass. Please call to check Mass times 053-254-2300 · Public parking nearby is easier",
+    with: "Dongsan Cheongna Hill is across the road. The cathedral and the missionary village face each other.", keep: "A round window cut from colored paper", care: "Please be quiet during Mass." });
+  set("isidore", { name: "Saemi Eunchong Garden, Jeju", area: "Hallim, Jeju", line: "A garden inside the ranch of the 'pig priest'", addr: "15 Saemiso-gil, Hallim-eup, Jeju", visit: "Open all day · free · parking", asof: "November 2026",
+    feel: "From 1954 Father McGlinchey, who came from Ireland, built a ranch with the poor people of the village and opened a hospital that treated them for free. The garden inside the ranch is always open for prayer.",
+    kids: "Walk the wide grassland and find the old arched building called Tesiphon.", how: "Open all day, every day, free, with parking and restrooms · Phone 064-796-4181 (St. Isidore Retreat House)",
+    keep: "A group photo on the grass", care: "This is a place of prayer, so please walk quietly. Check first whether you may enter Tesiphon and other parts of the ranch." });
+})();
+FEEL_EN.walks = {
+  jeongdong: { name: "A loop around Jeongdong-gil", alt: "Jeongdong-gil lined with golden ginkgo trees", meta: "An hour and a half on foot · free · City Hall Station, Seoul", best: "Saturday is best.", why: "The Pai Chai Hakdang History Museum is closed on Sundays and Mondays.", park: "Deoksugung", exit: "To City Hall Stn.", asof: "December 2026", mapq: "National Jeongdong Theater Seoul",
+    stops: [["Jeongdong Theater", "Start here. The Jung-gu Office's free guided walk also starts here (it rests in July–August and December–February)."], ["Jungmyeongjeon", "The Eulsa Treaty was forced on Korea here in 1905. Open Tue–Sun 9:30–17:30."], ["Old Russian Legation", "King Gojong moved here in 1896. Its tower still stands on the hill."], ["Ewha Girls' High", "The site of Ewha Hakdang, the school the missionary Mary Scranton began in 1886."], ["Chungdong Church", "A red-brick chapel consecrated in 1897. To see inside, please call first."], ["Pai Chai Museum", "Tue–Sat 10:00–17:00, free. See an old classroom and try on the school uniform of the time."], ["Museum of Art", "The end of the loop. It leads on to the stone-wall road of Deoksugung."]],
+    before: { h: "A church that began in a small hanok", p: "In 1885 the missionary Appenzeller bought a hanok and began the church. Twelve years later it consecrated a red-brick chapel." },
+    look: ["The different crosses on each building", "The round window in the chapel's bell tower", "The old school uniforms in the museum"], after: "Have you ever seen something small, begun by one person, go on for a long time?",
+    check: [["Who runs it?", "Chungdong First Methodist Church and the Pai Chai Hakdang History Museum."], ["Can we go now?", "The street is always open, and the museum opens Tue–Sat 10:00–17:00. To see inside the chapel, please call 02-753-0001."], ["Is the story on record?", "Yes. But say only that Korea's first pipe organ 'is said to have' come to this church."], ["Is it officially designated?", "Bethel Chapel is national Historic Site No. 277."], ["Is it good with children?", "Good for children and up. Cars use this street, so have adults at the front and the back."], ["Is there something nearby?", "The stone-wall road of Deoksugung and the Seoul Museum of Art are close."]],
+    tips: ["Groups of 10 or more book the Pai Chai Hakdang History Museum online (10:30 or 14:00). Phone 02-319-5578", "The Jung-gu Office's guided walk runs on Tuesdays, Thursdays, and Saturdays at 10:00 and 14:00, for 4 people or more. Apply at least five days ahead. Phone 02-3396-4643"] }
+};
+/* 먼저 만나 볼 카드의 영어 (2026-12-15 지훈님 요청 15:28). t 제목 · q 물음 · ask 다녀와서 나눌 물음. 카드 자체는 한국어예요. */
+FEEL_EN.cards = {
+  "kp-jeongdong": { t: "Bethel Chapel, Chungdong First Methodist Church", q: "In 1885 an American missionary bought a small hanok and began a church. Twelve years later it consecrated this red-brick chapel. What 'first in Korea' came into it?", ask: "Have you ever seen something small, begun by one person, go on for a long time?" },
+  "art-kisan": { t: "The 1895 'Pilgrim's Progress' in Korean hats, drawn by Kisan Kim Jun-geun" },
+  "kp-anglican": { t: "Anglican Cathedral of Seoul", q: "This cathedral beside Deoksugung Palace took more than 70 years to finish. Why so long?", ask: "Do you have a half-finished plan of your own that has been waiting a long time?" },
+  "kc-myeongdong": { t: "Myeongdong Cathedral", q: "In 1898 a Gothic cathedral, built of brick fired in this land, rose in the middle of Seoul. How many kinds of brick did it take?", ask: "Is there a place or a person that was a shelter for you in a hard time?" },
+  "aa-leenamgyu": { t: "The stained glass of Lee Nam-kyu" },
+  "km-history": { t: "Korea Christian History and Culture Museum", q: "In the summer of 2025 a new museum opened at the foot of Bukhansan. What story does the old typewriter there hold?", ask: "Which of the things you use every day might be in a museum in 100 years?" },
+  "kb-ross": { t: "The first Korean Bible, made in Manchuria" },
+  "kor-hulbert": { t: "Homer Hulbert", q: "A young American came to Joseon at 23, came back again at 86, and was buried in this land. What is written on his gravestone?", ask: "Is there a place you have given your heart to so much that you would want to be buried there?" },
+  "kl-seal": { t: "Christmas seals" },
+  "kch-underwood": { t: "Underwood Family Memorial, Yonsei University", q: "A missionary's son built this house, and the grandson rebuilt it after the war and lived in it. It still stands on a university campus. What did the grandson do with it?", ask: "If you pass on something that was given to you, what would you like it to be?" },
+  "ks-seosomun": { t: "Seosomun Historic Park", q: "The crossroads outside Seosomun was a busy market and also the official execution ground of Joseon. What is under that ground now?", ask: "Like the sky seen from deep under the ground, have you ever seen a light in the dark?" },
+  "ks-jeoldusan": { t: "Jeoldusan Martyrs' Shrine", q: "This rocky hill by the Han River was first named for a silkworm's head. Why was it renamed 'the hill where heads were cut off'?", ask: "Have you ever learned of a painful story hidden in a beautiful view?" },
+  "km-soongsil": { t: "Korean Christian Museum at Soongsil University", q: "A professor spent his whole life gathering the old books and objects of Korean Christianity. Where did his collection go?", ask: "What would you like to collect and keep all your life? Who might it go to one day?" },
+  "dis-pilgrim": { t: "The Pilgrim's Progress" },
+  "km-bskorea": { t: "Bible Exhibition Room, Korean Bible Society", q: "In one room you can see Korean Bibles from the first Gospel of Luke, made in Manchuria in 1882, to the one read today. What did the old letters look like?", ask: "Is there a spelling or a word you learned as a child that is different now?" },
+  "kb-lee": { t: "Yi Su-jeong's Gospel of Mark" },
+  "kb2-1911": { t: "The whole Korean Bible of 1911" },
+  "ic-iconostasis": { t: "The iconostasis", q: "Step into an Orthodox church and the front is closed off by a wall full of pictures. What does this wall hide, and what does it show?", ask: "If your life had a wall like this, which scenes would you hang on it, row by row?" },
+  "song-byzantine": { t: "Byzantine chant" },
+  "adv-nicholas": { t: "Saint Nicholas" },
+  "el-yundongju": { t: "'The Cross' and 'The Beatitudes,' poems by Yun Dong-ju" },
+  "kp-ganghwa": { t: "Ganghwa Anglican Church", q: "Built on Ganghwa Island in 1900, this church looks just like an old temple or a hanok. Why was it built this way?", ask: "When you share something unfamiliar, have you ever dressed it in clothes the other person already knows?" },
+  "aa-kimkichang": { t: "Kim Ki-chang's 'Life of Jesus' paintings" },
+  "kc-gongseri": { t: "Gongseri Church, Asan", q: "In the Joseon dynasty, grain paid as tax was gathered and stored here. What stands on the site now?", ask: "Is there someone near you who has kept one place for a long time, like an old tree?" },
+  "ks-solmoe": { t: "Solmoe Shrine, Dangjin", q: "'Solmoe' means pines that make a mountain. What did the child born on this hill in 1821 grow up to be?", ask: "What scenery is in the name of the place where you grew up?" },
+  "ms-macau": { t: "The Ruins of St. Paul's, Macau", q: "Only the front wall of this church in Macau is left. Where did the rest go?", ask: "After much was lost, is there a 'front wall' in your life, too, that stayed to the end?" },
+  "ks-haemi": { t: "Haemi International Shrine", q: "Most of those who lost their lives at Haemi in the persecutions of the late Joseon dynasty did not even leave a name. Who were they?", ask: "How can I remember people who vanished without a name?" },
+  "kc-jeondong": { t: "Jeondong Cathedral, Jeonju", q: "In 1791 two scholars were executed outside Jeonju's city gate for refusing ancestral rites. What rose on that spot about 100 years later?", ask: "Has something you wanted to keep ever clashed with what others told you to keep?" },
+  "kl-chimyeong": { t: "Chimyeongjasan Shrine, Jeonju", q: "A young couple married but promised to live as brother and sister all their lives. What happened to them three years later?", ask: "Have you ever kept a hard promise to the end? What held you up?" },
+  "kch-geumsan": { t: "Geumsan Church, Gimje", q: "On the day an elder was chosen in 1907, the rich man of the village and the groom who kept his horses were both candidates. Who got more votes?", ask: "Have you ever gladly given someone else the place at the front that you thought was yours?" },
+  "kch-dudong": { t: "The Old Chapel of Dudong Church, Iksan", q: "The members were tenant farmers with no money for a chapel. In 1929 unexpected news came from the sea. What was it?", ask: "Have you ever left where you were and started again? What gave you strength then?" },
+  "kl-seoseopyeong": { t: "Elisabeth Shepping (Seo Seo-pyeong) and Yangnim-dong, Gwangju", q: "In the summer of 1934 a funeral was held in Gwangju for a Western woman. A newspaper called her 'Jesus born again.' What did she leave behind?", ask: "When you leave, what would you like to leave behind: things, or people?" },
+  "kor-sorokdo": { t: "Marianne and Margaritha", q: "Two women who had cared for this island for 40 years left one morning, leaving only a letter. Why?", ask: "What does love look like when it knows when to leave, and steps back quietly?" },
+  "kl-sonyangwon": { t: "Rev. Son Yang-won and Aeyangwon, Yeosu", q: "A young man who had taken part in killing his two sons was about to be executed. What did the father do?", ask: "Facing something that seems impossible to forgive, how far could I walk?" },
+  "kl-yunhakja": { t: "Yun Hak-ja and Gongsaengwon, Mokpo", q: "A woman born in Japan married the head of a Korean orphanage. When her husband did not come back during the war, what did she do?", ask: "In a place where I was not born, could I become someone's home?" },
+  "kc-gyesan": { t: "Gyesan Cathedral, Daegu", q: "A hanok church built in Daegu in 1899 burned down only 40 days after it was finished. What did its people do next?", ask: "Have you ever built something up again where it had fallen?" },
+  "kor-kwon": { t: "Kwon Jeong-saeng", q: "Dog droppings that everyone called dirty helped a dandelion bloom. Where did the man who wrote this story live?", ask: "Could something I thought was useless, or the part of me I feel is useless, have a precious place too?" },
+  "kor-mcglinchey": { t: "Father McGlinchey and the Isidore Ranch", q: "A young priest from Ireland raised pigs on Jeju. Why?", ask: "If someone's faith came into your life as food and work, would it be stronger than any words?" },
+  "ren-isenheim": { t: "Grünewald, The Isenheim Altarpiece", q: "This altarpiece hung in the chapel of a hospital for people with a terrible disease. What did the patients see in it?", ask: "What picture or words would you want beside you in your most painful hour?" },
+  "bq-thomas": { t: "Caravaggio, The Incredulity of Saint Thomas", q: "One disciple could not believe that Jesus had risen. Did Jesus scold him, or do something else?", ask: "What is something you believed only after you touched it yourself?" },
+  "sf-sagrada": { t: "Sagrada Família", q: "An architect gave his whole life to this church and never saw it finished. Who has been building it for the more than 140 years since?", ask: "Is there something you want to begin even if you never see it finished? Who would you like to build it with?" }
+};
