@@ -155,6 +155,11 @@
     "좋은 질문이다. 선생님이 제대로 생각해 보고 다음 주에 꼭 다시 얘기하자.": "That's a good question. Let me think it through properly, and let's be sure to talk about it again next week.",
     "마음이 무거우면 · 선생님의 마음과 교회의 자리 ›": "If your heart feels heavy · The Teacher's Heart and the Church's Place ›",
     "선생님의 첫마디": "Your first words",
+    /* 2026-12-13 정기 작업: 적은 말 비춰 보기(거울)에서 영어로 적어도 나오는 줄 — 물음표와 길이는 영어 글에서도 보여요 */
+    "아이에게 물어봤어요": "You asked the child a question",
+    "짧고 분명했어요": "It was short and clear",
+    "조금 길었어요": "It was a little long",
+    "초등부에게는 조금 길었어요": "It was a little long for an elementary-age child",
     "말에서 겉으로 보이는 신호는 찾지 못했어요. 그래도 소리 내어 해 본 것이 첫걸음이에요.": "We couldn't find any visible signals in your words. Still, saying it out loud is the first step.",
     "다음엔, 이것 하나만": "Next time, just this one thing",
     "좋은 시작이에요. 아이 앞에서도 이렇게 시작해 보세요.": "That's a good start. Try starting this way with a child, too.",
@@ -247,8 +252,8 @@
     /* 귀띔·돌아보기 예시: '아까 하신 말 → 이번엔 이렇게'(2026-12-12 지훈 님 요청) */
     "예시 보기": "Show an example",
     "아까 하신 말": "What you said",
-    "이번엔 이렇게": "This time, like this",
-    "다음엔 이렇게": "Next time, like this",
+    "이번엔 이렇게": "This time, try this",
+    "다음엔 이렇게": "Next time, try this",
     /* '지난 연습'(2026-12-12 지훈 님 요청 13:13·13:37): 오늘의 질문 연습을 이 기기에만 남기기 · 질문별 정리 · 변화 보기.
        이용 안내·맨 아래 안내에서 고친 문장도 여기 함께 넣었어요(qp-content-en.js는 그대로 두려고). */
     "지난 연습": "Past practice",
@@ -262,7 +267,7 @@
     "적은 말은 어디에도 보내지 않아요.": "What you write isn't sent anywhere.",
     "이 연습은 '지난 연습'으로 이 기기에만 남아요.": "This practice is kept only on this device, under 'Past practice'.",
     "지난번과 견주면": "Compared with last time",
-    "‹ 방금 연습 결과로": "‹ Back to this practice's results",
+    "‹ 방금 연습 결과로": "‹ Back to the results you just got",
     "이 기기의 브라우저에만 남아 있어요.": "It's kept only in this device's browser.",
     "다른 기기나 다른 브라우저에서는 보이지 않아요.": "You won't see it on other devices or in other browsers.",
     "여럿이 쓰는 컴퓨터라면 다 본 뒤 지워 주세요.": "On a shared computer, please delete it when you're done.",
@@ -273,8 +278,8 @@
     "연습을 마치면 저절로 이 기기에 남아요.": "Your practice is kept on this device automatically when you finish.",
     "지금은 연습을 남기지 않아요.": "Practice isn't being kept right now.",
     "남겨 둔 연습은 지우기 전까지 그대로 있어요.": "What you've kept stays until you delete it.",
-    "남기기 끄기": "Stop keeping",
-    "저절로 남기기 켜기": "Keep automatically",
+    "남기기 끄기": "Stop keeping practice",
+    "저절로 남기기 켜기": "Start keeping automatically",
     "더 오래된 연습은 저절로 지워져요.": "Older practice is deleted automatically.",
     "모두 글 파일로 받기": "Download all as a text file",
     "모두 지우기": "Delete all",
@@ -295,12 +300,12 @@
        이름·날짜·숫자가 들어가는 문장은 qp-landing.js가 영어판에서 바로 영어로 만들어요(여기 사전을 거치지 않아요) */
     "다음에 해 볼 한 가지": "One thing to try next",
     "지난 대화에서는 네 가지를 모두 해냈어요.": "In your last conversation, you did all four well.",
-    "다른 질문도 만나 보세요.": "Try meeting other questions too.",
-    "같은 질문, 처음의 나와 지금의 나": "Same question: your first words and your words now",
+    "다른 질문도 만나 보세요.": "Try some other questions too.",
+    "같은 질문, 처음의 나와 지금의 나": "Same question: you at first, and you now",
     "네 가지는 처음과 같아요.": "The four are the same as the first time.",
     "말이 어떻게 달라졌는지 견줘 보세요.": "Compare how your words have changed.",
     "처음보다 자란 것": "What has grown since the first time",
-    "같은 질문을 다시 만나면, 처음의 나와 견줘 볼 수 있어요.": "Meet the same question again, and you can compare with your first try.",
+    "같은 질문을 다시 만나면, 처음의 나와 견줘 볼 수 있어요.": "Practice the same question again, and you can compare it with your first try.",
     "이 질문에서 네 가지는": "What the four mean for this question",
     /* 2026-12-13 11:34 지훈 님(가독성): 접어 둔 곳의 이름과 짧아진 줄 */
     "자란 것": "What grew",
@@ -316,7 +321,7 @@
     "이 연습을 지울까요?": "Delete this practice?",
     "✓ 이번엔 들어갔어요": "✓ It made it in this time",
     "바로 앞 연습과 견주면": "Compared with the practice just before",
-    "네 가지가 바로 앞 연습과 같아요.": "All four are the same as the practice just before.",
+    "네 가지가 바로 앞 연습과 같아요.": "All four are the same as in the practice just before.",
     "그 자리에서는 이 한 문장이면 충분해요.": "In that moment, this one sentence is enough.",
     "이 대화의 돌아보기는 남아 있지 않아요.": "No review was kept for this conversation.",
     "대화를 복사했어요.": "Copied the conversation.",
@@ -338,23 +343,24 @@
     "지난 연습을 이 기기에 남길 수 있습니다(12월 12일).": "Practice can now be kept on this device (December 12).",
     "'오늘의 질문' 결과 화면에서 '이 기기에 남겨 두기'를 한 번 누르면, 그 뒤 연습이 이 기기의 브라우저에만 남습니다(최근 150개).": "Press 'Keep on this device' once on a 'Today's question' results screen, and later practice is kept only in this device's browser (the 150 most recent).",
     "질문별로 모아 보고, AI 돌아보기의 네 가지가 처음과 견주어 어떻게 달라졌는지 볼 수 있습니다.": "You can see it by question, and how the four points of the AI review have changed since the first time.",
-    "서버로는 보내지 않으며, 복사하거나 글 파일로 받아 따로 둘 수 있습니다.": "Nothing is sent to a server, and you can copy it or download it as a text file to keep elsewhere."
+    "서버로는 보내지 않으며, 복사하거나 글 파일로 받아 따로 둘 수 있습니다.": "It isn't sent to any server, and you can copy it or download it as a text file to keep elsewhere."
   });
 
   /* 2026-12-13 주제별 풀이 영어판(qp-landing.js의 TIPS와 같은 차례: Welcome · Separate · Be honest · Leave the door open).
-     한국어 초안을 지훈 님이 고치면 여기도 함께 고쳐요. 없는 장면은 영어판에서 풀이를 숨겨요(한국어가 섞여 나오지 않게) */
+     한국어 초안을 지훈 님이 고치면 여기도 함께 고쳐요. 없는 장면은 영어판에서 풀이를 숨겨요(한국어가 섞여 나오지 않게)
+     2026-12-13 정기 작업: 뜻 대조(번역하지 않은 별도 에이전트)에서 짚은 곳을 한국어 뜻에 더 가깝게 다듬었어요 */
   QP_EN.tips = {
-    creation: ["Welcome their love of science, and first acknowledge the worry that if science is right, they might have to give up their faith.", "Separate the shared confession that God made the world from the different ways Christians read the six days.", "Whatever your view, say it in your own words, and admit what you don't know about the science.", "Offer to read together next time what Genesis is trying to say."],
-    war: ["Receive their stopping as a sign of a living conscience, and listen to the feeling that God has become frightening.", "Separate the shared confession that God is good and fully revealed in Jesus from the different ways Christians understand this command.", "If this passage is hard for you too, say so, and share in your own words how you understand it now.", "Offer to read Joshua again together next time."],
-    inerrancy: ["Welcome the question as a good catch, and acknowledge the fear that if one thing is wrong, everything falls apart.", "Separate the confession that the Bible is God's word from the different explanations Christians give for the differing numbers.", "Admit plainly that the two passages give different numbers, and share your own faith in your own words.", "Tell them to bring videos like that to you next time, so you can watch them together."],
-    loaves: ["First acknowledge how embarrassing it was to have nothing to say in front of the friend.", "Separate who Jesus is, which Christians confess together, from the different ways this miracle is understood.", "Don't dodge whether you really believe it; say in your own words that this isn't a lab fact but the Bible's testimony received in faith.", "Offer to practice together next time what to say if the friend asks again."],
-    pet: ["Before any answer, grieve with them over losing Kongi, and ask what kind of dog Kongi was.", "Gently separate that God cares for Kongi too from the fact that the Bible doesn't say clearly what happens after.", "Say what you don't know, but give one short line you believe, like 'God doesn't forget even one sparrow.'", "Ask again next week, 'Do you still think about Kongi a lot?'"],
-    suffer: ["Before any explanation, share the heaviness they feel from the news and their urge to argue.", "Separate the confession that God suffered in Jesus from the different ways Christians understand the reasons for suffering.", "Instead of easy answers like 'It's all God's will,' honestly say that you can't know everything either.", "Say you can talk anytime the heaviness comes back, and offer to look together for ways to help those affected."],
-    hypo: ["Don't brush it off with 'That's only a few'; respect their disappointment and anger as they are.", "Admit the church's wrongs as wrongs, while helping them think of the church and Jesus separately.", "Admit the church's wrongs without making excuses. If you feel ashamed at times too, you can say so.", "Say you'll listen more, slowly, next time, in case they've been hurt in church themselves."],
-    jesa: ["Before any rule, acknowledge their love for Grandpa and the worry of keeping peace with family.", "Separate honoring parents, which all Christians keep, from bowing at memorial rites, where churches give different guidance.", "Share in your own words what you have done at the holidays, and if you don't know your church's guidance, say so.", "After the holiday, ask again, 'How was it at your uncle's?'"],
+    creation: ["Welcome their love of science, and first acknowledge the worry that if science is right, they might have to give up their faith.", "Separate the shared confession that God made the world from the different ways Christians read the six days.", "Whatever your view, say it in your own words, and admit what you don't know about the science.", "Offer to read Genesis together next time to see what it is trying to say."],
+    war: ["Affirm that stopping at that passage shows their conscience is alive, and listen to how God has come to feel frightening to them.", "Separate the shared confession that God is good and fully revealed in Jesus from the different ways Christians understand this command.", "If this passage is hard for you too, say so, and share in your own words how you understand it now.", "Offer to read Joshua again together next time."],
+    inerrancy: ["Welcome the question as a good catch, and acknowledge the fear that if one thing is wrong, everything might fall apart.", "Separate the confession that the Bible is God's word from the different explanations Christians give for the differing numbers.", "Admit plainly that the two passages give different numbers, and share your own faith in your own words.", "Tell them to bring videos like that to you next time, so you can watch them together."],
+    loaves: ["First acknowledge how embarrassing it was to have nothing to say in front of the friend.", "Separate who Jesus is, which Christians confess together, from the different ways this miracle is understood.", "Don't dodge the question of whether you really believe it; say in your own words that this isn't something proven in a lab but the Bible's testimony, received in faith.", "Offer to practice together next time what to say if the friend asks again."],
+    pet: ["Before any answer, grieve with them over losing Kongi, and ask what kind of dog Kongi was.", "In simple words, separate 'God cares for Kongi too' from 'the Bible doesn't clearly say what happens after death.'", "Admit what you don't know, but give one short line you believe, like 'God doesn't forget even one sparrow.'", "Ask again next week, 'Do you still think about Kongi a lot?'"],
+    suffer: ["Before any easy explanation, sit with them in the heaviness the news has left and in their urge to demand answers.", "Separate the confession that God suffered in Jesus from the different ways Christians understand the reasons for suffering.", "Instead of easy answers like 'It's all God's will,' honestly say that you can't know everything either.", "Say you can talk anytime the heaviness comes back, and offer to look together for ways to help those affected."],
+    hypo: ["Don't brush it off with 'That's only a few'; respect their disappointment and anger as they are.", "Admit the church's wrongs as wrongs, while helping them think of the church and Jesus separately.", "Admit the church's wrongs without making excuses. If you feel ashamed at times too, you can say so.", "Say that next time you'd like to hear more, without rushing, about whether they've been hurt at church themselves."],
+    jesa: ["Before any rules, acknowledge their love for Grandpa and how anxious they are to keep the peace with family.", "Separate honoring parents, which all Christians keep, from bowing at memorial rites, where churches give different guidance.", "Share in your own words what you have done on family holidays like Chuseok, and if you're not sure of your church's guidance, say so.", "After the holiday, ask again, 'How was it at your uncle's?'"],
     tongues: ["First acknowledge the hurt of feeling left out and the worry that their faith might be fake.", "Separate the shared confession that calling Jesus Lord is the Spirit's work from the different views of tongues across churches, without putting down the friend's church.", "Whether or not you speak in tongues, share your own experience and faith as they are.", "Offer to read 1 Corinthians 12 together next time."],
     catholic: ["First acknowledge their love for Mom and the worry about having to choose a side.", "Separate that both parents confess the same Apostles' Creed from the different ways the two traditions see prayer to Mary.", "Don't rush to judge Mom's salvation; share in your own words what you believe.", "Suggest reading the Apostles' Creed side by side with Mom if they'd like, and offer to talk again."],
-    interfaith: ["First affirm their love and respect for the friend, without speaking of the friend as dangerous.", "Separate the confession that every person bears God's image from the different ways Christians see the salvation of people of other faiths.", "Share honestly what you believe, while keeping your respect for the friend.", "Encourage asking the friend what Ramadan means and sharing Sua's own faith, and offer to talk again."]
+    interfaith: ["First affirm their love and respect for the friend, without speaking of the friend as dangerous.", "Separate the confession that every person bears God's image from the different ways Christians see the salvation of people of other faiths.", "Share honestly what you believe, while keeping your respect for the friend.", "Encourage Sua to ask her friend what Ramadan means and to share her own faith too, and offer to talk again."]
   };
 
   /* 이름·숫자·날짜가 들어가는 글: 기존 규칙보다 먼저 봐요(unshift).
@@ -409,6 +415,14 @@
     [/^연습 (\d+)번$/, function (m, n) { return n === "1" ? "1 practice" : n + " practices"; }],
     [/^최근 (\d+)개까지 남아요\.$/, function (m, n) { return "Up to the " + n + " most recent are kept."; }]
   );
+
+  /* 2026-12-15 지훈님 요청('수정되거나, 새롭게 추가된 부분들 영어 번역 부탁드려요'): 결과 마지막 장 '이어서'의 생각의 스펙트럼 한 줄(qp-landing.js SPEC_OF) — 주제 이름은 자료 길잡이 영어판(library-en.js)과 같게 */
+  Object.assign(QP_EN.ui, {
+    "생각이 어디서 갈리는지 보고 싶을 때": "When you want to see where views divide",
+    "생각의 스펙트럼": "Spectrum of Views",
+    "가나안 정복과 진멸": "The conquest of Canaan and herem",
+    "하나님과 악의 문제": "God and the problem of evil"
+  });
 
   /* AI: 첫 화면 연습 창은 자기 대화(c = { persona, turns, mine, blocked })를 넘기는데,
      영어판 지시문(qp-content-en.js의 95-prompts)은 대화 화면의 S만 봐요. 부르는 동안만 c를 S 자리에 놓았다가 되돌려요. */
