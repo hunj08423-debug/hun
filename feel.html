@@ -583,7 +583,6 @@ body[data-view="events"] #page > .stage, body[data-view="events"] #page > .sec:n
 .gm{--gm-none:color-mix(in srgb,var(--ink) 10%,var(--bg));--gm-has:color-mix(in srgb,var(--accent) 27%,var(--bg));display:flex;flex-direction:column;gap:14px}
 .gm-body{display:flex;flex-direction:column;gap:18px}
 .gm-map{position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:455/508;container-type:inline-size}
-@container (max-width:335px){.gm-pin{min-width:40px;height:40px;padding:0 3px}.gm-pin b{font-size:14.5px}.gm-pin span{font-size:12px}.gm-name{font-size:12px}}
 .gm-map svg{position:absolute;inset:0;width:100%;height:100%}
 .gm-map path[data-go-land]{fill:var(--gm-none);stroke:var(--bg);stroke-width:1.6;stroke-linejoin:round;transition:fill .2s ease}
 .gm-map path.has{fill:var(--gm-has);cursor:pointer}
@@ -599,6 +598,10 @@ body[data-view="events"] #page > .stage, body[data-view="events"] #page > .sec:n
 .gm-pin:focus-visible{border-radius:999px}
 /* 영어 지역 이름은 길어서 두 줄까지 접어요(2026-12-15 20:1x — 열다섯 지역이 다 차면서 휴대폰 영어판에서 동그라미가 겹쳐서) */
 html[lang="en"] .gm-pin{min-width:44px;padding:0 4px}html[lang="en"] .gm-pin span{font-size:11px;line-height:1.08;letter-spacing:-.01em;max-width:62px;white-space:normal;text-align:center}html[lang="en"] .gm-name{font-size:12px;white-space:normal;width:min-content;text-align:center}
+/* 폭이 좁은 휴대폰(갤럭시 360px 등)에서는 동그라미를 조금 줄여요. 이 줄이 위의 .gm-pin보다 앞에 있어서 듣지 않던 것을 뒤로 옮김
+   (2026-12-16 — 가 볼 곳 열아홉 곳을 더하며(지훈님 00:01 '넵 좋습니다') 360px에서 서울과 경기가 겹치는 것을 보고) */
+@container (max-width:330px){.gm-pin{min-width:43px;height:43px;padding:0 4px}.gm-pin b{font-size:15.5px}.gm-pin span{font-size:12.5px}html[lang="en"] .gm-pin{min-width:40px;height:40px;padding:0 3px}html[lang="en"] .gm-pin b{font-size:14px;line-height:1}html[lang="en"] .gm-pin span{font-size:10.3px;line-height:1.02;max-width:58px}}
+@container (max-width:290px){.gm-pin,html[lang="en"] .gm-pin{height:37px}.gm-pin,html[lang="en"] .gm-pin{min-width:37px;padding:0 2px}.gm-pin b{font-size:13.5px}.gm-pin span{font-size:11px}html[lang="en"] .gm-pin span{font-size:10px}}
 .gm-note{font-size:13px;line-height:1.6;color:var(--muted)}.gm-map + .gm-note{margin-top:8px}
 #page > #go{scroll-margin-top:88px}
 .gm-list{display:flex;flex-direction:column;min-width:0}
@@ -768,12 +771,12 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 
 <script src="site-config.js"></script>
 <!-- 2026-12-15 22:5x 지훈님 요청(19:38 '이미지도 필요하시면 … 프로그램 만들어주시면 제가 다운 받으면 되니까요')으로 행사 그림 34장과 가 볼 곳 사진 35장을 더해, 아래 네 파일의 판 번호를 .7로 맞춤(자료 길잡이의 도우미와 같은 번호) -->
-<script src="feel-en.js?v=20261216.1"></script>
+<script src="feel-en.js?v=20261216.2"></script>
 <script src="qp-bridge.js?v=20261215.2"></script>
 <!-- 함께 가 볼 곳의 지도·장소·하루 길 자료 (2026-12-15 지훈님 요청 — 곳을 더할 때 이 파일만 고치면 되게 따로 둠) -->
-<script src="feel-places.js?v=20261216.1"></script>
+<script src="feel-places.js?v=20261216.2"></script>
 <!-- 그림 · 행사 · 장소 · 절기의 글과 날짜 (2026-12-15 feel.html에서 옮김 — 자료 길잡이 도우미와 함께 읽는 파일) -->
-<script src="feel-data.js?v=20261216.1"></script>
+<script src="feel-data.js?v=20261216.2"></script>
 <script>
 const PRACTICE_URL = "./";
 /* 영어판: feel-en.html이 feel-en.js(FEEL_EN)를 먼저 불러오면 화면 글과 내용이 영어로 바뀝니다. */
@@ -1302,12 +1305,11 @@ function sceneLink(m){
 /* 행사 → 가 볼 곳, 가 볼 곳 → 행사 (2026-12-15 — 지훈님 말씀 15:28 '직접 보고 흥미를 느낀 곳들을 직접 가본다는 체험이 있어야 더 뜻 깊게 다가올 것 같아서요'를 행사에도 이어 가려고).
    무엇을 어디에 잇는지는 feel-data.js의 AT_PLACE 한 줄에만 있어요 */
 const linkRow = (open, g, emb, n, s) => `<button class="row course-link" type="button" data-open="${open}">${g ? `<img class="th" src="${thumb(g.src)}" alt="" loading="lazy" style="object-position:${posOf(g)}" data-emb="${emb}">` : `<span class="tile">${use(emb)}</span>`}<span class="tx"><span class="n">${esc(n)}</span><span class="s">${esc(s)}</span></span><span class="chev" aria-hidden="true">›</span></button>`;
-function goLink(m){
-  const p = m.go && findPlace(m.go); if (!p) return "";
-  return linkRow("go:" + p.id, galleryOf("place:" + p.id, placeExamples(p))[0], p.emb || "hanok", p.name, `${t("직접 가 보기")} · ${p.area}`);
+function goLink(m){   /* 2026-12-16 한 행사에 두 곳까지(AT_PLACE) */
+  return (m.go || []).map(findPlace).filter(Boolean).map(p => linkRow("go:" + p.id, galleryOf("place:" + p.id, placeExamples(p))[0], p.emb || "hanok", p.name, `${t("직접 가 보기")} · ${p.area}`)).join("");
 }
 function doLinks(p){
-  const l = MAKE.filter(m => m.go === p.id); if (!l.length) return "";
+  const l = MAKE.filter(m => (m.go || []).includes(p.id)); if (!l.length) return "";
   return `<div class="do-links"><h4>${t("이곳 이야기로 하는 행사")}</h4>${l.map(m => linkRow("make:" + m.id, galleryOf("make:" + m.id, m.gallery)[0], m.emb, m.name, [whenNote(m) || m.when, m.time].filter(Boolean).join(" · "))).join("")}</div>`;
 }
 /* 2026-12-15 성경 장절(bible)과 해 온 곳(since)을 준비 노트 표에 더함 — 같은 요청 19:12 '성경 구절이나, 역사적인 의미가 있는 것들' */
@@ -1522,7 +1524,7 @@ loadOwn().then(()=>{if(OWN.size){if(!EVPAGE){renderAll();renderGo();}renderPlan(
 </script>
 <!-- 2026-12-15 지훈님 요청(16:13 '자료 도우미는 우리 절기와 그림쪽에선 없나요? 버튼이 있을 줄 알았는데'): 자료 길잡이와 같은 얼굴의 도우미를 이 방에도. 가 볼 곳 · 행사 · 코스 · 그림 안에서만 골라요 (설명은 feel-ask.js 맨 위) -->
 <script src="feel-art.js?v=20261215.1" defer></script>
-<script src="ask-more.js?v=20261216.1" defer></script>
+<script src="ask-more.js?v=20261216.2" defer></script>
 <script src="qp-guard.js?v=20261215.1" defer></script>
 <script src="feel-ask.js?v=20261215.2" defer></script>
 <script src="a4-motion-video-guard.js" defer></script>

@@ -594,7 +594,7 @@ const PLACE_GALLERY = {
   cheongna:[["cheongna-1","붉은 벽돌 위에 한옥 기와를 얹은 선교사 주택. 뒤로 교회 첨탑이 보여요.","40% 50%"],["cheongna-2","돌길을 따라가면 백 년도 더 된 선교사들의 집이 나와요.","35% 50%"],["cheongna-3","햇볕이 드는 유리창 방. 선교사 가족이 살던 집이에요.","60% 50%"],["cheongna-4","담쟁이 돌담 옆 3·1만세운동길. 1919년 학생들이 만세를 부르러 가던 길이래요."],["cheongna-5","선교사와 가족들이 잠든 은혜정원. 비석에 새긴 이름과 말씀을 천천히 읽어 보세요.","55% 50%"]],
   kwon:[["kwon-1","책 속에서 걸어 나온 몽실 언니가 문 앞에서 맞아 줘요."],["kwon-2","작은 집 앞의 고무신. 종지기로 살며 동화를 쓴 선생의 삶이 전시되어 있어요."],["kwon-3","'세상 모든 강아지똥에게 민들레 꽃씨를.' 선생의 삶을 따라 걷는 전시실."],["kwon-4","책장 옆에는 아이들이 놀 수 있는 공간도 있어요."]]
 };
-/* 2026-12-15 지훈님 요청: 카드 사이트에서 확인한 국내 19곳을 더해 모두 27곳 → 같은 날 19:36 요청으로 열다섯 곳을 더해 42곳 (자료는 feel-places.js).
+/* 2026-12-15 지훈님 요청: 카드 사이트에서 확인한 국내 19곳을 더해 모두 27곳 → 같은 날 19:36 요청으로 열다섯 곳을 더해 42곳 → 12-16 00:01 '넵 좋습니다'로 열아홉 곳을 더해 61곳 (자료는 feel-places.js).
    feel-places.js를 못 불러오면 예전 12곳만으로 목록을 보여 줘요. */
 const FP = window.FEEL_PLACES || {regions:[], base:{}, add:[], walks:[], land:{}};
 FP.add.forEach(p => { PLACES.push(p); if (p.gallery) PLACE_GALLERY[p.id] = p.gallery; });
@@ -806,8 +806,8 @@ MAKE.forEach(m => { if (AT_COURSE[m.id]) m.course = AT_COURSE[m.id]; });
 /* 행사와 가 볼 곳 잇기: 행사 창에는 '직접 가 보기', 가 볼 곳 창에는 '이곳 이야기로 하는 행사'로 나와요. 여기 한 줄만 고치면 두 창이 함께 바뀌어요.
    2026-12-15 지훈님 말씀(15:28 '직접 보고 흥미를 느낀 곳들을 직접 가본다는 체험이 있어야 더 뜻 깊게 다가올 것 같아서요')을 행사에도 이어 가려고.
    그 이야기가 일어났거나 기념하는 곳, 그 전통을 지키는 교회만 이어요. [행사]: 가 볼 곳 이름(feel-places.js · PLACES의 id) */
-const AT_PLACE = {nicholas:"stnicholas", water:"stnicholas", grape:"stnicholas", vbs100:"jeongdong", jemulpo:"jeongdong", type:"jeongdong", translate:"bskorea", dongju:"underwood", camera:"jeamri", bell:"kwon", hankie:"yangnim", seal:"yanghwajin"};
-MAKE.forEach(m => { if (AT_PLACE[m.id]) m.go = AT_PLACE[m.id]; });
+const AT_PLACE = {nicholas:"stnicholas", water:"stnicholas", grape:"stnicholas", vbs100:"jeongdong", jemulpo:["naeri","jeongdong"], type:"jeongdong", translate:["bskorea","yongsomak"], dongju:"underwood", camera:"jeamri", bell:"kwon", hankie:"yangnim", braille:"songam", seal:["hwajinpo","yanghwajin"]};   /* 2026-12-16 열아홉 곳을 더하며 한 행사에 두 곳까지 이을 수 있게 함 — 앞의 것이 먼저 나와요 */
+MAKE.forEach(m => { if (AT_PLACE[m.id]) m.go = [].concat(AT_PLACE[m.id]); });
 /* 연습하기 방과 잇기: 이 장면에서 아이가 물을 만한 질문 → 연습하기 방의 같은 장면 */
 const ASK = {birthday:["tongues","저만 방언을 못 받았어요. 저는 성령을 못 받은 거예요?"], thanks:["jesa","추석에 제사 지내는데, 절해도 돼요?"], animals:["pet","우리 강아지가 죽었어요. 강아지도 천국에 갔어요?"], creation:["creation","지구가 46억 살이래요. 그럼 6일 만에 만드셨다는 성경은 틀린 거예요?"], tongues:["interfaith","제일 친한 친구가 무슬림이에요. 그 친구는 지옥 가요?"], pretzel:["prayer","매일 기도했는데 엄마 아빠가 또 싸웠어요. 하나님은 제 기도 안 들으세요?"], illum:["inerrancy","사무엘하랑 역대상에 같은 이야기가 나오는데 숫자가 달라요. 그럼 성경이 틀린 거예요?"], lucia:["depress","저 요즘 계속 우울해요. 제가 믿음이 부족해서 그런 거예요?"]};
 const PLACE_ASK = {ganghwa:["catholic","엄마는 성당에 다니세요. 그럼 엄마는 구원 못 받아요?"], yanghwajin:["hell","교회 안 다니시던 할머니가 돌아가셨어요. 지옥에 계신 거예요?"], yangnim:["hell","교회 안 다니시던 할머니가 돌아가셨어요. 지옥에 계신 거예요?"], macau:["catholic","엄마는 성당에 다니세요. 그럼 엄마는 구원 못 받아요?"], colmar:["suffer","하나님은 왜 아픈 사람을 안 고쳐 주세요?"]};
