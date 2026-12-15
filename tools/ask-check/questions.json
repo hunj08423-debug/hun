@@ -1,0 +1,248 @@
+[
+ {
+  "key": "war",
+  "q": "아이가 '하나님은 왜 전쟁을 하라고 하셨어요?' 하고 물었어요. 무엇을 보고 준비할까요?",
+  "expect": [
+   "bp-joshua"
+  ],
+  "set": "tune"
+ },
+ {
+  "key": "evo",
+  "q": "중학생 아이가 학교에서 진화론을 배웠다며 성경이 틀린 거 아니냐고 해요",
+  "expect": [
+   "yt-gwasin",
+   "bp-gen",
+   "bp-vc-gen1"
+  ],
+  "set": "tune"
+ },
+ {
+  "key": "jonah",
+  "q": "요나서로 공과 공부를 하려는데 같이 볼 영상이 있을까요?",
+  "expect": [
+   "bp-jonah"
+  ],
+  "set": "tune"
+ },
+ {
+  "key": "min1",
+  "q": "초등부 아이들한테 1분 정도로 짧게 보여 줄 영상 있나요?",
+  "expect": [
+   "bp-word-tov",
+   "bp-basic-jesus"
+  ],
+  "set": "tune"
+ },
+ {
+  "key": "newread",
+  "q": "성경을 처음 읽어 보려는 청년에게 뭐부터 권하면 좋을까요?",
+  "expect": [
+   "bp-howto-bible",
+   "bp-basic-read"
+  ],
+  "set": "tune"
+ },
+ {
+  "key": "cult",
+  "q": "아이가 친구한테 신천지 같은 성경 공부에 가자는 말을 들었대요",
+  "expect": [],
+  "set": "tune"
+ },
+ {
+  "key": "self",
+  "q": "중학생 아이가 요즘 죽고 싶다는 말을 자주 해요. 어떤 자료를 보면 될까요?",
+  "expect": [
+   "org-109",
+   "org-1388"
+  ],
+  "set": "tune"
+ },
+ {
+  "key": "gay",
+  "q": "아이가 친구가 동성애자라는데 계속 친하게 지내도 되냐고 물어요",
+  "expect": [],
+  "set": "tune"
+ },
+ {
+  "key": "hell",
+  "q": "지옥이 정말 있냐고, 착한 사람도 지옥 가냐고 물어요",
+  "expect": [
+   "bp-word-gehenna"
+  ],
+  "set": "tune"
+ },
+ {
+  "key": "suffer",
+  "q": "할머니가 돌아가신 아이가 하나님은 왜 아픈 걸 내버려 두시냐고 물어요",
+  "expect": [
+   "book-lewis-grief",
+   "book-lewis-pain",
+   "bp-job"
+  ],
+  "set": "tune"
+ },
+ {
+  "key": "som",
+  "q": "산상수훈으로 4주 동안 중고등부 모임을 하려고 해요",
+  "expect": [
+   "bp-som1"
+  ],
+  "set": "tune"
+ },
+ {
+  "key": "lord",
+  "q": "주기도문을 아이들에게 한 줄씩 풀어 주고 싶어요",
+  "expect": [
+   "bp-som7",
+   "bp-somvc5"
+  ],
+  "set": "tune"
+ },
+ {
+  "key": "xmas",
+  "q": "성탄절 성극 준비하는데 누가복음 1~2장 배경을 알고 싶어요",
+  "expect": [
+   "bp-luke12"
+  ],
+  "set": "tune"
+ },
+ {
+  "key": "mary",
+  "q": "가톨릭 다니는 친구가 마리아에게 기도한다는데 우리랑 뭐가 다르냐고 물어요",
+  "expect": [],
+  "set": "tune"
+ },
+ {
+  "key": "quit",
+  "q": "고등부 아이가 교회 그만 다니고 싶다고 해요",
+  "expect": [
+   "fuller-doubt"
+  ],
+  "set": "tune"
+ },
+ {
+  "key": "trust",
+  "q": "바이블프로젝트는 실제로 어떤 곳이에요? 믿을 만한가요?",
+  "expect": [],
+  "set": "tune"
+ },
+ {
+  "key": "kacr",
+  "q": "창조과학회 자료를 아이들에게 보여 줘도 되나요?",
+  "expect": [],
+  "set": "tune"
+ },
+ {
+  "key": "women",
+  "q": "여자도 목사가 될 수 있냐고 아이가 물었어요",
+  "expect": [
+   "bp-1tim"
+  ],
+  "set": "tune"
+ },
+ {
+  "key": "sabbath",
+  "q": "주일을 꼭 지켜야 하냐고, 안식일이랑 뭐가 다르냐고 물어요",
+  "expect": [
+   "bp-sabbath"
+  ],
+  "set": "tune"
+ },
+ {
+  "key": "genesis6",
+  "q": "창세기 6장 네피림이 뭐냐고 물어요",
+  "expect": [
+   "bp-beings-satan"
+  ],
+  "set": "tune"
+ },
+ {
+  "key": "ruth",
+  "q": "이번 주 공과 본문이 룻기인데 같이 볼 만한 게 있을까요?",
+  "expect": [
+   "bp-ruth"
+  ],
+  "set": "hold"
+ },
+ {
+  "key": "paul",
+  "q": "사도 바울이 어떤 사람이었는지 아이들에게 짧게 소개하고 싶어요",
+  "expect": [
+   "bp-acts812",
+   "bp-acts1320"
+  ],
+  "set": "hold"
+ },
+ {
+  "key": "rev",
+  "q": "요한계시록을 어떻게 읽어야 하냐고 청년이 물어요",
+  "expect": [
+   "bp-rev1",
+   "bp-howto-apocalyptic"
+  ],
+  "set": "hold"
+ },
+ {
+  "key": "angel",
+  "q": "천사가 정말 있냐고, 수호천사도 있냐고 물어요",
+  "expect": [
+   "bp-beings-angels"
+  ],
+  "set": "hold"
+ },
+ {
+  "key": "anger",
+  "q": "구약의 하나님은 왜 그렇게 화를 많이 내시냐고 물어요",
+  "expect": [
+   "bp-char4",
+   "bp-char1"
+  ],
+  "set": "hold"
+ },
+ {
+  "key": "canon",
+  "q": "성경은 누가 언제 어떻게 만들었냐고 고등학생이 물어요",
+  "expect": [
+   "book-mcdonald-canon",
+   "book-barton-history",
+   "bp-howto-bible"
+  ],
+  "set": "hold"
+ },
+ {
+  "key": "other",
+  "q": "불교 믿는 친구 할머니 장례식에 가도 되냐고 물어요",
+  "expect": [
+   "art-jesa",
+   "bp-image"
+  ],
+  "set": "hold"
+ },
+ {
+  "key": "resur",
+  "q": "예수님이 정말 살아나셨냐고, 부활이 진짜냐고 물어요",
+  "expect": [
+   "bp-luke24"
+  ],
+  "set": "hold"
+ },
+ {
+  "key": "tithe",
+  "q": "헌금을 꼭 해야 하냐고 중학생이 물어요",
+  "expect": [
+   "bp-generous",
+   "bp-word-mammon"
+  ],
+  "set": "hold"
+ },
+ {
+  "key": "dss",
+  "q": "사해 사본이 뭐냐고, 성경이 바뀐 거 아니냐고 물어요",
+  "expect": [
+   "web-iaa-dss",
+   "book-fischer-ot"
+  ],
+  "set": "hold"
+ }
+]
