@@ -27,7 +27,8 @@
   };
   /* 사진 속 질문은 본 화면 연습 장면(qp-content.js)의 첫 질문을 줄인 것입니다.
      누르면 '3초 연습'이 열리고, 보기·아이 반응·설명은 그 장면의 첫 장면을 그대로 씁니다.
-     who: 말을 거는 아이. anon: 사진 속 아이와 장면의 이름(성별)이 달라서 이름 대신 '아이'로 부릅니다. */
+     who: 말을 거는 아이. anon: 사진 속 아이와 장면의 이름(성별)이 달라서 이름 대신 '아이'로 부릅니다.
+     as: 사진 속 아이에 맞춰 장면의 이름을 바꿔 불러요(ko 한국어 이름 · en 영어판 이름 · she 영어판 글의 he/his/him을 she/her로). 2026-12-14 */
   const EVERY = [
     { src: "nextweek-steps", scene: "pet", where: "예배 끝난 교회 계단에서", who: "서아 · 초등학교 3학년",
       q: "우리 콩이가 죽었어요. 콩이도 천국에 갔어요?",
@@ -35,7 +36,7 @@
     { src: "nextweek-store", scene: "hypo", where: "학원 가는 길, 편의점 앞에서", who: "현우 · 고등학교 1학년",
       q: "교회 다니는 사람들이 더 나쁜 것 같아요. 저 교회 계속 다녀야 돼요?",
       alt: "교회 근처 편의점 앞 초록 탁자에서 학생이 손짓하며 이야기하고, 젊은 선생님이 탁자에 팔을 얹고 귀 기울인다." },
-    { src: "nextweek-cafe", scene: "creation", where: "주일 오후, 교회 카페에서", who: "학생", anon: true,
+    { src: "nextweek-cafe", scene: "creation", where: "주일 오후, 교회 카페에서", who: "채원 · 고등학교 1학년", as: { ko: "채원", en: "Chaewon", she: true }, /* 2026-12-14 10:17 지훈 님 요청('이 친구는 이름이 없네요'): 사진 속 여고생에 맞춰 이름을 붙였어요(전에는 anon으로 '학생') */
       q: "과학 시간에 지구가 46억 살이래요. 그럼 성경이 틀린 거예요?",
       alt: "카페에서 고등학생이 공룡과 행성을 그린 공책을 가리키며 묻고, 할머니 권사님이 웃으며 듣는다." },
     /* 아래 여덟 장(img/today-*.jpg)은 2026-12-04에 더했어요. 사진 속 아이의 성별·나이가 장면과 맞아서 anon 없이 이름을 그대로 써요. */
@@ -166,6 +167,16 @@
 .nw-cue { margin-top: -0.45rem !important; font-size: 0.9rem; color: var(--muted); }
 .nw-tb { align-self: flex-start; max-width: 94%; background: var(--accent-soft); border-radius: 16px 16px 16px 4px; padding: 0.7rem 0.95rem 0.8rem; }
 .nw-tb-who { font-size: 0.78rem; font-weight: 700; color: var(--accent); }
+/* 2026-12-14 목소리: 아이 이름 옆 작은 '듣기' 단추와 'AI 목소리' 표시(사진의 'AI 그림'처럼) */
+.nw-tb-who.nw-tb-vo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; }
+.nw-vo-g { display: inline-flex; align-items: center; gap: 0.45rem; margin: -0.35rem 0 0 auto; } /* 이름 길이와 상관없이 말풍선 오른쪽 위에 */
+.nw-vo { display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem; min-width: 5.2rem; min-height: 2.25rem; padding: 0 0.65rem 0 0.5rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--accent); font: inherit; font-size: 0.82rem; font-weight: 700; vertical-align: middle; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.nw-vo:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.nw-vo svg { width: 1rem; height: 1rem; flex: none; fill: currentColor; }
+.nw-vo .nw-vo-stop, .nw-vo[aria-pressed="true"] .nw-vo-play { display: none; }
+.nw-vo[aria-pressed="true"] .nw-vo-stop { display: block; }
+.nw-vo[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.nw-vo-ai { font-size: 0.72rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .nw-tb-line { font-family: var(--font-head); font-size: 1.15rem; font-weight: 600; line-height: 1.6; color: var(--ink); }
 .nw-tb-sm .nw-tb-line { font-size: 1rem; }
 .nw-tb-in { animation: nwIn 0.35s ease-out both; }
@@ -349,8 +360,67 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
 .nw-look-l { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
 .nw-look-l li { position: relative; margin: 0; padding-left: 1.8rem; line-height: 1.65; }
 .nw-look-l li::before { content: "✓"; position: absolute; left: 0; top: 0.2em; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--mid-soft, #F2E9D8); color: var(--warm, #7A5424); font-size: 0.75rem; font-weight: 700; line-height: 1.3rem; text-align: center; }
-.nw-look-next { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.2rem; padding: 0.9rem 0.95rem 0.95rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.nw-look-next .nw-try-acts { margin-top: 0.3rem; }
+/* 2026-12-13 11:34 지훈 님: 다닥다닥 붙지 않게 — '다음에 해 볼 한 가지'는 이름만 보이고 누르면 펼쳐져요 */
+.nw-look-next { margin-top: 0.15rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.nw-try .nw-look-next > summary { gap: 0.4rem; min-height: 52px; padding: 0.35rem 0.95rem; }
+.nw-look-next > summary b { color: var(--ink); }
+.nw-sumt { min-width: 0; overflow-wrap: normal; }
+.nw-look-next > summary::after { margin-left: auto; }
+.nw-look-next[open] > summary { border-bottom: 1px solid var(--line); }
+.nw-try .nw-look-next > .nw-look-in { display: flex; flex-direction: column; gap: 0.45rem; margin-top: 0; padding: 0.8rem 0.95rem 0.95rem; }
+.nw-look-in .nw-try-acts { margin-top: 0.3rem; }
+/* 2026-12-14 05:03 지훈 님 요청: 되돌아보기 제목 오른쪽 빈자리에 네 잎(12/13 시안 A, 크게 · 금빛 테).
+   잎 하나가 한 가지(위 반기기 · 오른쪽 나누기 · 아래 정직하게 · 왼쪽 문 열어 두기) · 채워질수록 잘함 · 금빛 테는 처음보다 자란 잎.
+   누르면 처음 모양으로 잠깐 돌아갔다가 지금 모양으로 자라고, 아래에 달라진 점이 펼쳐져요(한 번 더 누르면 접혀요) */
+.nw-try { --leaf: var(--good, #1E4735); --leaf-bg: var(--good-soft, #E5EBE5); --leaf-rim: #B9862B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nw-try { --leaf-rim: #E0B45F; } }
+:root[data-theme="dark"] .nw-try { --leaf-rim: #E0B45F; }
+.nw-look-top { display: flow-root; overflow-wrap: normal; } /* 잎 옆이 좁아도 낱말 가운데서 끊지 않고 다음 줄로 */
+.nw-look-top > .nw-look-h, .nw-look-top > .nw-look-l { margin-top: 0.75rem; }
+.nw-look-top > .nw-look-l { display: block; }
+.nw-look-top > .nw-look-l li + li { margin-top: 0.4rem; }
+.nw-nq { white-space: nowrap; }
+/* 잎은 오른쪽에 띄워 두고 글은 그 옆을 돌아 흘러요(잎 아래로 내려가면 다시 넓게) — 휴대폰에서 제목이 좁아지지 않게 */
+.nw-look-top > .nw-leaf { float: right; max-width: 34vw; margin: -0.4rem -0.45rem 0.4rem 0.6rem; }
+.nw-leaf { --cut: var(--bg); display: flex; flex-direction: column; align-items: center; gap: 0.2rem; padding: 0.4rem 0.45rem 0.45rem; border: 0; border-radius: 14px; background: none; color: var(--accent); font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { .nw-leaf:hover { --cut: var(--accent-soft); background: var(--accent-soft); } }
+.nw-leaf:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.nw-leaf > svg { display: block; width: min(5rem, 25vw); height: min(5rem, 25vw); overflow: visible; } /* 큰 글씨여도 화면의 4분의 1을 넘지 않게 */
+.nw-leaf-cap { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; font-weight: 700; line-height: 1.3; text-align: center; text-wrap: balance; }
+.nw-leaf-cap::after { content: ""; flex: none; width: 0.4rem; height: 0.4rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-0.12rem) rotate(45deg); transition: transform 0.2s ease; }
+.nw-leaf[aria-expanded="true"] .nw-leaf-cap::after { transform: translateY(0.1rem) rotate(-135deg); }
+@media (min-width: 600px) {
+  .nw-look-top > .nw-leaf { margin-left: 1.1rem; }
+  .nw-leaf > svg { width: min(7.2rem, 22vw); height: min(7.2rem, 22vw); }
+}
+.nw-lf-bg { fill: var(--leaf-bg); }
+.nw-lf-f, .nw-lf-m { fill: var(--leaf); transform-box: view-box; transform-origin: 0 0; }
+.nw-lf-f { transform: scale(var(--b)); transition: transform 0.75s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.nw-lf-o { fill: none; stroke: var(--leaf); stroke-opacity: 0.45; stroke-width: 0.8; }
+.nw-lf-x { fill: none; stroke: var(--cut, var(--bg)); stroke-width: 1.5; }
+.nw-lf-k { fill: none; stroke: var(--leaf); stroke-width: 1.5px; stroke-linejoin: round; }
+.nw-lf-g { fill: none; stroke: var(--leaf-rim); stroke-width: 3.5px; stroke-linecap: round; opacity: var(--g, 1); transition: opacity 0.45s ease; }
+.nw-leaf.nw-leaf-a .nw-lf-f { transform: scale(var(--a)); transition-duration: 0.3s; transition-delay: 0s !important; }
+.nw-leaf.nw-leaf-a .nw-lf-g { opacity: 0; transition-duration: 0.2s; transition-delay: 0s !important; }
+/* 펼친 곳: 네 가지마다 처음 → 지금(작은 잎 둘)과 한마디, 맨 아래는 읽는 법 */
+.nw-leafcmp { --cut: var(--surface); display: flex; flex-direction: column; gap: 0.6rem; padding: 0.85rem 0.95rem 0.9rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.nw-leafcmp[hidden] { display: none; }
+.nw-lfrows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.nw-lfrows li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.65rem; margin: 0; padding: 0.5rem 0; border-top: 1px solid var(--line); }
+.nw-lfrows li:first-child { border-top: 0; padding-top: 0.15rem; }
+.nw-lfrows b { color: var(--ink); }
+.nw-lfpair { display: inline-flex; align-items: center; gap: 0.2rem; flex: none; }
+.nw-lfm { display: block; width: 1.8rem; height: 1.8rem; flex: none; }
+.nw-lfm .nw-lf-o { stroke-width: 1.4; }
+.nw-lfm .nw-lf-x { stroke-width: 2.6; }
+.nw-lfm .nw-lf-g { stroke-width: 2.2px; }
+.nw-lfto { color: var(--muted); font-size: 0.85rem; line-height: 1; }
+.nw-lfv, .nw-lfrows .nw-pill { margin-left: auto; }
+.nw-lfv { font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+.nw-lfv.nw-up { color: var(--warm, #7A5424); }
+.nw-lfkey { display: flex; flex-wrap: wrap; gap: 0.2rem 0.85rem; padding-top: 0.55rem; border-top: 1px dashed var(--line); font-size: 0.8rem; color: var(--muted); }
+.nw-lfkey > span { display: inline-flex; align-items: center; gap: 0.3rem; }
+.nw-lfkey svg { display: block; width: 0.95rem; height: 0.95rem; flex: none; }
 .nw-ex > summary { min-height: 40px; }
 /* 접어 둔 곳(자세히 보기 · 예시 보기 · 이 질문에서 네 가지는)은 누를 수 있다는 것이 보이게 작은 꺾쇠를 붙여요(2026-12-13) */
 .nw-more > summary { list-style: none; }
@@ -368,15 +438,30 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
 .nw-grew li::before { content: "✓ "; color: var(--warm, #7A5424); font-weight: 700; }
 .nw-then .nw-grew { margin-top: 0.3rem; padding-top: 0.6rem; border-top: 1px solid var(--line); }
 .nw-tips p { line-height: 1.75; }
-.nw-logi.nw-hi { grid-template-areas: "top go" "q go" "who go" "hi go"; }
-.nw-logi-hi { grid-area: hi; font-size: 0.85rem; font-weight: 700; color: var(--warm, #7A5424); }
+/* 지난 연습 화면은 덩어리 사이를 조금 더 띄워요 · 질문 화면의 질문은 머리글보다 한 단계 작게 */
+.nw-try[data-step="log"] .nw-try-body { gap: 1.1rem; }
+.nw-logk { font-size: 0.85rem; font-weight: 700; color: var(--warm, #7A5424); }
+.nw-try-q.nw-qline { font-size: 1.08rem; font-weight: 600; line-height: 1.65; }
+.nw-grew2 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.55rem; margin-top: 0.3rem; padding-top: 0.7rem; border-top: 1px solid var(--line); }
+.nw-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.nw-chips li { margin: 0; padding: 0.15rem 0.65rem; border-radius: 999px; background: var(--mid-soft, #F2E9D8); color: var(--warm, #7A5424); font-size: 0.88rem; font-weight: 700; line-height: 1.6; }
+.nw-chips li::before { content: "✓ "; }
+.nw-cmp1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.75rem; font-size: 0.92rem; line-height: 1.6; }
+.nw-tools > summary, .nw-sess > summary { color: var(--muted); }
+/* 질문별 목록 한 칸: 이름 · 연습 N번 · 날짜 / 질문 한 줄 / 자란 것 한 줄(학년은 질문 화면에서) */
+.nw-qrow { grid-template-areas: "top go" "q go"; padding: 0.75rem 0.9rem; }
+.nw-qrow.nw-hi { grid-template-areas: "top go" "q go" "hi go"; }
+.nw-logi-name { color: var(--ink); font-size: 0.95rem; }
+.nw-qrow .nw-logi-top { align-items: baseline; }
+.nw-qrow .nw-logi-q { -webkit-line-clamp: 1; font-size: 0.98rem; font-weight: 500; }
+.nw-logi-hi { grid-area: hi; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 0.85rem; font-weight: 700; color: var(--warm, #7A5424); }
 .nw-logi-hi.nw-plain { color: var(--muted); font-weight: 600; }
 @media (max-width: 640px) {
   .nw-try[data-photo="1"] .nw-try-top { height: calc(var(--tw) * 9 / 16); height: min(calc(var(--tw) * 9 / 16), 36dvh); }
   .nw-try[data-photo="1"]:not([data-step="ask"]) .nw-try-top { height: calc(var(--tw) * 5 / 16); height: min(calc(var(--tw) * 5 / 16), 18dvh); }
   .nw-try-body { padding: 1rem 1rem 1.2rem; }
 }
-@media (prefers-reduced-motion: reduce) { .nw-count circle, .nw-tb-in, .nw-rise, .nw-stage > *, .nw-bar span, .nw-page.nw-flip, .nw-tip { animation: none; } .nw-s { transition: none; } .nw-try .nw-try-top { transition: none; } .nw-more > summary::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .nw-count circle, .nw-tb-in, .nw-rise, .nw-stage > *, .nw-bar span, .nw-page.nw-flip, .nw-tip { animation: none; } .nw-s { transition: none; } .nw-try .nw-try-top { transition: none; } .nw-more > summary::after { transition: none; } .nw-lf-f, .nw-lf-g, .nw-leaf-cap::after { transition: none; } }
 @media (min-width: 1000px) {
   .nw-band { padding: 2.9rem 2rem 8.2rem; }
   .nw-title { font-size: clamp(2rem, 3.2vw, 2.55rem); }
@@ -572,6 +657,17 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   const anonName = (text, name) => EN()
     ? String(text || "").replace(new RegExp(`\\b${reEsc(name)}\\b`, "g"), (m, i, all) => /(^|[.!?…]["”’]?\s+)$/.test(all.slice(0, i)) ? "The student" : "the student")
     : String(text || "").split(name + "이").join("아이").split(name).join("아이");
+  /* 2026-12-14 지훈 님 요청: 사진 속 아이에 맞춰 장면의 이름을 바꿔 불러요(as).
+     한국어는 이름만 바꿔요 — 새 이름도 받침이 있어서 '민준이가 → 채원이가'처럼 토씨가 그대로 맞아요.
+     영어판은 이름을 바꾸고, 원래 남학생이던 글의 he/his/him을 she/her로 바꿔요(이 장면 글에서는 모두 아이를 가리켜요) */
+  const SHE = { he: "she", He: "She", him: "her", Him: "Her", his: "her", His: "Her", himself: "herself", Himself: "Herself" };
+  const asName = (text, name, as) => {
+    const t = String(text || "");
+    if (!EN()) return t.split(name).join(as.ko);
+    const r = t.replace(new RegExp(`\\b${reEsc(name)}\\b`, "g"), as.en);
+    return as.she ? r.replace(/\b(he|He|him|Him|his|His|himself|Himself)\b/g, w => SHE[w]) : r;
+  };
+  const gradeOf = who => trq(String(who || "").split(" · ")[1] || "");
   function resOf(s) {
     try { const list = (s.res || []).map(id => typeof RES !== "undefined" ? RES[id] : null).filter(Boolean); return list.find(r => !/영어/.test(r.kind || "")) || list[0] || null; } catch (e) { return null; }
   }
@@ -649,12 +745,105 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   }
   let TRY = null;
   function clearTimers() { if (TRY) { TRY.timers.forEach(clearTimeout); TRY.timers = []; } }
+  /* ---------- 목소리 (2026-12-14 10:17 지훈 님 요청) ----------
+     "학생의 목소리가 실제처럼 들렸으면 … 매번 할 때마다 그러면 성가시니까, 처음 온 사람이 첫 기능으로 써 볼 때."
+     · 처음 온 분의 첫 '오늘의 질문'에서만 저절로 들려줘요: 아이의 첫 질문(자막을 소리에 맞춰 올려요)
+       → 3초를 셀 때 '지금, 소리 내어 대답해 보세요.' → 3초 뒤 '3초가 지났어요. 좋은 마음이면…'과 '방금 나온 말을…'
+     · 그다음부터는 소리 없이, 아이 이름 옆 작은 '듣기' 단추로만 첫 질문을 다시 들려줘요(지훈 님 정함)
+     · 소리 파일은 타입캐스트로 만든 AI 목소리예요(audio/ 폴더, 'AI 목소리'라고 표시). 파일이 준비된 장면과 안내만 VOICE에 적어요 —
+       적지 않은 장면은 지금처럼 소리 없이 돌아가요
+     · 영어판은 아직 목소리가 없어요. AI 아이가 이어서 하는 대답은 매번 달라서 글로 둬요 */
+  const VOICE = { scenes: [], narr: [], v: "20261214.1" };
+  const VOICE_KEY = "qp-voice-heard";
+  const voSrc = k => `audio/${k}.mp3?v=${VOICE.v}`;
+  const voHas = T => !!T && !EN() && VOICE.scenes.indexOf(T.s.id) >= 0;
+  const voFirst = () => { try { return localStorage.getItem(VOICE_KEY) !== "1"; } catch (e) { return false; } };
+  const voMark = () => { try { localStorage.setItem(VOICE_KEY, "1"); } catch (e) {} };
+  /* 소리는 하나만 써요. 아이폰 사파리는 누른 순간에 낸 소리만 나중에 다시 낼 수 있어서, 같은 소리에 파일만 바꿔 끼워요 */
+  let VO = null, VOK = "";
+  function voEl() { if (!VO) { VO = new Audio(); VO.preload = "auto"; } return VO; }
+  function voStop() { if (VO) { VO.onended = null; try { VO.pause(); } catch (e) {} } VOK = ""; voPaint(); }
+  function voPlay(k, end) {
+    const a = voEl();
+    a.onended = () => { VOK = ""; voPaint(); if (end) end(); };
+    if (a.getAttribute("src") !== voSrc(k)) a.src = voSrc(k);
+    try { a.currentTime = 0; } catch (e) {}
+    VOK = k; voPaint();
+    let p; try { p = a.play(); } catch (e) { p = Promise.reject(e); }
+    return Promise.resolve(p).catch(err => { if (VOK === k) { VOK = ""; voPaint(); } throw err; });
+  }
+  /* 안내 목소리: 처음 연습 중이고 멈추지 않았을 때만 차례로. last면 다 들려준 뒤 '처음 연습'을 끝내요 */
+  function voNarr(keys, last) {
+    const T = TRY; if (!T || !T.voice) return;
+    const list = keys.filter(k => VOICE.narr.indexOf(k) >= 0);
+    const go = i => {
+      if (!TRY || TRY !== T || !T.voice) return;
+      if (i >= list.length) { if (last) T.voice = false; return; }
+      voPlay("n-" + list[i], () => go(i + 1)).catch(() => { T.voice = false; });
+    };
+    go(0);
+  }
+  /* 3초 뒤 화면: 안내 두 마디. 먼저 적기 시작하면 안내는 멈춰요 */
+  function voSay(T) {
+    if (!T || !T.voice) return;
+    const ta = dialogEl().querySelector("#nwSaid");
+    if (ta) ta.addEventListener("input", () => { if (T.voice) { T.voice = false; if (VOK.indexOf("n-") === 0) voStop(); } }, { once: true });
+    voNarr(["say", "write"], true);
+  }
+  /* '듣기' 단추: 아이의 첫 질문이 나오는 중이면 '멈추기' */
+  const VO_ICON = '<svg class="nw-vo-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="nw-vo-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></svg>';
+  const voBtn = T => {
+    if (!voHas(T)) return "";
+    const on = VOK === "q-" + T.s.id; /* 그리는 순간에 이미 나오는 중이면(처음 연습) '멈추기'로 */
+    return `<span class="nw-vo-g"><button class="nw-vo" type="button" data-t="voice" aria-pressed="${on}" aria-label="${on ? "멈추기" : `${esc(T.call)}의 목소리로 듣기`}">${VO_ICON}<span class="nw-vo-l">${on ? "멈추기" : "듣기"}</span></button><span class="nw-vo-ai">AI 목소리</span></span>`;
+  };
+  function voPaint() {
+    const d = document.getElementById("nwTry"); if (!d) return;
+    const T = TRY, on = !!T && VOK === "q-" + T.s.id;
+    d.querySelectorAll(".nw-vo").forEach(b => {
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.setAttribute("aria-label", on ? "멈추기" : `${T ? T.call : ""}의 목소리로 듣기`);
+      const l = b.querySelector(".nw-vo-l"); if (l) l.textContent = on ? "멈추기" : "듣기";
+    });
+  }
+  function voToggle(T) {
+    const k = "q-" + T.s.id;
+    if (VOK === k) { T.voice = false; voStop(); return; } /* 멈추기: 처음 연습이면 안내 목소리도 그만 */
+    voStop();
+    voPlay(k).catch(() => {});
+  }
+  /* 목소리에 자막 맞추기: 소리가 흐른 만큼(글자 수 비율로) 다음 문장을 올려요.
+     소리가 2.5초 안에 시작되지 않으면 원래 속도로, 중간에 멈추면 남은 문장을 한꺼번에 보여 주고 3초로 넘어가요 */
+  function speakVoice(el, done) {
+    const T = TRY, a = VO;
+    if (!T || !el || !a) { speak(el, 1, 500, done); return; }
+    const ss = [...el.querySelectorAll(".nw-s")], w = ss.map(x => Math.max(1, sylOf(x.textContent))), tot = w.reduce((p, c) => p + c, 0) || 1;
+    let acc = 0; const at = w.map(v => { const r = acc / tot; acc += v; return r; });
+    const t0 = Date.now(); let fin = false;
+    const finish = () => {
+      if (fin || !TRY || TRY !== T) return; fin = true;
+      ss.forEach(x => x.classList.add("on"));
+      const ln = el.querySelector(".nw-tb-line"); if (ln && ln.querySelector(".nw-sr")) ln.innerHTML = ss.map(x => `<span class="nw-s on">${esc(x.textContent)}</span>`).join("");
+      if (done) T.timers.push(setTimeout(done, 400));
+    };
+    if (reduced()) ss.forEach(x => x.classList.add("on"));
+    const tick = () => {
+      if (fin || !TRY || TRY !== T || T.step !== "ask") return;
+      const now = a.currentTime || 0, d = a.duration;
+      if (a.ended && now > 0) { finish(); return; }
+      if (VOK !== "q-" + T.s.id) { if (now > 0) finish(); else { T.voice = false; speak(el, 1, 0, done); } return; }
+      if (now === 0 && Date.now() - t0 > 2500) { T.voice = false; voStop(); speak(el, 1, 0, done); return; }
+      if (now > 0 && d && isFinite(d)) { const pr = now / d; ss.forEach((x, i) => { if (pr >= at[i] - 0.03) x.classList.add("on"); }); }
+      T.timers.push(setTimeout(tick, 100));
+    };
+    tick();
+  }
   const AI = () => (window.QPAI && typeof window.QPAI.kid === "function") ? window.QPAI : null;
   const ctx = T => ({ persona: T.ap, turns: T.turns, mine: T.mine, blocked: T.blocked });
   /* 말풍선: 아이는 왼쪽, 선생님은 오른쪽. speak이면 낱말을 숨겨 두었다가 말하는 속도로 보여 줘요 */
   function bubble(T, turn, o = {}) {
     const me = turn.who === "me";
-    return `<div class="nw-tb${me ? " nw-me" : ""}${turn.thinking ? " nw-thinking" : ""}${o.cls ? " " + o.cls : ""}"${o.focus ? ' tabindex="-1" data-focus' : ""}><p class="nw-tb-who">${esc(o.label || (me ? "선생님 (나)" : T.who))}</p><p class="nw-tb-line">${o.speak ? linesHtml(turn.text, true) : o.lines ? linesHtml(turn.text, false) : esc(turn.text)}</p></div>`;
+    return `<div class="nw-tb${me ? " nw-me" : ""}${turn.thinking ? " nw-thinking" : ""}${o.cls ? " " + o.cls : ""}"${o.focus ? ' tabindex="-1" data-focus' : ""}><p class="nw-tb-who${o.voice && voHas(T) ? " nw-tb-vo" : ""}">${esc(o.label || (me ? "선생님 (나)" : T.who))}${o.voice ? voBtn(T) : ""}</p><p class="nw-tb-line">${o.speak ? linesHtml(turn.text, true) : o.lines ? linesHtml(turn.text, false) : esc(turn.text)}</p></div>`;
   }
   function dialogEl() {
     let d = document.getElementById("nwTry");
@@ -669,13 +858,14 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     const hasWork = () => !!TRY && TRY.step !== "log" && (!!TRY.text || TRY.mine > 0 || [...d.querySelectorAll("textarea")].some(t => t.value.trim())); /* 2026-12-12: '지난 연습'을 보는 중에는 잃을 글이 없어요 */
     d.addEventListener("cancel", e => { if (hasWork()) e.preventDefault(); });
     /* 2026-12-12 지난 연습: 첫 화면에서 열었으면(연습 없이) 그 단추로 돌아가고, 닫을 때 '지난 연습 N개 보기'를 다시 세요 */
-    d.addEventListener("close", () => { clearTimers(); if (TRY && TRY.ctl) { try { TRY.ctl.abort(); } catch (e) {} } const back = (TRY && TRY.back) || (LOGV && LOGV.back); TRY = null; LOGV = null; paintLogLinks(); if (back && back.isConnected) { try { back.focus(); } catch (e) {} } });
+    d.addEventListener("close", () => { clearTimers(); voStop(); /* 2026-12-14 목소리도 멈춰요 */ if (TRY && TRY.ctl) { try { TRY.ctl.abort(); } catch (e) {} } const back = (TRY && TRY.back) || (LOGV && LOGV.back); TRY = null; LOGV = null; paintLogLinks(); if (back && back.isConnected) { try { back.focus(); } catch (e) {} } });
     const body = d.querySelector(".nw-try-body");
     body.addEventListener("click", e => {
       /* 지난 연습(2026-12-12): 첫 화면에서 열면 연습(TRY) 없이도 움직여요 */
       const lg = e.target.closest("[data-lg]"); if (lg) { logAct(lg.getAttribute("data-lg"), lg); return; }
       const b = e.target.closest("[data-t]"); if (!b || !TRY) return;
       const t = b.getAttribute("data-t"), T = TRY;
+      if (t === "voice") { voToggle(T); return; } /* 2026-12-14 '듣기' 단추 */
       if (t === "say") {
         const v = ((d.querySelector("#nwSaid") || {}).value || "").trim(); if (!v) return;
         T.text = v;
@@ -736,15 +926,16 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   function openTry(s, back, hop) {
     if (!s) return;
     LOGV = null; /* 2026-12-12: 지난 연습에서 '이 질문 다시 연습하기'로 왔으면 목록 상태는 비워요 */
-    const ph = EVERY.find(e => e.scene === s.id) || null, anon = !!(ph && ph.anon);
-    const fix = x => anon ? anonName(x, s.name) : String(x || "");
-    clearTimers();
+    const ph = EVERY.find(e => e.scene === s.id) || null, anon = !!(ph && ph.anon), as = (ph && ph.as) || null;
+    const fix = x => as ? asName(x, s.name, as) : anon ? anonName(x, s.name) : String(x || ""); /* 2026-12-14: as = 이름을 바꿔 부르기 */
+    clearTimers(); voStop(); /* 2026-12-14: 앞 연습의 목소리가 남아 있으면 멈춰요 */
     if (TRY && TRY.ctl) { try { TRY.ctl.abort(); } catch (e) {} }
     const opts = s.rounds[0].opts.map(o => ({ type: o.type, say: fix(o.say), kid: fix(o.kid), coach: fix(o.coach) }));
     const line = fix(s.opening);
     const st = stateOf(s, hop || 0);
     /* AI가 맡을 아이(장면을 고치지 않게 복사): 사진 속 아이와 이름이 맞지 않는 장면은 이름을 빼고, 오늘의 마음을 더해 넘겨요 */
-    const ap = Object.assign({}, s, anon ? { name: "학생", opening: line, bg: fix(s.bg), heart: fix(s.heart), rules: fix(s.rules), focus: fix(s.focus) } : {});
+    const ap = Object.assign({}, s, as ? { name: EN() ? as.en : as.ko, grade: gradeOf(ph.who), opening: line, bg: fix(s.bg), heart: fix(s.heart), rules: fix(s.rules), focus: fix(s.focus) } /* 2026-12-14: AI 아이도 사진 속 아이의 이름과 학년으로 */
+      : anon ? { name: "학생", opening: line, bg: fix(s.bg), heart: fix(s.heart), rules: fix(s.rules), focus: fix(s.focus) } : {});
     if (st && EN()) {
       ap.rules = `${ap.rules || ""} Today your state of mind is '${st.name}'. ${st.signs} Let it show in how you talk and answer, but never name the state. If the teacher notices this feeling and responds to it well, open up little by little.`.trim();
       ap.focus = `${ap.focus || ""} Today this student's state of mind was '${st.name}' (what helps at such times: ${st.need}). Also look at whether the teacher noticed that feeling and responded to it well.`.trim();
@@ -753,7 +944,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       ap.focus = `${ap.focus || ""} 오늘 이 아이의 마음 상태는 '${st.name}'이었다(이럴 때 필요한 것: ${st.need}). 선생님이 그 마음을 알아차리고 맞게 대했는지도 함께 본다.`.trim();
     }
     const T = TRY = { s, ph, back, fix, hop: hop || 0, state: st, timers: [], opts, open: opts.find(o => o.type === "open") || opts[0],
-      who: ph && ph.who ? ph.who : `${s.name} · ${s.grade}`, call: anon ? (EN() ? "this student" : "이 아이") : s.name, line, need: fix(s.need || ""), ap,
+      who: ph && ph.who ? ph.who : `${s.name} · ${s.grade}`, call: as ? (EN() ? as.en : as.ko) : anon ? (EN() ? "this student" : "이 아이") : s.name, line, need: fix(s.need || ""), ap,
       ai: null, heard: false };
     resetTalk(T);
     const Q = AI();
@@ -764,6 +955,10 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     d.setAttribute("data-photo", ph ? "1" : "0");
     top.querySelector(".nw-try-kicker").textContent = `오늘의 질문 · ${todayLabel()}`;
     d.setAttribute("aria-label", `오늘의 질문 · ${T.who}`);
+    /* 2026-12-14 목소리: 처음 온 분의 첫 연습이면 누른 이 순간에 아이의 첫 질문을 틀어요(휴대폰은 누른 순간에만 소리를 낼 수 있어요).
+       '다시 3초'(귀띔)로 연 연습은 빼요. 소리가 시작되면 '들었음'을 이 기기에 적어 두고, 다음부터는 '듣기' 단추로만 */
+    T.voice = voHas(T) && !T.hint && voFirst();
+    if (T.voice) voPlay("q-" + s.id).then(voMark).catch(() => { T.voice = false; });
     step("ask");
     if (!d.open) d.showModal();
   }
@@ -777,7 +972,10 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   function step(name) {
     const d = dialogEl(), body = d.querySelector(".nw-try-body"), T = TRY, s = T.s;
     clearTimers();
-    const kidSays = (text, cls, spk) => bubble(T, { who: "kid", text }, { cls, speak: spk, focus: spk, lines: true });
+    /* 2026-12-14 목소리: 처음 연습의 안내는 '3초 뒤' 화면까지만. 대화·결과로 넘어가면 소리를 멈춰요 */
+    if (T.voice && name !== "say" && !(name === "ask" && VOK === "q-" + s.id)) T.voice = false;
+    if (name !== "ask" && name !== "say") voStop();
+    const kidSays = (text, cls, spk) => bubble(T, { who: "kid", text }, { cls, speak: spk, focus: spk, lines: true, voice: text === T.line }); /* 2026-12-14: 첫 질문 말풍선에만 '듣기' */
     /* 마음이 드러나는 몸짓 한 줄은 아이가 말하는 동안(ask)만 보여요. 대답하는 화면은 버튼이 한눈에 들어오게 짧게 */
     const where = (T.ph ? `<p class="nw-try-where">${esc(T.ph.where)}</p>` : "") + (name === "ask" && T.state && T.state.cue ? `<p class="nw-cue">${esc(eun(T.call))} ${esc(T.state.cue)}</p>` : "");
     let h = "";
@@ -825,7 +1023,11 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     body.innerHTML = h;
     body.scrollTop = 0;
     const f = body.querySelector("[data-focus]") || body.querySelector(".nw-try-h"); if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} }
-    if (name === "ask" && !(T.hint && !T.ready)) speak(body.querySelector(".nw-tb"), T.heard ? 0.5 : 1, 500, count);
+    if (name === "ask" && !(T.hint && !T.ready)) {
+      if (T.voice && VOK === "q-" + s.id) speakVoice(body.querySelector(".nw-tb"), count); /* 2026-12-14: 처음 연습이면 목소리에 맞춰 */
+      else speak(body.querySelector(".nw-tb"), T.heard ? 0.5 : 1, 500, count);
+    }
+    if (name === "say") voSay(T); /* 2026-12-14: 처음 연습이면 안내 목소리 */
     if (name === "talk") talkFoot();
     if (name === "result") { logAuto(T); showPage(0); } /* 2026-12-12: 켜 두었으면 결과가 나올 때 이 기기에 남겨요(지난 연습) */
   }
@@ -835,6 +1037,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     const st = dialogEl().querySelector(".nw-stage"); if (!st) return;
     T.heard = true;
     st.innerHTML = `<div class="nw-count" role="timer" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20"></circle></svg><b>3</b></div><p class="nw-try-h nw-center">지금, 소리 내어 대답해 보세요.</p>`;
+    voNarr(["now"], false); /* 2026-12-14: 처음 연습이면 '지금, 소리 내어 대답해 보세요.' */
     /* 작은 휴대폰에서 귀띔 때문에 3초가 화면 아래로 밀렸으면 보이게 올려요 */
     try { st.scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" }); } catch (e) {}
     const n = st.querySelector(".nw-count b");
@@ -1290,10 +1493,16 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   function canStore() { try { const k = "qp-practice-test"; localStorage.setItem(k, "1"); localStorage.removeItem(k); return true; } catch (e) { return false; } }
   function logOn() { try { return localStorage.getItem(LOG_ON_KEY) === "1"; } catch (e) { return false; } }
   function setLogOn(on) { try { if (on) localStorage.setItem(LOG_ON_KEY, "1"); else localStorage.removeItem(LOG_ON_KEY); } catch (e) {} }
+  /* 2026-12-14 지훈 님 요청으로 이름을 붙인 장면(as)의 옛 기록: '학생 · 이 아이'로 남은 것을 지금 이름으로 보여 줘요(나눈 말은 그대로) */
+  function asOld(x) {
+    const ph = EVERY.find(e => e.scene === x.scene);
+    if (!ph || !ph.as || !/^(학생|Student)$/.test(String(x.who || ""))) return x;
+    return Object.assign({}, x, { who: ph.who, call: x.lang === "en" ? ph.as.en : ph.as.ko });
+  }
   function logLoad() {
     try {
       const v = JSON.parse(localStorage.getItem(LOG_KEY) || "null");
-      return (v && Array.isArray(v.items) ? v.items : []).filter(x => x && typeof x.id === "string" && Array.isArray(x.turns));
+      return (v && Array.isArray(v.items) ? v.items : []).filter(x => x && typeof x.id === "string" && Array.isArray(x.turns)).map(asOld); /* 2026-12-14 */
     } catch (e) { return []; }
   }
   /* 새것이 앞. 넣을 자리가 모자라면 가장 오래된 것부터 하나씩 빼며 다시 써 봐요. 끝내 못 쓰면 false */
@@ -1398,12 +1607,14 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
      평균이 반 단계 넘게 오른 것만 '자랐다'고 해요. 늘 잘하는 것은 따로 */
   function growthOf(items) {
     const A = items.filter(x => statOf(x) && !x.hint).sort((a, b) => a.at - b.at);
-    if (A.length < 2) return { n: A.length, up: [], keep: [] };
-    const m = Math.max(1, Math.min(3, Math.floor(A.length / 2)));
     const avg = (L, k) => L.reduce((t, x) => t + RANK[statOf(x)[k]], 0) / L.length;
+    /* 2026-12-14 05:03 지훈 님 요청(네 잎): 처음(a)과 지금(b)의 평균도 돌려줘요 — 잎과 맨 위 한 줄이 같은 셈을 쓰게 */
+    const lv = L => { const o = {}; CHK.forEach(k => { o[k] = avg(L, k); }); return o; };
+    if (A.length < 2) return { n: A.length, up: [], keep: [], m: 1, a: A.length ? lv(A) : null, b: A.length ? lv(A) : null };
+    const m = Math.max(1, Math.min(3, Math.floor(A.length / 2)));
     const early = A.slice(0, m), late = A.slice(-m);
     const up = CHK.filter(k => avg(late, k) - avg(early, k) >= 0.5);
-    return { n: A.length, up, keep: CHK.filter(k => !up.includes(k) && avg(late, k) >= 1.6) };
+    return { n: A.length, up, keep: CHK.filter(k => !up.includes(k) && avg(late, k) >= 1.6), m, a: lv(early), b: lv(late) };
   }
   /* 코치가 짚어 준 것(돌아보기의 '다음엔, 이것 하나만')이 같은 질문의 다음 AI 연습에서 올라간 일 */
   function winsOf(items) {
@@ -1429,7 +1640,55 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     return c && RANK[c.status] > RANK[statOf(p)[k]] ? { key: k, to: c.status } : null;
   }
   const coachWinHtml = T => { const w = coachWin(T); return w ? `<p class="nw-won">${esc(EN() ? `Last time the coach pointed out ‘${nmEn(w.key)}’ — ${w.to === "잘함" ? "this time you did it" : "this time it partly came through"}.` : `지난번 코치가 짚어 준 ‘${nameOf(w.key)}’, 이번엔 ${w.to === "잘함" ? "해냈어요" : "조금 들어갔어요"}.`)}</p>` : ""; };
-  function lookHtml(items) {
+  /* ---------- 네 잎 (2026-12-14 05:03 지훈 님 요청: 되돌아보기 제목 오른쪽 빈자리에, 누르면 처음과 달라진 점이 보이게) ----------
+     12/13 시안 A의 네 잎 무늬. 잎 하나가 한 가지 — 위 반기기 · 오른쪽 나누기 · 아래 정직하게 · 왼쪽 문 열어 두기.
+     채움은 아직 0 · 조금 0.58 · 잘함 1(여러 번의 평균이면 그 사이), 금빛 테는 처음보다 자란 잎.
+     맨 위 한 줄 '처음보다 ○○가 자랐어요'와 같은 셈(growthOf)을 써서, 잎과 글이 서로 다른 말을 하지 않아요 */
+  const LF = { welcome: "M0 0 L-12 -12 A12 12 0 0 1 12 -12 Z", separate: "M0 0 L12 -12 A12 12 0 0 1 12 12 Z", own: "M0 0 L12 12 A12 12 0 0 1 -12 12 Z", door: "M0 0 L-12 12 A12 12 0 0 1 -12 -12 Z" };
+  const LF_RIM = { welcome: "M-12 -12 A12 12 0 0 1 12 -12", separate: "M12 -12 A12 12 0 0 1 12 12", own: "M12 12 A12 12 0 0 1 -12 12", door: "M-12 12 A12 12 0 0 1 -12 -12" };
+  const LF_ALL = "M-12 -12 A12 12 0 0 1 12 -12 A12 12 0 0 1 12 12 A12 12 0 0 1 -12 12 A12 12 0 0 1 -12 -12 Z", LF_X = "M-12 -12 L12 12 M12 -12 L-12 12";
+  const lfS = v => (v <= 1 ? 0.58 * v : 0.58 + 0.42 * (Math.min(v, 2) - 1)).toFixed(3);
+  const lfGrow = g => !!g && g.n >= 2 && (g.up.length > 0 || CHK.some(k => lfS(g.a[k]) !== lfS(g.b[k])));
+  /* 큰 잎: 처음(--a)과 지금(--b)을 둘 다 품고 있다가, 누르면 처음으로 잠깐 돌아갔다 지금으로 자라요 */
+  function leafSvg(g) {
+    const f = CHK.map((k, i) => `<path class="nw-lf-f" d="${LF[k]}" style="--a:${lfS(g.a[k])};--b:${lfS(g.b[k])};transition-delay:${120 * i}ms"/>`).join("");
+    const r = CHK.map((k, i) => `<path class="nw-lf-g" d="${LF_RIM[k]}" vector-effect="non-scaling-stroke" style="--g:${g.up.includes(k) ? 1 : 0};transition-delay:${650 + 120 * i}ms"/>`).join("");
+    return `<svg viewBox="-26 -26 52 52" aria-hidden="true" focusable="false"><path class="nw-lf-bg" d="${LF_ALL}"/>${f}<path class="nw-lf-o" d="${LF_ALL}"/><path class="nw-lf-x" d="${LF_X}"/>${r}</svg>`;
+  }
+  /* 작은 잎: 한 가지만 채우고 그 잎의 테두리를 진하게(아직이어도 어느 잎인지 보이게) */
+  const lfMini = (k, v, up) => `<svg class="nw-lfm" viewBox="-26 -26 52 52" aria-hidden="true" focusable="false"><path class="nw-lf-bg" d="${LF_ALL}"/><path class="nw-lf-m" d="${LF[k]}" style="transform:scale(${lfS(v)})"/><path class="nw-lf-o" d="${LF_ALL}"/><path class="nw-lf-x" d="${LF_X}"/><path class="nw-lf-k" d="${LF[k]}" vector-effect="non-scaling-stroke"/>${up ? `<path class="nw-lf-g" d="${LF_RIM[k]}" vector-effect="non-scaling-stroke"/>` : ""}</svg>`;
+  /* 읽는 법에 쓰는 잎 하나(위쪽 잎). v < 0 이면 금빛 테만 */
+  const lfKey = v => `<svg viewBox="-14 -26 28 28" aria-hidden="true" focusable="false">${v < 0 ? `<path class="nw-lf-g" d="${LF_RIM.welcome}" vector-effect="non-scaling-stroke" style="stroke-width:2.4px"/>` : `<path class="nw-lf-bg" d="${LF.welcome}"/><path class="nw-lf-m" d="${LF.welcome}" style="transform:scale(${lfS(v)})"/><path class="nw-lf-k" d="${LF.welcome}" vector-effect="non-scaling-stroke" style="stroke-width:1.2px"/>`}</svg>`;
+  /* 한 가지의 한마디: 맨 위 한 줄과 같은 기준(반 단계 넘게 오르면 자람 · 지금 1.6 넘으면 늘 잘함) */
+  function lfSay(g, k) {
+    if (g.up.includes(k)) return [EN() ? "Grew" : "자랐어요", 1];
+    if (g.keep.includes(k)) return [EN() ? "Kept strong" : "늘 잘해요", 0];
+    if (g.b[k] - g.a[k] <= -0.5) return [EN() ? "A bit lower" : "조금 줄었어요", 0];
+    return [EN() ? "Unchanged" : "그대로예요", 0];
+  }
+  function leafCmpHtml(g, open) {
+    const two = g.n >= 2, LVW = ["아직", "조금", "잘함"];
+    const cap = two
+      ? (EN() ? `${g.m === 1 ? "Your first and latest conversations" : `Your first ${g.m} and latest ${g.m} conversations`}, side by side. Only conversations with the AI, without a hint.`
+        : `${g.m === 1 ? "첫 연습과 가장 최근 연습을" : `처음 ${g.m}번과 최근 ${g.m}번을`} 견줬어요. 귀띔 없이 AI와 나눈 대화만 모았어요.`)
+      : (EN() ? "The four from your first conversation with the AI." : "AI와 나눈 첫 대화의 네 가지예요.");
+    const rows = CHK.map(k => {
+      const say = two ? lfSay(g, k) : null;
+      return `<li><span class="nw-lfpair" aria-hidden="true">${two ? `${lfMini(k, g.a[k], false)}<span class="nw-lfto">→</span>` : ""}${lfMini(k, g.b[k], two && g.up.includes(k))}</span><b>${esc(NEXT[k][0])}</b>${say ? `<span class="nw-lfv${say[1] ? " nw-up" : ""}">${esc(say[0])}</span>` : pill(LVW[Math.round(g.b[k])])}</li>`;
+    }).join("");
+    const key = `<p class="nw-lfkey" aria-hidden="true"><span>${lfKey(2)}<span>잘함</span></span><span>${lfKey(1)}<span>조금</span></span><span>${lfKey(0)}<span>아직</span></span>${two ? `<span>${lfKey(-1)}<span>${esc(EN() ? "Grew since the start" : "처음보다 자란 잎")}</span></span>` : ""}</p>`;
+    return `<div class="nw-leafcmp" id="nwLeafCmp" role="region" aria-label="${EN() ? "Compare with the start" : "처음과 견주기"}"${open ? "" : " hidden"}><p class="nw-small nw-muted">${esc(cap)}</p><ul class="nw-lfrows">${rows}</ul>${key}</div>`;
+  }
+  /* 누를 때: 처음 모양으로 잠깐(0.3초) 돌아갔다가 지금 모양으로 자라요. 움직임 줄이기 설정이면 바로 지금 모양 */
+  let LEAFT = 0;
+  function leafPlay(el, on) {
+    clearTimeout(LEAFT); el.classList.remove("nw-leaf-a");
+    if (!on || reduced() || el.getAttribute("data-grow") !== "1") return;
+    void el.getBoundingClientRect();
+    el.classList.add("nw-leaf-a");
+    LEAFT = setTimeout(() => el.classList.remove("nw-leaf-a"), 480);
+  }
+  function lookHtml(items, open) {
     if (!items.length) return "";
     const g = growthOf(items), wins = winsOf(items), firsts = firstsOf(items);
     const nq = new Set(items.map(x => x.scene)).size, start = Math.min(...items.map(x => x.at));
@@ -1447,14 +1706,20 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     if (f) {
       const r = f.review, k = r.next && NEXT[r.next] ? r.next : "", all = statOf(f) && CHK.every(c => statOf(f)[c] === "잘함");
       const call = EN() ? trq(f.call || "") : (f.call || "");
-      if (k) next = `<div class="nw-look-next"><p class="nw-label">다음에 해 볼 한 가지</p><p class="nw-small nw-muted">${esc(EN() ? `From your conversation with ${call} · ${dayOf(f.at)}` : `${wa(call)} 나눈 대화에서 · ${dayOf(f.at)}`)}</p>
-        <p><b>${esc(NEXT[k][0])}</b> · ${esc(NEXT[k][1])}</p>${exHtml(r)}
-        ${scenOf(f.scene) ? `<div class="nw-try-acts"><button class="btn" type="button" data-lg="redo" data-s="${esc(f.scene)}">이 질문 다시 연습하기</button></div>` : ""}</div>`;
-      else if (all) next = `<div class="nw-look-next"><p>지난 대화에서는 네 가지를 모두 해냈어요. 다른 질문도 만나 보세요.</p></div>`;
+      /* 2026-12-14: 좁은 휴대폰(360px)에서 '다음에 해 볼 한 / 가지 · 정직하 / 게'처럼 끊겨서, 제목을 한 덩어리 글로 묶어 낱말 사이에서만 줄을 바꿔요 */
+      if (k) next = `<details class="nw-more nw-look-next"><summary><span class="nw-sumt"><span>다음에 해 볼 한 가지</span> · <b>${esc(NEXT[k][0])}</b></span></summary><div class="nw-look-in">
+        <p class="nw-small nw-muted">${esc(EN() ? `From your conversation with ${call} · ${dayOf(f.at)}` : `${wa(call)} 나눈 대화에서 · ${dayOf(f.at)}`)}</p>
+        <p>${esc(NEXT[k][1])}</p>${exHtml(r)}
+        ${scenOf(f.scene) ? `<div class="nw-try-acts"><button class="btn" type="button" data-lg="redo" data-s="${esc(f.scene)}">이 질문 다시 연습하기</button></div>` : ""}</div></details>`;
+      else if (all) next = `<p class="nw-small nw-muted">지난 대화에서는 네 가지를 모두 해냈어요. 다른 질문도 만나 보세요.</p>`;
     }
     /* 닫는 따옴표와 조사(‘문 열어 두기’가)가 줄에서 떨어지지 않게 사이에 줄 바꿈 막는 글자(U+2060)를 넣어요 */
     const nb = t => String(t).replace(/’(?=[가-힣])/g, "’\u2060");
-    return `<div class="nw-look"><p class="nw-look-k">${esc(kick)}</p><p class="nw-look-h">${esc(nb(head))}</p>${li.length ? `<ul class="nw-look-l">${li.map(v => `<li>${esc(nb(v))}</li>`).join("")}</ul>` : ""}${next}</div>`;
+    /* 2026-12-14 05:03 지훈 님 요청: 제목 오른쪽 빈자리에 네 잎. 귀띔 없는 AI 대화가 하나라도 있을 때만 */
+    const lf = g.n ? `<button class="nw-leaf" type="button" data-lg="leaf" data-grow="${lfGrow(g) ? 1 : 0}" aria-expanded="${open ? "true" : "false"}" aria-controls="nwLeafCmp">${leafSvg(g)}<span class="nw-leaf-cap">${esc(g.n >= 2 ? (EN() ? "Compare" : "처음과 견주기") : (EN() ? "The four" : "네 가지 보기"))}</span></button>` : "";
+    /* 2026-12-14: 잎 옆으로 글이 흐르면 ‘문 / 열어 두기’처럼 이름 가운데서 줄이 바뀌어서, 한국어는 ‘이름’과 조사를 한 덩어리로 묶어요 */
+    const tie = h => EN() ? h : h.replace(/‘([^‘’<]{1,24})’(\u2060?[가-힣]{0,3})/g, '<span class="nw-nq">‘$1’$2</span>');
+    return `<div class="nw-look"><div class="nw-look-top">${lf}<p class="nw-look-k">${esc(kick)}</p><p class="nw-look-h">${tie(esc(nb(head)))}</p>${li.length ? `<ul class="nw-look-l">${li.map(v => `<li>${tie(esc(nb(v)))}</li>`).join("")}</ul>` : ""}</div>${g.n ? leafCmpHtml(g, open) : ""}${next}</div>`;
   }
   /* 목록의 질문마다 한 줄: 자란 것이 있으면 그것, 없으면 코치가 짚어 준 다음 한 가지 */
   function hiOf(g) {
@@ -1498,8 +1763,10 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
         /* 2026-12-13 지훈 님 요청(코칭을 받는다는 뿌듯함이 그때그때): 지난번 돌아보기가 짚어 준 한 가지가 이번에 올라갔으면
            결과 첫 장 맨 위(coachWinHtml)에서 먼저 말하고, 여기서는 그 밖에 나아진 것만 두 줄까지 */
         const items = logLoad(), me = items.find(x => x.id === T.logId), p = me ? prevOf(me, items) : null, w = coachWin(T);
-        const rest = p ? diffOf(p, me).filter(c => c.up && !(w && c.key === w.key)).slice(0, 2) : [];
-        if (rest.length) up = `<div class="nw-keepup"><p class="nw-label">지난번과 견주면</p>${chgHtml(rest)}</div>`;
+        /* 2026-12-13 11:34 지훈 님(가독성): 맨 위에서 이미 말한 것(귀띔한 한 가지 · 코치가 짚어 준 한 가지)은 여기서 다시 말하지 않아요 */
+        const said = w ? w.key : (T.hint && wonHtml(T) ? T.hint.key : "");
+        const rest = p ? diffOf(p, me).filter(c => c.up && c.key !== said).slice(0, 2) : [];
+        if (rest.length) up = `<p class="nw-small"><span class="nw-label">지난번보다 나아진 것</span> · ${rest.map(c => `<span>${esc(nameOf(c.key))}</span>`).join(", ")}</p>`; /* 2026-12-13 11:34: 낱말 몇 개로 짧게 */
       }
       return `<div class="nw-keep" tabindex="-1">${up}<p class="nw-small nw-muted">✓ 이 연습은 이 기기에만 남겨 두었어요.${T.rvBusy ? "" : ` <button class="nw-link nw-inline" type="button" data-t="log">지난 연습 보기</button>`}</p></div>`;
     }
@@ -1556,7 +1823,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     o = o || {};
     const d = dialogEl(), body = d.querySelector(".nw-try-body");
     if (!LOGV) LOGV = { back: TRY ? TRY.back : null, from: TRY ? "result" : "home", ask: "", msg: "" };
-    clearTimers();
+    clearTimers(); clearTimeout(LEAFT); /* 2026-12-14: 네 잎 움직임 타이머도 */
     if (TRY) TRY.step = "log";
     logTop();
     if (id && view === "q") LOGV.q = id;
@@ -1577,19 +1844,24 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   function logListHtml(items) {
     const V = LOGV, on = logOn(), msg = V.msg, ask = V.ask === "clear"; V.msg = "";
     const gs = groupsOf(items);
-    const rows = gs.map(g => { const hi = hiOf(g); return `<li><button class="nw-logi${hi ? " nw-hi" : ""}" type="button" data-lg="q" data-s="${esc(g.scene)}"><span class="nw-logi-top"><span>${esc(whenOf(g.last))}</span><span class="nw-logi-mode">연습 ${g.list.length}번</span></span><span class="nw-logi-q">“${esc(g.line)}”</span><span class="nw-logi-who">${esc(g.who)}</span>${hi}<span class="nw-row-go" aria-hidden="true">›</span></button></li>`; }).join("");
+    /* 2026-12-13 11:34 지훈 님(가독성): 한 칸에 다섯 줄이던 것을 세 줄로. 질문은 '선생님,'을 떼고 한 줄, 학년은 질문 화면에서 */
+    const rows = gs.map(g => { const hi = hiOf(g), nm = String(g.who || "").split(" · ")[0], q = String(g.line || "").replace(/^(?:선생님|Teacher)[,，]\s*/, "");
+      return `<li><button class="nw-logi nw-qrow${hi ? " nw-hi" : ""}" type="button" data-lg="q" data-s="${esc(g.scene)}"><span class="nw-logi-top"><b class="nw-logi-name">${esc(nm)}</b><span class="nw-logi-mode">연습 ${g.list.length}번</span><span class="nw-logi-mode">${esc(dayOf(g.last))}</span></span><span class="nw-logi-q">“${esc(q)}”</span>${hi}<span class="nw-row-go" aria-hidden="true">›</span></button></li>`; }).join("");
     return `${V.from === "result" && TRY && TRY.mode ? `<button class="nw-link" type="button" data-lg="result">‹ 방금 연습 결과로</button>` : ""}
       <div class="nw-loghead"><p class="nw-try-h nw-try-q" tabindex="-1"${msg || ask ? "" : " data-focus"}>지난 연습</p>
         <p class="nw-small nw-muted">이 기기의 브라우저에만 남아 있어요.</p></div>
       ${msgHtml(msg, !ask)}
-      ${lookHtml(items) /* 2026-12-13: 점 지도 대신 되돌아보기 한 장 */}
+      ${lookHtml(items, !!V.leaf) /* 2026-12-13: 점 지도 대신 되돌아보기 한 장 · 2026-12-14: 네 잎을 펼쳐 둔 채인지 */}
       ${items.length ? `<p class="nw-label">질문별로</p><ul class="nw-logl">${rows}</ul>` : `<div class="nw-box"><p><b>아직 남겨 둔 연습이 없어요.</b></p><p class="nw-small nw-muted">${on ? "연습을 마치면 저절로 여기에 남아요." : "'오늘의 질문'을 마치고 결과 화면에서 '이 기기에 남겨 두기'를 누르면 여기에 남아요."}</p></div>`}
       <div class="nw-logfoot">
-        <p class="nw-small">${on ? "연습을 마치면 저절로 이 기기에 남아요." : `지금은 연습을 남기지 않아요.${items.length ? " 남겨 둔 연습은 지우기 전까지 그대로 있어요." : ""}`} <button class="nw-link nw-inline" type="button" data-lg="${on ? "off" : "on"}">${on ? "남기기 끄기" : "저절로 남기기 켜기"}</button></p>
+        <p class="nw-small nw-muted">${on ? "연습을 마치면 저절로 이 기기에 남아요." : "지금은 연습을 남기지 않아요."}</p>
+        <details class="nw-more nw-tools"${ask || V.tools ? " open" : ""}><summary>남기기 설정 · 파일 · 지우기</summary>
+        <p class="nw-small">${on ? "" : `${items.length ? "남겨 둔 연습은 지우기 전까지 그대로 있어요. " : ""}`}<button class="nw-link nw-inline" type="button" data-lg="${on ? "off" : "on"}">${on ? "남기기 끄기" : "저절로 남기기 켜기"}</button></p>
         <p class="nw-small nw-muted">최근 ${LOG_MAX}개까지 남아요. 더 오래된 연습은 저절로 지워져요. 다른 기기나 다른 브라우저에서는 보이지 않아요. 여럿이 쓰는 컴퓨터라면 다 본 뒤 지워 주세요.</p>
         ${!items.length ? "" : ask
           ? `<div class="nw-notice" role="alert" tabindex="-1" data-focus><p>남겨 둔 연습을 모두 지울까요? 지운 것은 되돌릴 수 없어요.</p><div class="nw-try-acts"><button class="btn" type="button" data-lg="clearyes">모두 지우기</button><button class="btn ghost" type="button" data-lg="clearno">취소</button></div></div>`
           : `<div class="nw-logacts"><button class="btn ghost" type="button" data-lg="fileall">모두 글 파일로 받기</button><button class="btn ghost" type="button" data-lg="clear">모두 지우기</button></div><p class="nw-small nw-muted" role="status" id="nwLogSt"></p>`}
+        </details>
       </div>`;
   }
   /* 한 질문 (2026-12-13 다시 만듦): 같은 질문에 처음 건넨 내 말과 가장 최근에 건넨 내 말 → 자란 것 → 코치의 다음 한 가지 → 주제별 풀이(접어 둠) → 연습한 차례(오래된 것부터).
@@ -1599,7 +1871,8 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     const ai = g.list.filter(x => statOf(x)), first = ai[0], last = ai[ai.length - 1], up = ai.length >= 2 ? upOf(first, last) : [];
     const own = g.list.filter(x => myLine(x)), oa = own[0], ob = own[own.length - 1];
     const rows = g.list.map(x => { const nx = nextName(x); return `<li><button class="nw-logi" type="button" data-lg="open" data-id="${esc(x.id)}"><span class="nw-logi-top"><span>${esc(whenOf(x.at))}</span>${x.hint ? `<span class="nw-logi-mode">다시 3초</span>` : ""}</span><span class="nw-logi-who"><span>${esc(MODE_NAME[x.mode] || "")}</span>${nx ? ` · <span>다음엔</span> <b>${esc(nx)}</b>` : ""}</span><span class="nw-row-go" aria-hidden="true">›</span></button></li>`; }).join("");
-    const grew = up.length ? `<ul class="nw-grew">${up.map(k => `<li><b>${esc(nameOf(k))}</b> · <span>${esc(statOf(first)[k])}</span> → <span>${esc(statOf(last)[k])}</span></li>`).join("")}</ul>` : "";
+    /* 2026-12-13 11:34: 자란 것은 '조금 → 잘함' 줄 넷 대신 이름 칩 한 줄로(자세한 단계는 연습 하나를 열면 '자세히 보기'에 있어요) */
+    const grew = up.length ? `<div class="nw-grew2"><span class="nw-label">자란 것</span><ul class="nw-chips">${up.map(k => `<li>${esc(nameOf(k))}</li>`).join("")}</ul></div>` : "";
     let then = "";
     if (own.length >= 2) {
       const same = sameDay(oa.at, ob.at), d1 = same ? timeOf(oa.at) : dayOf(oa.at), d2 = same ? timeOf(ob.at) : dayOf(ob.at);
@@ -1617,12 +1890,12 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     /* 방금 연습 결과에서 왔으면 그 결과로 돌아가는 길과 모든 질문으로 가는 길을 함께 둬요 */
     const fromRes = V.from === "result" && TRY && TRY.mode;
     return `${fromRes ? `<button class="nw-link" type="button" data-lg="result">‹ 방금 연습 결과로</button>` : `<button class="nw-link" type="button" data-lg="list">‹ 지난 연습</button>`}
-      <div class="nw-loghead"><p class="nw-try-h nw-try-q" tabindex="-1"${msg ? "" : " data-focus"}>“${esc(g.line)}”</p><p class="nw-small nw-muted"><span>${esc(g.who)}</span> · <span>연습 ${g.list.length}번</span></p></div>
+      <div class="nw-loghead"><p class="nw-logk"><span>${esc(g.who)}</span> · <span>연습 ${g.list.length}번</span></p><p class="nw-try-h nw-try-q nw-qline" tabindex="-1"${msg ? "" : " data-focus"}>“${esc(g.line)}”</p></div>
       ${msgHtml(msg, true)}
       ${then}
       ${coach}
       ${crit}
-      <p class="nw-label">연습한 차례</p><ul class="nw-logl">${rows}</ul>
+      <details class="nw-more nw-sess"${V.sess ? " open" : ""}><summary><span>연습한 차례</span>&nbsp;(${g.list.length})</summary><ul class="nw-logl">${rows}</ul></details>
       ${scenOf(g.scene) ? `<div class="nw-try-acts"><button class="btn" type="button" data-lg="redo" data-s="${esc(g.scene)}">이 질문 다시 연습하기</button></div>` : ""}
       ${fromRes ? `<button class="nw-link" type="button" data-lg="list">지난 연습 모두 보기</button>` : ""}`;
   }
@@ -1632,7 +1905,8 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     const meta = [MODE_NAME[x.mode] ? `<span>${esc(MODE_NAME[x.mode])}</span>` : "", x.mood ? `<span>오늘의 마음</span> · <span>${esc(x.mood)}</span>` : ""].filter(Boolean).join(" · ");
     const hint = x.hint && x.hint.name ? `<p class="nw-small nw-muted"><span>다시 3초</span> · <span>귀띔</span> <b>${esc(x.hint.name)}</b>${x.hint.won ? ` · <span class="nw-won-s">✓ 이번엔 들어갔어요</span>` : ""}</p>` : "";
     const p = statOf(x) ? prevOf(x, items) : null, dd = p ? diffOf(p, x) : null;
-    const cmp = p ? `<div class="nw-box"><p class="nw-label">바로 앞 연습과 견주면</p>${spanHtml(p, x)}${dd.length ? chgHtml(dd) : `<p>네 가지가 바로 앞 연습과 같아요.</p>`}</div>` : "";
+    /* 2026-12-13 11:34: 상자 대신 한 줄(바뀐 것만 이름과 두 낱말로) */
+    const cmp = p ? `<p class="nw-cmp1"><span class="nw-label">바로 앞 연습과 견주면</span>${dd.length ? dd.map(c => `<span><b>${esc(nameOf(c.key))}</b> <span>${esc(c.from)}</span> → <span>${esc(c.to)}</span></span>`).join("") : `<span>네 가지가 바로 앞 연습과 같아요.</span>`}</p>` : "";
     return `<button class="nw-link" type="button" data-lg="q" data-s="${esc(x.scene)}">‹ 이 질문의 연습</button>
       <div class="nw-loghead"><p class="nw-logwhen" tabindex="-1"${ask ? "" : " data-focus"}>${esc(whenOf(x.at, true))}</p>
         ${x.where ? `<p class="nw-try-where">${esc(x.where)}</p>` : ""}${meta ? `<p class="nw-small nw-muted">${meta}</p>` : ""}${hint}</div>
@@ -1640,10 +1914,12 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       <div class="nw-chat">${x.turns.map(t => bubble(Tl, t, { lines: t.who === "kid" })).join("")}</div>
       ${logResHtml(x)}
       ${scenOf(x.scene) ? `<div class="nw-try-acts"><button class="btn" type="button" data-lg="redo" data-s="${esc(x.scene)}">이 질문 다시 연습하기</button></div>` : ""}
+      <details class="nw-more nw-tools"${ask || V.tools ? " open" : ""}><summary>복사 · 파일 · 지우기</summary>
       <div class="nw-logacts"><button class="btn ghost" type="button" data-lg="copy">대화 복사하기</button><button class="btn ghost" type="button" data-lg="file">글 파일로 받기</button></div>
       <p class="nw-small nw-muted" role="status" id="nwLogSt"></p>
       ${ask ? `<div class="nw-notice" role="alert" tabindex="-1" data-focus><p>이 연습을 지울까요? 지운 것은 되돌릴 수 없어요.</p><div class="nw-try-acts"><button class="btn" type="button" data-lg="delyes">지우기</button><button class="btn ghost" type="button" data-lg="delno">취소</button></div></div>`
-        : `<button class="nw-link" type="button" data-lg="del">이 연습 지우기</button>`}`;
+        : `<button class="nw-link" type="button" data-lg="del">이 연습 지우기</button>`}
+      </details>`;
   }
   function logResHtml(x) {
     if (x.mode === "typed") {
@@ -1661,7 +1937,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       <div class="nw-box"><p class="nw-label">${esc(wa(x.call))} 나눈 대화</p>
         ${r.summary ? `<p class="nw-sum">${esc(r.summary)}</p>` : ""}
         ${r.good ? `<div class="nw-sub"><p class="nw-label">좋았던 말</p><p class="nw-said">“${esc(String(r.good).replace(/^["“]|["”]$/g, ""))}”</p></div>` /* 2026-12-13: 그날의 좋은 한마디가 접힌 곳 밖에서 먼저 보이게 */ : ""}
-        <div class="nw-next"><p class="nw-label">다음엔, 이것 하나만</p>${w ? `<p><b>${esc(w[0])}</b> · ${esc(w[1])}</p>` : `<p>좋은 대화였어요. 아이 앞에서도 이렇게 해 보세요.</p>`}${r.tryLine ? (r.from ? fixHtml(r.from, r.tryLine, "다음엔 이렇게") : `<p class="nw-said">${esc(r.tryLine)}</p>`) : ""}</div>
+        <div class="nw-next"><p class="nw-label">다음엔, 이것 하나만</p>${w ? `<p><b>${esc(w[0])}</b> · ${esc(w[1])}</p>` : `<p>좋은 대화였어요. 아이 앞에서도 이렇게 해 보세요.</p>`}${exHtml(r) /* 2026-12-13 11:34: 지난 연습에서는 예시를 접어 둬요 */}</div>
         <details class="nw-more"><summary>자세히 보기</summary>
           <ul class="nw-seen">${(r.checks || []).map(c => `<li class="nw-${STC[c.status] || "mid"}">${esc(LBL[c.key] || c.key)} · ${esc(c.status)}</li>`).join("")}</ul>
           ${(r.worry || []).length ? `<div class="nw-sub"><p class="nw-label">마음에 걸리는 말</p>${r.worry.map(v => `<p class="nw-said">“${esc(v.say)}”</p>${v.why ? `<p class="nw-small nw-muted">${esc(v.why)}</p>` : ""}`).join("")}</div>` : ""}
@@ -1745,16 +2021,22 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     const V = LOGV || (LOGV = { back: TRY ? TRY.back : null, from: TRY ? "result" : "home", ask: "", msg: "" });
     const st = msg => { const p = dialogEl().querySelector("#nwLogSt"); if (p) p.textContent = msg; };
     const saved = "글 파일을 만들었어요. 내려받은 파일(다운로드)에서 찾을 수 있어요.", fail = "파일을 만들지 못했어요.";
-    if (a === "open") { V.ask = ""; logShow("item", el.getAttribute("data-id")); }
-    else if (a === "q") { V.ask = ""; logShow("q", el.getAttribute("data-s")); }
-    else if (a === "list") { V.ask = ""; logShow("list"); }
+    /* 2026-12-13: 접어 둔 곳(연습한 차례 · 설정과 지우기)은 들어갔다 돌아올 때나 묻기·켜고 끄기 뒤에 열린 채로 둬요 */
+    if (a === "open") { V.ask = ""; V.tools = false; logShow("item", el.getAttribute("data-id")); }
+    else if (a === "q") { V.ask = ""; V.sess = V.view === "item"; V.tools = false; logShow("q", el.getAttribute("data-s")); }
+    else if (a === "list") { V.ask = ""; V.tools = false; logShow("list"); }
     else if (a === "result") { const T = TRY; LOGV = null; if (!T || !T.mode) { openLog(V.back); return; } topFor(T); step("result"); }
     else if (a === "redo") { const s = scenOf(el.getAttribute("data-s")); if (s) openTry(s, V.back, 0); }
-    else if (a === "del" || a === "clear") { V.ask = a; logShow(V.view, null, { stay: true }); }
+    else if (a === "del" || a === "clear") { V.ask = a; V.tools = true; logShow(V.view, null, { stay: true }); }
     else if (a === "delno" || a === "clearno") { const was = V.ask; V.ask = ""; logShow(V.view, null, { stay: true, focus: `[data-lg="${was}"]` }); }
-    else if (a === "delyes") { V.ask = ""; V.msg = logDel(V.id) ? "지웠어요." : "지우지 못했어요."; paintLogLinks(); logShow("q"); }
+    else if (a === "delyes") { V.ask = ""; V.tools = false; V.sess = true; V.msg = logDel(V.id) ? "지웠어요." : "지우지 못했어요."; paintLogLinks(); logShow("q"); }
     else if (a === "clearyes") { V.ask = ""; V.msg = logClear() ? "모두 지웠어요." : "지우지 못했어요."; paintLogLinks(); logShow("list"); }
-    else if (a === "on" || a === "off") { setLogOn(a === "on"); logShow("list", null, { stay: true, focus: `[data-lg="${a === "on" ? "off" : "on"}"]` }); }
+    else if (a === "on" || a === "off") { setLogOn(a === "on"); V.tools = true; logShow("list", null, { stay: true, focus: `[data-lg="${a === "on" ? "off" : "on"}"]` }); }
+    else if (a === "leaf") { /* 2026-12-14 05:03 지훈 님 요청: 네 잎을 누르면 처음 → 지금으로 자라는 모습과 달라진 점(다시 누르면 접혀요) */
+      V.leaf = !V.leaf; el.setAttribute("aria-expanded", V.leaf ? "true" : "false");
+      const p = dialogEl().querySelector("#nwLeafCmp"); if (p) p.hidden = !V.leaf;
+      leafPlay(el, V.leaf);
+    }
     else if (a === "copy" || a === "file") {
       const items = logLoad(), x = items.find(y => y.id === V.id); if (!x) return;
       const text = `${fileHead()}\n\n${recText(x, items)}`;
