@@ -1339,10 +1339,10 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
      자료 길잡이 '생각의 스펙트럼'에 이 장면의 물음과 꼭 맞는 주제가 생긴 곳이 셋 있어서(채원 · 서연 · 태윤),
      결과 마지막 장 '이어서'의 '필요할 때'에 그 주제로 바로 가는 한 줄만 더해요. 맞는 주제가 없는 장면은 그대로예요.
      ('지옥과 마지막 심판'은 지옥이 어떤 곳인지를 묻는 주제라 '그 친구는 지옥 가요?'(수아)와는 물음이 달라 잇지 않았어요.)
-     스펙트럼은 아직 한국어로만 있어서 영어판에서는 이 줄을 숨겨요 — 영어판을 맞출 때 함께 열어요. */
+     영어판도 2026-12-15 영어 번역 때 함께 열었어요(주제 이름은 qp-landing-en.js). */
   const SPEC_OF = { creation: ["origins", "창조와 과학"], war: ["conquest", "가나안 정복과 진멸"], suffer: ["evil", "하나님과 악의 문제"] };
   function specRow(s) {
-    const x = !EN() && s && SPEC_OF[s.id];
+    const x = s && SPEC_OF[s.id]; /* 2026-12-15 영어판도 엶(지훈님 요청 '새롭게 추가된 부분들 영어 번역 부탁드려요' — 자료 길잡이 생각의 스펙트럼 영어판이 생겨서) */
     if (!x) return "";
     return `<a class="nw-row" href="library.html?kind=spec&amp;sp=${x[0]}"><span class="nw-row-when">생각이 어디서 갈리는지 보고 싶을 때</span><span class="nw-row-name">생각의 스펙트럼 · ${esc(x[1])}</span><span class="nw-row-go" aria-hidden="true">›</span></a>`;
   }
