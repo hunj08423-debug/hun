@@ -5506,6 +5506,9 @@ if (ASK_ON) {
   $("sit").style.display = "none";
   document.querySelectorAll('a[href="#sit"]').forEach(a => { if (a.closest(".top nav")) a.style.display = "none"; else a.addEventListener("click", e => { e.preventDefault(); sitsOpen(); }); });
   if (location.hash === "#sit") setTimeout(sitsOpen, 0);
+  /* 2026-12-15 지훈님 요청(16:13 '자료 도우미는 우리 절기와 그림쪽에선 없나요? 버튼이 있을 줄 알았는데'): 절기와 그림에도 도우미(feel-ask.js)가 생겼어요.
+     거기서 영상 · 책 · 어려운 물음은 '자료 길잡이 도우미에게 이어서 물어보기'로 넘어와요(주소 끝 ?ask=1) → 창을 열고 들고 온 물음에 바로 답해요. 물음은 주소에 넣지 않고 이 탭에만 잠깐(2분) 둬요 */
+  if (/[?&]ask=1(&|$)/.test(location.search)) setTimeout(() => { open(); let n = null; try { n = JSON.parse(sessionStorage.getItem("qp-ask-next") || "null"); sessionStorage.removeItem("qp-ask-next"); } catch (e) {} if (n && n.q && Date.now() - n.t < 120000) askRun(String(n.q)); }, 0);
 }
 }
 </script>

@@ -1,0 +1,299 @@
+/* 자료 도우미의 세 갈래 — 그림 · 가 볼 곳 · 행사 (ask-more.js)
+   ---------------------------------------------------------------------
+   자료 길잡이(library.html)의 도우미와 절기와 그림(feel.html)의 도우미가 이 파일 하나를 함께 써요. 그래서 같은 물음에는 두 방에서 같은 기준으로 답해요.
+
+   2026-12-15 지훈님 요청(14:32 '기존 기독교 문화 카드와 추천하는 교회 행사와, 탐방할 유적지등을 소개하면 좋을 듯 싶은데요' · 16:13 '자료 도우미는 우리 절기와 그림쪽에선 없나요?')
+   · 16:27에 전해 주신 자료 길잡이 창과의 약속: 갈래 · 지역 · 달은 짧은 지시 글로 먼저 묻고, 목록 거르기는 AI가 아니라 사이트가 하고, 답 카드 모양은 갈래마다 다르게, 가 볼 곳에는 늘 '가기 전에 공식 쪽에서 확인'.
+
+   답이 나오는 차례
+   1) sort   : 짧은 지시 글로 찾는 것(자료 · 그림 · 가 볼 곳 · 행사), 지역, 달을 물어요. (자료 길잡이에서는 '처지'도 같은 글에서 함께 물어요)
+   2) narrow : 사이트가 목록을 걸러요 — 지역, 달, 쉬는 요일, 어린이, 무료, 걸리는 시간. 실은 곳이 없는 지역이면 가까운 지역으로 바꾸고 그 사실을 사이트가 먼저 말해요.
+   3) prompt : 거른 목록만 본 지시 글에 넣어요. AI는 그 안에서 1~4개를 고르고 까닭을 한 문장씩 써요.
+   4) tidy   : 거른 목록에 없는 것은 버려요. 날짜 · 여는 때 · 준비물 · 조심할 점은 AI의 말이 아니라 자료에 적힌 그대로 보여 줘요.
+
+   왜 이렇게: 12-15 16:4x에 목록을 통째로 보내고 규칙으로만 시켰더니(실제 AI, 물음 20개) 제주에 한 곳이 있는데 '제주는 목록에 없어요'라고 하고, 휠체어 물음에 자료에 없는 '평지'라는 말을 지어내고,
+   월요일에 여는 곳을 못 골랐어요. 거르는 일은 사이트가 하면 늘 지켜져요.
+
+   자료는 어디에: 가 볼 곳 feel-places.js · 행사와 그림 7점 feel-data.js · 절기 코스의 그림 30점 feel-art.js(절기 쪽에서 뽑아 만든 목록). 거기에 더하면 도우미도 저절로 알아요. */
+(() => {
+"use strict";
+const SRC = (document.currentScript && document.currentScript.src) || "", HERE = /^https?:/.test(SRC) ? SRC : document.baseURI;
+const at0 = f => new URL(f, HERE).href;
+const getJs = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+
+/* 자료 길잡이처럼 절기와 그림의 자료가 없는 쪽에서: 필요할 때만 불러와요(첫 화면이 무거워지지 않게) */
+let loading = null;
+const load = en => loading || (loading = (async () => {
+  if (en && !window.FEEL_EN) await getJs(at0("feel-en.js"));
+  if (!window.FEEL_PLACES) await getJs(at0("feel-places.js"));
+  if (!window.FEEL_DATA) await getJs(at0("feel-data.js"));
+  if (!window.FEEL_ART) await getJs(at0("feel-art.js"));
+  if (!window.QPBridge) await getJs(at0("qp-bridge.js")).catch(() => {});   /* 행사 · 그림에 이어지는 카드 주소. 못 불러와도 답은 나와요 */
+  return make(window.FEEL_DATA(en ? window.FEEL_EN : null), !!en, {});
+})().catch(e => { loading = null; throw e; }));
+
+/* 물은 지역에 실은 곳이 없을 때 대신 보여 줄 가까운 지역(가까운 순서) */
+const NEAR = { gangwon:["gyeonggi","seoul","chungbuk","incheon"], gyeonggi:["seoul","incheon"], busan:["gyeongnam","ulsan","daegu","gyeongbuk"], ulsan:["busan","daegu","gyeongbuk"], gyeongnam:["busan","daegu","jeonnam"], daejeon:["chungnam","chungbuk","jeonbuk"], chungbuk:["chungnam","daejeon","gyeongbuk"],
+  incheon:["seoul","gyeonggi"], seoul:["incheon","gyeonggi"], chungnam:["jeonbuk","daejeon"], jeonbuk:["chungnam","jeonnam"], jeonnam:["jeonbuk"], gyeongbuk:["daegu"], daegu:["gyeongbuk"], jeju:["jeonnam"] };
+const REG = [["gyeonggi",/경기|gyeonggi/i],["seoul",/서울|seoul/i],["incheon",/인천|incheon/i],["gangwon",/강원|gangwon/i],["chungbuk",/충북|충청북|chungbuk|north chungcheong/i],["daejeon",/대전|세종|daejeon|sejong/i],["chungnam",/충남|충청남|chungnam|south chungcheong/i],["jeonbuk",/전북|전라북|jeonbuk|north jeolla/i],["jeonnam",/전남|전라남|광주|jeonnam|gwangju|south jeolla/i],
+  ["gyeongbuk",/경북|경상북|gyeongbuk|north gyeongsang/i],["daegu",/대구|daegu/i],["gyeongnam",/경남|경상남|gyeongnam|south gyeongsang/i],["busan",/부산|busan/i],["ulsan",/울산|ulsan/i],["jeju",/제주|jeju/i]];
+/* 이름을 줄여 부르는 곳: 물음에 이 말이 있으면 다른 조건에 걸려도 목록에 꼭 넣어요 */
+const CALLED = { jeongdong:/정동 ?(길|교회|제일)|벧엘|jeongdong|chungdong/i, yanghwajin:/양화진|yanghwajin/i, stnicholas:/니콜라스|정교회|nicholas cath|orthodox/i, anglican:/성공회|주교좌|anglican/i, ganghwa:/강화 ?성당|강화도|ganghwa/i, cheongna:/청라 ?언덕|cheongna/i, kwon:/권정생|강아지똥|몽실|kwon jeong/i, geumsan:/금산 ?교회|geumsan/i, yangnim:/양림|yangnim/i,
+  myeongdong:/명동 ?(성당|대성당)|myeongdong/i, history:/기독교 ?역사 ?문화관/, seosomun:/서소문|seosomun/i, jeoldusan:/절두산|jeoldusan/i, soongsil:/숭실|soongsil/i, bskorea:/성서 ?공회|성경 ?전시/, underwood:/언더우드|underwood/i, gongseri:/공세리|gongseri/i, solmoe:/솔뫼|solmoe/i, haemi:/해미|haemi/i, jeondong:/전동 ?성당|jeondong/i, chimyeong:/치명자|chimyeong/i, dudong:/두동 ?교회|dudong/i,
+  sorokdo:/소록도|sorokdo/i, aeyang:/손양원|애양원|aeyang/i, gongsaeng:/공생원|gongsaeng/i, gyesan:/계산 ?성당|gyesan/i, isidore:/이시돌|새미 ?은총|isidore/i, macau:/마카오|macau/i, colmar:/콜마르|colmar/i, potsdam:/포츠담|상수시|potsdam/i, sagrada:/사그라다|가우디|sagrada/i };
+
+const make = (FD, en, opt) => {
+  const L = (ko, e) => en ? e : ko, T = x => (en && window.FEEL_EN && FEEL_EN.ui && FEEL_EN.ui[x]) || x;
+  const { MAKE, PLACES, ART, SEASONS, COURSES, BORROW, TASTE, FEEL, FP, thumb, posOf, at, add, easter, advent1, seasonOf, nextDate, dayLabel } = FD;
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const cut = (s, n) => { s = String(s || ""); return s.length > n ? s.slice(0, n) + "…" : s; };
+  const now = new Date(), TODAY = at(now.getFullYear(), now.getMonth(), now.getDate()), NOW = seasonOf(TODAY);
+  const CARDS = FP.cards || {}, WALKS = FP.walks || [], REGIONS = FP.regions || [], KIND = (en ? (window.FEEL_EN || {}).kind : FP.kind) || {}, SHUT = FP.shut || {}, OFF = FP.off || {};
+  const regName = k => { const r = REGIONS.find(x => x.k === k); return r ? T(r.n) : ""; };
+  const home = PLACES.filter(p => !p.abroad), away = PLACES.filter(p => p.abroad), order = FP.order || [];
+  home.sort((a, b) => (order.indexOf(a.id) + 1 || 999) - (order.indexOf(b.id) + 1 || 999));
+  const day = d => !d ? "" : en ? `${dayLabel(d)}, ${d.getFullYear()}` : `${d.getFullYear()}년 ${dayLabel(d)}`;
+
+  /* ---------- 그림: 절기와 그림의 7점 + 절기 코스의 30점 ---------- */
+  const artSeason = {}; Object.entries(SEASONS).forEach(([k, s]) => { [s.art, s.art2].forEach(a => { if (a) artSeason[a] = k; }); });
+  /* 절기 코스의 날짜: 여섯 절기 쪽(advent.html …)이 쓰는 셈과 같아요. 다 지난 코스는 다음 해로 넘어가요 */
+  const sunFrom = (y, m, d) => { const x = at(y, m, d); return add(x, (7 - x.getDay()) % 7); };
+  const PLAN = {
+    advent: y => [0, 7, 14, 21].map(n => add(advent1(y), n)),
+    christmas: y => { const x = at(y, 11, 25), w = x.getDay(), e = sunFrom(y + 1, 0, 2); return [x, add(x, w ? 7 - w : 7), e, add(e, 7)]; },
+    afterEpiphany: y => { const e = sunFrom(y, 0, 2); return [add(e, 7), add(e, 14), add(e, 21), add(easter(y), -49)]; },
+    lent: y => [-42, -35, -28, -21, -14, -7].map(n => add(easter(y), n)),
+    easter: y => [0, 7, 14, 21, 42, 49].map(n => add(easter(y), n)),
+    afterPentecost: y => { const t = add(easter(y), 56), j = sunFrom(y, 5, 19); return [t, j <= t ? add(t, 7) : j, sunFrom(y, 6, 10), sunFrom(y, 9, 1), add(sunFrom(y, 10, 1), 14), add(advent1(y), -7)]; } };
+  const planNow = {}; Object.entries(PLAN).forEach(([k, f]) => { for (const y of [TODAY.getFullYear() - 1, TODAY.getFullYear(), TODAY.getFullYear() + 1]) { const p = f(y); if (TODAY < add(p[p.length - 1], 7)) { planNow[k] = p; break; } } });
+  const SUNDAY = add(TODAY, (7 - TODAY.getDay()) % 7);   /* 다가오는 주일(오늘이 주일이면 오늘) */
+  const nth = {}, SCENES = (window.FEEL_ART || []).map(r => { const i = nth[r.s] = r.s in nth ? nth[r.s] + 1 : 0; return { ...r, x: r[en ? "en" : "ko"], d: (planNow[r.s] || [])[i] || null }; });
+
+  /* 하루가 아니라 한동안 하는 행사: 첫날이 지났어도 그 기간 안이면 지금 할 수 있어요(첫날만 보면 '내년 12월'로 잘못 나와요) */
+  const SPAN = { christingle: y => [advent1(y), at(y, 11, 24)], manger: y => [advent1(y), at(y + 1, 0, 6)], lentbox: y => [add(easter(y), -46), add(easter(y), -7)] };
+  const till = m => { const f = SPAN[m.id]; if (!f) return null; for (const y of [TODAY.getFullYear() - 1, TODAY.getFullYear()]) { const [a, b] = f(y); if (TODAY >= a && TODAY <= b) return b; } return null; };
+  const when = m => till(m) || nextDate(m, TODAY);   /* 거를 때 쓰는 날 */
+  const whenTxt = m => { const e = till(m), d = nextDate(m, TODAY); return e ? L(`지금부터 ${dayLabel(e)}까지`, `From now until ${dayLabel(e)}`) : d ? day(d) : L("언제든", "Any time"); };
+
+  /* ---------- 이어지는 카드 (처음 만나는 기독교 문화) ---------- */
+  const cardUrl = id => window.QPBridge && QPBridge.cardbookUrl ? QPBridge.cardbookUrl(id) : `https://christculture.net/#c-${id}`;
+  const placeCard = p => { const id = ((FP.meet || {})[p.id] || []).find(x => CARDS[x]); return id ? cardUrl(id) : ""; };
+  const memo = {}, bridgeCard = (kind, id) => { const k = kind + ":" + id; if (k in memo) return memo[k]; let u = "";
+    try { const d = document.createElement("div"); d.innerHTML = window.QPBridge ? QPBridge.feelLinksHtml(kind, id, en) : ""; const a = d.querySelector(".qpb-plate [data-copy-url]"); if (a && /christculture[.]net[/](#c-|deep[/])/.test(a.dataset.copyUrl)) u = a.dataset.copyUrl; } catch (e) {}
+    return memo[k] = u; };
+  /* 확인할 곳: 공식 쪽(feel-places.js의 off) → 전화 → 지도 */
+  const offOf = p => { if (OFF[p.id]) return { t: L("공식 안내", "Official site"), u: OFF[p.id], n: true }; const tel = (/0\d{1,2}-\d{3,4}-\d{4}/.exec(p.how || "") || [])[0]; if (tel) return { t: L("전화 ", "Call ") + tel, u: "tel:" + tel };
+    const q = encodeURIComponent(p.mapq || p.name); return { t: L("지도 앱에서 보기", "Open in Maps"), u: en ? `https://www.google.com/maps/search/?api=1&query=${q}` : `https://map.kakao.com/link/search/${q}`, n: true }; };
+  const feelUrl = h => { const u = at0("feel.html"); return en ? `${u}?open=${h}#en` : `${u}#${h}`; };
+  const borrow = m => { const b = BORROW[m.id]; return b && b[0] !== m.name ? b[0] : ""; };
+
+  /* id → 화면에 보일 것 하나. p- 가 볼 곳 · w- 하루 길 · m- 행사 · a- 그림(절기와 그림) · s- 그림(절기 코스) · c- 절기 코스 */
+  const item = id => { const k = String(id).slice(0, 2), x = String(id).slice(2);
+    if (k === "p-") { const p = PLACES.find(y => y.id === x); if (!p) return null; const g = (p.gallery || (p.img ? [{ src: p.img, pos: "50% 50%" }] : []))[0];
+      return { id, kind: "go", name: p.name, sub: [p.area, p.visit].filter(Boolean).join(" · "), care: p.care, img: g && thumb(g.src), pos: g && posOf(g), open: "go:" + x, card: placeCard(p), off: offOf(p), url: feelUrl("place-" + x) }; }
+    if (k === "w-") { const w = WALKS.find(y => y.id === x); if (!w) return null; const c = ((w.before || {}).cards || []).find(y => CARDS[y]); return { id, kind: "go", name: w.name, sub: w.meta, care: `${w.best} ${w.why}`, whole: true, img: w.img, pos: w.pos, open: "walk:" + x, card: c ? cardUrl(c) : "", url: feelUrl("walk-" + x) }; }
+    if (k === "m-") { const m = MAKE.find(y => y.id === x); if (!m) return null; const g = (m.gallery || [])[0], b = borrow(m);
+      return { id, kind: "make", name: m.name, sub: [whenTxt(m), m.time, b ? L(`우리 교회식 '${b}'`, `for our church: '${b}'`) : ""].filter(Boolean).join(" · "), need: (m.need || []).slice(0, 4).join(", "), care: m.care, img: g && thumb(g.src), pos: g && posOf(g), open: "make:" + x, card: bridgeCard("make", x), url: feelUrl("make-" + x) }; }
+    if (k === "a-") { const a = ART.find(y => y.id === x); return a ? { id, kind: "art", name: a.title, sub: [a.artist, a.year].filter(Boolean).join(" · "), q: a.q, care: a.care, img: thumb(a.cover || a.img), pos: posOf(a), open: "art:" + x, card: bridgeCard("art", x), url: feelUrl("art-" + x) } : null; }
+    if (k === "s-") { const s = SCENES.find(y => y.id === x); return s ? { id, kind: "art", name: s.x.t, sub: s.x.a.split(" · ")[0] + " · " + s.x.w.split(" · ")[0], q: s.x.q, care: s.x.c, img: s.img, pos: s.pos, href: at0(s.p) + (en ? "?lang=en" : "") + "#" + s.h, url: at0(s.p) + (en ? "?lang=en" : "") + "#" + s.h } : null; }
+    if (k === "c-") { const c = COURSES[x]; return c ? { id, kind: "art", name: T(c.n), sub: T(c.s), img: c.img, pos: "50% 40%", href: at0(c.href) + (en ? "?lang=en" : ""), url: at0(c.href) + (en ? "?lang=en" : "") } : null; }
+    return null; };
+
+  /* ---------- 1) 무엇을 · 어디서 · 언제 찾는지 묻는 짧은 지시 글 ---------- */
+  const KN = en ? { resources: "res", art: "art", places: "go", events: "make" } : { "자료": "res", "그림": "art", "가 볼 곳": "go", "행사": "make" }, KO_OF = Object.fromEntries(Object.entries(KN).map(([a, b]) => [b, a]));
+  const ymdNow = en ? TODAY.toDateString() : `${TODAY.getFullYear()}년 ${dayLabel(TODAY)}`;
+  const sortRules = en ? [
+    "kind (what they want. Usually one; list all if they want more than one):",
+    "- resources: videos, books, articles, or websites; or how to answer, help with, or prepare for a child's question, a worry, or a Bible passage. If unclear, choose resources.",
+    "- art: a painting or artwork to look at together.",
+    "- places: a church, cathedral, shrine, museum, trip, or walk to visit, or a question about such a place.",
+    "- events: an event, activity, craft, or seasonal program to do at church or home.",
+    "If the request has nothing to do with Sunday school or faith, kind is [].",
+    `region (only when they look for places and name somewhere in Korea; turn a city into its region): choose from ${REGIONS.map(r => T(r.n)).join(", ")}, overseas. Otherwise [].`,
+    `month (only when they say when they will go or do it; 1-12; turn a church season or a season of the year into months. Today is ${ymdNow}). Otherwise [].`] : [
+    "찾는 것(kind. 물음이 바라는 것. 대개 하나이고, 둘 넘게 바라면 모두):",
+    "- 자료: 영상 · 책 · 기사 · 사이트를 찾거나, 아이의 물음 · 고민 · 성경 본문을 어떻게 답하고 돕고 준비할지 묻는다. 뚜렷하지 않으면 자료다.",
+    "- 그림: 함께 볼 그림 · 명화를 찾는다(그림책은 자료다).",
+    "- 가 볼 곳: 찾아갈 교회 · 성당 · 성지 · 박물관 · 여행지 · 나들이 길을 찾거나, 그런 곳에 대해 묻는다.",
+    "- 행사: 교회나 집에서 할 행사 · 활동 · 만들기 · 절기 프로그램을 찾는다.",
+    "교회학교나 신앙과 관계없는 부탁이면 kind는 []이다.",
+    `지역(region. 가 볼 곳을 찾으며 곳을 말했을 때만. 도시 이름은 그 시도로 바꾼다): ${REGIONS.map(r => r.n).join(", ")}, 해외 가운데서. 없으면 [].`,
+    `달(month. 갈 때나 할 때를 말했을 때만 1~12. 절기나 계절은 달로 바꾼다. 오늘은 ${ymdNow}이다). 없으면 [].`];
+  /* 점검 물음과 겹치지 않게 지은 예 — [물음, kind, region, month] */
+  const sortEx = en ? [["A grade schooler asks if Noah's ark was real", ["resources"], [], []], ["Is there a church we could look around with the children in Cheongju on a Saturday?", ["places"], ["Chungbuk"], []], ["An activity for the whole family in May", ["events"], [], [5]], ["A famous painting and something to do together at Thanksgiving", ["art", "events"], [], [11]], ["What was the score of the soccer game?", [], [], []]]
+    : [["초등학생이 노아 방주가 진짜냐고 물어요", ["자료"], [], []], ["청주에서 토요일에 아이들과 둘러볼 교회가 있을까요", ["가 볼 곳"], ["충북"], []], ["5월 가정의 달에 온 가족이 함께할 활동을 추천해 주세요", ["행사"], [], [5]], ["추수감사절에 함께 볼 명화와 할 만한 활동을 찾아요", ["그림", "행사"], [], [11]], ["여름방학에 강릉으로 가족 여행을 가는데 들를 성지가 있나요", ["가 볼 곳"], ["강원"], [7, 8]], ["어제 축구 경기 결과 알려 주세요", [], [], []]];
+  const prevLine = p => !p ? [] : [L(`바로 앞 물음: "${p.q}" → ${JSON.stringify({ kind: p.kinds.map(k => KO_OF[k]), region: p.regions.map(regName), month: p.months })}. 이번 물음이 여기에 이어 묻는 짧은 말이면, 이번 물음에 없는 것은 앞 물음 것을 그대로 쓴다.`, `The request just before: "${p.q}" → ${JSON.stringify({ kind: p.kinds.map(k => KO_OF[k]), region: p.regions.map(regName), month: p.months })}. If this request is a short follow-up to it, keep whatever it does not mention.`)];
+  const sortPrompt = (q, prev) => [L('교회학교 선생님의 물음을 읽고, 찾는 것 · 지역 · 달을 고른다. 답은 JSON 한 줄: {"kind":[],"region":[],"month":[]}', 'Read a Sunday school teacher\'s request and pick what they want, where, and when. Answer with one line of JSON: {"kind":[],"region":[],"month":[]}'), ...sortRules, L("예)", "Examples:"),
+    ...sortEx.map(([x, k, r, m]) => `${x} → ${JSON.stringify({ kind: k, region: r, month: m })}`), ...prevLine(prev), L("물음: ", "Request: ") + q].join("\n");
+  /* AI가 고른 것 읽기: 모르는 말은 버려요 */
+  const arr = x => Array.isArray(x) ? x : x == null || x === "" ? [] : [x];
+  const readSort = j => { const kinds = [...new Set(arr(j && j.kind).map(x => KN[String(x).trim()]).filter(Boolean))], names = arr(j && j.region).map(String);
+    return { kinds, regions: [...new Set(names.flatMap(n => REG.filter(([, re]) => re.test(n)).slice(0, 1).map(x => x[0])))], abroad: names.some(n => /해외|외국|overseas|abroad/i.test(n)), months: [...new Set(arr(j && j.month).map(Number).filter(n => n >= 1 && n <= 12))] }; };
+  /* 낱말로 어림하기: 가 볼 곳 · 행사 · 그림을 찾는 물음 같은지(자료 길잡이에서 본 지시 글을 미리 부를지 정할 때, 짧은 지시 글이 실패했을 때) */
+  const guess = q => { const k = []; if (L(/가 ?볼|갈 ?만|갈 ?곳|다녀|나들이|소풍|견학|탐방|답사|순례|성지|유적|여행|박물관|기념관|들를|둘러볼|수련회/, /\b(visit|trip|travel|tour|museum|shrine|cathedral|walk|go to|somewhere|place)/i).test(q)) k.push("go"); if (L(/행사|활동|프로그램|만들기|잔치|축제|놀이|이벤트|해 ?볼|할 ?만한|할 ?거/, /\b(event|activit|craft|program|celebrat|party)/i).test(q)) k.push("make"); if (L(/그림(?!책)|명화|화가|미술/, /\b(painting|artwork|picture(?! ?book)|art)\b/i).test(q)) k.push("art"); return k; };
+
+  /* ---------- 2) 사이트가 거르기 ---------- */
+  const MINS = s => { s = String(s || ""); if (/반나절|half/i.test(s)) return 240; let m = /(\d+)\s*(시간|hour|hr)/i.exec(s), n = m ? +m[1] * 60 : 0; m = /(\d+)\s*(분|min)/i.exec(s); return n + (m ? +m[1] : 0) || 0; };
+  const flags = q => { const f = {}, has = (ko, e) => L(ko, e).test(q); f.days = [];
+    if (has(/주말/, /weekend/i)) f.days = ["토", "일"], f.any = true; else { if (has(/주일(?!학교| ?학교)|일요일/, /\bsundays?\b(?! school)/i)) f.days.push("일"); [["월", "mon"], ["화", "tues"], ["수", "wednes"], ["목", "thurs"], ["금", "fri"], ["토", "satur"]].forEach(([k, e]) => { if (en ? new RegExp(`\\b${e}day`, "i").test(q) : q.includes(k + "요일")) f.days.push(k); }); }
+    f.kid = has(/유치|유아|영아|유년|어린이|초등|저학년|꼬마|아이들?(?!돌)/, /\b(kids?|child|children|toddler|preschool|kindergart|grade school|elementary|little ones)/i) && !has(/중고등|중등|고등|중학|청소년|청년|대학|어른|장년|성인/, /\b(teens?|youth|middle school|high school|college|adults?)\b/i);
+    f.teen = has(/중고등|중등|고등|중학|청소년|청년|대학|어른|장년|교사 ?모임/, /\b(teens?|youth|middle school|high school|college|adults?)\b/i);
+    f.free = has(/무료|공짜|돈 ?(이 ?)?(안|없이|들지)|입장료(가)? ?없/, /\bfree\b|no (cost|fee)/i); f.access = has(/휠체어|유모차|장애|계단|엘리베이터|거동|다리가 불편/, /wheelchair|stroller|disab|stairs|elevator|step-free/i);
+    f.out = has(/야외|바깥|밖에서|마당|공원|산책|숲/, /outdoor|outside|\bpark\b/i); f.in = !f.out && has(/실내|비 ?오|비가 ?오|예배당 안|교실/, /indoor|inside|rain/i); f.soon = has(/다가오는|이번 ?주|다음 ?주|곧 /, /coming up|this week|next week|upcoming/i);
+    f.week = has(/다음 ?주/, /next (week|sunday)/i) ? add(SUNDAY, 7) : has(/이번 ?주|다가오는 ?주일|이번 ?일요일/, /this (week|sunday)|coming sunday/i) ? SUNDAY : null;
+    /* 해마다 날짜가 바뀌는 절기는 달이 아니라 절기로 걸러요 — 12-15 16:5x 실제 AI가 '부활절 새벽'을 4월로 옮겼는데 2027년 부활절은 3월 28일이라 행사가 하나도 안 남았어요 */
+    f.feast = [["lent", /사순절|고난 ?주간|종려|재의 ?수요일|성금요일|세족/, /\blent|holy week|palm sunday|ash wednesday|good friday/i], ["easter", /부활/, /\beaster|resurrection/i], ["pentecost", /성령 ?강림|오순절/, /pentecost/i], ["thanks", /추수 ?감사|감사절/, /thanksgiving/i]].filter(([, k, e]) => has(k, e)).map(x => x[0]);
+    f.holiday = has(/설날|추석|명절|연휴|공휴일|성탄절(에|날| 당일)|크리스마스(에| ?날| 당일)/, /holiday|(on|at) christmas/i); const m = (en ? /(\d+)[\s-]*min/i : /(\d+)\s*분/).exec(q); f.min = m ? +m[1] : 0; return f; };
+  const two = s => { const r = new Set(); String(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").split(" ").forEach(w => { for (let i = 0; i < w.length - 1; i++) r.add(w.slice(i, i + 2)); }); return r; };
+  const shutOn = (p, d) => { const s = SHUT[p.id] || ""; return d === "일" ? p.sun === 0 || s.includes("일") : s.includes(d); };
+  const inFeast = (m, k) => k === "thanks" ? ["thanks", "sukkot"].includes(m.id) : (m.seasons || []).includes(k);
+  const inMonths = (d, ms) => d && ms.includes(d.getMonth() + 1);
+  const callName = m => [m.name, borrow(m)].filter(Boolean).map(x => x.replace(/\s+/g, "")).filter(x => x.length >= 3);
+  const list = ks => ks.map(regName).join(L(" · ", " and "));
+  const DAYN = en ? { "일": "Sundays", "월": "Mondays", "화": "Tuesdays", "수": "Wednesdays", "목": "Thursdays", "금": "Fridays", "토": "Saturdays" } : { "일": "주일", "월": "월요일", "화": "화요일", "수": "수요일", "목": "목요일", "금": "금요일", "토": "토요일" };
+  const narrow = (q, s) => {
+    let near = false, named = 0; const F = flags(q), flat = q.replace(/\s+/g, ""), lead = [], fact = [], gone = [], ids = [], want = new Set(s.kinds), push = l => l.forEach(x => { if (!ids.includes(x)) ids.push(x); });
+    if (want.has("go")) {
+      const called = PLACES.filter(p => CALLED[p.id] ? CALLED[p.id].test(q) : flat.includes(p.name.replace(/\s+/g, ""))), regs = s.regions || []; named = called.length; let l = home, w = WALKS;
+      if (s.abroad) { l = away.concat(regs.length ? home.filter(p => regs.includes(p.r)) : []); w = []; }
+      else if (regs.length) { const on = regs.filter(r => home.some(p => p.r === r)), no = regs.filter(r => !on.includes(r)); let use = on;
+        if (!on.length) { use = [...new Set(regs.flatMap(r => NEAR[r] || []))].filter(r => !regs.includes(r) && home.some(p => p.r === r)).slice(0, 2);
+          lead.push(L(`${list(no)}에는 아직 실은 곳이 없어요. 지금 조사하고 있어요.`, `We don't have any places in ${list(no)} yet. We are still researching.`) + (use.length ? L(` 대신 가까운 ${list(use)} 쪽에서 골랐어요.`, ` Here are some in nearby ${list(use)} instead.`) : "")); near = use.length > 0; if (near) fact.push(L("물은 지역에는 실은 곳이 없어서, 아래는 가까운 지역의 곳이다. 이 가운데 2~3개를 고른다.", "We have no place in the region they asked about, so the list shows nearby regions. Pick 2 or 3 of them.")); }
+        else { fact.push(L(`지역은 ${list(on)}${no.length ? `(${list(no)}에는 아직 실은 곳이 없다)` : ""}이다. 아래 가 볼 곳은 모두 이 지역에 있다. 물은 도시가 아니어도 같은 지역이니 함께 소개해도 된다.`, `The region is ${list(on)}. Every place below is there. You may include places in other towns of the same region.`)); if (no.length) lead.push(L(`${list(no)}에는 아직 실은 곳이 없어요.`, `We don't have any places in ${list(no)} yet.`)); }
+        l = home.filter(p => use.includes(p.r)); w = WALKS.filter(x => use.includes(x.r)); }
+      if (F.days.length) { const bad = p => F.any ? F.days.every(d => shutOn(p, d)) : F.days.some(d => shutOn(p, d)), out = l.filter(bad); if (out.length < l.length) { l = l.filter(p => !bad(p)); gone.push(...out.map(p => p.name)); } if (!F.any && w.some(x => F.days.some(d => (SHUT["w-" + x.id] || "").includes(d)))) w = w.filter(x => !F.days.some(d => (SHUT["w-" + x.id] || "").includes(d)));
+        fact.push(L(`${F.days.map(d => DAYN[d]).join(" · ")}에 둘러볼 수 없는 곳은 이미 뺐다. 남은 곳은 그날 갈 수 있거나 전화로 확인하면 되는 곳이다.`, `Places closed to visitors on ${F.days.map(d => DAYN[d]).join(" and ")} are already left out.`)); }
+      if (F.free) { const y = l.filter(p => /무료|free/i.test(p.visit || "")); if (y.length) { l = y; fact.push(L("아래 가 볼 곳은 모두 무료다.", "Every place below is free.")); } }
+      if (F.kid) { const y = l.filter(p => p.kid === 1); if (y.length >= 2) { l = y; fact.push(L("아래 가 볼 곳은 모두 어린이와 가기 좋은 곳이다.", "Every place below is good for children.")); } }
+      const focus = called.length && called.length <= 2 && !regs.length && !s.abroad;   /* 곳 이름을 콕 집은 물음: 그곳과 같은 지역만 */
+      push(called.map(p => "p-" + p.id)); push(w.filter(x => !called.length || called.some(c => c.r === x.r)).map(x => "w-" + x.id)); push((focus ? l.filter(p => called.some(c => c.r === p.r)) : l).map(p => "p-" + p.id));
+      if (F.access) { ids.length = lead.length = fact.length = gone.length = 0; near = false; }   /* 자료에 없는 것을 AI가 지어내지 않게, 고르지 않고 지역부터 여쭤봐요 */
+      if (F.access) lead.push(L("휠체어나 유모차로 다닐 수 있는지는 아직 확인하지 못했어요. 지역을 고르시면 그곳의 전화번호와 함께 보여 드릴게요. 가기 전에 꼭 물어봐 주세요.", "We have not checked wheelchair or stroller access yet. Choose a region to see places with their phone numbers, and please ask before you go."));
+    }
+    if (want.has("make")) {
+      const dated = MAKE.map(m => [m, when(m)]).sort((a, b) => (a[1] || 9e15) - (b[1] || 9e15)), called = MAKE.filter(m => callName(m).some(n => flat.includes(n))); let l = dated;
+      const feast = F.feast.filter(k => dated.some(([m]) => inFeast(m, k)));
+      if (feast.length) { l = dated.filter(([m]) => feast.some(k => inFeast(m, k))); fact.push(L("아래 행사는 모두 물은 절기에 하는 것이다.", "Every event below belongs to the season they asked about.")); }
+      else if (F.week) { const y = dated.filter(([, d]) => d && d - F.week >= -8 * 864e5 && d >= add(TODAY, -2) && d - F.week <= 10 * 864e5); if (y.length) l = y; }
+      else if (s.months.length) { let y = dated.filter(([m, d]) => { const e = till(m); if (!e) return inMonths(d, s.months); for (let x = TODAY; x <= e; x = at(x.getFullYear(), x.getMonth() + 1, 1)) if (inMonths(x, s.months)) return true; return false; }); const ahead = y.filter(([, d]) => !(d.getMonth() === TODAY.getMonth() && (d < TODAY || d.getFullYear() > TODAY.getFullYear()))); if (ahead.length >= 2) y = ahead;   /* 이번 달에 이미 지나 한 해 뒤에나 돌아오는 행사는 빼요 */
+        const any = dated.filter(([, d]) => !d), mn = s.months.map(n => en ? at(2026, n - 1, 1).toLocaleString("en", { month: "long" }) : n + "월").join(L(" · ", ", "));
+        if (y.length) { l = y.length < 3 ? y.concat(any) : y; fact.push(L(`행사 때는 ${mn}이다. 날짜가 적힌 행사는 모두 그때 하는 것이다.`, `The time is ${mn}. Every dated event below falls then.`)); }
+        else { l = any; lead.push(L(`${mn}에 날짜가 드는 행사는 아직 없어요. 언제든 할 수 있는 활동을 보여 드릴게요.`, `No event falls in ${mn} yet. Here are activities for any time.`)); } }
+      else if (F.soon) { const y = dated.filter(([, d]) => d && d - TODAY <= 40 * 864e5); if (y.length) l = y; }
+      if (F.min) { const y = l.filter(([m]) => { const n = MINS(m.time); return n && n <= F.min; }); if (y.length) { l = y; fact.push(L(`아래 행사는 모두 ${F.min}분 안에 할 수 있다.`, `Every event below fits in ${F.min} minutes.`)); } }
+      if (F.in) { const y = l.filter(([m]) => !(TASTE[m.id] || []).includes("out") && !["dawn", "starsingers", "livenativity", "sukkot"].includes(m.id)); if (y.length) l = y; } else if (F.out) { const y = l.filter(([m]) => (TASTE[m.id] || []).includes("out")); if (y.length) l = y; }
+      push(called.map(m => "m-" + m.id)); push(l.map(([m]) => "m-" + m.id));
+    }
+    if (want.has("art") || s.ask) {
+      let a = ART, c = SCENES; const feastOf = x => x.d && (F.feast.includes(seasonOf(x.d).key) || (F.feast.includes("thanks") && /추수감사|Thanksgiving/.test(x.x.w)));
+      if (!s.ask) {
+        if (F.week) { const y = SCENES.filter(x => x.d && Math.abs(x.d - F.week) <= 4 * 864e5); if (y.length) { c = y; a = ART.filter(x => artSeason[x.id] === seasonOf(F.week).key); fact.push(L("아래 그림은 물은 주일에 맞는 것이다.", "The paintings below match the Sunday they asked about.")); } }
+        else if (F.feast.length) { const y = SCENES.filter(feastOf); if (y.length) { c = y; a = ART.filter(x => F.feast.includes(artSeason[x.id])); } }
+        else if (s.months.length) { const y = SCENES.filter(x => inMonths(x.d, s.months)), ks = new Set(y.map(x => seasonOf(x.d).key)); if (y.length) { c = y; a = ART.filter(x => ks.has(artSeason[x.id])); } } }
+      push([...a.map(x => "a-" + x.id), ...c.map(x => "s-" + x.id)]);
+    }
+    return { ids, lead: lead.join(" "), fact, gone, F, near, named };
+  };
+
+  /* ---------- 3) 본 지시 글: 거른 목록만 ---------- */
+  const TAG = en ? { craft: "craft", food: "food", music: "singing", out: "outdoors", share: "sharing", word: "story" } : { craft: "만들기", food: "음식", music: "노래", out: "바깥", share: "나눔", word: "이야기" };
+  const line = (id, full) => { const k = id.slice(0, 2), x = id.slice(2), bar = a => a.filter(Boolean).join(" | ");
+    if (k === "p-") { const p = PLACES.find(y => y.id === x); return bar([id, p.name, p.area, KIND[x], p.abroad ? "" : p.kid ? L("어린이부터", "good for children") : L("청소년부터(어린아이에게는 미리 설명)", "teens and up (explain first to young children)"), p.sun === -1 ? L("주일은 전화로 확인", "call to check Sundays") : "", p.line, ...(full ? [p.feel, p.kids ? L("아이와: ", "with children: ") + p.kids : "", p.with ? L("함께 들를 곳: ", "nearby: ") + p.with : "", p.care ? L("조심: ", "note: ") + p.care : ""] : [])]); }
+    if (k === "w-") { const w = WALKS.find(y => y.id === x); return bar([id, w.name, L("하루 길", "day walk"), regName(w.r), `${w.best} ${w.why}`, w.stops.map(y => y.n).join(" → "), full && w.before ? w.before.p : ""]); }
+    if (k === "m-") { const m = MAKE.find(y => y.id === x), b = borrow(m); return bar([id, m.name, m.title, m.branch, L("때: ", "when: ") + m.when + (when(m) ? ` (${whenTxt(m)})` : ""), m.time, (TASTE[x] || []).map(t => TAG[t]).join("/"), b ? L("우리 교회식 이름: ", "name for our church: ") + b : "", ...(full ? [((FEEL[x] || [])[1] || (m.story || [])[0] || ""), L("뜻: ", "meaning: ") + m.root, m.q ? L("이런 물음에도: ", "also for the question: ") + m.q : "", m.care ? L("조심: ", "note: ") + cut(m.care, en ? 170 : 100) : ""] : [])]); }
+    if (k === "a-") { const a = ART.find(y => y.id === x); return bar([id, `「${a.title}」`, a.artist, artSeason[x] ? SEASONS[artSeason[x]].name : "", L("여는 물음: ", "opens the question: ") + a.q, ...(full ? [a.line, a.care ? L("조심: ", "note: ") + cut(a.care, en ? 160 : 90) : ""] : [])]); }
+    const s = SCENES.find(y => y.id === x); return bar([id, `「${s.x.t}」`, s.x.a.split(" · ")[0], s.x.w + (s.d ? ` (${day(s.d)})` : ""), L("여는 물음: ", "opens the question: ") + s.x.q, ...(full ? [s.x.l, s.x.c ? L("조심: ", "note: ") + cut(s.x.c, en ? 160 : 90) : ""] : [])]); };
+  /* 글자 한도 안에서: 물음과 가까운 것부터 자세히, 나머지는 짧게. 그래도 넘치면 덜 가까운 것부터 빠져요 */
+  const catalog = (ids, q, room) => { const qs = two(q), full = ids.map(id => line(id, true)), rank = ids.map((id, i) => [i, [...two(full[i])].filter(b => qs.has(b)).length]).sort((a, b) => b[1] - a[1] || a[0] - b[0]), out = {}; let used = 0;
+    for (const [i] of rank) { const s = line(ids[i], false); if (used + s.length + 1 > room) continue; out[i] = s; used += s.length + 1; }
+    for (const [i] of rank) { if (!out[i]) continue; const d = full[i].length - out[i].length; if (d > 0 && used + d <= room) { out[i] = full[i]; used += d; } }
+    return ids.map((_, i) => out[i]).filter(Boolean).join("\n"); };
+  const MAX = 15000, sunName = (x => x ? `, ${x.x.w.split(" · ")[0]}` : "")(SCENES.find(x => x.d && +x.d === +SUNDAY));
+  const prompt = (q, s, c, past) => { const names = s.ask ? L("그림", "a painting") : s.kinds.filter(k => k !== "res").map(k => KO_OF[k]).join(L(" · ", ", "));
+    const head = (en ? [
+      `[Task] You are the helper of 'Art & Question Notes'. From the [List] below, choose what fits a Sunday school teacher's request (${names}). Write everything in English.`,
+      "- The site has already filtered the list to match the region, time, and age in the request. Talk only about what is in the list. Never make anything up.",
+      s.ask ? "- Pick 1 or 2 paintings only if they open the same question as the child's or the teacher's. If none do, leave picks empty. Do not stretch." : "- Pick 1 to 4 that fit. If several fit, pick 2 to 4. If nothing fits, leave picks empty.",
+      "- why: one sentence on why it fits (under 25 words). Include one story or thing to see that is written in the list.",
+      "- say: one or two short, warm sentences on how to use the picks and in what order. Do not preach. Use names, never ids.",
+      "- Never state opening hours, fees, bookings, phone numbers, distances, or travel times (the site shows them). Never mention anything the list does not say (flat ground, wheelchairs, parking).",
+      "- When you pick a Catholic, Anglican, or Orthodox place, say so in why. Never judge which tradition is right. If they ask whether it is all right to visit, suggest talking with their pastor first, because churches differ.",
+      "- For places with stories of martyrdom, execution, or burial, say that young children need an explanation first.",
+      "- Do not give your own judgment on the Bible or doctrine. Do not praise anything as the best or perfect. Do not repeat a child's name or school.",
+      s.solo ? `- They want other things too, but you handle only ${names}. The rest is answered separately, so do not mention it.` : "",
+      s.kinds.includes("make") ? "- The events are things the teacher runs at church, not events held somewhere. Do not write that they 'are held' or 'take place'." : "",
+      `- Today is ${ymdNow}. The coming Sunday is ${day(SUNDAY)}${sunName}. The church season now: ${SEASONS[NOW.key].name}. Do not work out dates yourself.`].filter(Boolean)
+    : [`[할 일] 너는 '그림과 질문 노트'의 자료 도우미다. 교회학교 선생님이 찾는 것(${names})을 아래 [목록]에서 골라 건넨다.`,
+      "- 목록은 사이트가 물음의 지역 · 때 · 나이에 맞춰 이미 거른 것이다. 목록에 있는 것만 말하고, 지어내지 않는다.",
+      s.ask ? "- 선생님이나 아이의 물음과 같은 물음을 여는 그림이 있을 때만 1~2점 고른다. 없으면 picks를 비운다. 억지로 잇지 않는다." : "- 물음에 맞는 것을 1~4개 고른다. 맞는 것이 여럿이면 2~4개를 고른다. 맞는 것이 없으면 picks를 비운다.",
+      "- why: 왜 맞는지 한 문장(45자 안팎, '~요'). 목록에 적힌 이야기나 볼거리 하나를 넣는다.",
+      "- say: 고른 것을 어떤 차례로 어떻게 쓰면 좋을지 1~2문장('~요'로 끝나는 존댓말). 설교하지 않는다. id가 아니라 이름으로 말한다.",
+      "- 여는 때 · 요금 · 예약 · 전화 · 거리 · 걸리는 시간은 말하지 않는다(사이트가 따로 보여 준다). 목록에 적혀 있지 않은 것(평지인지 · 휠체어 · 주차)도 말하지 않는다.",
+      "- 천주교 · 성공회 · 정교회의 곳을 고르면 why에 어느 전통의 곳인지 밝힌다. 어느 전통이 옳은지 말하지 않는다. 가도 되는지 묻는 물음에는 교회마다 생각이 달라 담당 교역자와 먼저 나눠 보라고 한다.",
+      "- 순교 · 처형 · 묘지 이야기가 있는 곳은 어린아이에게 미리 설명이 필요하다고 말한다.",
+      "- 성경 · 교리에 대한 판단을 직접 말하지 않는다. '최고' · '완벽한' 같은 말로 치켜세우지 않는다. 아이 이름 · 학교는 되풀이하지 않는다.",
+      s.solo ? `- 선생님은 다른 것도 함께 찾지만 너는 ${names}만 맡는다. 나머지는 따로 답하니 그 이야기는 하지 않는다.` : "",
+      s.kinds.includes("make") ? "- 행사는 어디에서 열리는 것이 아니라 선생님이 교회에서 직접 해 보는 활동이다. '열린다' · '참여한다'고 쓰지 않고 '해 본다'고 쓴다." : "",
+      `- 오늘은 ${ymdNow}이다. 다가오는 주일은 ${day(SUNDAY)}${sunName}이다. 지금 절기: ${SEASONS[NOW.key].name}. 날짜는 이 말과 목록만 따르고 따로 셈하지 않는다.`].filter(Boolean))
+      .concat(c.fact.length ? [L("[사이트가 거른 조건] ", "[What the site filtered] ") + c.fact.join(" ")] : [], c.lead ? [L(`[사이트가 이미 선생님께 한 말] "${c.lead}" — say에서 되풀이하거나 뒤집지 않는다.`, `[What the site already told the teacher] "${c.lead}" Do not repeat or contradict it in say.`)] : [],
+        [L('답은 JSON 하나: {"say":"","picks":[{"id":"","why":""}]}', 'Answer with one JSON object: {"say":"","picks":[{"id":"","why":""}]}'), "", L("[목록] (id | 이름 | 나머지 안내)", "[List] (id | name | details)")]).join("\n");
+    const tail = (past && past.length ? `\n\n${L("[앞선 대화]", "[Earlier]")}\n${past.map((x, i) => `${i + 1}) ${L("선생님", "Teacher")}: ${x.q} → ${L("고른 것", "picked")}: ${x.names.join(", ") || L("없음", "none")}`).join("\n")}` : "") + `\n\n${L("[선생님의 물음]", "[Teacher's request]")}\n${q}`;
+    return head + "\n" + catalog(c.ids, q, MAX - head.length - tail.length - 1) + tail; };
+
+  /* ---------- 4) 답 다듬기 ---------- */
+  const tidy = (j, c) => { const seen = new Set(), ok = new Set(c.ids), r = (j && Array.isArray(j.picks) ? j.picks : []).filter(p => p && typeof p.id === "string" && ok.has(p.id.trim()) && !seen.has(p.id.trim()) && seen.add(p.id.trim())).slice(0, 4).map(p => ({ it: item(p.id.trim()), why: p.why })).filter(p => p.it);
+    return r.length || !c.near ? r : c.ids.filter(x => x.startsWith("p-")).slice(0, 3).map(x => ({ it: item(x), why: "" })); };   /* 가까운 지역에서 골랐다고 말해 놓고 AI가 비우면 사이트가 앞의 셋을 보여 줘요 */
+  /* 말에 섞인 id는 이름으로. 휠체어 물음에는 자료에 없는 '평지 · 계단' 같은 말이 든 문장을 빼요(지어낸 말이 사고로 이어질 수 있어서) */
+  const sents = t => String(t || "").match(/[^.!?]+[.!?]*/g) || [];
+  const same = (a, b) => { const x = two(a), y = two(b); if (!x.size) return false; let n = 0; x.forEach(k => { if (y.has(k)) n++; }); return n / x.size >= .6; };   /* 사이트가 이미 한 말을 AI가 되풀이하면 빼요 */
+  const words = (s, c, n) => { let t = String(s || "").replace(/\b[pwmasc]-[A-Za-z]+(?:-[A-Za-z0-9]+)?\b/g, x => { const i = item(x); return i ? i.name : ""; }).trim(); if (c.F.access) t = sents(t).filter(x => !L(/평지|평평|휠체어|유모차|계단|경사|턱이|엘리베이터|오르막/, /flat|level|wheelchair|stroller|stair|slope|ramp|elevator|accessib/i).test(x)).join("").trim(); if (c.lead) t = sents(t).filter(x => !same(x, c.lead)).join("").trim(); return t.slice(0, n); };
+  const firstOf = s => (/^.*?[.!?](?=\s|$)/.exec(s || "") || [s || ""])[0];
+
+  /* ---------- 답 카드 (갈래마다 모양이 달라요) ---------- */
+  const noPic = '<span class="am-no" aria-hidden="true">✦</span>';
+  const card = (it, why) => { const inner = `<span class="am-th">${it.img ? `<img src="${esc(new URL(it.img, HERE).href)}" alt="" loading="lazy" style="object-position:${esc(it.pos || "50% 50%")}" onerror="this.outerHTML='${noPic.replace(/"/g, "&quot;")}'">` : noPic}</span><b>${esc(it.name)}</b><small>${esc(it.sub)}</small>${it.q ? `<span class="q">“${esc(it.q)}”</span>` : ""}${why ? `<span class="y">${esc(why)}</span>` : ""}${it.need ? `<span class="n">${L("준비할 것", "You need")} · ${esc(it.need)}</span>` : ""}${it.care ? `<span class="c">${esc(it.whole || it.care.length <= (en ? 150 : 80) ? it.care : firstOf(it.care))}</span>` : ""}`;
+    const main = opt.inPage && it.open ? `<button type="button" class="am-card" data-open="${esc(it.open)}">${inner}</button>` : `<a class="am-card" href="${esc(it.href || it.url)}"${opt.inPage ? "" : ' target="_blank" rel="noopener"'}>${inner}</a>`;
+    const acts = [it.card ? `<a href="${esc(it.card)}" target="_blank" rel="noopener noreferrer">${it.kind === "art" ? L("카드로 더 보기", "Culture card (in Korean)") : L("카드 먼저 보기", "See the card first (in Korean)")} ↗</a>` : "", it.off ? `<a class="o" href="${esc(it.off.u)}"${it.off.n ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc(it.off.t)}${it.off.n ? " ↗" : ""}</a>` : ""].filter(Boolean).join("");
+    return `<div class="am-it" data-more="${esc(it.id)}">${main}${acts ? `<div class="am-acts">${acts}</div>` : ""}</div>`; };
+  const CHECK = L("여는 때와 요금은 바뀔 수 있어요. 가기 전에 공식 쪽이나 전화로 한 번 더 확인해 주세요.", "Hours and fees can change. Please check the official site or call before you go.");
+  const cards = l => { const x = l.map(p => p.it ? p : { it: p }); return `<div class="am-its">${x.map(p => card(p.it, p.why)).join("")}</div>${x.some(p => p.it.kind === "go") ? `<p class="am-fine">${CHECK}</p>` : ""}`; };
+  const goneLine = c => (c.F && c.F.holiday && c.ids.some(x => /^[pw]-/.test(x)) ? `<p class="am-fine">${L("성탄절과 명절에는 쉬는 곳도 있고, 성당과 교회는 미사와 예배로 안을 둘러보기 어려울 수 있어요.", "On Christmas and other holidays some places close, and churches may be busy with services.")}</p>` : "") + (c.gone.length ? `<p class="am-fine">${L("그날 둘러볼 수 없어서 뺀 곳", "Left out because they are closed to visitors that day")} · ${esc(c.gone.slice(0, 6).join(", "))}${c.gone.length > 6 ? L(" 등", " and more") : ""}</p>` : "");
+  const share = picks => picks.map(p => [`- ${p.it.name}${p.it.sub ? ` (${p.it.sub})` : ""}`, p.why ? `  ${p.why}` : "", p.it.need ? `  ${L("준비할 것", "You need")}: ${p.it.need}` : "", `  ${p.it.url}`, p.it.card && p.it.kind === "go" ? `  ${L("먼저 볼 카드", "Card to see first")}: ${p.it.card}` : ""].filter(Boolean).join("\n")).join("\n") + (picks.some(p => p.it.kind === "go") ? "\n\n" + CHECK : "");
+
+  /* 이어서 물을 만한 말: AI에게 지어 달라고 했더니 예로 든 말만 되풀이해서(12-15 17:0x), 아직 안 물은 조건을 사이트가 골라 줘요 */
+  const nexts = (k, s, c) => k === "go" ? (s.abroad || c.F.access ? [] : [!c.F.days.length && L("주일 오후에도 갈 수 있나요?", "Are they open on Sunday afternoons?"), !c.F.kid && !c.F.teen && L("어린이와 가기 좋은 곳은요?", "Which ones are good for children?"), !c.F.free && c.F.days.length && L("무료인 곳은요?", "Which ones are free?")].filter(Boolean).slice(0, 2))
+    : k === "make" ? [L("같은 때 함께 볼 그림도 찾아 주세요", "Find a painting for the same time too"), !c.F.min && L("30분 안에 할 수 있는 것은요?", "Which ones fit in 30 minutes?")].filter(Boolean) : k === "art" ? [L("같은 때 할 만한 행사도 찾아 주세요", "Find an activity for the same time too")] : [];
+  /* "주일 오후에도 되나요?"처럼 이어 묻는 짧은 말이면 앞 물음의 조건(어린이와 · 무료 …)도 이어받아요 */
+  const follow = (q, p) => !!p && (L(/^(그럼|거기|그곳|같은 |이 ?중|그 ?중|더 |또 |다른 )/, /^(and |what about|which ones|are they|there |same )/i).test(q) || (!guess(q).length && q.replace(/\s/g, "").length <= (en ? 45 : 20)));   /* 짧아도 '갈 만한 곳' · '행사' 같은 말이 있으면 새 물음이에요 */
+
+  /* ---------- 물음 하나에 답하기: 갈래마다 따로 묻고 모아요 ----------
+     '그림과 갈 만한 곳을 함께'처럼 여러 갈래를 찾는 물음을 한 번에 시키면 한 갈래를 빠뜨려요(12-15 16:5x 실제 AI). 그래서 갈래마다 그 목록만 들고 함께 물어요(동시에 불러서 늦어지지 않아요).
+     post(글, 멈춤 손잡이)는 쓰는 쪽의 'AI 부르기'예요. → [{ k, say, picks, more, regs, c }] */
+  const answer = ({ q, text, sort, past, post, sig }) => { const prev = past && past[past.length - 1]; if (follow(q, prev) && prev.fq) q = prev.fq + " " + q; sort.fq = q; const ks = sort.ask ? ["ask"] : sort.kinds.filter(k => k !== "res"), solo = ks.length > 1 || (!sort.ask && sort.kinds.includes("res"));
+    return Promise.all(ks.map(async k => { const s = k === "ask" ? { ...sort, kinds: ["art"] } : { ...sort, ask: false, kinds: [k], solo }, c = narrow(q, s); let j = null;
+      if (c.ids.length) { const r = await post(prompt(text, s, c, past), sig); if (!r.ok) throw Object.assign(new Error("ai"), { d: r.d || {} }); j = r.j; }
+      const picks = tidy(j, c); picks.forEach(p => { p.why = words(p.why, c, en ? 240 : 140); });
+      return { k, c, picks, say: [c.lead, words(j && j.say, c, en ? 420 : 240)].filter(Boolean).join(" "), more: nexts(k, s, c), regs: k === "go" && !s.abroad && (c.F.access || (!s.regions.length && !c.named)) }; })); };
+  /* 지역 하나 모아 보기(AI를 부르지 않아요): 하루 길 먼저, 많으면 앞의 넷 */
+  const regionList = k => { const l = home.filter(p => p.r === k), all = [...WALKS.filter(x => x.r === k).map(x => item("w-" + x.id)), ...l.map(p => item("p-" + p.id))], n = regName(k);
+    return { n, all, say: L(`${n}에는 ${l.length}곳이 있어요.${all.length > 4 ? " 먼저 네 가지를 놓았어요." : ""}`, `There ${l.length === 1 ? "is 1 place" : `are ${l.length} places`} in ${n}.${all.length > 4 ? " Here are four to start with." : ""}`) }; };
+  const regionsOn = REGIONS.map(r => [r.k, regName(r.k), home.filter(p => p.r === r.k).length]).filter(x => x[2]);
+
+  return { en, FD, item, answer, follow, regionList, regionsOn, sortRules, sortEx, KO_OF, prevLine, sortPrompt, readSort, guess, flags, narrow, prompt, tidy, words, cards, goneLine, share, catalog, SCENES, home, regName, REGIONS, WALKS, TODAY, NOW, nextDate, MAKE, day };
+};
+
+/* 카드 모양: 두 방이 함께 써요. 색은 쓰는 쪽에서 --am-…로 바꿀 수 있고, 안 정하면 밝은 화면 색이에요 */
+const CSS = `
+.am-its{display:grid;gap:10px}
+.am-it{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--am-l,rgba(27,26,23,.16));border-radius:14px;background:var(--am-c,#fff);color:var(--am-i,#1B1A17)}.am-it:hover{border-color:#2F6F6A}
+.am-card{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:12px;align-items:start;width:100%;padding:10px;border:0;background:none;color:inherit;font:inherit;font-size:15px;text-align:left;text-decoration:none;cursor:pointer;word-break:keep-all;overflow-wrap:anywhere}.am-card:focus-visible{outline-offset:-3px;border-radius:14px}
+.am-th{grid-row:1/span 2;display:block;width:104px;aspect-ratio:104/88;overflow:hidden;border-radius:9px;background:var(--am-s,#EDE8DD)}.am-th img{display:block;width:100%;height:100%;object-fit:cover}.am-no{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:#B59A62;font-size:22px}
+.am-card b{font-family:var(--serif);font-size:16.5px;font-weight:700;line-height:1.4}.am-card small{margin-top:3px;color:var(--am-m,#67625A);font-size:13.5px;line-height:1.5}
+.am-card .q,.am-card .y,.am-card .n,.am-card .c{grid-column:1/-1;line-height:1.58}.am-card .q{margin-top:10px;font-family:var(--serif);font-size:15px;font-weight:600}.am-card .y{margin-top:10px;color:var(--am-i2,#3A3731);font-size:14.5px}.am-card .q+.y{margin-top:4px}.am-card .n{margin-top:6px;color:var(--am-m,#67625A);font-size:13.5px;line-height:1.55}
+.am-card .c{margin-top:6px;padding-left:21px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23B07A1C' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2.2 14.4 13.4H1.6z'/%3E%3Cpath d='M8 6.6v3M8 11.6v.1'/%3E%3C/svg%3E") 0 3px/15px no-repeat;color:var(--am-w,#54390D);font-size:13.5px}
+.am-acts{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 10px}.am-acts a{display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border-radius:999px;background:var(--am-t,#EDF4F2);color:var(--am-ti,#1F4C48);font-size:13.5px;font-weight:600;line-height:1.35;text-decoration:none}.am-acts a:hover{text-decoration:underline}.am-acts a.o{background:none;box-shadow:inset 0 0 0 1px var(--am-l2,rgba(27,26,23,.34));color:var(--am-i2,#3A3731);font-weight:500}
+.am-fine{margin:12px 2px 0;color:var(--am-m,#67625A);font-size:13px;line-height:1.6}`;
+if (!document.getElementById("amCss")) document.head.insertAdjacentHTML("beforeend", `<style id="amCss">${CSS}</style>`);
+
+window.ASK_MORE = { make, load };
+})();
