@@ -1014,6 +1014,52 @@ button.smt:hover .smt-t { text-decoration: underline; text-underline-offset: 3px
 .smt.cur { cursor: default; }
 .smt.cur .smt-th { box-shadow: inset 0 0 0 3px var(--ochre); }
 .smt-now { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 2px 6px; background: rgba(212, 160, 58, .95); color: var(--ink); font-size: 11.5px; font-weight: 700; text-align: center; }
+/* 2026-12-15 지훈님 요청(08:37 '뭔가.... 너무 길어요... 배치에 대해서 더 좋은 방법 없을까요? 좋은 내용이 많으니까 좋긴한데, 뭐랄까 핵심이 눈에 잘 안 들어와요' · 08:33 '제 의견 외에도 좋은 방안이 있다고 생각된다면 알려주세요'):
+   자료 창 — 핵심은 '한눈에' 칸 하나에 모으고(어떤 자료 · 누구에게 · 종류 · 입장 · 확인 · 건넬 말 · 알아 둘 것 · 단추), 나머지는 한 줄짜리 접기 칸으로 */
+.core { margin-top: 18px; padding: 16px 18px 18px; border: 1px solid var(--ink); background: #fff; }
+.core-h { margin: 0 0 6px; color: var(--teal-ink); font-size: 12.5px; font-weight: 700; letter-spacing: .08em; }
+.core-t { margin: 0; font-size: 15.5px; line-height: 1.65; }
+.core-k { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; margin: 14px 0 0; border-top: 1px solid var(--line); }
+.core-k > div { min-width: 0; padding: 8px 0 9px; border-bottom: 1px solid var(--line); }
+.core-k > div.w { grid-column: 1 / -1; }
+.core-k dt { color: var(--muted); font-size: 12px; font-weight: 600; }
+.core-k dd { margin: 2px 0 0; font-size: 14.5px; line-height: 1.55; }
+.core-k dd .flag { vertical-align: 1px; }
+.core-k dd .sub { display: block; margin-top: 5px; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.core h4 { margin: 18px 0 8px; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+.core .say { font-size: 17px; }
+.know { margin: 0; padding: 0; list-style: none; }
+.know > li { padding: 7px 0 7px 12px; border-left: 3px solid var(--ochre); font-size: 14.5px; line-height: 1.65; }
+.know > li + li { margin-top: 6px; }
+.know b { margin-right: 7px; padding: 1px 6px; background: var(--shade); color: var(--ink2); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.kn > summary { cursor: pointer; list-style: none; }
+.kn > summary::-webkit-details-marker { display: none; }
+.kn > summary::after { content: " 더 보기 ▾"; color: var(--muted); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.kn[open] > summary::after { content: "접기 ▴"; }
+.kn[open] .kn-s { display: none; }
+.kn > summary:hover .kn-s { text-decoration: underline; text-underline-offset: 3px; }
+.kn p { margin: 6px 0 0; }
+.core .sh-btns { margin-top: 18px; }
+.core-nav { margin-top: 14px; }
+.core-nav .smap-nav { margin-bottom: 0; }
+.sx-list { margin-top: 22px; border-top: 1px solid var(--ink); }
+details.sx { border-bottom: 1px solid var(--line); }
+details.sx > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 12px; align-items: center; padding: 13px 2px; list-style: none; cursor: pointer; }
+details.sx > summary::-webkit-details-marker { display: none; }
+details.sx > summary:hover .sx-n { text-decoration: underline; text-underline-offset: 3px; }
+.sx-n { grid-column: 1; font-size: 15.5px; font-weight: 700; }
+.sx-m { grid-column: 1; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.sx-tog { grid-row: 1 / span 2; grid-column: 2; padding: 5px 10px; border: 1px solid var(--line2); color: var(--ink2); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.sx-tog::after { content: "펼치기 ▾"; }
+details.sx[open] > summary .sx-tog::after { content: "접기 ▴"; }
+.sx-b { padding: 2px 0 20px; }
+.sx-b > .vd { margin-top: 0; }
+.sx-b > .shs:first-child { margin-top: 4px; }
+.sx-b > .golink { margin-top: 10px; }
+.vd-all > .vd-fold { margin-left: 13px; }
+.vd-srcf { margin-top: 18px; }
+.vd-srcf > summary.vd-h { margin: 0; }
+@media (max-width: 420px) { .core { padding: 14px 14px 16px; } .core-k { gap: 0 12px; } }
 </style>
 </head>
 <body>
@@ -2014,10 +2060,9 @@ function chanRow(found) { /* found = [[시리즈, ids]] — 영상관에서 찾�
 /* 2026-12-15 지훈님 요청(06:27 '얘도 너무 길어요. 성경의 주제들 28개가 일렬로 이어져있어요. 사람들 안 볼겁니다. 직관적으로 딱 눈에 들어오게 배치를 업데이트 해주세요. 큰 그림이 한눈에 들어오고, 그 다음 곁가지까지 들어가야 해요'):
    자세히 창의 '같은 시리즈' — 한 줄씩 늘어놓던 목록 대신, 앞 편 · 다음 편 단추와 시리즈 지도를 보여 줘요. 지도는 나눔 이름만 먼저 보이고, 지금 영상이 든 나눔만 펼쳐 둬요(펼치면 작은 썸네일 칸). 영어 화면은 전처럼 */
 function serListOld(id) { const x = seriesOf(id); if (!x || !ytOf(id)) return ""; const others = x.ids.filter(o => o !== id); return others.length ? `<div class="shs"><h4>${esc(x.maker)} · ${esc(x.name)} · ${x.ids.length}편 중 ${x.ids.indexOf(id) + 1}번째</h4><div class="rows">${others.map(row).join("")}</div></div>` : ""; }
-function serMap(id) {
-  if (LB_EN) return serListOld(id);
-  const x = seriesOf(id); if (!x || !ytOf(id)) return "";
-  const ids = x.ids.filter(o => RES[o] && ytOf(o)), i = ids.indexOf(id), n = ids.length; if (n < 2 || i < 0) return "";
+function serParts(id) { /* 2026-12-15 지훈님 요청(08:37 '뭔가.... 너무 길어요... 배치에 대해서 더 좋은 방법 없을까요? 좋은 내용이 많으니까 좋긴한데, 뭐랄까 핵심이 눈에 잘 안 들어와요'): 시리즈 지도를 앞 편·다음 편 단추(nav)와 접는 지도(body)로 나눠 돌려줌 — 자료 창은 단추만 드러내고 지도는 접기 칸에 */
+  const x = seriesOf(id); if (!x || !ytOf(id)) return null;
+  const ids = x.ids.filter(o => RES[o] && ytOf(o)), i = ids.indexOf(id), n = ids.length; if (n < 2 || i < 0) return null;
   const num = o => ids.indexOf(o) + 1;
   const tile = o => o === id ? `<span class="smt cur" aria-current="true"><span class="smt-th">${thumbImg(o)}<span class="smt-now">지금 보는 영상</span></span><span class="smt-t"><i>${num(o)}</i>${esc(tShort(o))}</span></span>`
     : `<button class="smt" type="button" data-res="${o}"><span class="smt-th">${thumbImg(o)}${VID[o] ? `<span class="len">${len(VID[o][0])}</span>` : ""}${seenMark(o)}</span><span class="smt-t"><i>${num(o)}</i>${esc(tShort(o))}</span></button>`;
@@ -2028,7 +2073,11 @@ function serMap(id) {
     : `<div class="smt-grid">${ids.map(tile).join("")}</div>`;
   const prev = ids[i - 1], next = ids[i + 1];
   const nav = `<div class="smap-nav">${prev ? `<button class="smn" type="button" data-res="${prev}"><small>← 앞 편 · ${i}번째</small><span>${esc(tShort(prev))}</span></button>` : "<span></span>"}${next ? `<button class="smn nx" type="button" data-res="${next}"><small>다음 편 · ${i + 2}번째 →</small><span>${esc(tShort(next))}</span></button>` : "<span></span>"}</div>`;
-  return `<div class="shs smap"><h4>${esc(x.maker)} · ${esc(x.name)} · ${n}편 중 ${i + 1}번째</h4>${nav}${body}</div>`;
+  return { head: `${esc(x.maker)} · ${esc(x.name)} · ${n}편 중 ${i + 1}번째`, nav, body };
+}
+function serMap(id) {
+  if (LB_EN) return serListOld(id);
+  const p = serParts(id); return p ? `<div class="shs smap"><h4>${p.head}</h4>${p.nav}${p.body}</div>` : "";
 }
 /* 2026-12-14 지훈님 요청(13:24 '테마나 스펙트럼별로 묶어야겠네요' · 13:32 '어디까지나 재미로 보는 정도라고 밝혀야 할거예요' · '저자·출판사가 스스로 밝힌 자리에만' ·
    14:10 '테마별로 모인 자료 같은 항목에서 사용자가 직접 막대를 조작하면 그에 맞는 자료들이 뜨는 걸 원하는 거예요. 직접 그런 스펙트럼들을 보고 파악하는 재미를 느끼도록요'):
@@ -3871,17 +3920,19 @@ const VERDICT = {
 const vOf = id => VERDICT[id] || (/^bp-/.test(id) ? VERDICT.bp : null);
 /* 2026-12-09 지훈님 요청(15:05): ③을 두괄식으로(결론 → 핵심 주장 → 곁가지), 근거도 나눠 보여 줌 — 확인 칸 글이 배열이면 [결론, [제목, 글], …]로, srcGroups가 있으면 근거를 묶음별로 */
 /* 2026-12-15 지훈님 요청(00:14 '계속 만듭시다. 쭉쭉 다 만드세요' · 00:36 '바이블 프로젝트는 판정 빡세게 … 문제가 없거나 표지에 적고 싣을만하다면 기준에 따라서 영상 목록 전체를 만들어서 업로드 합시다'): ③ 묶음 가운데 세 번째 값(1)이 있는 것은 접어 두고 줄을 누르면 펼쳐요 — 바이블프로젝트 영상이 늘어도 판정표가 늘어지지 않게 */
-function verdictHTML(v) {
-  return `<section class="vd${v.cls === "fail" ? " fail" : ""}" id="vd" hidden aria-label="판정표">
+function verdictHTML(v, inFold) { /* 2026-12-15 지훈님 요청(08:37 '뭔가.... 너무 길어요... 배치에 대해서 더 좋은 방법 없을까요? 좋은 내용이 많으니까 좋긴한데, 뭐랄까 핵심이 눈에 잘 안 들어와요'): inFold면 자료 창의 접기 칸(판정표) 안에 펼친 채로 — 근거가 많으면(7곳 이상) 접어 둠. 08:33 '잘 만들긴 했어요. 그런데 각 사실확인의 내용들을 각 편에 맞게 배치할 수는 없나요? 바이블 프로젝트의 전체를 보기엔 적합하지만, 창세기의 개요를 보려는 사람들에겐 필요하지 않는 사실 주장까지 한편에 다 들어있거든요': 묶음 안의 묶음([제목, [[제목, 글], …]])과 처음부터 펼친 묶음(셋째 칸 2)도 그림 */
+  const sN = (v.srcGroups ? v.srcGroups.reduce((a, g) => a + g[1].length, 0) : 0) + (v.src ? v.src.length : 0), sFold = inFold && sN > 6;
+  const sLi = list => list.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a></li>`).join("");
+  const srcs = `${v.srcGroups ? v.srcGroups.map(([g, list]) => `<p class="vd-sg">${esc(g)}</p><ol class="vd-src">${sLi(list)}</ol>`).join("") : ""}${v.src && v.src.length ? `<ol class="vd-src">${sLi(v.src)}</ol>` : ""}`;
+  return `<section class="vd${v.cls === "fail" ? " fail" : ""}" id="vd"${inFold ? "" : " hidden"} aria-label="판정표">
     <div class="vd-top"><h4>판정표</h4><span class="vd-st${v.cls ? " " + v.cls : ""}">${esc(v.state)}</span><span class="vd-date">${esc(v.std)} · ${esc(v.date)} 확인</span></div>
     <p class="vd-lead">${esc(v.lead)}</p>
     ${v.notes ? v.notes.map(([h, x]) => `<p class="vd-h">${esc(h)}</p><p class="vd-note">${esc(x)}</p>`).join("") : ""}
     <p class="vd-h">확인 칸</p>
-    <ul class="vd-rows">${v.rows.map(([no, name, mk, note]) => `<li><span class="vm ${mk}" role="img" aria-label="${VMK[mk][1]}">${VMK[mk][0]}</span><div><b>${esc(name)}<small>${esc(no)}</small></b>${Array.isArray(note) ? `<p>${esc(note[0])}</p>${note.slice(1).map(([h, x, fold]) => fold ? `<details class="vd-fold"><summary class="vd-k">${esc(h)}</summary><p class="vd-sub">${esc(x)}</p></details>` : `<p class="vd-sub"><span class="vd-k">${esc(h)}</span>${esc(x)}</p>`).join("")}` : `<p>${esc(note)}</p>`}</div></li>`).join("")}</ul>
+    <ul class="vd-rows">${v.rows.map(([no, name, mk, note]) => `<li><span class="vm ${mk}" role="img" aria-label="${VMK[mk][1]}">${VMK[mk][0]}</span><div><b>${esc(name)}<small>${esc(no)}</small></b>${Array.isArray(note) ? `<p>${esc(note[0])}</p>${note.slice(1).map(([h, x, fold]) => fold ? (Array.isArray(x) ? `<details class="vd-fold vd-all"><summary class="vd-k">${esc(h)}</summary>${x.map(([h2, x2]) => `<details class="vd-fold"><summary class="vd-k">${esc(h2)}</summary><p class="vd-sub">${esc(x2)}</p></details>`).join("")}</details>` : `<details class="vd-fold"${fold === 2 ? " open" : ""}><summary class="vd-k">${esc(h)}</summary><p class="vd-sub">${esc(x)}</p></details>`) : `<p class="vd-sub"><span class="vd-k">${esc(h)}</span>${esc(x)}</p>`).join("")}` : `<p>${esc(note)}</p>`}</div></li>`).join("")}</ul>
     <p class="vd-key">✓ 충족 · △ 부분 확인 · — 확인 못 함${v.rows.some(x => x[2] === "x") ? " · ✗ 기준 미달" : ""}</p>
     ${v.marks && v.marks.length ? `<p class="vd-h">표시 칸 · 점수 없이 적어요</p><dl class="vd-marks">${v.marks.map(([k, x]) => `<div><dt>${esc(k)}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>` : ""}
-    ${v.srcGroups ? `<p class="vd-h">근거</p>${v.srcGroups.map(([g, list]) => `<p class="vd-sg">${esc(g)}</p><ol class="vd-src">${list.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a></li>`).join("")}</ol>`).join("")}` : ""}
-    ${v.src && v.src.length ? `<p class="vd-h">근거</p><ol class="vd-src">${v.src.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a></li>`).join("")}</ol>` : ""}
+    ${sN ? (sFold ? `<details class="vd-fold vd-srcf"><summary class="vd-h">근거 ${sN}곳 보기</summary>${srcs}</details>` : `<p class="vd-h">근거</p>${srcs}`) : ""}
     <p class="vd-foot">자료 기준표 1판 초안으로 판정했어요. 기준표는 전문가 검토를 받고 있어서 바뀔 수 있어요. 잘못된 곳을 알려 주시면 고칠게요.</p>
   </section>`;
 }
@@ -3906,7 +3957,385 @@ function voicesHTML(id) { /* 2026-12-15 지훈님 요청(05:28 '일단 올리고
   </section>`;
 }
 /* 2026-12-09 지훈님 요청(13:25): 김학철 강의는 대표 두 편만 사실 확인(③) — 확인한 강의(picks)와 확인한 범위를 따로 보여 줌 */
+/* 2026-12-15 지훈님 요청(08:33 '잘 만들긴 했어요. 그런데 각 사실확인의 내용들을 각 편에 맞게 배치할 수는 없나요? 바이블 프로젝트의 전체를 보기엔 적합하지만, 창세기의 개요를 보려는 사람들에겐 필요하지 않는 사실 주장까지 한편에 다 들어있거든요'):
+   바이블프로젝트 판정표 ③의 접힌 묶음(편마다 확인한 범위 · 핵심 주장 · 곁가지 착오 · 해석 표시)을 영상마다 나누는 표예요.
+   s·c·e·i 묶음마다 줄의 앞 L글자로 찾고, 둘째 칸은 그 줄이 말하는 영상(id에서 bp- 를 뺀 것)이에요. 묶음에 줄을 새로 더하면 여기에도 한 줄 더해 주세요 — 없으면 그 줄은 '전체 보기'에만 나와요.
+   c(핵심 주장)의 셋째 칸은 ': ' 뒤를 ' · '로 나눈 주장마다 둘째 칸의 몇 번째 영상인지 적은 글자예요(0부터, 36진수). 주장 수가 바뀌면 그 줄을 통째로 보여 줘요.
+   나눈 기준: 책 개요는 주장에 달린 장·절로, 주제 시리즈는 영상마다의 소개(qp-content.js의 note)와 주장이 적힌 순서로 나눴어요. 어느 영상 것인지 확실하지 않은 주장(처음 8편의 판다 이야기)은 어느 영상에도 넣지 않았어요(전체 보기에는 그대로 있어요). */
+const BP_VMAP = {
+  s: { L: 18, m: [
+    ["처음 8편 — 한국어 자막과 영어","gen joshua john rev1 rev2 spirit image justice"],
+    ["대림절 시리즈 4편 — 영어 원본","adv-hope adv-peace adv-joy adv-love"],
+    ["성탄 편(누가복음 1~2장) — ","luke12"],
+    ["창세기 12~50장 — 한국어 자","gen2"],
+    ["출애굽기 1~18장 · 19~40","exo1 exo2 lev"],
+    ["민수기 · 신명기 · 사사기 · ","num deut judg ruth 1sam 2sam kings chron ezneh esth"],
+    ["욥기 · 시편 · 잠언 · 전도서","job psalms prov eccl song lam"],
+    ["이사야 1~39장 · 이사야 40","isa1 isa2 jer ezek1 ezek2 dan"],
+    ["호세아 · 요엘 · 아모스 · 오","hos joel amos obad jonah mic nah hab zeph hag zech mal"],
+    ["구약/타나크 개요 — 한국어 자동","tanakh"],
+    ["신약 개요 · 마태복음 1~13장","nt matt1 matt2 mark luke1 luke2 john2"],
+    ["사도행전 1~12장 · 사도행전 ","acts1 acts2 rom1 rom2 1cor 2cor gal eph phil col"],
+    ["데살로니가전서 · 데살로니가후서 ","1thess 2thess 1tim 2tim titus phlm heb jas 1pet 2pet 1john jude"],
+    ["누가복음-사도행전 시리즈 8편(누","luke39 luke919 luke1923 luke24 acts17 acts812 acts1320 acts2128"],
+    ["산상수훈 시리즈 10편(예고편 1","som1 som2 som3 som4 som5 som6 som7 som8 som9 som10"],
+    ["눈으로 보는 성경 해석(산상수훈)","somvc1 somvc2 somvc3 somvc4 somvc5 somvc6"],
+    ["하나님의 성품 시리즈 6편 — 한","char1 char2 char3 char4 char5 char6"],
+    ["눈으로 보는 성경 해석 7편(창세","vc-gen1 vc-ps8 vc-prov8 vc-ps148 vc-john1 vc-ps1 vc-isa61"],
+    ["성경의 주제들 12편(용 · 도시","dragon city anoint god last blessing life test water tree sonofman sabbath"],
+    ["성경의 주제들 13편(성전 · 추","temple exile heaven covenant sacrifice holy exileway dayoflord gospel messiah law reading generous"],
+    ["성경을 어떻게 읽을 것인가 10편","howto-bible howto-story howto-styles howto-medit howto-plot howto-char howto-setting howto-design howto-poetry howto-metaphor"],
+    ["성경을 어떻게 읽을 것인가 11~","howto-psalms howto-prophets howto-law howto-solomon howto-gospel howto-parables howto-lettershist howto-letterslit howto-apocalyptic"],
+    ["영적 존재들 7편(성경의 영적 존","beings-intro beings-elohim beings-council beings-angels beings-angellord beings-satan beings-newhuman priest-eden priest-melchi priest-moses priest-david priest-jesus priest-all"],
+    ["쉐마 6편(들으라 · 여호와 · ","shema-listen shema-yhwh shema-love shema-heart shema-soul shema-strength word-sin word-pesha word-avon word-witness word-gospel"],
+    ["토라 시리즈 7편(창세기 1~11","torah-gen1 torah-gen2 torah-exo1 torah-exo2 torah-lev torah-num torah-deut wis-prov wis-eccl wis-job"],
+    ["1분 낱말 영상 12편(에츠 · ","word-ets word-tov word-tannin word-erets word-dam word-sky word-torah word-righteous word-gehenna word-teleios word-mammon word-basileia basic-translation basic-jesus basic-read"] ] },
+  c: { L: 18, m: [
+    ["성경 본문 — 8편이 요약한 본문",""],
+    ["배경 사실 — 가나의 물 항아리 ",""],
+    ["계산 — '네로 황제'를 히브리 ",""],
+    ["대림절 4편 — 소망(야할·카바·",""],
+    ["성탄 편 — 누가복음 1~2장의 ","luke12"],
+    ["구약 각 권 개요 10편(민수기~","num deut judg ruth 1sam 2sam kings chron ezneh esth","0001111233445566678899"],
+    ["시가서·지혜서와 예레미야애가 6편","job psalms prov eccl song lam","000111122223344555"],
+    ["대예언서 6편 — 영상이 요약한 ","isa1 isa2 jer ezek1 ezek2 dan","000000001112222223333334444555555"],
+    ["열두 소예언서 12편 — 영상이 ","hos joel amos obad jonah mic nah hab zeph hag zech mal","00000111222233344445555566677777888899999aaaaabbbbbb"],
+    ["구약/타나크 개요 — 영상이 요약","tanakh","00000000"],
+    ["신약 개요와 복음서 6편 — 영상","nt matt1 matt2 mark luke1 luke2 john2","0011112223333333444445555556666666"],
+    ["사도행전과 바울 서신 10편 — ","acts1 acts2 rom1 rom2 1cor 2cor gal eph phil col","0000000000111111122222233333444455556667778889999"],
+    ["바울 서신 6편과 히브리서·공동서","1thess 2thess 1tim 2tim titus phlm heb jas 1pet 2pet 1john jude","0000112222233344455566666677788889999aaaabbbb"],
+    ["누가복음-사도행전 시리즈 8편 —","luke39 luke919 luke1923 luke24 acts17 acts812 acts1320 acts2128","0000000111222222333344444555566667777"],
+    ["산상수훈 시리즈 10편 — 영상이","som1 som2 som3 som4 som5 som6 som7 som8 som9 som10","0112333444567778888999966"],
+    ["눈으로 보는 성경 해석(산상수훈)","somvc2 somvc3 somvc4 somvc5 somvc6","0001223344"],
+    ["하나님의 성품 시리즈 6편 — 짚","char1 char2 char3 char4 char5 char6","0111222233344444555555555"],
+    ["눈으로 보는 성경 해석 7편 — ","vc-gen1 vc-ps8 vc-prov8 vc-ps148 vc-john1 vc-ps1 vc-isa61","0000001112222333444444555666666"],
+    ["성경의 주제들 12편 — 짚은 본","dragon city anoint god last blessing life test water tree sonofman sabbath","000011111112223334444445556667778888889999abbbb"],
+    ["성경의 주제들 13편 — 짚은 본","temple exile heaven covenant sacrifice holy exileway dayoflord gospel messiah law reading generous","000000112222223333344455556667778899aaaaabbbbcc"],
+    ["성경을 어떻게 읽을 것인가 10편","howto-bible howto-story howto-plot howto-char howto-setting howto-design howto-poetry howto-metaphor","000012334444445555667777"],
+    ["성경을 어떻게 읽을 것인가 11~","howto-psalms howto-prophets howto-law howto-solomon howto-gospel howto-parables howto-lettershist howto-letterslit howto-apocalyptic","000011111222233333344455555666677888888"],
+    ["영적 존재들 7편 · 왕 같은 제","beings-intro beings-elohim beings-council beings-angels beings-angellord beings-satan beings-newhuman priest-melchi priest-moses priest-david priest-jesus priest-all","001112222223334445555888888777999aaabbb66"],
+    ["쉐마 6편 · 나쁜 단어 3편 ·","shema-listen shema-yhwh shema-love shema-heart shema-soul shema-strength word-sin word-pesha word-avon word-witness word-gospel","0000001112222222223333333344444455555555556666666677777778888888899999aaaaaaa"],
+    ["토라 7편 · 지혜서 3편 — 짚","torah-gen1 torah-gen2 torah-exo1 torah-exo2 torah-lev torah-num torah-deut wis-prov wis-eccl wis-job","000000001111112222222223333344444555555555556666666777778888999999"],
+    ["1분 낱말 12편 · 성경 베이직","word-ets word-tov word-tannin word-erets word-dam word-sky word-torah word-righteous word-gehenna word-teleios word-mammon word-basileia basic-jesus","000111222334456677888999aabbc"] ] },
+  e: { L: 24, m: [
+    ["요한복음을 '가장 이른 기록 가운데 하나'라","john"],
+    ["여섯째 나팔이 '네 기수'를 풀어 놓는다고 ","rev1"],
+    ["바벨탑의 '벽돌이라는 새 기술' → 진흙 벽","gen"],
+    ["'미쉬파트'가 성경에서 가장 자주 회복적 정","justice"],
+    ["예수의 죽음을 말하며 처형한 로마 총독을 뺌","spirit"],
+    ["한국어 더빙에서 '음행'을 '신전의 창기들과","rev1"],
+    ["(대림절 소망 편) 미가 5:7을 '농부가 ","adv-hope"],
+    ["(대림절 소망 편) 두 낱말이 시편에 '40","adv-hope"],
+    ["(출애굽기 1~18장 편) 모세가 담긴 갈대","exo1"],
+    ["(레위기 편) 레위기가 복과 저주를 당부하는","lev"],
+    ["(민수기 편) 11장에서 '배고프고 목마르다","num"],
+    ["(사사기 편) 입다가 '딸을 제물로 바치겠다","judg"],
+    ["(사사기 편) '왕이 없으므로 사람이 각기 ","judg"],
+    ["(룻기 편) 룻기의 저자는 하나님이 하시는 ","ruth"],
+    ["(사무엘하 편) 다윗이 예루살렘을 정복하고 ","2sam"],
+    ["(역대상하 편) 역대기가 다윗의 부정적인 이","chron"],
+    ["(에스라-느헤미야 편) 성전 재건을 돕겠다던","ezneh"],
+    ["(에스라-느헤미야 편) 스가랴를 느헤미야와 ","ezneh"],
+    ["(에스더 편) 에스더를 모르드개의 '조카'라","esth"],
+    ["(에스더 편) 하만을 '고대 가나안 족속의 ","esth"],
+    ["(에스더 편) 하만의 가족과 함께 '음모를 ","esth"],
+    ["(예레미야애가 편) 3장이 '이 책에서 유일","lam"],
+    ["(아모스 편) 아모스가 '북이스라엘과 남유다","amos"],
+    ["(요나 편) 하나님의 마지막 물음에서 니느웨","jonah"],
+    ["(나훔 편) '나훔은 1장 어디에서도 니느웨","nah"],
+    ["(스바냐 편) 주변 나라들도 '모두 바벨론 ","zeph"],
+    ["(빌레몬서 편) '신약에서 가장 짧은 서신'","phlm"],
+    ["(빌레몬서 편) '바울은 오직 이 서신에서만","phlm"],
+    ["(산상수훈 4편) '토라 전체에서 이혼을 다","som4"],
+    ["(시편 1편 해설) '묵상하다'(하가)가 '","vc-ps1"],
+    ["(시험 편) '예수님이 광야에서 사십 일 밤","test"],
+    ["(언약 편) '구약에서 하나님이 언약을 맺으","covenant"],
+    ["(공동체 성경 읽기 편) 요시야 왕이 율법책","reading"],
+    ["(구성 패턴 편) 아브라함과 사라 이야기에서","howto-design"],
+    ["(제사장 같은 왕, 다윗 편) 다윗이 '성막","priest-david"],
+    ["(나쁜 단어 3 · 불법 편) '시편 36편","word-avon"],
+    ["(토라 1 · 창세기 1~11장 편) '창세","torah-gen1"],
+    ["(토라 3 · 출애굽기 1~18장 편) '여","torah-exo1"],
+    ["(토라 3 · 출애굽기 1~18장 편) '성","torah-exo1"] ] },
+  i: { L: 18, m: [
+    ["(처음 8편) 하나님의 형상 = ",""],
+    ["(대림절 편) '카바(기다리다)'",""],
+    ["(성탄 편) 누가가 전하는 호적 ","luke12"],
+    ["(창세기 12~50장 편) 창세기","gen2"],
+    ["(출애굽기 1~18장 편) 앞의 ","exo1"],
+    ["(출애굽기 19~40장 편) 성막","exo2"],
+    ["(레위기 편) 책 전체를 대칭 구","lev"],
+    ["(민수기 편) 모세가 반석을 두 ","num"],
+    ["(신명기 편) 십일조를 '해마다 ","deut"],
+    ["(사사기 편) 입다가 딸을 실제로","judg"],
+    ["(룻기 편) '기업 무를 자'를 ","ruth"],
+    ["(사무엘상 편) 다윗이 쫓기던 때","1sam"],
+    ["(열왕기상하 편) 엘리사가 구한 ","kings"],
+    ["(역대상하 편) '유대교 전통에서","chron"],
+    ["(에스라-느헤미야 편) 에스라의 ","ezneh"],
+    ["(에스더 편) 하나님이 한 번도 ","esth"],
+    ["(욥기 편) 1~2장의 '사탄'은","job"],
+    ["(시편 편) '다윗이 73편을 썼","psalms"],
+    ["(잠언 편) '잠언은 약속이 아니","prov"],
+    ["(전도서 편) 전도자를 솔로몬이 ","eccl"],
+    ["(아가 편) 남자 주인공을 솔로몬","song"],
+    ["(예레미야애가 편) 저자를 '익명","lam"],
+    ["(이사야 1~39장 편) 임마누엘","isa1"],
+    ["(이사야 40~66장 편) 종이 ","isa2"],
+    ["(에스겔 1~33장 편) 에스겔이","ezek1"],
+    ["(에스겔 34~48장 편) 새 성","ezek2"],
+    ["(다니엘 편) 다니엘과 세 친구를","dan"],
+    ["(호세아 편) 3장에서 호세아가 ","hos"],
+    ["(요엘 편) 요엘서가 쓰인 때를 ","joel"],
+    ["(오바댜 편) 에돔과 아담이 히브","obad"],
+    ["(요나 편) 요나서를 인물의 어리","jonah"],
+    ["(나훔 편) 나훔 1:15가 이사","nah"],
+    ["(하박국 편) 3:13의 '주의 ","hab"],
+    ["(스바냐 편) 요시야가 '교만해져","zeph"],
+    ["(스가랴 편) 둘째 환상의 뿔을 ","zech"],
+    ["(말라기 편) 3:16의 '기념책","mal"],
+    ["(구약/타나크 개요 편) 각 권이","tanakh"],
+    ["(신약 개요 편) 신약 저자가 '","nt"],
+    ["(마태복음 1~13장 편) 저자를","matt1"],
+    ["(마태복음 14~28장 편) 두 ","matt2"],
+    ["(마가복음 편) 16:8에서 끝나","mark"],
+    ["(누가복음 1~9장 편) '사도행","luke1"],
+    ["(누가복음 10~24장 편) 성전","luke2"],
+    ["(요한복음 13~21장 편) '나","john2"],
+    ["(사도행전 1~12장 편) 승천의","acts1"],
+    ["(사도행전 13~28장 편) 갇혀","acts2"],
+    ["(로마서 1~4장 편) 로마서를 ","rom1"],
+    ["(로마서 5~16장 편) 뵈뵈(1","rom2"],
+    ["(고린도전서 편) 6:15-16의","1cor"],
+    ["(고린도후서 편) 예루살렘 성도들","2cor"],
+    ["(갈라디아서 편) 갈라디아 교인 ","gal"],
+    ["(에베소서 편) 바울이 로마 감옥","eph"],
+    ["(빌립보서 편) 바울이 갇혀 있던","phil"],
+    ["(골로새서 편) 골로새 교회를 흔","col"],
+    ["(데살로니가전서 편) 4:17의 ","1thess"],
+    ["(데살로니가후서 편) 바울이 썼다","2thess"],
+    ["(디모데전서 편) 2:11-15를","1tim"],
+    ["(디모데후서 편) '바울의 마지막","2tim"],
+    ["(디도서 편) 그레데 교회가 예수","titus"],
+    ["(빌레몬서 편) 빌레몬을 '부유한","phlm"],
+    ["(히브리서 편) 6:4-6과 10","heb"],
+    ["(야고보서 편) 주의 형제 야고보","jas"],
+    ["(베드로전서 편) 3:1-7의 아","1pet"],
+    ["(베드로후서 편) 베드로가 직접 ","2pet"],
+    ["(요한1~3서 편) '대부분의 사","1john"],
+    ["(유다서 편) 6절의 천사들을 창","jude"],
+    ["(누가복음 3~9장 편) '가난한","luke39"],
+    ["(누가복음 9~19장 편) 예수님","luke919"],
+    ["(누가복음 19~23장 편) 성전","luke1923"],
+    ["(사도행전 1~7장 편) 오순절의","acts17"],
+    ["(사도행전 8~12장 편) 사울이","acts812"],
+    ["(사도행전 21~28장 편) 예루","acts2128"],
+    ["(산상수훈 1편) 산상수훈이 셋씩","som1"],
+    ["(산상수훈 4편) 예수님이 '여자","som4"],
+    ["(산상수훈 5편) 왼뺨을 돌려 대","som5"],
+    ["(산상수훈 7편) 영상의 주기도문","som7"],
+    ["(산상수훈 9편) '거룩한 것을 ","som9"],
+    ["(산상수훈 10편) '반석 위의 ","som10"],
+    ["(눈으로 보는 성경 해석 1·5편","somvc1 somvc5"],
+    ["(눈으로 보는 성경 해석 2편) ","somvc2"],
+    ["(눈으로 보는 성경 해석 3편) ","somvc3"],
+    ["(하나님의 성품 4편) 하나님의 ","char4"],
+    ["(창세기 1장 해설) 창세기 1장","vc-gen1"],
+    ["(시편 8편 · 148편 해설) ","vc-ps8 vc-ps148"],
+    ["(이사야 61장 해설) 기름부음 ","vc-isa61"],
+    ["(용 편) 창세기 1장의 큰 바다","dragon"],
+    ["(도시 편) 마지막에 새 예루살렘","city"],
+    ["(기름 부음 편) 에덴에서 사람을","anoint"],
+    ["(하나님 · 인자 편) 다니엘 7","god sonofman"],
+    ["(하나님 편) 구약의 지혜 · 영","god"],
+    ["(복과 저주 · 시험 · 인자 편","blessing test sonofman"],
+    ["(나중 된 자 편) 성경의 전쟁과","last"],
+    ["(영생 편) 죽은 뒤 '그리스도와","life"],
+    ["(시험 편) 겟세마네 기도를 '이","test"],
+    ["(생명나무 편) 에덴 동산을 성전","tree"],
+    ["(안식일 편) 일곱째 날에 '저녁","sabbath"],
+    ["(성전 편) 에덴 동산을 성전으로","temple"],
+    ["(추방 편) 아브라함 이야기가 '","exile"],
+    ["(하늘과 땅 · 제사와 속죄 편)","heaven sacrifice"],
+    ["(제사와 속죄 · 메시아 편) 이","sacrifice messiah"],
+    ["(거룩 편) 이사야 6장의 숯불을","holy"],
+    ["(나그네의 삶 편) 다니엘서를 '","exileway"],
+    ["(여호와의 날 편) 요한계시록 1","dayoflord"],
+    ["(하나님 나라의 복음 편) 십자가","gospel"],
+    ["(메시아 편) 창세기 3:15를 ","messiah"],
+    ["(율법 편) 율법과 반역이 번갈아","law"],
+    ["(성경이란 무엇인가 편) 타나크가","howto-bible"],
+    ["(고대 유대 묵상 문학 편) '여","howto-medit"],
+    ["(시의 은유 편) 에덴을 '높은 ","howto-metaphor"],
+    ["(시편 편) 시편을 바벨론 포로 ","howto-psalms"],
+    ["(선지서 편) 앞선 선지자들의 글","howto-prophets"],
+    ["(율법 편) 구약의 종 제도를 '","howto-law"],
+    ["(솔로몬의 책 편) 전도서를 솔로","howto-solomon"],
+    ["(복음서 편) 마태복음의 다섯 설","howto-gospel"],
+    ["(예수님의 비유 편) 비유로 뜻을","howto-parables"],
+    ["(신약 서신의 역사적 맥락 편) ","howto-lettershist"],
+    ["(묵시문학 편) 요한계시록을 앞날","howto-apocalyptic"],
+    ["(영적 존재들 편들) '엘로힘'을","beings-intro beings-elohim beings-council beings-angels beings-angellord beings-satan beings-newhuman"],
+    ["(천상 회의 편) 신명기 32:8","beings-council"],
+    ["(영적 존재들 소개 · 사탄과 귀","beings-intro beings-satan"],
+    ["(주님의 천사 편) 주님의 천사를","beings-angellord"],
+    ["(에덴의 왕 같은 제사장 편) 에","priest-eden"],
+    ["(모세와 아론 편) 모세가 시내산","priest-moses"],
+    ["(아브라함과 멜기세덱 편) 창세기","priest-melchi"],
+    ["(왕 같은 제사장, 예수 편) 대","priest-jesus"],
+    ["(쉐마 5 · 뜻 편) '성경에서","shema-soul"],
+    ["(쉐마 6 · 힘 편) 마가복음 ","shema-strength"],
+    ["(원어 · 복음 편) 하나님 나라","word-gospel"],
+    ["(토라 4 · 출애굽기 19~40","torah-exo2"],
+    ["(토라 5 · 레위기 편) 속죄일","torah-lev"],
+    ["(토라 7 · 신명기 편) 모세가","torah-deut"],
+    ["(지혜서 2 · 전도서 편) '헤","wis-eccl"],
+    ["(지혜서 3 · 욥기 편) 베헤못","wis-job"],
+    ["(1분 낱말 · 게헨나 편) '게","word-gehenna"],
+    ["(1분 낱말 · 의 편) 하나님의","word-righteous"],
+    ["(성경 베이직 · 예수는 누구인가","basic-jesus"] ] }
+};
+/* 같은 요청: 처음 8편과 대림절 4편은 한 줄에 여러 영상 이야기가 섞여 있어, 원래 줄의 글을 영상마다 떼어 둔 것이에요(원래 줄은 '전체 보기'에 그대로). 원래 줄을 고치면 여기도 함께 고쳐 주세요. */
+const BP_VSPLIT = {
+  "gen": {"c":["성경 본문 — 영상이 요약한 창세기 1~11장의 흐름이 본문과 맞음(성경 본문 대조)"],"i":["여러 해석 가운데 하나를 단정한 곳 — 하나님의 형상 = 왕 같은 대리자 · 창세기 3:15의 '상처 입은 승리자'. 다른 견해를 함께 소개한 곳도 있어요(하나님의 아들들)"]},
+  "joshua": {"c":["성경 본문 — 영상이 요약한 여호수아의 '진멸' 본문과 15장의 다른 서술이 본문과 맞음(성경 본문 대조)"],"i":["여러 해석 가운데 하나를 단정한 곳 — 여호수아서의 '진멸'은 분명히 과장법이고 '집단 학살'은 맞지 않는다 · 가나안에 아동 제사가 널리 퍼졌다"]},
+  "john": {"c":["성경 본문 — 영상이 요약한 요한복음의 표적과 절기가 본문과 맞음(성경 본문 대조)","배경 사실 — 가나의 물 항아리 여섯 개가 약 450리터(요 2:6의 2~3메트레테스), 수전절은 유다 마카비가 성전을 다시 봉헌한 날(마카비상 4장)"],"i":["여러 해석 가운데 하나를 단정한 곳 — 요한복음은 목격자 증언"]},
+  "rev1": {"c":["성경 본문 — 영상이 요약한 요한계시록의 짜임이 본문과 맞음(성경 본문 대조)"],"i":["여러 해석 가운데 하나를 단정한 곳 — 144,000 = 모든 민족의 큰 무리. 다른 견해를 함께 소개한 곳도 있어요(계시록의 세 가지 7 · 두 증인)"]},
+  "rev2": {"c":["성경 본문 — 영상이 요약한 요한계시록의 짜임이 본문과 맞음(성경 본문 대조)","계산 — '네로 황제'를 히브리 글자로 쓰고 글자 값을 더하면 666"],"i":["여러 해석 가운데 하나를 단정한 곳 — 백마 탄 이의 옷의 피 = 그분 자신의 피. 다른 견해를 함께 소개한 곳도 있어요(계시록의 세 가지 7 · 아마겟돈 · 천 년)"]},
+  "spirit": {"c":["성경 본문 — 영상이 요약한 성령에 관한 구약·신약 본문이 성경과 맞음(성경 본문 대조)"]},
+  "image": {"i":["여러 해석 가운데 하나를 단정한 곳 — 하나님의 형상 = 왕 같은 대리자"]},
+  "adv-hope": {"c":["소망(야할·카바·엘피스)의 낱말 풀이와 출처로 단 성경 구절이 맞음(사전 · 성경 본문)"],"i":["'카바(기다리다)'를 '카브(줄)'와 잇는 어원 풀이는 사전도 '아마'로 적는 전통 설명이에요."]},
+  "adv-peace": {"c":["평화(샬롬·에이레네)의 낱말 풀이와 출처로 단 성경 구절이 맞음(사전 · 성경 본문)"]},
+  "adv-joy": {"c":["기쁨(심하·사손·길·카라·유프로쉬네·아갈리아시스)의 낱말 풀이와 출처로 단 성경 구절이 맞음(사전 · 성경 본문)"]},
+  "adv-love": {"c":["사랑(아하바·아람어 라흐마·아가페)의 낱말 풀이와 출처로 단 성경 구절이 맞음(사전 · 성경 본문 · 아람어 번역 타르굼 옹켈로스 신 6:5)"],"i":["십자가를 주로 '원수까지 사랑하신 죽음'이라는 면에서 그려요."]}
+};
+const BP_PER = {};
+const vdFoldKey = h => /^편마다 확인한 범위/.test(h) ? "s" : /^핵심 주장/.test(h) ? "c" : /^곁가지 착오/.test(h) ? "e" : /^해석 표시/.test(h) ? "i" : "";
+const vdLabelOff = x => x.replace(/^\([^)]*(?:편|편들|해설)\)\s*/, "");
+function splitClaims(t) { /* 2026-12-15 지훈님 요청(08:33 '잘 만들긴 했어요. 그런데 각 사실확인의 내용들을 각 편에 맞게 배치할 수는 없나요? 바이블 프로젝트의 전체를 보기엔 적합하지만, 창세기의 개요를 보려는 사람들에겐 필요하지 않는 사실 주장까지 한편에 다 들어있거든요'): '… — 무엇: 주장 · 주장 · …'을 괄호 밖의 ' · '로 나눔 */
+  const d = t.indexOf(" — "), c = d < 0 ? -1 : t.indexOf(": ", d); if (c < 0) return null;
+  const list = []; let dep = 0, cur = "";
+  for (let i = c + 2; i < t.length; i++) { const ch = t[i];
+    if (ch === "(") dep++; else if (ch === ")") dep = Math.max(0, dep - 1);
+    if (!dep && t.startsWith(" · ", i)) { list.push(cur); cur = ""; i += 2; continue; }
+    cur += ch; }
+  list.push(cur); return { what: t.slice(d + 3, c), list };
+}
+function bpPer(id) { /* 2026-12-15 지훈님 요청(08:33 '잘 만들긴 했어요. 그런데 각 사실확인의 내용들을 각 편에 맞게 배치할 수는 없나요? 바이블 프로젝트의 전체를 보기엔 적합하지만, 창세기의 개요를 보려는 사람들에겐 필요하지 않는 사실 주장까지 한편에 다 들어있거든요'): 이 영상의 확인 범위 · 맞은 주장 · 곁가지 착오 · 해석 표시만 골라 모음 */
+  if (id in BP_PER) return BP_PER[id];
+  const row = ((VERDICT.bp || {}).rows || []).find(r => r[0] === "③"), sid = id.replace(/^bp-/, ""), sp = BP_VSPLIT[sid] || {};
+  if (!row || !Array.isArray(row[3])) return (BP_PER[id] = null);
+  const got = { s: [], c: [], e: [], i: [] };
+  row[3].slice(1).forEach(([h, x]) => {
+    const k = vdFoldKey(h), T0 = BP_VMAP[k]; if (!T0 || typeof x !== "string") return;
+    if (!T0.map) T0.map = new Map(T0.m.map(a => [a[0], a]));
+    x.split("\n").forEach(ln => {
+      const t = ln.replace(/^·\s*/, ""), a = T0.map.get(t.slice(0, T0.L)); if (!a || !a[1]) return;
+      const at = a[1].split(" ").indexOf(sid); if (at < 0) return;
+      if (k === "c" && a[2]) { const p = splitClaims(t);
+        if (p && p.list.length === a[2].length) { const mine = []; /* '그룹 · 종려 · 꽃(왕상 6:29)'처럼 괄호 없는 짧은 낱말은 다음 주장과 한 줄로 */
+          p.list.forEach((z, j) => { if (parseInt(a[2][j], 36) !== at) return; const L0 = mine[mine.length - 1], sh = !z.includes("(") && z.length <= 4;
+            if (L0 && L0.j === j - 1 && L0.sh) { L0.t += " · " + z; L0.j = j; L0.sh = sh; } else mine.push({ t: z, j, sh }); });
+          if (mine.length) got.c.push(`${p.what}:\n${mine.map(z => "· " + z.t).join("\n")}`); return; } }
+      got[k].push(k === "c" ? "· " + t : t);
+    });
+  });
+  (sp.c || []).forEach(z => got.c.push("· " + z)); (sp.i || []).forEach(z => got.i.push(z));
+  return (BP_PER[id] = got.s.length + got.c.length + got.e.length + got.i.length ? got : null);
+}
+function bpVd(id) { /* 2026-12-15 지훈님 요청(08:33 '잘 만들긴 했어요. 그런데 각 사실확인의 내용들을 각 편에 맞게 배치할 수는 없나요? 바이블 프로젝트의 전체를 보기엔 적합하지만, 창세기의 개요를 보려는 사람들에겐 필요하지 않는 사실 주장까지 한편에 다 들어있거든요'): 판정표 ③을 이 영상 것으로 — 211편 전체 기록은 맨 아래 '전체 보기'에 그대로 */
+  const base = VERDICT.bp, P = bpPer(id); if (!P) return base;
+  const row = base.rows.find(r => r[0] === "③"), all = row[3].slice(1).filter(z => typeof z[1] === "string").map(([h, x]) => [h, x]);
+  const n = ((((all.find(z => vdFoldKey(z[0]) === "s") || [""])[0]).match(/(\d+)편/)) || [])[1];
+  const note = [`이 영상에서 짚는 성경 본문과 사실 주장을 골라 성경과 학술 자료로 맞춰 봤어요. 영상의 핵심을 받치는 사실은 맞았어요. ${P.e.length ? `결론과 상관없는 곁가지 착오가 ${P.e.length}곳 있어요.` : "곁가지 착오는 찾지 못했어요."}${P.i.length ? " 여러 해석 가운데 하나를 단정한 곳은 '해석 표시'에 적었어요." : ""}`];
+  if (P.c.length) note.push(["이 영상에서 맞춰 본 것", P.c.join("\n"), 2]);
+  if (P.e.length) note.push([`곁가지 착오 ${P.e.length}곳 — 결론과 상관없음`, P.e.map(z => "· " + vdLabelOff(z)).join("\n"), 2]);
+  if (P.i.length) note.push(["해석 표시", P.i.map(z => "· " + vdLabelOff(z)).join("\n"), 2]);
+  if (P.s.length) note.push(["어떻게 확인했나요", P.s.map(z => "· " + z).join("\n"), P.c.length ? 1 : 2]);
+  note.push([`바이블프로젝트 영상${n ? ` ${n}편` : ""} 전체 보기`, all, 1]);
+  return Object.assign({}, base, { per: P, rows: base.rows.map(r => r[0] === "③" ? [r[0], r[1], r[2], note] : r),
+    marks: (base.marks || []).map(([k, x]) => [k, k === "해석의 합의 수준" ? (P.i.length ? "이 영상에서 여러 해석 가운데 하나를 단정한 곳은 위 ③ 칸의 '해석 표시'에 적었어요. 바이블프로젝트 영상 전체로는 다른 견해를 함께 소개한 곳도 많아요." : "이 영상에서는 해석을 단정한 곳을 따로 적지 않았어요. 바이블프로젝트 영상 전체로는 여러 해석 가운데 하나를 단정한 곳도, 다른 견해를 함께 소개한 곳도 있어요.") : x]) });
+}
+/* 2026-12-15 지훈님 요청(08:37 '뭔가.... 너무 길어요... 배치에 대해서 더 좋은 방법 없을까요? 좋은 내용이 많으니까 좋긴한데, 뭐랄까 핵심이 눈에 잘 안 들어와요' · 08:33 '잘 만들긴 했어요. 그런데 각 사실확인의 내용들을 각 편에 맞게 배치할 수는 없나요? 바이블 프로젝트의 전체를 보기엔 적합하지만, 창세기의 개요를 보려는 사람들에겐 필요하지 않는 사실 주장까지 한편에 다 들어있거든요'): '알아 둘 것' — 조심할 점과, 판정에서 찾은 이 영상의 곁가지 착오 · 해석 표시를 한 줄씩(누르면 다 보여요) */
+function knShort(t) {
+  let i = t.indexOf(" → "); if (i < 0) { const mm = /요(?=[.(]|\s|$)/.exec(t); i = mm ? mm.index + 1 : -1; }
+  let x = i > 0 ? t.slice(0, i) : t; const x2 = x.replace(/\s*\([^()]*\)$/, ""); if (x2.length >= 12) x = x2; /* 끝의 괄호 풀이는 펼쳤을 때만 */
+  if (x.length > 96) x = x.slice(0, 92).replace(/\s\S*$/, "") + "…";
+  return x.length < t.length - 4 ? x : "";
+}
+function knowHTML(id, vd) {
+  const c = M(id).c, P = vd && vd.per, li = [];
+  if (c) li.push(`<li><b>조심할 점</b>${esc(c)}</li>`);
+  const one = (tag, x) => { const t = vdLabelOff(x), k = knShort(t);
+    return `<li>${k ? `<details class="kn"><summary><b>${tag}</b><span class="kn-s">${esc(k)}</span></summary><p>${esc(t)}</p></details>` : `<b>${tag}</b>${esc(t)}`}</li>`; };
+  if (P) { P.e.forEach(x => li.push(one("곁가지 착오", x))); P.i.forEach(x => li.push(one("해석", x))); }
+  return li.length ? `<h4>알아 둘 것</h4><ul class="know">${li.join("")}</ul>` : "";
+}
+function sxRow(n, meta, body, attr) { /* 2026-12-15 지훈님 요청(08:37 '뭔가.... 너무 길어요... 배치에 대해서 더 좋은 방법 없을까요? 좋은 내용이 많으니까 좋긴한데, 뭐랄까 핵심이 눈에 잘 안 들어와요'): 한 줄짜리 접기 칸 */
+  return `<details class="sx"${attr || ""}><summary><span class="sx-n">${n}</span>${meta ? `<span class="sx-m">${meta}</span>` : ""}<span class="sx-tog" aria-hidden="true"></span></summary><div class="sx-b">${body}</div></details>`;
+}
+/* 2026-12-15 지훈님 요청(08:37 '뭔가.... 너무 길어요... 배치에 대해서 더 좋은 방법 없을까요? 좋은 내용이 많으니까 좋긴한데, 뭐랄까 핵심이 눈에 잘 안 들어와요' · 08:33 '제 의견 외에도 좋은 방안이 있다고 생각된다면 알려주세요'):
+   자료 창을 '한눈에' 칸 하나(어떤 자료 · 누구에게 · 종류 · 입장 · 언어 · 확인 · 건넬 말 · 알아 둘 것 · 단추)와, 그 밑의 앞 편 · 다음 편 단추,
+   한 줄짜리 접기 칸(시리즈 지도 · 판정표 · 자세한 정보 · 다른 자료 · 나오는 상황)으로 바꿈. 바이블프로젝트 영상의 판정표는 그 영상 것만(08:33 '잘 만들긴 했어요. 그런데 각 사실확인의 내용들을 각 편에 맞게 배치할 수는 없나요? 바이블 프로젝트의 전체를 보기엔 적합하지만, 창세기의 개요를 보려는 사람들에겐 필요하지 않는 사실 주장까지 한편에 다 들어있거든요').
+   영어판은 번역 사전이 옛 배치에 맞춰져 있어서 옛 창(openResOld)을 그대로 써요. */
 function openRes(id, fromSit) {
+  if (LB_EN) return openResOld(id, fromSit);
+  const r = RES[id]; if (!r) return; const m = M(id), g = G(id), yt = ytOf(id), v = VID[id], sits = sitsOf(id);
+  const lang = (g && g.lang) || (isEn(r) ? "영어 · 번역해서 보기" : "한국어");
+  const cost = (g && g.need) || (v ? "무료" : "");
+  const form = v ? `${r.kind} · ${lenKo(v[0])}` : ((g && g.form) || r.kind);
+  const back = fromSit && lastSit ? SITS.find(x => x.id === lastSit) : null;
+  const isBook = kindOf(r.kind) === "book";
+  const find = !r.url && isBook ? `https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=Book&SearchWord=${encodeURIComponent(r.title.replace(/\s*\(.*?\)\s*/g, " ").trim())}` : "";
+  const rc = REAL_COVER[id], vd0 = vOf(id), vd = vd0 && vd0 === VERDICT.bp && /^bp-/.test(id) ? bpVd(id) : vd0;
+  const vbtn = vd ? `<button class="btn line" type="button" data-verdict aria-controls="vdx">${vd.cls === "fail" ? "까닭 보기 · 판정표" : "믿을 만한 자료인가요?"}</button>` : "";
+  const aladin = rc ? (rc.item ? [`https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=${rc.item}`, "알라딘 책 정보 ↗"] : [`https://www.aladin.co.kr/shop/common/wseriesitem.aspx?SRID=${rc.series}`, "알라딘에서 시리즈 보기 ↗"]) : (BOOK_LINK[id] ? [BOOK_LINK[id], "알라딘 책 정보 ↗"] : null);
+  const btns = vd && vd.cls === "fail" ? (vbtn ? `<div class="sh-btns">${vbtn}</div>` : "") : HOT[id] ? `<div class="sh-btns"><a class="btn" href="tel:${HOT[id][0]}">${HOT[id][0]} 전화 걸기</a>${r.url ? `<a class="btn line" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">안내 페이지 ↗</a>` : ""}${vbtn}</div>`
+    : r.url ? `<div class="sh-btns"><a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${kindOf(r.kind) === "video" && !yt ? (chanOf(id) ? "유튜브 채널 열기 ↗" : "유튜브에서 찾아보기 ↗") : "자료 열기 ↗"}</a>${vbtn}</div>`
+    : aladin ? `<div class="sh-btns"><a class="btn" href="${esc(aladin[0])}" target="_blank" rel="noopener noreferrer">${aladin[1]}</a>${vbtn}</div>`
+    : find ? `<div class="sh-btns"><a class="btn" href="${esc(find)}" target="_blank" rel="noopener noreferrer">알라딘에서 찾아보기 ↗</a>${vbtn}</div>` : vbtn ? `<div class="sh-btns">${vbtn}</div>` : "";
+  const sp = serParts(id);
+  const fam = (() => { const f = familyOf(id); if (!f) return ""; const bp = f.name === "바이블프로젝트", nv = f.ids.filter(ytOf).length;
+    const others = f.ids.filter(o => o !== id && !(bp && ytOf(o)));
+    const go = bp ? `<button class="golink" type="button" data-go="video" data-gocat="${seriesOf(id) ? catOf(seriesOf(id)) : ""}">바이블프로젝트 영상 ${nv}편, 시리즈로 보기 →</button>` : "";
+    return others.length || go ? sxRow(esc(f.label), [others.length ? `자료 ${others.length}개` : "", bp ? `영상 ${nv}편은 영상관에서 시리즈로` : ""].filter(Boolean).join(" · "), `${others.length ? `<div class="rows">${others.map(row).join("")}</div>` : ""}${go}`) : ""; })();
+  const more = [g && g.steps ? `<div class="shs"><h4>처음 쓰는 법</h4><ol>${g.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>` : "",
+    g && g.tricky ? `<div class="shs"><h4>헷갈리기 쉬운 점</h4><ul>${g.tricky.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "",
+    g && g.picks ? `<div class="shs"><h4>사실을 확인한 대표 강의</h4><ul>${g.picks.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)} ↗</a></li>`).join("")}</ul></div>` : ""].filter(Boolean);
+  const moreN = [g && g.steps ? "처음 쓰는 법" : "", g && g.tricky ? "헷갈리기 쉬운 점" : "", g && g.picks ? "대표 강의" : ""].filter(Boolean).join(" · ");
+  const vMeta = vd ? `${esc(vd.std)} · ${esc(vd.state)}${vd.per ? (vd.per.e.length ? ` · 이 영상의 곁가지 착오 ${vd.per.e.length}곳` : " · 이 영상의 곁가지 착오 없음") : ""}` : "";
+  openSheet("자료 자세히", `${back ? `<button class="back" type="button" data-sit="${back.id}">← ${esc(back.name)}</button>` : ""}
+    <p class="kick">${NO(id)} · ${esc(r.kind)}</p><p class="rq">${esc(Q(id))}</p><h3 id="shT">${esc(r.title)}</h3><p class="who">${esc(r.by)}</p>
+    ${vd && vd.cls === "fail" ? `<div class="failbar" role="note"><p>${esc(vd.bar || "")}</p></div>` : ""}
+    ${rc ? `<figure class="rcover"><img src="${rc.src}" alt="${esc(rc.alt || `『${r.title}』 표지`)}" width="400" height="${rc.h || 592}" loading="lazy" decoding="async"><figcaption>${rc.note ? `${esc(rc.note)}<br>` : ""}${creditOf(id)}</figcaption></figure>` : ""}
+    ${yt ? `<div class="dplayer"><button class="facade" type="button" data-dplay="${id}" aria-label="${esc(r.title)} 재생">${thumbImg(id)}<span class="play">${PLAY}</span></button></div>` : ""}
+    ${yt ? `<p class="wline" id="wline" data-id="${id}">${wline(id)}</p>` : ""}
+    ${CH_HEAD[id] ? chHead(id) : ""}
+    <section class="core" aria-label="한눈에">
+      <p class="core-h">한눈에</p>
+      <p class="core-t">${esc(T(id))}</p>
+      <dl class="core-k">
+        <div><dt>누구에게</dt><dd>${esc(m.f || "-")}</dd></div>
+        <div><dt>종류</dt><dd>${esc(form)}</dd></div>
+        ${m.v ? `<div class="w"><dt>입장</dt><dd>${esc(m.v)}</dd></div>` : ""}
+        <div><dt>${cost ? "언어 · 비용" : "언어"}</dt><dd>${esc([lang, cost].filter(Boolean).join(" · "))}</dd></div>
+        <div><dt>확인</dt><dd>${FLAG(1, id)}<span class="sub">${vd ? `${esc(vd.std)} · ${esc(vd.state)}` : "내용 검토(2단계)는 아직 준비 중이에요."}</span></dd></div>
+      </dl>
+      ${g && g.say ? `<h4>건넬 때 이렇게 말해 보세요</h4><p class="say">“${esc(g.say)}”</p>` : ""}
+      ${knowHTML(id, vd)}
+      ${btns}
+    </section>
+    ${sp ? `<div class="core-nav">${sp.nav}</div>` : ""}
+    ${VO_ON ? voicesHTML(id) : "" /* 2026-12-15 지훈님 요청(00:21 · 00:36): 생각이 갈리는 대목(시험판)은 접지 않고 그대로 */}
+    <div class="sx-list">
+      ${sp ? sxRow("시리즈 지도", sp.head, sp.body) : ""}
+      ${vd ? sxRow(vd.cls === "fail" ? "까닭 보기 · 판정표" : "믿을 만한 자료인가요? · 판정표", vMeta, verdictHTML(vd, 1), ' id="vdx"') : ""}
+      ${more.length ? sxRow("자세한 정보", moreN, more.join("")) : ""}
+      ${fam}
+      ${sits.length ? sxRow("이 자료가 나오는 상황", `${sits.length}가지`, `<div class="chips">${sits.map(x => `<button type="button" data-sit="${x.id}">${esc(x.name)}</button>`).join("")}</div>`) : ""}
+    </div>`);
+}
+function openResOld(id, fromSit) { /* 2026-12-15: 옛 자료 창 — 영어판에서만 씀(위 openRes 참고) */
   const r = RES[id]; if (!r) return; const m = M(id), g = G(id), yt = ytOf(id), v = VID[id], sits = sitsOf(id);
   const lang = (g && g.lang) || (isEn(r) ? "영어 · 번역해서 보기" : "한국어");
   const cost = (g && g.need) || (v ? "무료" : "");
@@ -3971,14 +4400,14 @@ $("sheet").addEventListener("click", e => { const b = e.target.closest("[data-vo
 /* 누르기. 내 컴퓨터에서 파일로 열면 유튜브가 안에서 재생되지 않아서, 그때만 유튜브를 새 창으로 엽니다 */
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-play],[data-dplay],[data-sit],[data-res],[data-go],[data-verdict]"); if (!t) return;
-  if (t.hasAttribute("data-verdict")) { const p = $("vd"); if (!p) return; const show = p.hidden; p.hidden = !show; t.setAttribute("aria-expanded", String(show)); if (show) p.scrollIntoView({ block: "nearest" }); return; }
+  if (t.hasAttribute("data-verdict")) { const vx = $("vdx"); if (vx) { vx.open = true; vx.scrollIntoView({ block: "start" }); return; } /* 2026-12-15 지훈님 요청(08:37 '뭔가.... 너무 길어요... 배치에 대해서 더 좋은 방법 없을까요? 좋은 내용이 많으니까 좋긴한데, 뭐랄까 핵심이 눈에 잘 안 들어와요'): 판정표는 접기 칸 안에 — 단추는 그 칸을 열고 그리로 */ const p = $("vd"); if (!p) return; const show = p.hidden; p.hidden = !show; t.setAttribute("aria-expanded", String(show)); if (show) p.scrollIntoView({ block: "nearest" }); return; }
   if (t.dataset.go) { if (t.dataset.gocat && !LB_EN) { BP_OPEN = true; BP_CAT = t.dataset.gocat; } /* 2026-12-15 지훈님 요청(06:23 '바이블 프로젝트의 영상창이 너무 많아서 다른 채널들이 묻히는 감이 있어요. 바이블 프로젝트라는 한 범주안에 한번 더 묶는 게 어떨까 싶어요' → 고른 답 '채널 카드 한 줄' · 06:27 '직관적으로 딱 눈에 들어오게 배치를 업데이트 해주세요. 큰 그림이 한눈에 들어오고, 그 다음 곁가지까지 들어가야 해요'): 바이블프로젝트 영상에서 왔으면 그 갈래를 펼쳐 둬요 */ $("sheet").close(); setKind(t.dataset.go); $("all").scrollIntoView(); return; }
   const pv = t.dataset.play || t.dataset.dplay;
   if (pv && LOCAL) { window.open(`https://www.youtube.com/watch?v=${ytOf(pv)}`, "_blank", "noopener"); return; }
   if (t.dataset.play) { showPick(true); $("pmedia").scrollIntoView({ block: "center" }); }
   else if (t.dataset.dplay) { const bx = t.parentElement, id = t.dataset.dplay; bx.innerHTML = embed(ytOf(id)); trackPlayer(bx, id); } /* 2026-12-15 지훈님 요청(06:31 '이 서비스를 많이 쓰면 쓸수록 그 상황에 어느정도 맞춰들어가는 서비스도 있으면 좋겠어요. 예를들어, 지난주와 같은 영상을 이번주나 다음주에도 추천하면 곤란하잖아요. 개인 브라우저나 따로 그 안에서 저장하게 하면 되겠죠 … 맞춤 설정으로 하게되면 알고리즘을 정교화하지 않는다면 오히려 답변품질이 더 떨어질 것 같긴 한데' · 06:38 '재생만 몇번 눌러보고 안봤다가 다시 진지하게 보려는 경우도 있을텐데요'): 재생 위치를 지켜봐요 */
   else if (t.dataset.sit) openSit(t.dataset.sit);
-  else if (t.dataset.res) { openRes(t.dataset.res, !!t.closest("dialog")); if (t.hasAttribute("data-why")) { const p = $("vd"), b = $("sheet").querySelector("[data-verdict]"); if (p) { p.hidden = false; if (b) b.setAttribute("aria-expanded", "true"); } }
+  else if (t.dataset.res) { openRes(t.dataset.res, !!t.closest("dialog")); if (t.hasAttribute("data-why")) { const vx = $("vdx"); if (vx) { vx.open = true; requestAnimationFrame(() => vx.scrollIntoView({ block: "start" })); } /* 2026-12-15 같은 요청: 까닭 보기는 판정표 칸을 열어서 */ const p = $("vd"), b = $("sheet").querySelector("[data-verdict]"); if (p) { p.hidden = false; if (b) b.setAttribute("aria-expanded", "true"); } }
     if (t.hasAttribute("data-vo")) { const v = $("shBody").querySelector(".vo"); if (v) v.scrollIntoView({ block: "start" }); }
     if (t.hasAttribute("data-rs") && !LOCAL) { const dp = $("shBody").querySelector(".dplayer"), id = t.dataset.res; if (dp) { dp.innerHTML = embed(ytOf(id), posOf(id)); trackPlayer(dp, id); } } /* 2026-12-15 지훈님 요청(06:31 '이 서비스를 많이 쓰면 쓸수록 그 상황에 어느정도 맞춰들어가는 서비스도 있으면 좋겠어요. 예를들어, 지난주와 같은 영상을 이번주나 다음주에도 추천하면 곤란하잖아요. 개인 브라우저나 따로 그 안에서 저장하게 하면 되겠죠 … 맞춤 설정으로 하게되면 알고리즘을 정교화하지 않는다면 오히려 답변품질이 더 떨어질 것 같긴 한데' · 06:38 '재생만 몇번 눌러보고 안봤다가 다시 진지하게 보려는 경우도 있을텐데요'): '보다 만 영상' — 본 곳부터 바로 이어 재생 */ /* 2026-12-15 지훈님 요청(05:28 '일단 올리고 나서 기억해두도록 하죠. 빈칸으로 놓아도 되니까 … 눈에 띄어야 나중에 또 생각나서 만들죠' · '새 자료들도 추가하죠' · '네 시험판 괜찮네요. 카톡창 기능도 추가해주시고요'): 카톡창의 '생각이 갈리는 대목' 단추 */ }
 });
