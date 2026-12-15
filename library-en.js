@@ -4336,6 +4336,45 @@
   /* 영상별 판정표 · 시리즈 지도의 줄머리 '· ' — 사전에 줄머리 없이 있는 글도 옮겨요(맨 뒤에 두어 다른 규칙이 먼저) */
   RE.push([/^([^·]+?) (\d+)번째$/, function (m, a, n) { return T(a) + ", no. " + n; }]);
   RE.push([/^· ([\s\S]+)$/, function (m, a) { var t = T(a); return ok(t) ? "· " + t : m; }]);
+  /* 2026-12-15 지훈님 요청(12:42 '자료 도우미 디자인은 좀 어떤가요? … 채팅 무제한 복붙같은 트롤링도 막아야 할 것 같은데'): 도우미 창 2판과 도배 막기의 새 글 */
+  Object.assign(UI, {
+    "시험판 · 엄선한 자료 안에서만": "Trial · vetted picks only",
+    "지금 묻는 사람이 많아요.": "A lot of people are asking right now.",
+    "어떤 고민이 있으세요? 적어 주시면 판정을 거친 이 길잡이 자료 안에서만 골라 드려요.": "What's on your mind? Tell us, and we'll choose only from this guide's evaluated resources.",
+    "이렇게 물어보셔도 돼요": "You could ask, for example",
+    "'하나님은 왜 전쟁을 하라고 하셨어요?'": "'Why did God tell them to go to war?'",
+    "초등부와 볼 1분 영상이 있나요?": "A 1-minute video for elementary kids?",
+    "초등부 아이들한테 1분 정도로 짧게 보여 줄 영상 있나요?": "Is there a short video, about 1 minute, that I can show to elementary kids?",
+    "바이블프로젝트, 믿을 만한가요?": "Can I trust BibleProject?",
+    "멈추기": "Stop",
+    "멈췄어요.": "Stopped.",
+    "답이 너무 늦어져서 멈췄어요.": "It was taking too long, so we stopped.",
+    "인터넷이 끊겨 있어요.": "You're offline.",
+    "다시 물어보기": "Ask again",
+    "잠깐 쉬어 가요": "Let's take a short break.",
+    "물음이 빠르게 이어졌어요.": "Questions came in very quickly.",
+    "같은 글이 여러 번 왔어요.": "The same text came in several times.",
+    "시간이 되면 다시 물어보실 수 있어요.": "You can ask again when the timer ends.",
+    "같은 글이 여러 번 와서 잠깐 쉬어요.": "The same text came in several times, so we're taking a short break.",
+    "오늘 이 사이트의 AI가 답할 수 있는 횟수를 다 썼어요.": "This site's AI has used up all its answers for today.",
+    "내일 다시 물어봐 주세요.": "Please ask again tomorrow.",
+    "오늘은 AI가 답할 수 있는 만큼 다 답해 드렸어요.": "The AI has given you all the answers it can for today.",
+    "오늘은 AI가 답할 수 있는 만큼 다 답해 드렸어요. 내일 다시 물어봐 주세요. '상황별로 보기' · '갈래별로 보기'는 그대로 쓸 수 있어요.": "The AI has given you all the answers it can for today. Please ask again tomorrow. 'By situation' and 'By category' still work.",
+    "어떤 고민인지 한 문장만 적어 주시면 골라 드릴게요.": "Tell us your concern in one sentence, and we'll choose for you.",
+    "조금 전에 답해 드린 물음이에요. 그 답을 다시 보여 드려요.": "We just answered that one. Here is the answer again.",
+    "같은 말이 되풀이돼서 한 번만 보냈어요.": "The same words were repeated, so we sent them just once.",
+    "300자까지만 담겼어요. 핵심만 남겨 주셔도 충분해요.": "Only the first 300 characters fit. Just the main point is enough.",
+    "이 기기에서는 AI를 꺼 두셨어요. 적으신 글은 어디로도 보내지 않아요.": "AI is turned off on this device. What you write isn't sent anywhere.",
+    "AI 다시 켜기": "Turn AI back on",
+    "단톡방에 보낼 글로 복사": "Copy to share in a group chat",
+    "복사했어요. 단톡방에 붙여 넣어 보내 주세요.": "Copied. Paste it into your group chat.",
+    "자동 복사가 안 됐어요. 잠깐 뒤에 다시 눌러 주세요.": "Copying didn't work. Please try again in a moment.",
+    "이 브라우저에서는 자동 복사가 안 돼요.": "This browser doesn't support automatic copying.",
+    "함께 볼 자료예요": "Resources to look at together",
+    "그림과 질문 노트 '자료 길잡이'의 AI 도우미가 골랐어요. 건네기 전에 한 번 열어 봐 주세요.": "Chosen by the AI helper of the Resource Guide at Art & Question Notes. Please open them once yourself before passing them on."
+  });
+  RE.unshift([/^(\d{1,2})월 (\d{1,2})일은 대림절 (첫째|둘째|셋째|넷째) 주일이에요\.$/, function (m, mo, d, n) { return MON[+mo] + " " + (+d) + " is the " + NTH[n] + " Sunday of Advent."; }]);
+  RE.unshift([/^오늘은 AI에게 (\d+)번 더 물어보실 수 있어요\.$/, function (m, n) { return "You can ask the AI " + n + (n === "1" ? " more time" : " more times") + " today."; }]);
   /* 도우미 예시 단추(data-ask)는 누르면 그 글을 물음으로 보내요 — 영어판에서는 영어 글을 보내게 바꿔요 */
   function fixAsk(root) {
     if (!root || root.nodeType !== 1) return;
@@ -4482,8 +4521,8 @@
     "자료 도우미": "Resource helper",
     "고민을 적으면 맞는 자료를 골라 드려요": "Describe your concern and we'll pick fitting resources",
     "시험판 · 엄선한 자료 안에서만 골라요": "Trial version · picks only from our carefully selected resources",
-    "자료 길잡이 도우미": "Resource Guide helper",
-    "새 대화": "New conversation",
+    "자료 길잡이 도우미": "Resource helper", /* 2026-12-15: 좁은 머리줄에서 이름이 잘려서 짧게 — 여는 단추(Resource helper)와 같은 이름 */
+    "새 대화": "New chat", /* 2026-12-15: 위와 같은 까닭(전에는 New conversation) */
     "고민이나 상황을 적기": "Describe your concern or situation",
     "AI가 고른 자료예요. 아이에게 건네기 전에 한 번 열어 봐 주세요.": "These were chosen by AI. Please open them once yourself before passing them on to a child.",
     "다른 고민이 있으세요? 상황을 적어 주시면, 판정을 거친 이 길잡이 자료 안에서만 골라 드려요.": "Have another concern? Describe your situation, and we'll choose only from this guide's evaluated resources.",
