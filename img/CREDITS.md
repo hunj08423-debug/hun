@@ -546,3 +546,27 @@ IVP(한국기독학생회출판부) 정모세 대표가 2026년 12월 10일 메�
 - library/book-woo.jpg — 『무신론 기자, 크리스천 과학자에게 따지다』(확대 개정판, 우종학, IVP 2014) 표지 — https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=48806011
 - library/book-yancey.jpg — 『아, 내안에 하나님이 없다』(필립 얀시, 차성구 옮김, IVP 2011) 표지 — https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=12795463
 - library/book-gaanan.jpg — 『교회 안 나가는 그리스도인』(정재영, IVP 2015) 표지 — https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=68416796
+
+## 가 볼 곳 지도 사진 (feel-places.js, 2026년 12월 15일 더함)
+카드 사이트(christculture.net)에서 출처와 이용 조건을 확인해 쓰고 있는 사진을, 크기를 줄여 다시 실음. `go-이름.jpg`는 준비 노트용, `go-이름-s.jpg`는 목록과 카드용 작은 것(출처는 같음). 페이지의 사진 출처 줄에도 밝힘.
+- go-bethel.jpg — 정동제일교회 벧엘예배당 — Black207, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:정동교회_정문방향_사진.jpg
+- go-myeongdong.jpg — 명동대성당 — Asacyan, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Myeongdong_Cathedral_01_(cropped).jpg
+- go-history.jpg — 언더우드 타자기 — Ivan2010, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Typewriter_Underwood_1945.jpg
+- go-anglican.jpg — 대한성공회 서울주교좌성당 — Yoshi Canopus, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Seoul_Anglican_Cathedral-1.jpg
+- go-seosomun.jpg — 서소문역사공원 추모비 — 디와이, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:서소문역사공원.jpg
+- go-jeoldusan.jpg — 절두산 순교성지 — 골뱅이, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Jeoldusan_Martyrs'_Shrine_(절두산_순교성지)_-_panoramio.jpg
+- go-soongsil.jpg — 숭실대학교 정문 — hyolee2, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Soongsil_University_2.JPG
+- go-bskorea.jpg — 『신약젼셔』(1904) 첫 쪽 — 성경번역자회, 퍼블릭 도메인 — https://commons.wikimedia.org/wiki/File:%EC%8B%A0%EC%95%BD%EC%A0%BC%EC%85%94_(1904%EB%85%84).pdf
+- go-gongseri.jpg — 공세리성당 — Mingooo, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:공세리성당_전경.jpg
+- go-solmoe.jpg — 솔뫼성지 생가(일부) — Korea.net, CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Korea_Pope_Francis_Solmoe_Shrine_12_(14902298726).jpg
+- go-haemi.jpg — 해미국제성지 — 전한(코리아넷), CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Korea_Haemi_Martyrdom_Holy_Ground_16_(14031341538).jpg
+- go-jeondong.jpg — 전동성당 — Mobius6, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Jeondong_Catholic_Cathedral_20230408_005.jpg
+- go-chimyeong.jpg — 치명자산 성지 — 한국관광공사, 공공누리 제1유형 — https://tong.visitkorea.or.kr/cms/resource/05/3529505_image2_1.jpg
+- go-dudong.jpg — 두동교회 옛 예배당 — Korea.net, CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Iksan_City_21_(16610664033).jpg
+- go-sorokdo.jpg — 소록도 바닷가 — Garam, 저작자 표시 — https://commons.wikimedia.org/wiki/File:Sorokdo_haebyeon_in_2018.jpg
+- go-aeyang.jpg — 여수 애양원 — 한국관광공사, 공공누리 제1유형 — https://tong.visitkorea.or.kr/cms/resource/79/3580979_image2_1.jpg
+- go-gongsaeng.jpg — 목포 유달산 — 한국관광공사 정지훈, 공공누리 제1유형 — https://tong.visitkorea.or.kr/cms/resource_photo/93/4129893_image2_1.jpg
+- go-gyesan.jpg — 계산성당 — 기여자, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:계산성당.jpg
+- go-isidore.jpg — 맥그린치 신부의 무덤 — Seefooddiet, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Grave_of_Patrick_James_McGlinchey.jpg
+- 준비 노트의 '먼저 만나 볼 카드'에서 위에 없는 작은 그림은 파일로 옮기지 않고 카드 사이트(`christculture.net/img/c/`)의 것을 그대로 보여 줌. 출처는 각 카드에 있음
+- 연세대 언더우드가 기념관 사진은 연세대학교 기록관이 카드 사이트에서만 쓰도록 허락한 것이라, 이 사이트에는 싣지 않음(그림 자리에 무늬만 나옴)

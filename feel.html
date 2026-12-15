@@ -481,18 +481,6 @@ body[data-view="events"] #page > .stage, body[data-view="events"] #page > .sec:n
   /* 계획표는 넓은 화면에서 '한 해 교회 행사' 페이지 오른쪽에 따라 내려와요 (첫 화면의 취향 고르기·목록은 휴대폰에서만 보여요) */
   #page #planBox { padding: 22px 26px !important; }
 
-  /* 함께 가 볼 곳 */
-  #page #goCards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 30px; }
-  #page #goCards .post { background: none; border: 0; border-radius: 0 !important; overflow: visible; }
-  #page #goCards .post img, #page #goCards .post .lb { aspect-ratio: 4 / 3; border-radius: 14px; transition: transform .35s ease; }
-  #page #goCards .post:hover img { transform: translateY(-3px); }
-  #page #goCards .post .bd { padding: 12px 2px 0; gap: 3px; }
-  #page #goCards .post b { font-size: 16px; }
-  #page #goCards .post span { font-size: 13px; }
-  #page > #go > details.fold { margin-top: 22px; }
-  #page #goMore { display: block; columns: 2; column-gap: 36px; }
-  #page #goMore > .row { break-inside: avoid; }
-
   /* 우리 반 순례 수첩 */
   #page > #book { padding-top: 0; }
   #page .book { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: 1fr auto auto auto 1fr; column-gap: 48px; row-gap: 14px; align-items: start; padding: 36px 40px !important; }
@@ -586,41 +574,110 @@ body[data-view="events"] #page > .stage, body[data-view="events"] #page > .sec:n
   #page #events #planBox:has(.plist) > .plist { order: 2; }
   #page #events #planBox:has(.plist) > p { order: 3; }
 }
-/* 함께 가 볼 곳의 '더 많은 곳': 넓은 화면에서는 이번 달 교회 행사처럼 큰 카드 둘(국내·해외) + 나머지 칩.
-   휴대폰과 좁은 화면에서는 숨기고, 예전 접기 목록을 그대로 둬요. */
-#page #goFeat { display: none !important; }
-@media (min-width: 1100px) {
-  #page #go > details.fold { display: none !important; }
-  #page #goFeat { display: block !important; margin-top: 52px; padding-top: 40px; border-top: 1px solid var(--line); }
-  #page #goFeat .gf-hd h3 { margin: 0; font-family: var(--serif); font-size: clamp(24px, 1.7vw, 28px); line-height: 1.35; color: var(--ink); }
-  #page #goFeat .gf-hd p.small { max-width: 44em; margin-top: 8px; font-size: 15px; line-height: 1.75; color: var(--muted); }
-  #page #goFeat .mo-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 26px; }
-  #page #goFeat .mo-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: var(--surface); border-radius: 22px;
-    box-shadow: 0 26px 60px -42px rgba(20,16,10,.5), 0 1px 3px rgba(20,16,10,.06); }
-  #page #goFeat .mo-cpic { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 0; overflow: hidden; background: var(--deep); cursor: pointer; }
-  #page #goFeat .mo-cpic img, #page #goFeat .mo-cpic .lb { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-  #page #goFeat .mo-cpic:hover img { transform: scale(1.03); }
-  #page #goFeat .mo-ctx { display: flex; flex: 1; flex-direction: column; gap: 7px; padding: 22px 26px; }
-  #page #goFeat .mo-meta { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
-  #page #goFeat .mo-title { margin: 2px 0 0; font-family: var(--serif); font-size: clamp(22px, 1.6vw, 26px); line-height: 1.35; color: var(--ink); }
-  #page #goFeat .mo-title button { min-height: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-  #page #goFeat .mo-sub { margin: 0; font-family: var(--serif); font-size: 15.5px; line-height: 1.5; color: color-mix(in srgb, var(--accent) 55%, var(--muted)); }
-  #page #goFeat .mo-desc { margin: 4px 0 0; font-size: 14.5px; line-height: 1.8; color: var(--ink2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  #page #goFeat .mo-act { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 14px; }
-  #page #goFeat .mo-go { min-height: 40px; padding: 0; border: 0; background: none; color: var(--accent); font-size: 13px; font-weight: 700; cursor: pointer; }
-  #page #goFeat .mo-title button:hover, #page #goFeat .mo-go:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
-  #page #goFeat .own-badge { position: absolute; top: 10px; left: 10px; z-index: 2; padding: 3px 9px; border-radius: 999px; background: rgba(251,246,236,.92); color: #1C1A17; font-size: 11px; font-weight: 700; pointer-events: none; }
-  #page #goFeat .mo-more { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 22px; }
-  #page #goFeat .mo-more + .mo-more { margin-top: 12px; }
-  #page #goFeat .mo-more-h { min-width: 7.5em; margin-right: 4px; font-size: 14px; font-weight: 700; color: var(--ink2); }
-  #page #goFeat .mo-chip { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 18px 6px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; transition: border-color .2s ease; }
-  #page #goFeat .mo-chip:hover { border-color: var(--accent); }
-  #page #goFeat .mo-chip img, #page #goFeat .mo-chip-mark, #page #goFeat .mo-chip .lb { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
-  #page #goFeat .mo-chip-mark { display: grid; place-items: center; background: var(--soft); color: var(--accent); }
-  #page #goFeat .mo-chip-tx { display: flex; flex-direction: column; line-height: 1.35; }
-  #page #goFeat .mo-chip-tx b { font-size: 14px; }
-  #page #goFeat .mo-chip-tx span { font-size: 12px; color: var(--muted); }
+/* ---------- 함께 가 볼 곳: 지도 · 하루 길 ----------
+   2026-12-15 지훈님 요청(14:32 · 15:06). 시안에서 고른 모양 그대로, 색은 그 절기의 색(--accent)을 따라가요.
+   휴대폰은 지도 아래에 목록, 넓은 화면(1100px부터)은 왼쪽 지도 · 오른쪽 목록이에요. */
+.gm{--gm-none:color-mix(in srgb,var(--ink) 10%,var(--bg));--gm-has:color-mix(in srgb,var(--accent) 27%,var(--bg));display:flex;flex-direction:column;gap:14px}
+.gm-body{display:flex;flex-direction:column;gap:18px}
+.gm-map{position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:455/508;container-type:inline-size}
+@container (max-width:335px){.gm-pin{min-width:40px;height:40px;padding:0 3px}.gm-pin b{font-size:14.5px}.gm-pin span{font-size:12px}.gm-name{font-size:12px}}
+.gm-map svg{position:absolute;inset:0;width:100%;height:100%}
+.gm-map path[data-go-land]{fill:var(--gm-none);stroke:var(--bg);stroke-width:1.6;stroke-linejoin:round;transition:fill .2s ease}
+.gm-map path.has{fill:var(--gm-has);cursor:pointer}
+.gm-map path.on{fill:var(--accent)}
+.gm-isle{fill:var(--gm-has)}.gm-dash{fill:none;stroke:var(--faint);stroke-width:1.2;stroke-dasharray:3 4;opacity:.7}
+.gm-name{position:absolute;transform:translate(-50%,-50%);font-size:13px;line-height:1.2;color:var(--muted);white-space:nowrap;pointer-events:none}
+.gm-pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 5px;border:2px solid var(--accent);border-radius:999px;background:var(--surface);color:var(--ink);line-height:1.1;cursor:pointer;z-index:1}
+.gm-pin b{font-size:16px;line-height:1.05}.gm-pin span{font-size:13px}
+.gm-pin:hover{border-color:var(--ink)}
+.gm-pin[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--surface);box-shadow:0 0 0 2px var(--accent);z-index:2}
+.gm-pin.zero{border-color:var(--faint);background:var(--bg);color:var(--muted)}
+.gm-pin.zero[aria-pressed="true"]{border-color:var(--surface);background:var(--surface);color:var(--ink)}
+.gm-pin:focus-visible{border-radius:999px}
+html[lang="en"] .gm-pin span{font-size:11px}html[lang="en"] .gm-name{font-size:12px}
+.gm-note{font-size:13px;line-height:1.6;color:var(--muted)}.gm-map + .gm-note{margin-top:8px}
+#page > #go{scroll-margin-top:88px}
+.gm-list{display:flex;flex-direction:column;min-width:0}
+.gm-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:12px;scroll-margin-top:72px}
+.gm-hd h3{margin:0;font-size:23px;line-height:1.35}.gm-hd span{font-size:14.5px;color:var(--muted)}
+.gm-walk{position:relative;display:block;width:100%;height:180px;margin-bottom:8px;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--deep);color:#FBF6EC;text-align:left;cursor:pointer}
+.gm-walk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease}.gm-walk:hover img{transform:scale(1.025)}
+.gm-walk::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(16,12,8,.86),rgba(16,12,8,.08) 72%)}
+.gm-walk .k{position:absolute;z-index:1;top:12px;left:14px;padding:4px 11px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:700}
+.gm-walk .tx{position:absolute;z-index:1;left:16px;right:16px;bottom:13px;display:flex;flex-direction:column;gap:2px}
+.gm-walk b{font-family:var(--serif);font-size:22px;line-height:1.35}.gm-walk .tx span{font-size:14.5px}
+.gm-rows{display:grid;grid-template-columns:minmax(0,1fr)}
+.gm-row{display:flex;align-items:center;gap:13px;width:100%;min-height:86px;padding:9px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer}
+.gm-row img,.gm-row .lb{flex:none;width:68px;height:68px;border-radius:11px;object-fit:cover;background:var(--chip)}.gm-row .lb-mark{font-size:18px}
+.gm-row .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.gm-row b{font-size:16px;line-height:1.4}.gm-row .tx span{font-size:14.5px;line-height:1.5;color:var(--muted)}
+.gm-row:hover b{color:var(--accent)}
+.gm-rows.cut .gm-row:nth-child(n+5){display:none}.gm-walk + .gm-rows.cut .gm-row:nth-child(n+4){display:none}
+.gm-more{align-self:stretch;margin-top:12px}
+.gm-list .gm-note{margin-top:14px}
+.gm-none{padding:18px 0;font-size:15px;color:var(--muted)}
+/* 하루 길 창 · 곳마다 여는 준비 노트에 더한 것 */
+.tel{color:inherit;white-space:nowrap;text-underline-offset:3px}
+.sh-body img.go-one{max-height:min(420px,40dvh)}
+.gm-visit{margin-top:6px;font-size:15.5px;font-weight:700;color:var(--accent)}
+.wk-pic{display:block;aspect-ratio:2/1;object-fit:cover!important;max-height:none!important}
+.wk-meta{font-size:15px;color:var(--muted)}.wk-best{margin-top:4px;font-size:16px;line-height:1.6}.wk-best b{font-size:18px}
+.wk-map{position:relative;aspect-ratio:358/256;border-radius:14px;overflow:hidden;background:var(--chip)}
+.wk-map svg{position:absolute;inset:0;width:100%;height:100%}
+.wk-park{fill:color-mix(in srgb,#5C7A4E 30%,var(--chip))}.wk-road{fill:none;stroke:var(--surface)}.wk-line{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-dasharray:2 6;stroke-linecap:round}
+.wk-lab{position:absolute;transform:translate(-50%,-50%);font-size:13px;line-height:1.2;color:var(--muted);white-space:nowrap}
+.wk-stop{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;min-height:44px;padding:0;border:0;background:none;cursor:pointer}
+.wk-stop span{display:flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1.5px solid var(--faint);border-radius:999px;background:var(--surface);color:var(--ink);font-size:14px;line-height:1;white-space:nowrap}
+.wk-stop.c span{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
+.wk-stop[aria-pressed="true"]{z-index:2}.wk-stop[aria-pressed="true"] span{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
+.wk-now{display:flex;align-items:center;gap:13px;min-height:94px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.wk-now img{flex:none;width:68px;height:68px;border-radius:11px;object-fit:cover}
+.wk-now .tx{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:14.5px;line-height:1.55;color:var(--ink2)}.wk-now b{font-size:16px;color:var(--ink)}
+.wk-now .lnk{align-self:flex-start;min-height:32px;padding:0;border:0;background:none;color:var(--accent);font-size:14px;font-weight:700;cursor:pointer}
+.wk-tabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--chip)}
+.wk-tabs button{flex:1;min-height:46px;padding:0 6px;border:0;border-radius:9px;background:transparent;color:var(--ink2);font-size:15px;font-weight:500;cursor:pointer}
+.wk-tabs button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:700;box-shadow:0 1px 4px rgba(20,16,10,.12)}
+.wk-pane{min-height:132px;margin-top:-6px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.wk-pane h4{margin:0 0 6px;font-family:var(--serif);font-size:18px;line-height:1.45}.wk-pane p,.wk-pane li{font-size:15.5px;line-height:1.75}.wk-pane ol{margin:0;padding-left:22px}
+.wk-pane .q{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.65}
+.wk-pane .mt-more{margin-top:10px}
+.wk-check summary small{margin-left:auto;font-size:14px;font-weight:500;color:var(--muted)}
+.wk-ck{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line2)}.wk-ck:first-child{border-top:0;padding-top:2px}
+.wk-ck svg{flex:none;width:24px;height:24px;margin-top:1px}.wk-ck .tx{display:flex;flex-direction:column;gap:1px;font-size:15px;line-height:1.6;color:var(--ink2)}.wk-ck b{color:var(--ink)}
+.gm-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gm-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font-size:14.5px;font-weight:600;text-decoration:none}
+.gm-links a:hover{border-color:var(--accent)}
+/* 가기 전에 먼저 만나 볼 카드 (2026-12-15 지훈님 15:28) — 위의 사진과 헷갈리지 않게 '카드' 모양으로 */
+.mt{padding:16px 18px 18px;border-radius:14px;background:var(--soft)}
+.mt h4{margin:0 0 12px;font-size:14.5px;font-weight:700;color:var(--accent)}
+.mt-main{display:flex;align-items:center;gap:18px}
+.mt-card{flex:none;width:96px;padding:6px 6px 16px;border-radius:5px;background:#FBF9F5;box-shadow:0 6px 16px -6px rgba(20,16,10,.45);transform:rotate(-2.5deg)}
+.mt-card img,.mt-card .lb{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.mt-card img{display:block}.mt-note{margin:-6px 0 12px;font-size:14.5px;line-height:1.6;color:var(--ink2)}.mt-main .tx{min-width:0}.mt-main b{font-family:var(--serif);font-size:18px;line-height:1.4}.mt-main p{margin-top:4px;font-size:15.5px;line-height:1.65;color:var(--ink2)}
+.mt-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.mt-act .btn{flex:1 1 130px}
+.mt-more{margin-top:14px}.mt-more>p{margin-bottom:2px;font-size:13.5px;color:var(--muted)}
+.mt-row{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 0;border-top:1px solid var(--line2);color:var(--ink);text-decoration:none}
+.mt-row img,.mt-row .lb{flex:none;width:46px;height:56px;border:3px solid #FBF9F5;border-radius:4px;object-fit:cover;box-shadow:0 2px 6px rgba(20,16,10,.2)}
+.mt-row .tx{flex:1;min-width:0;display:flex;flex-direction:column}.mt-row b{font-size:15.5px;line-height:1.45}.mt-row .tx span{font-size:15px;line-height:1.55;color:var(--ink2)}.mt-row .chev{color:var(--faint);font-size:20px}
+.mt-row:hover b{color:var(--accent)}
+.wk-now .lnks{display:flex;flex-wrap:wrap;gap:0 16px}.wk-now a.lnk{display:inline-flex;align-items:center;text-decoration:none}
+.gm-card{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:10px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-size:15.5px;font-weight:700;text-decoration:none;text-align:left;cursor:pointer}
+.gm-card small{display:block;font-size:13.5px;font-weight:500;color:var(--muted)}.gm-card .chev{color:var(--faint);font-size:20px}
+@media (min-width:1100px){
+  #page #go .gm-bar{margin-top:22px}
+  .gm-body{display:grid;grid-template-columns:440px minmax(0,1fr);gap:56px;align-items:start;margin-top:8px}
+  .gm-map{margin:0}
+  .gm-body > div:first-child{position:sticky;top:92px}
+  .gm-hd h3{font-size:28px}.gm-hd span{font-size:15px}
+  .gm-walk{height:230px;margin-bottom:14px}.gm-walk b{font-size:26px}.gm-walk .tx{left:22px;right:22px;bottom:18px}.gm-walk .k{left:18px;top:16px}
+  .gm-rows{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+  .gm-rows.cut .gm-row:nth-child(n),.gm-walk + .gm-rows.cut .gm-row:nth-child(n){display:flex}
+  .gm-more{display:none}
+  .gm-away{margin-top:20px}.gm-away .fold-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;row-gap:0}
 }
+@media (min-width:700px){.wk-pic{aspect-ratio:21/9}}
+@media (prefers-reduced-motion:reduce){.gm-walk img,.gm-map path[data-go-land]{transition:none}}
 </style>
 </head>
 <body data-page="seasons">
@@ -654,10 +711,10 @@ body[data-view="events"] #page > .stage, body[data-view="events"] #page > .sec:n
   <section class="sec" id="events" aria-labelledby="evTitle" hidden></section>
 
   <section class="sec" id="go">
-    <div><h2 data-t>함께 가 볼 곳</h2><p class="small muted" data-t>반 아이들과 하루 다녀오기 좋은 곳. 다녀오면 수첩에 도장을 찍어 주세요.</p></div>
-    <div class="cards" id="goCards"></div>
-    <details class="fold"><summary data-t>더 많은 곳</summary><div class="fold-in" id="goMore"></div></details>
-    <div class="go-feat" id="goFeat" aria-labelledby="goFeatTitle"></div>
+    <!-- 2026-12-15 지훈님 요청(14:32 '지도형식이라던가' · 15:06 '만들어보죠'): 카드 네 장과 접힌 목록 대신 지도로.
+         까닭: 어느 지역에 무엇이 있는지 한눈에 보이고, 우리 교회에서 가까운 곳부터 고를 수 있게. 그리는 일은 아래 renderGo()가 해요. -->
+    <div><h2 data-t>함께 가 볼 곳</h2><p class="small muted" data-t>지역을 누르면 그곳에 있는 교회와 성지, 박물관이 나와요. 곳마다 먼저 만나 볼 그림 카드가 있어요. 카드로 만난 다음 직접 가 보세요.</p></div>
+    <div class="gm" id="goMap"></div>
   </section>
 
   <section class="sec" id="book">
@@ -708,6 +765,8 @@ body[data-view="events"] #page > .stage, body[data-view="events"] #page > .sec:n
 <script src="site-config.js"></script>
 <script src="feel-en.js"></script>
 <script src="qp-bridge.js"></script>
+<!-- 함께 가 볼 곳의 지도·장소·하루 길 자료 (2026-12-15 지훈님 요청 — 곳을 더할 때 이 파일만 고치면 되게 따로 둠) -->
+<script src="feel-places.js?v=20261215.1"></script>
 <script>
 const PRACTICE_URL = "./";
 /* 영어판: feel-en.html이 feel-en.js(FEEL_EN)를 먼저 불러오면 화면 글과 내용이 영어로 바뀝니다. */
@@ -1074,8 +1133,14 @@ const PLACE_GALLERY = {
   cheongna:[["cheongna-1","붉은 벽돌 위에 한옥 기와를 얹은 선교사 주택. 뒤로 교회 첨탑이 보여요.","40% 50%"],["cheongna-2","돌길을 따라가면 백 년도 더 된 선교사들의 집이 나와요.","35% 50%"],["cheongna-3","햇볕이 드는 유리창 방. 선교사 가족이 살던 집이에요.","60% 50%"],["cheongna-4","담쟁이 돌담 옆 3·1만세운동길. 1919년 학생들이 만세를 부르러 가던 길이래요."],["cheongna-5","선교사와 가족들이 잠든 은혜정원. 비석에 새긴 이름과 말씀을 천천히 읽어 보세요.","55% 50%"]],
   kwon:[["kwon-1","책 속에서 걸어 나온 몽실 언니가 문 앞에서 맞아 줘요."],["kwon-2","작은 집 앞의 고무신. 종지기로 살며 동화를 쓴 선생의 삶이 전시되어 있어요."],["kwon-3","'세상 모든 강아지똥에게 민들레 꽃씨를.' 선생의 삶을 따라 걷는 전시실."],["kwon-4","책장 옆에는 아이들이 놀 수 있는 공간도 있어요."]]
 };
+/* 2026-12-15 지훈님 요청: 카드 사이트에서 확인한 국내 19곳을 더해 모두 27곳 (자료는 feel-places.js).
+   feel-places.js를 못 불러오면 예전 12곳만으로 목록을 보여 줘요. */
+const FP = window.FEEL_PLACES || {regions:[], base:{}, add:[], walks:[], land:{}};
+FP.add.forEach(p => { PLACES.push(p); if (p.gallery) PLACE_GALLERY[p.id] = p.gallery; });
+if (FP.bethel) PLACE_GALLERY.jeongdong.unshift(FP.bethel);
 /* 장소 사진의 출처: 기본은 한국관광공사, 해외 장소는 Unsplash, commons는 위키미디어 공용(사진마다 찍은 사람·라이선스를 네 번째 칸에) */
 const PLACE_SRC = {macau:"unsplash", colmar:"unsplash", potsdam:"unsplash", sagrada:"unsplash", stnicholas:"commons"};
+FP.add.forEach(p => { PLACE_SRC[p.id] = p.photoSrc || "commons"; });
 PLACES.forEach(p => {
   p.abroad = p.region === "해외";
   if (PLACE_GALLERY[p.id]) { p.gallery = PLACE_GALLERY[p.id].map(([f,cap,pos,credit]) => ({src:`img/${f}.jpg`, pos:pos||"50% 50%", cap, credit})); p.img = p.gallery[0].src; p.photoSrc = PLACE_SRC[p.id] || "kto"; delete p.credit; }
@@ -1165,6 +1230,7 @@ const PLACE_FILL = {
   macau:{with:"김대건 신부 목상이 있는 성 안토니오 성당과 까모에스 공원이 걸어서 갈 만한 거리예요."}
 };
 PLACES.forEach(p => { const f = PLACE_FILL[p.id]; if (f) for (const k in f) if (!p[k]) p[k] = f[k]; });
+PLACES.forEach(p => Object.assign(p, FP.base[p.id]));   /* 지도에 쓰는 것(지역 · 목록 한 줄 · 확인한 달)과 2026년 11월에 다시 확인한 방문 안내 */
 /* 연습하기 방과 잇기: 이 장면에서 아이가 물을 만한 질문 → 연습하기 방의 같은 장면 */
 const ASK = {birthday:["tongues","저만 방언을 못 받았어요. 저는 성령을 못 받은 거예요?"], thanks:["jesa","추석에 제사 지내는데, 절해도 돼요?"], animals:["pet","우리 강아지가 죽었어요. 강아지도 천국에 갔어요?"], creation:["creation","지구가 46억 살이래요. 그럼 6일 만에 만드셨다는 성경은 틀린 거예요?"], tongues:["interfaith","제일 친한 친구가 무슬림이에요. 그 친구는 지옥 가요?"], pretzel:["prayer","매일 기도했는데 엄마 아빠가 또 싸웠어요. 하나님은 제 기도 안 들으세요?"], illum:["inerrancy","사무엘하랑 역대상에 같은 이야기가 나오는데 숫자가 달라요. 그럼 성경이 틀린 거예요?"], lucia:["depress","저 요즘 계속 우울해요. 제가 믿음이 부족해서 그런 거예요?"]};
 const PLACE_ASK = {ganghwa:["catholic","엄마는 성당에 다니세요. 그럼 엄마는 구원 못 받아요?"], yanghwajin:["hell","교회 안 다니시던 할머니가 돌아가셨어요. 지옥에 계신 거예요?"], yangnim:["hell","교회 안 다니시던 할머니가 돌아가셨어요. 지옥에 계신 거예요?"], macau:["catholic","엄마는 성당에 다니세요. 그럼 엄마는 구원 못 받아요?"], colmar:["suffer","하나님은 왜 아픈 사람을 안 고쳐 주세요?"]};
@@ -1177,6 +1243,10 @@ if (EN) {
   ART.forEach(a => put(a, EN.art && EN.art[a.id]));
   MAKE.forEach(m => put(m, EN.make && EN.make[m.id]));
   PLACES.forEach(p => put(p, EN.places && EN.places[p.id]));
+  if (FP.cards) for (const k in FP.cards) put(FP.cards[k], EN.cards && EN.cards[k]);   /* 먼저 만나 볼 카드의 영어 (2026-12-15) */
+  FP.walks.forEach(w => { const e = EN.walks && EN.walks[w.id]; if (!e) return;   /* 하루 길의 영어 (2026-12-15) */
+    w.stops.forEach((x, i) => { [x.n, x.m] = e.stops[i]; }); w.check.forEach((c, i) => { [c[0], c[1]] = e.check[i]; });
+    put(w.before, e.before); put(w, {...e, stops: w.stops, check: w.check, before: w.before}); });
   if (EN.feel) Object.assign(FEEL, EN.feel);
   if (EN.borrow) Object.assign(BORROW, EN.borrow);
   const cap = g => { if (g) g.forEach(x => { const f = x.src.split("/").pop().replace(/\.jpg$/, ""); if (EN.captions && EN.captions[f]) x.cap = EN.captions[f]; }); };
@@ -1277,6 +1347,7 @@ function renderStage(){
 }
 /* 큰 사진(가로 1600px 안팎)은 목록·카드에서 작은 판(-s, 640px)을 씁니다. 장면 창과 크게 보기에서는 큰 판 */
 const BIGPIC = new Set("alleluia-1 alleluia-2 alleluia-3 angelico animals-1 animals-2 animals-5 animals-6 animals-7 birthday-1 birthday-2 birthday-5 birthday-6 carol-1 carol-5 carol-6 carol-7 christingle-1 christingle-4 christingle-5 christingle-6 christingle-7 colmar-1 colmar-2 colmar-3 colmar-5 creation-1 creation-5 creation-6 creation-7 eggs-1 eggs-2 eggs-3 eggs-5 eggs-6 eggs-8 elgreco garden-1 garden-3 garden-4 garden-5 garden-6 handwash-1 handwash-2 handwash-3 handwash-4 honey-1 honey-3 honey-4 honey-5 illum-1 illum-2 illum-3 illum-5 isenheim-rise lantern-1 lantern-2 lantern-4 latour lentbox-3 lentbox-4 lentbox-5 lentbox-6 lucia-1 lucia-2 lucia-3 lucia-4 lucia-5 macau-1 macau-2 macau-3 macau-4 manger-1 manger-2 manger-3 manger-4 manger-5 manger-6 manger-7 millet nativity-1 nativity-2 nativity-3 nicholas-1 nicholas-3 nicholas-5 palm-1 palm-2 palm-3 palm-5 palm-6 pinwheel-1 potsdam-1 potsdam-2 potsdam-3 potsdam-4 potsdam-5 pretzel-2 pretzel-3 pretzel-4 pretzel-5 pretzel-6 prodigal questions-1 questions-2 sagrada-1 sagrada-2 sagrada-3 sagrada-4 sagrada-5 star-1 star-2 star-4 star-5 star-6 star-7 starsingers-1 starsingers-3 stnicholas-1 sukkot-4 sukkot-5 sukkot-6 sukkot-7 sunrise-1 sunrise-2 sunrise-3 sunrise-4 sunrise-5 sunrise-6 thanks-1 thanks-2 thanks-3 thanks-4 thanks-5 thanks-6 thanks-7 thomas tongues-1 tongues-2 tongues-4 tongues-5 treasure-6 treasure-7 vasilopita-4 wreath-1 wreath-2 wreath-3 wreath-4 wreath-5 wreath-6 animals-4 treasure-1 sukkot-2 sukkot-3 nicholas-4 questions-3 carol-3 christingle-2 lantern-3 birthday-3 birthday-4 treasure-4 carol-2 cheongna-1 cheongna-2 cheongna-3 cheongna-4 cheongna-5 jeongdong-1 jeongdong-2 jeongdong-3 yangnim-1 yangnim-4 yangnim-6 lentbox-1 lentbox-2 eggs-4 eggs-7 sukkot-1 pretzel-1 animals-3 vasilopita-5 vasilopita-6 vasilopita-7 vasilopita-8 vasilopita-9 vasilopita-10 palm-4 treasure-2 treasure-3 treasure-5 tongues-3 creation-3 creation-4 illum-4 honey-2".split(" "));
+FP.add.concat({gallery:[FP.bethel]}).forEach(p=>(p.gallery||[]).forEach(g=>{const f=Array.isArray(g)?g[0]:g&&g.src&&g.src.slice(4,-4);if(f)BIGPIC.add(f);}));   /* 새로 더한 곳의 사진도 목록에서는 작은 판 (2026-12-15) */
 function thumb(s){const m=/^img\/([^/]+)\.jpg$/.exec(s||"");return m&&BIGPIC.has(m[1])?`img/${m[1]}-s.jpg`:s;}
 /* 사진에서 보일 곳. "fit"(여백 두고 통째로)과 "tall"(흐린 배경 위에 통째로)은 자르지 않습니다 */
 const posOf=p=>p&&p.pos&&p.pos!=="fit"&&p.pos!=="tall"?p.pos:"50% 50%";
@@ -1318,37 +1389,145 @@ function renderYear(){
 }
 function placeExamples(p){ return p.gallery || (p.img ? [{src:p.img, pos:"50% 50%", cap:""}] : []); }
 function placeVisual(p, cls){ const g=galleryOf("place:"+p.id, placeExamples(p)); return g.length ? `<img class="${cls}" src="${thumb(g[0].src)}" style="object-position:${posOf(g[0])}" loading="lazy" alt="${esc(p.name)}" data-emb="${p.emb||"hanok"}">` : lb(p.emb||"hanok", cls); }
-function renderGo(){
-  $("#goCards").innerHTML = FRONT_PLACES.map(id=>{const p=findPlace(id);return `<button class="post" type="button" data-open="go:${p.id}">${placeVisual(p,"")}<span class="bd"><b>${esc(p.name.replace("대한성공회 ",""))}</b><span>${esc(p.area)} · ${esc(p.line)}</span></span></button>`;}).join("");
-  $("#goMore").innerHTML = PLACES.filter(p=>!FRONT_PLACES.includes(p.id)).map(p=>`<button class="row" type="button" data-open="go:${p.id}">${galleryOf("place:"+p.id, placeExamples(p)).length?`<img class="th" src="${thumb(galleryOf("place:"+p.id, placeExamples(p))[0].src)}" style="object-position:${posOf(galleryOf("place:"+p.id, placeExamples(p))[0])}" alt="" loading="lazy">`:`<span class="tile">${use(p.emb)}</span>`}<span class="tx"><span class="n">${esc(p.name)}</span><span class="s">${esc(p.area)} · ${esc(p.line)}</span></span><span class="chev" aria-hidden="true">›</span></button>`).join("");
-  guardImgs($("#goCards"));
-  renderGoFeat();
-}
-/* 넓은 화면의 '더 많은 곳': 이번 달 교회 행사처럼 큰 카드 둘(국내 한 곳·해외 한 곳, 날마다 차례로) + 나머지 칩 */
-const GO_DAY = Math.floor((TODAY - at(TODAY.getFullYear(), 0, 1)) / 864e5);
+/* ---------- 함께 가 볼 곳: 지도 (2026-12-15 지훈님 요청 14:32 · 15:06) ----------
+   - 지역 동그라미나 땅을 누르면 그 지역의 곳이 목록에 나와요. 고른 지역은 이 기기에만 기억해요.
+   - '주일 오후에' · '어린이와'는 feel-places.js의 sun · kid 값으로 골라요.
+   - 누를 때마다 지도를 새로 그리지 않고 숫자와 색만 바꿔요(누른 자리를 잃지 않게). */
 const goPic = p => galleryOf("place:"+p.id, placeExamples(p))[0];
-function goImg(p, big){
-  const q = goPic(p); if (!q) return lb(p.emb || "hanok");
-  return `<img src="${big ? q.src : thumb(q.src)}" alt="" loading="lazy" style="object-position:${posOf(q)}" data-emb="${p.emb || "hanok"}">${q.own ? `<span class="own-badge">${t("우리 교회")}</span>` : ""}`;
-}
-function goCard(p){
-  return `<article class="mo-card"><button class="mo-cpic" type="button" data-open="go:${p.id}" aria-label="${esc(p.name)}">${goImg(p, true)}</button><div class="mo-ctx"><p class="mo-meta">${esc([p.area, p.abroad ? t("해외") : t("국내")].join(" · "))}</p><h4 class="mo-title"><button type="button" data-open="go:${p.id}">${esc(p.name)}</button></h4><p class="mo-sub">${esc(p.line)}</p><p class="mo-desc">${esc(p.feel)}</p><div class="mo-act"><button class="pick" type="button" data-copy="go:${p.id}">${t("보호자 안내문 복사")}</button><button class="mo-go" type="button" data-open="go:${p.id}">${t("선생님 준비 노트 보기")} ›</button></div></div></article>`;
-}
-function goChip(p){
+const goSeq = id => { const i = (FP.order || []).indexOf(id); return i < 0 ? 999 : i; };
+const goHome = () => PLACES.filter(p => !p.abroad).sort((a, b) => goSeq(a.id) - goSeq(b.id)), findWalk = id => FP.walks.find(w => w.id === id);
+const GO_OK = {all:() => true, sun:p => p.sun === 1, kid:p => p.kid === 1};
+const GO = {r:store.get("feel-go-region", "seoul"), f:"all", all:false};
+const nPlaces = n => EN && n === 1 ? "1 place" : t("{n}곳", {n});
+const regionName = k => { const r = FP.regions.find(x => x.k === k) || {}; return t(r.n || ""); };
+function goRow(p){
   const q = goPic(p);
-  return `<button class="mo-chip" type="button" data-open="go:${p.id}">${q ? `<img src="${thumb(q.src)}" alt="" loading="lazy" style="object-position:${posOf(q)}" data-emb="${p.emb || "hanok"}">` : `<span class="mo-chip-mark" aria-hidden="true">✦</span>`}<span class="mo-chip-tx"><b>${esc(p.name)}</b><span>${esc(p.area)}</span></span></button>`;
+  return `<button class="gm-row" type="button" data-open="go:${p.id}">${q ? `<img src="${thumb(q.src)}" alt="" loading="lazy" style="object-position:${posOf(q)}" data-emb="${p.emb || "hanok"}">` : lb(p.emb || "hanok")}<span class="tx"><b>${esc(p.name)}</b><span>${esc(p.visit || [p.area, p.line].join(" · "))}</span></span></button>`;
 }
-function renderGoFeat(){
-  const box = $("#goFeat"); if (!box) return;
-  const more = PLACES.filter(p => !FRONT_PLACES.includes(p.id)), home = more.filter(p => !p.abroad), away = more.filter(p => p.abroad);
-  const one = (l, k) => l.length ? l[(GO_DAY + k) % l.length] : null, a = one(home, 0), b = one(away, 1);
-  const rest = (l, x) => l.filter(p => p !== x), rh = rest(home, a), ra = rest(away, b);
-  const row = (label, l) => l.length ? `<div class="mo-more"><span class="mo-more-h">${esc(label)}</span>${l.map(goChip).join("")}</div>` : "";
-  box.innerHTML = `<div class="gf-hd"><h3 id="goFeatTitle">${t("더 많은 곳")}</h3><p class="small muted">${t("국내 {a}곳, 해외 {b}곳이에요. 사진이나 이름을 누르면 선생님 준비 노트가 열려요.", {a: home.length, b: away.length})}</p></div>
-    <div class="mo-pair">${[a, b].filter(Boolean).map(goCard).join("")}</div>
-    ${row(t("국내 {n}곳 더", {n: rh.length}), rh)}${row(t("해외 {n}곳 더", {n: ra.length}), ra)}`;
-  guardImgs(box);
+/* 휴대폰판의 '작은 글씨 키우기'(m/m.js)가 목록 글씨를 줄마다 다르게 키우지 않게. 크기는 위의 모양에서 이미 맞춰 두었어요 */
+const keepSize = root => root.querySelectorAll("*").forEach(e => { e.__mfs = 1; });
+function renderGo(){
+  const box = $("#goMap"); if (!box) return;
+  const home = goHome(), away = PLACES.filter(p => p.abroad);
+  const abroad = away.length ? `<details class="fold gm-away"><summary>${t("해외 {n}곳", {n: away.length})}</summary><div class="fold-in">${away.map(goRow).join("")}</div></details>` : "";
+  if (!FP.regions.length) { box.innerHTML = `<div class="gm-rows">${home.map(goRow).join("")}</div>${abroad}`; guardImgs(box); return; }
+  if (!home.some(p => p.r === GO.r)) GO.r = "seoul";
+  const at_ = r => `left:${(r.x/4.55).toFixed(2)}%;top:${(r.y/5.08).toFixed(2)}%`, some = k => home.some(p => p.r === k);
+  box.innerHTML = `
+    <div class="chips gm-bar" role="group" aria-label="${t("장소 고르기")}">${[["all", t("모두")], ["sun", t("주일 오후에")], ["kid", t("어린이와")]].map(([k, n]) => `<button class="chip" type="button" data-go-f="${k}" aria-pressed="false">${n} <span>${home.filter(GO_OK[k]).length}</span></button>`).join("")}</div>
+    <div class="gm-body">
+      <div>
+        <div class="gm-map" role="group" aria-label="${t("지역 고르기")}">
+          <svg viewBox="0 0 455 508" aria-hidden="true">${Object.entries(FP.land).map(([k, d]) => `<path data-go-land="${k}" d="${d}"></path>`).join("")}<path class="gm-dash" d="M352 144v58h44"></path><path class="gm-isle" d="M366 168l6-5 8 2 2 7-6 6-8-2z"></path><circle class="gm-isle" cx="391" cy="180" r="2.2"></circle><circle class="gm-isle" cx="396" cy="182" r="1.8"></circle></svg>
+          <span class="gm-name" style="left:86%;top:43.2%">${t("울릉도·독도")}</span>
+          ${FP.regions.map(r => some(r.k) ? `<button class="gm-pin" type="button" data-go-r="${r.k}" aria-pressed="false" style="${at_(r)}"><b></b><span>${t(r.n)}</span></button>` : `<span class="gm-name" style="${at_(r)}">${t(r.n)}</span>`).join("")}
+        </div>
+        ${FP.regions.some(r => !some(r.k)) ? `<p class="gm-note">${t("이름만 적힌 곳은 지금 조사하고 있어요.")}</p>` : ""}
+      </div>
+      <div class="gm-list" id="goList"></div>
+    </div>${abroad}`;
+  paintGo(); guardImgs(box); keepSize(box);
 }
+function paintGo(){
+  const box = $("#goMap"), list = $("#goList"); if (!box || !list) return;
+  const ok = GO_OK[GO.f], of = k => goHome().filter(p => p.r === k && ok(p)), rows = of(GO.r), w = FP.walks.find(x => x.r === GO.r), cutAt = w ? 3 : 4;
+  box.querySelectorAll("[data-go-f]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.goF === GO.f)));
+  box.querySelectorAll("[data-go-r]").forEach(b => { const n = of(b.dataset.goR).length; b.firstElementChild.textContent = n; b.classList.toggle("zero", !n); b.setAttribute("aria-pressed", String(b.dataset.goR === GO.r)); b.setAttribute("aria-label", EN ? `${regionName(b.dataset.goR)}, ${nPlaces(n)}` : t("{name} {n}곳", {name:regionName(b.dataset.goR), n})); });
+  box.querySelectorAll("[data-go-land]").forEach(x => { x.classList.toggle("has", goHome().some(p => p.r === x.dataset.goLand) && of(x.dataset.goLand).length > 0); x.classList.toggle("on", x.dataset.goLand === GO.r); });
+  const cond = GO.f === "sun" ? t("주일 오후에 갈 수 있어요") : GO.f === "kid" ? t("어린이와 가기 좋아요") : "";
+  list.innerHTML = `<div class="gm-hd" id="goHd" aria-live="polite"><h3>${esc(regionName(GO.r))}</h3><span>${rows.length ? [nPlaces(rows.length), cond].filter(Boolean).join(" · ") : t("고른 조건에 맞는 곳이 없어요")}</span></div>
+    ${w ? `<button class="gm-walk" type="button" data-open="walk:${w.id}"><img src="${w.img}" alt="" loading="lazy" style="object-position:${w.pos}"><span class="k">${t("하루 길")}</span><span class="tx"><b>${esc(w.name)}</b><span>${esc(w.meta)}</span></span></button>` : ""}
+    <div class="gm-rows${GO.all || rows.length <= cutAt + 1 ? "" : " cut"}">${rows.map(goRow).join("")}</div>
+    ${!GO.all && rows.length > cutAt + 1 ? `<button class="btn line gm-more" type="button" data-go-more>${t("{n}곳 더 보기", {n:rows.length - cutAt})}</button>` : ""}
+    <p class="gm-note">${t("여는 때는 바뀔 수 있어요. 떠나기 전에 한 번 더 확인해 주세요.")}</p>`;
+  guardImgs(list); keepSize(list);
+}
+/* 지역을 고르면 목록이 화면에 들어오게(휴대폰에서만, 지도 아래쪽은 남겨 둬요) */
+function goPick(k){
+  GO.r = k; GO.all = false; store.set("feel-go-region", k); paintGo();
+  if (matchMedia("(min-width:1100px)").matches) return;
+  const y = $("#goHd").getBoundingClientRect().top, h = innerHeight;
+  if (y > h * .62) scrollBy({top: y - h * .5, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+}
+/* 지도 앱으로 이어 주기: 한국어판은 카카오맵·네이버 지도, 영어판은 구글 지도 */
+function mapLinks(q){
+  const e = encodeURIComponent(q), a = (u, n) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`;
+  return `<div class="gm-links">${EN ? a(`https://www.google.com/maps/search/?api=1&query=${e}`, "Google Maps") : a(`https://map.kakao.com/link/search/${e}`, "카카오맵") + a(`https://map.naver.com/p/search/${e}`, "네이버 지도")}</div>`;
+}
+/* 전화번호는 줄 끝에서 갈라지지 않게, 휴대폰에서는 누르면 바로 걸리게 (2026-12-15) */
+const telText = x => esc(x).replace(/0\d{1,2}-\d{3,4}-\d{4}/g, n => `<a class="tel" href="tel:${n}">${n}</a>`);
+const cardUrl = id => window.QPBridge && QPBridge.cardbookUrl ? QPBridge.cardbookUrl(id) : `https://christculture.net/#c-${id}`;
+
+/* ---------- 가기 전에 먼저 만나 볼 카드 (2026-12-15 지훈님 요청 15:28 — '카드로 흥미를 느낀 곳을 직접 가 본다는 체험') ----------
+   어느 곳에 어떤 카드를 잇는지는 feel-places.js의 cards · meet에 있어요. 카드는 새 창으로 열려요. */
+const CARDS = FP.cards || {}, cardsOf = p => ((FP.meet || {})[p.id] || []).filter(id => CARDS[id]);
+const cardPic = id => CARDS[id].s || cardUrl(id).split(/[?#]/)[0] + `img/c/${id}.webp`;
+const cardKid = id => window.QPBridge && QPBridge.cardbookUrl ? QPBridge.cardbookUrl(id, "", true) : `https://christculture.net/?kid=1#c-${id}`;
+const cardImg = id => CARDS[id].s === "" ? lb("sun") : `<img src="${cardPic(id)}" alt="" loading="lazy" style="object-position:${CARDS[id].pos}" data-emb="sun">`;   /* s가 빈칸이면 여기서 보여 주면 안 되는 사진 */
+function cardRow(id){
+  const c = CARDS[id];
+  return `<a class="mt-row" href="${cardUrl(id)}" target="_blank" rel="noopener noreferrer">${cardImg(id)}<span class="tx"><b>${esc(c.t)}</b>${EN ? "" : `<span>${esc(c.k)}</span>`}</span><span class="chev" aria-hidden="true">›</span></a>`;
+}
+const keepRows = root => root.querySelectorAll(".mt-row").forEach(keepSize);   /* 휴대폰판이 긴 줄만 키워 크기가 들쭉날쭉해지지 않게 */
+function meetHtml(p){
+  const ids = cardsOf(p); if (!ids.length) return "";
+  const id = ids[0], c = CARDS[id], link = (u, n, cls) => `<a class="btn${cls}" href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`;
+  return `<section class="mt"><h4>${t("가기 전에 먼저 만나 볼 카드")}</h4>${p.cardNote ? `<p class="mt-note">${esc(p.cardNote)}</p>` : ""}
+    <div class="mt-main"><div class="mt-card">${cardImg(id)}</div><div class="tx"><b>${esc(c.t)}</b><p>${esc(c.q)}</p></div></div>
+    <div class="mt-act">${link(cardUrl(id), t("카드 보기"), "")}${EN ? "" : link(cardKid(id), "아이와 쉽게 읽기", " line")}</div>
+    ${ids.length > 1 ? `<div class="mt-more"><p>${t("함께 이어지는 카드")}</p>${ids.slice(1).map(cardRow).join("")}</div>` : ""}</section>`;
+}
+/* 다녀와서 나눌 물음: 먼저 본 카드의 마지막 물음을 그대로 가져와, 카드와 나들이가 한 이야기로 이어지게 */
+const afterAsk = p => p.after !== undefined ? p.after : (cardsOf(p)[0] ? CARDS[cardsOf(p)[0]].ask || "" : "");
+
+/* ---------- 하루 길 창 (2026-12-15 지훈님 요청 — 정동길처럼 유산과 즐길 거리가 한길에 모인 곳은 하나씩보다 '걷는 길'로) ----------
+   주소: feel.html#walk-jeongdong (단톡방에 보내면 이 창이 바로 열려요) */
+const WK = {id:"", s:0, tab:0};
+function walkNow(w){
+  const x = w.stops[WK.s];
+  return `${x.img ? `<img src="${x.img}" alt="">` : ""}<span class="tx"><b>${esc(x.n)}</b><span>${telText(x.m)}</span>${x.card && CARDS[x.card] || x.open ? `<span class="lnks">${x.card && CARDS[x.card] ? `<a class="lnk" href="${cardUrl(x.card)}" target="_blank" rel="noopener noreferrer">${t("카드 먼저 보기")} ›</a>` : ""}${x.open ? `<button class="lnk" type="button" data-open="${x.open}">${t("준비 노트 보기")} ›</button>` : ""}</span>` : ""}</span>`;
+}
+function walkPane(w){
+  if (WK.tab === 1) return `<h4>${t("아이들과 찾아볼 것 셋")}</h4>${ol(w.look)}`;
+  if (WK.tab === 2) return `<h4>${t("돌아오는 길에 물음 하나")}</h4><p class="q">“${esc(w.after)}”</p>`;
+  return `<h4>${esc(w.before.h)}</h4><p>${esc(w.before.p)}</p><div class="mt-more"><p>${t("먼저 만나 볼 카드")}</p>${w.before.cards.filter(id => CARDS[id]).map(cardRow).join("")}</div>`;
+}
+const CK = [`<svg viewBox="0 0 24 24" role="img" aria-label="${t("전화로 확인")}"><circle cx="12" cy="12" r="12" fill="#8A4B08"></circle><path d="M8 6.4l2 .1 1 3-1.5 1.1c.7 1.6 1.7 2.7 3.4 3.5l1.2-1.4 2.9 1.2-.1 2c-.1 1-1 1.5-1.9 1.3-4.4-.9-7.5-4-8.4-8.6-.2-1 .4-2.1 1.4-2.2z" fill="#FFF"></path></svg>`,
+  `<svg viewBox="0 0 24 24" role="img" aria-label="${t("확인함")}"><circle cx="12" cy="12" r="12" fill="#1E5A4C"></circle><path d="M6.8 12.4l3.5 3.5 7-7.6" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>`];
+function walkHtml(w){
+  if (WK.id !== w.id) { WK.id = w.id; WK.s = (w.start || 1) - 1; WK.tab = 0; }
+  const n = w.check.filter(c => c[2]).length, at_ = x => `left:${(x.x/3.58).toFixed(2)}%;top:${(x.y/2.56).toFixed(2)}%`;
+  return `<img class="full wk-pic" src="${w.img}" alt="${esc(w.alt)}" style="object-position:${w.pos}" data-emb="brick">
+   <div><p class="wk-meta">${esc(w.meta)}</p><p class="wk-best"><b>${esc(w.best)}</b> ${esc(w.why)}</p></div>
+   <div><div class="wk-map" role="group" aria-label="${t("들르는 곳 고르기")}">
+     <svg viewBox="0 0 358 256" aria-hidden="true"><path class="wk-park" d="M290 20h68v130h-58l-10-22z"></path><path class="wk-road" stroke-width="17" d="M10 4C70 60 150 110 204 152S300 170 358 168"></path><path class="wk-road" stroke-width="13" d="M188 160C160 190 130 210 96 226M204 160c20 26 40 44 66 64"></path><path class="wk-line" d="M200 124L232 74M200 124C150 96 110 60 82 36L66 104C110 120 160 146 186 174L98 224L270 224"></path></svg>
+     <span class="wk-lab" style="left:91%;top:33%">${esc(w.park)}</span><span class="wk-lab" style="left:90%;top:75%">${esc(w.exit)}</span>
+     ${w.stops.map((x, i) => `<button class="wk-stop${x.c ? " c" : ""}" type="button" data-walk-s="${i}" aria-pressed="${i === WK.s}" style="${at_(x)}"><span><b>${i + 1}</b>${esc(x.n)}</span></button>`).join("")}
+   </div><p class="gm-note" style="margin-top:8px">${t("실제 거리와 달라요. 색이 있는 곳에 교회 이야기가 있어요.")}</p></div>
+   <div class="wk-now" id="wkNow" aria-live="polite">${walkNow(w)}</div>
+   <div class="wk-tabs" role="group" aria-label="${t("가기 전 · 가서 · 다녀와서")}">${[t("가기 전 3분"), t("가서"), t("다녀와서")].map((x, i) => `<button type="button" data-walk-t="${i}" aria-pressed="${i === WK.tab}">${x}</button>`).join("")}</div>
+   <div class="wk-pane" id="wkPane" aria-live="polite">${walkPane(w)}</div>
+   ${blk(t("미리 챙길 것"), `<ul>${w.tips.map(x => `<li>${telText(x)}</li>`).join("")}</ul>`)}
+   <details class="fold wk-check"><summary>${t("확인표")}<small>${t("{a}가지 확인 · {b}가지는 전화로", {a:n, b:w.check.length - n})}</small></summary><div class="fold-in"><div>${w.check.map(([q, a, o]) => `<div class="wk-ck">${CK[o ? 1 : 0]}<span class="tx"><b>${esc(q)}</b><span>${telText(a)}</span></span></div>`).join("")}</div><p class="gm-note">${t("{when}에 살펴봤어요.", {when:esc(w.asof)})}</p></div></details>
+   <div><button class="btn" type="button" data-copy="walk:${w.id}" style="width:100%">${t("단톡방에 보낼 글 복사")}</button>${mapLinks(w.mapq)}</div>
+   ${srcs(w.src)}`;
+}
+const walkUrl = w => { const u = new URL("feel.html", document.baseURI); return EN ? `${u.href}?open=walk-${w.id}#en` : `${u.href}#walk-${w.id}`; };
+function walkText(w){
+  return [`[${w.name}]`, w.meta, "", w.stops.map((x, i) => `${i + 1}. ${x.n}`).join("\n"), "", `${w.best} ${w.why}`, ...w.tips.map(x => `- ${x}`), "", t("언제:   월   일(   )   시 · 만나는 곳:"), "", `${t("가기 전 3분 이야기와 찾아볼 것")}:`, walkUrl(w)].join("\n");
+}
+/* 주소로 바로 열기: feel.html#walk-이름 · #place-이름 (영어판은 ?open=walk-이름#en) */
+function openFromHash(){
+  const m = /^#(walk|place)-([a-z0-9_]+)$/.exec(location.hash) || /[?&]open=(walk|place)-([a-z0-9_]+)/.exec(location.search);
+  if (!m) return;
+  const k = m[1] === "walk" ? "walk" : "go", x = k === "walk" ? findWalk(m[2]) : findPlace(m[2]);
+  if (!x) return;
+  if (document.querySelector('meta[name="qp-mobile"]')) { try { sessionStorage.setItem("m-feel-tab", "go"); } catch (e) {} const b = document.querySelector('[data-mtab="go"]'); if (b) b.click(); }
+  if (x.r) { GO.r = x.r; GO.all = false; paintGo(); }
+  $("#go").scrollIntoView({block:"start"});
+  SHEET = {k, id:m[2]}; const [ti, h] = sheetHtml(k, m[2]); openSheet(ti, h);
+}
+addEventListener("hashchange", openFromHash);
 /* ---------- 취향대로 고르는 한 해 행사 · 계획표 (고른 것은 이 기기에만 저장) ---------- */
 const TASTE_KEYS = ["craft","food","music","out","share","word"];
 const tasteName = k => ({craft:t("만들기·공예"), food:t("굽기·음식"), music:t("노래·소리"), out:t("나들이·자연"), share:t("나눔·섬김"), word:t("말씀·이야기")})[k];
@@ -1537,7 +1716,7 @@ function capWide(){const d=$("#sheet");if(!d)return;
         fig.classList.toggle("small-pic",small);im.style.maxWidth=small?Math.round(im.naturalWidth*1.15)+"px":"";im.style.maxHeight=small?Math.round(im.naturalHeight*1.15)+"px":"";}};
     imgs.forEach(im=>{if(!im.complete)im.addEventListener("load",fit,{once:true});});fit();});
   d.querySelectorAll(".sh-body img.full").forEach(im=>{const fit=()=>{im.style.maxWidth=WIDE&&im.naturalWidth?Math.round(im.naturalWidth*1.15)+"px":"";if(WIDE)im.style.marginInline="auto";};if(!im.complete)im.addEventListener("load",fit,{once:true});fit();});}
-function openSheet(title,html){const d=$("#sheet");applyWide();$("#shTitle").textContent=title;$("#shBody").innerHTML=html;capWide();$("#shBody").scrollTop=0;guardImgs($("#shBody"));lastFocus=document.activeElement;if(!d.open){try{d.showModal();}catch(e){d.setAttribute("open","");}}}
+function openSheet(title,html){const d=$("#sheet");applyWide();$("#shTitle").textContent=title;$("#shBody").innerHTML=html;capWide();$("#shBody").scrollTop=0;guardImgs($("#shBody"));keepRows($("#shBody"));lastFocus=document.activeElement;if(!d.open){try{d.showModal();}catch(e){d.setAttribute("open","");}}}
 const blk=(h,b)=>b?`<div class="blk"><h5>${h}</h5>${b}</div>`:"";
 const ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`, ol=a=>`<ol>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`;
 const srcs=a=>a&&a.length?`<p class="src">${t("더 알아보기")}: ${a.map(([tt,u])=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${esc(t(tt))}</a>`).join(" · ")}</p>`:"";
@@ -1559,11 +1738,11 @@ function artHtml(a,open){
    <div class="btns"><button class="btn" type="button" data-show="${a.id}">${t("아이에게 보여 주기")}</button></div>`;
 }
 function makeText(m){const b=BORROW[m.id];return [`${t("[교회학교 활동]")} ${b?b[0]+" · ":""}${m.name} · ${(FEEL[m.id]||[m.title])[0]}`,`${t("어디서 온 전통")}: ${m.origin}`,...(b?[`${t("우리 교회식으로")}: ${b[0]}`,`${t("가져올 것")}: ${b[1]}`,`${t("덜어 낼 것")}: ${b[2]}`,`${t("이렇게")}: ${b[3]}`]:[]),`${t("언제")}: ${m.when}`,`${t("걸리는 시간")}: ${m.time}`,"",t("준비물"),...m.need.map(x=>`- ${x}`),"",t("순서"),...m.steps.map((x,i)=>`${i+1}. ${x}`),"",`${t("아이가 가져갈 것")}: ${m.keep}`,`${t("담긴 뜻")}: ${m.root}`,m.home?`${t("가정에 보내는 한 줄")}: ${m.home}`:"",m.care?`${t("조심할 것")}: ${m.care}`:"","",t("절기와 그림 · 그림과 질문 노트에서 옮김")].filter((x,i,a)=>!(x===""&&a[i-1]==="")).join("\n").trim();}
-const LIC={"CC BY 2.0":"https://creativecommons.org/licenses/by/2.0/","CC BY-SA 3.0":"https://creativecommons.org/licenses/by-sa/3.0/","CC BY-SA 3.0 GR":"https://creativecommons.org/licenses/by-sa/3.0/gr/","CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/","CC0":"https://creativecommons.org/publicdomain/zero/1.0/"};
+const LIC={"CC BY 2.0":"https://creativecommons.org/licenses/by/2.0/","CC BY-SA 2.0":"https://creativecommons.org/licenses/by-sa/2.0/","CC BY-SA 3.0":"https://creativecommons.org/licenses/by-sa/3.0/","CC BY-SA 3.0 GR":"https://creativecommons.org/licenses/by-sa/3.0/gr/","CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/","CC0":"https://creativecommons.org/publicdomain/zero/1.0/"};
 function galleryCredit(g, intro){
   const ai=g.filter(p=>p.credit&&p.credit[0]==="ai"), wm=g.filter(p=>p.credit&&p.credit[0]!=="ai"), parts=[];
   if(g.some(p=>!p.credit)) parts.push(t("Unsplash 무료 사진"));
-  const one=([u,n,by,lic])=>{const l=lic==="PD"?t("퍼블릭 도메인"):LIC[lic]?`<a href="${LIC[lic]}" target="_blank" rel="noopener noreferrer">${esc(lic)}</a>`:esc(lic||"");return `<a href="${u}" target="_blank" rel="noopener noreferrer">${esc(t(n))}</a>${by?` (${esc(by)}, ${l})`:""}`;};
+  const one=([u,n,by,lic])=>{const l=lic==="PD"?t("퍼블릭 도메인"):LIC[lic]?`<a href="${LIC[lic]}" target="_blank" rel="noopener noreferrer">${esc(lic)}</a>`:esc(t(lic||""));return `<a href="${u}" target="_blank" rel="noopener noreferrer">${esc(t(n))}</a>${by?` (${esc(t(by))}, ${l})`:""}`;};
   if(wm.length) parts.push(`${t("위키미디어 공용")}(${wm.map(p=>one(p.credit)).join(" · ")}${wm.some(p=>!p.credit[2])?`, ${t("저작자와 이용 조건은 링크에서")}`:""})`);
   if(ai.length) parts.push(`${t("AI로 만든 그림")}(${[...new Set(ai.map(p=>p.credit[1]||""))].map(s=>esc(s)).join(" · ")})`);
   return `<p class="src">${t("사진")}: ${parts.join(", ")}. ${wm.some(p=>p.credit[2])?t("크기를 줄여 실었어요.")+" ":""}${intro===false?"":intro||t("분위기를 보여 주는 예시예요.")}</p>`;
@@ -1583,15 +1762,23 @@ function borrowHtml(m){
   const b=BORROW[m.id]; if(!b) return "";
   return `<div class="borrow"><h5>${t("우리 교회식으로 빌려 오기")}</h5><p class="as">${esc(b[0])}</p><dl class="facts"><dt>${t("가져올 것")}</dt><dd>${esc(b[1])}</dd><dt>${t("덜어 낼 것")}</dt><dd>${esc(b[2])}</dd><dt>${t("이렇게")}</dt><dd>${esc(b[3])}</dd></dl></div>`;
 }
+/* 2026-12-15 (지훈님 '핵심이 눈에 잘 안 들어와요'): 사진 출처를 사진 바로 밑에서 준비 노트 맨 아래로 옮기고,
+   한 장뿐인 사진에도 설명을 붙임(그곳 사진이 아니라 관련된 사진인 곳도 있어서). */
 function placeMedia(p){
-  const tg="place:"+p.id, own=OWN.get(tg)||[], ex=placeExamples(p), g=galleryOf(tg, ex), showEx=!own.length||OWN_MIX[tg];
-  let h;
-  if(!g.length) h=lb(p.emb||"hanok","full");
-  else if(g.length===1&&!own.length) h=`<img class="full" src="${g[0].src}" alt="${esc(p.name)}" data-emb="${p.emb||"hanok"}">`;
-  else h=reel(g,p.emb||"hanok","full big"+(p.gallery&&p.photoSrc==="kto"?" whole":""));
-  if(showEx&&p.gallery) h+=p.photoSrc==="commons"?galleryCredit(p.gallery,false):`<p class="src">${p.photoSrc==="kto"?t("사진: 한국관광공사(TourAPI·포토코리아, 공공누리). 받은 사진을 자르거나 고치지 않고 크기만 줄여 실었습니다."):t("사진: Unsplash 무료 사진.")}</p>`;
-  else if(showEx&&p.credit) h+=`<p class="src">${t("사진")}: <a href="${p.credit}" target="_blank" rel="noopener noreferrer">${t("위키미디어 공용 원본")}</a> ${t("(저작자와 이용 조건은 링크에서. 크기를 줄여 실었습니다.)")}</p>`;
-  return h;
+  const own=OWN.get("place:"+p.id)||[], g=galleryOf("place:"+p.id, placeExamples(p));
+  if(!g.length) return lb(p.emb||"hanok","full");
+  if(g.length===1&&!own.length) return `<img class="full go-one" src="${g[0].src}" alt="${esc(p.name)}" data-emb="${p.emb||"hanok"}">${g[0].cap?`<p class="small muted">${esc(g[0].cap)}</p>`:""}`;
+  return reel(g,p.emb||"hanok","full big"+(p.gallery&&p.photoSrc==="kto"?" whole":""));
+}
+function placeCredit(p){
+  const tg="place:"+p.id, own=OWN.get(tg)||[]; if(own.length&&!OWN_MIX[tg]) return "";
+  if(p.gallery){
+    const cr=p.gallery.filter(x=>x.credit);
+    if(p.photoSrc==="commons") return galleryCredit(p.gallery,false);
+    if(p.photoSrc==="kto1") return `<p class="src">${t("사진")}: ${cr.map(x=>`<a href="${x.credit[0]}" target="_blank" rel="noopener noreferrer">${esc(t(x.credit[1]))}</a> (${esc(t(x.credit[2]))}, ${esc(t(x.credit[3]))})`).join(" · ")}. ${t("크기를 줄여 실었어요.")}</p>`;
+    return `<p class="src">${p.photoSrc==="kto"?t("사진: 한국관광공사(TourAPI·포토코리아, 공공누리). 받은 사진을 자르거나 고치지 않고 크기만 줄여 실었습니다."):t("사진: Unsplash 무료 사진.")}</p>${cr.length?galleryCredit(cr,false):""}`;
+  }
+  return p.credit?`<p class="src">${t("사진")}: <a href="${p.credit}" target="_blank" rel="noopener noreferrer">${t("위키미디어 공용 원본")}</a> ${t("(저작자와 이용 조건은 링크에서. 크기를 줄여 실었습니다.)")}</p>`:"";
 }
 function makeHtml(m){
   const d=nextDate(m,TODAY), [title,feel]=FEEL[m.id]||[m.title,""];
@@ -1611,27 +1798,30 @@ function makeHtml(m){
      <div class="btns"><button class="btn" type="button" data-copy="make:${m.id}">${t("준비물과 순서 복사")}</button><button class="btn line" type="button" data-plan-toggle="${m.id}" aria-pressed="${inPlan(m.id)}">${inPlan(m.id)?t("계획표에 넣었어요 · 빼기"):t("＋ 한 해 계획표에 넣기")}</button>${MAIN.has(m.id)?`<button class="btn line" type="button" data-stamp-open="m-${m.id}">${stamps["m-"+m.id]?t("도장 찍었어요"):t("해 봤어요 · 도장 찍기")}</button>`:""}</div>
    </div>`;
 }
-function goText(p){return [t("[교회학교 나들이 안내]"),`${t("어디로")}: ${p.name}${p.addr?` (${p.addr})`:""}`,t("언제:   월   일(   )   시 교회 출발 ·   시 도착 예정"),`${t("무엇을")}: ${p.feel}`,t("준비물: 편한 신발, 물, 간식"),p.how?`${t("관람 정보")}: ${p.how}`:"","",t("보호자 연락처를 꼭 알려 주세요."),t("사진은 보호자께서 동의하신 아이만 찍어 나눕니다."),t("문의: 담당 선생님 (                )")].filter(Boolean).join("\n");}
+function goText(p){return [t("[교회학교 나들이 안내]"),`${t("어디로")}: ${p.name}${p.addr?` (${p.addr})`:""}`,t("언제:   월   일(   )   시 교회 출발 ·   시 도착 예정"),`${t("무엇을")}: ${p.feel}`,t("준비물: 편한 신발, 물, 간식"),p.how?`${t("관람 정보")}: ${p.how}`:"",cardsOf(p)[0]?`${t("가기 전에 볼 카드")}: ${CARDS[cardsOf(p)[0]].t} ${cardUrl(cardsOf(p)[0])}`:"","",t("보호자 연락처를 꼭 알려 주세요."),t("사진은 보호자께서 동의하신 아이만 찍어 나눕니다."),t("문의: 담당 선생님 (                )")].filter(Boolean).join("\n");}
 function goHtml(p){
   return `${placeMedia(p)}
-   ${ownBlock("place:"+p.id)}
-   <div><p class="small muted">${esc(p.area)}</p><p class="serif" style="font-size:21px;font-weight:700;line-height:1.4;margin-top:4px">${esc(p.line)}</p></div>
+   <div><p class="small muted">${esc(p.area)}</p><p class="serif" style="font-size:21px;font-weight:700;line-height:1.4;margin-top:4px">${esc(p.line)}</p>${p.visit?`<p class="gm-visit">${esc(p.visit)}</p>`:""}</div>
+   ${meetHtml(p)}
    <p class="sh-feel">${esc(p.feel)}</p>
-   ${p.kids?blk(t("아이들이 좋아할 것"),`<p>${esc(p.kids)}</p>`):""}
+   ${p.kids?blk(t("가서 아이와 함께"),`<p>${esc(p.kids)}</p>`):""}
+   ${afterAsk(p)?`<div class="ask"><b>${t("다녀와서 나눌 물음")}</b><p>“${esc(afterAsk(p))}”</p></div>`:""}
    ${p.scene?`<a class="btn prac" href="${practiceHref(p)}" target="_blank" rel="noopener noreferrer" style="justify-content:flex-start;border-radius:14px;min-height:52px;padding:10px 16px">${t("아이가 “{q}” 하고 물으면 · 질문과 대화에서 보기",{q:esc(p.q)})}</a>`:""}
-   ${window.QPBridge ? QPBridge.feelLinksHtml("place", p.id, !!EN) : ""}
+   ${p.walk&&findWalk(p.walk)?`<button class="gm-card" type="button" data-open="walk:${p.walk}"><span>${esc(findWalk(p.walk).name)}<small>${esc(findWalk(p.walk).meta)}</small></span><span class="chev" aria-hidden="true">›</span></button>`:""}
    <div class="note"><h4>${t("선생님 준비 노트")}</h4>
-     ${blk(t("가는 법"),`<p>${esc(p.how)}</p>${p.addr?`<p class="small muted">${esc(p.addr)}</p>`:""}`)}
+     ${blk(t("가는 법"),`<p>${telText(p.how)}</p>${p.addr?`<p class="small muted">${esc(p.addr)}</p>`:""}${p.r?`<p class="small muted">${p.asof?t("{when}에 확인했어요.",{when:esc(p.asof)}):t("확인한 지 오래됐거나 공식 안내를 찾지 못했어요. 가기 전에 꼭 확인해 주세요.")}</p>${mapLinks(p.mapq||p.name)}`:""}`)}
      ${p.with?blk(t("함께 들를 곳"),`<p>${esc(p.with)}</p>`):""}${p.keep?blk(t("손에 남길 것"),`<p>${esc(p.keep)}</p>`):""}${p.care?blk(t("조심할 점"),`<div class="care">${esc(p.care)}</div>`):""}
      ${blk(t("단체로 갈 때"),ul(["보호자 동의서에 행선지, 시간, 연락처, 사진 촬영 여부를 적어 받습니다.","어른 두 명 이상이 함께 다니고, 아이와 어른이 단둘이 떨어지지 않게 합니다.","관람 시간은 바뀔 수 있어요. 떠나기 전에 전화로 한 번 더 확인합니다.","돌아와서 가장 기억에 남은 것 한 가지씩 나눕니다."].map(x=>t(x))))}
      ${srcs(p.src)}
      <div class="btns"><button class="btn" type="button" data-copy="go:${p.id}">${t("보호자 안내문 복사")}</button>${FRONT_PLACES.includes(p.id)?`<button class="btn line" type="button" data-stamp-open="p-${p.id}">${stamps["p-"+p.id]?t("도장 찍었어요"):t("다녀왔어요 · 도장 찍기")}</button>`:""}</div>
-   </div>`;
+   </div>
+   ${ownBlock("place:"+p.id)}
+   ${placeCredit(p)}${cardsOf(p).length?`<p class="src" style="margin-top:4px">${t("카드 그림의 출처는 각 카드에 적혀 있어요.")}</p>`:""}`;
 }
 
 let SHEET=null;
-function sheetHtml(k,id){if(k==="art"){const a=findArt(id);return [a.title,artHtml(a,true)];}if(k==="make"){const m=findMake(id);return [m.name,makeHtml(m)];}const p=findPlace(id);return [p.name,goHtml(p)];}
-function refreshSheet(){if(!$("#sheet").open||!SHEET||SHEET.k==="art")return;const b=$("#shBody"),y=b.scrollTop,[ti,h]=sheetHtml(SHEET.k,SHEET.id);$("#shTitle").textContent=ti;b.innerHTML=h;capWide();guardImgs(b);b.scrollTop=y;}
+function sheetHtml(k,id){if(k==="art"){const a=findArt(id);return [a.title,artHtml(a,true)];}if(k==="make"){const m=findMake(id);return [m.name,makeHtml(m)];}if(k==="walk"){const w=findWalk(id);return [w.name,walkHtml(w)];}const p=findPlace(id);return [p.name,goHtml(p)];}
+function refreshSheet(){if(!$("#sheet").open||!SHEET||SHEET.k==="art"||SHEET.k==="walk")return;const b=$("#shBody"),y=b.scrollTop,[ti,h]=sheetHtml(SHEET.k,SHEET.id);$("#shTitle").textContent=ti;b.innerHTML=h;capWide();guardImgs(b);b.scrollTop=y;}
 
 /* ---------- 우리 교회 사진: 이 기기의 이 브라우저(IndexedDB)에만 저장하고 어디에도 올리지 않습니다 ---------- */
 const OWN=new Map();               // "make:id" 또는 "place:id" → [{id, url, cap, order}]
@@ -1745,6 +1935,7 @@ document.addEventListener("scroll",e=>{const el=e.target;if(el&&el.classList&&el
 document.addEventListener("click",e=>{
   const fig=e.target.closest(".reel figure");
   if(fig&&!e.target.closest("button, a")){const tr=fig.parentElement,n=tr.children.length;if(n>1)reelGo(tr,([...tr.children].indexOf(fig)+1)%n);return;}
+  const land=e.target.closest("[data-go-land].has");if(land){goPick(land.dataset.goLand);return;}   /* 지도에서 땅을 눌러도 그 지역으로 */
   const el=e.target.closest("button, a");if(!el)return;const ds=el.dataset;
   if(ds.ownAdd||ds.ownOk||"ownCancel" in ds||ds.ownSwap||ds.ownDel||ds.ownUp||"ownExport" in ds||"ownImport" in ds||"ownClear" in ds){ownClick(el,ds);return;}
   if(ds.reelStep){const tr=el.closest(".reel").querySelector(".track"),i=Math.round(tr.scrollLeft/(tr.clientWidth||1))+Number(ds.reelStep);reelGo(tr,Math.max(0,Math.min(tr.children.length-1,i)));return;}
@@ -1755,6 +1946,10 @@ document.addEventListener("click",e=>{
   if(ds.planSet){setPlan([...new Set(plan.concat(ds.planSet==="main"?[...MAIN]:PLAN_SETS[ds.planSet]||[]))]);return;}
   if("planCopy" in ds){copy(planText());return;}
   if("planClear" in ds){if(el.dataset.sure){setPlan([]);toast(t("계획표를 비웠어요."));}else{el.dataset.sure="1";el.textContent=t("한 번 더 누르면 모두 빠져요");}return;}
+  if(ds.goR){goPick(ds.goR);return;}
+  if(ds.goF){GO.f=ds.goF;GO.all=false;paintGo();return;}
+  if("goMore" in ds){GO.all=true;paintGo();const r=$("#goList").querySelectorAll(".gm-row")[findWalk(FP.walks.find(x=>x.r===GO.r)?.id)?3:4];if(r)r.focus();return;}
+  if(ds.walkS||ds.walkT){const w=findWalk(WK.id);if(!w)return;if(ds.walkS){WK.s=Number(ds.walkS);$("#wkNow").innerHTML=walkNow(w);guardImgs($("#wkNow"));document.querySelectorAll("[data-walk-s]").forEach(b=>b.setAttribute("aria-pressed",String(b===el)));}else{WK.tab=Number(ds.walkT);$("#wkPane").innerHTML=walkPane(w);guardImgs($("#wkPane"));keepRows($("#wkPane"));document.querySelectorAll("[data-walk-t]").forEach(b=>b.setAttribute("aria-pressed",String(b===el)));}return;}
   if(ds.evJump){const g=document.querySelectorAll("#evList .ev-month")[Number(ds.evJump)];if(g)g.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});return;}
   if(ds.moPic){const f=el.closest(".mo-feat"),m=f&&findMake(f.dataset.id),i=Number(ds.moPic),p=m&&evPics(m)[i];if(!p)return;MO_I={id:m.id,i};const big=f.querySelector(".mo-big");big.innerHTML=evImg(p,m,true);guardImgs(big);const c=f.querySelector(".mo-cap");if(c)c.innerHTML=moCap(i,p);f.querySelectorAll("[data-mo-pic]").forEach(b=>b.setAttribute("aria-pressed",String(b===el)));return;}
   if(ds.open){const [k,id]=ds.open.split(":");
@@ -1764,7 +1959,7 @@ document.addEventListener("click",e=>{
   if(ds.show){openShow(ds.show);return;}
   if(ds.swing){showState.open=ds.swing==="1";renderShow();return;}
   if(ds.step){const n=showState.a.look.length+1;showState.i=ds.step==="1"?(showState.i+1)%n:Math.max(0,showState.i-1);renderShow();return;}
-  if(ds.copy){const [k,id]=ds.copy.split(":");copy(k==="make"?makeText(findMake(id)):goText(findPlace(id)));return;}
+  if(ds.copy){const [k,id]=ds.copy.split(":");copy(k==="make"?makeText(findMake(id)):k==="walk"?walkText(findWalk(id)):goText(findPlace(id)));return;}
   if(ds.stamp){if(stamps[ds.stamp])delete stamps[ds.stamp];else stamps[ds.stamp]=true;store.set("feel-stamps",stamps);renderStamps();return;}
   if(ds.stampOpen){stamps[ds.stampOpen]=true;store.set("feel-stamps",stamps);renderStamps();el.textContent=t("도장 찍었어요");toast(t("순례 수첩에 도장을 찍었어요."));return;}
   if("wide" in ds){WIDE=!WIDE;try{localStorage.setItem("feel-wide",WIDE?"1":"0");}catch(e){}applyWide();return;}
@@ -1784,6 +1979,7 @@ document.querySelectorAll("[data-practice]").forEach(a=>a.setAttribute("href",pr
 document.querySelectorAll("[data-practice-scene]").forEach(a=>a.setAttribute("href",practiceHref({scene:a.dataset.practiceScene})));
 if(EVPAGE){setSeasonClass(view);initEvents();}else{renderAll();renderGo();}
 renderPlan();renderStamps();renderOwnAll();
+if(!EVPAGE)openFromHash();
 loadOwn().then(()=>{if(OWN.size){if(!EVPAGE){renderAll();renderGo();}renderPlan();}renderOwnAll();});
 </script>
 <script src="a4-motion-video-guard.js" defer></script>

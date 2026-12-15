@@ -22,6 +22,7 @@
 | `tools/feedback-sheet.gs` | 의견을 받는 구글 시트(Apps Script) 코드. 시트에 붙여 넣는 용도이고, GitHub에 함께 올라가도 괜찮습니다 (비밀 정보 없음). 아래 '의견 받는 구글 시트 켜기' |
 | `apple-touch-icon.png` · `icon-192.png` · `icon-512.png` | 휴대폰 홈 화면 아이콘 (`favicon.svg`를 바탕으로 만듦) |
 | `feel.html` | '절기와 그림' 화면 전체 |
+| `feel-places.js` | '절기와 그림'의 가 볼 곳 지도 자료 (2026-12-15). 지역, 국내 27곳, 곳마다 먼저 만나 볼 카드, 정동길 하루 길이 들어 있어요. 곳을 더하거나 여는 때를 고칠 때는 이 파일만 고치면 됩니다(영어 글은 `feel-en.js` 맨 끝). 고친 뒤에는 `feel.html`에서 이 파일을 부르는 줄의 `?v=` 숫자를 올려 주세요. 한 곳의 주소는 `feel.html#place-이름`, 하루 길은 `feel.html#walk-jeongdong` |
 | `feel-en.js` | '절기와 그림' 영어판 글 (주소 끝에 `#en`) |
 | `advent.html` | '절기와 그림'의 '대림절 4주 코스' 페이지 (누가복음 1~2장, 주소 끝에 `#en` 또는 `?lang=en`이면 영어판) |
 | `christmas.html` | '절기와 그림'의 '성탄절 코스' 페이지 |
