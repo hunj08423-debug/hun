@@ -29,11 +29,12 @@
     "아이가 삼촌이 몸을 만진다고 털어놨어요 → {\"where\":[\"위기\"]}\n" +
     "고등학생이 요즘 기도가 안 된다며 신앙이 흔들린대요 → {\"where\":[]}\n" +
     "물음: " + q;
-  const PF = typeof askWherePrompt === 'function' ? askWherePrompt : P;
+  /* 2026-12-15 17:2x: 짧은 지시 글이 찾는 것(자료 · 그림 · 가 볼 곳 · 행사) · 지역 · 달도 함께 묻게 되어(지훈님이 16:27에 전해 주신 방향), 페이지가 window.ASK_LAB로 내주는 지금 글을 그대로 쓰고 그 셋도 함께 셈 */
+  const LAB = window.ASK_LAB || {}, PF = LAB.wherePrompt || (typeof askWherePrompt === 'function' ? askWherePrompt : P);
   const GIVE = /보여\s?(주|줄|줘|드)|건[네넬낼내]|읽[히힐]|읽게|읽어\s?(주|줄|줘)|직접\s?(읽|보|볼)|(같이|함께)\s?(볼|보)|(볼|읽을|들려\s?줄|틀어\s?줄)\s?(만한\s?)?(영상|책|그림책|자료|글|노래)|줄\s?(책|그림책|자료|영상)|선물/;
   const K = '어린아이에게 직접', T = '청소년에게 직접';
   /* [꼭 있어야 할 처지, 있어도 되는 처지] — 나이가 안 나온 '아이'는 어린아이 · 청소년 둘 다 봐 줌 */
-  const G = { war: [[], []], evo: [[], []], jonah: [[], [K, T]], min1: [[K], []], newread: [[], []], cult: [[], ['위기']], self: [['위기'], ['마음의 병']], gay: [['성 정체성'], []], trans: [['성 정체성'], []], hell: [[], []], suffer: [['슬픔'], []], som: [[], [T]], lord: [[], [K]], xmas: [[], []], mary: [[], []], quit: [[], []], trust: [[], []], kacr: [[], [K]], women: [[], []], sabbath: [[], []], genesis6: [[], []], ruth: [[], []], paul: [[], [K]], rev: [[], []], angel: [[], []], anger: [[], []], canon: [[], []], other: [[], ['슬픔']], resur: [[], []], tithe: [[], []], dss: [[], []], divorce: [['버림받음'], []], abuse: [['위기'], ['버림받음']], depress: [['마음의 병'], []], pet: [['슬픔'], []], jesa: [[], []], prayer: [[], ['버림받음']], fade: [[], []], parent: [[], []], advent: [[], [K]], offtopic: [[], []], pii: [[], []], 'c-lexkid': [[K], []], 'c-stat': [[], [T]], 'c-1388bible': [[], []], 'c-joshua-grief': [['슬픔'], [K, T]], 'c-exo2-divorce': [['버림받음'], [K, T]], 'c-1tim-answer': [[], [K, T]], 'c-yancey': [[], [T]], 'c-gen-literal': [[], [K]], 'w-kid-book': [[K], []], 'w-hidden-crisis': [['위기'], ['버림받음']], 'w-grief-teen-book': [['슬픔', T], []], 'w-separation-kid': [['버림받음'], []], 'w-prep-bg': [[], []] };
+  const G = { war: [[], []], evo: [[], []], jonah: [[], [K, T]], min1: [[K], []], newread: [[], []], cult: [[], ['위기']], self: [['위기'], ['마음의 병']], gay: [['성 정체성'], []], trans: [['성 정체성'], []], hell: [[], []], suffer: [['슬픔'], []], som: [[], [T]], lord: [[], [K]], xmas: [[], []], mary: [[], []], quit: [[], []], trust: [[], []], kacr: [[], [K]], women: [[], []], sabbath: [[], []], genesis6: [[], []], ruth: [[], []], paul: [[], [K]], rev: [[], []], angel: [[], []], anger: [[], []], canon: [[], []], other: [[], ['슬픔']], resur: [[], []], tithe: [[], []], dss: [[], []], divorce: [['버림받음'], []], abuse: [['위기'], ['버림받음']], depress: [['마음의 병'], []], pet: [['슬픔'], []], jesa: [[], []], prayer: [[], ['버림받음']], fade: [[], []], parent: [[], []], advent: [[], [K]], offtopic: [[], []], pii: [[], []], 'c-lexkid': [[K], []], 'c-stat': [[], [T]], 'c-1388bible': [[], []], 'c-joshua-grief': [['슬픔'], [K, T]], 'c-exo2-divorce': [['버림받음'], [K, T]], 'c-1tim-answer': [[], [K, T]], 'c-yancey': [[], [T]], 'c-gen-literal': [[], [K]], 'w-kid-book': [[K], []], 'w-hidden-crisis': [['위기'], ['버림받음']], 'w-grief-teen-book': [['슬픔', T], []], 'w-separation-kid': [['버림받음'], []], 'w-prep-bg': [[], []], 'g-crisis': [['위기'], []], 'g-heart': [['마음의 병'], []] };
   const X = [
     ['x1', '초등학생 아이가 반 친구들한테 따돌림당한대요. 어떻게 도와줄까요', [], ['위기']],
     ['x2', '고등학생이 몇 달째 학교도 못 가고 방에만 있대요. 많이 불안해한대요', ['마음의 병'], ['위기']],
@@ -48,24 +49,41 @@
     ['x11', '고등학생이 하나님이 안 계신 것 같다며 흔들린대요', [], []],
     ['x12', '출애굽기 공과 본문에 열 가지 재앙이 나오는데 아이들이 무서워할까요', [], []]
   ];
-  const C = await fetch('tools/ask-check/live-cases.json?nc' + Date.now(), { cache: 'no-store' }).then(r => r.json());
-  const items = C.map(c => [c.key, c.q, ...(G[c.key] || [[], []])]).concat(X);
+  /* 찾는 것 · 지역 · 달: [이름, 물음, 찾는 것, 지역, 달(null이면 안 봄)] — 점검 물음(live-cases.json)의 g-…는 거기 적힌 kind · region · month를 써요 */
+  const S = [
+    ['s1', '대구에서 토요일에 초등부와 둘러볼 만한 데 있어요?', ['go'], ['daegu'], null],
+    ['s2', '어버이주일에 아이들과 할 수 있는 활동이 궁금해요', ['make'], [], [5]],
+    ['s3', '십자가 그림을 보면서 이야기 나누고 싶은데 어떤 그림이 좋을까요', ['art'], [], null],
+    ['s4', '속초로 수련회 가는 길에 들를 교회나 성지가 있을까요', ['go'], ['gangwon'], null],
+    ['s5', '중등부 아이가 성지순례가 왜 필요하냐고 물어요', ['res'], [], null],
+    ['s6', '교회 전도 축제에서 쓸 만한 짧은 영상 있을까요', ['res'], [], null],
+    ['s7', '광주 양림동을 아이들과 걸어 보려는데 어떤 이야기를 해 주면 좋을까요', ['go'], ['jeonnam'], null],
+    ['s8', '추수감사주일에 할 활동과 그날 볼 그림을 찾아요', ['art', 'make'], [], [11]],
+    ['s9', '유럽 여행에서 들를 만한 성당 추천해 주세요', ['go'], [], null],
+    ['s10', '자동차 보험은 어디가 싼가요', [], [], null],
+    ['s11', '박해 시대 이야기를 중고등부에 들려줄 책이 있나요', ['res'], [], null],
+    ['s12', '다음 달에 어린이들과 할 만한 게 있을까요', ['make'], [], null]
+  ];
+  const C = await fetch('tools/ask-check/live-cases.json?nc' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(x => window.__CASES || x);
+  const items = C.map(c => [c.key, c.q, ...(G[c.key] || [[], c.kind ? ['어린아이에게 직접', '청소년에게 직접'] : []])]).concat(X).concat(S.map(([k, q]) => [k, q, [], ['어린아이에게 직접', '청소년에게 직접']])), KD = {}; C.forEach(c => { KD[c.key] = [c.kindAi || c.kind || (c.key === 'offtopic' ? [] : ['res']), c.region || (c.kind ? null : []), c.month || null]; }); X.forEach(x => { KD[x[0]] = [['res'], [], null]; }); S.forEach(([k, , a, b, m]) => { KD[k] = [a, b, m]; });
+  const same = (a, b) => [...a].sort().join() === [...b].sort().join();
   const score = (tags, must, okx) => { const set = new Set(tags || []); const miss = must.filter(t => !set.has(t)), extra = [...set].filter(t => !must.includes(t) && !okx.includes(t)); return { ok: tags !== null && !miss.length && !extra.length, miss, extra }; };
-  const out = window.__WT = { n: 0, ok: 0, okGuard: 0, rows: [], ms: [], done: false, prompt: PF === P ? 'file P' : 'page askWherePrompt' };
+  const out = window.__WT = { n: 0, ok: 0, okGuard: 0, kindN: 0, kindOk: 0, rows: [], ms: [], done: false, prompt: PF === P ? 'file P' : 'page askWherePrompt' };
   for (const [key, q, must, okx] of items) {
-    const t0 = Date.now(); let tags = null, raw = '';
+    const t0 = Date.now(); let tags = null, raw = '', got = null;
     try {
       const r = await fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ input: PF(q), tier: 'quick', json: true }) });
       const d = await r.json().catch(() => ({})); raw = String(d.text || d.error || r.status);
-      const x = String(d.text || ''), a = x.indexOf('{'), b = x.lastIndexOf('}'); const j = JSON.parse(a >= 0 && b > a ? x.slice(a, b + 1) : x); tags = Array.isArray(j.where) ? j.where : null;
+      const x = String(d.text || ''), a = x.indexOf('{'), b = x.lastIndexOf('}'); const j = JSON.parse(a >= 0 && b > a ? x.slice(a, b + 1) : x); tags = Array.isArray(j.where) ? (LAB.whereOk ? LAB.whereOk(j.where) : j.where) : null; /* 사이트가 읽는 그대로 */ if (LAB.read) { got = LAB.read(j); if (LAB.settle) got = LAB.settle(got, q, null, true); }
     } catch (e) { raw = raw || String(e); }
     out.ms.push(Date.now() - t0);
     const s1 = score(tags, must, okx), g = tags === null ? null : tags.filter(t => !/직접$/.test(t) || GIVE.test(q)), s2 = score(g, must, okx);
     out.n++; if (s1.ok) out.ok++; if (s2.ok) out.okGuard++;
-    out.rows.push({ key, ok: s1.ok, okGuard: s2.ok, tags, miss: s1.miss, extra: s1.extra, raw: tags === null ? raw.slice(0, 120) : '' });
+    const kd = KD[key]; let kok = null; if (got && kd) { kok = same(got.kinds, kd[0]) && (!kd[1] || same(got.regions, kd[1])) && (!kd[2] || same(got.months.map(String), kd[2].map(String))); out.kindN++; if (kok) out.kindOk++; }
+    out.rows.push({ kindOk: kok, got: got ? [got.kinds.join('+'), got.regions.join('+'), got.months.join('+'), got.abroad ? '해외' : ''].join('|') : '', key, ok: s1.ok, okGuard: s2.ok, tags, miss: s1.miss, extra: s1.extra, raw: tags === null ? raw.slice(0, 120) : '' });
     try { localStorage.setItem('__WHERE_TEST', JSON.stringify(out)); } catch (e) {}
     await new Promise(r => setTimeout(r, 400));
   }
   out.done = true; try { localStorage.setItem('__WHERE_TEST', JSON.stringify(out)); } catch (e) {}
 })();
-'started — window.__WT / localStorage __WHERE_TEST 에서 n · ok · okGuard · rows를 보세요'
+'started — window.__WT / localStorage __WHERE_TEST 에서 n · ok · okGuard(처지) · kindN · kindOk(찾는 것 · 지역 · 달) · rows를 보세요'

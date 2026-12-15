@@ -91,7 +91,7 @@
   }
 
   function webBibleUrl(passage) {
-    var map = { GEN: "genesis", EXO: "exodus", LEV: "leviticus", DEU: "deuteronomy", JOS: "joshua", PSA: "psalms", ISA: "isaiah", MAT: "matthew", MRK: "mark", LUK: "luke", JHN: "john", ACT: "acts", ROM: "romans", REV: "revelation" };
+    var map = { GEN: "genesis", EXO: "exodus", LEV: "leviticus", DEU: "deuteronomy", JOS: "joshua", RUT: "ruth", PSA: "psalms", ISA: "isaiah", MAT: "matthew", MRK: "mark", LUK: "luke", JHN: "john", ACT: "acts", ROM: "romans", "1CO": "1_corinthians", "2TI": "2_timothy", REV: "revelation" };   /* 룻기 · 고린도전서 · 디모데후서는 2026-12-15 행사를 더하며 */
     var m = /^([A-Z0-9]+)\.(\d+)/.exec(String(passage || ""));
     if (!m || !map[m[1]]) return "https://biblehub.com/web/luke/1.htm";
     return "https://biblehub.com/web/" + map[m[1]] + "/" + m[2] + ".htm";
@@ -139,7 +139,9 @@
 
   /* ---------- 1. cardbook 검증 카드 레지스트리 (실물 WebP 썸네일 초점 좌표 + 열린 질문) ---------- */
   var CB_CV = {
-    "aa-kimkichang":[60,55],"adv-annunciation":[55,50],"adv-calendar":[50,50],"adv-nicholas":[50,35],"an-jw":[50,50],"ath-chora":[55,50],"bal-decani":[55,50],"bb-barton":[50,45],"bb-ehrman":[50,50],"bet-door":[60,85],"bet-giotto":[55,50],"bet-star":[55,65],"book-sinaiticus":[45,50],"bq-angelus":[50,55],"bq-elgreco":[50,40],"bq-thomas":[42,45],"care-vangogh":[42,50],"cl-gods":[5,50],"cus-greccio":[55,60],"dis-pilgrim":[50,50],"eg-redeggs":[50,50],"egy-holyfamily":[40,50],"el-silence":[55,45],"epi-chalk":[50,30],"epi-timkat":[55,50],"ev-candle":[62,50],"gen-servetus":[55,40],"gr-babette":[50,50],"hand-adam":[38,45],"hand-durer":[32,46],"hand-matthew":[50,45],"hand-prodigal":[26,50],"hl-nazareth":[65,50],"hl-olivewood":[50,15],"hw-palm":[45,55],"hymn-well":[50,50],"ic-pilgrim":[5,50],"il-kells":[50,40],"il-moralisee":[58,45],"jf-chosen":[50,50],"kb2-common":[50,40],"kb2-saehangeul":[50,50],"kch-cheongna":[50,55],"kch-geumsan":[45,55],"kc-jeondong":[62,50],"kc-myeongdong":[42,55],"kl-seoseopyeong":[50,55],"kl-sonyangwon":[45,50],"km-bskorea":[50,45],"kor-hulbert":[55,35],"kor-kwon":[55,45],"kor-sorokdo":[42,55],"kp-ganghwa":[50,50],"kp-jeongdong":[65,50],"ksg-saebyeok":[50,50],"lib-strahov":[68,50],"lig-lucia":[50,40],"lig-parol":[45,45],"lig-wreath":[50,50],"mad-vladimir":[50,35],"mor-christingle":[45,55],"mor-star":[35,45],"ms-macau":[50,40],"nat-honthorst":[60,50],"nat-latour":[55,50],"ob-qumran":[50,45],"or-creation":[50,40],"or-faure":[75,50],"orth-nativity":[50,50],"orth-trinity":[48,45],"pas-supper":[50,50],"pil-taize":[50,50],"read-martin":[50,50],"ren-annunciation":[60,45],"ren-isenheim":[48,45],"ren-maesta":[50,50],"rus-theophanes":[50,40],"sai-assisi":[45,50],"sai-hildegard":[50,45],"sb-anne":[50,50],"sb-narnia":[42,50],"sf-sagrada":[50,50],"sh-forgive":[48,50],"sh-pretzel":[65,45],"sil-truce":[50,55],"tb-vasilopita":[50,50]
+    "aa-kimkichang":[60,55],"adv-annunciation":[55,50],"adv-calendar":[50,50],"adv-nicholas":[50,35],"an-jw":[50,50],"ath-chora":[55,50],"bal-decani":[55,50],"bb-barton":[50,45],"bb-ehrman":[50,50],"bet-door":[60,85],"bet-giotto":[55,50],"bet-star":[55,65],"book-sinaiticus":[45,50],"bq-angelus":[50,55],"bq-elgreco":[50,40],"bq-thomas":[42,45],"care-vangogh":[42,50],"cl-gods":[5,50],"cus-greccio":[55,60],"dis-pilgrim":[50,50],"eg-redeggs":[50,50],"egy-holyfamily":[40,50],"el-silence":[55,45],"epi-chalk":[50,30],"epi-timkat":[55,50],"ev-candle":[62,50],"gen-servetus":[55,40],"gr-babette":[50,50],"hand-adam":[38,45],"hand-durer":[32,46],"hand-matthew":[50,45],"hand-prodigal":[26,50],"hl-nazareth":[65,50],"hl-olivewood":[50,15],"hw-palm":[45,55],"hymn-well":[50,50],"ic-pilgrim":[5,50],"il-kells":[50,40],"il-moralisee":[58,45],"jf-chosen":[50,50],"kb2-common":[50,40],"kb2-saehangeul":[50,50],"kch-cheongna":[50,55],"kch-geumsan":[45,55],"kc-jeondong":[62,50],"kc-myeongdong":[42,55],"kl-seoseopyeong":[50,55],"kl-sonyangwon":[45,50],"km-bskorea":[50,45],"kor-hulbert":[55,35],"kor-kwon":[55,45],"kor-sorokdo":[42,55],"kp-ganghwa":[50,50],"kp-jeongdong":[65,50],"ksg-saebyeok":[50,50],"lib-strahov":[68,50],"lig-lucia":[50,40],"lig-parol":[45,45],"lig-wreath":[50,50],"mad-vladimir":[50,35],"mor-christingle":[45,55],"mor-star":[35,45],"ms-macau":[50,40],"nat-honthorst":[60,50],"nat-latour":[55,50],"ob-qumran":[50,45],"or-creation":[50,40],"or-faure":[75,50],"orth-nativity":[50,50],"orth-trinity":[48,45],"pas-supper":[50,50],"pil-taize":[50,50],"read-martin":[50,50],"ren-annunciation":[60,45],"ren-isenheim":[48,45],"ren-maesta":[50,50],"rus-theophanes":[50,40],"sai-assisi":[45,50],"sai-hildegard":[50,45],"sb-anne":[50,50],"sb-narnia":[42,50],"sf-sagrada":[50,50],"sh-forgive":[48,50],"sh-pretzel":[65,45],"sil-truce":[50,55],"tb-vasilopita":[50,50],
+    /* 2026-12-15 더한 행사와 잇는 카드 열 장 */
+    "hymn-abide":[50,45],"art-ichthys":[50,50],"epi2-candlemas":[50,50],"kor-mcglinchey":[50,70],"hymn-jesusloves":[50,50],"eve-oplatek":[45,50],"mor-herrnhut":[50,55],"art-cuzco":[50,45],"km-history":[50,55],"sci-hoteldieu":[50,55]
   };
 
   /* 교사용 참고 팁이 특히 도움이 되는 일부 카드만 접이식 노트를 둡니다 */
@@ -241,7 +243,18 @@
     "kch-geumsan": { deep: false, ko: ["김제 금산교회 ㄱ자 예배당", "양반 주인이 마부 출신 장로를 먼저 세우고 함께 섬긴 한옥 교회", "신분 차별이 엄격하던 시절에 마부였던 분이 먼저 장로로 뽑히고 옛 주인이 기꺼이 따랐을 때 마을이 얼마나 놀랐을까?"], en: ["Gimje Geumsan L-Shaped Church", "Where a landowner honored his former groom as church elder", "In an era of strict social hierarchy, how shocking was it when a former stablehand was chosen elder ahead of his master?"] },
     "kch-cheongna": { deep: false, ko: ["대구 청라언덕", "담쟁이 넝쿨 주택과 첫 사과나무, 학교와 병원이 시작된 언덕", "푸른 담쟁이 언덕 위에 세워진 옛 학교와 병원 길을 걸어 본다면 무엇이 제일 궁금해?"], en: ["Daegu Cheongna Hill", "Ivy-covered homes, early schools, and Daegu’s first apple trees", "Walking up the ivy-covered hill where schools and a hospital began, what detail catches your curiosity?"] },
     "km-bskorea": { deep: false, ko: ["대한성서공회 성경 전시실", "1882년 첫 한글 복음서부터 오늘의 성경까지 한눈에 보는 전시", "140년 전 띄어쓰기도 없던 첫 한글 성경 쪽을 보면 지금 우리가 읽는 글자와 무엇이 제일 다르게 보여?"], en: ["Korean Bible Society Exhibition Hall", "140 years of Korean Bibles from 1882 to today", "Comparing the first 1882 Hangul Gospel without word spaces to a phone Bible today, what stands out?"] },
-    "ksg-saebyeok": { deep: false, ko: ["성탄 새벽송", "등불을 들고 이웃 집 앞에서 캐럴을 부르던 한국 교회 풍습", "추운 성탄절 아침에 문밖에서 친구들이 부르는 따뜻한 노랫소리가 들려오면 어떤 기억으로 남을까?"], en: ["Korean Christmas Dawn Caroling (Saebyeok-song)", "Carrying lanterns door to door on Christmas morning", "How would you feel waking up on a frosty Christmas morning to friends singing softly outside your door?"] }
+    "ksg-saebyeok": { deep: false, ko: ["성탄 새벽송", "등불을 들고 이웃 집 앞에서 캐럴을 부르던 한국 교회 풍습", "추운 성탄절 아침에 문밖에서 친구들이 부르는 따뜻한 노랫소리가 들려오면 어떤 기억으로 남을까?"], en: ["Korean Christmas Dawn Caroling (Saebyeok-song)", "Carrying lanterns door to door on Christmas morning", "How would you feel waking up on a frosty Christmas morning to friends singing softly outside your door?"] },
+    /* 2026-12-15 지훈님 요청(19:12 '성경 구절이나, 역사적인 의미가 있는 것들이라면 … 행사로 기획하고 진행하시는 아이디어')으로 더한 행사와 잇는 카드 열 장. 제목과 물음은 카드 사이트의 글에서 가져왔어요 */
+    "hymn-abide": { deep: false, ko: ["애바이드 위드 미", "축구장에서 함께 부르는 저녁 기도 · 엠마오 이야기에서 온 노랫말", "날이 저물 때 ‘곁에 있어 달라’고 말하고 싶은 사람은 누구야?"], en: ["Abide with Me", "An evening prayer sung in football stadiums, with words from the Emmaus story", "When it grows dark, whom would you like to ask, ‘Stay with me’?"] },
+    "art-ichthys": { deep: false, ko: ["물고기 기호 익투스와 닻", "대리석 비석에 나란히 새긴 물고기와 닻 · 로마", "하얀 돌비석 한가운데에 왜 물고기 두 마리와 배의 닻을 새겼을까?"], en: ["The Ichthys Fish and Anchor", "Fish and an anchor carved side by side on a marble gravestone in Rome", "Why would someone carve two fish and a ship’s anchor in the middle of a white stone?"] },
+    "epi2-candlemas": { deep: false, ko: ["성탄 40일째 성촉절 초 축복과 크레프", "아기 예수를 성전에 데려간 날을 기억하는 촛불 행렬", "계단에 선 사람은 왜 비둘기 바구니와 불 켜진 긴 초를 함께 들고 있을까?"], en: ["Candlemas, the Fortieth Day of Christmas", "A candle procession for the day the baby Jesus was taken to the temple", "Why is the person on the steps carrying both a basket of doves and a long lit candle?"] },
+    "kor-mcglinchey": { deep: false, ko: ["맥그린치 신부와 이시돌 목장", "제주 들판의 ‘돼지 신부’", "이 신부님 별명은 ‘돼지 신부’였대. 왜 그런 별명이 생겼을까?"], en: ["Father McGlinchey and the Isidore Farm", "The ‘pig priest’ of the fields of Jeju", "People called him ‘the pig priest.’ How do you think he got that nickname?"] },
+    "hymn-jesusloves": { deep: false, ko: ["예수 사랑하심은", "소설 속 아픈 아이를 달래던 시", "이 노래는 원래 이야기책 속에 나왔대. 누구에게 들려준 말이었을까?"], en: ["Jesus Loves Me", "A poem that comforted a sick child in a novel", "This song first appeared in a storybook. Who do you think it was meant to comfort?"] },
+    "eve-oplatek": { deep: true, ko: ["폴란드의 오플라테크", "성탄 전야에 서로 떼어 주며 복을 비는 얇은 빵", "이 얇은 빵을 나눠 먹기 전에 사람들은 무엇을 할까?"], en: ["Poland’s Opłatek", "A thin Christmas Eve bread, broken and shared with a blessing", "What do you think people do before they share this thin bread?"] },
+    "mor-herrnhut": { deep: false, ko: ["헤른후트와 ‘로중’", "300년 가까이 이어진 오늘의 한 구절", "매일 아침 좋은 말 한 줄을 고르는 마을이 있대. 그 말은 어디까지 갔을까?"], en: ["Herrnhut and the ‘Losung’", "One verse for each day, for nearly 300 years", "There is a village that picks one good line every morning. How far do you think those words have traveled?"] },
+    "art-cuzco": { deep: false, ko: ["쿠스코 화파의 최후의 만찬", "안데스 잔치 음식이 오른 식탁 그림 · 페루 쿠스코 대성당", "예수님 앞 큰 쟁반 위의 구운 요리는 무엇일까?"], en: ["The Last Supper of the Cuzco School", "An Andean feast on the table · Cuzco Cathedral, Peru", "What do you think the roasted dish on the big plate in front of Jesus is?"] },
+    "km-history": { deep: false, ko: ["한국기독교역사문화관", "북한산 자락에 연 140년 이야기", "내가 날마다 쓰는 물건 가운데, 100년 뒤 박물관에 놓일 만한 것은 무엇일까?"], en: ["Korea Christian History and Culture Museum", "140 years of stories at the foot of Bukhansan, Seoul", "Which of the things you use every day might end up in a museum 100 years from now?"] },
+    "sci-hoteldieu": { deep: false, ko: ["하느님의 여관 오텔 디외와 중세 구빈원", "가난하고 아픈 사람을 돌보던 중세의 병원 · 프랑스 본", "성당처럼 높은 나무 천장 아래 왜 침대들이 줄지어 놓여 있을까?"], en: ["Hôtel-Dieu, ‘God’s Inn’", "A medieval hospital for the poor and the sick · Beaune, France", "Why do you think rows of beds stand under a wooden ceiling as high as a church’s?"] }
   };
 
   /* 2026-12-12 지훈 님 요청 — 절기와 그림 「수태고지」 창의 '함께 펼쳐 볼 그림과 본문'에 같은 그림이 두 번 나오고,
@@ -613,6 +626,20 @@
     "make:creation":     { cb: ["il-moralisee", "sai-assisi"], bj: ["GEN.1.26-31", "창세기 1:26~31", "Genesis 1:26–31"] },
     "make:treasure":     { cb: ["km-bskorea", "kp-jeongdong"], bj: ["LUK.22.19-20", "누가복음 22:19~20", "Luke 22:19–20"] },
     "make:sukkot":       { cb: ["bet-star"], bj: ["LEV.23.40-43", "레위기 23:40~43", "Leviticus 23:40–43"] },
+    /* 2026-12-15 더한 행사 열세 가지 */
+    "make:emmaus":       { cb: ["hymn-abide"], bj: ["LUK.24.13-35", "누가복음 24:13~35", "Luke 24:13–35"] },
+    "make:galilee":      { cb: ["art-ichthys"], bj: ["JHN.21.1-17", "요한복음 21:1~17", "John 21:1–17"] },
+    "make:ruth":         { cb: ["bq-angelus"], bj: ["RUT.2.1-23", "룻기 2장", "Ruth 2"] },
+    "make:john":         { cb: [], bj: ["LUK.1.57-66", "누가복음 1:57~66", "Luke 1:57–66"] },
+    "make:elders":       { cb: ["epi2-candlemas"], bj: ["2TI.1.5", "디모데후서 1:5", "2 Timothy 1:5"] },
+    "make:potato":       { cb: ["kor-mcglinchey"], bj: ["1CO.3.6-9", "고린도전서 3:6~9", "1 Corinthians 3:6–9"] },
+    "make:vbs100":       { cb: ["hymn-jesusloves", "kp-jeongdong"], bj: ["MRK.10.13-16", "마가복음 10:13~16", "Mark 10:13–16"] },
+    "make:lammas":       { cb: ["eve-oplatek"], bj: ["LEV.23.9-14", "레위기 23:9~14", "Leviticus 23:9–14"] },
+    "make:grape":        { cb: ["rus-theophanes"], bj: ["MRK.9.2-8", "마가복음 9:2~8", "Mark 9:2–8"] },
+    "make:lovefeast":    { cb: ["mor-herrnhut"], bj: ["ACT.2.46-47", "사도행전 2:46~47", "Acts 2:46–47"] },
+    "make:worldbread":   { cb: ["art-cuzco", "tb-vasilopita"], bj: ["1CO.10.16-17", "고린도전서 10:16~17", "1 Corinthians 10:16–17"] },
+    "make:stones":       { cb: ["km-history"], bj: ["JOS.4.1-9", "여호수아 4:1~9", "Joshua 4:1–9"] },
+    "make:samaritan":    { cb: ["sci-hoteldieu"], bj: ["LUK.10.25-37", "누가복음 10:25~37", "Luke 10:25–37"] },
 
     "place:ganghwa":    { cb: ["kp-ganghwa", "aa-kimkichang"] },
     "place:yanghwajin": { cb: ["kor-hulbert", "km-bskorea"] },
@@ -1296,6 +1323,11 @@
     '</section>';
   }
 
+  /* 2026-12-15 절기와 그림 준비 노트와 도우미가 같은 성경 장절을 보여 주려고 더함 — 여기 적힌 본문 이름만 건네요(뒤에 붙은 ' · 설명'은 뺌) */
+  function feelPassage(kind, id, en) {
+    var spec = FEEL_BRIDGE[kind + ":" + id];
+    return spec && spec.bj ? String(en ? spec.bj[2] : spec.bj[1]).split(" · ")[0] : "";
+  }
   function feelLinksHtml(kind, id, en) {
     var spec = FEEL_BRIDGE[kind + ":" + id];
     return sisterCardsBlockHtml(spec, !!en, "함께 펼쳐 볼 그림과 본문", "Related Art & Passages");
@@ -1386,6 +1418,7 @@
     practiceLink: practiceLink,
     steppingBoxHtml: steppingBoxHtml,
     feelLinksHtml: feelLinksHtml,
+    feelPassage: feelPassage,
     encodePack: encodePack,
     decodePack: decodePack,
     renderPackView: renderPackView,

@@ -103,7 +103,7 @@ Object.assign(FEEL_EN.make, {
   wreath: {
     name: "Advent wreath", title: "Waiting, one candle at a time", branch: "Protestant", origin: "Began in the Lutheran church · Hamburg, Germany, 1839",
     when: "Make it the week before the first Sunday of Advent", time: "40 minutes", keep: "A small wreath to take home",
-    story: ["In Hamburg, Germany, in 1839, Pastor Johann Wichern put candles on a wooden wreath as big as a cartwheel, in a home where children in need lived together.", "They lit one red candle each day and one white candle each Sunday as they waited for Christmas.", "Today's Advent wreath with four candles began there."],
+    story: ["In Hamburg, Germany, in 1839, Johann Wichern, who had founded a home for children in need, put candles on a wooden cartwheel.", "They lit one candle a day as they waited for Christmas, red on weekdays and white on Sundays.", "Today's Advent wreath with four candles began there."],
     root: "A waiting in which light grows a little more each day in the dark.",
     need: ["Paper plates or a round wreath frame", "Pine cones, leaves, colored paper", "4 child-safe LED candles", "Double-sided tape"],
     steps: ["Cut out the middle of a paper plate to make a ring.", "Decorate the wreath with pine cones and leaves.", "Stand up four candles and decide the order for lighting one more each week.", "Take it home and light it with the family every Sunday in Advent."],
@@ -155,7 +155,7 @@ Object.assign(FEEL_EN.make, {
   lucia: {
     name: "Saint Lucia Day", title: "A candle procession on the darkest day", branch: "Protestant", origin: "Church of Sweden (Lutheran) · December 13",
     when: "Around December 13", time: "40 minutes", keep: "A paper crown of candles",
-    story: ["When the days are shortest, children in Sweden walk in white robes, carrying candles and singing.", "Lucia, at the front, wears a crown of candles on her head.", "It is a day of waiting for the light that comes when the darkness is longest."],
+    story: ["On December 13, the longest night of the year by the old calendar, children in Sweden walk in white robes, carrying candles and singing.", "Lucia, at the front, wears a crown of candles on her head.", "It is a day of waiting for the light that comes when the darkness is longest."],
     root: "A light that shines in the darkest time.",
     need: ["White robes (large white T-shirts)", "Red sashes", "LED candles", "Card stock and green paper"],
     steps: ["Make crowns by attaching green leaves and LED candles to a paper band.", "Turn off the lights, walk in a line, and sing carols.", "When the song ends, share bread together."],
@@ -176,7 +176,7 @@ Object.assign(FEEL_EN.make, {
   vasilopita: {
     name: "Vasilopita", title: "New Year bread with the first slice to share", branch: "Orthodox", origin: "Greek Orthodox Church · January 1",
     when: "First Sunday of the new year", time: "30 minutes", keep: "The star sticker found under a plate",
-    story: ["In the Greek Orthodox Church, families share a bread baked with a coin hidden inside on New Year's Day.", "The first slice is set aside for Jesus, and then slices are shared with family and guests in turn.", "The bread carries the story of Saint Basil, who helped poor neighbors."],
+    story: ["In the Greek Orthodox Church, families share a bread baked with a coin hidden inside on New Year's Day.", "The first slice is for Jesus. Slices for Mary, for Saint Basil, and for the poor are set aside next, and then everyone gathered gets one.", "The bread carries the story of Saint Basil, who helped poor neighbors."],
     root: "Beginning the new year by sharing.",
     need: ["A large loaf or pound cake", "One star sticker", "Plates"],
     steps: ["Without the children seeing, stick a star under one plate.", "Cut the first slice for Jesus and put it in a basket to send to a neighbor.", "Share the bread in turn, and bless the child who finds the star together."],
@@ -186,7 +186,7 @@ Object.assign(FEEL_EN.make, {
   starsingers: {
     name: "Star singers", title: "Dressed as the wise men, house to house", branch: "Catholic", origin: "German Catholic Church · Epiphany, January 6",
     when: "The Sunday nearest Epiphany (January 6)", time: "Half a day", keep: "A paper crown and star",
-    story: ["In Germany, around the new year, children dress as the wise men and carry a star from house to house.", "They sing, bless the home, and collect an offering for children in need around the world.", "They chalk the year and C+M+B on the door frame, the first letters of the Latin for 'May Christ bless this house.'"],
+    story: ["In Germany, around the new year, children dress as the wise men and carry a star from house to house.", "They sing, bless the home, and collect an offering for children in need around the world.", "They chalk the year and C+M+B on the door frame. The letters first stood for the names of the three wise men. Today they are read as the Latin for 'May Christ bless this house.'"],
     root: "Children helping other children, carrying joy as they go.",
     need: ["Paper crowns", "A gold star on a stick", "Chalk", "A small offering box"],
     steps: ["Make crowns and a star, and practice one carol.", "Visit the homes of elders or neighborhood shops that have agreed ahead of time.", "Sing and share a one-line blessing.", "Decide together with the children where the offering will go."],
@@ -196,7 +196,7 @@ Object.assign(FEEL_EN.make, {
   questions: {
     name: "The four questions", title: "A meal that begins with a child's question", branch: "Jewish tradition", origin: "Jewish tradition · Passover",
     when: "Around the week before Easter", time: "20 minutes", keep: "A card with the question I asked today",
-    story: ["In Jewish families, the Passover evening meal begins with a child's question.", "When the youngest child asks, 'Why is this night different from all other nights?', the adults answer with the story of leaving Egypt.", "The order of service even teaches different answers for a wise child, a defiant child, a simple child, and a child who doesn't yet know how to ask."],
+    story: ["On Passover evening in Jewish families, the telling of the old story begins with a child's question.", "When the youngest child asks, 'Why is this night different from all other nights?', the adults answer with the story of leaving Egypt.", "The order of service even teaches different answers for a wise child, a defiant child, a simple child, and a child who doesn't yet know how to ask."],
     root: "The wisdom that questions are not to be stopped. They are doors that open the story.",
     need: ["Question cards", "Pencils"],
     steps: ["At snack time, one child begins: 'Why is today different from other days?'", "Briefly tell how Jesus also shared the Passover meal with his disciples.", "Each child writes one thing they wonder about on a card and asks it, and you look for answers together."],
@@ -249,7 +249,7 @@ Object.assign(FEEL_EN.make, {
   thanks: {
     name: "Thanksgiving fruit basket", title: "Fruit with a thank-you on each one", branch: "Korean churches", origin: "Korean churches · third Sunday of November",
     when: "Thanksgiving Sunday", time: "20 minutes", keep: "A photo of our thank-you notes",
-    story: ["Most Korean Protestant churches keep Thanksgiving on the third Sunday of November, a date passed on by American missionaries.", "They decorate the front of the sanctuary with fruit and grain and give thanks for the year.", "Some churches now keep thanksgiving at Chuseok, the Korean harvest holiday."],
+    story: ["Most Korean Protestant churches keep Thanksgiving on the third Sunday of November. In 1914 the Presbyterian assembly chose November, recalling the day missionaries first came to Korea, and churches discussed the date several times after that.", "They decorate the front of the sanctuary with fruit and grain and give thanks for the year.", "Some churches now keep thanksgiving at Chuseok, the Korean harvest holiday."],
     root: "A day to count, one by one, what we received this year.",
     need: ["A small basket", "One piece of fruit per child", "Thank-you notes and tape"],
     steps: ["Tape a note with one thing you are thankful for onto a piece of fruit.", "Gather the fruit in a basket and place it at the front of the sanctuary.", "After the service, share the fruit with neighbors."],
@@ -293,7 +293,7 @@ Object.assign(FEEL_EN.make, {
   handwash: {
     name: "Washing each other's hands", title: "The night he washed the disciples' feet", branch: "Many churches", origin: "Many churches · Maundy Thursday",
     when: "The Thursday before Easter", time: "30 minutes", keep: "A thank-you note from my partner",
-    story: ["On the night of the Last Supper, Jesus wrapped a towel around his waist and washed his disciples' feet himself.", "In those days, washing feet was a job for the lowest person in the house.", "So many churches wash each other's feet on this day. With children, washing hands is plenty."],
+    story: ["On the night of the Last Supper, Jesus wrapped a towel around his waist and washed his disciples' feet himself.", "In those days, washing feet was a job for the lowest person in the house.", "So many churches hold a foot washing on this day. With children, washing hands is plenty."],
     root: "The highest one did the lowest work.",
     need: ["A basin and warm water", "Towels", "Small notes"],
     steps: ["Sit down in pairs.", "One person pours water over their partner's hands, washes them, and dries them with a towel.", "Switch roles.", "Write a note saying what you are thankful for about your partner, and give it to them."],
@@ -303,7 +303,7 @@ Object.assign(FEEL_EN.make, {
   alleluia: {
     name: "Burying the alleluia", title: "Bury it for Lent, bring it out at Easter", branch: "Many churches", origin: "Began in the medieval church · Lent and Easter",
     when: "Bury it the Sunday before Lent begins, and bring it out at Easter", time: "20 minutes, twice", keep: "The alleluia banner we brought back out",
-    story: ["The early church did not sing 'Alleluia' during Lent.", "So before Lent began, some churches put a banner with 'Alleluia' on it into a box and buried it.", "Then on Easter morning they brought it out again and shouted it loudly."],
+    story: ["Long ago, churches in Western Europe did not sing 'Alleluia' during Lent.", "So as Lent drew near, some churches wrote 'Alleluia' on a board or a piece of parchment and buried it in the churchyard.", "Then at Easter they dug it up and carried it back into the church."],
     root: "Easter joy that bursts out all the bigger for the waiting.",
     need: ["A cloth or paper banner", "Paints or colored pencils", "A box"],
     steps: ["The children decorate an 'Alleluia' banner together.", "On the Sunday before Lent, put it in the box and set it in a corner of the church.", "On Easter morning, open the box, lift up the banner, and shout 'Alleluia!'"],
@@ -364,7 +364,7 @@ Object.assign(FEEL_EN.make, {
   illum: {
     name: "Illuminated first letters", title: "Decorating the first letter of a verse, as in a monastery", branch: "Catholic", origin: "Handwritten Bibles of medieval monasteries",
     when: "Any time", time: "40 minutes", keep: "A Bible verse I decorated",
-    story: ["Before there were printing presses, monks copied the Bible by hand.", "They wrote the first letter of each chapter large and decorated it with gold and vines, so readers would open the Word with joy.", "Korean churches have a tradition of copying the Bible by hand, too."],
+    story: ["Before there were printing presses, monks copied the Bible by hand.", "They wrote the first letter of each chapter large and decorated it with care, in gold and with vines.", "Korean churches have a tradition of copying the Bible by hand, too."],
     root: "Hands that honor the Word with beauty.",
     need: ["Drawing paper", "Gold and silver pens", "Colored pencils or paints"],
     steps: ["Choose a favorite Bible verse.", "Write its first letter large and decorate it with a border and patterns.", "Carefully write out the rest of the verse."],
@@ -393,7 +393,7 @@ Object.assign(FEEL_EN.make, {
   livenativity: {
     name: "Living nativity", title: "Christmas with real sheep", branch: "Many churches", origin: "Many churches · around Christmas",
     when: "The Sunday afternoon before Christmas", time: "Half a day", keep: "A group photo dressed as shepherds",
-    story: ["Ever since Francis showed Christmas with a real ox and donkey in a cave in 1223, many churches have set up nativity scenes with people and animals.", "The children become shepherds and wise men, and sheep or rabbits join them in the yard.", "It's a Christmas that opens outward, where passing neighbors stop to watch."],
+    story: ["Ever since Francis showed Christmas with a real ox and donkey in a cave in 1223, churches have set up nativity scenes with figures, or with people and animals together.", "The children become shepherds and wise men, and sheep or rabbits join them in the yard.", "It's a Christmas that opens outward, where passing neighbors stop to watch."],
     root: "Seeing Christmas right before our eyes: the Word became flesh and came to live among us.",
     need: ["Shepherd and wise men costumes (cloth and string are enough)", "A small stable backdrop and straw", "An animal petting farm booking (optional)", "Hot tea and snacks"],
     steps: ["Assign roles and read Luke 2 together.", "Set up a stable in the churchyard.", "At set times, act out a short scene and hand neighbors a cup of hot tea.", "At the end, sing carols all together."],
@@ -404,7 +404,7 @@ Object.assign(FEEL_EN.make, {
   sukkot: {
     name: "Thanksgiving shelter camp", title: "Under a roof where you can see the stars", branch: "Sunday school activity", origin: "From the Bible's wilderness story · around Thanksgiving",
     when: "Autumn, around Thanksgiving", time: "Half a day (or overnight)", keep: "A group photo in front of the shelter, and thanksgiving fruit",
-    story: ["The Bible tells how, at the autumn harvest, the people of Israel stayed in shelters made of branches and remembered how God was with them in the wilderness (Leviticus 23).", "They covered the roof loosely so the stars showed through, and they ate and talked inside.", "We are not trying to keep that feast. We borrow the story to thank God for being with us all year, at Thanksgiving. Build a shelter in the churchyard and spend an evening there, or even a night."],
+    story: ["The Bible tells how, at the autumn harvest, the people of Israel stayed in shelters made of branches and remembered how God was with them in the wilderness (Leviticus 23).", "In later times Jewish families covered the roof loosely so the stars showed through, and they ate and talked inside.", "We are not trying to keep that feast. We borrow the story to thank God for being with us all year, at Thanksgiving. Build a shelter in the churchyard and spend an evening there, or even a night."],
     root: "The joy of remembering God, who was with them even in the wilderness, where they had little.",
     need: ["Bamboo poles or lumber, string", "Branches, leaves, straw (for the roof)", "Mats and lanterns", "Harvest fruit and snacks"],
     steps: ["In the daytime, put up the frame together and cover the roof with branches, loosely so you can see the stars!", "Decorate the shelter with fruit and drawings.", "In the evening, eat inside the shelter and share the wilderness story and things you are thankful for.", "If you stay overnight, make sure there are plenty of adults and that guardians have agreed."],
@@ -711,6 +711,7 @@ FEEL_EN.ui = {
   "(저작자와 이용 조건은 링크에서. 크기를 줄여 실었습니다.)": "(See the link for the author and terms of use. Resized for this page.)",
   "선생님 준비 노트": "Teacher's prep notes",
   "다음은 {date}": "next: {date}",
+  "지금부터 {date}까지 할 수 있어요": "you can do it any time until {date}",
   "시간": "Time",
   "손에 남는 것": "Keepsake",
   "이렇게 해요": "How to do it",
@@ -1179,8 +1180,8 @@ Object.assign(FEEL_EN.ui, {
   "카드 그림의 출처는 각 카드에 적혀 있어요.": "Credits for the card pictures are on each card.",
   "모두": "All", "주일 오후에": "Sunday afternoon", "어린이와": "With children",
   "장소 고르기": "Choose places", "지역 고르기": "Choose a region", "들르는 곳 고르기": "Choose a stop",
-  "서울": "Seoul", "인천": "Incheon", "경기": "Gyeonggi", "강원": "Gangwon", "충북": "Chungbuk", "대전·세종": "Daejeon·Sejong", "충남": "Chungnam", "전북": "Jeonbuk",
-  "전남광주": "Jeonnam-Gwangju", "경북": "Gyeongbuk", "대구": "Daegu", "경남": "Gyeongnam", "부산": "Busan", "울산": "Ulsan", "제주": "Jeju", "울릉도·독도": "Ulleungdo · Dokdo",
+  "서울": "Seoul", "인천": "Incheon", "경기": "Gyeonggi", "강원": "Gangwon", "충북": "Chungbuk", "대전·세종": "Daejeon·\u200BSejong", "충남": "Chungnam", "전북": "Jeonbuk",
+  "전남광주": "Jeonnam-\u200BGwangju", "경북": "Gyeongbuk", "대구": "Daegu", "경남": "Gyeongnam", "부산": "Busan", "울산": "Ulsan", "제주": "Jeju", "울릉도·독도": "Ulleungdo · Dokdo",
   "이름만 적힌 곳은 지금 조사하고 있어요.": "We are still researching the regions shown by name only.",
   "{n}곳": "{n} places", "{name} {n}곳": "{name}, {n} places", "{n}곳 더 보기": "Show {n} more", "해외 {n}곳": "{n} places overseas",
   "주일 오후에 갈 수 있어요": "open on Sunday afternoons", "어린이와 가기 좋아요": "good with children", "고른 조건에 맞는 곳이 없어요": "No places match this filter",
@@ -1201,7 +1202,7 @@ Object.assign(FEEL_EN.ui, {
   "공세리성당": "Gongseri Church", "솔뫼성지 생가(일부)": "The birthplace at Solmoe (detail)", "해미국제성지": "Haemi International Shrine", "전동성당": "Jeondong Cathedral", "치명자산 성지": "Chimyeongjasan Shrine",
   "두동교회 옛 예배당": "The old chapel of Dudong Church", "소록도 바닷가": "The shore of Sorokdo", "여수 애양원": "Aeyangwon, Yeosu", "목포 유달산": "Yudalsan, Mokpo", "계산성당": "Gyesan Cathedral", "맥그린치 신부의 무덤": "The grave of Father McGlinchey",
   "성경번역자회": "Bible Committee of Korea", "전한(코리아넷)": "Jeon Han (Korea.net)", "기여자": "Wikimedia contributor", "저작자 표시": "Attribution",
-  "한국관광공사": "Korea Tourism Organization", "한국관광공사 정지훈": "Korea Tourism Organization, Jeong Ji-hun", "공공누리 제1유형": "KOGL Type 1",
+  "한국관광공사": "Korea Tourism Organization", "한국관광공사 정지훈": "Korea Tourism Organization, Jeong Ji-hun", "공공누리 제1유형": "KOGL Type 1", "한국관광콘텐츠랩": "Korea Tourism Content Lab", "손정원": "Son Jeong-won", "윤석운": "Yun Seok-un", "한국관광공사 송재근": "Korea Tourism Organization, Song Jae-geun", "한국관광공사 박은경": "Korea Tourism Organization, Park Eun-gyeong", "김형민": "Kim Hyeong-min", "박장용": "Park Jang-yong", "이범수": "Lee Beom-su", "김지호": "Kim Ji-ho", "김찬영": "Kim Chan-yeong", "천건엽": "Cheon Geon-yeop", "이창훈": "Lee Chang-hun",
   "서울시 미디어허브: 명동성당, 알고 보면 더 새롭다": "Seoul Media Hub: Myeongdong Cathedral (Korean)", "서울 중구청: 순례역사길": "Jung-gu Office, Seoul: Pilgrimage History Walk (Korean)", "서울시 미디어허브: 한국기독교역사문화관": "Seoul Media Hub: Korea Christian History and Culture Museum (Korean)",
   "명동대성당: 미사 시간과 사무실 안내": "Myeongdong Cathedral: Mass times and office hours (Korean)", "1898 광장: 이용 안내": "1898 Plaza: visitor information (Korean)", "서울대교구: 가톨릭미술이야기 해설": "Archdiocese of Seoul: Catholic Art Story tour (Korean)", "배재학당역사박물관: 관람 안내": "Pai Chai Hakdang History Museum: visiting (Korean)",
   "한국정교회 대교구: 지역 성당 안내": "Orthodox Metropolis of Korea: our parishes (Korean)", "서울관광재단: 서울주교좌성당": "Seoul Tourism Organization: Anglican Cathedral (Korean)",
@@ -1210,10 +1211,11 @@ Object.assign(FEEL_EN.ui, {
   "아주경제: 교황이 찾은 성지": "Aju Business Daily: shrines the Pope visited (Korean)", "파이낸셜뉴스: 해미국제성지": "Financial News: Haemi International Shrine (Korean)", "서울신문: 전동성당": "Seoul Shinmun: Jeondong Cathedral (Korean)",
   "한국민족문화대백과사전: 천주교 순교자 묘": "Encyclopedia of Korean Culture: tomb of Catholic martyrs (Korean)", "한국학중앙연구원: 두동교회 구 본당": "Academy of Korean Studies: the old chapel of Dudong Church (Korean)",
   "위키백과: 소록도": "Wikipedia: Sorokdo (Korean)", "위키백과: 마가렛 피사렉": "Wikipedia: Margaritha Pissarek (Korean)", "다음 뉴스: 윤기 이사장 이야기(2025)": "Daum News: the story of her son Yun Ki, 2025 (Korean)", "서울신문: 계산성당": "Seoul Shinmun: Gyesan Cathedral (Korean)",
+  "한국관광공사 열린관광: 한국기독교역사박물관": "Korea Tourism Organization accessible travel: Korean Christian History Museum (Korean)", "경기관광공사: 한국기독교역사박물관": "Gyeonggi Tourism Organization: Korean Christian History Museum (Korean)", "안산시: 최용신기념관": "Ansan City: Choi Yong-sin Memorial Hall (Korean)", "한국민족문화대백과사전: 샘골교회": "Encyclopedia of Korean Culture: Saemgol Church (Korean)", "화성시독립운동기념관": "Hwaseong Independence Movement Memorial (Korean)", "한국관광공사 열린관광: 화성시독립운동기념관": "Korea Tourism Organization accessible travel: Hwaseong Independence Movement Memorial (Korean)", "한국민족문화대백과사전: 수원 제암리 참변": "Encyclopedia of Korean Culture: the Jeam-ri massacre (Korean)", "홍천군: 한서남궁억기념관": "Hongcheon County: Hanseo Namgung Eok Memorial (Korean)", "한국민족문화대백과사전: 모곡학교": "Encyclopedia of Korean Culture: Mogok School (Korean)", "한국관광공사 열린관광: 풍수원성당": "Korea Tourism Organization accessible travel: Pungsuwon Church (Korean)", "한국민족문화대백과사전: 횡성 풍수원성당": "Encyclopedia of Korean Culture: Pungsuwon Church (Korean)", "충청북도 어울리길: 탑동 양관": "North Chungcheong Province: Tap-dong missionary houses (Korean)", "한국민족문화대백과사전: 청주 탑동 양관": "Encyclopedia of Korean Culture: Tap-dong missionary houses (Korean)", "배론성지": "Baeron Shrine (Korean)", "한국관광공사 열린관광: 배론성지": "Korea Tourism Organization accessible travel: Baeron Shrine (Korean)", "대전관광공사: 오정동 선교사촌": "Daejeon Tourism Organization: Ojeong-dong missionary village (Korean)", "인돈학술원": "The Linton Academy, Hannam University (Korean)", "천주교 청주교구: 부강 성당": "Diocese of Cheongju: Bugang Church (Korean)", "세종시 소식지: 부강성당": "Sejong City news: Bugang Church (Korean)", "손양원 목사 기념관": "Rev. Son Yang-won Memorial (Korean)", "한국민족문화대백과사전: 손양원": "Encyclopedia of Korean Culture: Son Yang-won (Korean)", "국가유산청: 진주 문산성당": "Korea Heritage Service: Munsan Church, Jinju (Korean)", "한국기독교선교박물관": "Korean Christian Mission Museum (Korean)", "한국관광공사 열린관광: 한국기독교선교박물관": "Korea Tourism Organization accessible travel: Korean Christian Mission Museum (Korean)", "국가유산청: 울산 언양성당과 사제관": "Korea Heritage Service: Eonyang Church and rectory, Ulsan (Korean)", "대구제일교회: 대구기독교역사관": "Daegu Jeil Church: Daegu Christian History Museum (Korean)", "한국관광공사 열린관광: 대구기독교역사관": "Korea Tourism Organization accessible travel: Daegu Christian History Museum (Korean)", "제주관광공사: 방주교회": "Jeju Tourism Organization: Bangju Church (Korean)",
   "서울 중구청: 정동 한바퀴 해설": "Jung-gu Office, Seoul: guided loop of Jeongdong (Korean)", "서울시 미디어허브: 배재학당역사박물관": "Seoul Media Hub: Pai Chai Hakdang History Museum (Korean)", "한국관광공사 정보: 중명전": "Korea Tourism Organization info: Jungmyeongjeon (Korean)", "한국관광공사 정보: 정동교회": "Korea Tourism Organization info: Chungdong Church (Korean)"
 });
 Object.assign(FEEL_EN.captions, {
-  "go-bethel": "Bethel Chapel, built of red brick, with a round window in its square bell tower.", "go-myeongdong": "A red-brick cathedral among tall buildings, with its clock tower on the left.", "go-history": "An Underwood typewriter (1945 model). This is not the museum itself, but a typewriter by the same company as one on display.",
+  "go-bethel": "Bethel Chapel, built of red brick, with a round window in its square bell tower.", "go-myeongdong": "A red-brick cathedral among tall buildings, with its clock tower on the left.", "go-myeongdong-2": "The cathedral on its hill. Even among tall buildings, the pointed tower catches your eye first.", "go-myeongdong-3": "A tall window in the brick wall. Count the flowers in the coloured glass.", "go-myeongdong-4": "The cathedral at night. The tower comes closer as you climb the steps.", "go-gyesan-2": "Inside. The arched ceiling runs all the way to the altar.", "go-gyesan-3": "A stained-glass window of a saint holding a book and an axe.", "go-jeoldusan-2": "The museum is on the left, and the church is up the steps, with a square tower above it.", "go-jeoldusan-3": "A tree-lined path at the shrine, good for a slow walk and a talk.", "go-haemi-2": "A round church with eaves like a traditional Korean house. Above the door, Jesus stands with open arms.", "go-haemi-3": "The Haemi Martyrs' Tower and the round grave in front of it.", "go-solmoe-2": "The rebuilt house where Father Kim Dae-geon was born. A statue sits in prayer in the yard.", "go-solmoe-3": "A path through the pines. 'Solmoe' means a small hill covered with pine trees.", "go-solmoe-4": "Red light from the stained glass fills the church.", "go-jeondong-2": "Looking up at three towers, a tall one in the middle and a small one on each side.", "go-jeondong-3": "Jeondong Cathedral from above at dusk, with the city of Jeonju behind it (2018).", "go-jeongdong-5": "The old classroom building of Pai Chai Hakdang, now the Pai Chai Hakdang History Museum (2013).", "go-jeongdong-6": "Simpson Memorial Hall at Ewha Girls' High School, a red-brick building from 1915 (2013).", "go-jeongdong-7": "Inside Jungmyeongjeon, where the Protectorate Treaty was forced on Korea in 1905 (2014).", "go-yangnim-5": "The Wilson house at the top of the steps, home to a missionary family about a hundred years ago.", "go-gongseri-2": "Gongseri Cathedral in summer. The door is at the top of the steps.", "go-gongseri-3": "A huge tree in the church yard. How many people would it take to hug it?", "go-gongseri-4": "A stable with a Korean lattice window. Can you find who is standing around baby Jesus? (January 2013)", "go-anglican-2": "Rows of arched windows behind the autumn leaves (2013).", "go-anglican-3": "The golden mosaic at the front, with Jesus at the top (2013).", "go-isidore-2": "Horses grazing in the wide pasture.", "go-isidore-3": "The St. Isidore farm, spread out below a small volcanic hill.", "go-sorokdo-2": "A wooden path between the pines and the sea (2012).", "go-sorokdo-3": "A monument in Central Park. The words on its base say that Hansen's disease can be cured (2012).", "go-pungsuwon": "A brick church in a mountain village, with a round window in the middle of its bell tower.", "go-pungsuwon-2": "The church at the end of a path of spring flowers. A great tree half hides the bell tower.", "go-baeron": "A garden in the valley, with a tiled-roof house beyond the little bridge.", "go-baeron-2": "A church building of bare concrete. What does its curved wall remind you of?", "go-baeron-3": "Long tables in the shade of the trees, in front of a two-story building with a tiled roof.", "go-daegujeil": "A red-brick chapel with a white steeple. The windows change shape on each floor.", "go-daegujeil-2": "The old chapel is on the left. Through the stone gate on the right is the Yangnyeongsi Museum of Oriental Medicine.", "go-bangju": "A church that seems to float on the water, with silver triangles covering its roof.", "go-bangju-2": "Inside the chapel, where wooden pillars line up like the ribs of a ship.", "go-history": "An Underwood typewriter (1945 model). This is not the museum itself, but a typewriter by the same company as one on display.",
   "go-anglican": "A cathedral of stone and red brick, with Korean roof tiles on top.", "go-seosomun": "The martyrs' memorial in Seosomun Historic Park. The museum lies under this park.", "go-jeoldusan": "Jeoldusan seen from across the frozen Han River.", "go-soongsil": "The main gate of Soongsil University, where the museum is. This is not the museum itself.",
   "go-bskorea": "The first page of the Korean New Testament printed in 1904. This is not a photo of the exhibition room.", "go-gongseri": "A red-brick church on a hill among great leafless trees.", "go-solmoe": "The rebuilt birthplace of Father Kim Dae-geon, with white flowers at the end of the porch (2014).", "go-haemi": "The domed church and its tall tower, with a great rock and a pavilion in the yard.",
   "go-jeondong": "A cathedral of red brick and gray stone, with a round dome on each tower.", "go-chimyeong": "The round grave where the family rests together, with a stone cross behind it.", "go-dudong": "A small hanok chapel with a tiled roof.", "go-sorokdo": "A low island across a calm sea: the shore of Sorokdo (2018).", "go-aeyang": "The stone chapel of Aeyangwon, where Rev. Son Yang-won lived among the people.",
@@ -1223,16 +1225,16 @@ Object.assign(FEEL_EN.captions, {
   var P = FEEL_EN.places, Q = { catholic: "My mom goes to the Catholic church. Does that mean she won't be saved?", jesa: "We do ancestral rites at Chuseok. Is it okay for me to bow?", suffer: "Why doesn't God heal sick people?" };
   function set(id, o) { P[id] = Object.assign(P[id] || {}, o); }
   /* 원래 있던 여덟 곳 */
-  set("ganghwa", { visit: "10:00–18:00 · open daily · free", asof: "November 2026" });
-  set("yanghwajin", { visit: "Mon–Sat 10:00–17:00 · closed Sundays · free", asof: "November 2026", how: "Mon–Sat 10:00–17:00, closed Sundays, free · Guided tours on weekdays at 10:00, 11:30, and 14:00, and on Saturdays at 10:00, 11:30, 13:30, and 15:00 (book online by 9 p.m. the day before) · Phone 02-332-9174", with: "Jeoldusan Martyrs' Shrine is right next door. Walk both and you meet the first stories of Catholics and Protestants in Korea together." });
+  set("ganghwa", { visit: "10:00–18:00 · check Mondays · free", asof: "December 2026", how: "10:00–18:00, free · The Korea Tourism Organization lists it as open every day, but Ganghwa County lists it as closed on Mondays. If you plan to go on a Monday, please call first · Phone 032-934-6171" });
+  set("yanghwajin", { visit: "Mon–Sat 10:00–17:00 · closed Sundays · free", asof: "December 2026", how: "Mon–Sat 10:00–17:00, closed Sundays, free · Guided tours on weekdays at 10:00, 11:30, and 14:00, and on Saturdays at 10:00, 11:30, 13:30, and 15:00 (book online by 9 p.m. the day before) · Phone 02-332-9174", with: "Jeoldusan Martyrs' Shrine is right next door. Walk both and you meet the first stories of Catholics and Protestants in Korea together." });
   set("jeongdong", { name: "Chungdong First Methodist Church and Jeongdong-gil", addr: "46 Jeongdong-gil, Jung-gu, Seoul", visit: "The street is always open · free", asof: "December 2026", mapq: "Chungdong First Methodist Church Seoul",
     feel: "In 1885 the American missionary Appenzeller bought a small hanok and began a church here. In 1897 it consecrated this red-brick chapel, now a national Historic Site. The Pai Chai Hakdang History Museum and the Anglican Cathedral of Seoul stand on the same street.",
-    how: "You can walk the street at any time. To see inside Bethel Chapel, please ask the church (02-753-0001~3)." });
+    how: "You can walk the street at any time. To see inside Bethel Chapel, please ask the church (02-753-0001~3). The church's history room is listed as open Tue–Fri 10:00–17:00 and Sat 10:00–14:00, by reservation only (Jung-gu Office, Seoul)." });
   set("stnicholas", { addr: "43 Mapo-daero 18-gil, Mapo-gu, Seoul", visit: "9:00–18:00 · outside worship times", asof: "December 2026", how: "The official hours are 9:00–18:00. Worship is at 8:45 and 10:00 on Sundays, and at 9:00 and 17:00 on weekdays. It is a place of worship, so please call before you go · Phone 02-362-7005" });
-  set("cheongna", { cardNote: "This card is about Gyesan Cathedral across the road. You can walk to both.", visit: "Always open · free", with: "Eunhye Garden, the cemetery of the missionaries and their families, is here too. Gyesan Cathedral is across the road." });
-  set("kwon", { visit: "10:00–17:00 · closed Mondays · free", asof: "November 2026" });
+  set("cheongna", { cardNote: "This card is about Gyesan Cathedral across the road. You can walk to both.", visit: "The hill is always open · houses closed for repair · free", asof: "December 2026", how: "The hill and its lanes are always open and free. The three missionary houses (the medical mission museum) have been closed for repairs since April 2023, and no reopening date has been set (museum 053-250-8881) · For a guided tour, call the Cheongna Hill guide house 053-424-6407", care: "You cannot go inside the houses now. Missionaries and their families rest in Eunhye Garden, so please walk quietly and do not run.", with: "Eunhye Garden, the cemetery of the missionaries and their families, is here too. Gyesan Cathedral is across the road." });
+  set("kwon", { visit: "10:00–17:00 · closed Mondays · free", asof: "December 2026", how: "Tue–Sun 10:00–17:00, closed Mondays, January 1, and the days of Seollal and Chuseok, free · It takes 30 to 40 minutes to look around · Groups, please call first 054-858-0808" });
   set("geumsan", { addr: "407 Moak-ro, Geumsan-myeon, Gimje, North Jeolla", visit: "Outside worship times · free", asof: "November 2026", how: "It is listed as always open and free. People still worship here, so avoid worship times and contact the church before you go · Phone 063-548-4055", with: "Geumsansa Temple and Suryu Church are nearby, below Mount Moaksan." });
-  set("yangnim", { addr: "77 Jejung-ro, Nam-gu, Jeonnam-Gwangju", name: "Yangnim-dong Missionary Village and Cemetery, Gwangju", visit: "The lanes are always open · ask about the buildings", asof: "November 2026", how: "You can walk the village lanes at any time. Ask the Yangnim-dong tourist information center whether you can see inside the buildings (062-676-4486)." });
+  set("yangnim", { addr: "77 Jejung-ro, Nam-gu, Jeonnam-Gwangju", name: "Yangnim-dong Missionary Village and Cemetery, Gwangju", visit: "The lanes are always open · ask about the buildings", asof: "December 2026", how: "You can walk the village lanes at any time. The district office offers a free guided walk for groups of five or more; apply at least a week ahead (062-607-2322). Course A includes the missionary cemetery. Ask the tourist information center whether you can see inside the buildings (062-676-4486)." });
   /* 새로 더한 열아홉 곳 */
   set("myeongdong", { name: "Myeongdong Cathedral", area: "Jung-gu, Seoul", line: "Twenty kinds of brick in the middle of the city", addr: "74 Myeongdong-gil, Jung-gu, Seoul", visit: "Outside Mass times · free", asof: "December 2026", q: Q.catholic,
     feel: "The cornerstone was laid in 1892 and this Gothic cathedral was consecrated in 1898. It was built with twenty kinds of red and gray brick fired in Korea. In the 1970s and 80s, people working for democracy took shelter here. It is a national Historic Site.",
@@ -1240,83 +1242,174 @@ Object.assign(FEEL_EN.captions, {
     how: "We could not find official visiting hours for the inside. There is Mass every day; on Sundays the next Mass after noon is at 4 p.m. The office is open Tue–Sat 9:00–19:00 and Sun 7:00–21:00 · Free · Please call before you go 02-774-1784",
     with: "The Jung-gu Office's free Pilgrimage History Walk starts here on Wednesdays, Fridays, and Saturdays. It rests in July–August and December–February (02-3396-4643). In some seasons the cathedral also offers a 'Catholic Art Story' tour (in autumn 2026 it ran from September to November, 02-727-2455).",
     keep: "A group photo in front of the cathedral", care: "Please be quiet during Mass. The way up is steep and there are steps at the main door. Strollers and wheelchairs can use the ramp at the side door on the left. Cars park in the 1898 Plaza underground parking (3,000 won for the first 30 minutes)." });
-  set("history", { name: "Korea Christian History and Culture Museum", area: "Eunpyeong-gu, Seoul", line: "140 years of Protestant Korea in one place", addr: "94 Jingwan 1-ro, Eunpyeong-gu, Seoul", visit: "10:00–17:00 · closed Mondays · check the fee", mapq: "한국기독교역사문화관",
+  set("history", { name: "Korea Christian History and Culture Museum", area: "Eunpyeong-gu, Seoul", line: "140 years of Protestant Korea in one place", addr: "94 Jingwan 1-ro, Eunpyeong-gu, Seoul", visit: "Tue–Sat 10:00–17:00 · Sunday afternoons · closed Mondays", asof: "December 2026", mapq: "한국기독교역사문화관",
     feel: "This museum opened in August 2025 at the foot of Bukhansan. It tells the story of Protestant Christianity in Korea in order, from the late 19th century to today. A Korean New Testament from 1887 and an early Korean–English dictionary have been on display.",
     kids: "Look for the old typewriter. It was made by the company founded by the missionary Underwood's elder brother. Guess how people typed with it.",
-    how: "Tue–Sun 10:00–17:00 (last entry 16:30), closed Mondays · Adult admission was once announced as 3,000 won. Please check the current fee before you go.",
+    how: "Tue–Sat 10:00–17:00 (last entry 16:30), Sun 13:30–17:30 (last entry 17:00), closed Mondays and public holidays · Children up to 13 free, teenagers 2,000 won, adults 3,000 won · Groups of 10 or more can book a guided tour ahead",
     keep: "A drawing of one thing of yours that might be in a museum in 100 years", care: "The museum focuses on Protestant history. For the Catholic story, go on to Jeoldusan or Seosomun. Displays can change." });
   set("anglican", { name: "Anglican Cathedral of Seoul", area: "Jung-gu, Seoul", line: "A cathedral that waited 70 years to be finished", addr: "15 Sejong-daero 21-gil, Jung-gu, Seoul", visit: "Weekdays 11:00–16:00 · check Saturdays", asof: "December 2026",
     feel: "Building began in 1922, but the money ran out, and in 1926 the work stopped with only about half finished. It waited almost 70 years and was completed in 1996. Korean roof tiles rest on a Western building with round arches.",
     kids: "Find the Korean roof tiles on top of the Western walls. Talk about how it would feel to wait 70 years.",
     how: "You can see inside on weekdays 11:00–16:00 (the Seoul Tourism Organization says from 10:00). Some sources say it is open on Saturdays and others say it is closed, so please call before you go. On Sundays it is open for worship only · Near City Hall Station, exit 3 · No parking · Phone 02-730-6611",
     with: "Follow the stone wall of Deoksugung Palace and you reach Jeongdong-gil.", keep: "One thing you have not finished yet, written down", care: "Avoid worship times, and look around quietly inside." });
-  set("seosomun", { name: "Seosomun Shrine History Museum", area: "Jung-gu, Seoul", line: "Looking up at the sky from under the ground", addr: "5 Chilpae-ro, Jung-gu, Seoul", visit: "9:30–17:30 · closed Mondays · free", asof: "November 2026",
+  set("seosomun", { name: "Seosomun Shrine History Museum", area: "Jung-gu, Seoul", line: "Looking up at the sky from under the ground", addr: "5 Chilpae-ro, Jung-gu, Seoul", visit: "9:30–17:30 · closed Mondays · free", asof: "December 2026",
     feel: "The crossroads outside Seosomun, the West Small Gate, was a busy market and also an execution ground of the Joseon dynasty. Many Catholics lost their lives here in the persecutions of 1801, 1839, and 1866. Today there is a museum under the park, and on its third basement level a plaza opens to the sky.",
     kids: "Look up at the sky from the sunken Sky Plaza, and say how it feels in one word.",
-    how: "9:30–17:30 (last entry 17:00), closed Mondays, January 1, and the days of Seollal and Chuseok, free",
+    how: "9:30–17:30 (last entry 17:00), closed Mondays, January 1, and the days of Seollal and Chuseok, free · Groups book ahead on the website · Phone 02-3147-2401",
     with: "Jeongdong-gil and Myeongdong Cathedral are in the same district.", keep: "One word that came to you in the Sky Plaza", care: "This was an execution ground. With young children, please explain before you go." });
-  set("jeoldusan", { name: "Jeoldusan Martyrs' Shrine", area: "Mapo-gu, Seoul", line: "A church on a rocky hill by the Han River", addr: "6 Tojeong-ro, Mapo-gu, Seoul", visit: "9:30–17:00 · closed Mondays · free", asof: "November 2026",
+  set("jeoldusan", { name: "Jeoldusan Martyrs' Shrine", area: "Mapo-gu, Seoul", line: "A church on a rocky hill by the Han River", addr: "6 Tojeong-ro, Mapo-gu, Seoul", visit: "9:30–17:00 · closed Mondays · free", asof: "December 2026",
     feel: "This hill was once called Jamdubong, 'silkworm-head peak,' for its shape. Many Catholics lost their lives here in the persecution of 1866, and it came to be called Jeoldusan. A memorial church and a museum were built in 1966, one hundred years later.",
     kids: "Look together and see whether the hill really looks like a silkworm.",
-    how: "9:30–17:00, closed Mondays, free · Near Hapjeong Station · Please check the museum's hours separately",
+    how: "The museum is open 9:30–17:00, closed Mondays; offerings are accepted instead of a fee · Near Hapjeong Station · If you come as a group or by large bus, please talk with them first · Phone 02-3142-4434",
     with: "Yanghwajin Foreign Missionary Cemetery is right next door. Walk both and you meet the first stories of Catholics and Protestants in Korea together.", keep: "A photo looking down on the Han River", care: "The story includes executions and martyrdom. Please explain to young children beforehand." });
-  set("soongsil", { name: "Korean Christian Museum at Soongsil University", area: "Dongjak-gu, Seoul", line: "Old Bibles and books one man gathered all his life", addr: "369 Sangdo-ro, Dongjak-gu, Seoul", visit: "Mon–Fri 10:00–16:30 · closed Sundays · free",
+  set("soongsil", { name: "Korean Christian Museum at Soongsil University", area: "Dongjak-gu, Seoul", line: "Old Bibles and books one man gathered all his life", addr: "369 Sangdo-ro, Dongjak-gu, Seoul", visit: "Mon–Fri 10:00–16:30 · closed Sundays · free", asof: "December 2026",
     feel: "Professor Kim Yang-seon spent his life collecting materials on Korean Christianity, and his family donated them to make this museum. It holds the 1895 Korean 'Pilgrim's Progress,' whose pilgrims wear Korean horsehair hats.",
     kids: "Look for the pilgrim in a Korean hat. It helps to ask ahead whether it is on display.",
-    how: "Mon–Fri 10:00–16:30; 2nd and 4th Saturdays in term time 10:00–15:00; closed Sundays and public holidays (and Saturdays in school vacations), free · Near Soongsil University Station, Line 7 · Groups please call ahead 02-820-0752",
+    how: "Mon–Fri 10:00–16:30; 2nd and 4th Saturdays in term time 10:00–15:00; closed Sundays and public holidays (and Saturdays in school vacations), free · Some afternoons are closed, so check the notices on the website first · Near Soongsil University Station, Line 7 · Groups please call ahead 02-820-0752",
     keep: "One thing you would like to collect all your life, written down" });
   set("bskorea", { name: "Bible Exhibition Room, Korean Bible Society", area: "Seocho-gu, Seoul", line: "The road the Korean Bible has traveled", addr: "2569 Nambusunhwan-ro, Seocho-gu, Seoul", visit: "Weekdays 9:00–17:00 · please call first", asof: "November 2026",
     feel: "See how the Korean Bible changed, from the first Gospel of Luke in 1882 and the whole Bible of 1911 to the translation read today. There are also copies of very old Bibles such as the Dead Sea Scrolls.",
     kids: "Find words in the old Bibles that are spelled differently today.",
     how: "2nd floor of the Seocho building. Weekdays 9:00–17:00 (lunch break 12:00–13:00), closed Sundays and public holidays · Please call to check before you go 02-2103-8700", keep: "One old letter you like, copied by hand" });
-  set("underwood", { name: "Underwood Family Memorial, Yonsei University", area: "Seodaemun-gu, Seoul", line: "A house kept by three generations of missionaries", addr: "On the Yonsei University campus, Seodaemun-gu, Seoul", visit: "Please check before you go",
+  set("underwood", { name: "Underwood Family Memorial, Yonsei University", area: "Seodaemun-gu, Seoul", line: "Built by a missionary's son, given away by his own son", addr: "On the Yonsei University campus, Seodaemun-gu, Seoul", visit: "Mon–Sat 9:30–17:00 · closed Sundays", asof: "December 2026",
     feel: "The son of Underwood, the missionary who laid the roots of Yonsei University, built this house in 1927. It was badly damaged in the Korean War. His grandson rebuilt it using the old stone walls, and gave it to the university in 1974. It became a registered cultural heritage site in 2021.",
-    kids: "Find the old stone walls laid in 1927.", how: "It is on Yonsei's Sinchon campus. Please check visiting hours on the Yonsei University Museum website.",
+    kids: "Find the old stone walls laid in 1927.", how: "It is on Yonsei's Sinchon campus. Mon–Sat 9:30–17:00, closed Sundays and public holidays · Groups book ahead 02-2123-3338",
     with: "Walk on to the Yun Dong-ju Memorial Hall on the same campus. The Underwood family rests at Yanghwajin Foreign Missionary Cemetery.", keep: "A story about one thing your family has handed down" });
-  set("gongseri", { name: "Gongseri Church, Asan", area: "Asan, South Chungcheong", line: "A red church that has grown old with its trees", addr: "Gongse-ri, Inju-myeon, Asan, South Chungcheong", visit: "Open daily · free · parking",
+  set("gongseri", { name: "Gongseri Church, Asan", area: "Asan, South Chungcheong", line: "A red church that has grown old with its trees", addr: "10 Gongseriseongdang-gil, Inju-myeon, Asan, South Chungcheong", visit: "Open daily · free · parking", asof: "December 2026",
     feel: "In the Joseon dynasty, grain paid as tax was stored on this site. The French priest Devise came in 1895 and stayed 34 years. The church was completed in 1922. Several films and dramas were shot here.",
-    kids: "Pick the biggest tree and look up at the church from under it.", how: "Open daily, free, parking available · Phone 041-533-8181",
-    with: "The old rectory is now a museum about the Catholic story of this area.", keep: "A drawing of the big trees and the church", care: "Please look around quietly during Mass." });
-  set("solmoe", { name: "Solmoe Shrine, Dangjin", area: "Dangjin, South Chungcheong", line: "The pine hill where Father Kim Dae-geon was born", addr: "132 Solmoe-ro, Ugang-myeon, Dangjin, South Chungcheong", visit: "10:00–17:00 · open daily", asof: "November 2026",
+    kids: "Pick the biggest tree and look up at the church from under it.", how: "Open daily, free, parking available · Pilgrims' Mass is at 11:00 Mon–Sat and 11:30 on Sundays · Ask the church office (9:00–16:00) about the museum first · Phone 041-533-8181",
+    with: "The old rectory is now a museum about the Catholic story of this area. Around Christmas the grounds are lit up in the evenings as a 'Christmas Village' (the dates change every year).", keep: "A drawing of the big trees and the church", care: "Please look around quietly during Mass. The second floor of the museum tells of persecution and holds martyrs' relics, so please explain to young children beforehand." });
+  set("solmoe", { name: "Solmoe Shrine, Dangjin", area: "Dangjin, South Chungcheong", line: "The pine hill where Father Kim Dae-geon was born", addr: "132 Solmoe-ro, Ugang-myeon, Dangjin, South Chungcheong", visit: "Open daily · free", asof: "December 2026",
     feel: "Kim Dae-geon, the first Korean Catholic priest, was born here in 1821. Four generations of his family, from his great-grandfather on, included martyrs. In 2014 Pope Francis came to pray at the rebuilt house.",
-    kids: "'Solmoe' means pines that make a mountain. Walk the pine path and notice what it smells like.", how: "Listed as 10:00–17:00, open every day. Please check the memorial hall's hours and fee separately.",
+    kids: "'Solmoe' means pines that make a mountain. Walk the pine path and notice what it smells like.", how: "Open every day, with no entrance fee. Mass is at 7:00 and 11:00 every day. Please call first to ask the memorial hall's hours · Phone 041-362-5021",
     keep: "A photo on the pine path", care: "The story includes martyrdom. Please explain to young children beforehand." });
-  set("haemi", { name: "Haemi International Shrine, Seosan", area: "Seosan, South Chungcheong", line: "A field that remembers people without names", addr: "13 Seongji 1-ro, Haemi-myeon, Seosan, South Chungcheong", visit: "Open daily · free · parking", asof: "November 2026",
+  set("haemi", { name: "Haemi International Shrine, Seosan", area: "Seosan, South Chungcheong", line: "A field that remembers people without names", addr: "13 Seongji 1-ro, Haemi-myeon, Seosan, South Chungcheong", visit: "Always open · free · parking", asof: "December 2026",
     feel: "In the persecutions of the late Joseon dynasty, many Catholics were brought to Haemi and lost their lives. More than a thousand are said to have died, most of them farmers whose names were not kept. In 2020 the Holy See approved it as an international shrine.",
-    kids: "Talk about how we can remember people whose names were lost.", how: "Open daily, free, free parking · Sources differ about the hours, so please check before you go · Phone 041-688-3183",
+    kids: "Talk about how we can remember people whose names were lost.", how: "Listed as always open, every day. Free, with free parking · Please ask first when the buildings are open · Phone 041-688-3183",
     with: "Haemieupseong Fortress is close by.", keep: "A one-line prayer for the people without names", care: "The story includes frightening executions. Please tell it carefully to young children. Pets are not allowed in the shrine." });
-  set("jeondong", { name: "Jeondong Cathedral, Jeonju", area: "Jeonju, North Jeolla", line: "A cathedral where Korea's first Catholic martyrs died", addr: "51 Taejo-ro, Wansan-gu, Jeonju, North Jeolla", visit: "9:00–17:00 · open daily · free", asof: "November 2026", q: Q.jesa,
+  set("jeondong", { name: "Jeondong Cathedral, Jeonju", area: "Jeonju, North Jeolla", line: "A cathedral where Korea's first Catholic martyrs died", addr: "51 Taejo-ro, Wansan-gu, Jeonju, North Jeolla", visit: "9:00–17:00 · open daily · free", asof: "December 2026", q: Q.jesa,
     feel: "In 1791 Yun Ji-chung and Kwon Sang-yeon were executed outside Jeonju's Pungnammun Gate for refusing ancestral rites. They are recorded as the first Catholic martyrs of Korea. About a hundred years later the land was bought, and the outside of the cathedral was finished in 1914.",
-    kids: "Count the round domes on the towers. The foundation is said to hold stones from the old city wall.", how: "9:00–17:00, open daily, free · No photos inside · Hard to see inside during Mass",
+    kids: "Count the round domes on the towers. The foundation is said to hold stones from the old city wall.", how: "9:00–17:00, open daily, free · Hard to see inside during Mass · Please follow the cathedral's rules on photos · Phone 063-284-3222",
     with: "It stands at the entrance to Jeonju Hanok Village. Chimyeongjasan Shrine goes well with it.", keep: "A drawing of the round domes", care: "The story includes an execution, so children will need an explanation. Please dress neatly." });
-  set("chimyeong", { name: "Chimyeongjasan Shrine, Jeonju", area: "Jeonju, North Jeolla", line: "A hill where seven of one family rest", addr: "120 Baramssoeneun-gil, Wansan-gu, Jeonju, North Jeolla", visit: "Always open · free · hill path",
+  set("chimyeong", { name: "Chimyeongjasan Shrine, Jeonju", area: "Jeonju, North Jeolla", line: "A hill where seven of one family rest", addr: "120 Baramssoeneun-gil, Wansan-gu, Jeonju, North Jeolla", visit: "Always open · free · hill path", asof: "December 2026",
     feel: "Seven members of the family of Yu Hang-geom, who lost his life in the persecution of 1801, rest in one grave at the top of this hill. His eldest son Yu Jung-cheol and daughter-in-law Yi Sun-i are remembered as a couple who promised to live as brother and sister.",
-    kids: "From the top you can look down on Jeonju. Find the way you came.", how: "Listed as always open and free. Please check once before you go. You walk up to the memorial church on the hill. Parking available.",
+    kids: "From the top you can look down on Jeonju. Find the way you came.", how: "Always open, every day. Walking up to the tomb and the memorial church and back down takes 2 to 2.5 hours. There is a pilgrims' Mass at 11:00 every day. Parking available · Groups, please call ahead 063-285-5755",
     with: "Jeondong Cathedral and Jeonju Hanok Village are nearby.", keep: "One promise you want to keep, written down", care: "It is a hill path, so wear comfortable shoes and bring water. Adults should explain the story of persecution and execution." });
   set("dudong", { name: "The Old Chapel of Dudong Church, Iksan", area: "Iksan, North Jeolla", line: "An L-shaped chapel built of driftwood pine", addr: "17-1 Dudong-gil, Seongdang-myeon, Iksan, North Jeolla", visit: "Please ask the church before you go",
     feel: "This L-shaped chapel was built in 1929. The members, most of them tenant farmers, found a site in a vegetable field and are said to have bought pine logs cheaply after a ship carrying them sank. Men sat on one side and women on the other.",
     kids: "Find the corner where the building bends. That is where the preacher stood.", how: "People still worship here. Please ask the church when you can visit.",
     with: "Geumsan Church in Gimje also has an L-shaped chapel. They are good to see together.", keep: "An L-shaped paper chapel", care: "The L shape is a trace of the days when men and women sat apart. Talk about that time together, too." });
-  set("sorokdo", { name: "Hansen's Disease Museum, Sorokdo", area: "Goheung, South Jeolla", line: "The island where Marianne and Margaritha lived", addr: "82 Sorokhaean-gil, Doyang-eup, Goheung, Jeonnam-Gwangju", visit: "9:30–16:30 · closed Mondays · free", asof: "November 2026", q: Q.suffer,
+  set("sorokdo", { name: "Hansen's Disease Museum, Sorokdo", area: "Goheung, South Jeolla", line: "The island where Marianne and Margaritha lived", addr: "82 Sorokhaean-gil, Doyang-eup, Goheung, Jeonnam-Gwangju", visit: "9:30–16:30 · closed Mondays · free", asof: "December 2026", q: Q.suffer,
     feel: "People with Hansen's disease once had to live together on this island. Marianne and Margaritha, nurses from Austria, cleaned wounds with their bare hands and grew old here without pay. In 2005 they left quietly, leaving one letter.",
-    kids: "Their letter said they did not want to be a burden. Talk about how those who leave and those who stay might feel.", how: "Tue–Sun 9:30–16:30, closed Mondays, free, free parking · No booking, enter on the day · Phone 061-840-0693",
+    kids: "Their letter said they did not want to be a burden. Talk about how those who leave and those who stay might feel.", how: "Tue–Sun 9:30–16:30, closed Mondays, January 1, and the Seollal and Chuseok holidays, free · The whole island is a hospital, so you can see only the open areas, such as the museum and Central Park · Groups of 10 or more can book a guide (061-840-0696) · Phone 061-840-0693",
     keep: "A short letter to someone you are thankful for", care: "Patients here were confined and operated on against their will. People still live on the island, so please keep to the open areas and the photo rules." });
   set("aeyang", { name: "Rev. Son Yang-won Martyrdom Memorial, Yeosu", area: "Yeosu, South Jeolla", line: "He lost two sons and still chose forgiveness", addr: "70-62 Sandol-gil, Yeosu, Jeonnam-Gwangju", visit: "9:00–17:00 · closed Wednesdays and Sundays · free", asof: "November 2026",
     feel: "Rev. Son Yang-won lived at Aeyangwon among people with Hansen's disease. In 1948 he lost two sons, yet he pleaded for the life of a student who had taken part, and took him in as an adopted son.",
-    kids: "Why is it hard to forgive? Don't look for the right answer; let everyone share a thought.", how: "October–March 9:00–17:00, April–September 9:00–18:00, closed Wednesdays and Sundays, free · Phone 061-682-9534",
+    kids: "Why is it hard to forgive? Don't look for the right answer; let everyone share a thought.", how: "October–March 9:00–17:00, April–September 9:00–18:00, closed Wednesdays and Sundays, free · Sources differ a little about closed days, so please call before you go · Phone 061-682-9534",
     keep: "One thing you would like to forgive, written down and kept to yourself", care: "The story includes killings, so be careful with young children. Many people died in the Yeosu–Suncheon events, so please don't tell it from one side only." });
   set("gongsaeng", { name: "Gongsaengwon, Mokpo", area: "Mokpo, South Jeolla", line: "Yun Hak-ja, the mother who never left the children", addr: "At the foot of Yudalsan, Mokpo, Jeonnam-Gwangju", visit: "Children live here · always contact them first", asof: "November 2026", mapq: "목포 공생원",
     feel: "The young evangelist Yun Chi-ho founded this orphanage in 1928. When he did not come home during the war, his Japanese-born wife Yun Hak-ja (Tauchi Chizuko) stayed with the children. When she died in 1968, Mokpo held its first citizens' funeral.",
     kids: "Talk about what it would mean to become someone's home in a place where you were not born.", how: "Children still live here. Please contact them first and ask whether there is anything you may visit.",
     keep: "One thing to say first to a new friend", care: "This is the children's home. Please don't go in or take photos without permission." });
-  set("gyesan", { name: "Gyesan Cathedral, Daegu", area: "Jung-gu, Daegu", line: "Twin towers that rose again after a fire", addr: "10 Seoseong-ro, Jung-gu, Daegu", visit: "Outside Mass times · free", asof: "November 2026",
+  set("gyesan", { name: "Gyesan Cathedral, Daegu", area: "Jung-gu, Daegu", line: "Twin towers that rose again after a fire", addr: "10 Seoseong-ro, Jung-gu, Daegu", visit: "Outside Mass times · free", asof: "December 2026",
     feel: "The first church here, a hanok built in 1899, burned down after only 40 days. People gathered money and in 1902 raised the present church, with two pointed bell towers and a round rose window. It is a national Historic Site.",
-    kids: "Find the two towers side by side and the round, flower-shaped window.", how: "Free · You cannot look around inside or take photos during Mass. Please call to check Mass times 053-254-2300 · Public parking nearby is easier",
+    kids: "Find the two towers side by side and the round, flower-shaped window.", how: "Free · You cannot look around inside or take photos during Mass. There are eight Masses on Sundays, from 6:30 until night, so weekdays are easier (Tue–Fri Mass is at 6:30, 11:30, and 19:30) · Phone 053-254-2300 · Public parking nearby is easier",
     with: "Dongsan Cheongna Hill is across the road. The cathedral and the missionary village face each other.", keep: "A round window cut from colored paper", care: "Please be quiet during Mass." });
-  set("isidore", { name: "Saemi Eunchong Garden, Jeju", area: "Hallim, Jeju", line: "A garden inside the ranch of the 'pig priest'", addr: "15 Saemiso-gil, Hallim-eup, Jeju", visit: "Open all day · free · parking", asof: "November 2026",
+  set("isidore", { name: "Saemi Eunchong Garden, Jeju", area: "Hallim, Jeju", line: "A garden inside the ranch of the 'pig priest'", addr: "15 Saemiso-gil, Hallim-eup, Jeju", visit: "Open all day · free · parking", asof: "December 2026",
     feel: "From 1954 Father McGlinchey, who came from Ireland, built a ranch with the poor people of the village and opened a hospital that treated them for free. The garden inside the ranch is always open for prayer.",
     kids: "Walk the wide grassland and find the old arched building called Tesiphon.", how: "Open all day, every day, free, with parking and restrooms · Phone 064-796-4181 (St. Isidore Retreat House)",
     keep: "A group photo on the grass", care: "This is a place of prayer, so please walk quietly. Check first whether you may enter Tesiphon and other parts of the ranch." });
+  /* 2026-12-15 더한 열다섯 곳 (한국어는 feel-places.js의 add 끝쪽) */
+  set("icheon", { name: "Korean Christian History Museum, Icheon", area: "Icheon, Gyeonggi", line: "Pyongyang's Jangdaehyeon Church, rebuilt small in the yard", addr: "10-13 Daepyeong-ro 214beon-gil, Daewol-myeon, Icheon, Gyeonggi", visit: "Tue–Fri 10:00–17:00 · Sat 10:00–15:30 · free", asof: "December 2026",
+    feel: "This museum opened in 2001 with more than 100,000 old Bibles, books, and photographs gathered by Elder Han Yeong-je, a Christian publisher. In the yard stands a one-fifth-size copy of Jangdaehyeon Church in Pyongyang, a place we cannot visit today.",
+    kids: "Look in the old Korean Bibles for letters that are written differently today. Then walk once around the small chapel in the yard and see what shape it is.",
+    how: "Tue–Fri 10:00–17:00, Sat 10:00–15:30 (last entry 14:30), closed for lunch 12:00–13:00 · Closed Sundays, Mondays, January 1, Seollal, Chuseok, Children's Day, and Christmas · Free · Guided tours five times a day, booked ahead · About 40 people can go in at a time · Phone 031-632-1391",
+    keep: "One letter copied from an old Bible", after: "Is there something you would like to collect for a long time? Who would you like to show it to?",
+    care: "The women's restroom is small, so the museum asks groups to stop at a rest area on the way.", cardNote: "The museum is said to hold another Gospel that Yi Su-jeong translated, Matthew, from 1884." });
+  set("choiyongshin", { name: "Choi Yong-sin Memorial Hall, Ansan", area: "Ansan, Gyeonggi", line: "The village where the teacher in the novel 'Evergreen' really taught", addr: "64 Saemgolseo-gil, Sangnok-gu, Ansan, Gyeonggi", visit: "9:00–18:00 · closed Mondays · free", asof: "December 2026",
+    feel: "In 1931 Choi Yong-sin, a seminary student, came to this village as a teacher sent by the YWCA. She borrowed the chapel and taught children and villagers Korean letters, the Bible, and sewing. She died of illness in January 1935, asking to be buried where she could see the school and hear its bell. The heroine of the novel 'Evergreen' (Sangnoksu) was modeled on her.",
+    kids: "Find the 1936 copy of 'Evergreen' in the gallery, then read the words on the back of her gravestone outside.",
+    how: "Tue–Sun 9:00–18:00 (last entry 17:30), closed Mondays, January 1, and the Seollal and Chuseok holidays, free · About 10 minutes on foot from Sangnoksu Station, Line 4 · Groups book ahead on the Ansan city website · Phone 031-481-3040",
+    with: "Her grave is in the same park, and Saemgol Church, where she taught, is right beside it.", keep: "One thing you could teach someone, written down", after: "Of all the things you know, what would you most like to teach someone?",
+    care: "This is the story of a young teacher who died of illness. Please walk quietly by the grave.", cardNote: "This card is about Namgung Eok, who opened a school in a Gangwon village at about the same time." });
+  set("jeamri", { name: "Jeam-ri and the Hwaseong Independence Movement Memorial", area: "Hwaseong, Gyeonggi", line: "A village that remembers its burned chapel", addr: "34 Jeamgoju-ro, Hyangnam-eup, Hwaseong, Gyeonggi", visit: "Memorial hall 10:00–18:00 · closed Mondays · free", asof: "December 2026",
+    feel: "On April 15, 1919, Japanese soldiers gathered some twenty men of the village in the chapel, shot them, and set it on fire. It was soon after people had called for independence at a nearby market. Christians and followers of Cheondogyo died together. From the next day, missionaries such as H. H. Underwood and Frank Schofield came and told the world in photographs and reports. It is a national Historic Site.",
+    kids: "Find the statue of Schofield with his bicycle and camera. Beside it is a Canadian sugar maple planted by his granddaughter.",
+    how: "Memorial hall 10:00–18:00 (last entry 17:00), closed Mondays, January 1, and the days of Seollal and Chuseok, free. The site itself is always open · Groups of 20 or more book ahead (groups 031-5189-6523 · guided tours 031-5189-6537) · The children's gallery for ages 3–7 takes group bookings on weekdays only · Phone 031-5189-1950",
+    with: "Across the road are the historic site and Jeam Church, where people still worship. Balan Manse Market is nearby.", keep: "One name you want to remember, written down", after: "Some people saw a wrong and told the world with photos and words. What could I do?",
+    care: "People lost their lives here. Tell young children first that 'this is a place to remember neighbors who suffered.' The main gallery is dark, with sounds of gunfire and films of flames. Sources differ on how many people died." });
+  set("namgung", { name: "Hanseo Namgung Eok Memorial, Hongcheon", area: "Hongcheon, Gangwon", line: "A school that hid roses of Sharon among the mulberry trees", addr: "667 Hanseo-ro, Seo-myeon, Hongcheon, Gangwon", visit: "9:00–18:00 · closed Mondays · free", asof: "December 2026",
+    feel: "In 1919 Namgung Eok, once a newspaper publisher, built a small tiled chapel in this mountain village and began a school inside it. In the school field he hid seedlings of mugunghwa, Korea's national flower, among mulberry seedlings and sent them to schools and churches across the country. After he was arrested in 1933, the school was closed and the chapel was torn down. The chapel you see was rebuilt in 2004.",
+    kids: "Find the embroidered map of Korea filled with mugunghwa. Inside the rebuilt chapel are a reed organ and the white cloth that once divided the men's and women's seats.",
+    how: "9:00–18:00, closed Mondays, January 1, and the Seollal and Chuseok holidays, free, with parking (Korea Tourism Organization). Another guide says 10:00–17:00, so please call first · Phone 033-430-4488",
+    with: "Hanseo Church next door is still a place of worship. The village has a mugunghwa garden, and Namgung's grave is on the hill behind Hanseo Elementary School (stone steps).", keep: "A drawing of one mugunghwa name tag",
+    care: "One model shows the police questioning people they had arrested. Please tell young children about it first." });
+  set("pungsuwon", { name: "Pungsuwon Catholic Church, Hoengseong", area: "Hoengseong, Gangwon", line: "A brick church in the hills, built by people who had been in hiding", addr: "30 Gyeonggang-ro Yuhyeon 1-gil, Seowon-myeon, Hoengseong, Gangwon", visit: "The yard is always open · outside Mass times", asof: "December 2026",
+    feel: "Catholics fleeing persecution came into these hills, cleared fields, baked pottery, and made a village. In 1888 it became the first parish in Gangwon. Father Jeong Gyu-ha stayed for 47 years and built this brick church with the people. Sources give different years for its completion, between 1907 and 1910.",
+    kids: "Find the thatched house and the great zelkova tree in the yard. Inside the church, the wooden pillars are painted with lines to look like brick.",
+    how: "The yard is always open. Mass is at 11:00 on Sundays and Tue–Sat, 19:00 on Saturdays, and 7:00 on Mondays · Please call first about the old rectory and the museum on the hill (church 033-342-0035 · museum 033-342-7024)",
+    with: "The old brick rectory is behind the church. Look for two chimneys of its heated floor on the back wall.", keep: "A group photo under the great tree", after: "Is there a place where you feel safe? What makes it so?",
+    care: "Please wait in the yard during Mass. Tell the story of the persecution in a way that fits the children's age.", cardNote: "This card is about a book that believers copied by hand in the years of persecution." });
+  set("tapdong", { name: "Tap-dong Missionary Houses, Cheongju", area: "Cheongju, North Chungcheong", line: "Korean tiles on red-brick houses", addr: "9 Tapdongyanggwan-gil, Sangdang-gu, Cheongju", visit: "House 2: Wed, Fri, Sat · call ahead for the school grounds", asof: "December 2026",
+    feel: "American missionaries built these houses to live and work in about a hundred years ago. Six built by 1932 still stand, with Korean roof tiles on Western red-brick walls. House 2 remembers Jason Purdy, a missionary who fell ill and died here. His wife built it with Christmas offerings from churches and Sunday schools in America.",
+    kids: "Compare the houses with tiled roofs and the one with a metal roof. Only House 2 has metal.",
+    how: "House 2 (Cheongju Bible seminary) is open on Wed, Fri, and Sat, and on Mon, Tue, and Thu mornings only (043-253-6414) · Houses 3–6 are inside Ilshin Girls' Middle and High Schools, so contact the school first (high school 043-257-7560 · middle school 043-256-7322) · Guided tours 043-223-1259",
+    with: "House 4, inside the school, is a museum of Christian history in North Chungcheong. Missionaries' gravestones stand in front of it.", keep: "A drawing of the tiled roof and the metal roof side by side", after: "If you built a house in a faraway country, what would you want to learn from the people there?",
+    care: "House 1 is someone's home, so please do not go there. This is a working school: do not photograph students, and look around quietly. There is no parking.", cardNote: "This card is about another building with Korean tiles on Western walls." });
+  set("baeron", { name: "Baeron Shrine, Jecheon", area: "Jecheon, North Chungcheong", line: "A thatched school in a valley shaped like the bottom of a boat", addr: "296 Baeronseongji-gil, Bongyang-eup, Jecheon", visit: "9:00–17:00 · Mass daily at 11:00 · parking", asof: "December 2026",
+    feel: "In the persecution of 1801 Hwang Sa-yeong hid for eight months in a cave for baking pottery and wrote a long letter on silk, 122 lines in tiny letters. In 1855 a school to train priests opened in a three-room thatched house in this valley. Father Choe Yang-eop, who walked to believers' villages all over the country, is buried here too.",
+    kids: "Find the copy of the silk letter in the cave. How small are the letters? Then compare the thatched school with your own classroom.",
+    how: "9:00–17:00 (one page says until 18:00) · Mass daily at 11:00 · Groups and guided tours: apply at the office first · Parking · No pets · Phone 043-651-4527",
+    with: "The cave, the thatched house, a church shaped like a boat, and a sculpture park are all here together.", keep: "A one-line letter in the tiniest handwriting you can manage", after: "Is there something you want to say but find hard to say? Who would you tell, and how?",
+    care: "The letter also asked for foreign soldiers to come and stop the persecution, and people still disagree about it. There are stories of executions, so choose what to tell young children. The cave and the thatched house were rebuilt later.", cardNote: "Hwang Sa-yeong, who wrote the letter, was put to death outside Seosomun in Seoul. This card is about that place." });
+  set("ojeong", { name: "Ojeong-dong Missionary Village, Daejeon", area: "Daedeok-gu, Daejeon", line: "A missionary village left in the woods of a university", addr: "70 Hannam-ro, Daedeok-gu, Daejeon", visit: "Walk the woods · call a day ahead to see inside", asof: "December 2026",
+    feel: "Missionaries of the Southern Presbyterian Church in the United States lived in these houses from 1955 while they were founding a college. The red-brick walls carry Korean tiled roofs. Inside, the beams show as in a hanok, but the bathrooms and boilers were Western. Today an academy that remembers William Linton, the college's founder, uses them.",
+    kids: "Find a brick house with a tiled roof. Then close your eyes and count how many kinds of birdsong you hear.",
+    how: "To see inside, call the Linton Academy by the day before (042-629-7929 · 9:00–18:00, closed for lunch 12:00–13:00) · If you plan to go on a Saturday or Sunday, please ask first whether you can look around",
+    with: "The university's central museum (042-629-7696) and natural history museum are on the same campus.", keep: "A birdsong written down in letters", after: "What in your home would you like to show a friend from another country?",
+    care: "People study and do research here. Please do not touch the buildings, and walk quietly.", cardNote: "This card is about another building with Korean tiles on Western walls." });
+  set("bugang", { name: "Bugang Catholic Church, Sejong", area: "Bugang-myeon, Sejong", line: "A hanok church and a stone church side by side in one yard", addr: "33 Bugang 4-gil, Bugang-myeon, Sejong", visit: "9:00–21:00 · open every day · free", asof: "December 2026",
+    feel: "A hanok built in 1934 and a stone church built in 1962 stand on either side of a zelkova tree. After the war, they say, a bell rang at three in the afternoon and villagers came with bowls to receive powdered milk and corn porridge. It is a Registered Cultural Heritage of Korea.",
+    kids: "How are the roofs and windows of the two churches different? Is anything the same?",
+    how: "9:00–21:00, open every day, free, with parking (Korea Tourism Organization) · Sunday Mass is at 10:30 · A little over 10 minutes on foot from Bugang Station · Phone 044-275-4132",
+    keep: "One snack to share together next week, chosen by everyone", after: "If a bell rang in your neighborhood to share something, what would you like it to be?",
+    care: "People still celebrate Mass here. Please wait in the yard during Mass.", cardNote: "This card is about another church built as a hanok (Anglican)." });
+  set("haman", { name: "Rev. Son Yang-won Memorial, Haman", area: "Haman, South Gyeongsang", line: "A memorial beside the thatched house where he was born", addr: "39 Deoksan 4-gil, Chirwon-eup, Haman, South Gyeongsang", visit: "Mon–Sat 9:00–18:00 · closed Sundays", asof: "December 2026",
+    feel: "Rev. Son Yang-won, who lived with people with Hansen's disease at Aeyangwon in Yeosu, was born here in 1902. He was imprisoned for refusing to worship at Japanese shrines. After liberation, he pleaded for the life of a young man who had taken part in killing his two sons, and took him in as a son.",
+    kids: "Find the rebuilt thatched house beside the memorial. Then say how the three galleries feel different from one another.",
+    how: "Mon–Sat 9:00–18:00, closed Sundays · Please call first to ask about public holidays and guided tours for groups · Phone 055-587-7770",
+    with: "There is also a memorial to Rev. Son in Yeosu. The names are alike, so check that your map says Haman.", keep: "One word that stayed with you",
+    care: "It tells how his two sons and Rev. Son himself lost their lives, and there is a dark passage, so it suits ages 11 and up. People still see the Yeosu–Suncheon Incident in different ways, so please do not explain it from one side only." });
+  set("munsan", { name: "Munsan Catholic Church, Jinju", area: "Jinju, South Gyeongsang", line: "A church with a steeple beside the older tiled church", addr: "9-4 Somun-gil 67beon-gil, Munsan-eup, Jinju", visit: "Tue–Sat · Sunday mornings only · closed Mondays", asof: "December 2026",
+    feel: "A tiled hanok church built in 1923 and a Western-style church built in 1937 share one yard. When the congregation grew they built the new church but did not pull down the old one, so you can see at a glance how churches changed. It is a Registered Cultural Heritage of Korea.",
+    kids: "Find one thing that is the same in both churches and three that are different.",
+    how: "Tue 14:00–19:30, Wed–Fri 9:00–17:30, Sat 9:00–21:00, Sun 8:00–12:00, closed Mondays · Closed 12:00–14:00 from Wed to Sat · Free, with parking · Phone 055-761-5453",
+    keep: "A group photo in front of both churches", after: "Is there something you would like to keep even after you make something new?",
+    care: "Please do not go in during Mass. Ask at the office before you look inside.", cardNote: "This card is about another church built as a hanok (Anglican)." });
+  set("busanmuseum", { name: "Korean Christian Mission Museum, Busan", area: "Dongnae-gu, Busan", line: "A small museum of old Korean Bibles and Bibles of the world", addr: "13 Chungnyeol-daero 202beonga-gil, Dongnae-gu, Busan", visit: "Tue–Sat 10:00–17:00 · free · book online", asof: "December 2026",
+    feel: "Dongnae Jungang Church opened this museum in 2009. It has about 1,000 Bibles, magazines, and photographs from the early Korean church, along with Bibles and hymnals from many countries and household things of the past.",
+    kids: "Count how many Bibles you can find in the letters of other countries.",
+    how: "Tue–Sat 10:00–17:00, closed Sundays, Mondays, and public holidays, free · Check the booking calendar on the website and apply · It sometimes closes to change exhibitions, so read the notices first · About 2 minutes on foot from Suan Station (Line 4), exit 2 · Parking for two cars · Phone 051-555-3096",
+    keep: "The most surprising letter you saw, copied down", after: "How would it feel if every book were in a language you could not read?",
+    care: "Many of the books are very old. Promise first not to tap on the glass cases." });
+  set("eonyang", { name: "Eonyang Catholic Church and Museum, Ulsan", area: "Ulju-gun, Ulsan", line: "A church that keeps books copied by hand", addr: "11 Gugyodong 1-gil, Eonyang-eup, Ulju-gun, Ulsan", visit: "Church always open · call about the museum · free", asof: "December 2026",
+    feel: "Built in 1936, this is the first Catholic church in Ulsan. Its old rectory is now a museum with 696 objects, such as Korean catechisms that believers copied by hand in the years of persecution and a 1910 catechism told in 68 pictures. It is a Registered Cultural Heritage of Korea.",
+    kids: "Look for the catechism that taught with pictures. Can you find one you understand without reading?",
+    how: "The church is always open and free. Please call first about the museum (church 052-262-5312 · shrine 052-262-5313) · Sunday Mass is at 6:30, 9:00, 11:00, and 18:00",
+    keep: "One line of Scripture you like, copied by hand", after: "If there were only one copy of a book, which sentence would you copy and keep?",
+    care: "Please be quiet during Mass. Displays can change.", cardNote: "A hand-copied version of this book is said to be in the museum at Eonyang." });
+  set("daegujeil", { name: "Daegu Christian History Museum (Old Jeil Church)", area: "Jung-gu, Daegu", line: "A chapel built one brick at a time", addr: "23 Namseong-ro, Jung-gu, Daegu", visit: "Tue–Sat 10:00–17:00 · closed Sundays and Mondays", asof: "December 2026",
+    feel: "Church members raised this red-brick chapel in 1933 with 'buy one brick' offerings, and a few years later added a bell tower 33 m high. After the church moved to a new building, the old chapel became a museum with early Korean Bibles and the old church bell.",
+    kids: "Look up at the bell tower and see how the windows change on each floor. Inside, find the old church bell.",
+    how: "Tue–Sat 10:00–17:00, closed Sundays and Mondays · This is not where Jeil Church worships now (Dongsan-dong), so search for '23 Namseong-ro' · Phone 053-256-5441",
+    with: "The Yangnyeongsi Museum of Oriental Medicine is next door. You can also walk to Gyesan Cathedral and Cheongna Hill.", keep: "A drawing of the 'one brick' you would like to give", after: "If you gave one brick to a house built together, what would yours be?",
+    care: "A wall scorched by a fire in 1950 is kept as it was. There are also stories of people arrested for calling for independence.", cardNote: "This card is about Gyesan Cathedral, which you can walk to." });
+  set("bangju", { name: "Bangju Church, Jeju", area: "Seogwipo, Jeju", line: "A church like an ark on the water", addr: "113 Sallongnam-ro 762beon-gil, Andeok-myeon, Seogwipo, Jeju", visit: "Outside always open · call to see inside", asof: "December 2026",
+    feel: "This church was built with Noah's ark in mind. Shallow water runs around it, so the building seems to float. It was designed by Itami Jun (Yoo Dong-ryong), a Korean architect born and raised in Japan.",
+    kids: "Watch how the church's reflection changes when the wind blows. Look for the triangles that cover the roof, too.",
+    how: "You can see the outside at any time, but the lawn is closed during worship (Sundays 9:30, 11:00, 13:00, and Wednesdays 11:00) · Guides give different hours for the inside, so please call first · No parking for vehicles with 14 or more seats · Use the restroom in the café across from the parking lot · Phone 064-794-0611",
+    keep: "One photo of the church reflected in the water", after: "If you could choose one thing to take on the ark, what would it be?",
+    care: "The water is right beside the building. Hold young children's hands, and take photos from the wide lawn. People still worship here, so please look around quietly.", cardNote: "This card is about a monastery that looks toward Mount Ararat, known for the story of Noah's ark." });
 })();
 FEEL_EN.walks = {
   jeongdong: { name: "A loop around Jeongdong-gil", alt: "Jeongdong-gil lined with golden ginkgo trees", meta: "An hour and a half on foot · free · City Hall Station, Seoul", best: "Saturday is best.", why: "The Pai Chai Hakdang History Museum is closed on Sundays, Mondays, and public holidays.", park: "Deoksugung", exit: "To City Hall Stn.", asof: "December 2026", mapq: "National Jeongdong Theater Seoul",
@@ -1343,7 +1436,7 @@ FEEL_EN.cards = {
   "km-soongsil": { t: "Korean Christian Museum at Soongsil University", q: "A professor spent his whole life gathering the old books and objects of Korean Christianity. Where did his collection go?", ask: "What would you like to collect and keep all your life? Who might it go to one day?" },
   "dis-pilgrim": { t: "The Pilgrim's Progress" },
   "km-bskorea": { t: "Bible Exhibition Room, Korean Bible Society", q: "In one room you can see Korean Bibles from the first Gospel of Luke, made in Manchuria in 1882, to the one read today. What did the old letters look like?", ask: "Is there a spelling or a word you learned as a child that is different now?" },
-  "kb-lee": { t: "Yi Su-jeong's Gospel of Mark" },
+  "kb-lee": { t: "Yi Su-jeong's Gospel of Mark", q: "When the first American missionaries came to Joseon in 1885, they already carried a Gospel in Korean. Who had translated it?" },
   "kb2-1911": { t: "The whole Korean Bible of 1911" },
   "ic-iconostasis": { t: "The iconostasis", q: "Step into an Orthodox church and the front is closed off by a wall full of pictures. What does this wall hide, and what does it show?", ask: "If your life had a wall like this, which scenes would you hang on it, row by row?" },
   "song-byzantine": { t: "Byzantine chant" },
@@ -1366,6 +1459,11 @@ FEEL_EN.cards = {
   "kc-gyesan": { t: "Gyesan Cathedral, Daegu", q: "A hanok church built in Daegu in 1899 burned down only 40 days after it was finished. What did its people do next?", ask: "Have you ever built something up again where it had fallen?" },
   "kor-kwon": { t: "Kwon Jeong-saeng", q: "Dog droppings that everyone called dirty helped a dandelion bloom. Where did the man who wrote this story live?", ask: "Could something I thought was useless, or the part of me I feel is useless, have a precious place too?" },
   "kor-mcglinchey": { t: "Father McGlinchey and the Isidore Ranch", q: "A young priest from Ireland raised pigs on Jeju. Why?", ask: "If someone's faith came into your life as food and work, would it be stronger than any words?" },
+  "kor-namgung": { t: "Namgung Eok and the Mugunghwa School", q: "An old man made a bed of flower seedlings in the yard of a village school. Why were the seedlings burned?", ask: "What 'small seedling' could I plant now, so that one day it blooms in someone's yard?" },
+  "kb-jikhae": { t: "Seonggyeong Jikhae, the Gospels explained in Korean", q: "Before there was a Korean Bible, how did the Catholics of Joseon read the Gospels in their own language?" },
+  "ksg-first": { t: "Korea's first hymnals", q: "Korea's first hymnal had 27 songs, but something you would expect was missing. What was it?" },
+  "arm-khorvirap": { t: "Khor Virap Monastery, Armenia", q: "They say a man was shut in a deep pit for 13 years because of his faith. How did he survive, and how did the country change?" },
+  "art-monreale": { t: "The golden mosaics of Monreale Cathedral" },
   "ren-isenheim": { t: "Grünewald, The Isenheim Altarpiece", q: "This altarpiece hung in the chapel of a hospital for people with a terrible disease. What did the patients see in it?", ask: "What picture or words would you want beside you in your most painful hour?" },
   "bq-thomas": { t: "Caravaggio, The Incredulity of Saint Thomas", q: "One disciple could not believe that Jesus had risen. Did Jesus scold him, or do something else?", ask: "What is something you believed only after you touched it yourself?" },
   "sf-sagrada": { t: "Sagrada Família", q: "An architect gave his whole life to this church and never saw it finished. Who has been building it for the more than 140 years since?", ask: "Is there something you want to begin even if you never see it finished? Who would you like to build it with?" }
@@ -1376,6 +1474,268 @@ FEEL_EN.kind = {
   ganghwa: "Anglican church", yanghwajin: "Protestant missionary cemetery", jeongdong: "Protestant (Methodist) church and a street of early mission schools", stnicholas: "Orthodox cathedral", cheongna: "Protestant missionary houses", kwon: "museum of a children's author (he rang the bell at a Protestant church)", geumsan: "Protestant church", yangnim: "Protestant missionary village and cemetery",
   myeongdong: "Catholic cathedral", history: "Protestant museum", anglican: "Anglican cathedral", seosomun: "museum at a Catholic martyrs' site", jeoldusan: "Catholic martyrs' shrine", soongsil: "university museum (Protestant)", bskorea: "Bible exhibition (run by many denominations together)", underwood: "memorial house on a university campus (Protestant missionary family)",
   gongseri: "Catholic church", solmoe: "Catholic shrine", haemi: "Catholic martyrs' shrine", jeondong: "Catholic church", chimyeong: "Catholic martyrs' shrine", dudong: "Protestant church", sorokdo: "national hospital museum (story of two Catholic nurses)", aeyang: "Protestant memorial hall", gongsaeng: "home where children live (founded by a Protestant evangelist)",
+  icheon: "Protestant museum", choiyongshin: "memorial hall (a Protestant village teacher)", jeamri: "site and memorial of the 1919 independence movement (a Protestant church stood here)", namgung: "memorial hall (a Protestant educator)", pungsuwon: "Catholic church", tapdong: "Protestant missionary houses", baeron: "Catholic shrine", ojeong: "Protestant missionary houses",
+  bugang: "Catholic church", haman: "Protestant memorial hall", munsan: "Catholic church", busanmuseum: "Protestant museum", eonyang: "Catholic church and museum", daegujeil: "Protestant history museum", bangju: "Protestant church",
   gyesan: "Catholic cathedral", isidore: "Catholic prayer garden", macau: "ruins of a Catholic church", colmar: "art museum", potsdam: "art museum", sagrada: "Catholic basilica"
 };
-Object.assign(FEEL_EN.ui, { "공식 안내": "Official site" });
+Object.assign(FEEL_EN.ui, { "공식 안내": "Official site", "휠체어와 유모차": "Wheelchairs and strollers", "나이": "Ages", "휠체어 · 유모차로": "Wheelchair or stroller", "들어가는 길에 턱이 없거나 경사로가 있어요": "step-free or with a ramp at the entrance", "한국관광공사 열린관광에 적힌 안내예요(2026년 12월에 확인).": "From the Korea Tourism Organization's accessible travel guide (checked December 2026).", "열린관광에서 보기": "See the guide (in Korean)", "가기 전에 전화로 한 번 더 확인해 주세요.": "Please call to check once more before you go." });
+
+/* 휠체어 · 유모차 안내 (feel-places.js의 step과 짝 · 2026-12-15) */
+FEEL_EN.step = {
+  jeongdong: "No step at the church entrance, with an elevator and an accessible restroom.",
+  myeongdong: "The way up is steep. The main door has steps, so use the ramp at the side door on the left; inside is flat. One wheelchair can be borrowed.",
+  seosomun: "Wheelchairs and strollers can be borrowed. There is an elevator and an accessible restroom with a changing table, but no nursing room.",
+  yanghwajin: "No step at the entrance, but some paths inside are dirt and some parts cannot be reached by wheelchair.",
+  jeoldusan: "A ramp runs from the parking lot to the museum entrance, and a wheelchair can be borrowed.",
+  soongsil: "There are ramps at the entrance and in the galleries, and an elevator.",
+  ganghwa: "There is a ramp on the way in. Wheelchairs and strollers are not available to borrow.",
+  gongseri: "No step at the entrance, and wheelchairs can go inside the church. Wheelchairs and strollers can be borrowed.",
+  solmoe: "Level paths lead to the restroom, the statue of Father Kim Dae-geon, and his birthplace. Two wheelchairs can be borrowed.",
+  haemi: "Three wheelchairs can be borrowed and there is an accessible restroom. The guide does not say whether there are steps on the way in, so please call first.",
+  jeondong: "There is a ramp to the cathedral entrance. The guide says nothing about the inside, so please call first.",
+  chimyeong: "You have to walk up a hill path to the tomb and the memorial church. It is hard with a wheelchair or a stroller.",
+  yangnim: "The village lanes are listed as step-free for wheelchairs. The missionary cemetery is up on a hill.",
+  gyesan: "The main door has steps, so use the ramp at the side door on the left. A wheelchair can be borrowed.",
+  kwon: "No step at the entrance, with an elevator, an accessible restroom, and a playroom for toddlers.",
+  isidore: "No step at the garden entrance. There is no accessible restroom, according to the guide.",
+  icheon: "There is a ramp and no step at the entrance. There is no elevator or accessible restroom, and wheelchairs are not available to borrow.",
+  jeamri: "The memorial hall has an elevator and accessible restrooms, and wheelchairs can be borrowed. There is a ramp on the way into the historic site.",
+  pungsuwon: "There is a ramp on the way in and an accessible restroom.",
+  baeron: "There is an accessible restroom at the parking lot. The guide says nothing about the paths inside, so please call first.",
+  busanmuseum: "No step at the entrance, with an elevator and an accessible restroom. The door opens by hand.",
+  daegujeil: "There is a ramp on the way in and an accessible restroom.",
+  bangju: "One guide says there is no step at the entrance, but the Jeju Tourism Organization marks it 'very difficult.' Please call first."
+};
+
+/* 2026-12-15 더한 행사 열세 가지의 영어 (한국어는 feel-data.js의 MAKE 끝쪽) */
+Object.assign(FEEL_EN.make, {
+  emmaus: {
+    name: "The Emmaus walk", title: "Walk in pairs, then break bread and share it", branch: "Many churches", origin: "Churches in southern Germany and Austria · Easter Monday",
+    when: "Around the third Sunday of Easter (in Europe, Easter Monday)", time: "1.5 hours", keep: "A card with the story you heard on the way",
+    bible: "Luke 24:13–35", since: "It is an Easter Monday custom in Austria and southern Germany. Lutheran churches in Bavaria also walk 'Emmaus ways' together on this day.",
+    story: ["After Jesus died, two disciples were walking sadly to a village called Emmaus.", "A stranger they met on the road walked with them and told them stories from Scripture.", "Only when he broke bread that evening did they see that he was the risen Jesus."],
+    root: "The one who walked the sad road with them was Jesus.",
+    need: ["Story cards (one each)", "A few round loaves", "Water and wet wipes", "A first-aid kit"],
+    steps: ["Set out in pairs, asking each other, 'What stayed with you most this week?'", "Walk slowly for about 1 km. Stop in two places and read half of the Emmaus story at each.", "When you arrive, sit in a circle, tear the bread by hand, and give a piece to the person next to you.", "Share in a few words when your heart felt warm. Walk back a little faster, like the disciples with good news."],
+    church: "Pair an older person who came alone with a child. On a rainy or dusty day, a few laps of the church hallway work too.",
+    care: "Have an adult walk the route beforehand, and put one adult at the front and one at the back. Avoid crossing roads. Tell the children this bread is a snack, not Communion. Check for wheat, milk, and egg allergies.",
+    home: "After dinner, walk once around the neighborhood and share one moment today when your heart felt warm.",
+    src: [["University of Innsbruck: Easter Monday customs (German)", "https://www.uibk.ac.at/de/geschichte-ekw/datenbanken/feste-und-braeuche/ostermontag/"], ["Lutheran Church in Bavaria: materials for Emmaus walks (German)", "https://www.bayern-evangelisch.de/downloads/ELKB_emmauspilgern2023.pdf"]]
+  },
+  galilee: {
+    name: "Breakfast by the Sea of Galilee", title: "A morning meal beside an empty net", branch: "Many churches", origin: "From the story in John 21",
+    when: "A warm morning around the fourth Sunday of Easter", time: "1 hour", keep: "A paper fish with the name of someone you are thankful for",
+    bible: "John 21:1–17", since: "A spring 2022 lesson from Abingdon Press, a United Methodist publisher, is called 'Breakfast on the Beach.' The net game and the breakfast table are our own suggestion.",
+    story: ["The disciples threw their nets all night and caught nothing.", "At dawn Jesus was on the shore with fish and bread over a charcoal fire, and he called them to come and have breakfast.", "Peter, who had said he did not know Jesus, ate that breakfast too, and was asked to 'feed my sheep.'"],
+    root: "Before any scolding, Jesus made breakfast for a disciple who had failed.",
+    need: ["A blue cloth and a large wrapping cloth (the net)", "Paper fish", "Rice balls or bread, and warm tea", "A food box for neighbors"],
+    steps: ["Spread the blue cloth. Hold the net together and lift up the paper fish.", "Sit in a circle on the floor and serve one another breakfast.", "Talk about a time you made a mistake and someone was kind to you again.", "Write the name of someone you are thankful for on a paper fish, and put a packet or a can of food in the box for neighbors."],
+    church: "Try it before the Sunday morning service. You will also learn which children come without breakfast.",
+    care: "Do not use a real charcoal fire. If you serve fish, take out every bone, and check for fish, wheat, and egg allergies.",
+    home: "Tomorrow morning, serve one another a spoonful of rice and call, 'Come and have breakfast!'",
+    src: [["Abingdon Press: Breakfast on the Beach, spring 2022 lesson", "https://www.sharingtheheart.org/hp_wordpress/wp-content/uploads/2022/03/apr-24.pdf"]]
+  },
+  ruth: {
+    name: "Gleaning with Ruth", title: "Leaving a little more than you have to", branch: "Many churches", origin: "From the Book of Ruth · June, when barley is cut in Korea",
+    when: "The first or second Sunday of June, at the barley harvest", time: "1.5 hours", keep: "A grain of barley rubbed out by hand",
+    bible: "Ruth 2; Leviticus 19:9–10", since: "Since 1979 the Society of St. Andrew in the United States has gathered vegetables and fruit left in the fields with volunteers and sent them to neighbors. The church-school activity is our own suggestion.",
+    story: ["The law in the Bible says not to cut the corners of the field and to leave the fallen grain for the poor and for strangers.", "Ruth, who came from another country, gathered grain in Boaz's field so that she and her mother-in-law could eat.", "Boaz told his workers to pull out a little grain on purpose and leave it for Ruth."],
+    root: "A love that leaves a little more than the rule asks.",
+    need: ["Barley ears, or a photo of them", "Fruit and vegetables with odd shapes", "Paper bags", "Barley tea and barley cakes"],
+    steps: ["Listen to Ruth's story, then rub a barley ear in your hands to get one grain.", "Buy fruit and vegetables left unsold at the market because of their shape, and let the children pack them in bags. If your church has a field nearby, ask the owner first and gather what is left.", "Put 'a little more,' one extra piece, into each bag.", "Take the bags to neighbors with an adult, then share barley tea and barley cakes."],
+    church: "In Korea barley was cut by around June 6. Ruth, too, gathered grain in the barley harvest. The activity also suits Early Harvest Thanksgiving, the first Sunday of July in many Korean churches.",
+    care: "Keep the sharp barley beards away from eyes and hands. Never enter someone's field without permission. Do not photograph the people who receive the bags, and check for grain allergies.",
+    home: "When you cook dinner, make a little extra and think together about whom to share it with.",
+    src: [["Alliance to End Hunger: the Society of St. Andrew", "https://alliancetoendhunger.org/society-of-st-andrew-growing-to-so-much-more-than-food-rescue/"], ["Encyclopedia of Korean Folk Culture: Mangjong, the barley harvest (Korean)", "https://folkency.nfm.go.kr/topic/detail/3736"]]
+  },
+  john: {
+    name: "A Christmas story in summer", title: "The moment he wrote the name, he could speak", branch: "Many churches", origin: "Catholic, Orthodox, Anglican, Lutheran · June 24, the birth of John the Baptist",
+    when: "The Sunday nearest June 24", time: "50 minutes", keep: "A name board with its meaning, and a 'six months to Christmas' calendar",
+    bible: "Luke 1:5–25, 57–66", since: "Many churches remember the birth of John the Baptist on June 24, six months before Christmas. The activity below is our own suggestion.",
+    story: ["Old Zechariah could not believe the angel who told him he would have a son, so he could not speak until the baby was born.", "When the baby came, Zechariah wrote on a tablet, 'His name is John.' At once he could speak, and he praised God.", "John was born six months before Jesus, and he got the way ready for him."],
+    root: "Someone who does not take the center, but points to the one who is coming.",
+    need: ["Small blackboards or paper boards", "Chalk or markers", "A 'six months to Christmas' calendar sheet", "Cool fruit"],
+    steps: ["For ten minutes no one speaks. Talk only by writing and drawing on the boards.", "Write your name on your board, with its meaning or a nickname you would like.", "Lift the boards together and break the silence: 'My name is…!'", "On the calendar, write one thing for each month that will help a friend shine."],
+    church: "Ask the children to find out at home who gave them their names. The stories will be much richer.",
+    care: "Some countries light bonfires on this day, but do not use fire. Find out beforehand if a child has been teased about a name, and help a child who does not know its meaning to choose a nickname that blesses.",
+    home: "Tell your child who chose their name, and why.",
+    src: [["EWTN News: why the Church celebrates the birthday of John the Baptist", "https://www.ewtnnews.com/vatican/summer-christmas-why-does-the-catholic-church-celebrate-the-birthday-of-st-john-the-baptist"]]
+  },
+  elders: {
+    name: "Holding hands with grandparents", title: "Stories from those who have lived long", branch: "Many churches", origin: "Catholic 'Day for Grandparents and the Elderly' · fourth Sunday of July",
+    when: "The fourth Sunday of July", time: "1 hour", keep: "One line from a story an older person told you",
+    bible: "2 Timothy 1:5; Luke 2:25–38", since: "The Catholic Church has kept the fourth Sunday of July as a day for grandparents and the elderly since 2021. In some churches grandparents and grandchildren pray and sing together.",
+    story: ["It was two older people, Simeon and Anna, who knew who the baby Jesus was in the temple.", "Paul wrote to Timothy that his faith had first lived in his grandmother Lois and his mother Eunice.", "That is how faith has come down, hand to hand, from those who have lived long to those who are young."],
+    root: "Thankful that the stories of older people have reached us.",
+    need: ["Paper fans", "Markers", "A cool drink or tea", "Rice cakes or fruit, cut small"],
+    steps: ["Invite one or two older members and listen to 'the summer I remember most from childhood.'", "Let each child ask one question.", "Draw and write thanks on a paper fan and give it to them.", "Sit face to face, hold hands, and pray one sentence for each other."],
+    church: "Many children have no grandparents nearby. Make it a day for 'all the older people of our church,' and have teachers choose the pairs beforehand.",
+    care: "Use a cool room so the July heat is not hard on older guests. Cut rice cakes small so no one chokes, and serve them with tea.",
+    home: "Call a grandparent and ask what they played in the summer when they were small.",
+    src: [["Daily Missal of Korea: Day for Grandparents and the Elderly (Korean)", "https://missa.cbck.or.kr/DailyMissa/20250727"], ["Vatican: Angelus, January 31, 2021", "https://www.vatican.va/content/francesco/en/angelus/2021/documents/papa-francesco_angelus_20210131.html"], ["Catholic Times: a Mass with grandparents and grandchildren, 2026 (Korean)", "https://www.catholictimes.org/article/20260727500096"]]
+  },
+  potato: {
+    name: "New potatoes and how to grow them", title: "Summer 1832: a note from an unexpected guest", branch: "Korean churches", origin: "The day the missionary Gützlaff planted potatoes in Korea · July 30, 1832",
+    when: "Late July, when new potatoes come in", time: "50 minutes", keep: "A note on how to grow potatoes",
+    bible: "1 Corinthians 3:6–9", since: "Godaedo Island in Boryeong holds an event in memory of Gützlaff every July. The activity below is our own suggestion.",
+    story: ["In the summer of 1832 a British ship carrying the missionary Karl Gützlaff stopped near the islands of Korea's west coast.", "On July 30 he went ashore, planted potatoes, and wrote down how to grow them. At first, he says, the people told him not to.", "Potatoes had already come to Korea from the north a few years earlier. Still, that summer day, when food and the way to grow it were handed over together, is on record."],
+    root: "One plants, another waters, and God makes it grow.",
+    need: ["New potatoes", "Paper bags", "Colored pencils and note paper", "Steamed potatoes (cooked and cooled ahead)"],
+    steps: ["Find Godaedo, off Boryeong, on a map and tell the story of the summer of 1832.", "Wash the potatoes and put three in each paper bag.", "Write and draw 'how to steam them well' or 'how to plant and grow them,' and stick it on the bag.", "Eat steamed potatoes and talk: what would you give first to a friend whose language you don't speak?", "Take the bags to neighbors or older church members."],
+    church: "If your church has a garden, plant potatoes together in spring and dig them in June or July. The story will last a whole season.",
+    care: "Potato sprouts and green skin are poisonous, so cut them away, and do not let children eat raw potato. Let hot potatoes cool before sharing. It is not true that he was the first to bring potatoes to Korea. The ship was looking for trade, and he is also criticized because he later interpreted on a ship that sold opium.",
+    home: "Steam some potatoes for dinner and tell about a time a stranger helped you.",
+    src: [["Gützlaff's journal: the part on Korea", "http://anthony.sogang.ac.kr/GutzlaffCorea.html"], ["Kukinews: the Gützlaff event on Godaedo, Boryeong (Korean)", "https://www.kukinews.com/article/view/kuk202207230020"], ["Encyclopedia of Korean Culture: potato (Korean)", "https://encykorea.aks.ac.kr/Article/E0000815"]]
+  },
+  vbs100: {
+    name: "A day at summer Bible school, 100 years ago", title: "A summer of exercise, songs, and making things by hand", branch: "Korean churches", origin: "Korea's first vacation Bible schools · Jeongdong, Seoul, around 1922",
+    when: "One Saturday in the July–August school vacation", time: "4 hours", keep: "A name tag written with a brush pen, and something made of clay",
+    bible: "Deuteronomy 6:6–7; Mark 10:13–16", since: "It began around 1922 at Chungdong Church in Seoul with five teachers and a hundred children, and spread to churches all over the country. Another record tells of one in Seoncheon, in the north, the same year. Re-creating one of those days is our own suggestion.",
+    story: ["About a hundred years ago, when summer vacation came, churches opened their doors and called in the children of the neighborhood.", "It began in Jeongdong, Seoul, in 1922 or 1923 and spread all over the country.", "Children did not only hear Bible stories. They exercised, sang, made things by hand, and learned how to keep clean."],
+    root: "A summer classroom open wide to the children of the neighborhood.",
+    need: ["Brush pens and drawing paper", "Colored paper and clay", "A handkerchief", "Rice balls and watermelon"],
+    steps: ["At nine in the morning, write name tags with a brush pen and do warm-up exercises together.", "Sing 'Jesus Loves Me' and listen to a Bible story.", "Make a scene from the story with clay or folded paper.", "Play drop-the-handkerchief, wash your hands well, and have lunch.", "Sweep the street in front of the church together and finish."],
+    church: "Ask older members what songs they sang and what presents they got at summer Bible school. If they have old photos, put them on the wall.",
+    care: "Stay indoors in the midday heat and give plenty of water. Serve lunch made that day, and hand each child to a guardian at the end. Never press faith on children who do not go to church.",
+    home: "Tell your child about the summer Bible school or the summer vacations of your own childhood.",
+    src: [["iGoodNews: the history of summer Bible school in Korea (Korean)", "https://www.igoodnews.net/news/articleView.html?idxno=2908"], ["Encyclopedia of Korean Culture: Chungdong First Methodist Church (Korean)", "https://encykorea.aks.ac.kr/Article/E0050108"]]
+  },
+  lammas: {
+    name: "Sharing the first loaf", title: "Half to eat, half for a neighbor", branch: "Many churches", origin: "Lammas in the churches of England · August 1",
+    when: "Around the first Sunday of August", time: "1 hour", keep: "Half a loaf to take to a neighbor",
+    bible: "Leviticus 23:9–14; John 6:35", since: "In old England, people brought bread made from the summer's first wheat to church on this day. An organization that supports rural churches in Britain still publishes worship resources for it.",
+    story: ["The Bible says to give the first sheaf of the harvest to God.", "On August 1, people in old England brought bread made from the year's first wheat to church and gave thanks.", "The name Lammas comes from old words that mean 'loaf mass.'"],
+    root: "Thanks that shares the first of everything.",
+    need: ["Bread made from local wheat (or dough, if you have an oven)", "A bread knife (for adults)", "Paper bags and ribbon", "Rice cakes for children who cannot eat wheat"],
+    steps: ["Name, one by one, the people who worked to bring this loaf to the table.", "Read about the first sheaf in Leviticus and give thanks.", "An adult cuts the loaf in half. Eat one half together now.", "Put the other half in a bag, tie a ribbon, and decide together whom to give it to."],
+    church: "Without an oven, a loaf from the local bakery is enough. Ask the baker where the wheat came from.",
+    care: "Check for wheat, milk, and egg allergies and have rice cakes ready. In hot weather avoid bread with cream. Tell the children this is a thank-you snack, not Communion.",
+    home: "Before dinner tonight, name one by one the people who worked to bring this meal to you.",
+    src: [["The Arthur Rank Centre: Lammas", "https://arthurrankcentre.org.uk/lammas/"]]
+  },
+  grape: {
+    name: "The first grapes of the year", title: "Save the first taste and share it together", branch: "Orthodox", origin: "Orthodox Church · August 6, the Transfiguration",
+    when: "The Sunday nearest August 6", time: "40 minutes", keep: "A small bunch of grapes for a neighbor",
+    bible: "Mark 9:2–8", since: "On this day Orthodox churches bring the first grapes to be blessed. The Orthodox Church in Korea blesses grapes at its monastery in Gapyeong, and in 2024 the children sang songs they had learned at camp.",
+    story: ["When Jesus went up a high mountain with three disciples, his clothes became dazzling white and shone.", "The Orthodox Church remembers this on August 6, and people bring the first grapes, ripened in the summer sun, to church and give thanks.", "They say that fruit made sweet by the light makes them think of the day when the whole world will be made beautiful."],
+    root: "Thankful for everything that is changed by light.",
+    need: ["Grapes (or any fruit you are eating for the first time this year)", "Scissors", "Plates and wet wipes", "Thank-you stickers"],
+    steps: ["A week ahead, agree: 'Let's save the first grapes of the year and eat them together next week.'", "Darken the room a little, then turn on the light and tell how Jesus shone on the mountain.", "With the grapes in front of you, say thanks for the sun, the rain, and the people who grew them, and pray.", "Put the first grape in your mouth all together and say how it tastes. Put a sticker on small bunches and send them to neighbors."],
+    church: "If grapes are not in season yet, peaches or plums are fine. If a church member grows fruit, ask them to tell about it.",
+    care: "For young children, cut each grape lengthwise into four. A whole grape can block the throat. Check for fruit allergies and keep the fruit cold until you eat it.",
+    home: "When you eat a fruit for the first time this year, say one thing you are thankful for before the first bite.",
+    src: [["Orthodox Metropolis of Korea: the feast at the Monastery of the Transfiguration, 2024 (Korean)", "https://orthodoxkorea.org/%EA%B5%AC%EC%84%B8%EC%A3%BC-%EB%B3%80%EB%AA%A8-%EC%88%98%EB%8F%84%EC%9B%90-%EC%B6%95%EC%9D%BC/"], ["Saint Andrew Greek Orthodox Church: the tradition of blessing fruit on the Transfiguration", "https://saintandrewgoc.org/blog/2019/8/6/the-tradition-of-blessing-fruit-on-the-transfiguration"]]
+  },
+  lovefeast: {
+    name: "Lovefeast", title: "Bread shared by a village that used to quarrel", branch: "Protestant", origin: "Moravian Church · Herrnhut, Germany, 1727",
+    when: "The Sunday nearest August 13, or at the end of summer events", time: "50 minutes", keep: "A word of thanks from the person next to you",
+    bible: "Acts 2:46–47; John 17:21", since: "Moravian churches still keep this service. They share slightly sweet buns and a drink, and they sing.",
+    story: ["People who had fled from many places lived in the little village of Herrnhut in Germany, and they often quarreled because they thought differently.", "On August 13, 1727, hearts softened as they worshiped together. It is said that on that day they 'learned to love one another.'", "Ever since, Moravian churches have kept the 'lovefeast,' singing and sharing bread and a drink."],
+    root: "A love that sits at the same table even when we think differently.",
+    need: ["Soft rolls", "Cool juice or barley tea", "Paper cups", "Two easy songs"],
+    steps: ["Listen to the story of Herrnhut and sing an easy song together.", "While everyone sings, older children quietly pass out the rolls and drinks.", "Wait until everyone has been served, give thanks, and eat together.", "Tell the person next to you one thing you are thankful for or sorry about."],
+    church: "Try it when summer events end, or when groups feel shy with each other. It also works well in a service with adults. In Korean it is called aechan.",
+    care: "Explain that this is 'a service with a snack,' not Communion. Do not force anyone to make up. Tell children who do not want to speak that a nod is enough. Check for wheat, milk, and egg allergies.",
+    home: "Tonight, let each person say one thing they are thankful for before picking up a spoon.",
+    src: [["A Moravian church in the United States: lovefeasts", "https://www.khmoravian.org/lovefeasts"], ["Wikipedia: Moravian Church", "https://en.wikipedia.org/wiki/Moravian_Church"]]
+  },
+  worldbread: {
+    name: "Breads of many countries", title: "A table laid on a map of the world", branch: "Many churches", origin: "World Communion Sunday · Pittsburgh, United States, 1933",
+    when: "The first Sunday of October", time: "1 hour", keep: "The flag of the country you prayed for",
+    bible: "1 Corinthians 10:16–17", since: "It began at a Presbyterian church in Pittsburgh in 1933, and churches in many countries now keep it on the first Sunday of October.",
+    story: ["In 1933 a church in Pittsburgh suggested that churches share Communion on the same day to remember that they are one.", "That day became World Communion Sunday, the first Sunday of October.", "Bread looks different in every country, but Paul wrote that because there is one bread, and we all share it, we are one body."],
+    root: "Many shapes, one table.",
+    need: ["A world map on a large sheet of paper", "Three or four kinds of bread and rice cake from different countries", "Toothpick flags", "Plates and wet wipes"],
+    steps: ["Spread out the map and set each bread on its country.", "Mark each bread with a flag showing the country and what the bread is called.", "Tear off a little of each to taste. What tastes alike, and what tastes different?", "Choose one country and pray one sentence each for its children and churches."],
+    church: "Ask a neighbor from another country, or a bakery they run, to make the bread. The stories will come with it.",
+    care: "This table is a shared meal, not Communion. Churches differ on who takes part in Communion. Check for wheat, nut, and milk allergies, and agree not to make fun of any country's food.",
+    home: "Find out which countries the food in your kitchen came from, and say a short prayer for one of them.",
+    src: [["The United Methodist Church: What is World Communion Sunday?", "https://www.umc.org/content/what-is-world-communion-sunday"]]
+  },
+  stones: {
+    name: "Twelve story stones", title: "What do these stones mean?", branch: "Church school activity", origin: "From the story in Joshua 4",
+    when: "Your church's anniversary Sunday, or any time", time: "1.5 hours", keep: "The stone you painted (keep a photo)",
+    bible: "Joshua 4:1–9", since: "A new suggestion made from the Bible story. We have not yet found a church that has done it.",
+    story: ["On the day Israel walked across the dry bed of the Jordan, Joshua had twelve stones carried out of the middle of the river.", "They piled up the stones so that when children later asked, 'What do these stones mean?' they could tell them the story.", "They were stones that waited for a child's question."],
+    root: "A story kept for the day a child asks.",
+    need: ["Twelve stones the size of your palm", "Permanent markers or acrylic paint", "A notebook for the stories"],
+    steps: ["Choose twelve people who have been in the church a long time. Two children visit each one.", "Ask, 'What day at our church will you never forget?' and write down the answer.", "Paint one picture or word on each stone to recall that story.", "Pile up the twelve stones together. When someone asks what a stone means, the child who painted it tells the story."],
+    church: "It suits your church's anniversary. If you cannot find twelve people, one person can tell two stories. Tell the stories again whenever a new friend asks.",
+    care: "Do not take stones from rivers or mountains; use stones sold at garden or craft shops. Pile them low so none falls on a foot. Hard memories may come up, so teachers should talk with the storytellers beforehand.",
+    home: "Is there a day your family will never forget? Paint it on a stone and keep it by the front door."
+  },
+  samaritan: {
+    name: "Good Samaritan day", title: "Practice in stopping", branch: "Church school activity", origin: "From the story in Luke 10",
+    when: "Any time", time: "1 hour", keep: "A card on what to say when you call for help",
+    bible: "Luke 10:25–37", since: "A new suggestion made from the Bible story. The city of Seoul lends CPR practice dolls to groups for free.",
+    story: ["A man was robbed and lay on the road. Two people saw him and passed by on the other side.", "Then a Samaritan, whom people did not think of as a neighbor, stopped, bandaged his wounds, put him on his own animal, and took him to an inn.", "Jesus asked which of the three had become a neighbor to the man."],
+    root: "Not asking who my neighbor is, but becoming one.",
+    need: ["Bandages and gauze", "A first-aid kit", "A CPR practice doll (borrowed)", "Cards for practicing an emergency call"],
+    steps: ["Listen to the story and talk: why did they pass by? Why did he stop?", "In pairs, practice wrapping a bandage.", "Without making a call, practice what you would say to 119: where, what happened, and who.", "Learn CPR with an adult who has been trained.", "Write down one place in your neighborhood where someone might need you to stop."],
+    church: "If a nurse or a firefighter belongs to your church, invite them to teach.",
+    care: "CPR should be taught by a trained adult and practiced only on a doll. Never call 119 for practice. Teach children to get an adult or call 119 first when a stranger needs help. Look out for children who have been hurt before.",
+    home: "Check together where the first-aid kit is, and practice saying your home address clearly.",
+    src: [["Seoul City: free loan of CPR training equipment (Korean)", "https://news.seoul.go.kr/safe/?p=513731"]]
+  }
+});
+Object.assign(FEEL_EN.feel, {
+  emmaus: ["A road walked together", "A Sunday afternoon after Easter. Two by two, you walk slowly and talk about what made you sad this week. Before you know it you have arrived, and you sit in a circle and break bread."],
+  galilee: ["Breakfast on the shore", "Sunday morning, sitting around a blue cloth. You lift the empty net together, then put breakfast into your friend's bowl."],
+  ruth: ["Grain dropped on purpose", "In the first heat of June, you rub an ear of barley in your palms and a grain or two come out. One more thing goes into every bag before you take them to your neighbors."],
+  john: ["Writing instead of words", "Late June. For ten minutes no one speaks. Then everyone lifts a board with a name on it, and the silence breaks all at once."],
+  elders: ["Hand over hand", "A cool room in midsummer. A wrinkled hand and a small hand hold each other. 'Grandma, what did you play in the summer?'"],
+  potato: ["Potatoes with a note", "Three new potatoes go into a bag, with a drawing of how to steam them well. Like the guest on the shore nearly two hundred years ago."],
+  vbs100: ["A summer classroom, 100 years ago", "Nine in the morning, and you start with exercises in the yard. You write your name with a brush, shape some clay, and share a watermelon."],
+  lammas: ["The first loaf, cut in half", "The first Sunday of August smells of fresh bread. You eat one half together, and tie a ribbon around the other half for a neighbor."],
+  grape: ["The first grape, all together", "You waited a whole week for the first grapes. On a Sunday in August, one, two, three, everyone puts the first one in their mouth."],
+  lovefeast: ["Until everyone is served", "While the singing goes on, rolls and cool drinks pass from hand to hand. When the last person has theirs, you eat together."],
+  worldbread: ["A table on the map", "Naan, baguette, and rice cake sit on a huge map of the world. You tear off a bite and think of a friend in that country."],
+  stones: ["Stones that wait for a question", "You paint the story a grandmother told you and set the stone on the pile. When someone asks, 'What does this one mean?' it is time to tell it."],
+  samaritan: ["The one who stopped", "You sit face to face and wrap a bandage, gently but firmly. Becoming a neighbor begins with your hands."]
+});
+Object.assign(FEEL_EN.borrow, {
+  john: ["Six months to Christmas", "Not taking the center, but pointing to Jesus who is coming", "Keeping it as a saint's day, and the bonfire", "On the last Sunday of June, read the story of Zechariah in Luke 1, write names on boards, and fill a calendar with one small task for each month until Christmas. Children's eyes light up when they hear that Jesus' birthday is exactly six months away."],
+  elders: ["A Sunday of older people's stories", "The story in 2 Timothy of faith passed from a grandmother and a mother to Timothy", "The name of the Catholic day and the order of its Mass", "It does not have to be the fourth Sunday of July. Around Parents' Day in May, or at a summer event, invite older members, listen to their childhood summers, then hold hands and pray for one another."],
+  grape: ["First-fruit thanksgiving", "Giving thanks first, with the first taste of the year in front of you", "The rite of blessing the fruit, and keeping the feast day", "With the year's first fruit in front of you, read how Jesus shone in Mark 9, say thanks for the sun, the rain, and the people who grew it, and taste the first piece all together."],
+  lammas: ["First-bread thanksgiving", "Offering the first of everything and sharing it with neighbors", "The old name that means 'loaf mass,' and the rite of blessing the bread", "Set one loaf of locally grown wheat in front and read about the first sheaf in Leviticus. Eat half together and take half to a neighbor. It also suits Early Harvest Thanksgiving, the first Sunday of July in many Korean churches."]
+});
+Object.assign(FEEL_EN.captions, {
+  "east3-caravaggio": "Caravaggio, The Supper at Emmaus (1601). As he blesses the bread, the two disciples start in surprise.",
+  "east4-witz": "Konrad Witz, The Miraculous Draft of Fishes (1444). Peter wades through the water toward Jesus.",
+  "advent2-visitation": "The Visitation, a wood carving from Constance (about 1310–1320). Elizabeth, expecting John, and Mary, expecting Jesus, hold hands.",
+  "xmas2-rembrandt": "Rembrandt, Simeon's Song of Praise (1631). In the dark temple one beam of light falls on Simeon holding the baby.",
+  "ep4-bellini": "Giovanni Bellini, Transfiguration of Christ (about 1480). Jesus stands in white with Moses and Elijah beside him.",
+  "pt4-tintoretto": "Tintoretto, The Miracle of the Loaves and Fishes (about 1545–50). A great crowd sits in groups and eats together.",
+  "pt3-vangogh": "Van Gogh, The Good Samaritan (1890). He strains to lift the wounded man onto the animal's back."
+});
+Object.assign(FEEL_EN.ui, {
+  "성경": "Bible", "해 온 곳": "Who does it", "이 그림으로 이야기 나누기": "Talk about this picture", "행사 사진이 아니라, 같은 성경 이야기를 그린 그림이에요.": "This is not a photo of the activity but a painting of the same Bible story.",
+  "카라바조 「엠마오의 저녁 식사」": "Caravaggio, The Supper at Emmaus", "콘라트 비츠 「놀라운 고기잡이」": "Konrad Witz, The Miraculous Draft of Fishes", "「방문」 나무 조각": "The Visitation, wood carving", "렘브란트 「시므온의 찬송」": "Rembrandt, Simeon's Song of Praise", "벨리니 「그리스도의 변모」": "Bellini, Transfiguration of Christ", "틴토레토 「빵과 물고기의 기적」": "Tintoretto, The Miracle of the Loaves and Fishes", "반 고흐 「선한 사마리아인」": "Van Gogh, The Good Samaritan"
+});
+
+/* 먼저 있던 행사의 근거 (2026-12-15 — feel-data.js의 SRC30과 짝) */
+Object.entries({wreath: [["Protestant Church in Germany (EKD): 170 years of the Advent wreath (German)", "https://www.ekd.de/news_2009_11_27_2_wichern_adventskranz.htm"]],
+  star: [["Herrnhuter Sterne: how the star began", "https://www.herrnhuter-sterne.de/en/Entstehungsgeschichte.html"]],
+  manger: [["Korean Catholic Encyclopedia: the manger (Korean)", "https://encyclopedia.catholic.or.kr/entry/653"], ["Vatican: a letter on the nativity scene, 2019", "https://www.vatican.va/content/francesco/en/apost_letters/documents/papa-francesco-lettera-ap_20191201_admirabile-signum.html"]],
+  nicholas: [["Korean Catholic Encyclopedia: Saint Nicholas (Korean)", "https://encyclopedia.catholic.or.kr/entry/1166"], ["Britannica: Saint Nicholas Day", "https://www.britannica.com/topic/Saint-Nicholas-Day"]],
+  lucia: [["Church of Sweden: Lucia (Swedish)", "https://www.svenskakyrkan.se/jul/lucia"]],
+  dawn: [["Gospel Today: the dawn song, 2018 (Korean)", "https://www.gospeltoday.co.kr/news/articleView.html?idxno=2580"]],
+  vasilopita: [["Saint Andrew Greek Orthodox Church: the tradition of the vasilopita", "https://saintandrewgoc.org/blog/2015/1/5/the-orthodox-tradition-of-the-vasilopita.html"]],
+  starsingers: [["Die Sternsinger: questions and answers (German)", "https://www.sternsinger.de/sternsingen/faq/"]],
+  questions: [["Mishnah Pesachim 10:4, the child's questions", "https://en.wikisource.org/wiki/Translation:Mishnah/Seder_Moed/Tractate_Pesachim/Chapter_10/4"]],
+  eggs: [["Wikipedia: Egg tapping", "https://en.wikipedia.org/wiki/Egg_tapping"]],
+  animals: [["Catholic Times: the blessing of animals, 2026 (Korean)", "https://www.catholictimes.org/article/20260102500036"]],
+  martin: [["Sulpitius Severus: the life of Saint Martin", "https://www.newadvent.org/fathers/3501.htm"], ["Wikipedia: St. Martin's Day", "https://en.wikipedia.org/wiki/St._Martin%27s_Day"]],
+  thanks: [["Encyclopedia of Korean Culture: Thanksgiving (Korean)", "https://encykorea.aks.ac.kr/Article/E0057868"]],
+  lentbox: [["U.S. Catholic Bishops: What is Lent?", "https://www.usccb.org/prayer-worship/liturgical-year/lent"]],
+  pretzel: [["Wikipedia: Pretzel", "https://en.wikipedia.org/wiki/Pretzel"]],
+  palm: [["Britannica: Palm Sunday", "https://www.britannica.com/topic/Palm-Sunday"]],
+  handwash: [["Korean Catholic Encyclopedia: the washing of feet (Korean)", "https://encyclopedia.catholic.or.kr/entry/2366"]],
+  alleluia: [["Korean Catholic Encyclopedia: Alleluia (Korean)", "https://encyclopedia.catholic.or.kr/entry/4228"], ["New Liturgical Movement: Burying the Alleluia", "https://www.newliturgicalmovement.org/2019/02/burying-alleluia-2019.html"]],
+  garden: [["The Church of England: things to do with children in spring", "https://www.churchofengland.org/faith/children-and-families/things-do-children-through-seasons-0/things-do-children-spring"]],
+  sunrise: [["Salem Congregation: Easter Sunrise Service", "https://www.salemcongregation.org/salem-congregation-ministries/easter-sunrise-service-2/"]],
+  birthday: [["Korean Catholic Encyclopedia: Pentecost (Korean)", "https://encyclopedia.catholic.or.kr/entry/3309"]],
+  illum: [["Britannica: Illuminated manuscript", "https://www.britannica.com/art/illuminated-manuscript"]],
+  creation: [["World Council of Churches: Season of Creation", "https://www.oikoumene.org/events/season-of-creation"]],
+  livenativity: [["Vatican: a letter on the nativity scene, 2019", "https://www.vatican.va/content/francesco/en/apost_letters/documents/papa-francesco-lettera-ap_20191201_admirabile-signum.html"]],
+  sukkot: [["Wikipedia: Sukkah", "https://en.wikipedia.org/wiki/Sukkah"]]}).forEach(([id, s]) => { const m = FEEL_EN.make[id] = FEEL_EN.make[id] || {}; m.src = (m.src || []).concat(s); });
