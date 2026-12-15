@@ -613,3 +613,82 @@ IVP(한국기독학생회출판부) 정모세 대표가 2026년 12월 10일 메�
 - go-daegujeil-2.jpg — 대구 근대문화골목 — 한국관광콘텐츠랩-윤석운, 공공누리 제1유형, 사진번호 dqctsc
 - go-bangju.jpg — 방주교회 — 한국관광콘텐츠랩-한국관광공사 박은경, 공공누리 제1유형, 사진번호 EubxIa (작은 것 -s.jpg도 같음)
 - go-bangju-2.jpg — 방주교회 — 한국관광콘텐츠랩-한국관광공사 박은경, 공공누리 제1유형, 사진번호 EubxHa
+
+## 절기와 그림 — 2026-12-15 더한 행사의 그림
+
+지훈님이 `그림_받기\행사와 가 볼 곳_20261215`에서 받은 것을 가로 1600px 안팎과 640px(-s)로 줄였어요.
+
+- emmaus-1.jpg — 숲길 산책 — Freek Wolsink, Pexels 무료 사진 (Pexels) https://www.pexels.com/photo/peaceful-walk-through-lush-forest-path-31718952/
+- emmaus-2.jpg — 빵을 떼는 손 — cottonbro studio, Pexels 무료 사진 (Pexels) https://www.pexels.com/photo/person-holding-a-jewish-bread-6054114/
+- galilee-1.jpg — 이른 아침 바닷가의 모닥불 — Dmitry Tomashek, Unsplash 무료 사진 https://unsplash.com/photos/IqkVgbodm7M
+- ruth-1.jpg — 보리 이삭 — Riku Keto, Pexels 무료 사진 (Pexels) https://www.pexels.com/photo/closeup-of-ears-of-barley-18606944/
+- ruth-2.jpg — 밀레 「이삭 줍는 사람들」 — Jean-François Millet, CC0 (메트로폴리탄 미술관) https://www.metmuseum.org/art/collection/search/370558
+- ruth-3.jpg — 두 손에 담은 낟알 — Mark Stebnicki, Pexels 무료 사진 (Pexels) https://www.pexels.com/photo/hands-holding-barley-cereal-grains-2451416/
+- john-1.jpg — 후안 데 플란데스 「세례 요한의 탄생과 이름 짓기」 — Juan de Flandes, CC0 (클리블랜드 미술관) https://www.clevelandart.org/art/1975.3
+- john-2.jpg — 이집트의 나무 서판 — 콥트, CC0 (메트로폴리탄 미술관) https://www.metmuseum.org/art/collection/search/473393
+- john-3.jpg — 분필을 쥔 손 — NEOSiAM, Pexels 무료 사진 (Pexels) https://www.pexels.com/photo/person-holding-white-chalk-625219/
+- elders-1.jpg — 할머니와 아이의 손 — juliane Monari, Pexels 무료 사진 (Pexels) https://www.pexels.com/photo/elderly-woman-hands-holding-child-hands-18531787/
+- potato-1.jpg — 갓 삶은 감자 — Oleh Korzh, Pexels 무료 사진 (Pexels) https://www.pexels.com/photo/32489640/
+- potato-2.jpg — 감자를 캐는 손 — Igor Pericles, Pexels 무료 사진 (Pexels) https://www.pexels.com/photo/37989856/
+- potato-3.jpg — 서해안의 섬사람들(1819) — John MacLeod, 저작권 만료 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:MACLEOD(1819)_p063_ISLANDERS_OF_SIR_JAMES_HALL%27S_GROUP.jpg
+- potato-4.jpg — 칼 귀츨라프의 초상 — 웨일스 국립도서관, 저작권 만료 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:Portrait_of_Chas._Gutzlaff_(4672542).jpg · 아래쪽 색 막대를 잘라 냄
+- vbs100-1.jpg — 우리나라의 주일학교 — Methodist Episcopal Church, 저작권 만료 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:A_sunday_school_class,_Korea,_(s.d.)_(Taylor_box45num48).jpg · 둥근 검은 가장자리를 잘라 냄
+- vbs100-2.jpg — 내리교회 앞의 아령 체조 — 내리역사편찬위원회, CC BY-SA 2.5 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:00-%EB%82%B4%EB%A6%AC%EA%B5%90%ED%9A%8C%EC%95%9E%EC%97%90%EC%84%9C%EC%95%84%EB%A0%B9%EC%B2%B4%EC%A1%B0.jpg
+- vbs100-3.jpg — 서울 주일학교 연합 모임(1914) — Methodist Episcopal Church, 저작권 만료 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:General_sunday_school_meeting_in_Seoul,_1914_(Taylor_box21num47).jpg
+- lammas-1.jpg — 엘링겐 성당의 감사 빵 — Reinhardhauke, CC BY-SA 3.0 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:Ellingen_St._Georg_8004.JPG
+- lammas-2.jpg — 츠뵈니츠의 감사 빵 — Kora27, CC BY-SA 4.0 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:Brot._Zw%C3%B6nitzer_Erntedank._Erzgebirgskreis,_Sachsen_2H1A7850WI.jpg
+- lammas-3.jpg — 데번의 밀단 — Mark Robinson, CC BY 2.0 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:Stooks_near_South_Molton.jpg
+- lammas-4.jpg — 빵을 나누는 손 — cottonbro studio, Pexels 무료 사진 (Pexels) https://www.pexels.com/photo/person-holding-bread-3943177/
+- grape-1.jpg — 바구니의 포도 — Teresa Wang, Pexels 무료 사진 (Pexels) https://www.pexels.com/photo/fresh-green-and-red-grapes-in-wicker-basket-34242362/
+- grape-2.jpg — 아르메니아 교회의 포도 축복 — Armineaghayan, CC BY-SA 4.0 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:Feast_of_the_Assumption_of_Mary_in_Armenia,_Grape_Blessing_day_(7).jpg
+- lovefeast-1.jpg — 베서니아의 사랑의 만찬 — Will and Deni McIntyre, CC BY-SA 4.0 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:Moravian_Lovefeast.jpg
+- lovefeast-2.jpg — 헤른후트의 예배당 — Jan-Herm Janßen, CC BY-SA 4.0 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:Herrnhut_Kirchensaal_33.jpg
+- worldbread-1.jpg — 화덕에서 구운 난 — Ravi Dwivedi, CC BY-SA 4.0 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:Naan_baked_in_Tandoor.jpg
+- worldbread-2.jpg — 에티오피아의 인제라 — Rod Waddington, CC BY-SA 2.0 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:Injera,_Fasting_Food,_Ethiopia_(11286899826).jpg
+- worldbread-3.jpg — 시루떡 — 국립국어원, CC BY-SA 2.0 KR (위키미디어 공용) https://commons.wikimedia.org/wiki/File:Sirutteok_(steamed_rice_cake).jpg
+- stones-1.jpg — 그림을 그린 돌 — AnnRos, CC0 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:Painted_stones_with_sailboat.jpg
+- stones-2.jpg — 「요단강을 건너다」 판화 — Harmen Jansz Muller, CC0 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:Oversteken_van_de_rivier_de_Jordaan_De_geschiedenis_van_Jozua_(serietitel),_RP-P-1904-3362.jpg
+- stones-3.jpg — 손에 쥔 둥근 돌 — Anna Tukhfatullina, Pexels 무료 사진 (Pexels) https://www.pexels.com/photo/holding-round-stones-11637947/
+- samaritan-1.jpg — 구급상자 — Roger Brown, Pexels 무료 사진 (Pexels) https://www.pexels.com/photo/first-aid-kit-on-gray-background-5673523/
+- samaritan-2.jpg — 심폐 소생술 연습 — SHOX ART, Pexels 무료 사진 (Pexels) https://www.pexels.com/photo/cpr-first-aid-cardiopulmonary-resuscitation-adult-pierwsza-pomoc-ratowanie-zycia-28271058/
+- samaritan-3.jpg — 와디 켈트 골짜기 — Hardscarf, CC BY-SA 4.0 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:Wadi_Qelt_-_canyon.jpg
+- go-ojeong.jpg — 한남대 선교사촌 — Jinjin2222, CC BY-SA 4.0 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:%ED%95%9C%EB%82%A8%EB%8C%80_%EC%84%A0%EA%B5%90%EC%82%AC%EC%B4%8C.jpg
+- go-ojeong-2.jpg — 한남대 선교사촌 — Jinjin2222, CC BY-SA 4.0 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:%ED%95%9C%EB%82%A8%EB%8C%80_%EC%84%A0%EA%B5%90%EC%82%AC%EC%B4%8C_(3).jpg
+- go-choiyongshin.jpg — 최용신 묘 — Aspere, CC0 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:230903_%EC%B5%9C%EC%9A%A9%EC%8B%A0_%EB%AC%98.jpg
+
+## 함께 가 볼 곳 — 한국관광콘텐츠랩 사진 (2026-12-15 22:2x에 받음)
+
+관광정보 사진(가로 940px, 아래쪽에 표시가 있음). 자르거나 고치지 않았어요. 목록용(-s)만 480px로 줄였어요.
+
+- go-icheon.jpg — 이천 한국기독교역사박물관 — 한국관광콘텐츠랩, 공공누리 제3유형
+- go-icheon-2.jpg — 이천 한국기독교역사박물관 — 한국관광콘텐츠랩, 공공누리 제3유형
+- go-icheon-3.jpg — 이천 한국기독교역사박물관 — 한국관광콘텐츠랩, 공공누리 제3유형
+- go-icheon-4.jpg — 이천 한국기독교역사박물관 — 한국관광콘텐츠랩, 공공누리 제3유형
+- go-jeamri.jpg — 화성 제암리·화성시독립운동기념관 — 한국관광콘텐츠랩, 공공누리 제1유형
+- go-jeamri-2.jpg — 화성 제암리·화성시독립운동기념관 — 한국관광콘텐츠랩, 공공누리 제1유형
+- go-jeamri-3.jpg — 화성 제암리·화성시독립운동기념관 — 한국관광콘텐츠랩, 공공누리 제1유형
+- go-jeamri-4.jpg — 화성 제암리·화성시독립운동기념관 — 한국관광콘텐츠랩, 공공누리 제1유형
+- go-namgung.jpg — 홍천 한서남궁억유적지 — 한국관광콘텐츠랩, 공공누리 제3유형
+- go-namgung-2.jpg — 홍천 한서남궁억유적지 — 한국관광콘텐츠랩, 공공누리 제3유형
+- go-namgung-3.jpg — 홍천 한서남궁억유적지 — 한국관광콘텐츠랩, 공공누리 제3유형
+- go-tapdong.jpg — 청주 탑동 양관 — 한국관광콘텐츠랩-청주시 공식 블로그, 공공누리 제3유형
+- go-tapdong-2.jpg — 청주 탑동 양관 — 한국관광콘텐츠랩-청주시 공식 블로그, 공공누리 제3유형
+- go-tapdong-3.jpg — 청주 탑동 양관 — 한국관광콘텐츠랩-청주시 공식 블로그, 공공누리 제3유형
+- go-bugang.jpg — 세종 부강성당 — 한국관광콘텐츠랩-세종특별자치시 공식 블로그, 공공누리 제3유형
+- go-bugang-2.jpg — 세종 부강성당 — 한국관광콘텐츠랩-세종특별자치시 공식 블로그, 공공누리 제3유형
+- go-munsan.jpg — 진주 문산성당 — 한국관광콘텐츠랩, 공공누리 제1유형
+- go-munsan-2.jpg — 진주 문산성당 — 한국관광콘텐츠랩, 공공누리 제1유형
+- go-munsan-3.jpg — 진주 문산성당 — 한국관광콘텐츠랩, 공공누리 제1유형
+- go-busanmuseum.jpg — 부산 한국기독교선교박물관 — 한국관광콘텐츠랩, 공공누리 제3유형
+- go-busanmuseum-2.jpg — 부산 한국기독교선교박물관 — 한국관광콘텐츠랩, 공공누리 제3유형
+- go-busanmuseum-3.jpg — 부산 한국기독교선교박물관 — 한국관광콘텐츠랩, 공공누리 제3유형
+- go-busanmuseum-4.jpg — 부산 한국기독교선교박물관 — 한국관광콘텐츠랩, 공공누리 제3유형
+- go-eonyang.jpg — 울산 언양성당 성지 — 한국관광콘텐츠랩, 공공누리 제1유형
+- go-eonyang-2.jpg — 울산 언양성당 성지 — 한국관광콘텐츠랩, 공공누리 제1유형
+- go-eonyang-3.jpg — 울산 언양성당 성지 — 한국관광콘텐츠랩, 공공누리 제1유형
+- go-underwood.jpg — 서울 연세대학교 언더우드관 — 한국관광콘텐츠랩, 공공누리 제1유형
+- go-choiyongshin-2.jpg — 안산 최용신기념관 — 한국관광콘텐츠랩, 공공누리 제3유형
+- go-choiyongshin-3.jpg — 안산 최용신기념관 — 한국관광콘텐츠랩, 공공누리 제3유형
+- go-choiyongshin-4.jpg — 안산 최용신기념관 — 한국관광콘텐츠랩, 공공누리 제3유형
+- go-aeyang-2.jpg — 여수 손양원목사 순교기념관 — 한국관광콘텐츠랩, 공공누리 제1유형
+- go-aeyang-3.jpg — 여수 손양원목사 순교기념관 — 한국관광콘텐츠랩, 공공누리 제1유형
