@@ -193,6 +193,9 @@
     "브리태니커 · 로마 법무관 (외국인 소송)": "Britannica · Praetor (suits involving foreigners)",
     "예스24 · 로랑 베그 『도덕적 인간은 왜 나쁜 사회를 만드는가』 (부키, 2013)": "Yes24 · Laurent Bègue, Psychologie du bien et du mal (Korean edition: Booki, 2013)",
     "비아토르": "Viator", /* 2026-12-09 지훈님 요청(14:15): 표지 제공 비아토르 */
+    "두란노": "Duranno", /* 2026-12-14 지훈님 요청(12:34): 표지 제공 두란노 */
+    "죠이북스": "Joy Books", /* 2026-12-15 지훈님 요청(00:00): 표지 제공 죠이북스 */
+    "비아": "Via", /* 2026-12-15 지훈님 요청(09:26 'Via 출판사에서 표지 이미지 허가 나왔네요'): 표지 제공 비아 */
     "'가나안 성도'를 설문과 심층 면담으로 살펴본 연구서예요. 청년부터 장년까지, 사람들이 왜 떠나는지 이해하고 싶은 선생님과 교역자께 좋아요.": "A study of 'Canaan Christians' (believers who no longer attend church) based on surveys and in-depth interviews. Good for teachers and ministers who want to understand why people, from young adults to middle-aged adults, leave.", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 자료 소개(HOOK) 한국어가 바뀌어 사전도 함께 */
     "'과학을 알면 신을 믿을 수 없다'는 말, 정말일까요?": "'If you know science, you can't believe in God.' Is that really true?",
     "'그냥 믿어' 대신, 한 번쯤 멈춰서 다시 물어봐도 괜찮을까요?": "Instead of 'just believe,' is it okay to stop for once and ask again?",
@@ -603,6 +606,8 @@
     "이번 주 추천": "This week's pick",
     "이번 주 추천 보기": "See this week's pick",
     "이번 주 추천 자료": "This week's recommended resource",
+    "오늘의 한 편": "This week's pick", /* 2026-12-15 지훈님 요청(06:23 '지금 대림절처럼 매일이나 매주... 적당한 간격으로 추천 영상을 띄워드리는 것도 괜찮을 것 같아요 … 그날그날 새롭게 작게나마 시작하도록 도와야죠' → '매일 한 편 + 이번 주 목록'): 한국어 화면의 '이번 주 추천'이 '오늘의 한 편'(매일 한 편)으로 바뀜. 영어 화면은 지금처럼 한 주에 한 편이라 영어 이름은 그대로 둬요 */
+    "오늘의 한 편 보기": "See this week's pick",
     "이용 조건": "Terms of use",
     "인용": "Citations",
     "일상과 사회 속에서 신앙을 고민하는 사람들을 위한 메일 매거진이에요. 매달 세상 속에서 신앙을 살아 내는 사람들의 인터뷰와 책 추천이 와요.": "An email magazine for people who wrestle with faith in daily life and society. Each month brings interviews with people living out their faith in the world, along with book recommendations.",
@@ -853,6 +858,51 @@
     "뉴스앤조이 · 교회학교 교재 분석 ① (2020.5)": "News&Joy · Church-school materials analysis ① (2020.5)",
     "웨슬리안타임즈 · 제35회 총회 감사위원회 (2024.11)": "Wesleyan Times · 35th General Conference audit committee (2024.11)",
     "웨슬리안타임즈 · 제36회 총회 감사위원회 (2026.11)": "Wesleyan Times · 36th General Conference audit committee (2026.11)"
+  });
+  /* 2026-12-14 지훈님 요청(04:13 '웹페이지들은 바로 싣을 수 있게'): 성경과 역사 묶음(새 후보 19) — 대영박물관 소장품·사해 사본 디지털 도서관 '표시를 달고 싣기' — 여는 질문 · 소개 말 · 판정표 */
+  Object.assign(UI, {
+    "다른 자료와 똑같이 필수 칸 ①②③이 모두 ✓여야 실어요. ③은 사이트 설명의 사실을 성경 본문이나 다른 출처와 맞춰 본 칸이에요.": "Like every other resource, it's listed only if required boxes ①②③ are all ✓. ③ is the box where we check facts in the site's descriptions against the Bible text or other sources.",
+    "열왕기하 18장의 라기스 이야기를, 그때 앗수르 쪽은 어떻게 남겼을까요?": "How did the Assyrian side of the time record the Lachish story in 2 Kings 18?",
+    "대영박물관이 가진 앗수르 왕궁 부조와 키루스 원통을 사진과 설명으로 볼 수 있어요(영어). 성경과 같은 시대의 다른 기록이에요.": "See the British Museum's Assyrian palace reliefs and the Cyrus Cylinder through photos and descriptions. They are other records from the same era as the Bible.",
+    "라기스 부조 한 장(박물관 번호 1856,0909.14.5)과 키루스 원통(90920) 두 페이지를 확인했어요(2026년 12월). 다른 소장품은 같은 방식으로 먼저 보고 건네 주세요.": "We checked two pages: one Lachish relief panel (museum number 1856,0909.14.5) and the Cyrus Cylinder (90920) (December 2026). Look at other objects the same way before sharing them.",
+    "영국 정부 누리집(GOV.UK)이 대영박물관을 디지털·문화·미디어·스포츠부가 지원하는 공공 기관(비부처 공공기관)으로 소개해요. 소장품은 800만 점이 넘는다고 해요.": "The UK government website (GOV.UK) describes the British Museum as an executive non-departmental public body sponsored by the Department for Digital, Culture, Media and Sport. It says the collection has over 8 million works.",
+    "대영박물관이 직접 운영하는 소장품 누리집(britishmuseum.org/collection)이에요.": "The museum's own collection website (britishmuseum.org/collection).",
+    "박물관 설명 두 가지를 성경 본문과 다른 출처로 맞춰 봤어요.": "We checked two facts in the museum's descriptions against the Bible text and another source.",
+    "맞춰 본 것": "What we checked",
+    "· 라기스 부조: 라기스에서 끌려가는 포로, 앗수르 왕 산헤립, 기원전 700~692년, 니네베 남서궁에서 나옴 → 열왕기하 18:13–14에도 앗수르 왕 산헤립이 유다를 치고, 히스기야가 라기스로 사람을 보냈다고 나와요": "· Lachish relief: prisoners led away from Lachish, the Assyrian king Sennacherib, 700–692 BC, from the South-West Palace at Nineveh → 2 Kings 18:13–14 also says Sennacherib king of Assyria attacked Judah and Hezekiah sent word to him at Lachish",
+    "· 키루스 원통: 기원전 539년 키루스의 바빌론 정복과 신상 복원을 적은 바빌로니아 기록 → 브리태니커도 바빌론이 기원전 539년 10월 페르시아에 넘어갔다고 해요": "· Cyrus Cylinder: a Babylonian account of Cyrus's conquest of Babylon in 539 BC and the restoration of statues → Britannica also says Babylon fell to the Persians in October 539 BCE",
+    "확인한 두 페이지 모두 참고 문헌(Bibliographic references) 칸에 학술 문헌을 들고 있어요.": "Both pages we checked list scholarly works under Bibliographic references.",
+    "큐레이터 설명(Curator's comments) 칸이 있고, 키루스 원통의 번역은 쐐기문자 소장품 큐레이터의 것이라고 밝혀요. 페이지마다 누가 언제 검토했는지는 적혀 있지 않아요.": "There is a Curator's comments field, and the Cyrus Cylinder translation is credited to the museum's Curator of Cuneiform Collections. The pages don't say who reviewed them or when.",
+    "종교 기관이 아니라 국립 박물관이에요. 유물을 고고학·미술사로 설명해요.": "Not a religious organization but a national museum. It describes objects through archaeology and art history.",
+    "박물관 설명은 '라기스에서 끌려가는 포로'와 왕 산헤립까지만 적어요. 열왕기하와 잇는 것은 우리가 본문과 맞춰 본 것이에요. 키루스 원통을 에스라 1장의 귀환 명령과 잇는 것은 학자들의 해석이라 '증명'으로 쓰지 않아요.": "The museum's description goes only as far as 'prisoners from Lachish' and King Sennacherib. The link to 2 Kings is our own check against the text. Linking the Cyrus Cylinder to the return decree in Ezra 1 is scholars' interpretation, so we don't use it as 'proof.'",
+    "박물관은 누리집 콘텐츠를 CC BY-NC-SA 4.0으로 점점 더 공개한다고 밝히지만, 모든 것이 아니라 CC 표시가 붙은 것만 해당해요. 그림을 쓰려면 그림마다 표시를 확인하고 비영리·같은 조건을 지켜야 해요. 이 길잡이는 링크로만 소개해요.": "The museum says it increasingly releases website content under CC BY-NC-SA 4.0, but this covers only content marked with the CC logo, not everything. To use an image, check each image's mark and keep the non-commercial and share-alike terms. This guide only links to it.",
+    "청소년~어른·교사 (영어)": "Teens to adults · teachers (English)",
+    "소장품 페이지 · 이용 조건": "Collection pages · terms of use",
+    "라기스 부조 패널 (1856,0909.14.5)": "Lachish relief panel (1856,0909.14.5)",
+    "키루스 원통 (90920)": "The Cyrus Cylinder (90920)",
+    "대영박물관 · Copyright and permissions": "British Museum · Copyright and permissions",
+    "맞춰 본 출처": "Sources we checked against",
+    "열왕기하 18장 (개역개정 · 대한성서공회)": "2 Kings 18 (New Korean Revised Version · Korean Bible Society)",
+    "브리태니커 · Cyrus the Great": "Britannica · Cyrus the Great",
+    "2,000년쯤 전에 손으로 베껴 쓴 성경 조각을 직접 확대해 볼 수 있을까요?": "Can we zoom in on a piece of the Bible copied by hand about 2,000 years ago?",
+    "이스라엘 문화재청이 사해 사본 조각을 고해상도로 공개한 디지털 도서관이에요(영어 등). 사진은 링크로만 함께 보세요.": "A digital library where the Israel Antiquities Authority publishes Dead Sea Scroll fragments in high resolution. Look at the photos together only through the link.",
+    "소개(Introduction)·디지털 도서관·IAA 소개·이용 약관 페이지를 확인했어요(2026년 12월). 사본 하나하나의 설명은 아직 맞춰 보지 않았어요.": "We checked the Introduction, the Digital Library and IAA pages, and the Terms & Conditions (December 2026). We haven't yet checked the descriptions of individual scrolls.",
+    "이스라엘 문화재청(IAA)이 구글 이스라엘 연구개발센터와 함께 만든 도서관이에요. 관계없는 언론인 유대전신통신(JTA)도 2012년 12월, 두 기관이 함께 이 무료 디지털 도서관을 열었다고 보도했어요. IAA는 1990년에 세워진 이스라엘의 국가 문화재 기관이라고 스스로 소개해요.": "The library was made by the Israel Antiquities Authority (IAA) together with Google's R&D center in Israel. The independent Jewish Telegraphic Agency (JTA) also reported in December 2012 that the two launched this free digital library. The IAA describes itself as Israel's national antiquities authority, established in 1990.",
+    "IAA가 직접 운영하는 누리집(deadseascrolls.org.il)이에요. 레온 레비 재단·아카디아 기금 등의 후원으로 만들었다고 밝혀요.": "The IAA's own website (deadseascrolls.org.il). It says it was made with support from the Leon Levy Foundation, the Arcadia Fund, and others.",
+    "사이트 소개 글의 사실 두 가지를 다른 출처와 맞춰 봤어요.": "We checked two facts from the site's introduction against other sources.",
+    "· 가장 잘 알려진 사본은 쿰란 근처 동굴 열한 곳에서 나왔다 → 브리태니커도 쿰란 근처 11개 동굴이라고 해요": "· The best-known scrolls come from eleven caves near Qumran → Britannica also says 11 caves near Qumran",
+    "· 사본 약 930개, 조각 수천 점 → JTA(2012)도 사본 900개, 조각 약 3만 점이라고 보도했어요": "· About 930 manuscripts in thousands of fragments → JTA (2012) also reported 900 manuscripts in about 30,000 fragments",
+    "확인한 소개 글에는 참고 문헌 목록이 보이지 않았어요.": "We saw no list of references in the introductory articles we checked.",
+    "소개 글을 누가 쓰고 검토했는지 적혀 있지 않아요.": "The articles don't say who wrote or reviewed them.",
+    "종교 기관이 아니라 이스라엘의 국가 문화재 기관이에요.": "Not a religious organization but Israel's national antiquities authority.",
+    "사이트는 사본을 남긴 공동체를 에세네파로 보는 합의가 최근 도전받고 고쳐져 왔지만, 많은 학자가 여전히 둘을 잇는다고 적어요. 브리태니커도 쿰란을 사본 주인 공동체의 거처로 보는 것은 대부분 학자의 생각이라고 해요.": "The site says the consensus identifying the community behind the scrolls with the Essenes has recently been challenged and modified, though many scholars still link the two. Britannica also says it is most scholars who think Qumran was the home of the community that owned the scrolls.",
+    "글과 그림 모두 © 이스라엘 문화재청이에요. 개인용 한 부 말고는 서면 허락 없이 복제·게시·수정·배포할 수 없어요. 이 길잡이는 링크로만 소개해요.": "Text and images are © Israel Antiquities Authority. Apart from a single copy for private use, they may not be reproduced, displayed, modified, or distributed without written permission. This guide only links to it.",
+    "청소년~어른·교사 (영어 · 히브리어 · 아랍어 · 독일어 · 러시아어)": "Teens to adults · teachers (English · Hebrew · Arabic · German · Russian)",
+    "IAA · The IAA (기관 소개)": "IAA · The IAA (about the authority)",
+    "IAA · The Digital Library (도서관 소개)": "IAA · The Digital Library (about the library)",
+    "사이트 글 · 이용 조건": "Site articles · terms of use",
+    "IAA · Introduction (사본 소개)": "IAA · Introduction (about the scrolls)",
+    "브리태니커 · Dead Sea Scrolls": "Britannica · Dead Sea Scrolls"
   });
   var NR_EN = { "org-kacr": ["creation science", "creationism", "creation research", "young-earth", "kacr"], "org-ofc": ["open forum", "creation open forum", "ofc"] }; /* 2026-12-09 지훈님 요청(16:56·17:00): 창조론 기관 정밀 검증 — Core Academy는 판정표 기준대로 싣고, 창조론 오픈포럼은 추천하지 않는 자료(까닭 공개)로 등록 */
   window.QP_LIB_EN = {
