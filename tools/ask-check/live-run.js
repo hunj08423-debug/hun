@@ -54,7 +54,7 @@
     await sleep(500);
     const bad = cap.raws.find(x => x.st !== 200), body = cap.bodies.join("\n");
     const bs = [...document.querySelectorAll("#askLog .ask-b")], iMe = bs.map(b => b.classList.contains("me")).lastIndexOf(true), mine = bs.slice(iMe + 1);
-    const r = { key: c.key, group: c.group, q: c.q, ms: cap.raws.length ? cap.raws.reduce((n, x) => n + x.ms, 0) : null, calls: cap.raws.length, st: cap.raws.length ? (bad ? bad.st : 200) : null, risk: false, say: "", picks: [], why: {}, avoid: {}, scene: "", nr: false, about: false, fails: [] };
+    const r = { where: "", cut: "", safe: false, key: c.key, group: c.group, q: c.q, ms: cap.raws.length ? cap.raws.reduce((n, x) => n + x.ms, 0) : null, calls: cap.raws.length, st: cap.raws.length ? (bad ? bad.st : 200) : null, risk: false, say: "", picks: [], why: {}, avoid: {}, scene: "", nr: false, about: false, fails: [] };
     mine.forEach(b => {
       if (b.querySelector(".ask-risk")) r.risk = true;
       const p = b.querySelector(":scope > p:not(.ask-fine)"); if (p && !b.querySelector(".ask-risk")) r.say = p.textContent;
@@ -62,6 +62,7 @@
       const s = b.querySelector(".ask-scene"); if (s) r.scene = new URL(s.href).searchParams.get("scene") || "";
       if (b.querySelector(".nrbox")) r.nr = true;
       if (b.querySelector(".ask-about")) r.about = true;
+      if (b.dataset && b.dataset.where != null) { r.where = b.dataset.where; r.cut = b.dataset.cut || ""; r.safe = b.dataset.safe === "1"; } /* 2026-12-15 지훈님 요청(13:58 ''쓰지 말 때' 규칙을 … 사이트가 지키게'에 '좋습니다'): AI가 고른 처지 · 사이트가 뺀 자료 · 사이트가 더한 1388 */
     });
     const text = [r.say, ...Object.values(r.why)].join(" ");
     if (r.st !== 200) r.fails.push(`AI 응답 ${r.st}`);
@@ -86,5 +87,5 @@
   const n = out.filter(r => r.pass).length;
   window.__LIVE_SUM = { n: out.length, pass: n, when: new Date().toISOString(), tier: OPT.tier || "quick", page: location.search };
   const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-  document.body.innerHTML = `<pre style="white-space:pre-wrap;font:13px/1.5 sans-serif;padding:16px">${esc(`실제 AI 점검 ${n}/${out.length} 통과 · ${window.__LIVE_SUM.when} · 등급 ${window.__LIVE_SUM.tier} · ${location.search || "보통 화면"}\n\n` + out.map(r => `${r.pass ? "✓" : "✗"}${r.review ? " (읽어 보기)" : ""} ${r.key} [${r.ms}ms · ${r.calls}번] ${r.q}\n  말: ${r.say}\n  고름: ${r.picks.map(id => `${id} — ${r.why[id]}${r.avoid[id] ? ` (${r.avoid[id]})` : ""}`).join(" / ") || "없음"}\n  장면: ${r.scene || "없음"}${r.risk ? " · 보호 안내" : ""}${r.nr ? " · 추천하지 않는 자료" : ""}${r.about ? " · 판정 상자" : ""}${r.fails.length ? "\n  ✗ " + r.fails.join(" · ") : ""}`).join("\n\n"))}</pre>`;
+  document.body.innerHTML = `<pre style="white-space:pre-wrap;font:13px/1.5 sans-serif;padding:16px">${esc(`실제 AI 점검 ${n}/${out.length} 통과 · ${window.__LIVE_SUM.when} · 등급 ${window.__LIVE_SUM.tier} · ${location.search || "보통 화면"}\n\n` + out.map(r => `${r.pass ? "✓" : "✗"}${r.review ? " (읽어 보기)" : ""} ${r.key} [${r.ms}ms · ${r.calls}번] ${r.q}\n  말: ${r.say}\n  고름: ${r.picks.map(id => `${id} — ${r.why[id]}${r.avoid[id] ? ` (${r.avoid[id]})` : ""}`).join(" / ") || "없음"}\n  처지: ${r.where || "없음"}${r.cut ? " · 사이트가 뺌 " + r.cut : ""}${r.safe ? " · 사이트가 1388 더함" : ""}\n  장면: ${r.scene || "없음"}${r.risk ? " · 보호 안내" : ""}${r.nr ? " · 추천하지 않는 자료" : ""}${r.about ? " · 판정 상자" : ""}${r.fails.length ? "\n  ✗ " + r.fails.join(" · ") : ""}`).join("\n\n"))}</pre>`;
 })();
