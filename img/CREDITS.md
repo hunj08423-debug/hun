@@ -607,8 +607,6 @@ IVP(한국기독학생회출판부) 정모세 대표가 2026년 12월 10일 메�
 - go-baeron.jpg — 배론성지 — 한국관광콘텐츠랩-손정원, 공공누리 제1유형, 사진번호 0X25Jq (작은 것 -s.jpg도 같음)
 - go-baeron-2.jpg — 배론성지 — 한국관광콘텐츠랩-손정원, 공공누리 제1유형, 사진번호 UfPJXf
 - go-baeron-3.jpg — 배론성지 — 한국관광콘텐츠랩-손정원, 공공누리 제1유형, 사진번호 lN6aBr
-- go-pungsuwon.jpg — 풍수원성당 — 한국관광콘텐츠랩-김지호, 공공누리 제1유형, 사진번호 bMtRpK (작은 것 -s.jpg도 같음)
-- go-pungsuwon-2.jpg — 풍수원성당 — 한국관광콘텐츠랩-김지호, 공공누리 제1유형, 사진번호 vOKjsW
 - go-daegujeil.jpg — 대구 제일교회 기독교 역사관 — 한국관광콘텐츠랩-한국관광공사 송재근, 공공누리 제1유형, 사진번호 a5TMPa (작은 것 -s.jpg도 같음)
 - go-daegujeil-2.jpg — 대구 근대문화골목 — 한국관광콘텐츠랩-윤석운, 공공누리 제1유형, 사진번호 dqctsc
 - go-bangju.jpg — 방주교회 — 한국관광콘텐츠랩-한국관광공사 박은경, 공공누리 제1유형, 사진번호 EubxIa (작은 것 -s.jpg도 같음)
@@ -757,3 +755,47 @@ IVP(한국기독학생회출판부) 정모세 대표가 2026년 12월 10일 메�
 - go-yongsu-3.jpg — 제주 용수성지 — 한국관광콘텐츠랩, 공공누리 제1유형
 - go-waegwan.jpg — 칠곡 성베네딕도회 왜관수도원 — 한국관광콘텐츠랩, 공공누리 제1유형
 - go-waegwan-2.jpg — 칠곡 성베네딕도회 왜관수도원 — 한국관광콘텐츠랩, 공공누리 제1유형
+
+## 함께 가 볼 곳 — 열아홉 곳의 나머지 사진 (2026-12-16 01:2x에 지훈님이 받아 주심)
+
+크기를 줄였어요. go-salvation.jpg만 아래쪽(자동차와 날짜 글씨)을 잘라 냈어요.
+
+- go-salvation.jpg — 구세군중앙회관(아래쪽을 잘라 냄) — KSH1015, CC BY-SA 3.0 https://commons.wikimedia.org/wiki/File:KSH_Jeongdong_(76).JPG
+- go-salvation-2.jpg — 서울의 자선냄비(2005) — Nesnad, CC BY 3.0 https://commons.wikimedia.org/wiki/File:Salvationarmyinkorea-dec2005.jpg
+- go-songam.jpg — 한글 점자 안내판 — 국립국어원, CC BY-SA 2.0 KR https://commons.wikimedia.org/wiki/File:Korean_Braille.jpg
+- go-onsuri.jpg — 강화 온수리 성공회성당 — Cuhullin, CC BY-SA 4.0 https://commons.wikimedia.org/wiki/File:%EA%B0%95%ED%99%94_%EC%98%A8%EC%88%98%EB%A6%AC_%EC%84%B1%EA%B3%B5%ED%9A%8C%EC%84%B1%EB%8B%B9.jpg
+- go-onsuri-2.jpg — 강화 온수리 성공회 사제관 — Cuhullin, CC BY-SA 4.0 https://commons.wikimedia.org/wiki/File:%EA%B0%95%ED%99%94%EC%98%A8%EC%88%98%EB%A6%AC%EC%84%B1%EA%B3%B5%ED%9A%8C%EC%82%AC%EC%A0%9C%EA%B4%80.jpg
+- go-naeri.jpg — 내리교회 — Dalgial, CC BY-SA 3.0 https://commons.wikimedia.org/wiki/File:Naeri_Methodist_church_2.JPG
+- go-naeri-2.jpg — 내리교회 정면 — Dalgial, CC BY-SA 3.0 https://commons.wikimedia.org/wiki/File:Naeri_Methodist_church_3.JPG
+- go-hwajinpo-2.jpg — 화진포해수욕장 — 칼빈500, CC BY-SA 3.0 https://commons.wikimedia.org/wiki/File:%ED%99%94%EC%A7%84%ED%8F%AC%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5.jpg
+- go-hwajinpo-3.jpg — 화진포 호수 — Heather Carreiro, CC BY-SA 4.0 https://commons.wikimedia.org/wiki/File:Hwajinpo_Lake.jpg
+- go-yongsomak.jpg — 원주 용소막성당 — Trainholic, CC BY 4.0 https://commons.wikimedia.org/wiki/File:Yongsomak_Catholic_Church,_Wonju.jpg
+- go-yongsomak-2.jpg — 원주 용소막성당 정면 — Trainholic, CC BY 4.0 https://commons.wikimedia.org/wiki/File:Wonju_Yongsomak_Catholic_Church.jpg
+- go-yugwansun.jpg — 유관순 열사 유적: 생가 — Korearoadtour, CC BY-SA 4.0 https://commons.wikimedia.org/wiki/File:%EC%9C%A0%EA%B4%80%EC%88%9C%EC%97%B4%EC%82%AC-%EC%9C%A0%EC%A0%81-The-Relics-of-Patriot-Yu-Gwansun-25.jpg
+- go-yugwansun-2.jpg — 유관순 열사 유적: 기념관 — Korearoadtour, CC BY-SA 4.0 https://commons.wikimedia.org/wiki/File:%EC%9C%A0%EA%B4%80%EC%88%9C%EC%97%B4%EC%82%AC-%EC%9C%A0%EC%A0%81-The-Relics-of-Patriot-Yu-Gwansun-7.jpg
+- go-yugwansun-3.jpg — 유관순 열사 유적: 동상 — Korearoadtour, CC BY-SA 4.0 https://commons.wikimedia.org/wiki/File:%EC%9C%A0%EA%B4%80%EC%88%9C%EC%97%B4%EC%82%AC-%EC%9C%A0%EC%A0%81-The-Relics-of-Patriot-Yu-Gwansun-11.jpg
+- go-gongju.jpg — 공주 제일교회 내부 — 국가유산청, 공공누리 제1유형 https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=1668649&ccbaKdcd=79&ccbaAsno=0004720000000&ccbaCtcd=34
+- go-gongju-2.jpg — 공주 제일교회 정면 — 국가유산청, 공공누리 제1유형 https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=1668644&ccbaKdcd=79&ccbaAsno=0004720000000&ccbaCtcd=34
+- go-nabawi-3.jpg — 익산 나바위성당 안 — Jjw, CC BY-SA 4.0 https://commons.wikimedia.org/wiki/File:Nabawui_Chatholic_church_20190506007.jpg
+- go-waegwan-3.jpg — 왜관수도원 대성당 — Casacomune, CC BY-SA 4.0 https://commons.wikimedia.org/wiki/File:%EC%99%9C%EA%B4%80%EC%88%98%EB%8F%84%EC%9B%90_%EB%8C%80%EC%84%B1%EB%8B%B9.jpg
+
+## 함께 가 볼 곳 — 한 곳에 다섯 장에서 여덟 장으로 (2026-12-16 01:4x~, 한국관광콘텐츠랩)
+
+지훈님 요청(01:35 '5장 이상 ~ 8장 이하 사이로 … 되도록 고화질로')으로 먼저 세 곳을 채움. 제1유형은 가로 1600px(세로 사진은 1200px)로 줄이고, 제3유형(왜관 · 칠곡군청)은 고치지 않고 그대로 씀.
+
+- go-pungsuwon.jpg — 풍수원성당 — 한국관광콘텐츠랩-강원지사, 공공누리 제1유형, 사진번호 bYkO1a
+- go-pungsuwon-2.jpg — 풍수원성당 — 한국관광콘텐츠랩-김지호, 공공누리 제1유형, 사진번호 vOKjsW
+- go-pungsuwon-3.jpg — 풍수원성당 — 한국관광콘텐츠랩-김지호, 공공누리 제1유형, 사진번호 vDZQ0E
+- go-pungsuwon-4.jpg — 풍수원성당 — 한국관광콘텐츠랩-김지호, 공공누리 제1유형, 사진번호 Z4g0bq
+- go-pungsuwon-5.jpg — 풍수원성당 — 한국관광콘텐츠랩-김지호, 공공누리 제1유형, 사진번호 oEiPXu
+- go-pungsuwon-6.jpg — 풍수원성당 — 한국관광콘텐츠랩-김지호, 공공누리 제1유형, 사진번호 tOjqbk
+- go-nabawi.jpg — 나바위성당 — 한국관광콘텐츠랩-황성훈, 공공누리 제1유형, 사진번호 bTUc7k
+- go-nabawi-2.jpg — 나바위성당 — 한국관광콘텐츠랩-황성훈, 공공누리 제1유형, 사진번호 OCmUAF
+- go-nabawi-4.jpg — 나바위성당 — 한국관광콘텐츠랩-황성훈, 공공누리 제1유형, 사진번호 3DHtpN
+- go-nabawi-5.jpg — 나바위성당 — 한국관광콘텐츠랩-황성훈, 공공누리 제1유형, 사진번호 I9Hgaj
+- go-nabawi-6.jpg — 나바위성당 — 한국관광콘텐츠랩-황성훈, 공공누리 제1유형, 사진번호 3XuJ7Y
+- go-nabawi-7.jpg — 나바위성당 — 한국관광콘텐츠랩-황성훈, 공공누리 제1유형, 사진번호 6QgSCk
+- go-waegwan-4.jpg — 성베네딕도회 왜관수도원 — 한국관광콘텐츠랩-칠곡군청, 공공누리 제3유형, 받은 묶음의 2번
+- go-waegwan-5.jpg — 성베네딕도회 왜관수도원 — 한국관광콘텐츠랩-칠곡군청, 공공누리 제3유형, 받은 묶음의 5번
+- go-waegwan-6.jpg — 성베네딕도회 왜관수도원 — 한국관광콘텐츠랩, 공공누리 제1유형, 받은 묶음의 10번
+- go-waegwan-7.jpg — 성베네딕도회 왜관수도원 — 한국관광콘텐츠랩-칠곡군청, 공공누리 제3유형, 받은 묶음의 7번

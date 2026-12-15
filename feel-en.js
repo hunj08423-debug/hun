@@ -2291,3 +2291,48 @@ Object.assign(FEEL_EN.captions, {
   "go-waegwan": "The old Waegwan church, built of red brick. You go up the steps and in under the bell tower.",
   "go-waegwan-2": "A brick house beside the old church, with a roof of the same color."
 });
+
+/* 2026-12-16 새로 더한 가 볼 곳의 사진 스무 장 (지훈님 01:25 '받았어요') */
+Object.assign(FEEL_EN.captions, {
+  "go-salvation": "The Salvation Army building of 1928. The museum is right beside it (2011).",
+  "go-salvation-2": "A Christmas kettle in Seoul, December 2005. The red pot hangs from three legs.",
+  "go-songam": "Korean braille on a sign in a subway station. The braille Park Du-seong made still shows people the way. This is not a photo of the hall (2013).",
+  "go-onsuri": "The gate with the bell. It rings from the upper floor three times a day (2016).",
+  "go-onsuri-2": "The old rectory beside the church, a Korean house with a stone wall (2016).",
+  "go-naeri": "Naeri Church, built of red brick (2010).",
+  "go-naeri-2": "Looking up at the front. The cross has a ring around it, like a Celtic cross (2010).",
+  "go-hwajinpo-2": "The beach at Hwajinpo (2019).",
+  "go-hwajinpo-3": "Hwajinpo Lake, right beside the sea (2021).",
+  "go-yongsomak": "Yongsomak Church, built of brick in 1915 (December 2023).",
+  "go-yongsomak-2": "Three arched doors stand at the front (December 2023).",
+  "go-yugwansun": "The rebuilt birthplace of Yu Gwan-sun, two thatched houses around a yard (2017).",
+  "go-yugwansun-2": "The Yu Gwan-sun Memorial Hall (2017).",
+  "go-yugwansun-3": "A statue of Yu Gwan-sun with one hand raised, and the Korean flag (2017).",
+  "go-gongju": "Inside the old chapel in the days when it held worship. The three colored windows are by the artist Lee Nam-kyu.",
+  "go-gongju-2": "The old chapel of Gongju First Church, built in 1931.",
+  "go-nabawi": "A tiled house from the side, with a brick bell tower at the front, all in one building (2019).",
+  "go-nabawi-2": "The brick bell tower from the front (2019).",
+  "go-nabawi-3": "Inside, small windows run in a row near the ceiling (2019).",
+  "go-waegwan-3": "Mass in the large church of the abbey (2008)."
+});
+Object.assign(FEEL_EN.ui, {"구세군중앙회관(아래쪽을 잘라 냄)": "Salvation Army Central Hall (lower part cropped)", "서울의 자선냄비(2005)": "A Salvation Army kettle in Seoul (2005)", "한글 점자 안내판": "A sign in Korean braille", "강화 온수리 성공회성당": "Onsuri Anglican Church, Ganghwa", "강화 온수리 성공회 사제관": "The Onsuri rectory", "내리교회": "Naeri Methodist Church", "내리교회 정면": "The front of Naeri Methodist Church", "화진포해수욕장": "Hwajinpo Beach", "화진포 호수": "Hwajinpo Lake", "원주 용소막성당": "Yongsomak Catholic Church", "원주 용소막성당 정면": "The front of Yongsomak Catholic Church", "유관순 열사 유적: 생가": "Yu Gwan-sun Historic Site: her birthplace", "유관순 열사 유적: 기념관": "Yu Gwan-sun Historic Site: the memorial hall", "유관순 열사 유적: 동상": "Yu Gwan-sun Historic Site: the statue", "공주 제일교회 내부": "Inside Gongju First Church", "공주 제일교회 정면": "The front of Gongju First Church", "익산 나바위성당 옆모습": "Nabawi Church from the side", "익산 나바위성당 종탑": "The bell tower of Nabawi Church", "익산 나바위성당 안": "Inside Nabawi Church", "왜관수도원 대성당": "The church of Waegwan Abbey", "국가유산청": "Korea Heritage Service", "칼빈500": "Calvin500"});
+
+/* 2026-12-16 풍수원 · 나바위 · 왜관의 사진을 여섯~일곱 장으로 (지훈님 01:35 '5장 이상 ~ 8장 이하') */
+Object.assign(FEEL_EN.captions, {
+  "go-pungsuwon": "A brick church in a mountain village. There is a round window in the middle of the bell tower.",
+  "go-pungsuwon-3": "The bell tower seen from the side. Red bricks and gray bricks were laid together.",
+  "go-pungsuwon-4": "A thatched house among spring flowers.",
+  "go-pungsuwon-5": "Rows of clay jars. The believers who hid in the mountains made a living by firing pottery.",
+  "go-pungsuwon-6": "A path between the pines. Walk slowly and listen for the birds.",
+  "go-nabawi": "Nabawi Church from the front. A row of arched openings stands below the brick bell tower.",
+  "go-nabawi-2": "From the side it is a tiled Korean house. A brick bell tower was added at the end of the long roof.",
+  "go-nabawi-4": "Seen from above. A pointed tower rises at the end of the tiled roof, with fields beyond.",
+  "go-nabawi-5": "Wooden pillars stand in a row down the middle of the church. Long ago, men sat on one side of them and women on the other.",
+  "go-nabawi-6": "Manggeumjeong, a pavilion built on a wide rock on the low hill behind the church.",
+  "go-nabawi-7": "The church and its village at the foot of a low hill.",
+  "go-waegwan-4": "The old church and a brick house share one yard.",
+  "go-waegwan-5": "The old church from above, with its pale green roof.",
+  "go-waegwan-6": "A path through the trees inside the abbey. People walk quietly here.",
+  "go-waegwan-7": "The abbey from the air. A long new building stands beside the red-brick church."
+});
+Object.assign(FEEL_EN.ui, {"서울신문: 남녀 자리를 나누던 기둥과 망금정": "Seoul Shinmun: the pillars that divided the seats, and Manggeumjeong", "강원지사": "KTO Gangwon Office", "황성훈": "Hwang Seong-hun", "칠곡군청": "Chilgok County Office"});
