@@ -416,6 +416,14 @@
     [/^최근 (\d+)개까지 남아요\.$/, function (m, n) { return "Up to the " + n + " most recent are kept."; }]
   );
 
+  /* 2026-12-15 지훈님 요청('수정되거나, 새롭게 추가된 부분들 영어 번역 부탁드려요'): 결과 마지막 장 '이어서'의 생각의 스펙트럼 한 줄(qp-landing.js SPEC_OF) — 주제 이름은 자료 길잡이 영어판(library-en.js)과 같게 */
+  Object.assign(QP_EN.ui, {
+    "생각이 어디서 갈리는지 보고 싶을 때": "When you want to see where views divide",
+    "생각의 스펙트럼": "Spectrum of Views",
+    "가나안 정복과 진멸": "The conquest of Canaan and herem",
+    "하나님과 악의 문제": "God and the problem of evil"
+  });
+
   /* AI: 첫 화면 연습 창은 자기 대화(c = { persona, turns, mine, blocked })를 넘기는데,
      영어판 지시문(qp-content-en.js의 95-prompts)은 대화 화면의 S만 봐요. 부르는 동안만 c를 S 자리에 놓았다가 되돌려요. */
   var O = QP_EN.over;
