@@ -200,6 +200,7 @@
     "부흥과개혁사": "Revival & Reformation Press", /* 2026-12-15 지훈님 요청(12:32 '메일이 왔네요. 확인 부탁드려요'): 표지 제공 부흥과개혁사 */
     "도서출판 좋은씨앗": "Good Seed Publishing", /* 2026-12-15 지훈님 요청(12:32 '메일이 왔네요. 확인 부탁드려요'): 표지 제공 도서출판 좋은씨앗 */
     "성서침례대학원대학교출판부": "Bible Baptist Theological Seminary Press", /* 2026-12-15 지훈님 요청(12:32 '메일이 왔네요. 확인 부탁드려요'): 표지 제공 성서침례대학원대학교출판부 */
+    "복있는사람": "Bokinneunsaram", /* 2026-12-15 지훈님 요청(17:57 '출판사분께 또 메일이 왔을거예요. 표지 사용 허가 나왔으니 확인 부탁드려요' · 18:00 표지 파일 받기 '네 받으셔도 됩니다'): 표지 제공 복있는사람 */
     "좋은씨앗 도서 안내 ↗": "Good Seed Publishing book list ↗", /* 2026-12-15 지훈님 요청(12:32 '메일이 왔네요. 확인 부탁드려요'): 표지 제공 좋은씨앗 도서 안내 ↗ */
     "'가나안 성도'를 설문과 심층 면담으로 살펴본 연구서예요. 청년부터 장년까지, 사람들이 왜 떠나는지 이해하고 싶은 선생님과 교역자께 좋아요.": "A study of 'Canaan Christians' (believers who no longer attend church) based on surveys and in-depth interviews. Good for teachers and ministers who want to understand why people, from young adults to middle-aged adults, leave.", /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 자료 소개(HOOK) 한국어가 바뀌어 사전도 함께 */
     "'과학을 알면 신을 믿을 수 없다'는 말, 정말일까요?": "'If you know science, you can't believe in God.' Is that really true?",
