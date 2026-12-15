@@ -699,9 +699,33 @@ IVP(한국기독학생회출판부) 정모세 대표가 2026년 12월 10일 메�
 
 - water-1.jpg — AI로 만든 그림(Google Flow, 2026-12-15) — 물그릇에서 조약돌을 하나 건져요. 그때 이름을 불러 줍니다. · 이 그림을 움직이게 한 8초 영상 water-1.mp4(소리 없음)
 - dongju-1.jpg — AI로 만든 그림(Google Flow, 2026-12-15) — 손전등 하나, 까만 종이 한 장. 별 하나에 이름 하나를 적어요.
+- dongju-2.jpg — 윤동주의 졸업 사진(1941) — 작가 미상, 저작권 만료 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:Yun_Dong-ju.jpg
+- dongju-3.jpg — 윤동주 생가 — EditQ, CC BY-SA 4.0 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:Birth_Place_of_Yun_Dong-ju_1.jpg
+- dongju-4.jpg — 별빛 아래 예배당 — Simon BB, Pexels 무료 사진 (Pexels) https://www.pexels.com/photo/night-sky-over-church-in-bayern-germany-38540003/
+- jemulpo-1.jpg — 종이배들 — Vikram Aditya, Pexels 무료 사진 (Pexels) https://www.pexels.com/photo/creative-origami-paper-boats-with-dotted-trails-41581091/
+- jemulpo-2.jpg — 1890년의 제물포 — d'Amade, 저작권 만료 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:Chemulpo_(Incheon),_1890.jpg
 - camera-1.jpg — AI로 만든 그림(Google Flow, 2026-12-15) — 두꺼운 종이로 만든 사진기. 네모난 창으로 교회 둘레를 살펴봐요.
+- bell-1.jpg — 벽 아래 핀 민들레 — Eduard Tyč, Pexels 무료 사진 (Pexels) https://www.pexels.com/photo/dandelions-growing-against-concrete-wall-37726349/
+- hankie-1.jpg — 천에 그린 꽃 — Anna Tarazevich, Pexels 무료 사진 (Pexels) https://www.pexels.com/photo/photo-of-a-person-using-a-painbrush-6358842/
+- wheels-1.jpg — 뉴욕 대성당의 자전거 축복 — Gleng Goldstein, CC BY-SA 4.0 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:Fav_Blessing_Low_Rez.jpg
+- wheels-2.jpg — 헬멧 끈을 매어 주는 할아버지 — Kampus Production, Pexels 무료 사진 (Pexels) https://www.pexels.com/photo/girl-wearing-a-helmet-7854108/
+- wheels-3.jpg — 「엘리야의 승천」 이콘 — 노브고로드 화파, 저작권 만료 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:The_Fiery_Ascension_of_the_Prophet_Elijah._Novgorod_School_of_Icon_Painting,_late_1400s.jpg
 - samuel-1.jpg — AI로 만든 그림(Google Flow, 2026-12-15) — 해 질 무렵의 예배당. 등불을 하나씩 안고 사무엘 이야기를 들어요.
+- samuel-2.jpg — 코플리 「엘리에게 말씀을 전하는 사무엘」 — John Singleton Copley, 저작권 만료 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:Eli_and_Samuel.jpg
+- samuel-3.jpg — 레이놀즈 「어린 사무엘」 — Joshua Reynolds, 저작권 만료 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:InfantSamuel.jpg
 - meskel-1.jpg — AI로 만든 그림(Google Flow, 2026-12-15) — 쪽지를 다 쓴 사람부터 노란 꽃을 하나씩 꽂아요.
+- meskel-2.jpg — 메스켈의 나뭇단 — Mamed077, CC0 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:Meskel,_Efiopiya_bayram%C4%B1_26-Sep-2024_01.jpg
+- meskel-3.jpg — 불이 붙은 데메라 — Mamed077, CC0 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:Meskel,_Efiopiya_bayram%C4%B1_26-Sep-2024_05.jpg
+- translate-1.jpg — 펼쳐 놓은 성경들 — Chris Liu, Pexels 무료 사진 (Pexels) https://www.pexels.com/photo/top-view-of-religion-books-22710978/
+- translate-2.jpg — 카라바조 「글을 쓰는 성 예로니모」 — Caravaggio, 저작권 만료 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:Saint_Jerome_Writing-Caravaggio_(1605-6).jpg
+- type-1.jpg — 글자 도장 찍기 — cottonbro studio, Pexels 무료 사진 (Pexels) https://www.pexels.com/photo/woman-putting-letters-stamps-on-papers-3838324/
+- type-2.jpg — 한글 활자판(복제) — Daderot, CC0 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:Worin_cheon-gang-ji-gok_movable_type_(replica),_1447_-_Korean_Culture_Museum,_Incheon_Airport,_Seoul,_South_Korea_-_DSC00793.JPG
+- type-3.jpg — 『예수셩교누가복음젼셔』(1882) — 존 로스 외, 저작권 만료 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:1882_Gospel_of_Luke_translated_in_Korean_language.jpg
+- braille-1.jpg — 점자책을 읽는 손 — Eren Li, Pexels 무료 사진 (Pexels) https://www.pexels.com/photo/disabled-person-reading-book-with-braille-text-7188870/
+- braille-2.jpg — 점자를 따라가는 두 손 — cottonbro studio, Pexels 무료 사진 (Pexels) https://www.pexels.com/photo/hands-touching-a-braille-book-10140827/
+- seal-1.jpg — 봉투에 붙이는 작은 그림 — cottonbro studio, Pexels 무료 사진 (Pexels) https://www.pexels.com/photo/close-up-view-of-a-person-putting-stamp-on-envelope-6156886/
+- seal-2.jpg — 덴마크의 첫 크리스마스 실(1904) — 덴마크 크리스마스 실 재단, 저작권 만료 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:First_Christmas_Seal,_Denmark,_1904.jpg
+- seal-3.jpg — 1900년대의 숭례문 — 작가 미상, 저작권 만료 (위키미디어 공용) https://commons.wikimedia.org/wiki/File:%EC%88%AD%EB%A1%80%EB%AC%B8_(1900s).jpg
 - pinwheel-2.jpg — AI로 만든 그림(Google Flow, 2026-12-15) — 교회 마당에 바람이 불면, 다 함께 바람개비를 들어요. · 이 그림을 움직이게 한 8초 영상 pinwheel-2.mp4(소리 없음)
 - galilee-2.jpg — AI로 만든 그림(Google Flow, 2026-12-15) — 파란 천은 바다, 가운데는 그물과 종이 물고기. 둘러앉아 아침을 나눠요.
 - ruth-4.jpg — AI로 만든 그림(Google Flow, 2026-12-15) — 봉투마다 ‘조금 더’ 하나씩. 모양이 달라도 맛있어요.
