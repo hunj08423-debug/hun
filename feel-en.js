@@ -1862,3 +1862,230 @@ Object.assign(FEEL_EN.ui, {
   "세종특별자치시 공식 블로그": "Sejong City official blog",
   "자르거나 고치지 않고 크기만 줄여 실었어요.": "Shown whole and unedited; only the size was reduced."
 });
+
+/* 2026-12-15 밤에 더한 행사 열세 가지(둘째 묶음)의 영어 (한국어는 feel-data.js의 MAKE 끝쪽) */
+Object.assign(FEEL_EN.make, {
+  water: {
+    name: "The baptism story with water", title: "Hear your name with your hands in the water", branch: "Many churches", origin: "January, when churches remember the baptism of Jesus",
+    when: "Around the second Sunday of January", time: "40 minutes", keep: "A name card to post by the sink",
+    bible: "Mark 1:9–11", since: "Orthodox churches remember the baptism of Jesus on January 6 and bless water, at St. Nicholas Cathedral in Seoul too. The United Methodist Church has a service for remembering your own baptism near water. The pebble activity is our own suggestion.",
+    story: ["Jesus went into the Jordan River just like everyone else, and John baptized him.", "As he came up out of the water, a voice from heaven said, 'You are my Son, whom I love.'", "In Mark's Gospel this comes before Jesus has done any of his work. He heard that he was loved first."],
+    root: "A story about being loved first, not loved for doing well.",
+    need: ["A wide bowl and clean water", "Smooth pebbles (one per child)", "Towels", "Name cards in plastic sleeves"],
+    steps: ["Sit quietly and pour the water into the bowl slowly, so everyone can hear it.", "Read Mark 1:9–11 and say, 'We are not baptizing anyone today. We are remembering this story.'", "One at a time, the children put a hand in and lift out a pebble. The teacher says each child's name and, 'God loves you.'", "Dry hands, and write the words you heard on the name card."],
+    church: "Children who have been baptized can ask about that day at home first. A photo makes it even better. Churches differ on when and how they baptize, so if a child asks, go and ask your pastor together.",
+    care: "Do not pour water on heads or touch foreheads with it. It can look like a second baptism. Say the same words to children who have not been baptized. Wipe up spills at once, and choose pebbles too big to swallow.",
+    home: "Look at a photo from the day your child was born or baptized, and tell them the first words you said that day.",
+    src: [["United Methodist Church: using water when baptism is reaffirmed", "https://www.umc.org/en/content/how-should-water-be-used-when-baptism-is-being-reaffirmed"], ["Orthodox Metropolis of Korea: the Theophany service, 2025 (Korean)", "https://orthodoxkorea.org/%EC%8B%A0%ED%98%84%EC%B6%95%EC%9D%BC-%EC%98%88%EB%B0%B0-%EC%84%B1-%EB%8B%88%EC%BD%9C%EB%9D%BC%EC%8A%A4-%EB%8C%80%EC%84%B1%EB%8B%B9/"]]
+  },
+  dongju: {
+    name: "A night of singing about stars", title: "Five lines with the poet Yun Dong-ju", branch: "Korean churches", origin: "The day the poet Yun Dong-ju died · February 16, 1945",
+    when: "An evening around February 16", time: "50 minutes", keep: "Your own five-line poem on black paper",
+    bible: "Psalm 8:3–4", since: "At Rikkyo University in Tokyo, where Yun once studied, people have met since 2008 to worship and to read his poems in Korean and Japanese. The church-school activity is our own suggestion.",
+    story: ["Yun Dong-ju was born in 1917 in Myeongdong, a Christian village in northern Manchuria. As a student in Seoul he wrote poems about the sky, the wind, and the stars.", "While studying in Japan he was arrested for taking part in the independence movement. He died in prison on February 16, 1945, six months before Korea was free.", "No book of his poems came out while he lived. Friends who loved him gathered the poems he left and published them in 1948, and we still read them today."],
+    root: "A heart that wanted to live without shame, even in a dark time.",
+    need: ["Black paper", "White and gold pens", "A flashlight", "A book of Yun Dong-ju's poems (from the library)"],
+    steps: ["Dim the lights, turn on one flashlight, and slowly read 'Prologue' and 'Counting the Stars at Night' aloud.", "Read Psalm 8:3–4 and ask, 'What do you think about when you look at the night sky?'", "On black paper write 'For one star…' with a person or a thing that comes to mind, and go on until you have five lines.", "Those who want to may read their poems. At the end, turn off the flashlight and sit quietly for a moment."],
+    church: "With teenagers, talk about why the poet so often wrote that he felt ashamed. At Yonsei University in Seoul, the dormitory where he lived is now the Yun Dong-ju Memorial Hall. You need to book ahead.",
+    care: "There are many stories about why he died in prison, but the cause has not been proven, so do not present them as fact. Do not compare or grade the poems. If you finish after dark, hand each child over to a parent.",
+    home: "Before bed, turn off the lights, look out the window, and give each star the name of someone you were thankful for today.",
+    src: [["National Museum of Korean Contemporary History: Yun Dong-ju (Korean)", "https://www.much.go.kr/webzine/vol27/sub/sub5.html"], ["Seoul Shinmun: the memorial gathering at Rikkyo University, 2025 (Korean)", "https://m.seoul.co.kr/news/2025/03/03/20250303014002"]]
+  },
+  jemulpo: {
+    name: "The boat that reached Jemulpo", title: "The first letter from a strange harbor", branch: "Korean churches", origin: "Easter Day, April 5, 1885 · Jemulpo (now Incheon)",
+    when: "The Sunday nearest April 5 (the next Sunday if that is Easter)", time: "50 minutes", keep: "A paper boat carrying a letter",
+    bible: "Romans 10:14–15", since: "A tower in Incheon marks this day. In April 2023 the United Christian Churches of Korea held a tour of the tower and of old churches in Incheon and Ganghwa. The paper-boat letter is our own suggestion.",
+    story: ["On Easter Day, April 5, 1885, the Methodist missionaries Henry and Ella Appenzeller and the Presbyterian missionary Horace Underwood landed at Jemulpo.", "The country was unsettled, and Ella was expecting a baby, so the Appenzellers could not go on to Seoul. On the night of April 9, in a hotel by the harbor, Henry lit a lamp and wrote a long letter.", "The letter ends with a prayer that the people of this land may have the light and freedom of God's children."],
+    root: "Praying first for people he had not yet met.",
+    need: ["Large colored paper", "Writing paper and pencils", "A world map", "A blue cloth"],
+    steps: ["Find the United States and Incheon on the map, and tell the story of that spring.", "Ask, 'On your first night in a strange country, who would you write to, and what would you say?'", "Think of someone you have not met yet and write a one-line prayer. It could be a new neighbor or a child in another country.", "Fold a paper boat, put the letter in it, and set all the boats afloat on the blue cloth."],
+    church: "Who started your church, and for whom? Ask someone who has been there a long time, and put that story in a boat too.",
+    care: "The well-known 'Underwood's prayer' that begins 'I see nothing now' was written for a modern novel, so do not read it as his real prayer. A Korean translation of the Bible was already in print before the missionaries came, so do not say that they brought the first one.",
+    home: "When and how did your family come to live where you do now? Open a map and tell the story.",
+    src: [["Kyunghyang Shinmun: following the beginnings of Protestant Korea, 2023 (Korean)", "https://www.khan.co.kr/article/202304051706001"], ["News & Joy: Appenzeller's prayer (Korean)", "https://www.newsnjoy.or.kr/news/articleView.html?idxno=198809"], ["Korea Daily: 'Underwood's prayer' comes from a novel (Korean)", "https://www.koreadaily.com/article/7376280"]]
+  },
+  camera: {
+    name: "A camera that tells what it saw", title: "Schofield goes to the burned village", branch: "Korean churches", origin: "Jeam-ri, Hwaseong · April 15, 1919",
+    when: "The Sunday nearest April 15", time: "1 hour", keep: "A paper camera and a drawing of what you found",
+    bible: "Proverbs 31:8–9", since: "Jeam-ri has a historic site and a museum that keep the memory of that day. In 2019 a group of Japanese Christians came to apologize and pray. The paper camera is our own suggestion.",
+    story: ["In the spring of 1919 people all over Korea called out for independence. On April 15 Japanese soldiers gathered the people of Jeam-ri in their church, killed them, and set it on fire.", "A few days later Frank Schofield, a missionary who taught at a medical school in Seoul, hurried to the village. He took photographs and wrote down what the survivors told him.", "His report reached the United States and told people what they had not known."],
+    root: "The courage to speak for those who cannot, and to tell it just as you saw it.",
+    need: ["Thick paper", "Scissors, glue, and string", "Colored pencils", "Blank postcards"],
+    steps: ["An adult tells the story briefly and calmly. Leave out the terrible details.", "Make a paper camera to hang around your neck, with a square window cut in the middle.", "Look around the church through the window, find one thing no one pays attention to, and draw it on a postcard. It might be a light that is out, a door with a high step, or a chair where someone always sits alone.", "Write 'I want ___ to know about this,' and give the card to that person."],
+    church: "If the children find a dark stairway or a high step, really fix it. They will learn that day that things change when someone speaks up.",
+    care: "Many people were killed, so this suits upper elementary and older. Do not let it end with 'Japanese people are bad.' Tell the children about the Japanese Christians who came to apologize. Do not draw or photograph a friend's face without asking.",
+    home: "Walk around your home together, find one spot that might be hard for someone, and take a photo of it.",
+    src: [["Encyclopedia of Korean Culture: the Jeam-ri massacre (Korean)", "https://encykorea.aks.ac.kr/Article/E0031610"], ["Yonhap News: Japanese Christians apologize at Jeam-ri, 2019 (Korean)", "https://v.daum.net/v/aV4LnMtScw?f=p"]]
+  },
+  bell: {
+    name: "Stories from the bell ringer", title: "Even dog poo has a place in the world", branch: "Korean churches", origin: "The day the children's writer Kwon Jeong-saeng died · May 17, 2007 · Andong",
+    when: "The Sunday nearest May 17", time: "1 hour", keep: "A small four-panel picture book",
+    bible: "1 Corinthians 12:21–22", since: "Each May the Kwon Jeong-saeng Children's Cultural Foundation holds a memorial gathering and a Children's Day event in Andong. Listening to the bell and making a picture book are our own suggestion.",
+    story: ["Kwon Jeong-saeng lived in a small room by the gate of a village church in Andong and rang its bell every morning before dawn. He was often ill, but he taught Sunday school and wrote stories.", "In 1969 he won a prize for a story about a lump of dog poo that everyone avoids. It melts in the rain and helps a dandelion bloom.", "His books sold very well, but he lived simply in a tiny house. He asked that the money from his books go back to children."],
+    root: "Even what looks weak has a place that cannot be empty.",
+    need: ["A small bell or a handbell", "The picture book 'Doggy Poo' (from the library)", "Drawing paper folded into four panels", "Colored pencils"],
+    steps: ["Ring the bell once and listen with your eyes closed. Raise your hand when you think the sound is gone.", "Read 'Doggy Poo' aloud slowly.", "Each child names one thing that people walk past but that we truly need.", "Make it the hero of a four-panel picture book, then trade books with a friend and read."],
+    church: "If your church still has an old bell, start beside it. Ask an older member who used to ring it, and you will hear another story.",
+    care: "Do not copy or photograph the whole book to hand out. Do not ring the bell hard close to anyone's ears.",
+    home: "Before dinner, tap a bowl gently once and listen together until the sound is gone.",
+    src: [["Encyclopedia of Korean Culture: Kwon Jeong-saeng (Korean)", "https://encykorea.aks.ac.kr/Article/E0071410"], ["Kwon Jeong-saeng Children's Cultural Foundation (Korean)", "https://kcfc.or.kr/"]]
+  },
+  hankie: {
+    name: "A handkerchief for helping hands", title: "What the nurse Seo Seo-pyeong left behind", branch: "Korean churches", origin: "The day the nurse Elisabeth Shepping died · June 26, 1934 · Yangnim-dong, Gwangju",
+    when: "Around the fourth Sunday of June", time: "1 hour", keep: "A handkerchief you decorated",
+    bible: "Mark 10:45", since: "For three years from 2000, nurses in Gwangju held a seminar in her memory on International Nurses Day in May. Giving handkerchiefs is our own suggestion.",
+    story: ["Elisabeth Shepping, a nurse born in Germany, came to Korea in 1912 and lived under the Korean name Seo Seo-pyeong.", "In Gwangju she cared for the sick and wrote nursing textbooks in Korean. She also opened a school for women who had never had a chance to learn. The students embroidered handkerchiefs and table covers, and the money from selling them in the United States helped pay their school fees.", "When she died on June 26, 1934, it is said that all she had left was half a blanket, a few coins, and two small measures of grain."],
+    root: "A life that chose to help at someone's side rather than rise above.",
+    need: ["White cotton handkerchiefs (two each)", "Fabric pens", "Small cards", "Cool barley tea"],
+    steps: ["Listen to her story and think of people who take care of us: a school nurse, a hospital nurse, a care worker, a grandmother.", "Draw flowers or a pattern on two handkerchiefs with fabric pens.", "Fold one with a thank-you card and give it away. Keep the other.", "Over barley tea, talk about this: 'What is the hardest part of helping someone?'"],
+    church: "If there are nurses or care workers in your church, invite one to tell you about a day at work. Let the children prepare the questions.",
+    care: "Make sure no one hears 'good people help others even if they starve.' Say clearly that taking care of yourself matters too. Give water to children who cannot drink barley tea, and put aprons on so the pens do not stain clothes.",
+    home: "Tell each other one way someone took care of you when you were sick.",
+    src: [["Gwangju Nurses Association: Seo Seo-pyeong, first president of the Korean Nurses Association (Korean)", "https://gjn.or.kr/actphp/bbs/board.php?bo_table=3sub4&wr_id=1"], ["Gwangju Nurses Association: history, with the 2000–2002 seminars (Korean)", "https://gjn.or.kr/actphp/theme/actstyle/html/sub1/02.php"], ["The Christian Press (PCK): not success but service, 2026 (Korean)", "https://www.pckworld.com/article.php?aid=10985748290"]]
+  },
+  wheels: {
+    name: "A prayer for my wheels", title: "Bikes and strollers in one long line", branch: "Many churches", origin: "The feast of Elijah in Orthodox and Eastern Catholic churches · July 20",
+    when: "Around the third Sunday of July, as summer vacation begins", time: "1 hour", keep: "Your own bike or sneakers with a reflective sticker",
+    bible: "2 Kings 2:1–12", since: "Around this day an Orthodox church in Delaware, in the United States, blesses cars after the service and asks children to bring their bikes. Another church blesses strollers and skateboards too.",
+    story: ["When the day came for the prophet Elijah to leave, his student Elisha stayed with him to the end.", "As they walked and talked, a chariot and horses of fire appeared, and Elijah went up to heaven in a whirlwind.", "In July, churches that remember this story pray for the cars and bikes that travel our roads."],
+    root: "Wishing a safe road for everyone who leaves home.",
+    need: ["Bikes or scooters (sneakers if you have none)", "Bright reflective stickers", "A bicycle pump", "Cold watermelon"],
+    steps: ["Move every car out of the yard, and line up all the wheels people brought.", "With an adult, check the brakes, the air in the tires, and the helmet straps.", "Put on the reflective stickers and listen to the story of Elijah.", "Think of the road you take every day and pray. Then shout together, 'Stop, look, and cross!'"],
+    church: "Line up wheelchairs, strollers, and older members' walkers as well. It is also a good day to invite children from the neighborhood.",
+    care: "An adult stands at the entrance so that no car comes in. Wear a helmet for every ride, and start early to avoid the midday heat. Say first that our feet are precious wheels too, so a child without a bike does not feel left out.",
+    home: "Before going out to ride, check the brakes and the helmet strap together.",
+    src: [["St. Michael the Archangel Orthodox Church, Delaware: blessing of vehicles, 2017", "https://www.stmichaelsdelaware.org/news_170718_2"], ["St. Ann Melkite Church: blessing of vehicles on the feast of St. Elias, 2023", "https://saintann.org/2023/07/19/blessing-of-the-vehicles-for-the-feast-of-st-elias-2/"]]
+  },
+  samuel: {
+    name: "Samuel's evening", title: "Hear your name in the dark church", branch: "Many churches", origin: "From 1 Samuel 3 · August 20, when Orthodox churches remember Samuel",
+    when: "An evening in late August, as summer vacation ends", time: "2 hours", keep: "A paper lantern with your name on it",
+    bible: "1 Samuel 3:1–20", since: "Lutheran churches in Bavaria, Germany, hold 'children's Bible nights,' when children meet a Bible story in the dark church by candle or flashlight. An evening with Samuel's story is our own suggestion.",
+    story: ["The boy Samuel lived in the temple and helped the old priest Eli.", "One night he heard someone call his name and ran to Eli, but Eli said he had not called. It happened three times.", "Eli understood that God was calling, and told him what to answer the next time: 'Speak, for your servant is listening.'"],
+    root: "A night to listen for the one who calls my name.",
+    need: ["Battery candles and flashlights", "Cushions and light blankets", "Paper lantern supplies", "A warm snack"],
+    steps: ["Meet at sunset, and say your partner's name kindly three times.", "Go into the dim church, sit on the cushions, and listen to the story of Samuel.", "Everyone closes their eyes. The teacher says each name in a very soft voice, and the child answers, 'Yes, here I am.'", "Write your name on a paper lantern and walk once around the church with it.", "Have a snack, then go home with your parents."],
+    church: "Ask an older member to play Eli, smiling as he sends the child back each time: 'I did not call you.'",
+    care: "Use only battery lights, and leave one small lamp on for children who are afraid of the dark. Always have at least two adults present, and hand each child over to a parent. Do not make the teacher's voice sound like God's voice. Say first, 'I am going to say your name.' If a child says, 'I didn't hear anything,' tell them that waiting quietly was enough.",
+    home: "At bedtime, say your child's name warmly. When they answer 'Yes,' give them one sentence of blessing.",
+    src: [["Worship Institute of the Lutheran Church in Bavaria: children's Bible night (German)", "https://www.gottesdienstinstitut.org/blog/kinderbibelnacht/"], ["Orthodox Church in America: the Prophet Samuel", "https://www.oca.org/saints/lives/2026/08/20/102349-prophet-samuel"]]
+  },
+  meskel: {
+    name: "Yellow flowers and making peace", title: "What you do before the feast", branch: "Many churches", origin: "Meskel in the Ethiopian Orthodox Church · September 26–27",
+    when: "Around the last Sunday of September", time: "50 minutes", keep: "A note to give when you are ready",
+    bible: "Matthew 5:23–24", since: "Every year on September 26, people in Ethiopia gather around a tall stack of wood decorated with yellow wildflowers. UNESCO added the feast to its list of intangible heritage in 2013. The flower tower is our own suggestion.",
+    story: ["In Ethiopia the new year begins in September, when the fields are full of yellow flowers.", "People raise a stack of wood decorated with the flowers, remember the story of how the cross of Jesus was found, and sing and dance.", "But there is something to do before the feast: make peace with anyone you have quarreled with."],
+    root: "Saying sorry first, before a good day begins.",
+    need: ["Small yellow chrysanthemums or paper flowers", "A bundle of branches", "Battery candles", "Note paper and envelopes"],
+    steps: ["Find Ethiopia on the map and tell about September, when the yellow flowers bloom.", "Write a note to someone you want to tell 'I'm sorry' or 'It's all right.' You do not have to show it to anyone.", "Stand the branches up in a cone. When you finish your note, add one yellow flower.", "Set out battery candles, stand in a circle, and sing a song.", "Put the note in an envelope and take it home. You decide when to give it."],
+    church: "It comes close to Chuseok, the Korean harvest holiday, so it fits well before families get together. When adults write notes too, children take it much more seriously.",
+    care: "Never force anyone to make up. Do not tell a child who has been bullied to forgive first. Listen to that child in private. Do not light a fire. Use paper flowers if a child is sensitive to pollen.",
+    home: "This evening, let an adult say it first: 'I'm sorry about that time.' Your child does not have to answer.",
+    src: [["UNESCO: Commemoration feast of the finding of the True Holy Cross of Christ", "https://ich.unesco.org/en/RL/commemoration-feast-of-the-finding-of-the-true-holy-cross-of-christ-00858"]]
+  },
+  translate: {
+    name: "A day for Bible translators", title: "In words a little brother or sister can follow", branch: "Many churches", origin: "The day of Jerome, who translated the Bible · UN International Translation Day · September 30",
+    when: "The last Sunday of September or the first Sunday of October", time: "50 minutes", keep: "A bookmark with one verse in easy words",
+    bible: "Nehemiah 8:8; Acts 2:6–11", since: "In 2017 the United Nations made September 30, the day of Jerome, International Translation Day. At morning prayer on this day the Bible Society of India has watched Bible stories told in sign language and learned about the braille Bible. The church-school activity is our own suggestion.",
+    story: ["About 1,600 years ago Jerome translated the Bible from Hebrew and Greek into Latin, the language people used at the time.", "The Korean Bible was also the work of many people. Six Koreans and six missionaries worked in pairs on the New Testament that came out in 1900.", "We can read the Bible today because people worked for years so that others could understand it."],
+    root: "A love that works hard so that someone can understand.",
+    need: ["Two or three Bible translations", "A sentence printed with no spaces between the words", "Bookmark paper and markers"],
+    steps: ["Greet the children in a language they do not know, and ask, 'How does it feel when you can't understand?'", "Read a sentence with no spaces, like an old Korean Bible, drawing a line between the words.", "Read Psalm 23:1 in two or three translations and compare.", "Write it again on a bookmark 'so that a five-year-old can understand,' then trade and read."],
+    church: "If someone in your church comes from another country, ask them to read the same verse in their language.",
+    care: "This is not a time to decide which translation is right. Tell the children calmly that churches use different Bibles. The story that Jerome pulled a thorn from a lion's paw is a later legend.",
+    home: "Choose a Bible verse you like and put it into the words your family uses at home.",
+    src: [["United Nations: International Translation Day", "https://www.un.org/en/observances/international-translation-day"], ["Bible Society of India: observing International Translation Day", "https://www.bsind.org/observance-of-international-translation-day/"], ["Korean Bible Society: how the 1911 Korean Bible came to be (Korean)", "https://www.bskorea.or.kr/bbs/content.php?co_id=subpage2_3_3_1_3"]]
+  },
+  type: {
+    name: "Printing the Word letter by letter", title: "Cut backward, printed the right way", branch: "Korean churches", origin: "Hangul Day · the presses that printed the Korean Bible",
+    when: "The Sunday nearest October 9, Hangul Day", time: "50 minutes", keep: "A postcard with a word you stamped",
+    bible: "Deuteronomy 6:6–9", since: "This is our own suggestion, drawn from the story of how Korean Bibles were printed. We have not yet found a church that does it.",
+    story: ["In 1882, before missionaries came to live in Korea, a Gospel of Luke in Korean was printed across the border in Manchuria. It used only Hangul, with no Chinese characters.", "In 1890 a press opened inside Pai Chai School in Jeong-dong, Seoul. It printed in three scripts, Korean, Chinese, and English, so it was called the Trilingual Press.", "Printers picked each small block of type by hand, set it in a frame, and pressed it onto paper. The letters had to be cut backward to print the right way."],
+    root: "Careful work on every letter let everyone read the Word.",
+    need: ["Rubber stamps of letters (Hangul consonants and vowels, or the alphabet)", "Washable ink pads", "Korean paper or thick postcards", "Aprons and wet wipes"],
+    steps: ["Show the bottom of a stamp and ask, 'Why are the letters backward?'", "Choose a short word, such as 'love' or 'peace,' or a few words from a verse you like.", "Find the letters one by one and stamp them on a postcard. You can stamp from top to bottom, as in old Korean books.", "Hang the cards on a string to dry, decide whose desk to put yours on, and give it as a gift."],
+    church: "Begin with the story of King Sejong, who made Hangul for his people. An older member and a child can stamp one card together.",
+    care: "Do not use knives or lead type. Choose washable ink and put on aprons. If the letters come out crooked, leave them as they are.",
+    home: "Use fridge magnets or stamps to make one word to remember this week, and put it up.",
+    src: [["Encyclopedia of Korean Culture: the Trilingual Press (Korean)", "https://encykorea.aks.ac.kr/Article/E0026579"], ["Korean Bible Society: how the 1911 Korean Bible came to be (Korean)", "https://www.bskorea.or.kr/bbs/content.php?co_id=subpage2_3_3_1_3"]]
+  },
+  braille: {
+    name: "Reading the Word with your fingertips", title: "Write your name with six dots", branch: "Korean churches", origin: "The day Korean braille was announced · November 4, 1926",
+    when: "The Sunday nearest November 4", time: "50 minutes", keep: "A card with your name in braille",
+    bible: "Leviticus 19:14", since: "For the 100th anniversary of Korean braille, the National Hangeul Museum, the National Museum of World Writing Systems, and Songam Braille Library opened an exhibition together, with models you can touch (Incheon, until February 14, 2027). The church-school activity is our own suggestion.",
+    story: ["Park Du-seong, born on Ganghwa Island, taught students who could not see. At that time they had to study in Japanese braille.", "After years of work he announced Korean braille, written with six dots, on November 4, 1926.", "From 1931 he put the Bible into braille too. When the printing plates burned in the Korean War, the work began again."],
+    root: "Wanting everyone to be able to read for themselves.",
+    need: ["A braille alphabet chart", "Raised dot stickers", "Thick paper cards", "Things with braille on them (drink cans, medicine boxes)"],
+    steps: ["Find the braille on drink cans and medicine boxes, and feel it with your fingertips.", "Use the chart and raised stickers to write your name or the word 'love.'", "Close your eyes and read a friend's card with your fingers.", "Walk around the church and look for anything blocking the yellow tactile paving. Move it with an adult."],
+    church: "Check whether the elevator and the room signs in your church have braille. Add it together where it is missing, and it will be useful from the very next Sunday.",
+    care: "Do not have anyone walk blindfolded. Someone could fall, and it can make a disability seem frightening or pitiful. If a member of your church is blind, ask for their advice first. Tell the children that braille made of stickers is a different size and may be hard to read.",
+    home: "Look for braille on the medicine boxes and drink cans at home, and feel it with your fingertips.",
+    src: [["National Hangeul Museum: braille, another Hangul (Korean)", "https://www.hangeul.go.kr/webzine/202610/sub2_2.html"], ["Encyclopedia of Korean Culture: Park Du-seong (Korean)", "https://encykorea.aks.ac.kr/Article/E0020653"]]
+  },
+  seal: {
+    name: "Our own Christmas seals", title: "Why a gate took the place of a turtle ship", branch: "Korean churches", origin: "Korea's first Christmas seal · December 3, 1932 · Haeju, Hwanghae Province",
+    when: "Around the first Sunday of December", time: "50 minutes", keep: "A Christmas card with a seal you drew",
+    bible: "Matthew 25:36–40", since: "Since 1953 the Korean National Tuberculosis Association has issued Christmas seals every year. Drawing your own is our suggestion.",
+    story: ["Sherwood Hall, a doctor and missionary who cared for people with tuberculosis in Haeju, issued Korea's first Christmas seal in December 1932 to raise money for their treatment.", "He first wanted to draw a turtle ship, the famous Korean warship, but Japanese officials objected. So he drew the great South Gate of Seoul, standing firm to keep the disease out.", "Each seal cost one jeon, a tiny coin. Everyone who put that small picture on a letter was helping a patient."],
+    root: "Small things, gathered by many people, can save a life.",
+    need: ["Square white stickers", "Colored pencils", "Christmas cards and envelopes", "This year's Christmas seals (to look at)"],
+    steps: ["Put a postage stamp and a seal side by side and find the differences. A seal does not pay for the mail. It is a sign that someone helped.", "Choose one picture that would protect a sick neighbor. Anything strong will do, like the gate.", "Draw it on a sticker to make your own seal.", "Write a Christmas card to a friend who is ill or to an older person, put your seal on the envelope, and send it."],
+    church: "You could also buy this year's real seals together and share them. Do not set or compare amounts, and let only those who want to take part. Sherwood Hall is buried beside his family at Yanghwajin in Seoul.",
+    care: "Tuberculosis can be cured by taking medicine for the full course. Do not speak of it as a frightening or shameful disease. The seals we make are for giving, not for selling.",
+    home: "Choose someone to send a Christmas card to, and draw a small picture to put on the envelope.",
+    src: [["National Archives of Korea: tuberculosis and Christmas seals (Korean)", "https://theme.archives.go.kr/next/koreaOfRecord/xMas.do"], ["Encyclopedia of Korean Culture: the Haeju sanatorium (Korean)", "https://encykorea.aks.ac.kr/Article/E0062749"]]
+  }
+});
+Object.assign(FEEL_EN.feel, {
+  water: ["Hands in the water", "On a quiet Sunday in January you can hear water being poured. You lift out a cold pebble, and someone says your name: 'God loves you.'"],
+  dongju: ["One star, one name", "A February night with a single flashlight, listening to poems. You draw a star on black paper and write the name of someone you miss."],
+  jemulpo: ["A letter from the harbor", "Paper boats appear one by one on the blue cloth. Each carries a one-line prayer for someone we have not met yet."],
+  camera: ["One square window", "Through the square window of a paper camera you look slowly around the church. Only then do you see what you walk past every day."],
+  bell: ["Until the sound is gone", "The bell rings once. You close your eyes and listen until the very last of it fades away."],
+  hankie: ["A flower on a handkerchief", "You draw a flower on white cotton, then the same flower again. One is for someone who takes care of you, and one is for your own pocket."],
+  wheels: ["Wheels in a row", "Bikes, strollers, and wheelchairs line up in the church yard. You put on a shiny sticker and pray for the road you take every day."],
+  samuel: ["Yes, here I am", "One small light in a dark church. A very soft voice says your name. 'Yes, here I am.'"],
+  meskel: ["Before the flower", "September is full of yellow flowers. Before you add yours, you write a note: 'I'm sorry about that time.'"],
+  translate: ["So a five-year-old can follow", "'What's a shepherd?' What would you say if your little brother asked? You take a verse you know by heart and write it in your own words."],
+  type: ["Letters cut backward", "On the bottom of the stamp the letter is backward. Press, lift, and there it stands, the right way around."],
+  braille: ["Six raised dots", "You close your eyes and touch the card. Little by little the small dots become your friend's name."],
+  seal: ["A small gate on an envelope", "In December you put one small picture on an envelope. Next to the stamp it says, 'I hope you get well.'"]
+});
+Object.assign(FEEL_EN.borrow, {
+  water: ["A Sunday to hear about Jesus' baptism", "The story of hearing 'I love you' before any work begins", "The rite of blessing the water, and pouring water on anyone's head", "On the second Sunday of January, read Mark 1, put your hands in the water, and bless each person by name. Say first that this is not a baptism but a time to remember the story."],
+  wheels: ["A prayer for safe roads", "Praying for the roads we take when we leave home", "The rite of sprinkling water on vehicles, and keeping the day as Elijah's feast", "On a Sunday before summer vacation, line up bikes, strollers, and sneakers, check the brakes and helmets, then say which road each of you takes and pray together."],
+  meskel: ["A Sunday to make peace first", "Making peace with someone before the feast begins", "Keeping the feast of the finding of the cross, and the great bonfire", "On a Sunday before Chuseok, read Matthew 5, write a note to someone, and add a yellow flower. Let each person decide whether to give the note."]
+});
+Object.assign(FEEL_EN.ui, {
+  "직접 가 보기": "Visit the place", "이곳 이야기로 하는 행사": "Activities from this place's story"
+});
+
+/* 2026-12-15 밤에 더한 행사 그림의 한 줄과 출처 이름 (19:38 '이미지도 필요하시면 …', 23:05 '구글 Flow에서 사진 생성하셔도 됩니다') */
+Object.assign(FEEL_EN.captions, {
+  "water-1": "Lift one pebble out of the water. That is when you hear your name.",
+  "dongju-1": "One flashlight and one sheet of black paper. A name for every star.",
+  "camera-1": "A camera made of thick paper. Look around the church through its square window.",
+  "samuel-1": "The church at dusk. Each child holds a lantern and listens to the story of Samuel.",
+  "meskel-1": "When you finish your note, add one yellow flower.",
+  "pinwheel-2": "When the wind blows across the church yard, hold your pinwheels up together.",
+  "galilee-2": "The blue cloth is the sea, with a net and paper fish in the middle. Sit around it and share breakfast.",
+  "ruth-4": "One ‘little more’ in every bag. Odd shapes taste just as good.",
+  "elders-2": "“Grandma, what did you play in the summer?” Five small stones are enough to start the story.",
+  "water/ep1-piero": "Piero della Francesca, The Baptism of Christ (about 1437–45). John pours water from a small bowl, and a dove hovers above.",
+  "water/epera1-epiphany-jordan": "1900: crowds at the Jordan River remember the baptism of Jesus.",
+  "camera/go-jeamri-2": "The statue of Schofield at Jeam-ri, with a camera in his hands.",
+  "bell/kwon-3": "Kwon Jeong-saeng’s Story Land in Andong, with his face and his words on the wall.",
+  "hankie/go-yangnim-5": "An old missionary house in Yangnim-dong, Gwangju, where she lived.",
+  "translate/go-bskorea": "The title page of the 1904 Korean New Testament, translated by pairs of Koreans and missionaries."
+});
+Object.assign(FEEL_EN.ui, {
+  "피에로 델라 프란체스카 「그리스도의 세례」": "Piero della Francesca, The Baptism of Christ",
+  "요단강의 주현절(1900)": "Epiphany at the Jordan, 1900",
+  "작가 미상": "Unknown author",
+  "노브고로드 화파": "Novgorod School",
+  "존 로스 외": "John Ross and others",
+  "덴마크 크리스마스 실 재단": "Danish Christmas Seal Foundation",
+  "미국 의회도서관": "Library of Congress",
+  "공공누리": "Korea Open Government License",
+  "움직이는 장면": "See it move",
+  "멈추기": "Pause"
+});

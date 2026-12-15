@@ -91,7 +91,7 @@
   }
 
   function webBibleUrl(passage) {
-    var map = { GEN: "genesis", EXO: "exodus", LEV: "leviticus", DEU: "deuteronomy", JOS: "joshua", RUT: "ruth", PSA: "psalms", ISA: "isaiah", MAT: "matthew", MRK: "mark", LUK: "luke", JHN: "john", ACT: "acts", ROM: "romans", "1CO": "1_corinthians", "2TI": "2_timothy", REV: "revelation" };   /* 룻기 · 고린도전서 · 디모데후서는 2026-12-15 행사를 더하며 */
+    var map = { GEN: "genesis", EXO: "exodus", LEV: "leviticus", DEU: "deuteronomy", JOS: "joshua", RUT: "ruth", "1SA": "1_samuel", "2KI": "2_kings", NEH: "nehemiah", PSA: "psalms", PRO: "proverbs", ISA: "isaiah", MAT: "matthew", MRK: "mark", LUK: "luke", JHN: "john", ACT: "acts", ROM: "romans", "1CO": "1_corinthians", "2TI": "2_timothy", REV: "revelation" };   /* 룻기 · 고린도전서 · 디모데후서, 밤에 사무엘상 · 열왕기하 · 느헤미야 · 잠언을 2026-12-15 행사를 더하며 */
     var m = /^([A-Z0-9]+)\.(\d+)/.exec(String(passage || ""));
     if (!m || !map[m[1]]) return "https://biblehub.com/web/luke/1.htm";
     return "https://biblehub.com/web/" + map[m[1]] + "/" + m[2] + ".htm";
@@ -141,7 +141,9 @@
   var CB_CV = {
     "aa-kimkichang":[60,55],"adv-annunciation":[55,50],"adv-calendar":[50,50],"adv-nicholas":[50,35],"an-jw":[50,50],"ath-chora":[55,50],"bal-decani":[55,50],"bb-barton":[50,45],"bb-ehrman":[50,50],"bet-door":[60,85],"bet-giotto":[55,50],"bet-star":[55,65],"book-sinaiticus":[45,50],"bq-angelus":[50,55],"bq-elgreco":[50,40],"bq-thomas":[42,45],"care-vangogh":[42,50],"cl-gods":[5,50],"cus-greccio":[55,60],"dis-pilgrim":[50,50],"eg-redeggs":[50,50],"egy-holyfamily":[40,50],"el-silence":[55,45],"epi-chalk":[50,30],"epi-timkat":[55,50],"ev-candle":[62,50],"gen-servetus":[55,40],"gr-babette":[50,50],"hand-adam":[38,45],"hand-durer":[32,46],"hand-matthew":[50,45],"hand-prodigal":[26,50],"hl-nazareth":[65,50],"hl-olivewood":[50,15],"hw-palm":[45,55],"hymn-well":[50,50],"ic-pilgrim":[5,50],"il-kells":[50,40],"il-moralisee":[58,45],"jf-chosen":[50,50],"kb2-common":[50,40],"kb2-saehangeul":[50,50],"kch-cheongna":[50,55],"kch-geumsan":[45,55],"kc-jeondong":[62,50],"kc-myeongdong":[42,55],"kl-seoseopyeong":[50,55],"kl-sonyangwon":[45,50],"km-bskorea":[50,45],"kor-hulbert":[55,35],"kor-kwon":[55,45],"kor-sorokdo":[42,55],"kp-ganghwa":[50,50],"kp-jeongdong":[65,50],"ksg-saebyeok":[50,50],"lib-strahov":[68,50],"lig-lucia":[50,40],"lig-parol":[45,45],"lig-wreath":[50,50],"mad-vladimir":[50,35],"mor-christingle":[45,55],"mor-star":[35,45],"ms-macau":[50,40],"nat-honthorst":[60,50],"nat-latour":[55,50],"ob-qumran":[50,45],"or-creation":[50,40],"or-faure":[75,50],"orth-nativity":[50,50],"orth-trinity":[48,45],"pas-supper":[50,50],"pil-taize":[50,50],"read-martin":[50,50],"ren-annunciation":[60,45],"ren-isenheim":[48,45],"ren-maesta":[50,50],"rus-theophanes":[50,40],"sai-assisi":[45,50],"sai-hildegard":[50,45],"sb-anne":[50,50],"sb-narnia":[42,50],"sf-sagrada":[50,50],"sh-forgive":[48,50],"sh-pretzel":[65,45],"sil-truce":[50,55],"tb-vasilopita":[50,50],
     /* 2026-12-15 더한 행사와 잇는 카드 열 장 */
-    "hymn-abide":[50,45],"art-ichthys":[50,50],"epi2-candlemas":[50,50],"kor-mcglinchey":[50,70],"hymn-jesusloves":[50,50],"eve-oplatek":[45,50],"mor-herrnhut":[50,55],"art-cuzco":[50,45],"km-history":[50,55],"sci-hoteldieu":[50,55]
+    "hymn-abide":[50,45],"art-ichthys":[50,50],"epi2-candlemas":[50,50],"kor-mcglinchey":[50,70],"hymn-jesusloves":[50,50],"eve-oplatek":[45,50],"mor-herrnhut":[50,55],"art-cuzco":[50,45],"km-history":[50,55],"sci-hoteldieu":[50,55],
+    /* 2026-12-15 밤에 더한 행사와 잇는 카드 */
+    "el-yundongju":[50,50],"kb-lee":[30,50],"kb-ross":[70,50],"ob-vulgate":[30,30],"kl-seal":[50,50],"poly-braille":[45,45],"eth-meskel":[47,50],"spir-swinglow":[50,45]
   };
 
   /* 교사용 참고 팁이 특히 도움이 되는 일부 카드만 접이식 노트를 둡니다 */
@@ -254,7 +256,16 @@
     "mor-herrnhut": { deep: false, ko: ["헤른후트와 ‘로중’", "300년 가까이 이어진 오늘의 한 구절", "매일 아침 좋은 말 한 줄을 고르는 마을이 있대. 그 말은 어디까지 갔을까?"], en: ["Herrnhut and the ‘Losung’", "One verse for each day, for nearly 300 years", "There is a village that picks one good line every morning. How far do you think those words have traveled?"] },
     "art-cuzco": { deep: false, ko: ["쿠스코 화파의 최후의 만찬", "안데스 잔치 음식이 오른 식탁 그림 · 페루 쿠스코 대성당", "예수님 앞 큰 쟁반 위의 구운 요리는 무엇일까?"], en: ["The Last Supper of the Cuzco School", "An Andean feast on the table · Cuzco Cathedral, Peru", "What do you think the roasted dish on the big plate in front of Jesus is?"] },
     "km-history": { deep: false, ko: ["한국기독교역사문화관", "북한산 자락에 연 140년 이야기", "내가 날마다 쓰는 물건 가운데, 100년 뒤 박물관에 놓일 만한 것은 무엇일까?"], en: ["Korea Christian History and Culture Museum", "140 years of stories at the foot of Bukhansan, Seoul", "Which of the things you use every day might end up in a museum 100 years from now?"] },
-    "sci-hoteldieu": { deep: false, ko: ["하느님의 여관 오텔 디외와 중세 구빈원", "가난하고 아픈 사람을 돌보던 중세의 병원 · 프랑스 본", "성당처럼 높은 나무 천장 아래 왜 침대들이 줄지어 놓여 있을까?"], en: ["Hôtel-Dieu, ‘God’s Inn’", "A medieval hospital for the poor and the sick · Beaune, France", "Why do you think rows of beds stand under a wooden ceiling as high as a church’s?"] }
+    "sci-hoteldieu": { deep: false, ko: ["하느님의 여관 오텔 디외와 중세 구빈원", "가난하고 아픈 사람을 돌보던 중세의 병원 · 프랑스 본", "성당처럼 높은 나무 천장 아래 왜 침대들이 줄지어 놓여 있을까?"], en: ["Hôtel-Dieu, ‘God’s Inn’", "A medieval hospital for the poor and the sick · Beaune, France", "Why do you think rows of beds stand under a wooden ceiling as high as a church’s?"] },
+    /* 2026-12-15 밤에 더한 행사(지훈님 요청 19:12 · 19:36)와 잇는 카드 여덟 장. 제목과 물음은 카드 사이트의 글에서 가져왔어요 */
+    "el-yundongju": { deep: false, ko: ["윤동주의 시 「십자가」 「팔복」", "후쿠오카 감옥에서 스물일곱에 진 시인", "슬픔을 서둘러 지우지 않고 오래 바라본 적이 있어?"], en: ["Yun Dong-ju’s Poems ‘The Cross’ and ‘Eight Blessings’", "A poet who died in a Fukuoka prison at twenty-seven", "Have you ever looked at a sadness for a long time instead of hurrying to wipe it away?"] },
+    "kb-lee": { deep: false, ko: ["이수정의 마가복음", "선교사보다 먼저 온 우리말 성경 · 1885년 요코하마", "누군가를 맞이하려고 내가 미리 준비해 둔 것이 있어?"], en: ["Yi Su-jeong’s Gospel of Mark", "A Korean Gospel that arrived before the missionaries · Yokohama, 1885", "Have you ever prepared something ahead of time to welcome someone?"] },
+    "kb-ross": { deep: false, ko: ["만주에서 온 첫 한글 성경", "국경 밖에서 먼저 쓰인 순한글 성경 · 1882년", "누가 나의 말로 먼저 다가와 준 적이 있어? 그때 어떤 마음이 들었어?"], en: ["The First Korean Bible, from Manchuria", "A Gospel printed only in Hangul, across the border · 1882", "Has someone ever come to you first in your own language? How did it feel?"] },
+    "ob-vulgate": { deep: true, ko: ["히에로니무스와 불가타 성경", "예로니모가 베들레헴에서 옮긴 라틴어 성경", "천 년 넘게 읽힌 이 성경을, 번역자는 구약을 무엇에서 옮겼을까?"], en: ["Jerome and the Vulgate", "The Latin Bible Jerome translated in Bethlehem", "People read this Bible for more than a thousand years. What do you think he translated the Old Testament from?"] },
+    "kl-seal": { deep: false, ko: ["크리스마스 실", "남대문이 그려진 작은 우표 · 1932년 해주", "작은 것 하나가 누군가를 살리는 데 보탬이 된 적이 있어?"], en: ["Christmas Seals", "A small ‘stamp’ with the South Gate on it · Haeju, 1932", "Has something small ever helped to save someone?"] },
+    "poly-braille": { deep: false, ko: ["루이 브라이의 여섯 점", "여섯 개의 돋을점으로 말과 노래와 성경을 담은 문자", "구멍 뚫린 노란 자와 뾰족한 침으로 어떻게 글자를 썼을까?"], en: ["Louis Braille’s Six Dots", "Six raised dots that hold words, songs, and the Bible", "How do you think people wrote with a ruler full of holes and a pointed pin?"] },
+    "eth-meskel": { deep: false, ko: ["메스켈", "큰 모닥불로 십자가를 찾는 날 · 에티오피아", "광장에서 커다란 모닥불을 피우는 축제야. 왜 불을 피울까?"], en: ["Meskel", "The day a great bonfire looks for the cross · Ethiopia", "At this festival people light a huge bonfire in the square. Why do you think they do it?"] },
+    "spir-swinglow": { deep: false, ko: ["스윙 로, 스위트 채리엇", "엘리야의 불 수레에서 온 노래 · 노예의 노래에서 경기장의 노래로", "내가 즐겨 부르는 노래가 어디에서 왔는지 알고 나면, 그 노래가 다르게 들릴까?"], en: ["Swing Low, Sweet Chariot", "A song that grew from Elijah’s chariot of fire, from enslaved singers to a rugby stadium", "If you learned where a song you love came from, would it sound different?"] }
   };
 
   /* 2026-12-12 지훈 님 요청 — 절기와 그림 「수태고지」 창의 '함께 펼쳐 볼 그림과 본문'에 같은 그림이 두 번 나오고,
@@ -640,6 +651,20 @@
     "make:worldbread":   { cb: ["art-cuzco", "tb-vasilopita"], bj: ["1CO.10.16-17", "고린도전서 10:16~17", "1 Corinthians 10:16–17"] },
     "make:stones":       { cb: ["km-history"], bj: ["JOS.4.1-9", "여호수아 4:1~9", "Joshua 4:1–9"] },
     "make:samaritan":    { cb: ["sci-hoteldieu"], bj: ["LUK.10.25-37", "누가복음 10:25~37", "Luke 10:25–37"] },
+    /* 2026-12-15 밤에 더한 행사 열세 가지 */
+    "make:water":        { cb: ["epi-timkat"], bj: ["MRK.1.9-11", "마가복음 1:9~11", "Mark 1:9–11"] },
+    "make:dongju":       { cb: ["el-yundongju"], bj: ["PSA.8.3-4", "시편 8:3~4", "Psalm 8:3–4"] },
+    "make:jemulpo":      { cb: ["kb-lee", "kp-jeongdong"], bj: ["ROM.10.14-15", "로마서 10:14~15", "Romans 10:14–15"] },
+    "make:camera":       { cb: [], bj: ["PRO.31.8-9", "잠언 31:8~9", "Proverbs 31:8–9"] },
+    "make:bell":         { cb: ["kor-kwon"], bj: ["1CO.12.21-22", "고린도전서 12:21~22", "1 Corinthians 12:21–22"] },
+    "make:hankie":       { cb: ["kl-seoseopyeong"], bj: ["MRK.10.45", "마가복음 10:45", "Mark 10:45"] },
+    "make:wheels":       { cb: ["spir-swinglow"], bj: ["2KI.2.1-12", "열왕기하 2:1~12", "2 Kings 2:1–12"] },
+    "make:samuel":       { cb: [], bj: ["1SA.3.1-20", "사무엘상 3:1~20", "1 Samuel 3:1–20"] },
+    "make:meskel":       { cb: ["eth-meskel", "sh-forgive"], bj: ["MAT.5.23-24", "마태복음 5:23~24", "Matthew 5:23–24"] },
+    "make:translate":    { cb: ["ob-vulgate", "kb-ross"], bj: ["NEH.8.8", "느헤미야 8:8", "Nehemiah 8:8"] },
+    "make:type":         { cb: ["kb-ross"], bj: ["DEU.6.6-9", "신명기 6:6~9", "Deuteronomy 6:6–9"] },
+    "make:braille":      { cb: ["poly-braille"], bj: ["LEV.19.14", "레위기 19:14", "Leviticus 19:14"] },
+    "make:seal":         { cb: ["kl-seal"], bj: ["MAT.25.36-40", "마태복음 25:36~40", "Matthew 25:36–40"] },
 
     "place:ganghwa":    { cb: ["kp-ganghwa", "aa-kimkichang"] },
     "place:yanghwajin": { cb: ["kor-hulbert", "km-bskorea"] },
