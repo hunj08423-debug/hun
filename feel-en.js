@@ -1370,3 +1370,12 @@ FEEL_EN.cards = {
   "bq-thomas": { t: "Caravaggio, The Incredulity of Saint Thomas", q: "One disciple could not believe that Jesus had risen. Did Jesus scold him, or do something else?", ask: "What is something you believed only after you touched it yourself?" },
   "sf-sagrada": { t: "Sagrada Família", q: "An architect gave his whole life to this church and never saw it finished. Who has been building it for the more than 140 years since?", ask: "Is there something you want to begin even if you never see it finished? Who would you like to build it with?" }
 };
+
+/* 곳마다의 갈래 — 도우미(feel-ask.js)가 읽어요. 한국어는 feel-places.js의 kind (2026-12-15) */
+FEEL_EN.kind = {
+  ganghwa: "Anglican church", yanghwajin: "Protestant missionary cemetery", jeongdong: "Protestant (Methodist) church and a street of early mission schools", stnicholas: "Orthodox cathedral", cheongna: "Protestant missionary houses", kwon: "museum of a children's author (he rang the bell at a Protestant church)", geumsan: "Protestant church", yangnim: "Protestant missionary village and cemetery",
+  myeongdong: "Catholic cathedral", history: "Protestant museum", anglican: "Anglican cathedral", seosomun: "museum at a Catholic martyrs' site", jeoldusan: "Catholic martyrs' shrine", soongsil: "university museum (Protestant)", bskorea: "Bible exhibition (run by many denominations together)", underwood: "memorial house on a university campus (Protestant missionary family)",
+  gongseri: "Catholic church", solmoe: "Catholic shrine", haemi: "Catholic martyrs' shrine", jeondong: "Catholic church", chimyeong: "Catholic martyrs' shrine", dudong: "Protestant church", sorokdo: "national hospital museum (story of two Catholic nurses)", aeyang: "Protestant memorial hall", gongsaeng: "home where children live (founded by a Protestant evangelist)",
+  gyesan: "Catholic cathedral", isidore: "Catholic prayer garden", macau: "ruins of a Catholic church", colmar: "art museum", potsdam: "art museum", sagrada: "Catholic basilica"
+};
+Object.assign(FEEL_EN.ui, { "공식 안내": "Official site" });

@@ -12,6 +12,9 @@
    - sun     : 주일 오후에 갈 수 있으면 1, 쉬면 0, 모르면 -1.   kid : 초등부와 가기 좋으면 1, 청소년부터면 0.
    - asof    : 여는 때를 마지막으로 확인한 달. 모르면 "" (준비 노트에 '꼭 확인해 주세요'라고 나와요).
    - cards · meet : 곳마다 먼저 만나 볼 카드 (아래 설명).
+   - shut    : 쉬는 요일. visit을 고치면 함께 고쳐 주세요.
+   - off     : 공식 안내 주소(직접 열어 본 것만).
+   - kind    : 곳마다의 갈래(개신교 · 천주교 · 성공회 · 정교회). 도우미가 읽어요. 곳을 더하면 여기에도 적어 주세요.
    - walks   : 하루 길. 주소는 feel.html#walk-이름, 곳 하나의 주소는 feel.html#place-이름이에요.
    사진은 img/go-이름.jpg(큰 것)와 img/go-이름-s.jpg(목록용)예요. 사진마다 출처와 이용 조건을 credit에 적어요. */
 window.FEEL_PLACES = {
@@ -280,6 +283,22 @@ window.FEEL_PLACES = {
     colmar: ["ren-isenheim"],
     potsdam: ["bq-thomas"],
     sagrada: ["sf-sagrada"]
+  },
+  /* 갈래: 도우미(feel-ask.js)가 "천주교 성지도 괜찮을까요?" 같은 물음에 맞게 고르고, 고른 까닭에 어느 전통의 곳인지 밝히려고 적어 둬요 (2026-12-15) */
+  kind: {
+    ganghwa:"성공회 성당", yanghwajin:"개신교 선교사 묘원", jeongdong:"개신교(감리교) 교회와 옛 학교들이 있는 길", stnicholas:"정교회 성당", cheongna:"개신교 선교사 집", kwon:"동화 작가 전시관(작가는 개신교 교회 종지기)", geumsan:"개신교 교회", yangnim:"개신교 선교사 마을과 묘지",
+    myeongdong:"천주교 성당", history:"개신교 박물관", anglican:"성공회 성당", seosomun:"천주교 성지 박물관", jeoldusan:"천주교 성지", soongsil:"대학 박물관(개신교)", bskorea:"성경 전시실(여러 교단이 함께하는 기관)", underwood:"대학 안 기념관(개신교 선교사 집)",
+    gongseri:"천주교 성당", solmoe:"천주교 성지", haemi:"천주교 성지", jeondong:"천주교 성당", chimyeong:"천주교 성지", dudong:"개신교 교회", sorokdo:"국립병원 박물관(천주교 간호사 이야기)", aeyang:"개신교 기념관", gongsaeng:"아이들이 사는 집(개신교 전도사가 세움)",
+    gyesan:"천주교 성당", isidore:"천주교 기도 동산", macau:"천주교 성당 유적", colmar:"미술관", potsdam:"미술관", sagrada:"천주교 성당"
+  },
+  /* 쉬는 요일: 도우미가 '주일 오후에', '월요일에' 같은 물음에서 그날 둘러볼 수 없는 곳을 빼는 데 써요(2026-12-15). visit의 여는 때를 고치면 여기도 함께 고쳐 주세요.
+     적지 않은 곳은 쉬는 요일이 없거나 확인하지 못한 곳이에요. 성공회 서울주교좌성당은 주일에 예배만 드려요. w-…는 하루 길이에요 */
+  shut: { yanghwajin:"일", kwon:"월", history:"월", anglican:"일", seosomun:"월", jeoldusan:"월", soongsil:"토일", bskorea:"토일", sorokdo:"월", aeyang:"수일", "w-jeongdong":"일월" },
+  /* 공식 안내: 여는 때를 확인할 수 있는 공식 쪽 주소. 직접 열어 본 것만 적어요(없으면 화면에는 전화나 지도 단추가 대신 나와요).
+     2026-12-15 자료 길잡이 창과 정한 '가 볼 곳 답에는 늘 가기 전에 공식 쪽에서 확인'(지훈님이 16:27에 전해 주심) */
+  off: {
+    yanghwajin:"https://yanghwajin.net/guide/guide.php", stnicholas:"https://orthodoxkorea.org/our-parishes_ko/", myeongdong:"https://www.mdsd.or.kr/", history:"https://www.kcmuseum.or.kr/guide/watch",
+    soongsil:"https://museum.ssu.ac.kr/", bskorea:"https://www.bskorea.or.kr/bbs/content.php?co_id=subpage2_2_1_1", underwood:"https://museum.yonsei.ac.kr/museum/memorial/under_visitor.do"
   },
   /* 벧엘예배당 사진: '정동제일교회와 정동길' 사진첩 맨 앞에 넣어요 */
   bethel: ["go-bethel","붉은 벽돌로 지은 벧엘예배당. 네모난 종탑에 둥근 창이 나 있어요.","65% 50%",["https://commons.wikimedia.org/wiki/File:정동교회_정문방향_사진.jpg","정동제일교회 벧엘예배당","Black207","CC BY-SA 4.0"]],
