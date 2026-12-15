@@ -4266,8 +4266,15 @@
     "찾는 자료가 아직 없으면 아래 목록에서 직접 찾아보시거나, '의견 보내기'로 알려 주세요. 판정을 거쳐 더할게요.": "If what you're looking for isn't here yet, search the list below yourself, or tell us through 'Send feedback'. We'll add it after an evaluation.",
     "확인 결과": "What we found",
     "판정 자세히 보기": "See the full evaluation",
-    "보호가 먼저예요": "Protection comes first",
     "교회마다 생각이 다른 주제예요": "Churches think differently about this topic",
+    "이 주제를 직접 다룬 자료는 아직 판정을 거친 것이 없어요. 교회마다 가르침이 크게 다른 주제라, 아이에게 말하기 전에 담당 교역자와 미리 나눠 보세요.": "We don't yet have an evaluated resource that deals with this topic directly. Churches teach very differently on it, so talk it over with the minister in charge before you speak with the child.",
+    "이 주제를 직접 다룬 자료는 아직 판정을 거친 것이 없어요.": "We don't yet have an evaluated resource that deals with this topic directly.",
+    "교회마다 가르침이 크게 다른 주제라, 아이에게 말하기 전에 담당 교역자와 미리 나눠 보세요.": "Churches teach very differently on it, so talk it over with the minister in charge before you speak with the child.",
+    "위 '상황별로 보기' · '갈래별로 보기'나 아래 '자료 찾기' 칸으로 찾아보셔도 돼요.": "You can also look using 'By situation' or 'By category' above, or the 'Search resources' box below.",
+    "이 물음을 장면으로 미리 연습해 보기": "Practice this question as a scene first",
+    "‘연습해 볼 질문’": "‘Practice questions’",
+    "답을 골라 보며 연습하고, 교회마다 다른 이해도 함께 봐요": "Practice by choosing answers, and see how different churches understand it too",
+    "아이를 지키는 안내도 있어요": "There's also guidance on protecting the child",
     "이번 달 대림절에 어울리는 영상이 있을까요?": "Is there a video that fits Advent this month?",
     "아이가 '하나님은 왜 전쟁을 하라고 하셨어요?' 하고 물었어요. 무엇을 보고 준비할까요?": "A child asked, 'Why did God tell them to go to war?' What should I watch to prepare?",
     "바이블프로젝트는 실제로 어떤 곳이에요? 믿을 만한가요?": "What is BibleProject really like? Can I trust it?",
@@ -4316,6 +4323,7 @@
     [/^『(.+)』 (\d+)장$/, function (m, a, n) { return T(a) + ", chapter " + n; }],
     [/^『(.+)』$/, function (m, a) { return T(a); }],
     [/^(\d+)분$/, "$1 min"],
+    [/^생각이 갈림: (.+?)(?: · 이 영상의 자리: (.+))?$/, function (m, a, b) { return "Views differ: " + T(a) + (b ? " · this video's position: " + T(b) : ""); }],
     [/^(\d+)초$/, "$1 sec"],
     [/^(영상|유튜브 검색|유튜브 채널) (\d+)초$/, function (m, k, a) { return T(k) + " · " + a + " sec"; }],
     [/^(영상|유튜브 검색|유튜브 채널) (\d+)분$/, function (m, k, a) { return T(k) + " · " + a + " min"; }]
@@ -4342,8 +4350,15 @@
       "- say: 1–2 short sentences to the teacher in plain, warm, polite English. One remark on the order and way to use the picked resources. Don't lecture or preach. Refer to resources by title, not by id.",
       "- why: one sentence (about 12–25 words) on why that resource fits this concern.",
       "- Base why and say only on what the list's 'description', 'for questions like', and 'caution' columns say. Don't invent scenes, times, or quotes from the videos.",
+      "- In say and why, don't state your own judgments about the Bible, doctrine, or history (e.g., 'the Sabbath and Sunday are different', 'the Bible has not changed'). Leave such answers to the resources; say only in what order and how to use them. You may pass on what the list's 'caution' column says as it is.",
+      "- Don't praise resources with evaluative words such as 'correct', 'accurate', 'balanced', 'unbiased', or 'even-handed'. If the list's 'caution' column says a resource takes one reading, or the line shows 'this video's position', say so briefly in why.",
+      "- For a resource whose line shows 'Views differ', say in why that churches think differently about this topic.",
+      "- Don't pick a resource that doesn't directly address the core of the question (what is actually being asked). Don't fill the answer with resources that only feel similar. If none does, leave picks empty.",
+      "- For a question on a topic where denominations' teachings differ sharply and the list has no resource that deals with it directly (e.g., homosexuality, gender identity), don't bring in resources on other topics or videos about Bible verses; leave picks empty. Begin say with 'We don't yet have an evaluated resource that deals with this topic directly.' and suggest talking it over with the minister in charge first.",
+      "- The person using this helper is a teacher. If they need someone to talk it over with, write 'Talk it over with the minister in charge first.'",
       "- If the question involves a child's safety (abuse, self-harm, a dangerous meeting, etc.), first pick resources in the 'Crisis and protection' category, and begin say with one remark about looking after the child's safety first. Don't diagnose or counsel (the site shows where to get help separately).",
       "- start: if the list has a 'where to start' entry, copy it as it is; otherwise leave it empty.",
+      "- scene: if one of the [Practice scenes] below deals with the same concern as the teacher's question (same topic, same situation), its id; otherwise empty. Don't pick a scene that only shares words.",
       "- If the question asks what a resource or its maker is like, or whether it can be trusted, put only that resource's id in about (don't write an evaluation; the site shows the evaluation). Otherwise leave it empty.",
       "- more: 0–3 short follow-up requests (about 3–8 words each) the teacher might make to this helper next, e.g. 'Is there one for younger kids?', 'What should I read first as a teacher?'. They are not questions to ask a child.",
       "- If nothing fits, leave picks empty and say honestly in say that there's no fitting resource yet. Don't write ids in say.",
@@ -4354,12 +4369,21 @@
       "- Don't repeat personal information such as a child's name or school. For requests unrelated to finding resources, leave picks empty and write in say: 'This helper only helps you find resources in the guide.'",
       "- Write say, why, and more in English, even if parts of the list are in Korean.",
       "- Today is " + MON[d.getMonth() + 1] + " " + d.getDate() + ", " + d.getFullYear() + "." + (c.season && c.season.length ? " Resource groups for the current church season: " + c.season.join(", ") + "." : "") + wk,
-      'Answer with one JSON object: {"say":"","picks":[{"id":"resource id","why":"","start":""}],"about":"","more":[]}',
+      'Answer with one JSON object: {"say":"","picks":[{"id":"resource id","why":"","start":""}],"about":"","scene":"","more":[]}',
+      askScenes(),
       "", "[Resource list] (id | type | title | made by | category | audience | for questions like | description | caution | evaluation | length | where to start)", "@@CAT@@",
       past ? "\n[Earlier conversation]\n" + past : "",
       "", "[The teacher's question]", q].join("\n");
     return out.replace("@@CAT@@", function () { return c.cat(c.max - (out.length - 7)); });
   }
+  /* 연습 장면 목록(library.html askScenes의 영어판) — 영어판의 SCEN은 이름 · 주제 · 첫 물음이 영어예요 */
+  function askScenes() {
+    if (typeof SCEN === "undefined" || !SCEN.length) return "";
+    return "\n[Practice scenes] Scenes where a teacher practices ahead of time a conversation with a child (or a parent or young adult) (id | topic | the question received in that scene)\n" +
+      SCEN.map(function (x) { return x.id + " | " + T(x.topic || "") + " | " + String(x.opening || "").replace(/^Teacher[,…\s]*/, "").slice(0, 90); }).join("\n");
+  }
+  /* 판정을 거친 자료가 아직 없는 주제(library.html ASK_NOFIT의 영어 낱말) — 이 주제는 '위기와 보호' 자료만 남기고 연습 장면으로 이어 줘요 */
+  var ASK_NOFIT_EN = [["identity", /homosexual|\bgay\b|lesbian|\bbisexual|same-sex|same sex|sexual minorit|gender identity|transgender|\btrans\b|queer|lgbt|boy or a girl|girl or a boy/i]];
   /* 영어 물음을 자료 글과 맞춰 볼 때 넓혀 찾는 말(library.html ASK_SYN의 영어판) */
   var ASK_SYN_EN = [
     [/evolution|big bang|dinosaur|age of the earth|monkey|science/i, "creation science genesis universe"],
@@ -4523,6 +4547,7 @@
     nrKeys: function (id) { return NR_EN[id] || []; },
     koTitle: function (id) { return KO[id] && KO[id].title; },
     askPrompt: askPrompt, /* 2026-12-15: 자료 길잡이 도우미 영어 AI 지시 */
+    askNofit: function (q) { return ASK_NOFIT_EN.find(function (x) { return x[1].test(q); }) || null; },
     askSyn: function (q) { return ASK_SYN_EN.filter(function (x) { return x[0].test(q); }).map(function (x) { return x[1]; }); }
   };
 
