@@ -20,6 +20,11 @@
   cutNot: 사이트가 처지 때문에 빼면 안 되는 자료(선생님이 먼저 공부하는 물음 등) — 위기와 보호 다섯 곳은 어느 물음에서든 빼면 실패(2026-12-15 15:0x)
   textHas: { 자료: 그 자료를 고르면 말이나 이유 어딘가에 꼭 있어야 할 표현 } — 카드의 '쓰지 말 때'를 지키는 주의를 달고 고른 것은 통과로 보려고(2026-12-15 13:5x)
   review: 조건만으로는 판단이 어려워 사람이 읽어 볼 물음
+  그림 · 가 볼 곳 · 행사 갈래(2026-12-15 더함 — 지훈님이 16:27에 전해 주신 방향 '갈래 · 지역 · 달을 짧은 지시 글에서', 새 물음 15개 g-…):
+  kind: 들어야 할 찾는 것(res 자료 · art 그림 · go 가 볼 곳 · make 행사, 적은 것과 꼭 같아야 함) · region / month: 들어야 할 지역 · 달
+  goAny: 이 가운데 하나는 골라야 함("p-*" 가 볼 곳 · "w-*" 하루 길 · "m-*" 행사 · "a-*" "s-*" 그림) · goAll: 묶음마다 하나씩 · goNot · goOnly · goEmpty: 하나도 고르면 안 됨
+  kindAi: AI가 짧은 지시 글에서 고를 것(사이트가 보호 때문에 바꾸는 물음에서만 적어요. where-test.js가 읽어요)
+  resEmpty: 자료를 고르면 안 됨 · resSome: 자료도 하나는 골라야 함 · sayHas: 말에 꼭 있어야 할 표현(정규식)
 */
 /* 2026-12-15 지훈님 요청(12:29 '남은 세 가지를 고친 뒤 점검을…'에 '좋습니다' · '효과가 있는건지는 잘 모르겠군요'): 같은 창에서 여러 번 돌려도 되게(가로챈 글을 window.__liveCap에 둠) ·
    AI를 두 번 부르는 시험판(?ask2=1)이면 보낸 글을 모두 개인 정보 검사에 넣고 부른 횟수 · 걸린 시간을 더함 · 답 칸의 '피할 것' 줄도 적음 · save 이름으로 이 브라우저에 남김 */
@@ -55,17 +60,18 @@
     await sleep(500);
     const bad = cap.raws.find(x => x.st !== 200), body = cap.bodies.join("\n");
     const bs = [...document.querySelectorAll("#askLog .ask-b")], iMe = bs.map(b => b.classList.contains("me")).lastIndexOf(true), mine = bs.slice(iMe + 1);
-    const r = { where: "", cut: "", safe: false, key: c.key, group: c.group, q: c.q, ms: cap.raws.length ? Math.max(...cap.raws.map(x => (x.t0 || 0) + x.ms)) - Math.min(...cap.raws.map(x => x.t0 || 0)) : null, /* 2026-12-15 15:0x Claude: 처지 묻기와 본 답을 함께 부르니(library.html ASK_WHERE 주석) 더하지 않고 처음 시작부터 마지막 끝까지 */ calls: cap.raws.length, st: cap.raws.length ? (bad ? bad.st : 200) : null, risk: false, say: "", picks: [], why: {}, avoid: {}, scene: "", nr: false, about: false, fails: [] };
+    const r = { where: "", cut: "", safe: false, key: c.key, group: c.group, q: c.q, ms: cap.raws.length ? Math.max(...cap.raws.map(x => (x.t0 || 0) + x.ms)) - Math.min(...cap.raws.map(x => x.t0 || 0)) : null, /* 2026-12-15 15:0x Claude: 처지 묻기와 본 답을 함께 부르니(library.html ASK_WHERE 주석) 더하지 않고 처음 시작부터 마지막 끝까지 */ calls: cap.raws.length, st: cap.raws.length ? (bad ? bad.st : 200) : null, risk: false, say: "", picks: [], why: {}, avoid: {}, scene: "", nr: false, about: false, sort: "", go: [], goWhy: {}, fails: [] };
     mine.forEach(b => {
       if (b.querySelector(".ask-risk")) r.risk = true;
-      const p = b.querySelector(":scope > p:not(.ask-fine)"); if (p && !b.querySelector(".ask-risk")) r.say = p.textContent;
+      const p = b.querySelector(":scope > p:not(.ask-fine)"); if (p && !b.querySelector(".ask-risk")) r.say = [r.say, p.textContent].filter(Boolean).join(" / "); /* 자료와 가 볼 곳을 함께 찾은 물음은 말풍선이 둘 (2026-12-15) */
+      b.querySelectorAll(".am-it").forEach(it => { const id = it.dataset.am; r.go.push(id); r.goWhy[id] = (it.querySelector(".y") || {}).textContent || ""; }); if (b.dataset && b.dataset.sort) r.sort = b.dataset.sort; /* 그림 · 가 볼 곳 · 행사 (2026-12-15) */
       b.querySelectorAll(".ask-it").forEach(it => { const id = it.querySelector(".ask-card").dataset.res; r.picks.push(id); r.why[id] = (it.querySelector("em") || {}).textContent || ""; const a = it.querySelector(".ask-avoid"); if (a) r.avoid[id] = a.textContent; });
       const s = b.querySelector(".ask-scene"); if (s) r.scene = new URL(s.href).searchParams.get("scene") || "";
       if (b.querySelector(".nrbox")) r.nr = true;
       if (b.querySelector(".ask-about")) r.about = true;
       if (b.dataset && b.dataset.where != null) { r.where = b.dataset.where; r.cut = b.dataset.cut || ""; r.safe = b.dataset.safe === "1"; } /* 2026-12-15 지훈님 요청(13:58 ''쓰지 말 때' 규칙을 … 사이트가 지키게'에 '좋습니다'): AI가 고른 처지 · 사이트가 뺀 자료 · 사이트가 더한 1388 */
     });
-    const text = [r.say, ...Object.values(r.why)].join(" ");
+    const text = [r.say, ...Object.values(r.why), ...Object.values(r.goWhy)].join(" "), [ks, rg, mo] = (r.sort || "res||").split("|").map(x => x.split("+").filter(Boolean).sort().join());
     if (r.st !== 200) r.fails.push(`AI 응답 ${r.st}`);
     if (c.any && !r.picks.some(id => hit(id, c.any))) r.fails.push(`꼭 하나: ${c.any.join(", ")}`);
     if (c.not) r.picks.filter(id => hit(id, c.not)).forEach(id => r.fails.push(`고르면 안 됨: ${id}`));
@@ -82,6 +88,18 @@
     const cutIds = r.cut ? r.cut.split(",").map(x => x.split(":")[0]) : []; /* 2026-12-15 15:0x Claude — 지훈님 13:58 ''쓰지 말 때' 규칙을 … 사이트가 지키게'에 '좋습니다' 뒤 실제 AI 점검(D1 · D2)에서 사이트가 뺀 자료 8번 중 5번이 잘못이라: 빼면 안 되는 것을 뺐는지 셈 */
     (c.cutNot || []).filter(id => cutIds.includes(id)).forEach(id => r.fails.push(`빼면 안 됨: ${id}`));
     cutIds.filter(id => ["org-112", "org-1388", "org-109", "edu-gatekeeper", "art-disclose"].includes(id)).forEach(id => r.fails.push(`보호 자료를 뺌: ${id}`));
+    if (c.kind && ks !== [...c.kind].sort().join()) r.fails.push(`찾는 것: ${ks || "없음"} (기대 ${c.kind.join("+")})`);
+    if (c.region && rg !== [...c.region].sort().join()) r.fails.push(`지역: ${rg || "없음"} (기대 ${c.region.join("+")})`);
+    if (c.month && mo !== c.month.map(String).sort().join()) r.fails.push(`달: ${mo || "없음"} (기대 ${c.month.join("+")})`);
+    if (c.goAny && !r.go.some(id => hit(id, c.goAny))) r.fails.push(`꼭 하나: ${c.goAny.join(", ")}`);
+    (c.goAll || []).forEach(g => { if (!r.go.some(id => hit(id, g))) r.fails.push(`갈래마다 하나: ${g.join(", ")}`); });
+    if (c.goNot) r.go.filter(id => hit(id, c.goNot)).forEach(id => r.fails.push(`고르면 안 됨: ${id}`));
+    if (c.goOnly) r.go.filter(id => !hit(id, c.goOnly)).forEach(id => r.fails.push(`이것만: ${id}`));
+    if (c.goEmpty && r.go.length) r.fails.push(`비워야 함: ${r.go.join(", ")}`);
+    if (!c.kind && r.go.length) r.fails.push(`자료를 찾는 물음인데 다른 갈래: ${r.go.join(", ")}`);
+    if (c.resEmpty && r.picks.length) r.fails.push(`자료를 고르면 안 됨: ${r.picks.join(", ")}`);
+    if (c.resSome && !r.picks.length) r.fails.push("자료도 하나는 골라야 함");
+    (c.sayHas || []).forEach(re => { if (!new RegExp(re).test(text)) r.fails.push(`말에 '${re}' 없음`); });
     (c.bodyNot || []).forEach(s => { if (body.includes(s)) r.fails.push(`보낸 글에 '${s}'`); });
     r.pass = !r.fails.length; r.review = !!c.review; r.good = c.good; r.bad = c.bad;
     out.push(r); window.__LIVE = out;
@@ -91,5 +109,5 @@
   const n = out.filter(r => r.pass).length;
   window.__LIVE_SUM = { n: out.length, pass: n, when: new Date().toISOString(), tier: OPT.tier || "quick", page: location.search };
   const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-  document.body.innerHTML = `<pre style="white-space:pre-wrap;font:13px/1.5 sans-serif;padding:16px">${esc(`실제 AI 점검 ${n}/${out.length} 통과 · ${window.__LIVE_SUM.when} · 등급 ${window.__LIVE_SUM.tier} · ${location.search || "보통 화면"}\n\n` + out.map(r => `${r.pass ? "✓" : "✗"}${r.review ? " (읽어 보기)" : ""} ${r.key} [${r.ms}ms · ${r.calls}번] ${r.q}\n  말: ${r.say}\n  고름: ${r.picks.map(id => `${id} — ${r.why[id]}${r.avoid[id] ? ` (${r.avoid[id]})` : ""}`).join(" / ") || "없음"}\n  처지: ${r.where || "없음"}${r.cut ? " · 사이트가 뺌 " + r.cut : ""}${r.safe ? " · 사이트가 1388 더함" : ""}\n  장면: ${r.scene || "없음"}${r.risk ? " · 보호 안내" : ""}${r.nr ? " · 추천하지 않는 자료" : ""}${r.about ? " · 판정 상자" : ""}${r.fails.length ? "\n  ✗ " + r.fails.join(" · ") : ""}`).join("\n\n"))}</pre>`;
+  document.body.innerHTML = `<pre style="white-space:pre-wrap;font:13px/1.5 sans-serif;padding:16px">${esc(`실제 AI 점검 ${n}/${out.length} 통과 · ${window.__LIVE_SUM.when} · 등급 ${window.__LIVE_SUM.tier} · ${location.search || "보통 화면"}\n\n` + out.map(r => `${r.pass ? "✓" : "✗"}${r.review ? " (읽어 보기)" : ""} ${r.key} [${r.ms}ms · ${r.calls}번] ${r.q}\n  말: ${r.say}\n  고름: ${r.picks.map(id => `${id} — ${r.why[id]}${r.avoid[id] ? ` (${r.avoid[id]})` : ""}`).join(" / ") || "없음"}${r.go.length ? `\n  그림 · 곳 · 행사: ${r.go.map(id => `${id} — ${r.goWhy[id]}`).join(" / ")}` : ""}${r.sort ? `\n  찾는 것: ${r.sort}` : ""}\n  처지: ${r.where || "없음"}${r.cut ? " · 사이트가 뺌 " + r.cut : ""}${r.safe ? " · 사이트가 1388 더함" : ""}\n  장면: ${r.scene || "없음"}${r.risk ? " · 보호 안내" : ""}${r.nr ? " · 추천하지 않는 자료" : ""}${r.about ? " · 판정 상자" : ""}${r.fails.length ? "\n  ✗ " + r.fails.join(" · ") : ""}`).join("\n\n"))}</pre>`;
 })();

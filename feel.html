@@ -302,8 +302,8 @@ dialog.show::backdrop{background:#000}
 .dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3)}.dots i.on{background:var(--night-ink)}
 .sw .seg{background:rgba(255,255,255,.1);max-width:320px;margin:0 auto;width:100%}
 .sw .seg button{color:rgba(255,255,255,.7)}.sw .seg button[aria-pressed="true"]{background:rgba(255,255,255,.22);color:#FBF9F5;box-shadow:none}
-/* 대림절 4주 코스(advent.html)로 가는 한 줄 */
-.row.course-link{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:10px 14px;color:var(--ink);text-decoration:none}
+/* 대림절 4주 코스(advent.html)로 가는 한 줄. box-sizing과 .sh-body 줄은 2026-12-15 더함 — 행사 창에 코스 줄을 넣어 보니 여백만큼 오른쪽으로 넘쳤어요 */
+.row.course-link{box-sizing:border-box;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:10px 14px;color:var(--ink);text-decoration:none}.sh-body>.course-link{width:auto}
 #printBook{display:none}
 @media print{body.printing>*:not(#printBook){display:none!important}body.printing #printBook{display:block;color:#000;background:#FBF9F5}#printBook .pg{display:grid;grid-template-columns:repeat(4,1fr);gap:14pt 8pt;margin-top:14pt}#printBook .ps{display:flex;flex-direction:column;align-items:center;gap:4pt;font-size:9pt;text-align:center;break-inside:avoid}#printBook .pr{width:70pt;height:70pt;border-radius:50%;border:2.4pt double #8E7B5B;display:flex;align-items:center;justify-content:center;color:#6E5C3E;font-family:var(--serif);font-size:14pt;font-weight:700}}
 @media (prefers-reduced-motion: reduce){.lb::after{animation:none}*{scroll-behavior:auto!important}.reel figure img{transition:none}.reel figure.on img{transform:none}}
@@ -594,7 +594,8 @@ body[data-view="events"] #page > .stage, body[data-view="events"] #page > .sec:n
 .gm-pin.zero{border-color:var(--faint);background:var(--bg);color:var(--muted)}
 .gm-pin.zero[aria-pressed="true"]{border-color:var(--surface);background:var(--surface);color:var(--ink)}
 .gm-pin:focus-visible{border-radius:999px}
-html[lang="en"] .gm-pin span{font-size:11px}html[lang="en"] .gm-name{font-size:12px}
+/* 영어 지역 이름은 길어서 두 줄까지 접어요(2026-12-15 20:1x — 열다섯 지역이 다 차면서 휴대폰 영어판에서 동그라미가 겹쳐서) */
+html[lang="en"] .gm-pin{min-width:44px;padding:0 4px}html[lang="en"] .gm-pin span{font-size:11px;line-height:1.08;letter-spacing:-.01em;max-width:62px;white-space:normal;text-align:center}html[lang="en"] .gm-name{font-size:12px;white-space:normal;width:min-content;text-align:center}
 .gm-note{font-size:13px;line-height:1.6;color:var(--muted)}.gm-map + .gm-note{margin-top:8px}
 #page > #go{scroll-margin-top:88px}
 .gm-list{display:flex;flex-direction:column;min-width:0}
@@ -763,12 +764,12 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 <input type="file" id="ownImport" accept=".json,application/json" hidden>
 
 <script src="site-config.js"></script>
-<script src="feel-en.js?v=20261215.3"></script>
-<script src="qp-bridge.js"></script>
+<script src="feel-en.js?v=20261215.6"></script>
+<script src="qp-bridge.js?v=20261215.1"></script>
 <!-- 함께 가 볼 곳의 지도·장소·하루 길 자료 (2026-12-15 지훈님 요청 — 곳을 더할 때 이 파일만 고치면 되게 따로 둠) -->
-<script src="feel-places.js?v=20261215.3"></script>
+<script src="feel-places.js?v=20261215.5"></script>
 <!-- 그림 · 행사 · 장소 · 절기의 글과 날짜 (2026-12-15 feel.html에서 옮김 — 자료 길잡이 도우미와 함께 읽는 파일) -->
-<script src="feel-data.js?v=20261215.1"></script>
+<script src="feel-data.js?v=20261215.4"></script>
 <script>
 const PRACTICE_URL = "./";
 /* 영어판: feel-en.html이 feel-en.js(FEEL_EN)를 먼저 불러오면 화면 글과 내용이 영어로 바뀝니다. */
@@ -880,12 +881,12 @@ function placeExamples(p){ return p.gallery || (p.img ? [{src:p.img, pos:"50% 50
 function placeVisual(p, cls){ const g=galleryOf("place:"+p.id, placeExamples(p)); return g.length ? `<img class="${cls}" src="${thumb(g[0].src)}" style="object-position:${posOf(g[0])}" loading="lazy" alt="${esc(p.name)}" data-emb="${p.emb||"hanok"}">` : lb(p.emb||"hanok", cls); }
 /* ---------- 함께 가 볼 곳: 지도 (2026-12-15 지훈님 요청 14:32 · 15:06) ----------
    - 지역 동그라미나 땅을 누르면 그 지역의 곳이 목록에 나와요. 고른 지역은 이 기기에만 기억해요.
-   - '주일 오후에' · '어린이와'는 feel-places.js의 sun · kid 값으로 골라요.
+   - '주일 오후에' · '어린이와' · '휠체어 · 유모차로'는 feel-places.js의 sun · kid · step 값으로 골라요.
    - 누를 때마다 지도를 새로 그리지 않고 숫자와 색만 바꿔요(누른 자리를 잃지 않게). */
 const goPic = p => galleryOf("place:"+p.id, placeExamples(p))[0];
 const goSeq = id => { const i = (FP.order || []).indexOf(id); return i < 0 ? 999 : i; };
 const goHome = () => PLACES.filter(p => !p.abroad).sort((a, b) => goSeq(a.id) - goSeq(b.id)), findWalk = id => FP.walks.find(w => w.id === id);
-const GO_OK = {all:() => true, sun:p => p.sun === 1, kid:p => p.kid === 1};
+const GO_OK = {all:() => true, sun:p => p.sun === 1, kid:p => p.kid === 1, step:p => ((FP.step || {})[p.id] || {}).ok === 1};   /* step: 휠체어 · 유모차로 들어가는 길이 안내에 적힌 곳(feel-places.js의 step) — 2026-12-15 몸이 불편한 아이와도 고를 수 있게 */
 const GO = {r:store.get("feel-go-region", "seoul"), f:"all", all:false};
 const nPlaces = n => EN && n === 1 ? "1 place" : t("{n}곳", {n});
 const regionName = k => { const r = FP.regions.find(x => x.k === k) || {}; return t(r.n || ""); };
@@ -903,12 +904,12 @@ function renderGo(){
   if (!home.some(p => p.r === GO.r)) GO.r = "seoul";
   const at_ = r => `left:${(r.x/4.55).toFixed(2)}%;top:${(r.y/5.08).toFixed(2)}%`, some = k => home.some(p => p.r === k);
   box.innerHTML = `
-    <div class="chips gm-bar" role="group" aria-label="${t("장소 고르기")}">${[["all", t("모두")], ["sun", t("주일 오후에")], ["kid", t("어린이와")]].map(([k, n]) => `<button class="chip" type="button" data-go-f="${k}" aria-pressed="false">${n} <span>${home.filter(GO_OK[k]).length}</span></button>`).join("")}</div>
+    <div class="chips gm-bar" role="group" aria-label="${t("장소 고르기")}">${[["all", t("모두")], ["sun", t("주일 오후에")], ["kid", t("어린이와")], ["step", t("휠체어 · 유모차로")]].map(([k, n]) => `<button class="chip" type="button" data-go-f="${k}" aria-pressed="false">${n} <span>${home.filter(GO_OK[k]).length}</span></button>`).join("")}</div>
     <div class="gm-body">
       <div>
         <div class="gm-map" role="group" aria-label="${t("지역 고르기")}">
           <svg viewBox="0 0 455 508" aria-hidden="true">${Object.entries(FP.land).map(([k, d]) => `<path data-go-land="${k}" d="${d}"></path>`).join("")}<path class="gm-dash" d="M352 144v58h44"></path><path class="gm-isle" d="M366 168l6-5 8 2 2 7-6 6-8-2z"></path><circle class="gm-isle" cx="391" cy="180" r="2.2"></circle><circle class="gm-isle" cx="396" cy="182" r="1.8"></circle></svg>
-          <span class="gm-name" style="left:86%;top:43.2%">${t("울릉도·독도")}</span>
+          <span class="gm-name" style="left:88.5%;top:29.5%">${t("울릉도·독도")}</span>
           ${FP.regions.map(r => some(r.k) ? `<button class="gm-pin" type="button" data-go-r="${r.k}" aria-pressed="false" style="${at_(r)}"><b></b><span>${t(r.n)}</span></button>` : `<span class="gm-name" style="${at_(r)}">${t(r.n)}</span>`).join("")}
         </div>
         ${FP.regions.some(r => !some(r.k)) ? `<p class="gm-note">${t("이름만 적힌 곳은 지금 조사하고 있어요.")}</p>` : ""}
@@ -923,7 +924,7 @@ function paintGo(){
   box.querySelectorAll("[data-go-f]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.goF === GO.f)));
   box.querySelectorAll("[data-go-r]").forEach(b => { const n = of(b.dataset.goR).length; b.firstElementChild.textContent = n; b.classList.toggle("zero", !n); b.setAttribute("aria-pressed", String(b.dataset.goR === GO.r)); b.setAttribute("aria-label", EN ? `${regionName(b.dataset.goR)}, ${nPlaces(n)}` : t("{name} {n}곳", {name:regionName(b.dataset.goR), n})); });
   box.querySelectorAll("[data-go-land]").forEach(x => { x.classList.toggle("has", goHome().some(p => p.r === x.dataset.goLand) && of(x.dataset.goLand).length > 0); x.classList.toggle("on", x.dataset.goLand === GO.r); });
-  const cond = GO.f === "sun" ? t("주일 오후에 갈 수 있어요") : GO.f === "kid" ? t("어린이와 가기 좋아요") : "";
+  const cond = GO.f === "sun" ? t("주일 오후에 갈 수 있어요") : GO.f === "kid" ? t("어린이와 가기 좋아요") : GO.f === "step" ? t("들어가는 길에 턱이 없거나 경사로가 있어요") : "";
   list.innerHTML = `<div class="gm-hd" id="goHd" aria-live="polite"><h3>${esc(regionName(GO.r))}</h3><span>${rows.length ? [nPlaces(rows.length), cond].filter(Boolean).join(" · ") : t("고른 조건에 맞는 곳이 없어요")}</span></div>
     ${w ? `<button class="gm-walk" type="button" data-open="walk:${w.id}"><img src="${w.img}" alt="" loading="lazy" style="object-position:${w.pos}"><span class="k">${t("하루 길")}</span><span class="tx"><b>${esc(w.name)}</b><span>${esc(w.meta)}</span></span></button>` : ""}
     <div class="gm-rows${GO.all || rows.length <= cutAt + 1 ? "" : " cut"}">${rows.map(goRow).join("")}</div>
@@ -1226,15 +1227,22 @@ function artHtml(a,open){
    <p class="src">${esc(a.credit)}</p>
    <div class="btns"><button class="btn" type="button" data-show="${a.id}">${t("아이에게 보여 주기")}</button></div>`;
 }
-function makeText(m){const b=BORROW[m.id];return [`${t("[교회학교 활동]")} ${b?b[0]+" · ":""}${m.name} · ${(FEEL[m.id]||[m.title])[0]}`,`${t("어디서 온 전통")}: ${m.origin}`,...(b?[`${t("우리 교회식으로")}: ${b[0]}`,`${t("가져올 것")}: ${b[1]}`,`${t("덜어 낼 것")}: ${b[2]}`,`${t("이렇게")}: ${b[3]}`]:[]),`${t("언제")}: ${m.when}`,`${t("걸리는 시간")}: ${m.time}`,"",t("준비물"),...m.need.map(x=>`- ${x}`),"",t("순서"),...m.steps.map((x,i)=>`${i+1}. ${x}`),"",`${t("아이가 가져갈 것")}: ${m.keep}`,`${t("담긴 뜻")}: ${m.root}`,m.home?`${t("가정에 보내는 한 줄")}: ${m.home}`:"",m.care?`${t("조심할 것")}: ${m.care}`:"","",t("절기와 그림 · 그림과 질문 노트에서 옮김")].filter((x,i,a)=>!(x===""&&a[i-1]==="")).join("\n").trim();}
+function makeText(m){const b=BORROW[m.id];return [`${t("[교회학교 활동]")} ${b?b[0]+" · ":""}${m.name} · ${(FEEL[m.id]||[m.title])[0]}`,`${t("어디서 온 전통")}: ${m.origin}`,bibleOf(m)?`${t("성경")}: ${bibleOf(m)}`:"",...(b?[`${t("우리 교회식으로")}: ${b[0]}`,`${t("가져올 것")}: ${b[1]}`,`${t("덜어 낼 것")}: ${b[2]}`,`${t("이렇게")}: ${b[3]}`]:[]),`${t("언제")}: ${m.when}`,`${t("걸리는 시간")}: ${m.time}`,"",t("준비물"),...m.need.map(x=>`- ${x}`),"",t("순서"),...m.steps.map((x,i)=>`${i+1}. ${x}`),"",`${t("아이가 가져갈 것")}: ${m.keep}`,`${t("담긴 뜻")}: ${m.root}`,m.home?`${t("가정에 보내는 한 줄")}: ${m.home}`:"",m.care?`${t("조심할 것")}: ${m.care}`:"","",t("절기와 그림 · 그림과 질문 노트에서 옮김")].filter((x,i,a)=>!(x===""&&a[i-1]==="")).join("\n").trim();}
 const LIC={"CC BY 2.0":"https://creativecommons.org/licenses/by/2.0/","CC BY-SA 2.0":"https://creativecommons.org/licenses/by-sa/2.0/","CC BY-SA 3.0":"https://creativecommons.org/licenses/by-sa/3.0/","CC BY-SA 3.0 GR":"https://creativecommons.org/licenses/by-sa/3.0/gr/","CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/","CC0":"https://creativecommons.org/publicdomain/zero/1.0/"};
 function galleryCredit(g, intro){
-  const ai=g.filter(p=>p.credit&&p.credit[0]==="ai"), wm=g.filter(p=>p.credit&&p.credit[0]!=="ai"), parts=[];
+  /* 2026-12-15 지훈님 요청(18:17 '관광 콘텐츠랩 … 그곳 사진들도 필요하다면 얼마든지 쓸 수 있습니다'): 한국관광콘텐츠랩 사진은 그곳이 정한 대로 'ⓒ한국관광콘텐츠랩-찍은 분'으로 적어요.
+     자료에는 ["kto", 찍은 분, "", "공공누리 제1유형"]으로 적으면 돼요. */
+  const ai=g.filter(p=>p.credit&&p.credit[0]==="ai"), kt=g.filter(p=>p.credit&&p.credit[0]==="kto"), wm=g.filter(p=>p.credit&&!["ai","kto"].includes(p.credit[0])), parts=[];
   if(g.some(p=>!p.credit)) parts.push(t("Unsplash 무료 사진"));
-  const one=([u,n,by,lic])=>{const l=lic==="PD"?t("퍼블릭 도메인"):LIC[lic]?`<a href="${LIC[lic]}" target="_blank" rel="noopener noreferrer">${esc(lic)}</a>`:esc(t(lic||""));return `<a href="${u}" target="_blank" rel="noopener noreferrer">${esc(t(n))}</a>${by?` (${esc(t(by))}, ${l})`:""}`;};
-  if(wm.length) parts.push(`${t("위키미디어 공용")}(${wm.map(p=>one(p.credit)).join(" · ")}${wm.some(p=>!p.credit[2])?`, ${t("저작자와 이용 조건은 링크에서")}`:""})`);
+  const one=([u,n,by,lic])=>{const l=lic==="PD"?t("퍼블릭 도메인"):LIC[lic]?`<a href="${LIC[lic]}" target="_blank" rel="noopener noreferrer">${esc(lic)}</a>`:esc(t(lic||""));return `<a href="${u}" target="_blank" rel="noopener noreferrer">${esc(t(n))}</a>${by?` (${esc(t(by))}${l?`, ${l}`:""})`:""}`;};
+  const site=wm.filter(p=>p.credit[4]), nuri=wm.filter(p=>!p.credit[4]&&/^공공누리/.test(p.credit[3]||"")), cm=wm.filter(p=>!p.credit[4]&&!nuri.includes(p));   /* 공공누리 사진(치명자산 · 애양원 · 공생원)이 위키미디어로 적히지 않게 */
+  if(cm.length) parts.push(`${t("위키미디어 공용")}(${cm.map(p=>one(p.credit)).join(" · ")}${cm.some(p=>!p.credit[2])?`, ${t("저작자와 이용 조건은 링크에서")}`:""})`);
+  /* 2026-12-15 지훈님 요청(19:38 '이미지도 필요하시면 딥리서치 조사로 맡겨버리세요')으로 행사 사진을 더하며: 미술관의 공개 그림과 Pexels 사진은 곳 이름으로 묶어 적어요. 자료의 다섯째 칸에 곳 이름을 적으면 돼요 */
+  [...new Set(site.map(p=>p.credit[4]))].forEach(s=>parts.push(`${esc(t(s))}(${site.filter(p=>p.credit[4]===s).map(p=>one(p.credit)).join(" · ")})`));
+  if(nuri.length) parts.push(nuri.map(p=>one(p.credit)).join(" · "));
+  if(kt.length) parts.push([...new Set(kt.map(p=>`ⓒ${t("한국관광콘텐츠랩")}${p.credit[1]?"-"+t(p.credit[1]):""} (${t(p.credit[3])})`))].map(x=>esc(x)).join(" · "));
   if(ai.length) parts.push(`${t("AI로 만든 그림")}(${[...new Set(ai.map(p=>p.credit[1]||""))].map(s=>esc(s)).join(" · ")})`);
-  return `<p class="src">${t("사진")}: ${parts.join(", ")}. ${wm.some(p=>p.credit[2])?t("크기를 줄여 실었어요.")+" ":""}${intro===false?"":intro||t("분위기를 보여 주는 예시예요.")}</p>`;
+  return `<p class="src">${t("사진")}: ${parts.join(", ")}. ${wm.some(p=>p.credit[2])||kt.length?t("크기를 줄여 실었어요.")+" ":""}${intro===false?"":intro||t("분위기를 보여 주는 예시예요.")}</p>`;
 }
 /* 12월 6일: 화면 정면에서 내린 실물 사진을 접어 두는 '실제 사진 보기' */
 function realPics(m){
@@ -1244,7 +1252,7 @@ function realPics(m){
 function makeMedia(m){
   const tg="make:"+m.id, own=OWN.get(tg)||[], g=galleryOf(tg, m.gallery), showEx=!own.length||OWN_MIX[tg];
   if(!g.length) return lb(m.emb,"full");
-  return reel(g,m.emb,"full big") + (showEx&&m.gallery ? galleryCredit(m.gallery, BORROW[m.id]?t("분위기를 보여 주는 예시 사진이에요. 그대로 따라 하기보다 아래 '우리 교회식으로 빌려 오기'를 참고하세요."):"") : "") + (showEx ? realPics(m) : "");
+  return reel(g,m.emb,"full big") + (showEx&&m.gallery ? galleryCredit(m.gallery, m.course&&m.gallery.length===1?t("행사 사진이 아니라, 같은 성경 이야기를 그린 그림이에요."):BORROW[m.id]?t("분위기를 보여 주는 예시 사진이에요. 그대로 따라 하기보다 아래 '우리 교회식으로 빌려 오기'를 참고하세요."):"") : "") + (showEx ? realPics(m) : "");
 }
 /* 우리 교회식으로 빌려 오기 */
 function borrowHtml(m){
@@ -1263,14 +1271,22 @@ function placeCredit(p){
   const tg="place:"+p.id, own=OWN.get(tg)||[]; if(own.length&&!OWN_MIX[tg]) return "";
   if(p.gallery){
     const cr=p.gallery.filter(x=>x.credit);
-    if(p.photoSrc==="commons") return galleryCredit(p.gallery,false);
+    if(p.photoSrc==="commons"||(p.photoSrc==="kto1"&&cr.some(x=>x.credit[0]==="kto"))) return galleryCredit(p.gallery,false);
     if(p.photoSrc==="kto1") return `<p class="src">${t("사진")}: ${cr.map(x=>`<a href="${x.credit[0]}" target="_blank" rel="noopener noreferrer">${esc(t(x.credit[1]))}</a> (${esc(t(x.credit[2]))}, ${esc(t(x.credit[3]))})`).join(" · ")}. ${t("크기를 줄여 실었어요.")}</p>`;
     return `<p class="src">${p.photoSrc==="kto"?t("사진: 한국관광공사(TourAPI·포토코리아, 공공누리). 받은 사진을 자르거나 고치지 않고 크기만 줄여 실었습니다."):t("사진: Unsplash 무료 사진.")}</p>${cr.length?galleryCredit(cr,false):""}`;
   }
   return p.credit?`<p class="src">${t("사진")}: <a href="${p.credit}" target="_blank" rel="noopener noreferrer">${t("위키미디어 공용 원본")}</a> ${t("(저작자와 이용 조건은 링크에서. 크기를 줄여 실었습니다.)")}</p>`:"";
 }
+/* 같은 그림을 다루는 절기 코스의 장면으로 건너가기 (2026-12-15 — 지훈님 요청 19:12 '성경 구절이나, 역사적인 의미가 있는 것들이라면 교회 교사분들께서 행사로 기획하고 진행하시는 아이디어가 될 수 있겠죠'로 더한 행사.
+   그림 이야기와 아이 물음은 코스에 이미 있어서 다시 적지 않고 이어 줘요) */
+function sceneLink(m){
+  const [page,scene,key,pic]=m.course, c=COURSES[key], ls=/(?:^|[?&])localSisters=1(?:&|$)/.test(location.search)?"&localSisters=1":"";
+  return `<a class="row course-link" href="${page}?lang=${EN?"en":"ko"}${ls}#${scene}"><img class="th" src="img/${pic}.jpg" alt="" loading="lazy"><span class="tx"><span class="n">${t("이 그림으로 이야기 나누기")}</span><span class="s">${t(c.n)}</span></span><span class="chev" aria-hidden="true">›</span></a>`;
+}
+/* 2026-12-15 성경 장절(bible)과 해 온 곳(since)을 준비 노트 표에 더함 — 같은 요청 19:12 '성경 구절이나, 역사적인 의미가 있는 것들' */
+const bibleOf = m => m.bible || (window.QPBridge && QPBridge.feelPassage ? QPBridge.feelPassage("make", m.id, !!EN) : "");
 function makeHtml(m){
-  const d=nextDate(m,TODAY), [title,feel]=FEEL[m.id]||[m.title,""];
+  const d=nextDate(m,TODAY), until=FD.till?FD.till(m,TODAY):null, [title,feel]=FEEL[m.id]||[m.title,""];   /* until: 한동안 하는 행사의 끝 날(2026-12-15 — 성탄 전야 전인데 '다음은 내년'으로 나오던 것 고침) */
   return `${makeMedia(m)}
    ${ownBlock("make:"+m.id)}
    <div><p class="small muted">${esc(m.origin)}</p><p class="serif" style="font-size:21px;font-weight:700;line-height:1.4;margin-top:4px">${esc(title)}</p></div>
@@ -1279,15 +1295,20 @@ function makeHtml(m){
    <div class="root">${esc(m.root)}</div>
    ${borrowHtml(m)}
    ${m.scene?`<a class="btn prac" href="${practiceHref(m)}" target="_blank" rel="noopener noreferrer" style="justify-content:flex-start;border-radius:14px;min-height:52px;padding:10px 16px">${t("아이가 “{q}” 하고 물으면 · 질문과 대화에서 보기",{q:esc(m.q)})}</a>`:""}
-   ${window.QPBridge ? QPBridge.feelLinksHtml("make", m.id, !!EN) : ""}
+   ${window.QPBridge ? QPBridge.feelLinksHtml("make", m.id, !!EN) : ""}${m.course?sceneLink(m):""}
    <div class="note"><h4>${t("선생님 준비 노트")}</h4>
-     <dl class="facts"><dt>${t("언제")}</dt><dd>${esc(m.when)}${d?` · ${t("다음은 {date}",{date:ymd(d)})}`:""}</dd><dt>${t("시간")}</dt><dd>${esc(m.time)}</dd><dt>${t("손에 남는 것")}</dt><dd>${esc(m.keep)}</dd></dl>
+     <dl class="facts"><dt>${t("언제")}</dt><dd>${esc(m.when)}${until?` · ${t("지금부터 {date}까지 할 수 있어요",{date:md(until)})}`:d?` · ${t("다음은 {date}",{date:ymd(d)})}`:""}</dd><dt>${t("시간")}</dt><dd>${esc(m.time)}</dd>${FD.ageT(m) ? `<dt>${t("나이")}</dt><dd>${esc(FD.ageT(m))}</dd>` : ""}${bibleOf(m)?`<dt>${t("성경")}</dt><dd>${esc(bibleOf(m))}</dd>`:""}<dt>${t("손에 남는 것")}</dt><dd>${esc(m.keep)}</dd>${m.since?`<dt>${t("해 온 곳")}</dt><dd>${esc(m.since)}</dd>`:""}</dl>
      ${blk(t("준비물"),ul(m.need))}${blk(t("이렇게 해요"),ol(m.steps))}${blk(t("우리 교회에서 할 때"),`<p>${esc(m.church)}</p>`)}${m.home?blk(t("집에서 이어 가기"),`<p>${esc(m.home)}</p>`):""}
      ${m.care?blk(t("조심할 점"),`<div class="care">${esc(m.care)}</div>`):""}${srcs(m.src)}
      <div class="btns"><button class="btn" type="button" data-copy="make:${m.id}">${t("준비물과 순서 복사")}</button><button class="btn line" type="button" data-plan-toggle="${m.id}" aria-pressed="${inPlan(m.id)}">${inPlan(m.id)?t("계획표에 넣었어요 · 빼기"):t("＋ 한 해 계획표에 넣기")}</button>${MAIN.has(m.id)?`<button class="btn line" type="button" data-stamp-open="m-${m.id}">${stamps["m-"+m.id]?t("도장 찍었어요"):t("해 봤어요 · 도장 찍기")}</button>`:""}</div>
    </div>`;
 }
 function goText(p){return [t("[교회학교 나들이 안내]"),`${t("어디로")}: ${p.name}${p.addr?` (${p.addr})`:""}`,t("언제:   월   일(   )   시 교회 출발 ·   시 도착 예정"),`${t("무엇을")}: ${p.feel}`,t("준비물: 편한 신발, 물, 간식"),p.how?`${t("관람 정보")}: ${p.how}`:"",cardsOf(p)[0]?`${t("가기 전에 볼 카드")}: ${CARDS[cardsOf(p)[0]].t} ${cardUrl(cardsOf(p)[0])}`:"","",t("보호자 연락처를 꼭 알려 주세요."),t("사진은 보호자께서 동의하신 아이만 찍어 나눕니다."),t("문의: 담당 선생님 (                )")].filter(Boolean).join("\n");}
+/* 휠체어 · 유모차 (2026-12-15 — 도우미가 휠체어 물음에 '아직 확인하지 못했어요'라고만 답하던 것을 고치며. 글은 feel-places.js의 step, 한국관광공사 '열린관광'에 적힌 것만) */
+function stepHtml(p){
+  const s = (FP.step || {})[p.id], x = s && (EN ? (FEEL_EN.step || {})[p.id] : s.t); if (!x) return "";
+  return blk(t("휠체어와 유모차"), `<p>${esc(x)}</p><p class="small muted">${t(s.u ? "한국관광공사 열린관광에 적힌 안내예요(2026년 12월에 확인)." : "가기 전에 전화로 한 번 더 확인해 주세요.")}</p>${s.u ? `<div class="gm-links"><a href="https://access.visitkorea.or.kr/ms/detail.do?cotId=${s.u}" target="_blank" rel="noopener noreferrer">${t("열린관광에서 보기")}</a></div>` : ""}`);
+}
 function goHtml(p){
   return `${placeMedia(p)}
    <div><p class="small muted">${esc(p.area)}</p><p class="serif" style="font-size:21px;font-weight:700;line-height:1.4;margin-top:4px">${esc(p.line)}</p>${p.visit?`<p class="gm-visit">${esc(p.visit)}</p>`:""}</div>
@@ -1298,7 +1319,7 @@ function goHtml(p){
    ${p.scene?`<a class="btn prac" href="${practiceHref(p)}" target="_blank" rel="noopener noreferrer" style="justify-content:flex-start;border-radius:14px;min-height:52px;padding:10px 16px">${t("아이가 “{q}” 하고 물으면 · 질문과 대화에서 보기",{q:esc(p.q)})}</a>`:""}
    ${p.walk&&findWalk(p.walk)?`<button class="gm-card" type="button" data-open="walk:${p.walk}"><span>${esc(findWalk(p.walk).name)}<small>${esc(findWalk(p.walk).meta)}</small></span><span class="chev" aria-hidden="true">›</span></button>`:""}
    <div class="note"><h4>${t("선생님 준비 노트")}</h4>
-     ${blk(t("가는 법"),`<p>${telText(p.how)}</p>${p.addr?`<p class="small muted">${esc(p.addr)}</p>`:""}${p.r?`<p class="small muted">${p.asof?t("{when}에 확인했어요.",{when:esc(p.asof)}):t("확인한 지 오래됐거나 공식 안내를 찾지 못했어요. 가기 전에 꼭 확인해 주세요.")}</p>${mapLinks(p.mapq||p.name, p.id)}`:""}`)}
+     ${blk(t("가는 법"),`<p>${telText(p.how)}</p>${p.addr?`<p class="small muted">${esc(p.addr)}</p>`:""}${p.r?`<p class="small muted">${p.asof?t("{when}에 확인했어요.",{when:esc(p.asof)}):t("확인한 지 오래됐거나 공식 안내를 찾지 못했어요. 가기 전에 꼭 확인해 주세요.")}</p>${mapLinks(p.mapq||p.name, p.id)}`:""}`)}${stepHtml(p)}
      ${p.with?blk(t("함께 들를 곳"),`<p>${esc(p.with)}</p>`):""}${p.keep?blk(t("손에 남길 것"),`<p>${esc(p.keep)}</p>`):""}${p.care?blk(t("조심할 점"),`<div class="care">${esc(p.care)}</div>`):""}
      ${blk(t("단체로 갈 때"),ul(["보호자 동의서에 행선지, 시간, 연락처, 사진 촬영 여부를 적어 받습니다.","어른 두 명 이상이 함께 다니고, 아이와 어른이 단둘이 떨어지지 않게 합니다.","관람 시간은 바뀔 수 있어요. 떠나기 전에 전화로 한 번 더 확인합니다.","돌아와서 가장 기억에 남은 것 한 가지씩 나눕니다."].map(x=>t(x))))}
      ${srcs(p.src)}
@@ -1473,9 +1494,9 @@ loadOwn().then(()=>{if(OWN.size){if(!EVPAGE){renderAll();renderGo();}renderPlan(
 </script>
 <!-- 2026-12-15 지훈님 요청(16:13 '자료 도우미는 우리 절기와 그림쪽에선 없나요? 버튼이 있을 줄 알았는데'): 자료 길잡이와 같은 얼굴의 도우미를 이 방에도. 가 볼 곳 · 행사 · 코스 · 그림 안에서만 골라요 (설명은 feel-ask.js 맨 위) -->
 <script src="feel-art.js?v=20261215.1" defer></script>
-<script src="ask-more.js?v=20261215.1" defer></script>
+<script src="ask-more.js?v=20261215.3" defer></script>
 <script src="qp-guard.js?v=20261215.1" defer></script>
-<script src="feel-ask.js?v=20261215.1" defer></script>
+<script src="feel-ask.js?v=20261215.2" defer></script>
 <script src="a4-motion-video-guard.js" defer></script>
 <script src="jinggeomdari/feel-block.js?v=20261207"></script>
 <!-- 오른쪽 아래 '의견 보내기' 단추 (의견 양식 2판, 2026-12-09 · 지저스월드 버그 신고 단추처럼) -->
