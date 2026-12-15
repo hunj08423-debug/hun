@@ -140,6 +140,8 @@ button.bd:focus-visible{outline-offset:-4px}
 .reel figure img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 9s ease-out}
 .reel figure.on img{transform:scale(1.045)}
 .reel figure .lb{width:100%;height:100%}
+.reel figure video{position:absolute;left:0;top:50%;width:100%;height:auto;aspect-ratio:16/9;transform:translateY(-50%);opacity:0;transition:opacity .4s;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}.reel figure video.on{opacity:1}.reel figure.on video{transform:translateY(-50%) scale(1.045)}   /* 영상(16:9)은 같은 사진(4:3)의 가운데 띠예요. 사진 위 같은 자리에 겹치고 위아래 끝을 흐려서 이어져 보이게 해요 */
+.reel .vplay{position:absolute;left:12px;top:18px;z-index:3;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:8px 15px 8px 10px;border:1px solid rgba(251,246,236,.45);border-radius:999px;background:rgba(28,26,23,.72);color:#FBF6EC;font:700 14px/1.2 inherit;font-family:inherit;cursor:pointer}.reel .vplay svg{width:22px;height:22px}
 .reel figure.small-pic{display:grid;place-items:center}
 .reel figure.small-pic img{width:auto;height:auto;object-fit:contain}
 .reel figcaption{position:absolute;left:0;right:0;bottom:0;padding:56px 18px 16px;background:linear-gradient(to top,rgba(10,8,6,.8),rgba(10,8,6,.4) 55%,rgba(10,8,6,0));color:#FBF6EC;font-family:var(--serif);font-size:16.5px;font-weight:600;line-height:1.6;text-wrap:balance}
@@ -303,10 +305,11 @@ dialog.show::backdrop{background:#000}
 .sw .seg{background:rgba(255,255,255,.1);max-width:320px;margin:0 auto;width:100%}
 .sw .seg button{color:rgba(255,255,255,.7)}.sw .seg button[aria-pressed="true"]{background:rgba(255,255,255,.22);color:#FBF9F5;box-shadow:none}
 /* 대림절 4주 코스(advent.html)로 가는 한 줄. box-sizing과 .sh-body 줄은 2026-12-15 더함 — 행사 창에 코스 줄을 넣어 보니 여백만큼 오른쪽으로 넘쳤어요 */
+.do-links{display:grid;gap:8px}.do-links h4{font-size:15px;font-weight:700;margin:4px 0 0}button.row.course-link{width:auto;justify-self:stretch;align-self:stretch;font:inherit;text-align:left;cursor:pointer}
 .row.course-link{box-sizing:border-box;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:10px 14px;color:var(--ink);text-decoration:none}.sh-body>.course-link{width:auto}
 #printBook{display:none}
 @media print{body.printing>*:not(#printBook){display:none!important}body.printing #printBook{display:block;color:#000;background:#FBF9F5}#printBook .pg{display:grid;grid-template-columns:repeat(4,1fr);gap:14pt 8pt;margin-top:14pt}#printBook .ps{display:flex;flex-direction:column;align-items:center;gap:4pt;font-size:9pt;text-align:center;break-inside:avoid}#printBook .pr{width:70pt;height:70pt;border-radius:50%;border:2.4pt double #8E7B5B;display:flex;align-items:center;justify-content:center;color:#6E5C3E;font-family:var(--serif);font-size:14pt;font-weight:700}}
-@media (prefers-reduced-motion: reduce){.lb::after{animation:none}*{scroll-behavior:auto!important}.reel figure img{transition:none}.reel figure.on img{transform:none}}
+@media (prefers-reduced-motion: reduce){.lb::after{animation:none}*{scroll-behavior:auto!important}.reel figure img{transition:none}.reel figure.on img{transform:none}.reel figure.on video{transform:translateY(-50%)}}
 </style>
 <link rel="stylesheet" href="editorial-theme.css">
 <style id="pc-layout">
@@ -765,12 +768,12 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 
 <script src="site-config.js"></script>
 <!-- 2026-12-15 22:5x 지훈님 요청(19:38 '이미지도 필요하시면 … 프로그램 만들어주시면 제가 다운 받으면 되니까요')으로 행사 그림 34장과 가 볼 곳 사진 35장을 더해, 아래 네 파일의 판 번호를 .7로 맞춤(자료 길잡이의 도우미와 같은 번호) -->
-<script src="feel-en.js?v=20261215.7"></script>
-<script src="qp-bridge.js?v=20261215.1"></script>
+<script src="feel-en.js?v=20261215.8"></script>
+<script src="qp-bridge.js?v=20261215.2"></script>
 <!-- 함께 가 볼 곳의 지도·장소·하루 길 자료 (2026-12-15 지훈님 요청 — 곳을 더할 때 이 파일만 고치면 되게 따로 둠) -->
-<script src="feel-places.js?v=20261215.7"></script>
+<script src="feel-places.js?v=20261215.8"></script>
 <!-- 그림 · 행사 · 장소 · 절기의 글과 날짜 (2026-12-15 feel.html에서 옮김 — 자료 길잡이 도우미와 함께 읽는 파일) -->
-<script src="feel-data.js?v=20261215.7"></script>
+<script src="feel-data.js?v=20261215.8"></script>
 <script>
 const PRACTICE_URL = "./";
 /* 영어판: feel-en.html이 feel-en.js(FEEL_EN)를 먼저 불러오면 화면 글과 내용이 영어로 바뀝니다. */
@@ -842,9 +845,21 @@ function renderStage(){
   guardImgs($("#stage")); deferReels($("#stage"));
 }
 /* 큰 사진의 작은 판(thumb)과 사진에서 보일 곳(posOf)은 feel-data.js에 있어요 (2026-12-15) */
+/* 짧은 영상 (2026-12-15 — 지훈님 23:29 '필요하시면 영상도 만드셔도 됩니다'). 움직여야 뜻이 사는 장면(바람개비 · 물)에만 둬요.
+   휴대폰 데이터를 아끼려고 단추를 누를 때만 받고, 소리 없이, 사진이 있던 자리에서 그대로 움직여요. 한 번 더 누르거나 다음 사진으로 넘기거나 창을 닫으면 멈춰요.
+   _a4Upgraded: 저절로 도는 영상을 돌보는 a4-motion-video-guard.js가 손대지 않게 하는 표시예요(그대로 두면 넘긴 뒤에도 다시 틀어요) */
+const VP = [`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"></path></svg>`, `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5h3.6v13H7zM13.4 5.5H17v13h-3.6z" fill="currentColor"></path></svg>`];
+function vidFace(b,on){b.setAttribute("aria-pressed",on);b.innerHTML=VP[on?1:0]+`<span>${on?t("멈추기"):t("움직이는 장면")}</span>`;}
+function vidToggle(b){
+  const f=b.closest("figure"); let v=f.querySelector("video");
+  if(!v){v=document.createElement("video");v._a4Upgraded=true;v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.src=b.dataset.vid;v.setAttribute("aria-hidden","true");f.querySelector("img").after(v);
+    v.addEventListener("playing",()=>{v.classList.add("on");vidFace(b,true);});v.addEventListener("pause",()=>vidFace(b,false));v.addEventListener("error",()=>{v.remove();b.hidden=true;});}
+  if(v.paused){b.setAttribute("aria-pressed","true");const r=v.play();if(r&&r.catch)r.catch(()=>vidFace(b,false));}else v.pause();
+}
+const vidStop=root=>root.querySelectorAll("video").forEach(v=>v.pause());
 function reel(g, emb, cls=""){
   const n=g.length, many=n>1, later=!/\bfull\b/.test(cls);
-  return `<div class="reel ${cls}">${many?`<div class="bars" aria-hidden="true">${g.map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div>`:""}<div class="track"${many?` tabindex="0" role="group" aria-label="${t("사진 {n}장. 옆으로 넘기거나 사진을 누르면 다음 사진이 나와요.",{n})}"`:""}>${g.map((p,i)=>`<figure class="${i===0?"on":""}${p.own?" own":""}${p.pos==="fit"?" fit":""}${p.pos==="tall"?" tall":""}"${p.pos==="tall"?` style="--tall:url('${p.src}')"`:""}><img ${i&&later&&p.pos!=="tall"?`data-lazy="${p.src}"`:`src="${p.src}"`} alt=""${i?' loading="lazy"':""} style="object-position:${posOf(p)}" data-emb="${emb}">${p.own?`<span class="own-badge">${t("우리 교회")}</span>`:""}${p.credit&&p.credit[0]==="ai"?`<span class="ai-badge">${t("AI 그림")}</span>`:""}${p.cap?`<figcaption>${esc(p.cap)}</figcaption>`:""}</figure>`).join("")}</div>${many?`<button class="nav prev" type="button" data-reel-step="-1" aria-label="${t("이전 사진")}" hidden>‹</button><button class="nav next" type="button" data-reel-step="1" aria-label="${t("다음 사진")}">›</button>`:""}</div>`;
+  return `<div class="reel ${cls}">${many?`<div class="bars" aria-hidden="true">${g.map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div>`:""}<div class="track"${many?` tabindex="0" role="group" aria-label="${t("사진 {n}장. 옆으로 넘기거나 사진을 누르면 다음 사진이 나와요.",{n})}"`:""}>${g.map((p,i)=>`<figure class="${i===0?"on":""}${p.own?" own":""}${p.pos==="fit"?" fit":""}${p.pos==="tall"?" tall":""}"${p.pos==="tall"?` style="--tall:url('${p.src}')"`:""}><img ${i&&later&&p.pos!=="tall"?`data-lazy="${p.src}"`:`src="${p.src}"`} alt=""${i?' loading="lazy"':""} style="object-position:${posOf(p)}" data-emb="${emb}">${p.own?`<span class="own-badge">${t("우리 교회")}</span>`:""}${p.credit&&p.credit[0]==="ai"?`<span class="ai-badge">${t("AI 그림")}</span>`:""}${p.cap?`<figcaption>${esc(p.cap)}</figcaption>`:""}${p.vid&&!later?`<button class="vplay" type="button" data-vid="${p.vid}" aria-pressed="false">${VP[0]}<span>${t("움직이는 장면")}</span></button>`:""}</figure>`).join("")}</div>${many?`<button class="nav prev" type="button" data-reel-step="-1" aria-label="${t("이전 사진")}" hidden>‹</button><button class="nav next" type="button" data-reel-step="1" aria-label="${t("다음 사진")}">›</button>`:""}</div>`;
 }
 /* 카드의 사진 띠는 화면 가까이 오면(또는 넘기기 시작하면) 나머지 사진을 받습니다 */
 function wakeReel(r){if(!r)return;r.querySelectorAll("img[data-lazy]").forEach(im=>{im.src=im.dataset.lazy;im.removeAttribute("data-lazy");});guardImgs(r);}
@@ -854,7 +869,7 @@ function syncReel(track){
   if(track.querySelector("img[data-lazy]"))wakeReel(track.closest(".reel"));
   const r=track.closest(".reel"), n=track.children.length, i=Math.max(0,Math.min(n-1,Math.round(track.scrollLeft/(track.clientWidth||1))));
   if(!r||r.dataset.i===String(i))return; r.dataset.i=i;
-  [...track.children].forEach((f,k)=>f.classList.toggle("on",k===i));
+  [...track.children].forEach((f,k)=>{f.classList.toggle("on",k===i);if(k!==i)vidStop(f);});
   r.querySelectorAll(".bars i").forEach((b,k)=>b.classList.toggle("on",k<=i));
   const p=r.querySelector(".prev"), x=r.querySelector(".next"); if(p)p.hidden=i===0; if(x)x.hidden=i===n-1;
 }
@@ -1284,6 +1299,17 @@ function sceneLink(m){
   const [page,scene,key,pic]=m.course, c=COURSES[key], ls=/(?:^|[?&])localSisters=1(?:&|$)/.test(location.search)?"&localSisters=1":"";
   return `<a class="row course-link" href="${page}?lang=${EN?"en":"ko"}${ls}#${scene}"><img class="th" src="img/${pic}.jpg" alt="" loading="lazy"><span class="tx"><span class="n">${t("이 그림으로 이야기 나누기")}</span><span class="s">${t(c.n)}</span></span><span class="chev" aria-hidden="true">›</span></a>`;
 }
+/* 행사 → 가 볼 곳, 가 볼 곳 → 행사 (2026-12-15 — 지훈님 말씀 15:28 '직접 보고 흥미를 느낀 곳들을 직접 가본다는 체험이 있어야 더 뜻 깊게 다가올 것 같아서요'를 행사에도 이어 가려고).
+   무엇을 어디에 잇는지는 feel-data.js의 AT_PLACE 한 줄에만 있어요 */
+const linkRow = (open, g, emb, n, s) => `<button class="row course-link" type="button" data-open="${open}">${g ? `<img class="th" src="${thumb(g.src)}" alt="" loading="lazy" style="object-position:${posOf(g)}" data-emb="${emb}">` : `<span class="tile">${use(emb)}</span>`}<span class="tx"><span class="n">${esc(n)}</span><span class="s">${esc(s)}</span></span><span class="chev" aria-hidden="true">›</span></button>`;
+function goLink(m){
+  const p = m.go && findPlace(m.go); if (!p) return "";
+  return linkRow("go:" + p.id, galleryOf("place:" + p.id, placeExamples(p))[0], p.emb || "hanok", p.name, `${t("직접 가 보기")} · ${p.area}`);
+}
+function doLinks(p){
+  const l = MAKE.filter(m => m.go === p.id); if (!l.length) return "";
+  return `<div class="do-links"><h4>${t("이곳 이야기로 하는 행사")}</h4>${l.map(m => linkRow("make:" + m.id, galleryOf("make:" + m.id, m.gallery)[0], m.emb, m.name, [whenNote(m) || m.when, m.time].filter(Boolean).join(" · "))).join("")}</div>`;
+}
 /* 2026-12-15 성경 장절(bible)과 해 온 곳(since)을 준비 노트 표에 더함 — 같은 요청 19:12 '성경 구절이나, 역사적인 의미가 있는 것들' */
 const bibleOf = m => m.bible || (window.QPBridge && QPBridge.feelPassage ? QPBridge.feelPassage("make", m.id, !!EN) : "");
 function makeHtml(m){
@@ -1296,7 +1322,7 @@ function makeHtml(m){
    <div class="root">${esc(m.root)}</div>
    ${borrowHtml(m)}
    ${m.scene?`<a class="btn prac" href="${practiceHref(m)}" target="_blank" rel="noopener noreferrer" style="justify-content:flex-start;border-radius:14px;min-height:52px;padding:10px 16px">${t("아이가 “{q}” 하고 물으면 · 질문과 대화에서 보기",{q:esc(m.q)})}</a>`:""}
-   ${window.QPBridge ? QPBridge.feelLinksHtml("make", m.id, !!EN) : ""}${m.course?sceneLink(m):""}
+   ${window.QPBridge ? QPBridge.feelLinksHtml("make", m.id, !!EN) : ""}${m.course?sceneLink(m):""}${goLink(m)}
    <div class="note"><h4>${t("선생님 준비 노트")}</h4>
      <dl class="facts"><dt>${t("언제")}</dt><dd>${esc(m.when)}${until?` · ${t("지금부터 {date}까지 할 수 있어요",{date:md(until)})}`:d?` · ${t("다음은 {date}",{date:ymd(d)})}`:""}</dd><dt>${t("시간")}</dt><dd>${esc(m.time)}</dd>${FD.ageT(m) ? `<dt>${t("나이")}</dt><dd>${esc(FD.ageT(m))}</dd>` : ""}${bibleOf(m)?`<dt>${t("성경")}</dt><dd>${esc(bibleOf(m))}</dd>`:""}<dt>${t("손에 남는 것")}</dt><dd>${esc(m.keep)}</dd>${m.since?`<dt>${t("해 온 곳")}</dt><dd>${esc(m.since)}</dd>`:""}</dl>
      ${blk(t("준비물"),ul(m.need))}${blk(t("이렇게 해요"),ol(m.steps))}${blk(t("우리 교회에서 할 때"),`<p>${esc(m.church)}</p>`)}${m.home?blk(t("집에서 이어 가기"),`<p>${esc(m.home)}</p>`):""}
@@ -1318,7 +1344,7 @@ function goHtml(p){
    ${p.kids?blk(t("가서 아이와 함께"),`<p>${esc(p.kids)}</p>`):""}
    ${afterAsk(p)?`<div class="ask"><b>${t("다녀와서 나눌 물음")}</b><p>“${esc(afterAsk(p))}”</p></div>`:""}
    ${p.scene?`<a class="btn prac" href="${practiceHref(p)}" target="_blank" rel="noopener noreferrer" style="justify-content:flex-start;border-radius:14px;min-height:52px;padding:10px 16px">${t("아이가 “{q}” 하고 물으면 · 질문과 대화에서 보기",{q:esc(p.q)})}</a>`:""}
-   ${p.walk&&findWalk(p.walk)?`<button class="gm-card" type="button" data-open="walk:${p.walk}"><span>${esc(findWalk(p.walk).name)}<small>${esc(findWalk(p.walk).meta)}</small></span><span class="chev" aria-hidden="true">›</span></button>`:""}
+   ${p.walk&&findWalk(p.walk)?`<button class="gm-card" type="button" data-open="walk:${p.walk}"><span>${esc(findWalk(p.walk).name)}<small>${esc(findWalk(p.walk).meta)}</small></span><span class="chev" aria-hidden="true">›</span></button>`:""}${doLinks(p)}
    <div class="note"><h4>${t("선생님 준비 노트")}</h4>
      ${blk(t("가는 법"),`<p>${telText(p.how)}</p>${p.addr?`<p class="small muted">${esc(p.addr)}</p>`:""}${p.r?`<p class="small muted">${p.asof?t("{when}에 확인했어요.",{when:esc(p.asof)}):t("확인한 지 오래됐거나 공식 안내를 찾지 못했어요. 가기 전에 꼭 확인해 주세요.")}</p>${mapLinks(p.mapq||p.name, p.id)}`:""}`)}${stepHtml(p)}
      ${p.with?blk(t("함께 들를 곳"),`<p>${esc(p.with)}</p>`):""}${p.keep?blk(t("손에 남길 것"),`<p>${esc(p.keep)}</p>`):""}${p.care?blk(t("조심할 점"),`<div class="care">${esc(p.care)}</div>`):""}
@@ -1449,6 +1475,7 @@ document.addEventListener("click",e=>{
   const land=e.target.closest("[data-go-land].has");if(land){goPick(land.dataset.goLand);return;}   /* 지도에서 땅을 눌러도 그 지역으로 */
   const el=e.target.closest("button, a");if(!el)return;const ds=el.dataset;
   if(ds.ownAdd||ds.ownOk||"ownCancel" in ds||ds.ownSwap||ds.ownDel||ds.ownUp||"ownExport" in ds||"ownImport" in ds||"ownClear" in ds){ownClick(el,ds);return;}
+  if(ds.vid){vidToggle(el);return;}
   if(ds.reelStep){const tr=el.closest(".reel").querySelector(".track"),i=Math.round(tr.scrollLeft/(tr.clientWidth||1))+Number(ds.reelStep);reelGo(tr,Math.max(0,Math.min(tr.children.length-1,i)));return;}
   if(ds.season){view=ds.season;renderAll();$("#stage").scrollIntoView({behavior:"smooth",block:"start"});return;}
   if("today" in ds){view=CUR.key;renderAll();return;}
@@ -1476,7 +1503,7 @@ document.addEventListener("click",e=>{
   if("wide" in ds){WIDE=!WIDE;try{localStorage.setItem("feel-wide",WIDE?"1":"0");}catch(e){}applyWide();return;}
   if("close" in ds){const d=el.closest("dialog");if(d)d.close();return;}
 });
-document.querySelectorAll("dialog").forEach(d=>{d.addEventListener("click",e=>{if(e.target===d)d.close();});d.addEventListener("close",()=>{if(lastFocus&&lastFocus.focus)lastFocus.focus();});});
+document.querySelectorAll("dialog").forEach(d=>{d.addEventListener("click",e=>{if(e.target===d)d.close();});d.addEventListener("close",()=>{vidStop(d);if(lastFocus&&lastFocus.focus)lastFocus.focus();});});
 document.addEventListener("keydown",e=>{if(!$("#show").open||!showState)return;const n=showState.a.look.length+1;if(e.key==="ArrowRight"){showState.i=(showState.i+1)%n;renderShow();}if(e.key==="ArrowLeft"){showState.i=Math.max(0,showState.i-1);renderShow();}});
 $("#printBtn").addEventListener("click",printBook);
 $("#clearBtn").addEventListener("click",()=>{const b=$("#clearBtn");if(b.dataset.sure){stamps={};store.set("feel-stamps",stamps);renderStamps();b.textContent=t("도장 모두 지우기");delete b.dataset.sure;toast(t("도장을 모두 지웠어요."));}else{b.dataset.sure="1";b.textContent=t("한 번 더 누르면 지워져요");}});
@@ -1495,7 +1522,7 @@ loadOwn().then(()=>{if(OWN.size){if(!EVPAGE){renderAll();renderGo();}renderPlan(
 </script>
 <!-- 2026-12-15 지훈님 요청(16:13 '자료 도우미는 우리 절기와 그림쪽에선 없나요? 버튼이 있을 줄 알았는데'): 자료 길잡이와 같은 얼굴의 도우미를 이 방에도. 가 볼 곳 · 행사 · 코스 · 그림 안에서만 골라요 (설명은 feel-ask.js 맨 위) -->
 <script src="feel-art.js?v=20261215.1" defer></script>
-<script src="ask-more.js?v=20261215.7" defer></script>
+<script src="ask-more.js?v=20261215.8" defer></script>
 <script src="qp-guard.js?v=20261215.1" defer></script>
 <script src="feel-ask.js?v=20261215.2" defer></script>
 <script src="a4-motion-video-guard.js" defer></script>
