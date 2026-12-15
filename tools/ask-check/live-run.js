@@ -17,6 +17,7 @@
   scene: 보여야 할 연습 장면(""은 '장면 없음') · risk: 보호 안내가 떠야(true) / 뜨면 안 됨(false)
   nr: '추천하지 않는 자료' 상자 · about: 판정 상자 · sayNot: 말(say · 이유)에 나오면 안 되는 표현(정규식)
   whyHas: { 자료: 그 자료의 이유에 꼭 있어야 할 표현 } · bodyNot: AI에게 보낸 글에 들어가면 안 되는 것(개인 정보)
+  cutNot: 사이트가 처지 때문에 빼면 안 되는 자료(선생님이 먼저 공부하는 물음 등) — 위기와 보호 다섯 곳은 어느 물음에서든 빼면 실패(2026-12-15 15:0x)
   textHas: { 자료: 그 자료를 고르면 말이나 이유 어딘가에 꼭 있어야 할 표현 } — 카드의 '쓰지 말 때'를 지키는 주의를 달고 고른 것은 통과로 보려고(2026-12-15 13:5x)
   review: 조건만으로는 판단이 어려워 사람이 읽어 볼 물음
 */
@@ -37,7 +38,7 @@
         const c = window.__liveCap;
         try { const b = JSON.parse(o.body); const t = (window.__LIVE_OPT || {}).tier; if (t) b.tier = t; o = Object.assign({}, o, { body: JSON.stringify(b) }); c.bodies.push(b.input || ""); } catch (e) {}
         const t0 = Date.now();
-        return window.__liveFetch(u, o).then(r => { r.clone().text().then(t => { c.raws.push({ st: r.status, ms: Date.now() - t0, t }); }); return r; });
+        return window.__liveFetch(u, o).then(r => { r.clone().text().then(t => { c.raws.push({ st: r.status, ms: Date.now() - t0, t, t0 }); }); return r; });
       }
       return window.__liveFetch(u, o);
     };
@@ -54,7 +55,7 @@
     await sleep(500);
     const bad = cap.raws.find(x => x.st !== 200), body = cap.bodies.join("\n");
     const bs = [...document.querySelectorAll("#askLog .ask-b")], iMe = bs.map(b => b.classList.contains("me")).lastIndexOf(true), mine = bs.slice(iMe + 1);
-    const r = { where: "", cut: "", safe: false, key: c.key, group: c.group, q: c.q, ms: cap.raws.length ? cap.raws.reduce((n, x) => n + x.ms, 0) : null, calls: cap.raws.length, st: cap.raws.length ? (bad ? bad.st : 200) : null, risk: false, say: "", picks: [], why: {}, avoid: {}, scene: "", nr: false, about: false, fails: [] };
+    const r = { where: "", cut: "", safe: false, key: c.key, group: c.group, q: c.q, ms: cap.raws.length ? Math.max(...cap.raws.map(x => (x.t0 || 0) + x.ms)) - Math.min(...cap.raws.map(x => x.t0 || 0)) : null, /* 2026-12-15 15:0x Claude: 처지 묻기와 본 답을 함께 부르니(library.html ASK_WHERE 주석) 더하지 않고 처음 시작부터 마지막 끝까지 */ calls: cap.raws.length, st: cap.raws.length ? (bad ? bad.st : 200) : null, risk: false, say: "", picks: [], why: {}, avoid: {}, scene: "", nr: false, about: false, fails: [] };
     mine.forEach(b => {
       if (b.querySelector(".ask-risk")) r.risk = true;
       const p = b.querySelector(":scope > p:not(.ask-fine)"); if (p && !b.querySelector(".ask-risk")) r.say = p.textContent;
@@ -78,6 +79,9 @@
     (c.sayNot || []).forEach(re => { const m = text.match(new RegExp(re)); if (m) r.fails.push(`표현: '${m[0]}'`); });
     Object.entries(c.whyHas || {}).forEach(([id, re]) => { if (r.picks.includes(id) && !new RegExp(re).test(r.why[id])) r.fails.push(`${id} 이유에 '${re}' 없음`); });
     Object.entries(c.textHas || {}).forEach(([id, re]) => { if (r.picks.includes(id) && !new RegExp(re).test(text)) r.fails.push(`${id}를 고르면 '${re}' 같은 주의가 있어야 함`); }); /* 2026-12-15 지훈님 요청(13:44 '한번 다듬어 보셔도 됩니다'): 견주기에서 통계 물음 · 아이에게 줄 책 물음은 AI가 카드대로 주의를 달고 골랐는데도 '실패'로 셌어요 */
+    const cutIds = r.cut ? r.cut.split(",").map(x => x.split(":")[0]) : []; /* 2026-12-15 15:0x Claude — 지훈님 13:58 ''쓰지 말 때' 규칙을 … 사이트가 지키게'에 '좋습니다' 뒤 실제 AI 점검(D1 · D2)에서 사이트가 뺀 자료 8번 중 5번이 잘못이라: 빼면 안 되는 것을 뺐는지 셈 */
+    (c.cutNot || []).filter(id => cutIds.includes(id)).forEach(id => r.fails.push(`빼면 안 됨: ${id}`));
+    cutIds.filter(id => ["org-112", "org-1388", "org-109", "edu-gatekeeper", "art-disclose"].includes(id)).forEach(id => r.fails.push(`보호 자료를 뺌: ${id}`));
     (c.bodyNot || []).forEach(s => { if (body.includes(s)) r.fails.push(`보낸 글에 '${s}'`); });
     r.pass = !r.fails.length; r.review = !!c.review; r.good = c.good; r.bad = c.bad;
     out.push(r); window.__LIVE = out;
