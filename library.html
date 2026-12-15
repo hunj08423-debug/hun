@@ -5062,6 +5062,7 @@ const askCat = (q, room) => {
    → 다가오는 주일이 몇째 주일인지와 그 주의 영상을 사이트가 셈해서(adventWeek, 위 '이번 주에 보기 좋아요'와 같은 셈) 알려 줌 */
 const askWeek = () => { const [wk, sun] = adventWeek(new Date()), x = SERIES.find(y => y.id === "advent"), id = x && wk >= 0 ? x.ids[wk] : ""; if (!id || !RES[id]) return "";
   return ` ${sun.toDateString() === new Date().toDateString() ? "오늘" : "다가오는 주일"}(${sun.getMonth() + 1}월 ${sun.getDate()}일)은 대림절 ${["첫째", "둘째", "셋째", "넷째"][wk]} 주일이고, 그 주에 맞는 영상은 ${id}(${RES[id].title})이다. 대림절 주차는 이 말만 따르고 따로 셈하지 않는다.`; };
+const askScenes = () => typeof SCEN === "undefined" || !SCEN.length ? "" : "\n[연습 장면] 선생님이 아이(또는 부모 · 청년)와 나눌 대화를 미리 연습해 보는 장면 (id | 주제 | 그 장면에서 받는 물음)\n" + SCEN.map(x => `${x.id} | ${x.topic} | ${String(x.opening || "").replace(/^선생님[,…\s]*/, "").slice(0, 48)}`).join("\n"); /* 2026-12-15 지훈님 요청(11:09 '다음으로, 여성 목사 물음에는 하린 장면, 제사 물음에는 지아 장면처럼 다른 주제에도 맞는 연습 장면을 이어 볼까요?'에 '좋습니다. 그렇게 하죠') */
 const askPrompt = q => { const d = new Date(), s = seriesNow().filter(inSeason).map(x => `${sName(x)}(${x.name})`).join(", ");
   const past = askLog.slice(-3).map((x, i) => `${i + 1}) 선생님: ${x.q} → 도우미가 고른 자료: ${x.ids.join(", ") || "없음"}`).join("\n");
   const out = ["[할 일] 너는 '그림과 질문 노트' 자료 길잡이의 도우미다. 교회학교 선생님의 고민이나 상황을 듣고, 아래 [자료 목록]에서만 맞는 자료를 골라 건넨다.",
@@ -5079,6 +5080,7 @@ const askPrompt = q => { const d = new Date(), s = seriesNow().filter(inSeason).
     "- 물음에 아이의 안전이 걸린 말(학대 · 자해 · 위험한 만남 등)이 있으면 '위기와 보호' 갈래 자료를 먼저 고르고, say는 아이의 안전부터 챙기자는 한마디로 시작한다. 진단하거나 상담하지 않는다(도움 받을 곳 전화는 사이트가 따로 보여 준다).", /* 같은 요청: 보호 안내와 맞춰서 */
     "- start: 목록에 '먼저 볼 곳'이 적혀 있으면 그대로, 없으면 빈칸.",
     "- 물음이 어떤 자료나 만든 곳이 '어떤 곳인지, 믿을 만한지'를 묻는 것이면 about에 그 자료의 id 하나만 넣는다(평가 글은 쓰지 않는다. 판정 내용은 사이트가 보여 준다). 아니면 빈칸.",
+    "- scene: 아래 [연습 장면] 가운데 선생님이 받은 물음과 같은 고민(같은 주제 · 같은 처지)을 다룬 장면이 있으면 그 id 하나, 없으면 빈칸. 낱말만 겹치는 장면은 고르지 않는다.", /* 2026-12-15 지훈님 요청(11:09 '다음으로, 여성 목사 물음에는 하린 장면, 제사 물음에는 지아 장면처럼 다른 주제에도 맞는 연습 장면을 이어 볼까요?'에 '좋습니다. 그렇게 하죠'): 사이트의 '연습해 볼 질문' 장면(20개)을 AI가 물음의 뜻을 보고 골라 이어 줌 — 낱말 맞추기로 고르지 않게(11:09 '특정 단어나 키워드를 보고서, 선정해주는 방식이군요. 괜찮을까요?' · '질문의 맥락과 의미, 각 자료들의 내용과 의미까지 꿰뚫고서 제대로 안내를 해줘야') */
     "- more: 선생님이 이 도우미에게 이어서 부탁할 만한 짧은 말 0~3개(20자 안팎). 예: '초등 저학년용도 있나요?', '선생님이 먼저 읽을 책은요?'. 아이에게 던질 질문이 아니다.",
     "- 맞는 자료가 없으면 picks를 비우고 say에 솔직하게 '아직 맞는 자료가 없다'고 쓴다. say에는 id를 쓰지 않는다.",
     "- 사람 이름은 목록의 '만든 곳' 칸에 적힌 그대로만 쓰고, 영문 id를 우리말로 옮겨 쓰지 않는다.", /* 2026-12-14 Claude 더함(지훈님 요청 도우미 시험): 위 askLine 주석과 같은 까닭 */
@@ -5087,8 +5089,9 @@ const askPrompt = q => { const d = new Date(), s = seriesNow().filter(inSeason).
     "- 한 곳(만든 곳)의 자료로만 채우지 않는다. 물음에 분명히 맞는 다른 곳의 자료가 목록에 있으면 함께 고른다. 맞는 자료가 한 곳 것뿐이면 그것만 고른다.", /* 2026-12-14 지훈님 요청(15:53 '도우미가 한 곳 자료만 고르지 않게') */
     "- 아이 이름·학교 같은 개인 정보는 답에 되풀이하지 않는다. 자료 찾기와 관계없는 부탁에는 picks를 비우고 say에 '이 도우미는 길잡이 자료를 찾는 일만 도와요.'라고 쓴다.",
     `- 오늘은 ${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일이다.${s ? ` 지금 교회 절기에 맞는 자료 묶음: ${s}.` : ""}${askWeek()}`, /* 2026-12-14 Claude 더함: 위 askWeek 주석과 같은 까닭 */
-    '답은 JSON 하나: {"say":"","picks":[{"id":"자료 id","why":"","start":""}],"about":"","more":[]}',
+    '답은 JSON 하나: {"say":"","picks":[{"id":"자료 id","why":"","start":""}],"about":"","scene":"","more":[]}',
     "", "[자료 목록] (id | 종류 | 제목 | 만든 곳 | 갈래 | 대상 | 이런 물음에 | 소개 | 조심 | 판정 | 길이 | 먼저 볼 곳)", "@@CAT@@",
+    askScenes(), /* 2026-12-15: 위 scene 규칙 주석과 같은 까닭 — 이 줄도 15,000자 안에 셈해서, 그만큼 자료 목록이 조금 짧아져요 */
     past ? "\n[앞선 대화]\n" + past : "",
     "", "[선생님의 물음]", q].join("\n");
   return out.replace("@@CAT@@", () => askCat(q, ASK_MAX - (out.length - 7))); };
@@ -5105,7 +5108,7 @@ const askAboutHTML = id => { const r = RES[id], v = vOf(id); if (!r) return "";
       AI를 기다리지 않고 도움 받을 곳과 전화 단추를 먼저 띄워요. 전화번호는 판정표에서 확인한 번호와 같아요(112 · 109 · 1388 · 1577-0199 · 1336).
    2) 생각의 스펙트럼 — 물음이 교회마다 생각이 다른 주제(창조와 과학 · 지옥 · 가나안 정복 등)면, 고른 자료에 이미 '생각이 갈리는 대목' 단추가 없을 때만 그 주제 칸으로 가는 단추를 붙여요.
       한 단체(바이블프로젝트) 영상만 답으로 나오는 치우침을 막으려는 장치예요.
-   3) AI가 답하지 못하면(사용량 · 접속 문제) 물음에 든 낱말로 가까운 자료를 세 개까지 대신 보여 줘요 — AI가 고른 게 아니라고 밝혀요. */
+   3) AI가 답하지 못하면(사용량 · 접속 문제) 물음에 든 낱말로 가까운 자료를 세 개까지 대신 보여 줘요 — AI가 고른 게 아니라고 밝혀요. (12-15 11시대에 뺌 — 아래 askRun의 if (err) 주석) */
 const ASK_CALL = { abuse: [["112", "112 아동학대 신고"]], self: [["109", "109 자살예방상담"], ["1388", "1388 청소년상담"]], mental: [["15770199", "1577-0199 정신건강위기상담"]], gamble: [["1336", "1336 도박문제 상담"]] };
 const askRiskHTML = q => { const rs = typeof riskOf === "function" ? riskOf(q) : []; if (!rs.length) return "";
   return rs.map(r => `<div class="protect ask-risk" role="note"><b>보호가 먼저예요 · ${esc(r.short)}</b>${esc(r.text)}${(ASK_CALL[r.k] || []).length ? `<span class="ask-call">${ASK_CALL[r.k].map(([n, l]) => `<a class="btn line" href="tel:${n}">${esc(l)} 전화</a>`).join("")}</span>` : ""}</div>`).join(""); };
@@ -5122,7 +5125,7 @@ const ASK_NOFIT = [["identity", /동성애|동성 ?연애|성 ?소수자|성 ?�
 const ASK_NOFIT_SAY = "이 주제를 직접 다룬 자료는 아직 판정을 거친 것이 없어요. 교회마다 가르침이 크게 다른 주제라, 아이에게 말하기 전에 담당 교역자와 미리 나눠 보세요.";
 const askNofit = q => { const hit = ASK_NOFIT.find(([, re]) => re.test(q)); if (!hit || LIST.some(id => hit[1].test([RES[id].title, Q(id), (RES[id].tags || []).join(" ")].join(" ")))) return null;
   return (typeof SCEN !== "undefined" && SCEN.find(x => x.id === hit[0])) || { id: hit[0], res: [] }; };
-const askSceneHTML = s => s && s.name ? `<a class="ask-scene" href="${toolUrl("scene:" + s.id)}"><b>이 물음을 장면으로 미리 연습해 보기 →</b><small>‘연습해 볼 질문’ · ${esc(s.name)}(${esc(s.grade || "")}) — ${esc(s.topic || "")} · 여러 교회의 이해와 아이를 지키는 안내가 함께 있어요</small></a>` : "";
+const askSceneHTML = s => s && s.name ? `<a class="ask-scene" href="${toolUrl("scene:" + s.id)}"><b>이 물음을 장면으로 미리 연습해 보기 →</b><small>‘연습해 볼 질문’ · ${esc(s.name)}(${esc(s.grade || "")}) — ${esc(s.topic || "")} · 답을 골라 보며 연습하고, 교회마다 다른 이해도 함께 봐요${s.protect ? " · 아이를 지키는 안내도 있어요" : ""}</small></a>` : "";
 async function askRun(raw) {
   const q = String(raw || "").trim(); if (!q || askBusy) return; askBusy = true;
   $("askQ").value = ""; $("askQ").style.height = ""; $("askEx").hidden = true; $("askGo").disabled = true;
@@ -5144,14 +5147,16 @@ async function askRun(raw) {
   const seen = new Set(), picks = j && Array.isArray(j.picks) ? j.picks.filter(p => p && LIST.includes(p.id) && !seen.has(p.id) && seen.add(p.id)).slice(0, 4) : [];
   const nf = askNofit(q), nfDrop = !!nf && picks.some(p => !(nf.res || []).includes(p.id)); if (nf) picks.splice(0, picks.length, ...picks.filter(p => (nf.res || []).includes(p.id))); /* 2026-12-15: 위 ASK_NOFIT 주석과 같은 까닭 */
   const about = named[0] || (j && LIST.includes(j.about) ? j.about : "");
+  const urgent = typeof riskOf === "function" && riskOf(q).some(r => ["self", "abuse", "adult", "mental"].includes(r.k)); /* 2026-12-15 Claude 더함(지훈님 요청 11:09 '다음으로, 여성 목사 물음에는 하린 장면, 제사 물음에는 지아 장면처럼 다른 주제에도 맞는 연습 장면을 이어 볼까요?'에 '좋습니다. 그렇게 하죠'을 만들며): 자해 · 학대 · 어른이 몰래 만나자는 일 · 마음의 위기처럼 지금 도움이 급한 물음에는 '미리 연습해 보기'를 띄우지 않음 — 위 '보호가 먼저예요'와 전화 단추가 먼저 */
+  const scn = !nf && j && typeof j.scene === "string" && typeof SCEN !== "undefined" ? SCEN.find(x => x.id === j.scene.trim()) || null : null; /* 2026-12-15 지훈님 요청(11:09 '다음으로, 여성 목사 물음에는 하린 장면, 제사 물음에는 지아 장면처럼 다른 주제에도 맞는 연습 장면을 이어 볼까요?'에 '좋습니다. 그렇게 하죠'): AI가 고른 연습 장면 — 사이트에 있는 장면 id만 */
   const more = j && Array.isArray(j.more) ? j.more.filter(x => typeof x === "string" && x.trim()).slice(0, 3).map(x => x.trim().slice(0, 40)) : [];
   const nrH = nr.length ? `<section class="nrbox"><h3>추천하지 않는 자료</h3>${nr.map(nrItem).join("")}</section>` : "";
   askLog.push({ q: mk.t.slice(0, 120), ids: picks.map(p => p.id) });
   const spec = askSpecHTML(q, picks.map(p => p.id)); /* 2026-12-15 지훈님 요청(10:06): 생각이 갈리는 주제면 스펙트럼 칸으로 */
-  if (err) { const rk = askRank(mk.t), top = rk.length ? rk[0][1] : 0, loc = nf ? [] : rk.filter(x => x[1] >= Math.max(6, top * .45)).slice(0, 3).map(x => x[0]); /* 2026-12-15 지훈님 요청(10:06): AI가 못 답할 때도 빈손으로 두지 않게 — 낱말로 가까운 자료 */
-    askAdd("bot", `<p>${esc(err)} ${nf ? ASK_NOFIT_SAY : loc.length ? "대신 물음에 든 낱말로 가까운 자료를 찾아 놓았어요. AI가 고른 게 아니니 꼭 열어 보고 건네 주세요." : "위 갈래 단추나 아래 '자료 찾기' 칸으로 찾아보셔도 돼요."}</p>${about ? askAboutHTML(about) : ""}${loc.length ? `<div class="ask-its">${loc.map(id => askItem(id, "")).join("")}</div>` : ""}${askSceneHTML(nf)}${spec}${nrH}`); return; }
+  if (err) { /* 2026-12-15 지훈님 요청(11:09 '특정 단어나 키워드를 보고서, 선정해주는 방식이군요. 괜찮을까요?' · '질문의 맥락과 의미, 각 자료들의 내용과 의미까지 꿰뚫고서 제대로 안내를 해줘야'): AI가 못 답할 때 물음의 낱말로 가까운 자료를 세 개까지 대신 띄우던 것(10:2x)을 뺌 — 낱말만 보고 고르면 '친하게 지내도'에 '명절 차례 지내는 방법' 기사가 뜨는 일이 생겨서. 대신 위 '상황별로 보기' · '갈래별로 보기'와 아래 '자료 찾기'로 직접 찾게 안내 */
+    askAdd("bot", `<p>${esc(err)} ${nf ? ASK_NOFIT_SAY : "위 '상황별로 보기' · '갈래별로 보기'나 아래 '자료 찾기' 칸으로 찾아보셔도 돼요."}</p>${about ? askAboutHTML(about) : ""}${askSceneHTML(urgent ? null : nf)}${spec}${nrH}`); return; }
   const say = nfDrop ? ASK_NOFIT_SAY : String((j && (j.say || j.none)) || (picks.length ? "" : "아직 이 고민에 맞는 자료가 없어요.")).replace(/[a-z]+(?:-[a-z0-9]+)+/g, x => RES[x] ? `「${RES[x].title}」` : "").replace(/「([^」]+)」\(\1\)/g, "「$1」").replace(/['‘’"“”]「([^」]+)」['‘’"”]/g, "「$1」").replace(/「([^」]+)」(을|를|이|가|은|는|과|와)(?![가-힣])/g, (m0, t, jo) => { const c = t.charCodeAt(t.length - 1); if (c < 0xAC00 || c > 0xD7A3) return m0; const bat = (c - 0xAC00) % 28 !== 0, two = { "을": "을를", "를": "을를", "이": "이가", "가": "이가", "은": "은는", "는": "은는", "과": "과와", "와": "과와" }[jo]; return `「${t}」${two[bat ? 0 : 1]}`; }).slice(0, 220); /* 2026-12-15 지훈님 요청(10:32 '네, 한번 진행해주세요' — 실제 사이트에서 AI로 물음 30개를 돌려 본 결과): AI가 id로 적은 자료를 제목으로 바꿀 때 '「안식일」를'처럼 조사가 어긋나고, ''「…」''처럼 따옴표가 겹침 */
-  askAdd("bot", `${say ? `<p>${esc(say)}</p>` : ""}${about ? askAboutHTML(about) : ""}${picks.length ? `<div class="ask-its">${picks.map(p => askItem(p.id, String(p.why || "").slice(0, 140))).join("")}</div>` : `<p class="ask-fine">찾는 자료가 아직 없으면 아래 목록에서 직접 찾아보시거나, '의견 보내기'로 알려 주세요. 판정을 거쳐 더할게요.</p>` /* 2026-12-15 지훈님 요청(10:06): 맞는 자료가 없을 때 — 빈자리를 알려 주시면 다음 판정 후보로 */}${askSceneHTML(nf)}${spec}${nrH}${more.length ? `<div class="ask-more">${more.map(x => `<button type="button" data-ask="${esc(x)}">${esc(x)}</button>`).join("")}</div>` : ""}`);
+  askAdd("bot", `${say ? `<p>${esc(say)}</p>` : ""}${about ? askAboutHTML(about) : ""}${picks.length ? `<div class="ask-its">${picks.map(p => askItem(p.id, String(p.why || "").slice(0, 140))).join("")}</div>` : `<p class="ask-fine">찾는 자료가 아직 없으면 아래 목록에서 직접 찾아보시거나, '의견 보내기'로 알려 주세요. 판정을 거쳐 더할게요.</p>` /* 2026-12-15 지훈님 요청(10:06): 맞는 자료가 없을 때 — 빈자리를 알려 주시면 다음 판정 후보로 */}${askSceneHTML(urgent ? null : nf || scn)}${spec}${nrH}${more.length ? `<div class="ask-more">${more.map(x => `<button type="button" data-ask="${esc(x)}">${esc(x)}</button>`).join("")}</div>` : ""}`);
 }
 if (ASK_ON) {
   /* 2026-12-14 지훈님 요청(15:14 '쭉쭉 늘어지는 부분이 마음에 걸림 · 자료 화면에 끼어드는 것도 · 카톡창처럼 따로 옆 화면에 창을 띄우고 그 창에서 움직이게'):
