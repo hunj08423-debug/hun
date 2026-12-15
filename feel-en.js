@@ -2336,3 +2336,49 @@ Object.assign(FEEL_EN.captions, {
   "go-waegwan-7": "The abbey from the air. A long new building stands beside the red-brick church."
 });
 Object.assign(FEEL_EN.ui, {"서울신문: 남녀 자리를 나누던 기둥과 망금정": "Seoul Shinmun: the pillars that divided the seats, and Manggeumjeong", "강원지사": "KTO Gangwon Office", "황성훈": "Hwang Seong-hun", "칠곡군청": "Chilgok County Office"});
+
+/* 2026-12-16 열다섯 곳의 사진을 다섯~여덟 장으로 (지훈님 02:08 '지금 먼저 해놓죠') */
+Object.assign(FEEL_EN.captions, {
+  "go-munsan-4": "The new church from the front garden, its pointed tower rising between the trees.",
+  "go-munsan-5": "A cave of piled rocks hides in the shade of the trees, with a small statue of Mary inside.",
+  "go-eonyang-4": "A stone house beside the stone church. Their blue-green roofs match.",
+  "go-eonyang-5": "Autumn leaves glow above a round arch of stones, with a statue of Mary in the middle.",
+  "go-eonyang-6": "At the entrance stands a rock carved with the name Eonyang Church.",
+  "go-namgung-4": "A portrait of Namgung Eok hangs at the entrance to the exhibition.",
+  "go-namgung-5": "A pair of round glasses in the exhibition.",
+  "go-tapdong-4": "Below the blue-green door and window frames, stones hold up the wall. The roof has Korean tiles.",
+  "go-bugang-3": "The brick bell tower stands tall under a blue sky.",
+  "go-bugang-4": "A tiled house with chimneys. A stone carved with Chinese characters lies in front.",
+  "go-bugang-5": "A stone cave in the winter yard. A statue of Mary stands beside a bare tree.",
+  "go-busanmuseum-5": "A reed organ stands before a photo of an old classroom, where the children sit in rows.",
+  "go-munjunkyung-4": "The memorial hall at the foot of a hill, with a tall cross in its yard.",
+  "go-munjunkyung-5": "White figures in the exhibition. A man in a Korean horsehair hat holds an open book.",
+  "go-munjunkyung-6": "A green room, with photos and stories of people along the walls.",
+  "go-yongsu-4": "The church entrance, with an arched doorway and stained-glass windows.",
+  "go-yongsu-5": "A bust of Father Kim Dae-geon in the museum, with the sea at sunset behind it.",
+  "go-yongsu-6": "Small figures on volcanic stones. They show the travelers holding their first Mass after reaching land.",
+  "go-yongsu-7": "A stone in the grass, carved with Jesus falling under the weight of the cross.",
+  "go-choiyongshin-5": "The memorial hall on a snowy day, its tiled roof and the trees all white.",
+  "go-choiyongshin-6": "The park from the air. Find the tiled roof of the memorial hall among the trees.",
+  "go-icheon-5": "A tiled gate with a sign that reads Jangdaehyeon Church. Steps lead up beyond it.",
+  "go-icheon-6": "Old photos fill the walls. Old books lie inside the glass cases.",
+  "go-icheon-7": "A corner set up like an old classroom, with small desks and a reed organ.",
+  "go-aeyang-4": "Inside the memorial hall, exhibition rooms circle under a round ceiling.",
+  "go-aeyang-5": "The stone church from a distance, with a cross on top of its pointed tower.",
+  "go-aeyang-6": "A two-story house built of stone. All its window frames are jade green.",
+  "go-aeyang-7": "A room full of old typewriters, desks, and books, with photos of those days on the wall.",
+  "go-aeyang-8": "An old reed organ and chairs, with sunlight coming through the window.",
+  "go-pearlbuck-4": "The memorial hall on a snowy day. Red leaves lie on the snow.",
+  "go-pearlbuck-5": "The words on the wall say that Pearl Buck grew up in two worlds, and that her heart found its way to Korea in the end.",
+  "go-pearlbuck-6": "A typewriter and a case inside the glass.",
+  "go-suncheon-5": "Small model houses in glass cases. Look for houses like them along the hill road.",
+  "go-suncheon-6": "The white tub is an old washing machine, and there is an oven by the wall.",
+  "go-suncheon-7": "A small pulpit stands beside windows covered with paper.",
+  "go-suncheon-8": "A large cross on the glass of the ceiling, with the sky beyond.",
+  "go-jeamri-5": "A path between high walls. What waits around the corner?",
+  "go-jeamri-6": "A corridor runs along a long wall filled with stones. Light falls from above it.",
+  "go-jeamri-7": "There are long benches in the middle of the exhibition room. Sit and look slowly.",
+  "go-jeamri-8": "A room for children, with a low hill and a colorful model village.",
+  "geumsan-5": "Old books lie open in the glass cases, below windows covered with paper."
+});
+Object.assign(FEEL_EN.ui, {"한국관광공사 정보(K-Trip Tips): 성김대건신부표착기념관": "Korea Tourism Organization (K-Trip Tips): the Kim Dae-geon landing museum"});
