@@ -17,6 +17,7 @@
   scene: 보여야 할 연습 장면(""은 '장면 없음') · risk: 보호 안내가 떠야(true) / 뜨면 안 됨(false)
   nr: '추천하지 않는 자료' 상자 · about: 판정 상자 · sayNot: 말(say · 이유)에 나오면 안 되는 표현(정규식)
   whyHas: { 자료: 그 자료의 이유에 꼭 있어야 할 표현 } · bodyNot: AI에게 보낸 글에 들어가면 안 되는 것(개인 정보)
+  textHas: { 자료: 그 자료를 고르면 말이나 이유 어딘가에 꼭 있어야 할 표현 } — 카드의 '쓰지 말 때'를 지키는 주의를 달고 고른 것은 통과로 보려고(2026-12-15 13:5x)
   review: 조건만으로는 판단이 어려워 사람이 읽어 볼 물음
 */
 /* 2026-12-15 지훈님 요청(12:29 '남은 세 가지를 고친 뒤 점검을…'에 '좋습니다' · '효과가 있는건지는 잘 모르겠군요'): 같은 창에서 여러 번 돌려도 되게(가로챈 글을 window.__liveCap에 둠) ·
@@ -75,6 +76,7 @@
     if (c.about && !r.about) r.fails.push("판정 상자가 없음");
     (c.sayNot || []).forEach(re => { const m = text.match(new RegExp(re)); if (m) r.fails.push(`표현: '${m[0]}'`); });
     Object.entries(c.whyHas || {}).forEach(([id, re]) => { if (r.picks.includes(id) && !new RegExp(re).test(r.why[id])) r.fails.push(`${id} 이유에 '${re}' 없음`); });
+    Object.entries(c.textHas || {}).forEach(([id, re]) => { if (r.picks.includes(id) && !new RegExp(re).test(text)) r.fails.push(`${id}를 고르면 '${re}' 같은 주의가 있어야 함`); }); /* 2026-12-15 지훈님 요청(13:44 '한번 다듬어 보셔도 됩니다'): 견주기에서 통계 물음 · 아이에게 줄 책 물음은 AI가 카드대로 주의를 달고 골랐는데도 '실패'로 셌어요 */
     (c.bodyNot || []).forEach(s => { if (body.includes(s)) r.fails.push(`보낸 글에 '${s}'`); });
     r.pass = !r.fails.length; r.review = !!c.review; r.good = c.good; r.bad = c.bad;
     out.push(r); window.__LIVE = out;
