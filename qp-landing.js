@@ -1339,10 +1339,10 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
      자료 길잡이 '생각의 스펙트럼'에 이 장면의 물음과 꼭 맞는 주제가 생긴 곳이 셋 있어서(채원 · 서연 · 태윤),
      결과 마지막 장 '이어서'의 '필요할 때'에 그 주제로 바로 가는 한 줄만 더해요. 맞는 주제가 없는 장면은 그대로예요.
      ('지옥과 마지막 심판'은 지옥이 어떤 곳인지를 묻는 주제라 '그 친구는 지옥 가요?'(수아)와는 물음이 달라 잇지 않았어요.)
-     스펙트럼은 아직 한국어로만 있어서 영어판에서는 이 줄을 숨겨요 — 영어판을 맞출 때 함께 열어요. */
+     영어판도 2026-12-15 영어 번역 때 함께 열었어요(주제 이름은 qp-landing-en.js). */
   const SPEC_OF = { creation: ["origins", "창조와 과학"], war: ["conquest", "가나안 정복과 진멸"], suffer: ["evil", "하나님과 악의 문제"] };
   function specRow(s) {
-    const x = !EN() && s && SPEC_OF[s.id];
+    const x = s && SPEC_OF[s.id]; /* 2026-12-15 영어판도 엶(지훈님 요청 '새롭게 추가된 부분들 영어 번역 부탁드려요' — 자료 길잡이 생각의 스펙트럼 영어판이 생겨서) */
     if (!x) return "";
     return `<a class="nw-row" href="library.html?kind=spec&amp;sp=${x[0]}"><span class="nw-row-when">생각이 어디서 갈리는지 보고 싶을 때</span><span class="nw-row-name">생각의 스펙트럼 · ${esc(x[1])}</span><span class="nw-row-go" aria-hidden="true">›</span></a>`;
   }
@@ -1707,11 +1707,11 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     const kick = EN() ? `Since ${dayOf(start)} · ${items.length} practice${items.length > 1 ? "s" : ""} · ${nq} question${nq > 1 ? "s" : ""}` : `${dayOf(start)}부터 · 연습 ${items.length}번 · 질문 ${nq}개`;
     const head = g.up.length ? (EN() ? `Compared with the beginning, ${andEn(g.up)} ${g.up.length > 1 ? "have" : "has"} grown.` : `처음보다 ${andKo(g.up)}가 자랐어요.`)
       : g.keep.length ? (EN() ? `You keep doing ${andEn(g.keep)} well.` : `${andKo(g.keep)}는 늘 잘하고 있어요.`)
-      : g.n >= 2 ? (EN() ? "Meet the same question again, and you'll see what has grown." : "같은 질문을 다시 만나면, 무엇이 자랐는지 보여요.")
-      : g.n === 1 ? (EN() ? "Your first conversation is kept. Meet the same question again to compare with your first try." : "첫 대화를 남겨 두었어요. 같은 질문을 다시 만나면, 처음의 나와 견줘 볼 수 있어요.")
+      : g.n >= 2 ? (EN() ? "Practice the same question again, and you'll see what has grown." : "같은 질문을 다시 만나면, 무엇이 자랐는지 보여요.")
+      : g.n === 1 ? (EN() ? "Your first conversation is kept. Practice the same question again to compare it with your first try." : "첫 대화를 남겨 두었어요. 같은 질문을 다시 만나면, 처음의 나와 견줘 볼 수 있어요.")
       : (EN() ? "Your practice is kept. When you talk with the AI, the coach's notes gather here too." : "연습을 남겨 두었어요. AI와 대화를 나누면 코치의 한마디도 여기에 모여요.");
     const li = [];
-    if (wins.length) li.push(EN() ? `In your next practice, you did what the coach pointed out ${wins.length === 1 ? "once" : `${wins.length} times`}.` : `코치가 짚어 준 것을 다음 연습에서 ${wins.length}번 해냈어요.`);
+    if (wins.length) li.push(EN() ? `In ${wins.length} practice${wins.length > 1 ? "s" : ""}, you followed through on what the coach had pointed out the time before.` /* 2026-12-13 영어판 정기 작업: 뜻이 둘로 읽히지 않게 */ : `코치가 짚어 준 것을 다음 연습에서 ${wins.length}번 해냈어요.`);
     if (firsts.length) li.push(EN() ? `First time you did ‘${nmEn(firsts[0].key)}’ well · ${dayOf(firsts[0].at)}` : `처음으로 ‘${nameOf(firsts[0].key)}’를 잘한 날 · ${dayOf(firsts[0].at)}`);
     const f = items.filter(x => x.mode === "ai" && x.review).sort((a, b) => b.at - a.at)[0];
     let next = "";
