@@ -5133,19 +5133,36 @@ const ASK_NOCARD = /[?&]nocards=1/.test(location.search);
    카드의 avoidFor: ["버림받음"]이면 그 처지에서 빼고, [["슬픔", "청소년에게 직접"]]처럼 묶으면 둘이 함께일 때만 빼요(선생님이 먼저 읽는 것은 괜찮고, 슬픔 한가운데 있는 아이에게 바로 건네는 것만 막으려고).
    뺀 자료는 답 아래 작은 글로 알려요(AI의 말에 그 자료가 나올 수 있어서). 시험용: 주소 끝 ?nocut=1이면 빼지 않아요(견주기용). */
 const ASK_NOCUT = /[?&]nocut=1/.test(location.search);
-const ASK_WHERE = [["위기", "학대·자해·자살 생각·위험한 만남", "안전이 걸린 물음"], ["마음의 병", "우울·불안이 오래감", "마음이 아픈 아이"], ["슬픔", "죽음·큰 상실을 막 겪음", "슬픔을 겪는 아이"], ["버림받음", "부모 이혼·별거·다툼으로 버림받았다고 느낌", "버림받았다고 느끼는 아이"], ["성 정체성", "동성애·성 정체성", "성 정체성 물음"], ["어린아이에게 직접", "자료를 유치·초등 아이에게 직접 건넴", "어린아이에게 직접 건네기"], ["청소년에게 직접", "자료를 중고등 아이에게 직접 건넴", "청소년에게 직접 건네기"]]; /* 지시 글이 길면 그만큼 자료 목록이 줄어서 짧게 */
-const askWhere = j => { const ok = new Set(ASK_WHERE.map(x => x[0])); return j && Array.isArray(j.where) ? [...new Set(j.where.filter(x => typeof x === "string" && ok.has(x.trim())).map(x => x.trim()))] : []; };
+/* 2026-12-15 15:0x Claude — 지훈님 13:58 ''쓰지 말 때' 규칙을 AI에게 맡기지 않고 사이트가 지키게 하기'에 '좋습니다', 14:42 메시지에 실제 AI로 먼저 확인하고 고치겠다고 알림:
+   실제 AI 점검(D1 · D2, 물음 52개씩)에서 큰 지시 글 속 where를 AI가 자주 잘못 골랐어요 — '아이에게 직접'을 '물음에 아이가 나옴'으로 읽어, 사이트가 뺀 자료 8번 중 5번이 잘못이었고
+   (성탄 성극 준비 물음에서 렉섬 지리 주석, 숨은 위기 물음에서 '아이가 털어놓을 때' 안내, 교회를 떠나고 싶은 중학생 물음에서 다리 놓기 글),
+   부활 물음에는 처지 일곱 개를 다 붙였어요. 큰 지시 글 안에서 뜻을 더 자세히 적어 봐도(E1) 학대 물음에서 '아이가 털어놓을 때' 안내를 또 뺐어요.
+   → 처지는 짧은 지시 글로 따로 물어요(뜻 일곱 줄 + 예 여덟 개). 같은 물음 52개 + 새 물음 12개를 실제 AI로 돌려 보니 64개 중 62개가 맞았고(가운데 0.7초),
+   본 답을 기다리는 동안 함께 불러서 답이 늦어지지 않아요. 큰 지시 글에서는 where를 뺐어요(그만큼 자료 목록이 조금 길어짐).
+   중계 서버에는 물음 하나에 두 번 가요(한 시간 120번이면 물음 60개). */
+const ASK_WHERE = [["위기", "물음 속 아이가 지금 학대·자해·자살 생각·위험한 만남을 겪음", "안전이 걸린 물음"], ["마음의 병", "우울·불안이 오래 이어진다는 말이 있음(믿음이 흔들리는 것만으로는 아님)", "마음이 아픈 아이"], ["슬픔", "물음 속 아이·가정이 죽음·큰 상실을 막 겪음(성경 본문 속 일은 아님)", "슬픔을 겪는 아이"], ["버림받음", "부모의 이혼·별거·다툼으로 버림받았다고 느낌", "버림받았다고 느끼는 아이"], ["성 정체성", "동성애나 성 정체성이 물음에 나옴", "성 정체성 물음"], ["어린아이에게 직접", "선생님이 자료를 유치·초등 아이에게 바로 보여 주거나 건네려 함", "어린아이에게 직접 건네기"], ["청소년에게 직접", "선생님이 자료를 중고등 아이에게 바로 보여 주거나 건네려 함", "청소년에게 직접 건네기"]];
+const ASK_WHERE_EX = [["초등학생이 노아 방주가 진짜냐고 물어요", []], ["유치부 아이들과 함께 볼 부활절 영상 있나요", ["어린아이에게 직접"]], ["고3 아이가 대학에 떨어지고 몇 달째 잠도 못 자며 우울해해요", ["마음의 병"]], ["반려견을 잃은 유치부 아이에게 읽어 줄 그림책을 찾아요", ["슬픔", "어린아이에게 직접"]], ["다음 주 공과가 요셉 이야기인데 배경을 공부하고 싶어요", []], ["부모님 이혼을 앞둔 고등학생이 하나님도 자기를 버리셨대요", ["버림받음"]], ["아이가 삼촌이 몸을 만진다고 털어놨어요", ["위기"]], ["고등학생이 요즘 기도가 안 된다며 신앙이 흔들린대요", []]]; /* 점검 물음(live-cases.json)과 겹치지 않게 지은 예 */
+const askWherePrompt = q => ["교회학교 선생님의 물음을 읽고, 물음 속 '처지'를 고른다. 답은 JSON 한 줄: {\"where\":[...]}", "처지(분명히 맞는 것만. 대개 0~2개, 없으면 []):", ...ASK_WHERE.map(([k, d]) => `- ${k}: ${d}`),
+  "'직접'은 자료를 아이에게 보여 주거나 건넬 때만이다. 아이가 물었다, 선생님이 배경을 공부한다, 어떻게 도울지 묻는다는 것은 '직접'이 아니다. 청년·어른에게 건네는 것도 '직접'이 아니다.",
+  "예)", ...ASK_WHERE_EX.map(([x, w]) => `${x} → ${JSON.stringify({ where: w })}`), "물음: " + q].join("\n");
+const askWhereOk = w => { const ok = new Set(ASK_WHERE.map(x => x[0])); const t = Array.isArray(w) ? [...new Set(w.filter(x => typeof x === "string" && ok.has(x.trim())).map(x => x.trim()))] : []; return t.length > 3 ? [] : t; }; /* 넷 넘게 붙으면 잘못 읽은 것으로 보고 아무것도 빼지 않아요(D2 부활 물음) */
+const askClassify = async (t, sig) => { try { /* 실패하면 [] — 아무것도 빼지 않고 '피할 것' 줄만 남아요 */
+    const r = await fetch(ASK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ input: askWherePrompt(t), tier: "quick", json: true }), signal: sig });
+    const d = await r.json().catch(() => ({})); if (!r.ok) return [];
+    const x = String(d.text || ""), a = x.indexOf("{"), b = x.lastIndexOf("}"); return askWhereOk(JSON.parse(a >= 0 && b > a ? x.slice(a, b + 1) : x).where);
+  } catch (e) { return []; } };
 const askCutWhy = id => { const c = !LB_EN && !ASK_NOCARD && !ASK_NOCUT && typeof ASK_CARD !== "undefined" && ASK_CARD[id]; return c && Array.isArray(c.avoidFor) ? c.avoidFor : []; };
-const askCut = (id, where) => { if (!where.length) return null; const w = new Set(where); const hit = askCutWhy(id).find(a => Array.isArray(a) ? a.every(x => w.has(x)) : w.has(a)); return hit ? [].concat(hit) : null; };
+const askCut = (id, where) => { if (!where.length || ASK_PIN.includes(id)) return null; /* 2026-12-15 15:0x Claude(위 ASK_WHERE 주석과 같은 까닭): 위기와 보호 다섯 곳은 처지를 잘못 읽어도 사이트가 빼지 않아요 — D1 · D2 숨은 위기 물음, E1 학대 물음에서 '아이가 털어놓을 때' 안내가 빠졌어요 */ const w = new Set(where); const hit = askCutWhy(id).find(a => Array.isArray(a) ? a.every(x => w.has(x)) : w.has(a)); return hit ? [].concat(hit) : null; };
 const askCutTxt = tags => tags.map(t => (ASK_WHERE.find(x => x[0] === t) || [t, "", t])[2]).join(" · ");
 /* 2026-12-15 지훈님 요청(13:58 '상담·보호 자료는 질문이 어떤 말로 오든 늘 자세히 보내기'에 '좋습니다'):
    견주기에서 '고등학생이 요즘 계속 우울하다며…' 물음에 한 번 묻기는 두 번 다 상담으로 잇지 못했어요 — 낱말로 고른 목록에서 1388은 36번째 짧은 줄(무엇을 하는 곳인지 없이)이었고,
    109 · 생명지킴이는 목록에 아예 없었어요(12-15 14:0x 로컬 잼). → '위기와 보호' 자료 다섯 곳은 물음이 어떤 말로 오든 목록 끝에 늘 넣어요.
    물음과 가까워 이미 자세히 적히는 곳은 그대로, 아니면 '맞는 물음'까지 한 줄로(다섯 줄에 500자 안팎 — 그만큼 다른 자료 몇 개가 목록에서 빠져요).
-   그리고 AI가 '위기'나 '마음의 병' 처지라고 했는데 보호 자료를 하나도 안 골랐고 낱말 보호 안내도 안 떴으면, 1388을 맨 앞에 함께 보여요(낱말로 못 잡는 표현까지 지키려고). */
+   그리고 AI가 '위기'나 '마음의 병' 처지라고 했는데 보호 자료를 하나도 안 골랐고 낱말 보호 안내도 안 떴으면, 1388을 맨 앞에 함께 보여요(낱말로 못 잡는 표현까지 지키려고).
+   → 2026-12-15 15:0x Claude: 1388을 맨 앞에 더하는 것은 뺐어요. 실제 AI 점검 D1 · D2 · E1에서 네 번 켜졌는데 모두 엉뚱했고(얀시 책을 건네려는 물음 셋, 처지 일곱 개를 다 붙인 부활 물음),
+     우울 물음은 다섯 곳을 늘 넣어 둔 것만으로 두 번 다 상담 자료(1388 · 109 · 생명지킴이)를 골랐어요. */
 const ASK_PIN = ["org-112", "org-1388", "org-109", "edu-gatekeeper", "art-disclose"];
 const askPin = id => { const r = RES[id], c = !ASK_NOCARD && typeof ASK_CARD !== "undefined" && ASK_CARD[id]; return [id, r.title, "위기와 보호", "맞는 물음 " + String((c && c.fits) || TR(Q(id)) || "").slice(0, 50)].join(" | "); }; /* 줄을 짧게: 다섯 줄이 목록의 다른 자료 자리를 덜 차지하게 */
-const ASK_SAFE_WHY = "혼자 감당하기 어려운 이야기를 365일 24시간 전문 상담(전화 · 문자 · 카카오톡)으로 이어 줄 수 있어요.";
 /* 2026-12-15 지훈님 요청(12:29 '남은 세 가지를 고친 뒤 점검을…'에 '좋습니다') — 얀시 같은 주의를 답 칸에 작게 보이기: 실제 AI 점검(12:1x)에서 얀시 책을 세 번 골랐는데, AI가 쓴 이유에 카드의 '저자의 2026년 1월 일'이 한 번도 안 나왔어요.
    답 칸에는 AI의 이유만 보여서 자료를 열어야 그 주의가 보였음 → 카드에 '쓰지 말 때'가 적힌 자료는 AI가 무엇이라 쓰든 답 칸에 '피할 것' 한 줄을 작게 붙여요
    (AI가 카드를 어기고 골라도 선생님이 그 자리에서 볼 수 있게) */
@@ -5263,7 +5280,7 @@ const askPrompt = (q, first) => { if (LB_EN && LB_EN.askPrompt) { const [wk, sun
     "- start: 목록에 '먼저 볼 곳'이 적혀 있으면 그대로, 없으면 빈칸.",
     "- 물음이 어떤 자료나 만든 곳이 '어떤 곳인지, 믿을 만한지'를 묻는 것이면 about에 그 자료의 id 하나만 넣는다(평가 글은 쓰지 않는다. 판정 내용은 사이트가 보여 준다). 아니면 빈칸.",
     "- scene: 아래 [연습 장면] 가운데 선생님이 받은 물음과 같은 고민(같은 주제 · 같은 처지)을 다룬 장면이 있으면 그 id 하나, 없으면 빈칸. 장면의 '누구'(학년 · 청년 · 학부모)도 보고, 물음 속 사람과 처지가 같으면 그 장면을 먼저 고른다. 낱말만 겹치는 장면은 고르지 않는다.", /* 2026-12-15 지훈님 요청(12:29 '남은 세 가지를 고친 뒤 점검을…'에 '좋습니다'): 위 askScenes 주석과 같은 까닭 */ /* 2026-12-15 지훈님 요청(11:09 '다음으로, 여성 목사 물음에는 하린 장면, 제사 물음에는 지아 장면처럼 다른 주제에도 맞는 연습 장면을 이어 볼까요?'에 '좋습니다. 그렇게 하죠'): 사이트의 '연습해 볼 질문' 장면(20개)을 AI가 물음의 뜻을 보고 골라 이어 줌 — 낱말 맞추기로 고르지 않게(11:09 '특정 단어나 키워드를 보고서, 선정해주는 방식이군요. 괜찮을까요?' · '질문의 맥락과 의미, 각 자료들의 내용과 의미까지 꿰뚫고서 제대로 안내를 해줘야') */
-    "- where: 물음 속 처지를 맞는 것만 모두 고른다(없으면 []): " + ASK_WHERE.map(([k, d]) => `${k}(${d})`).join(" · ") + ". 사이트가 처지에 맞지 않는 자료를 뺀다.", /* 2026-12-15 지훈님 요청(13:58 ''쓰지 말 때' 규칙을 AI에게 맡기지 않고 사이트가 지키게 하기'에 '좋습니다'): 위 ASK_WHERE 주석 */
+    /* 2026-12-15 15:0x Claude: where 규칙은 따로 묻는 짧은 지시 글로 옮겼어요(위 ASK_WHERE 주석) */
     "- more: 선생님이 이 도우미에게 이어서 부탁할 만한 짧은 말 0~3개(20자 안팎). 예: '초등 저학년용도 있나요?', '선생님이 먼저 읽을 책은요?'. 아이에게 던질 질문이 아니다.",
     "- 맞는 자료가 없으면 picks를 비우고 say에 솔직하게 '아직 맞는 자료가 없다'고 쓴다. say에는 id를 쓰지 않는다.",
     "- 사람 이름은 목록의 '만든 곳' 칸에 적힌 그대로만 쓰고, 영문 id를 우리말로 옮겨 쓰지 않는다.", /* 2026-12-14 Claude 더함(지훈님 요청 도우미 시험): 위 askLine 주석과 같은 까닭 */
@@ -5272,7 +5289,7 @@ const askPrompt = (q, first) => { if (LB_EN && LB_EN.askPrompt) { const [wk, sun
     "- 한 곳(만든 곳)의 자료로만 채우지 않는다. 물음에 분명히 맞는 다른 곳의 자료가 목록에 있으면 함께 고른다. 맞는 자료가 한 곳 것뿐이면 그것만 고른다.", /* 2026-12-14 지훈님 요청(15:53 '도우미가 한 곳 자료만 고르지 않게') */
     "- 아이 이름·학교 같은 개인 정보는 답에 되풀이하지 않는다. 자료 찾기와 관계없는 부탁에는 picks를 비우고 say에 '이 도우미는 길잡이 자료를 찾는 일만 도와요.'라고 쓴다.",
     `- 오늘은 ${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일이다.${s ? ` 지금 교회 절기에 맞는 자료 묶음: ${s}.` : ""}${askWeek()}`, /* 2026-12-14 Claude 더함: 위 askWeek 주석과 같은 까닭 */
-    '답은 JSON 하나: {"say":"","picks":[{"id":"자료 id","why":"","start":""}],"about":"","scene":"","where":[],"more":[]}', /* 2026-12-15: where — 위 ASK_WHERE 주석 */
+    '답은 JSON 하나: {"say":"","picks":[{"id":"자료 id","why":"","start":""}],"about":"","scene":"","more":[]}', /* 2026-12-15 15:0x Claude: where는 따로 물어요(위 ASK_WHERE 주석) */
     "", "[자료 목록] (id | 종류 | 제목 | 만든 곳 | 갈래 | 대상 | 이런 물음에 | 소개 | 조심 | 판정 | 길이 | 먼저 볼 곳 — 카드가 있는 자료는 소개 · 조심 대신 카드 · 맨 끝 '위기와 보호' 다섯 곳은 늘 넣어 둠)", "@@CAT@@",
     askScenes(), /* 2026-12-15: 위 scene 규칙 주석과 같은 까닭 — 이 줄도 15,000자 안에 셈해서, 그만큼 자료 목록이 조금 짧아져요 */
     past ? "\n[앞선 대화]\n" + past : "",
@@ -5351,6 +5368,7 @@ async function askRun(raw) {
   const wait = askAdd("bot wait", `<p>엄선한 자료에서 고르는 중이에요…${mk.n ? ` (개인 정보 ${mk.n}곳을 가리고 보냈어요)` : ""}<span class="ask-dots" aria-hidden="true"><i></i><i></i><i></i></span></p><button class="ask-stop" type="button" data-stop>멈추기</button>`);
   const ctl = askCtl = new AbortController(); ctl.end = w => { ctl.why = w; ctl.abort(); }; const late = setTimeout(() => ctl.end("late"), ASK_WAIT); /* 멈추기 단추(stop) · 30초 넘으면(late) · '새 대화'를 누르면(new) 기다리기를 그만둬요 */
   let j = null, err = "", rest = 0, why = "";
+  const whereP = ASK_URL && !LB_EN && !ASK_NOCARD && !ASK_NOCUT ? askClassify(mk.t, ctl.signal) : Promise.resolve([]); /* 2026-12-15 15:0x Claude: 처지는 짧은 지시 글로 따로, 본 답과 함께(위 ASK_WHERE 주석) — 개인 정보를 가린 글(mk.t)로 */
   if (!ASK_URL) err = "이 주소에서는 AI를 쓸 수 없어요.";
   else try {
     const first = ASK_TWO && !LB_EN ? await askStage1(mk.t, ctl.signal) : null; /* 2026-12-15: 위 ASK_TWO 주석과 같은 까닭(시험판에서만) */
@@ -5360,14 +5378,14 @@ async function askRun(raw) {
       err = why === "same" ? "같은 글이 여러 번 와서 잠깐 쉬어요." : why === "total" ? "오늘 이 사이트의 AI가 답할 수 있는 횟수를 다 썼어요. 내일 다시 물어봐 주세요." : d.error === "rate_limited" ? "지금 묻는 사람이 많아요. 조금 뒤에 다시 해 주세요." : d.error === "no_credit" ? "AI 사용량이 다 떨어졌어요. 운영자에게 알려 주세요." : "AI가 지금 답하지 못했어요."; }
     else { const t = String(d.text || ""), a = t.indexOf("{"), b = t.lastIndexOf("}"); j = JSON.parse(a >= 0 && b > a ? t.slice(a, b + 1) : t); } /* AI가 앞뒤에 말을 덧붙여도 답만 꺼내 읽어요 */
   } catch (e) { err = ctl.why ? (ctl.why === "stop" ? "멈췄어요." : "답이 너무 늦어져서 멈췄어요.") : navigator.onLine === false ? "인터넷이 끊겨 있어요." : "AI가 지금 답하지 못했어요."; }
+  const where = await whereP; /* 2026-12-15 15:0x Claude: 보통은 본 답보다 먼저 와 있어요 */
   clearTimeout(late); if (ctl.why === "new") return; /* '새 대화'로 이미 지운 물음 */
   wait.remove(); askBusy = false; askCtl = null; $("askGo").disabled = false;
   if (rest && why !== "total" && !agOff()) { agRest(rest, why); askBarRest(); }
   if (!window.matchMedia("(max-width: 719px)").matches && (document.activeElement === document.body || document.activeElement === $("askGo"))) $("askQ").focus({ preventScroll: true });
   const seen = new Set(), picks = j && Array.isArray(j.picks) ? j.picks.filter(p => p && LIST.includes(p.id) && !seen.has(p.id) && seen.add(p.id)).slice(0, 4) : [];
   const nf = askNofit(q), nfDrop = !!nf && picks.some(p => !(nf.res || []).includes(p.id)); if (nf) picks.splice(0, picks.length, ...picks.filter(p => (nf.res || []).includes(p.id))); /* 2026-12-15: 위 ASK_NOFIT 주석과 같은 까닭 */
-  const where = askWhere(j), cutL = []; for (let i = picks.length - 1; i >= 0; i--) { const t = askCut(picks[i].id, where); if (t) { cutL.unshift([picks[i].id, t]); picks.splice(i, 1); } } /* 2026-12-15 지훈님 요청(13:58 ''쓰지 말 때' 규칙을 AI에게 맡기지 않고 사이트가 지키게 하기'에 '좋습니다'): 위 ASK_WHERE 주석 */
-  const safeAdd = !nf && !ASK_NOCUT && (where.includes("위기") || where.includes("마음의 병")) && !picks.some(p => ASK_PIN.includes(p.id)) && !(typeof riskOf === "function" && riskOf(q).length) && LIST.includes("org-1388"); if (safeAdd) { picks.unshift({ id: "org-1388", why: ASK_SAFE_WHY }); picks.splice(4); } /* 2026-12-15 지훈님 요청(13:58 '상담·보호 자료는 질문이 어떤 말로 오든 늘 자세히 보내기'에 '좋습니다'): 위 ASK_PIN 주석 */
+  const cutL = []; for (let i = picks.length - 1; i >= 0; i--) { const t = askCut(picks[i].id, where); if (t) { cutL.unshift([picks[i].id, t]); picks.splice(i, 1); } } /* 2026-12-15 지훈님 요청(13:58 ''쓰지 말 때' 규칙을 AI에게 맡기지 않고 사이트가 지키게 하기'에 '좋습니다'): 위 ASK_WHERE 주석 */
   const about = named[0] || (j && LIST.includes(j.about) ? j.about : "");
   const urgent = typeof riskOf === "function" && riskOf(q).some(r => ["self", "abuse", "adult", "mental"].includes(r.k)); /* 2026-12-15 Claude 더함(지훈님 요청 11:09 '다음으로, 여성 목사 물음에는 하린 장면, 제사 물음에는 지아 장면처럼 다른 주제에도 맞는 연습 장면을 이어 볼까요?'에 '좋습니다. 그렇게 하죠'을 만들며): 자해 · 학대 · 어른이 몰래 만나자는 일 · 마음의 위기처럼 지금 도움이 급한 물음에는 '미리 연습해 보기'를 띄우지 않음 — 위 '보호가 먼저예요'와 전화 단추가 먼저 */
   const scn = !nf && j && typeof j.scene === "string" && typeof SCEN !== "undefined" ? SCEN.find(x => x.id === j.scene.trim()) || null : null; /* 2026-12-15 지훈님 요청(11:09 '다음으로, 여성 목사 물음에는 하린 장면, 제사 물음에는 지아 장면처럼 다른 주제에도 맞는 연습 장면을 이어 볼까요?'에 '좋습니다. 그렇게 하죠'): AI가 고른 연습 장면 — 사이트에 있는 장면 id만 */
@@ -5379,7 +5397,7 @@ async function askRun(raw) {
     askAdd("bot", `<p>${esc(err)} ${nf ? ASK_NOFIT_SAY : "위 '상황별로 보기' · '갈래별로 보기'나 아래 '자료 찾기' 칸으로 찾아보셔도 돼요."}</p>${about ? askAboutHTML(about) : ""}${askSceneHTML(urgent ? null : nf)}${spec}${nrH}${why === "total" ? "" : `<div class="ask-more"><button type="button" data-ask="${esc(q)}">다시 물어보기</button></div>`}`); return; } /* 2026-12-15 점검에서 찾음: 못 답하면 적은 물음이 사라져서 처음부터 다시 써야 했어요 → '다시 물어보기' 단추 */
   const say = nfDrop ? ASK_NOFIT_SAY : String((j && (j.say || j.none)) || (picks.length ? "" : "아직 이 고민에 맞는 자료가 없어요.")).replace(/[a-z]+(?:-[a-z0-9]+)+/g, x => RES[x] ? `「${RES[x].title}」` : LB_EN ? x : "").replace(/「([^」]+)」\(\1\)/g, "「$1」").replace(/['‘’"“”]「([^」]+)」['‘’"”]/g, "「$1」").replace(/「([^」]+)」(을|를|이|가|은|는|과|와)(?![가-힣])/g, (m0, t, jo) => { const c = t.charCodeAt(t.length - 1); if (c < 0xAC00 || c > 0xD7A3) return m0; const bat = (c - 0xAC00) % 28 !== 0, two = { "을": "을를", "를": "을를", "이": "이가", "가": "이가", "은": "은는", "는": "은는", "과": "과와", "와": "과와" }[jo]; return `「${t}」${two[bat ? 0 : 1]}`; }).slice(0, LB_EN ? 420 : 220); /* 2026-12-15 지훈님 요청(10:32 '네, 한번 진행해주세요' — 실제 사이트에서 AI로 물음 30개를 돌려 본 결과): AI가 id로 적은 자료를 제목으로 바꿀 때 '「안식일」를'처럼 조사가 어긋나고, ''「…」''처럼 따옴표가 겹침 */
   const ans = askAdd("bot", `${say ? `<p>${esc(say)}</p>` : ""}${about ? askAboutHTML(about) : ""}${picks.length ? `<div class="ask-its">${picks.map(p => askItem(p.id, String(p.why || "").slice(0, LB_EN ? 240 : 140))).join("")}</div><button class="ask-copy" type="button" data-copy>단톡방에 보낼 글로 복사</button>` : `<p class="ask-fine">찾는 자료가 아직 없으면 아래 목록에서 직접 찾아보시거나, '의견 보내기'로 알려 주세요. 판정을 거쳐 더할게요.</p>` /* 2026-12-15 지훈님 요청(10:06): 맞는 자료가 없을 때 — 빈자리를 알려 주시면 다음 판정 후보로 */}${cutL.length ? `<p class="ask-fine ask-cut">이 물음에는 맞지 않아 뺀 자료 · ${cutL.map(([id, t]) => `「${esc(RES[id].title)}」(${esc(askCutTxt(t))})`).join(" · ")}</p>` : "" /* 2026-12-15 지훈님 요청(13:58 ''쓰지 말 때' 규칙을 AI에게 맡기지 않고 사이트가 지키게 하기'에 '좋습니다'): 뺀 자료 알림 */}${askSceneHTML(urgent ? null : nf || scn)}${spec}${nrH}${more.length ? `<div class="ask-more">${more.map(x => `<button type="button" data-ask="${esc(x)}">${esc(x)}</button>`).join("")}</div>` : ""}`);
-  ans.dataset.where = where.join(","); ans.dataset.cut = cutL.map(([id, t]) => id + ":" + t.join("+")).join(","); ans.dataset.safe = safeAdd ? "1" : ""; /* 2026-12-15: 점검 도구가 읽어요 */
+  ans.dataset.where = where.join(","); ans.dataset.cut = cutL.map(([id, t]) => id + ":" + t.join("+")).join(","); /* 2026-12-15: 점검 도구가 읽어요 */
   ans._share = picks.length ? askShare(picks) : ""; askLast = { key, el: ans }; /* 같은 물음이 바로 또 오면 이 답으로 */
   const more5 = ASK_LIM.day - agGet().n; if (c.cut) askBar("같은 말이 되풀이돼서 한 번만 보냈어요."); else if (!agOff() && more5 > 0 && more5 <= 5) askBar(`오늘은 AI에게 ${more5}번 더 물어보실 수 있어요.`);
 }
