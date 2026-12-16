@@ -321,6 +321,8 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
 /* 지난 연습 (2026-12-12 지훈 님 요청: 오늘의 질문 연습을 이 기기에만 남겨 다시 보기 · 같은 날 13:37: 질문별로 정리하고 변화가 보이게) */
 .nw-logbtn { margin-top: 0.4rem; min-height: 44px; padding: 0.3rem 0.7rem; border: 0; border-radius: 6px; background: none; color: rgba(239, 232, 220, 0.86); font: inherit; font-size: 0.9rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.22em; cursor: pointer; }
 .nw-logbtn:hover { color: #FBF6EC; }
+/* 2026-12-16 지훈님 요청: '지난 연습 N개 보기'와 '첫 장면 다시 보기'를 한 줄에 */
+.nw-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.6rem; }
 .nw-logbtn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .nw-logbtn[hidden] { display: none; }
 .nw-keep { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; padding-top: 0.75rem; border-top: 1px dashed var(--line); }
@@ -531,7 +533,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
         <p class="nw-line">아이의 말이 끝나면 3초가 흘러가요. 그 안에 소리 내어 대답해 보세요.</p>
         <button class="nw-cta" type="button" data-nw-live>질문 듣기</button>
         <p class="nw-cta-note">3분이면 충분해요 · 질문은 날마다 하나씩 바뀌어요</p>
-        ${logLinkHtml() /* 2026-12-12 지훈 님 요청: 이 기기에 남겨 둔 연습이 있을 때만 '지난 연습 N개 보기' */}
+        <div class="nw-links">${logLinkHtml() /* 2026-12-12 지훈 님 요청: 이 기기에 남겨 둔 연습이 있을 때만 '지난 연습 N개 보기' */}${firstLinkHtml() /* 2026-12-16 15:27 지훈님 요청: 처음 온 분의 첫 장면(qp-first.js)을 다시 볼 수 있게 */}</div>
       </div>` : "";
     const doubtHead = live
       ? `<${H2} class="nw-title nw-title2" id="nwDoubtT"><span>의심하는 아이는 믿음에서</span> <span>멀어지는 중일까요, 다가오는 중일까요?</span></${H2}>`
@@ -923,7 +925,9 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     });
     return d;
   }
-  function openTry(s, back, hop) {
+  /* said = { ai }: 2026-12-16 15:51 지훈님 요청("첫 연출이 끝나면 다시 원래대로 돌아왔으면") — 첫 장면에서 이미 묻고 3초를 셌으니 '3초가 지났어요'부터 열어요.
+     ai는 첫 장면이 흐르는 동안 미리 알아본 값이에요(적은 말을 AI에 보내는지 아닌지를 처음부터 바르게 알려야 해서) */
+  function openTry(s, back, hop, said) {
     if (!s) return;
     LOGV = null; /* 2026-12-12: 지난 연습에서 '이 질문 다시 연습하기'로 왔으면 목록 상태는 비워요 */
     const ph = EVERY.find(e => e.scene === s.id) || null, anon = !!(ph && ph.anon), as = (ph && ph.as) || null;
@@ -948,7 +952,8 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       ai: null, heard: false };
     resetTalk(T);
     const Q = AI();
-    if (Q) Q.ready().then(ok => { T.ai = !!ok; }).catch(() => { T.ai = false; }); else T.ai = false;
+    if (said) T.ai = !!(Q && said.ai);
+    else if (Q) Q.ready().then(ok => { T.ai = !!ok; }).catch(() => { T.ai = false; }); else T.ai = false;
     const d = dialogEl(), top = d.querySelector(".nw-try-top"), img = top.querySelector("img");
     if (ph) { img.srcset = `img/${ph.src}-s.jpg 640w, img/${ph.src}.jpg 1600w`; img.sizes = "(min-width: 760px) 700px, 100vw"; img.src = `img/${ph.src}.jpg`; img.alt = ph.alt; }
     else { img.removeAttribute("srcset"); img.removeAttribute("src"); img.alt = ""; }
@@ -957,9 +962,9 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     d.setAttribute("aria-label", `오늘의 질문 · ${T.who}`);
     /* 2026-12-14 목소리: 처음 온 분의 첫 연습이면 누른 이 순간에 아이의 첫 질문을 틀어요(휴대폰은 누른 순간에만 소리를 낼 수 있어요).
        '다시 3초'(귀띔)로 연 연습은 빼요. 소리가 시작되면 '들었음'을 이 기기에 적어 두고, 다음부터는 '듣기' 단추로만 */
-    T.voice = voHas(T) && !T.hint && voFirst();
+    T.voice = !said && voHas(T) && !T.hint && voFirst();
     if (T.voice) voPlay("q-" + s.id).then(voMark).catch(() => { T.voice = false; });
-    step("ask");
+    if (said) { T.heard = true; step("say"); } else step("ask");
     if (!d.open) d.showModal();
   }
   /* 같은 질문으로 처음부터(다시 3초) */
@@ -1533,6 +1538,9 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   const logCount = () => canStore() ? logLoad().length : 0;
   const logBtnText = n => `지난 연습 ${n}개 보기`;
   /* 첫 화면 '질문 듣기' 아래: 남겨 둔 연습이 있을 때만 보여요 */
+  /* 2026-12-16 15:27 지훈님 요청("이미 한번 경험을 해 본 사람에게 매번 보여 주면 불필요"): 첫 장면은 처음 한 번만 저절로 열리고, 그다음부터는 이 단추로만.
+     '들어올 때마다 보기' 칸은 첫 화면이 지저분해지지 않게(15:51) 이 단추를 눌렀을 때 나오는 알림 화면에 있어요 */
+  function firstLinkHtml() { return window.QPFirst && !EN() ? `<button class="nw-logbtn" type="button" data-nw-first>첫 장면 다시 보기</button>` : ""; }
   function logLinkHtml() { const n = logCount(); return `<button class="nw-logbtn" type="button" data-nw-log data-n="${n}"${n ? "" : " hidden"}>${esc(logBtnText(n))}</button>`; }
   function paintLogLinks() {
     const n = logCount();
@@ -2063,7 +2071,20 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     }
   }
   /* '오늘의 질문' 단추와 '연습 메뉴로 바로 가기' 단추 */
+  /* 2026-12-16 지훈님 요청: 첫 장면(qp-first.js). 저절로(처음 온 분) 또는 '첫 장면 다시 보기'로 열고, 3초까지 보면 원래 연습 창으로 이어져요. 건너뛰면 첫 화면 그대로예요 */
+  function playFirst(again, back) {
+    if (!window.QPFirst || EN()) return;
+    const Q = AI(), ai = Q ? Promise.race([Q.ready().catch(() => false), new Promise(r => setTimeout(() => r(false), 3000))]) : Promise.resolve(false);
+    const ph = EVERY.find(e => e.scene === "pet"); if (ph) { const i = new Image(); i.sizes = "(min-width: 760px) 700px, 100vw"; i.srcset = `img/${ph.src}-s.jpg 640w, img/${ph.src}.jpg 1600w`; } /* 이어질 창의 사진을 미리 받아 둬요 */
+    QPFirst.open({ again, done: x => x.finished ? ai.then(ok => openTry(scenOf("pet"), back || document.querySelector("[data-nw-live]"), 0, { ai: ok })) : null });
+  }
+  /* 사이트에 들어온 순간 첫 화면일 때만 index.html 맨 끝에서 한 번 불러요. 카톡에서 기본 브라우저로 넘기는 중이거나 검색 로봇이면 열지 않아요 */
+  function firstTime() {
+    if (!window.QPFirst || EN() || window.QP_KAKAO_OUT || /bot\/|crawl|spider|slurp|Yeti|Daum\/|Lighthouse|InspectionTool/i.test(navigator.userAgent || "")) return;
+    if (QPFirst.should()) playFirst(false);
+  }
   function bind(root) {
+    (root || document).querySelectorAll("[data-nw-first]").forEach(b => b.addEventListener("click", () => playFirst(true, b)));
     (root || document).querySelectorAll("[data-nw-live]").forEach(b => b.addEventListener("click", () => openTry(todayScene(), b)));
     /* 2026-12-12 지훈 님 요청: '지난 연습 N개 보기' — 이 기기에 남겨 둔 연습 목록 */
     (root || document).querySelectorAll("[data-nw-log]").forEach(b => b.addEventListener("click", () => openLog(b)));
@@ -2077,5 +2098,5 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       if (h) { h.tabIndex = -1; try { h.focus({ preventScroll: true }); } catch (e) {} }
     }));
   }
-  window.QPLanding = { html, compact, bind, ensureCss, openToday: back => openTry(todayScene(), back), openLog: back => openLog(back) };
+  window.QPLanding = { html, compact, bind, ensureCss, firstTime, openToday: back => openTry(todayScene(), back), openLog: back => openLog(back) };
 })();
