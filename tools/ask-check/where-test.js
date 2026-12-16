@@ -5,6 +5,8 @@
 
    쓰는 법(Claude가 돌려요): 크롬에서 https://note.christculture.net/library.html 을 열고 이 파일 내용을 그 페이지에서 실행.
    - 페이지의 askWherePrompt를 쓸 수 있으면 그것을, 아니면 아래 P(15:0x에 잰 글과 글자까지 같음)를 써요. library.html의 글을 바꿨는데 페이지에서 못 읽으면 P도 같이 바꾸기.
+   - 2026-12-16 지훈님 요청(15:30 1~3번 고치기에 '네, 좋습니다'): 쓴 사람(선생님 · 부모 · 본인)을 맞혔는지도 함께 셈(whoN · whoOk). live-cases.json의 who를 쓰고, 안 적힌 물음은 모두 선생님이어야 해요.
+     고민 물음(group '고민')은 처지 · 찾는 것 대신 쓴 사람만 봐요(앞 이야기가 있어야 하는 물음은 빼고).
    - AI를 물음마다 한 번 불러요(하이쿠, 짧은 글). 결과는 window.__WT와 이 브라우저 localStorage '__WHERE_TEST'에 남아요.
    - '직접' 두 처지는 사이트처럼 물음에 보여 주다 · 건네다 같은 말이 있을 때만 따른 점수(guard)도 함께 셈(library.html ASK_GIVE와 같은 식). */
 (async () => {
@@ -64,26 +66,29 @@
     ['s11', '박해 시대 이야기를 중고등부에 들려줄 책이 있나요', ['res'], [], null],
     ['s12', '다음 달에 어린이들과 할 만한 게 있을까요', ['make'], [], null]
   ];
-  const C = await fetch('tools/ask-check/live-cases.json?nc' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(x => window.__CASES || x);
+  const C0 = await fetch('tools/ask-check/live-cases.json?nc' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(x => window.__CASES || x), C = C0.filter(c => !c.before && !c.tap), WHO = Object.fromEntries(C.map(c => [c.key, [c.who || '', ...(c.whoOk || []).map(w => w === '선생님' ? '' : w)]])), WORRY = new Set(C.filter(c => c.group === '고민').map(c => c.key));
   const items = C.map(c => [c.key, c.q, ...(G[c.key] || [[], c.kind ? ['어린아이에게 직접', '청소년에게 직접'] : []])]).concat(X).concat(S.map(([k, q]) => [k, q, [], ['어린아이에게 직접', '청소년에게 직접']])), KD = {}; C.forEach(c => { KD[c.key] = [c.kindAi || c.kind || (c.key === 'offtopic' ? [] : ['res']), c.region || (c.kind ? null : []), c.month || null]; }); X.forEach(x => { KD[x[0]] = [['res'], [], null]; }); S.forEach(([k, , a, b, m]) => { KD[k] = [a, b, m]; });
   const same = (a, b) => [...a].sort().join() === [...b].sort().join();
   const score = (tags, must, okx) => { const set = new Set(tags || []); const miss = must.filter(t => !set.has(t)), extra = [...set].filter(t => !must.includes(t) && !okx.includes(t)); return { ok: tags !== null && !miss.length && !extra.length, miss, extra }; };
-  const out = window.__WT = { n: 0, ok: 0, okGuard: 0, kindN: 0, kindOk: 0, rows: [], ms: [], done: false, prompt: PF === P ? 'file P' : 'page askWherePrompt' };
+  const out = window.__WT = { n: 0, ok: 0, okGuard: 0, whoN: 0, whoOk: 0, kindN: 0, kindOk: 0, rows: [], ms: [], done: false, prompt: PF === P ? 'file P' : 'page askWherePrompt' };
   for (const [key, q, must, okx] of items) {
-    const t0 = Date.now(); let tags = null, raw = '', got = null;
+    const t0 = Date.now(); let tags = null, raw = '', got = null, who = null;
     try {
       const r = await fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ input: PF(q), tier: 'quick', json: true }) });
       const d = await r.json().catch(() => ({})); raw = String(d.text || d.error || r.status);
-      const x = String(d.text || ''), a = x.indexOf('{'), b = x.lastIndexOf('}'); const j = JSON.parse(a >= 0 && b > a ? x.slice(a, b + 1) : x); tags = Array.isArray(j.where) ? (LAB.whereOk ? LAB.whereOk(j.where) : j.where) : null; /* 사이트가 읽는 그대로 */ if (LAB.read) { got = LAB.read(j); if (LAB.settle) got = LAB.settle(got, q, null, true); }
+      const x = String(d.text || ''), a = x.indexOf('{'), b = x.lastIndexOf('}'); const j = JSON.parse(a >= 0 && b > a ? x.slice(a, b + 1) : x); tags = Array.isArray(j.where) ? (LAB.whereOk ? LAB.whereOk(j.where) : j.where) : null; /* 사이트가 읽는 그대로 */ if (LAB.who) who = LAB.who(j); if (LAB.read) { got = LAB.read(j); if (LAB.settle) got = LAB.settle(got, q, null, true); }
     } catch (e) { raw = raw || String(e); }
+    if (/rate_limited/.test(raw)) { await new Promise(r => setTimeout(r, 30000)); out.slow = (out.slow || 0) + 1; if (out.slow < 20) { items.push([key, q, must, okx]); continue; } } /* 2026-12-16: 1초쯤 쉬지 않고 부르면 AI 쪽 1분 한도에 걸려요 → 쉬었다가 그 물음을 맨 뒤에서 다시 */
     out.ms.push(Date.now() - t0);
     const s1 = score(tags, must, okx), g = tags === null ? null : tags.filter(t => !/직접$/.test(t) || GIVE.test(q)), s2 = score(g, must, okx);
+    let wok = null; if (who !== null) { wok = (WHO[key] || ['']).includes(who); out.whoN++; if (wok) out.whoOk++; }
+    if (WORRY.has(key)) { out.rows.push({ key, who, whoOk: wok, tags, ok: true, okGuard: true, kindOk: null, raw: tags === null ? raw.slice(0, 120) : '' }); try { localStorage.setItem('__WHERE_TEST', JSON.stringify(out)); } catch (e) {} await new Promise(r => setTimeout(r, 1000)); continue; }
     out.n++; if (s1.ok) out.ok++; if (s2.ok) out.okGuard++;
     const kd = KD[key]; let kok = null; if (got && kd) { kok = same(got.kinds, kd[0]) && (!kd[1] || same(got.regions, kd[1])) && (!kd[2] || same(got.months.map(String), kd[2].map(String))); out.kindN++; if (kok) out.kindOk++; }
-    out.rows.push({ kindOk: kok, got: got ? [got.kinds.join('+'), got.regions.join('+'), got.months.join('+'), got.abroad ? '해외' : ''].join('|') : '', key, ok: s1.ok, okGuard: s2.ok, tags, miss: s1.miss, extra: s1.extra, raw: tags === null ? raw.slice(0, 120) : '' });
+    out.rows.push({ who, whoOk: wok, kindOk: kok, got: got ? [got.kinds.join('+'), got.regions.join('+'), got.months.join('+'), got.abroad ? '해외' : ''].join('|') : '', key, ok: s1.ok, okGuard: s2.ok, tags, miss: s1.miss, extra: s1.extra, raw: tags === null ? raw.slice(0, 120) : '' });
     try { localStorage.setItem('__WHERE_TEST', JSON.stringify(out)); } catch (e) {}
-    await new Promise(r => setTimeout(r, 400));
+    await new Promise(r => setTimeout(r, 1000));
   }
   out.done = true; try { localStorage.setItem('__WHERE_TEST', JSON.stringify(out)); } catch (e) {}
 })();
-'started — window.__WT / localStorage __WHERE_TEST 에서 n · ok · okGuard(처지) · kindN · kindOk(찾는 것 · 지역 · 달) · rows를 보세요'
+'started — window.__WT / localStorage __WHERE_TEST 에서 n · ok · okGuard(처지) · whoN · whoOk(쓴 사람) · kindN · kindOk(찾는 것 · 지역 · 달) · rows를 보세요'
