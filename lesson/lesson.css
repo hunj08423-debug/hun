@@ -79,3 +79,12 @@ figcaption b{display:block;font-size:18px;color:var(--ink);margin-bottom:4px}
 @media(max-width:390px){#home{font-size:18px}#browse{font-size:15px;gap:5px}#browse svg{display:none}h1{font-size:36px}#found .actions>*{flex-basis:100%}}
 
 #home{padding:0;border:0;min-height:46px;font-weight:700} #return{display:inline-flex;min-height:44px;align-items:center}footer{flex-wrap:wrap;column-gap:14px;row-gap:0}
+#photo{padding-inline:10px;font-size:clamp(17px,5vw,20px)}
+#related{margin-top:18px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:15px 17px}
+#related p{font-size:16px}
+#overview{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:12px;padding-top:11px;color:var(--blue);text-decoration:none}
+#overview small{display:block;color:var(--muted);font-size:14px}
+#overview strong{font-size:19px;font-weight:500}
+#overview>span:last-child{font-size:24px;color:var(--gold)}
+#overview:hover strong{text-decoration:underline}
+#related,#scan{scroll-margin-block:20px}

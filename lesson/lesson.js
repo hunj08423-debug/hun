@@ -35,31 +35,32 @@ function picture(id,a){
   el(id).alt=a.alt;
 }
 picture('cover',initial);say('quote',initial.q);
-const aliases={'창':'창세기','마':'마태복음','막':'마가복음','눅':'누가복음','요':'요한복음','행':'사도행전'};
-const clean=s=>s.normalize('NFKC').replace(/[‐‑〜～–—−]/g,'~').replace(/[\t ]+/g,' ').trim();
-function parse(s){
- const p=clean(s).replace(/\s/g,'').match(/^(창세기|마태복음|마가복음|누가복음|요한복음|사도행전|창|마|막|눅|요|행)(\d{1,3})(?:[:장](\d{1,3})절?(?:(?:~|-|부터)(\d{1,3})절?(?:까지)?)?|장)?$/);
- if(!p)return null;
- const [,book,ch,start,end]=p;
- const a=Number(start||1),b=Number(end||start||999);
- if(+ch<1||!a||a>b)return null;
- return [aliases[book]||book,+ch,a,b,!!start];
-}
-function refLabel([book,c,s,e,has=true]){
- return book+' '+c+(has?':'+s+(e===s?'':'~'+e):'장');
-}
 function matches(p){
  return art.filter(({ref:[book,c,s,e]})=>p[0]===book&&p[1]===c&&p[2]<=e&&p[3]>=s);
 }
-function scanRefs(text){
- const list=new Set();
- const re=/(?:^|[^가-힣])((?:창\s*세\s*기|마\s*태\s*복\s*음|마\s*가\s*복\s*음|누\s*가\s*복\s*음|요\s*한\s*복\s*음|사\s*도\s*행\s*전|창|마|막|눅|요|행)\s*\d{1,3}\s*(?:[:장]\s*\d{1,3}\s*절?(?:\s*(?:~|-|부터)\s*\d{1,3}\s*절?)?|장))(?!\s*(?:[:\d~;?'’/\-]|부터))/g;
- for(const m of clean(text).replace(/(\d);(?=\d)/g,'$1:').matchAll(re)){
-  const p=parse(m[1]);if(p)list.add(refLabel(p));
- }
- return [...list];
+const notice=s=>{
+ say('note',s);el('note').hidden=!s;el('related').hidden=true;
+};
+function related(p){
+ const item=overview(p);
+ notice('');
+ say('unavailable',refLabel(p)+'에 맞는 그림은 아직 없어요.');
+ say('overviewTitle',item.title+' 보기');
+ el('overview').href=item.href;
+ el('related').hidden=false;
+ el('related').scrollIntoView({block:'nearest'});
 }
-const notice=s=>{say('note',s);el('note').hidden=!s};
+el('verse').addEventListener('input',()=>{
+ notice('');
+ if(!el('candidates').childElementCount)el('scan').hidden=true;
+});
+function selectRef(ref){
+ el('verse').value=ref;
+ notice('');
+ const p=parse(ref);
+ if(!matches(p).length)related(p);
+ else el('verse').scrollIntoView({block:'nearest'});
+}
 let current=null,loading=false;
 function start(){
  el('found').hidden=true;el('start').hidden=false;window.scrollTo(0,0);
@@ -94,9 +95,9 @@ for(const dialog of document.querySelectorAll('dialog')){
 el('lookup').onsubmit=e=>{
  e.preventDefault();if(loading)return;
  const p=parse(el('verse').value);
- if(!p){notice('책 이름과 장절을 하나만 입력해 주세요. 예) 요 1:5, 누가복음 2장 8절. 다른 본문은 ‘본문 30곳 보기’에서 확인하세요.');return}
+ if(!p){notice('책 이름과 장절을 확인해 주세요. 예) 아모스 4장, 요 1:5, 누가복음 2장 8절');return}
  const sample=matches(p);
- if(!sample.length){notice('이 장절과 겹치는 그림은 아직 없어요. ‘본문 30곳 보기’에서 준비된 그림을 확인해 주세요.');return}
+ if(!sample.length){related(p);return}
  if(sample.length>1||!p[4])browse(sample);else result(sample[0]);
 };
 action('show',()=>{
@@ -137,10 +138,12 @@ async function readImage(blob,isSample=false){
     workerBlobURL:false,workerPath:'lesson/ocr/reader.js',cacheMethod:'none',errorHandler:()=>{},
     logger:o=>{if(o.status==='recognizing text')say('progress','장절을 찾고 있어요… '+Math.round(o.progress*100)+'%')}
   }),stop]);
-  const read=async (mode,ratio)=>{
+  const read=async (mode,ratio,portion=1)=>{
    const buffer=document.createElement('canvas');
-   buffer.width=Math.round(canvas.width*ratio);buffer.height=Math.round(canvas.height*ratio);
-   buffer.getContext('2d').drawImage(canvas,0,0,buffer.width,buffer.height);
+   buffer.width=Math.max(1,Math.round(canvas.width*ratio));
+   const fullHeight=Math.max(1,Math.round(canvas.height*ratio));
+   buffer.height=Math.max(1,Math.round(fullHeight*portion));
+   buffer.getContext('2d').drawImage(canvas,0,0,buffer.width,fullHeight);
    const pictureData=new Uint8Array(await (await new Promise(resolve=>buffer.toBlob(resolve,'image/png'))).arrayBuffer());
    await worker.setParameters({tessedit_pageseg_mode:mode,user_defined_dpi:'180',
      tessedit_char_blacklist:"'‘’“”「」\"/;?\\|!"});
@@ -148,17 +151,30 @@ async function readImage(blob,isSample=false){
    return scanRefs(res.data.text);
   };
   const line=canvas.width>canvas.height*4;
-  let refs=await Promise.race([read(line?'7':'6',line?Math.min(1,110/canvas.height):1),stop]);
+  // 성경 한 쪽은 쪽수와 장 제목이 있는 상단부터 읽는다. 본문을 세로로 압축하지 않는다.
+  let refs=[];
+  if(canvas.height>=canvas.width*0.8){
+   refs=await Promise.race([read('11',Math.min(1,1100/canvas.width),0.20),stop]);
+  }
+  if(!refs.length)refs=await Promise.race([read(line?'7':'6',line?Math.min(1,110/canvas.height):1),stop]);
+  // 한 줄짜리 사진에서 콜론이 숫자로 뭉개지면 다른 글자 크기로 다시 읽는다.
+  if(!refs.length&&line&&canvas.height>110){
+   refs=await Promise.race([read('7',Math.min(1,142/canvas.height)),stop]);
+  }
   if(!refs.length)refs=await Promise.race([read('11',line?1:0.8),stop]);
   if(!refs.length&&line)refs=await Promise.race([read('7',0.58),stop]);
   if(!refs.length){
-    say('progress','장절을 정확히 읽지 못했어요. 성경 책 이름과 숫자를 한 줄로 가까이 찍거나 아래에 직접 입력해 주세요.');
+    say('progress','책 이름과 장을 찾지 못했어요. ‘아모스 4장’처럼 제목 부분만 가까이 찍거나 아래에 입력해 주세요.');
+  }else if(refs.length===1){
+    const ref=refs[0];
+    const guide=matches(parse(ref)).length?' 맞으면 ‘그림 찾기’를 눌러 주세요.':'';
+    say('progress',(isSample?'예시':'사진')+'에서 장절을 읽었어요.'+guide);
+    selectRef(ref);
   }else{
-    say('progress',(isSample?'예시에서 ':'')+(refs.length>1?'여러 본문을 찾았어요. 하나를 골라 확인해 주세요.':'읽은 장절을 확인하고 ‘그림 찾기’를 눌러 주세요.'));
-    if(refs.length===1){el('verse').value=refs[0]}
-    else for(const ref of refs){
+    say('progress','여러 본문을 찾았어요. 하나를 골라 주세요.');
+    for(const ref of refs){
       const b=document.createElement('button');b.textContent=ref;
-      b.onclick=()=>{el('verse').value=ref;el('verse').focus();notice('')};
+      b.onclick=()=>selectRef(ref);
       el('candidates').append(b);
     }
   }
@@ -167,8 +183,8 @@ async function readImage(blob,isSample=false){
  }finally{
   clearTimeout(timer);
   if(worker)worker.terminate();
-
-  lock(false);el('scan').scrollIntoView({block:'nearest'});
+  lock(false);
+  (el('related').hidden?el('scan'):el('related')).scrollIntoView({block:'nearest'});
  }
 }
 action('photo',()=>el('file').click());
