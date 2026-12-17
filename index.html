@@ -423,7 +423,85 @@ details.guide .g-h { font-weight: 700; font-size: 0.85rem; color: var(--muted); 
 .ab-faq dd { margin: 0.25rem 0 0; color: var(--muted); }
 </style>
 <link rel="stylesheet" href="editorial-theme.css?v=20261203.3">
-</head>
+<style>
+.hm-sit.hm-photo{color:var(--accent);font-weight:700}
+.hm-photo span{display:inline-flex;align-items:center;gap:.52em}
+.hm-photo svg{width:1.22em;height:1.22em;flex:none}
+.hm-more{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(24px,4vw,50px);align-items:center}
+.hm-more .hm-intro{display:grid;gap:.6rem;text-wrap:pretty}
+.hm-more .hm-intro h2{text-wrap:balance;letter-spacing:-.035em}
+.hm-more .hm-shelf-w{align-self:center;min-width:0;padding:12px 0;gap:0;container:shelf / inline-size}
+.hm-shelf-w .browse-tip{font-size:1rem;letter-spacing:-.022em;color:#25473b;text-align:center;margin:0 0 14px}
+.hm-shelf-w .hm-shelf{isolation:isolate;display:grid;position:relative;align-items:end;grid-template-columns:repeat(5,minmax(0,1fr));padding:10px 4.5% 0;gap:3%;border:0;background:radial-gradient(ellipse at 50% 99%,#795f3417,transparent 72%)}
+.hm-shelf-w .hm-shelf::after{content:"";position:absolute;bottom:-11px;left:0;width:100%;height:12px;border-radius:2px;background:linear-gradient(#be9562 0 20%,#976c3f 24%,#76522e 96%);box-shadow:0 6px 9px #39230e2b}
+.hm-shelf-w .hm-shelf a.hb{display:block;min-height:148px;max-width:100%;position:relative;text-align:left;overflow:hidden;padding:0;box-shadow:inset 3px 0 5px #0002,2px 3px 3px #462e1226,5px 2px 8px #49280822;text-decoration:none;border-radius:3px 3px 1px 1px;border:0;transition:transform .2s ease,box-shadow .2s}
+.hm-shelf-w .hm-shelf a.hb:before{content:"";position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(90deg,#0003,transparent 4%,#fff2 7%,#0003 10%,transparent 13%,transparent 95%,#0002),repeating-linear-gradient(0deg,#fff1 0 1px,transparent 1px 3px);pointer-events:none}
+.hm-shelf-w a.hb:focus-visible{outline:3px solid #805221;outline-offset:4px}
+.hm-shelf-w .hm-shelf a.hb:hover,.hm-shelf-w .hm-shelf a.hb:focus-visible{transform:translateY(-9px) rotate(-1.8deg);box-shadow:2px 10px 11px #42291240}
+.hm-shelf-w .hbi{position:relative;display:flex;flex-direction:column;justify-content:start;align-items:start;height:100%;padding:15px 6px 11px 16%;gap:8px;box-sizing:border-box;overflow:hidden}
+.hm-shelf-w .hba,.hm-shelf-w .hbp{font-size:clamp(11px,.9vw,14px);line-height:1.35;word-break:normal;overflow-wrap:anywhere;opacity:.95;font-weight:400}
+.hm-shelf-w .hbn{font-family:var(--serif,"Gowun Batang",serif);font-size:clamp(14px,1.27vw,20px);letter-spacing:-.045em;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere;font-weight:700}
+.hm-shelf-w .hbp{margin-top:auto}
+.hm-shelf-w .cover-note{margin:22px 0 0;text-align:center;font-size:.86rem;color:#575b50}
+.hm-shelf-w .hbn{margin-top:4px;display:block}
+@media(min-width:621px){
+  .hm-shelf-w .hm-shelf a.hb{container-type:inline-size}
+  .hm-shelf-w .hbn{font-size:clamp(14px,18cqi,19px)}
+  .hm-shelf-w .hba,.hm-shelf-w .hbp{font-size:clamp(11px,13.7cqi,14px);word-break:keep-all;text-wrap:balance}
+}
+@media(max-width:1110px){
+  .hm-more{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}
+  .hm-more .hm-intro h2{font-size:clamp(1.45rem,3.22vw,1.8rem)}
+  .hm-more .hm-more-act{gap:.3rem 1rem}
+  .hm-more .hm-more-act .btn{padding-inline:1rem}
+}
+@media(min-width:621px) and (max-width:760px){
+  .hm-more{grid-template-columns:minmax(0,1.37fr) minmax(0,1fr);padding-inline:3vw;gap:3vw}
+}
+@container shelf (max-width:475px){
+  .hm-shelf-w .hm-shelf{grid-template-columns:repeat(4,minmax(0,1fr));gap:3%;padding-inline:3%}
+  .hm-shelf-w .hm-shelf a.hb:nth-child(n+5){display:none}
+  .hm-shelf-w .hbi{padding:14px 5px 10px 15%}
+
+}
+@container shelf (max-width:365px){
+  .hm-shelf-w .hm-shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hm-shelf-w .hm-shelf a.hb:nth-child(n+4),.hm-shelf-w .browse-tip span{display:none}
+}
+@container shelf (max-width:249px){
+  .hm-shelf-w .hm-shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;padding-inline:6%}
+  .hm-shelf-w .hm-shelf a.hb:first-child{display:none}
+}
+@media(max-width:620px){
+  .hm-more{grid-template-columns:minmax(0,1fr) clamp(102px,29vw,142px);gap:1rem .85rem;padding:1.4rem clamp(14px,4vw,22px);align-items:center}
+  .hm-more .hm-more-t{display:contents}
+  .hm-more .hm-intro{grid-area:1/1;gap:.45rem;min-width:0;overflow-wrap:anywhere}
+  .hm-more .hm-intro h2{font-size:clamp(1.2rem,5.6vw,1.55rem);line-height:1.38}
+  .hm-more .hm-sits,.hm-more .hm-more-act{grid-column:1/-1}
+  .hm-more .hm-more-act{justify-content:space-between;gap:.4rem .5rem}
+  .hm-more .hm-more-act .btn{padding-inline:.72rem}
+  .hm-more .hm-shelf-w{grid-area:1/2;padding:.6rem 0 0}
+  .hm-shelf-w .hm-shelf{padding:0 4%;gap:4%}
+  .hm-shelf-w .hm-shelf a.hb{height:9.25rem!important;min-height:138px}
+  .hm-shelf-w .hm-shelf a.hb:nth-child(3){height:8.65rem!important;min-height:126px}
+  .hm-shelf-w .hm-shelf::after{height:7px;bottom:-6px}
+  .hm-shelf-w .hbi{justify-content:center;align-items:center;padding:7px 0 7px 8%}
+  .hm-shelf-w .hba,.hm-shelf-w .hbp,.hm-shelf-w .cover-note{display:none}
+  .hm-shelf-w .hbn{writing-mode:vertical-rl;font-size:1rem;letter-spacing:.015em;white-space:nowrap;margin:0;text-orientation:upright}
+  .hm-shelf-w .browse-tip{order:1;margin:14px 0 0;font-size:.83rem}
+}
+@media(max-width:365px){
+  .hm-shelf-w .browse-tip{font-size:.77rem;white-space:nowrap}
+  .hm-more{gap:.8rem .65rem;grid-template-columns:minmax(0,1fr) 98px}
+  .hm-more .hm-more-act{flex-direction:column;align-items:stretch;text-align:center}
+  .hm-more .hm-more-act a{justify-content:center}
+}
+html[lang=en] .hm-shelf-w .browse-tip{white-space:normal}
+html[lang=en] .hm-shelf-w .hbi{justify-content:center}
+html[lang=en] .hm-shelf-w .hba,html[lang=en] .hm-shelf-w .hbp{display:none}
+@media(max-width:620px){html[lang=en] .hm-shelf-w .hbn{text-orientation:mixed;font-size:.86rem;white-space:normal;line-height:1.22}}
+@media(prefers-reduced-motion:reduce){.hm-shelf-w .hm-shelf a.hb{transition:none!important}}
+</style></head>
 <body data-page="dialogue">
 <div class="wrap">
   <header class="top">
@@ -869,21 +947,25 @@ function homeQsHtml() {
     </section>`;
 }
 function homeMoreHtml() {
+  const en = window.QP_LANG === "en";
+  const total = Object.keys(RES).filter(id => !(META[id] || {}).fail).length;
   const sits = HOME_SITS.map(id => SITS.find(x => x.id === id)).filter(Boolean);
   const book = ([id, bc, bt, h]) => {
-    const r = RES[id]; if (!r) return "";
+    const r = RES[id]; if (!r || (META[id]||{}).fail) return "";
     const p = String(r.by || "").split(" · ");
-    return `<span class="hb" style="height:${h};background:${bc};color:${bt}"><span class="hbi"><span class="hba">${esc(p[0] || "")}</span><span class="hbn">${esc(r.title)}</span><span class="hbp">${esc(p.length > 1 ? p[p.length - 1].replace(/\s*\(\d{4}\)\s*$/, "") : "")}</span></span></span>`;
+    return `<a class="hb" aria-label="${esc(en && window.QP_T ? window.QP_T(r.title) : r.title)}${en ? "" : " 상세 보기"}" href="library.html?res=${encodeURIComponent(id)}" style="height:calc(${h} + 3.75rem);background:${bc};color:${bt}"><span class="hbi"><span class="hba">${esc(id==="book-drama"?(en?"Goheen & Bartholomew":"고힌 · 바르톨로뮤"):p[0] || "")}</span><span class="hbn">${esc(r.title.split(" (")[0])}</span><span class="hbp">${esc(p.length > 1 ? p[p.length - 1].replace(/\s*\(\d{4}\)\s*$/, "") : "")}</span></span></a>`;
   };
   return `<section class="hm-more" aria-labelledby="hmMoreT">
       <div class="hm-more-t">
-        <p class="hm-more-k">자료 길잡이</p>
+        <div class="hm-intro"><p class="hm-more-k">자료 길잡이</p>
         <h2 class="hm-h2" id="hmMoreT">더 많은 이야기가 궁금하다면?</h2>
-        <p>믿지 않는 가족과 이야기할 때, 공과를 준비할 때, 아이 신앙이 흔들릴 때. 책·영상·강의·상담 기관까지 자료 ${Object.keys(RES).filter(id => !(META[id] || {}).fail).length}개를 상황별로 골라 두었어요.</p>
-        <ul class="hm-sits">${sits.map(x => `<li><a class="hm-sit" href="library.html?sit=${encodeURIComponent(x.id)}">${esc(x.name)}<b aria-hidden="true">›</b></a></li>`).join("")}</ul>
-        <div class="hm-more-act"><a class="btn" href="library.html">자료 길잡이 열기</a><a href="library.html#sit">상황 ${SITS.length}가지 모두 보기</a></div>
+        <p>${en ? "Browse " + total + " resources by situation, including books, videos, courses and support services." : "책·영상·강의·상담 기관 등 자료 " + total + "개를 상황별로 골라 두었어요."}</p>
+        </div><ul class="hm-sits">
+          <li><a class="hm-sit hm-photo" href="lesson.html?from=home"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4.3"/></svg>${en ? "Find a passage by photo (Korean)" : "공과책 사진으로 찾기"}</span><b aria-hidden="true">›</b></a></li>
+          ${sits.map(x => `<li><a class="hm-sit" href="library.html?sit=${encodeURIComponent(x.id)}">${esc(x.name)}<b aria-hidden="true">›</b></a></li>`).join("")}</ul>
+        <div class="hm-more-act"><a class="btn" href="library.html#all">자료 길잡이 열기</a><a href="library.html#sit">상황 ${SITS.length}가지 모두 보기</a></div>
       </div>
-      <div class="hm-shelf-w"><div class="hm-shelf" aria-hidden="true">${HOME_BOOKS.map(book).join("")}</div><p class="small muted">책 표지는 실제 표지가 아니라, 자료 길잡이에서 글자로 만든 표지예요.</p></div>
+      <div class="hm-shelf-w"><p class="browse-tip">${en ? "Pick a book" : "책을 눌러 보세요"}<span>${en ? " to see the review." : ". 소개와 추천 이유를 볼 수 있어요."}</span></p><div class="hm-shelf">${HOME_BOOKS.map(book).join("")}</div><p class="cover-note">${en ? "Covers recreated with text." : "글자로 꾸민 표지입니다."}</p></div>
     </section>`;
 }
 function viewHomeKo() {

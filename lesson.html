@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; connect-src 'self' data: blob: https://christculture.net/bible/data/scenes/index.json; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>공과책 한 쪽  ·  절기와 그림</title>
-<link rel="stylesheet" href="lesson/lesson.css?v=3">
+<link rel="stylesheet" href="lesson/lesson.css?v=4">
 </head>
 <body>
 <div class="wrap" id="site">
 <header><a id="home" class="serif btn" href="feel.html"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 1L35 18 18 35 1 18Z M18 8V28 M11 15H25 M9 18l-3 0 M30 18h-3"/></svg>절기와 그림</a>
-<button id="browse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>본문 30곳 보기</button></header>
+<button id="browse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>그림 모아보기</button></header>
 <main>
 <section id="start" class="layout">
 <div>
 <p class="eyebrow">선생님의 수업 준비</p>
 <h1>공과책 한 쪽</h1>
-<p class="lead">이번 주 성경 본문을 알려 주세요.<br>아이들과 볼 그림과 질문을 찾아드려요.</p>
+<p class="lead">이번 주 성경 본문을 알려 주세요.<br>본문에 맞는 장면 카드와 그림을 찾아드려요.</p>
 <button id="photo" class="primary" aria-describedby="photo-tip photo-assurance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4.3"/></svg>성경·공과책 사진으로 찾기</button>
 <input type="file" accept="image/*" id="file" hidden>
 <p class="help" id="photo-tip">이름과 얼굴은 빼고 성경 장절을 찍어 주세요.</p>
@@ -31,9 +31,14 @@
 <div id="scan" hidden><img id="samplePreview" alt="장절 인쇄 예시" hidden><div id="progress" role="status"></div><div id="candidates"></div></div>
 <form id="lookup">
 <label for="verse">성경 장절 확인 또는 직접 입력</label>
-<div class="row"><input type="text" id="verse" required placeholder="예) 요한복음 1:1~14" autocomplete="off" maxlength="80" spellcheck="false"><button class="secondary" id="find">그림 찾기</button></div>
+<div class="row"><input type="text" id="verse" required placeholder="예) 요한복음 1:1~14" autocomplete="off" maxlength="80" spellcheck="false"><button class="secondary" id="find">자료 찾기</button></div>
 </form>
 <div id="note" role="status" hidden></div>
+<section id="sceneResults" aria-labelledby="sceneTitle" hidden>
+  <h2 id="sceneTitle" aria-live="polite"></h2>
+  <p id="sceneDraft">시안 · 전문가 검수 전</p>
+  <div id="sceneLinks"></div>
+</section>
 <section id="related" hidden aria-label="관련 자료">
   <p id="unavailable" role="status"></p>
   <a id="overview" target="_blank" rel="noopener noreferrer">
@@ -71,11 +76,12 @@
 <dialog id="pick"><div class="dialogtop"><h2>본문 30곳</h2><button autofocus>닫기 ✕</button></div><div id="catalog"></div></dialog>
 <dialog id="info"><div class="dialogtop"><h2>자료와 이용 안내</h2><button autofocus>닫기 ✕</button></div><pre>「그림과 질문 노트」의 ‘절기와 그림’ 여섯 편에 실린 그림 30점과 질문을 그대로 모았습니다. 각 그림 아래에 출처를 밝혔습니다. 교회에서 사용해 보기 위한 파일이며 전문가 검토 전입니다.
 
-성경 66권의 책 이름과 약칭을 알아봅니다. 본문과 겹치는 그림이 없으면 자료 길잡이에서 그 책의 개요 영상을 안내합니다. 사진에서 읽은 장절을 확인한 뒤 ‘그림 찾기’를 눌러 주세요. 사진은 이 화면에서만 처리하며 저장하거나 외부로 보내지 않습니다. 카메라 앱에 남는 사진은 기기 설정에 따라 다릅니다. 자료 길잡이와 원문은 새 탭에서 열립니다.
+성경 66권의 책 이름과 약칭을 알아봅니다. 입력하거나 사진에서 읽은 장절과 겹치는 성경 장면 카드를 원문으로 연결합니다. 장면 카드와 그림이 없으면 자료 길잡이에서 그 책의 개요 영상을 안내합니다. 사진에서 읽은 장절을 확인해 주세요. 장면 목록은 모든 분께 같은 파일로 내려받고 검색은 기기에서 합니다. 사진은 이 화면에서만 처리하며 저장하거나 외부로 보내지 않습니다. 카메라 앱에 남는 사진은 기기 설정에 따라 다릅니다. 장면 카드, 자료 길잡이와 원문은 새 탭에서 열립니다.
 
 <a href="lesson/licenses.txt" target="_blank" rel="noopener">글꼴과 글자 인식 도구 이용 조건 ↗</a></pre></dialog>
 <script src="feel-art.js"></script>
 <script src="lesson/works.js"></script>
 <script src="lesson/references.js?v=2"></script>
-<script src="lesson/lesson.js?v=2"></script>
+<script src="lesson/scenes.js?v=1"></script>
+<script src="lesson/lesson.js?v=3"></script>
 </body></html>
