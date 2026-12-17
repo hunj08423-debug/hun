@@ -1040,13 +1040,13 @@ function walkText(w){
 function openFromHash(){
   const m = /^#(walk|place|make|art)-([a-z0-9_]+)$/.exec(location.hash) || /[?&]open=(walk|place|make|art)-([a-z0-9_]+)/.exec(location.search);
   if (!m) return;
-  if (m[1] === "make" || m[1] === "art") { if (!(m[1] === "make" ? findMake(m[2]) : findArt(m[2]))) return; SHEET = {k:m[1], id:m[2]}; const [ti, h] = sheetHtml(m[1], m[2]); openSheet(ti, h); return; }
+  if (m[1] === "make" || m[1] === "art") { if (!(m[1] === "make" ? findMake(m[2]) : findArt(m[2]))) return; SHEET = {k:m[1], id:m[2]}; const [ti, h] = sheetHtml(m[1], m[2]); openSheet(ti, h, SHEET); return; }
   const k = m[1] === "walk" ? "walk" : "go", x = k === "walk" ? findWalk(m[2]) : findPlace(m[2]);
   if (!x) return;
   if (document.querySelector('meta[name="qp-mobile"]')) { try { sessionStorage.setItem("m-feel-tab", "go"); } catch (e) {} const b = document.querySelector('[data-mtab="go"]'); if (b) b.click(); }
   if (x.r) { GO.r = x.r; GO.all = false; paintGo(); }
   $("#go").scrollIntoView({block:"start"});
-  SHEET = {k, id:m[2]}; const [ti, h] = sheetHtml(k, m[2]); openSheet(ti, h);
+  SHEET = {k, id:m[2]}; const [ti, h] = sheetHtml(k, m[2]); openSheet(ti, h, SHEET);
 }
 addEventListener("hashchange", openFromHash);
 /* ---------- 취향대로 고르는 한 해 행사 · 계획표 (고른 것은 이 기기에만 저장) ---------- */
@@ -1235,7 +1235,10 @@ function capWide(){const d=$("#sheet");if(!d)return;
         fig.classList.toggle("small-pic",small);im.style.maxWidth=small?Math.round(im.naturalWidth*1.15)+"px":"";im.style.maxHeight=small?Math.round(im.naturalHeight*1.15)+"px":"";}};
     imgs.forEach(im=>{if(!im.complete)im.addEventListener("load",fit,{once:true});});fit();});
   d.querySelectorAll(".sh-body img.full").forEach(im=>{const fit=()=>{im.style.maxWidth=WIDE&&im.naturalWidth?Math.round(im.naturalWidth*1.15)+"px":"";if(WIDE)im.style.marginInline="auto";};if(!im.complete)im.addEventListener("load",fit,{once:true});fit();});}
-function openSheet(title,html){const d=$("#sheet");applyWide();$("#shTitle").textContent=title;$("#shBody").innerHTML=html;capWide();$("#shBody").scrollTop=0;guardImgs($("#shBody"));keepRows($("#shBody"));lastFocus=document.activeElement;if(!d.open){try{d.showModal();}catch(e){d.setAttribute("open","");}}}
+function openSheet(title,html,subject=null){const d=$("#sheet");applyWide();$("#shTitle").textContent=title;$("#shBody").innerHTML=html;capWide();$("#shBody").scrollTop=0;guardImgs($("#shBody"));keepRows($("#shBody"));lastFocus=document.activeElement;if(!d.open){try{d.showModal();}catch(e){d.setAttribute("open","");}}
+  d.dataset.subject=subject ? subject.k+":"+subject.id : "";
+  d.dispatchEvent(new Event("feel:subject"));
+}
 const blk=(h,b)=>b?`<div class="blk"><h5>${h}</h5>${b}</div>`:"";
 const ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`, ol=a=>`<ol>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`;
 const srcs=a=>a&&a.length?`<p class="src">${t("더 알아보기")}: ${a.map(([tt,u])=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${esc(t(tt))}</a>`).join(" · ")}</p>`:"";
@@ -1503,7 +1506,17 @@ document.addEventListener("click",e=>{
   if(ds.evJump){const g=document.querySelectorAll("#evList .ev-month")[Number(ds.evJump)];if(g)g.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});return;}
   if(ds.moPic){const f=el.closest(".mo-feat"),m=f&&findMake(f.dataset.id),i=Number(ds.moPic),p=m&&evPics(m)[i];if(!p)return;MO_I={id:m.id,i};const big=f.querySelector(".mo-big");big.innerHTML=evImg(p,m,true);guardImgs(big);const c=f.querySelector(".mo-cap");if(c)c.innerHTML=moCap(i,p);f.querySelectorAll("[data-mo-pic]").forEach(b=>b.setAttribute("aria-pressed",String(b===el)));return;}
   if(ds.open){const [k,id]=ds.open.split(":");
-    SHEET={k,id};const [ti,h]=sheetHtml(k,id);openSheet(ti,h);
+    SHEET={k,id};const [ti,h]=sheetHtml(k,id);
+    // 목록에서 넘긴 사진을 준비 노트에서도 그대로 보여 준다.
+    const scene=el.closest(".scene,.mo-feat,.ev-card,.mo-card"), src=scene?.querySelector(".reel .on img,.mo-big img,.mo-cpic img,.ev-pic img")?.getAttribute("src");
+    openSheet(ti,h,SHEET);
+    if(src && k==="make"){
+      const tr=$("#shBody .reel .track");
+      if(tr){
+        const i=[...tr.children].findIndex(f=>{const s=f.querySelector("img")?.getAttribute("src");return s&&(s===src||thumb(s)===src);});
+        if(i>0){tr.scrollLeft=i*tr.clientWidth;syncReel(tr);}
+      }
+    }
     return;}
   if(ds.wing){const [id,o]=ds.wing.split(":");$("#shBody").innerHTML=artHtml(findArt(id),o==="1");guardImgs($("#shBody"));capWide();return;}
   if(ds.show){openShow(ds.show);return;}
@@ -1534,9 +1547,10 @@ loadOwn().then(()=>{if(OWN.size){if(!EVPAGE){renderAll();renderGo();}renderPlan(
 </script>
 <!-- 2026-12-15 지훈님 요청(16:13 '자료 도우미는 우리 절기와 그림쪽에선 없나요? 버튼이 있을 줄 알았는데'): 자료 길잡이와 같은 얼굴의 도우미를 이 방에도. 가 볼 곳 · 행사 · 코스 · 그림 안에서만 골라요 (설명은 feel-ask.js 맨 위) -->
 <script src="feel-art.js?v=20261215.1" defer></script>
-<script src="ask-more.js?v=20261216.5" defer></script>
+<script src="ask-more.js?v=20261217.9" defer></script>
 <script src="qp-guard.js?v=20261215.1" defer></script>
-<script src="feel-ask.js?v=20261215.2" defer></script>
+<script src="feel-context.js?v=20261217.8" defer></script>
+<script src="feel-ask.js?v=20261217.8" defer></script>
 <script src="a4-motion-video-guard.js" defer></script>
 <script src="jinggeomdari/feel-block.js?v=20261207"></script>
 <!-- 오른쪽 아래 '의견 보내기' 단추 (의견 양식 2판, 2026-12-09 · 지저스월드 버그 신고 단추처럼) -->

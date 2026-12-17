@@ -148,18 +148,42 @@ const make = (FD, en, opt) => {
     return null; };
 
   /* ---------- 2) 사이트가 거르기 ---------- */
-  const MINS = s => { s = String(s || ""); if (/반나절|half/i.test(s)) return 240; let m = /(\d+)\s*(시간|hour|hr)/i.exec(s), n = m ? +m[1] * 60 : 0; m = /(\d+)\s*(분|min)/i.exec(s); return n + (m ? +m[1] : 0) || 0; };
+  // 시간 상한이 있을 때만 쓰는 분 단위 계산. 반나절이나 여러 날에 걸친 행사는 분 단위로 보증하지 않는다.
+  const minutes = value => {
+    const s = String(value || "").replace(/한\s*시간/g, "1시간").replace(/두\s*시간/g, "2시간")
+      .replace(/\b(?:an?|one) hour\b/gi, "1 hour").replace(/half an hour/i, "30 minutes");
+    const h = /(\d+(?:\.\d+)?)\s*(?:시간|hours?|hrs?)\s*(반|and a half)?/i.exec(s);
+    const m = /(\d+)\s*(?:분(?!의)|min(?:ute)?s?\b)/i.exec(s);
+    return (h ? +h[1] * 60 + (h[2] ? 30 : 0) : 0) + (m ? +m[1] : 0);
+  };
+  const duration = m => {
+    if (/반나절|half a day|40일|40 days/i.test(m.time)) return null;
+    return minutes(m.time) * (/씩 두 번|twice/i.test(m.time) ? 2 : 1) || null;
+  };
+  // 주의문에 두 사람 이상이 명시된 활동. 나머지는 인원 미확인으로 둔다.
+  const minAdults = { dawn: 2, starsingers: 2, emmaus: 2, samuel: 2 };
+  const isOutside = m => (TASTE[m.id] || []).includes("out") || ["dawn", "starsingers", "livenativity"].includes(m.id);
+  const fitsEvent = (m, f) => (!f.tiny || AGE[m.id] === 0) && (!f.lower || AGE[m.id] <= 1) && (!f.min || (duration(m) != null && duration(m) <= f.min))
+    && (!f.solo || !minAdults[m.id]) && (!f.in || !isOutside(m)) && (!f.out || isOutside(m));
   const flags = q => { const f = {}, has = (ko, e) => L(ko, e).test(q); f.days = [];
     if (has(/주말/, /weekend/i)) f.days = ["토", "일"], f.any = true; else { if (has(/주일(?!학교| ?학교)|일요일/, /\bsundays?\b(?! school)/i)) f.days.push("일"); [["월", "mon"], ["화", "tues"], ["수", "wednes"], ["목", "thurs"], ["금", "fri"], ["토", "satur"]].forEach(([k, e]) => { if (en ? new RegExp(`\\b${e}day`, "i").test(q) : q.includes(k + "요일")) f.days.push(k); }); }
     f.kid = has(/유치|유아|영아|유년|어린이|초등|저학년|꼬마|아이들?(?!돌)/, /\b(kids?|child|children|toddler|preschool|kindergart|grade school|elementary|little ones)/i) && !has(/중고등|중등|고등|중학|청소년|청년|대학|어른|장년|성인/, /\b(teens?|youth|middle school|high school|college|adults?)\b/i);
+    f.lower = has(/저학년|초(?:등학교|등)?\s*[1-3](?!\d)|유년부/, /\b(?:lower grades?|grades? [123])\b/i);
     f.tiny = has(/유치|유아|영아|미취학|어린이집/, /toddler|preschool|kindergart/i);   /* 유치부와 하는 행사는 '유치부부터'만(feel-data.js의 AGE) */
     f.teen = has(/중고등|중등|고등|중학|청소년|청년|대학|어른|장년|교사 ?모임/, /\b(teens?|youth|middle school|high school|college|adults?)\b/i);
     f.free = has(/무료|공짜|돈 ?(이 ?)?(안|없이|들지)|입장료(가)? ?없/, /\bfree\b|no (cost|fee)/i); f.access = has(/휠체어|유모차|장애|계단|엘리베이터|거동|다리가 불편/, /wheelchair|stroller|disab|stairs|elevator|step-free/i);
     f.out = has(/야외|바깥|밖에서|마당|공원|산책|숲/, /outdoor|outside|\bpark\b/i); f.in = !f.out && has(/실내|비 ?오|비가 ?오|예배당 안|교실/, /indoor|inside|rain/i); f.soon = has(/다가오는|이번 ?주|다음 ?주|곧 /, /coming up|this week|next week|upcoming/i);
     f.week = has(/다음 ?주/, /next (week|sunday)/i) ? add(SUNDAY, 7) : has(/이번 ?주|다가오는 ?주일|이번 ?일요일/, /this (week|sunday)|coming sunday/i) ? SUNDAY : null;
     /* 해마다 날짜가 바뀌는 절기는 달이 아니라 절기로 걸러요 — 12-15 16:5x 실제 AI가 '부활절 새벽'을 4월로 옮겼는데 2027년 부활절은 3월 28일이라 행사가 하나도 안 남았어요 */
-    f.feast = [["lent", /사순절|고난 ?주간|종려|재의 ?수요일|성금요일|세족/, /\blent|holy week|palm sunday|ash wednesday|good friday/i], ["easter", /부활/, /\beaster|resurrection/i], ["pentecost", /성령 ?강림|오순절/, /pentecost/i], ["thanks", /추수 ?감사|감사절/, /thanksgiving/i]].filter(([, k, e]) => has(k, e)).map(x => x[0]);
-    f.holiday = has(/설날|추석|명절|연휴|공휴일|성탄절(에|날| 당일)|크리스마스(에| ?날| 당일)/, /holiday|(on|at) christmas/i); const m = (en ? /(\d+)[\s-]*min/i : /(\d+)\s*분/).exec(q); f.min = m ? +m[1] : 0; return f; };
+    f.feast = [
+      ["advent", /대림|대강절|^강림절/, /\badvent\b/i],
+      ["christmas", /성탄|크리스마스/, /\bchristmas\b/i],
+      ["lent", /사순절|고난 ?주간|종려|재의 ?수요일|성금요일|세족/, /\blent|holy week|palm sunday|ash wednesday|good friday/i], ["easter", /부활/, /\beaster|resurrection/i], ["pentecost", /성령 ?강림|오순절/, /pentecost/i], ["thanks", /추수 ?감사|감사절/, /thanksgiving/i]].filter(([, k, e]) => has(k, e)).map(x => x[0]);
+    f.holiday = has(/설날|추석|명절|연휴|공휴일|성탄절(에|날| 당일)|크리스마스(에| ?날| 당일)/, /holiday|(on|at) christmas/i);
+    f.min = minutes(q.replace(/(?:교사|어른|선생님|성인)\s*1\s*분/g, ""));
+    f.solo = has(/(?:교사|선생님|성인|어른|인솔자)(?:이|가|는|은|도)?\s*(?:한\s*명|한\s*분|1\s*[명인분]|한\s*사람|혼자|하나)|(?:저|나|저희)\s*혼자|(?:한\s*명|한\s*분|1\s*[명인])의?\s*(?:교사|선생님|어른|성인)|^혼자/, /\b(?:one|1|single|only)\s+(?:adult|teacher|leader)|\b(?:alone|on my own|by myself)\b/i);
+    return f;
+  };
   const two = s => { const r = new Set(); String(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").split(" ").forEach(w => { for (let i = 0; i < w.length - 1; i++) r.add(w.slice(i, i + 2)); }); return r; };
   const shutOn = (p, d) => { const s = SHUT[p.id] || ""; return d === "일" ? p.sun === 0 || s.includes("일") : s.includes(d); };
   const inFeast = (m, k) => k === "thanks" ? ["thanks", "sukkot"].includes(m.id) : (m.seasons || []).includes(k);
@@ -175,14 +199,25 @@ const make = (FD, en, opt) => {
       else if (regs.length) { const on = regs.filter(r => home.some(p => p.r === r)), no = regs.filter(r => !on.includes(r)); let use = on;
         if (!on.length) { use = [...new Set(regs.flatMap(r => NEAR[r] || []))].filter(r => !regs.includes(r) && home.some(p => p.r === r)).slice(0, 2);
           lead.push(L(`${list(no)}에는 아직 실은 곳이 없어요. 지금 조사하고 있어요.`, `We don't have any places in ${list(no)} yet. We are still researching.`) + (use.length ? L(` 대신 가까운 ${list(use)} 쪽에서 골랐어요.`, ` Here are some in nearby ${list(use)} instead.`) : "")); near = use.length > 0; if (near) fact.push(L("물은 지역에는 실은 곳이 없어서, 아래는 가까운 지역의 곳이다. 이 가운데 2~3개를 고른다.", "We have no place in the region they asked about, so the list shows nearby regions. Pick 2 or 3 of them.")); }
-        else { fact.push(L(`지역은 ${list(on)}${no.length ? `(${list(no)}에는 아직 실은 곳이 없다)` : ""}이다. 아래 가 볼 곳은 모두 이 지역에 있다. 물은 도시가 아니어도 같은 지역이니 함께 소개해도 된다.`, `The region is ${list(on)}. Every place below is there. You may include places in other towns of the same region.`)); if (no.length) lead.push(L(`${list(no)}에는 아직 실은 곳이 없어요.`, `We don't have any places in ${list(no)} yet.`)); }
+        else { fact.push(L(`지역은 ${list(on)}${no.length ? `(${list(no)}에는 아직 실은 곳이 없다)` : ""}이다. 아래 가 볼 곳은 모두 이 지역에 있다. 요청한 시·군 안의 곳을 우선한다.`, `The region is ${list(on)}. Every place below is there. Respect the requested city or county.`)); if (no.length) lead.push(L(`${list(no)}에는 아직 실은 곳이 없어요.`, `We don't have any places in ${list(no)} yet.`)); }
         l = home.filter(p => use.includes(p.r)); w = WALKS.filter(x => use.includes(x.r)); }
-      if (F.days.length) { const bad = p => F.any ? F.days.every(d => shutOn(p, d)) : F.days.some(d => shutOn(p, d)), out = l.filter(bad); if (out.length < l.length) { l = l.filter(p => !bad(p)); gone.push(...out.map(p => p.name)); } if (!F.any && w.some(x => F.days.some(d => (SHUT["w-" + x.id] || "").includes(d)))) w = w.filter(x => !F.days.some(d => (SHUT["w-" + x.id] || "").includes(d)));
+      // 시·군이 명시된 경우 도 전체로 후보를 자동 확장하지 않는다.
+      if (!s.abroad && !near) {
+        const local = l.filter(p => {
+          const city = (p.area || "").split(" ")[1];
+          return city && city.length > 1 && !/^[동서남북중]구$/.test(city) && q.toLowerCase().includes(city.toLowerCase());
+        });
+        if (local.length) {
+          l = local;
+          w = w.filter(x => x.stops.some(t => local.some(p => t.open === "go:" + p.id)));
+        }
+      }
+      if (F.days.length) { const bad = p => F.any ? F.days.every(d => shutOn(p, d)) : F.days.some(d => shutOn(p, d)), out = l.filter(bad); l = l.filter(p => !bad(p)); gone.push(...out.map(p => p.name)); if (!F.any && w.some(x => F.days.some(d => (SHUT["w-" + x.id] || "").includes(d)))) w = w.filter(x => !F.days.some(d => (SHUT["w-" + x.id] || "").includes(d)));
         fact.push(L(`${F.days.map(d => DAYN[d]).join(" · ")}에 둘러볼 수 없는 곳은 이미 뺐다. 남은 곳은 그날 갈 수 있거나 전화로 확인하면 되는 곳이다.`, `Places closed to visitors on ${F.days.map(d => DAYN[d]).join(" and ")} are already left out.`)); }
-      if (F.free) { const y = l.filter(p => /무료|free/i.test(p.visit || "")); if (y.length) { l = y; fact.push(L("아래 가 볼 곳은 모두 무료다.", "Every place below is free.")); } }
+      if (F.free) { const y = l.filter(p => /무료|free/i.test(p.visit || "")); l = y; w = w.filter(x => /무료|free/i.test(x.meta || "")); if (y.length) { fact.push(L("아래 가 볼 곳은 모두 무료다.", "Every place below is free.")); } }
       if (F.kid) { const y = l.filter(p => p.kid === 1); if (y.length >= 2) { l = y; fact.push(L("아래 가 볼 곳은 모두 어린이와 가기 좋은 곳이다.", "Every place below is good for children.")); } }
       const focus = called.length && called.length <= 2 && !regs.length && !s.abroad;   /* 곳 이름을 콕 집은 물음: 그곳과 같은 지역만 */
-      push(called.map(p => "p-" + p.id)); push(w.filter(x => !called.length || called.some(c => c.r === x.r)).map(x => "w-" + x.id)); push((focus ? l.filter(p => called.some(c => c.r === p.r)) : l).map(p => "p-" + p.id));
+      push(called.filter(p => l.includes(p)).map(p => "p-" + p.id)); push(w.filter(x => !called.length || called.some(c => c.r === x.r)).map(x => "w-" + x.id)); push((focus ? l.filter(p => called.some(c => c.r === p.r)) : l).map(p => "p-" + p.id));
       if (F.access) {   /* 휠체어 · 유모차: 들어가는 길이 확인된 곳(feel-places.js의 step — 한국관광공사 '열린관광')만 골라요. 이름을 콕 집은 곳은 확인 안 됐어도 넣어요.
            턱 · 경사 · 대여 이야기는 AI가 하지 않고(words가 그런 문장을 빼요) 사이트가 카드에 적어요 — 자료에 없는 '평지'를 AI가 지어낸 적이 있어서(12-15 16:4x) */
         const yes = [...new Set([...called.filter(p => STEP[p.id]), ...(focus ? [] : l).filter(p => (STEP[p.id] || {}).ok)])]; ids.length = 0;
@@ -194,17 +229,31 @@ const make = (FD, en, opt) => {
     if (want.has("make")) {
       const dated = MAKE.map(m => [m, when(m)]).sort((a, b) => (a[1] || 9e15) - (b[1] || 9e15)), called = MAKE.filter(m => callName(m).some(n => flat.includes(n))); let l = dated;
       const feast = F.feast.filter(k => dated.some(([m]) => inFeast(m, k)));
-      if (feast.length) { l = dated.filter(([m]) => feast.some(k => inFeast(m, k))); fact.push(L("아래 행사는 모두 물은 절기에 하는 것이다.", "Every event below belongs to the season they asked about.")); }
-      else if (F.week) { const y = dated.filter(([, d]) => d && d - F.week >= -8 * 864e5 && d >= add(TODAY, -2) && d - F.week <= 10 * 864e5); if (y.length) l = y; }
+      const winter = feast.length && feast.every(k=>k==="advent"||k==="christmas");
+      if (feast.length && !(winter && (F.week || s.months.length))) { l = dated.filter(([m]) => feast.some(k => inFeast(m, k))); fact.push(L("아래 행사는 모두 물은 절기에 하는 것이다.", "Every event below belongs to the season they asked about.")); }
+      else if (F.week) { const y = dated.filter(([, d]) => d && d - F.week >= -8 * 864e5 && d >= add(TODAY, -2) && d - F.week <= 10 * 864e5); l = y.length ? y : dated.filter(([,d]) => !d); }
       else if (s.months.length) { let y = dated.filter(([m, d]) => { const e = till(m); if (!e) return inMonths(d, s.months); for (let x = TODAY; x <= e; x = at(x.getFullYear(), x.getMonth() + 1, 1)) if (inMonths(x, s.months)) return true; return false; }); const ahead = y.filter(([, d]) => !(d.getMonth() === TODAY.getMonth() && (d < TODAY || d.getFullYear() > TODAY.getFullYear()))); if (ahead.length >= 2) y = ahead;   /* 이번 달에 이미 지나 한 해 뒤에나 돌아오는 행사는 빼요 */
         const any = dated.filter(([, d]) => !d), mn = s.months.map(n => en ? at(2026, n - 1, 1).toLocaleString("en", { month: "long" }) : n + "월").join(L(" · ", ", "));
         if (y.length) { l = y.length < 3 ? y.concat(any) : y; fact.push(L(`행사 때는 ${mn}이다. 날짜가 적힌 행사는 모두 그때 하는 것이다.`, `The time is ${mn}. Every dated event below falls then.`)); }
         else { l = any; lead.push(L(`${mn}에 날짜가 드는 행사는 아직 없어요. 언제든 할 수 있는 활동을 보여 드릴게요.`, `No event falls in ${mn} yet. Here are activities for any time.`)); } }
       else if (F.soon) { const y = dated.filter(([, d]) => d && d - TODAY <= 40 * 864e5); if (y.length) l = y; }
-      if (F.tiny) { const y = l.filter(([m]) => !AGE[m.id]); if (y.length) { l = y; fact.push(L("아래 행사는 모두 유치부부터 할 수 있다.", "Every event below works with preschoolers.")); } }
-      if (F.min) { const y = l.filter(([m]) => { const n = MINS(m.time); return n && n <= F.min; }); if (y.length) { l = y; fact.push(L(`아래 행사는 모두 ${F.min}분 안에 할 수 있다.`, `Every event below fits in ${F.min} minutes.`)); } }
-      if (F.in) { const y = l.filter(([m]) => !(TASTE[m.id] || []).includes("out") && !["dawn", "starsingers", "livenativity", "sukkot"].includes(m.id)); if (y.length) l = y; } else if (F.out) { const y = l.filter(([m]) => (TASTE[m.id] || []).includes("out")); if (y.length) l = y; }
-      push(called.map(m => "m-" + m.id)); push(l.map(([m]) => "m-" + m.id));
+      // 제목을 직접 적어도 시간·인원 등 명시적인 조건은 유지한다.
+      const match = m => fitsEvent(m, F) && (!feast.length || feast.some(k=>inFeast(m,k)));
+      l = l.filter(([m]) => match(m));
+      const fits = called.filter(match);
+      if (called.length !== fits.length) lead.push(L("말씀하신 행사 중 조건에 맞지 않거나 확인할 수 없는 것은 뺐어요.", "I left out named activities that don't match or cannot be confirmed."));
+      push(fits.map(m => "m-" + m.id)); push(l.map(([m]) => "m-" + m.id));
+      if (!fits.length && !l.length) {
+        lead.push(F.min ? L("조건에 맞으면서 " + F.min + "분 안에 마칠 수 있는 행사는 아직 없어요.", "No matching activity is confirmed to fit within " + F.min + " minutes.")
+                        : L("말씀하신 조건에 맞는 행사를 찾지 못했어요.", "I couldn't find a matching activity."));
+      } else {
+        if (F.tiny) fact.push(L("유치부부터 할 수 있는 행사다.", "These activities are for preschool and up."));
+        if (F.min) fact.push(L("전체 시간은 " + F.min + "분 이내다. 사전 준비 시간은 별도다. 여러 행사는 하나를 택할 대안으로 제시한다. 이어 하라고 권하지 않는다.", "Activities take at most " + F.min + " minutes, excluding advance preparation."));
+        if (F.solo) {
+          lead.push(L("어른 두 명 이상이 필요한 활동은 뺐어요. 아래 활동은 필요한 인원이 명시되지 않아 한 분으로 가능한지 확인이 필요해요.", "I excluded activities requiring multiple adults. Staffing for the others is unspecified, so check before leading alone."));
+          fact.push(L("성인 한 명으로 가능하다고 단정하지 않는다.", "Never claim that one adult is sufficient."));
+        }
+      }
     }
     if (want.has("art") || s.ask) {
       let a = ART, c = SCENES; const feastOf = x => x.d && (F.feast.includes(seasonOf(x.d).key) || (F.feast.includes("thanks") && /추수감사|Thanksgiving/.test(x.x.w)));
@@ -298,20 +347,57 @@ const make = (FD, en, opt) => {
      '그림과 갈 만한 곳을 함께'처럼 여러 갈래를 찾는 물음을 한 번에 시키면 한 갈래를 빠뜨려요(12-15 16:5x 실제 AI). 그래서 갈래마다 그 목록만 들고 함께 물어요(동시에 불러서 늦어지지 않아요).
      post(글, 멈춤 손잡이)는 쓰는 쪽의 'AI 부르기'예요. → [{ k, say, picks, pin, more, regs, c }]
      pins(자료 길잡이만): 위기 · 보호 다섯 곳 [{ id, line }] — 지훈님이 16:27에 전해 주신 꼭 지킬 것 '위기 · 보호 다섯 곳(ASK_PIN)은 어느 갈래든 늘 넣고, 절대 빼지 않기'. 어느 갈래의 지시 글에든 함께 넣고, AI가 고르면 pin으로 따로 돌려줘요(그릇은 자료 길잡이가 그려요) */
-  const answer = ({ q, text, sort, past, post, sig, pins }) => { const prev = past && past[past.length - 1]; if (follow(q, prev) && prev.fq) q = prev.fq + " " + q; sort.fq = q; const ks = sort.ask ? ["ask"] : sort.kinds.filter(k => k !== "res"), solo = ks.length > 1 || (!sort.ask && sort.kinds.includes("res"));
-    return Promise.all(ks.map(async k => { const s = k === "ask" ? { ...sort, kinds: ["art"] } : { ...sort, ask: false, kinds: [k], solo }, c = narrow(q, s); let j = null;
+  function refinedQuestion(q, prev) {
+    if (!follow(q,prev) || !prev.fq) return q;
+    let base=prev.fq;
+    // 바꾼 조건은 가장 최근 값만 쓴다. 같은 대화의 지역, 절기 등 나머지 조건은 유지한다.
+    if (flags(q).min) base=base.replace(/(?:\d+(?:\.\d+)?|한|두|one|an?|half an)\s*(?:시간\s*반?|분|hours?(?: and a half)?|min(?:ute)?s?\b)/gi, "");
+    if (/(?:어른|교사|선생님|성인|인솔자)(?:이|가|는|은)?\s*(?:두|세|둘|[2-9])\s*(?:명|분|사람)?|(?:two|[2-9])\s*(?:adults|teachers|leaders)/i.test(q)) {
+      base=base.replace(/(?:교사|선생님|성인|어른|인솔자)(?:이|가|는|은)?\s*(?:한\s*[명분]|1\s*[명인분]|혼자)|(?:저|나)?\s*혼자|(?:one|1|single)\s+(?:adult|teacher|leader)|alone/gi,"");
+    }
+    return (base+" "+q).slice(-600);
+  }
+  const answer = ({ q, text, sort, past, post, sig, pins, onPart }) => {
+    q=refinedQuestion(q,past?.at(-1));
+    sort.fq=q;
+    const ks = sort.ask ? ["ask"] : sort.kinds.filter(k => k !== "res"), solo = ks.length > 1 || (!sort.ask && sort.kinds.includes("res"));
+    const pick = async k => { const s = k === "ask" ? { ...sort, kinds: ["art"] } : { ...sort, ask: false, kinds: [k], solo }, c = narrow(q, s); let j = null;
       if (c.ids.length) { const r = await post(prompt(text, s, c, past, pins), sig); if (!r.ok) throw Object.assign(new Error("ai"), { d: r.d || {} }); j = r.j; }
       const pin = (j && Array.isArray(j.picks) ? j.picks : []).filter(p => p && (pins || []).some(x => x.id === p.id)).map(p => ({ id: p.id, why: String(p.why || "") })), picks = tidy(j, c); picks.forEach(p => { p.why = words(p.why, c, en ? 240 : 140); if (c.F.access) p.it = { ...p.it, step: stepOf(p.it.id) }; });
       let say = stray(words(j && j.say, c, en ? 420 : 240), c, picks); if (solo) say = mine(say);
       const ai = (j && Array.isArray(j.picks) ? j.picks : []).some(p => p && c.ids.includes(String(p.id || "").trim())), rn = s.regions.map(regName).join(L(" · ", ", "));
       if (!ai && picks.length && !c.F.access && !c.near) say = L(`${rn}에서 가 볼 만한 기독교 유산이에요. 가기 전에 카드를 먼저 보여 주면 아이들이 더 반가워해요.`, `Here ${picks.length === 1 ? "is a place" : "are places"} of Christian heritage in ${rn}. Show the children the card first.`);   /* AI는 '없다'고 했는데 사이트가 채운 때: AI 말 대신 */
-      return { k, c, picks, pin, say: [c.lead, say].filter(Boolean).join(" "), more: nexts(k, s, c), regs: k === "go" && !s.abroad && (c.F.access || (!s.regions.length && !c.named)) }; })); };
+      // 한 활동이 각각 맞더라도, 준비된 시간 안에 모두 할 수 있다는 뜻은 아니다.
+      if (k==="make" && c.F.min && picks.length>1) {
+        const minutesEach=picks.map(p=>duration(MAKE.find(m=>"m-"+m.id===p.it.id)));
+        const total=minutesEach.reduce((sum,v)=>sum+v,0);
+        if(minutesEach.includes(null) || total>c.F.min) {
+          say=L("전체 "+c.F.min+"분 안에 하려면 아래 활동 중 하나만 골라 보세요. 준비 시간은 따로 잡아 주세요.",
+            "Choose one of these activities for the "+c.F.min+" minutes you have. Allow extra time for preparation.");
+          picks.forEach((p,i)=>{p.why=minutesEach[i]?L("활동 시간은 "+minutesEach[i]+"분이에요.", "Allow "+minutesEach[i]+" minutes."):"";});
+        }
+      }
+      return { k, c, picks, pin, say: [c.lead, say].filter(Boolean).join(" "), more: nexts(k, s, c), regs: k === "go" && !s.abroad && (c.F.access || (!s.regions.length && !c.named)) };
+    };
+    if (ks.length < 2 || !onPart) return Promise.all(ks.map(pick));
+    return Promise.all(ks.map(async k => {
+      let part;
+      try { part = await pick(k); }
+      catch (e) {
+        const label = {art:L("그림","Art"),make:L("행사","Activities"),go:L("장소","Places")}[k];
+        part = { k, failed:true, error:e.d, picks:[], pin:[], more:[], c:{gone:[]},
+          say:label + L(" 자료는 이번에 불러오지 못했어요.", " could not be loaded.") };
+      }
+      if (!sig?.aborted) onPart(part);
+      return part;
+    }));
+  };
   /* 지역 하나 모아 보기(AI를 부르지 않아요): 하루 길 먼저, 많으면 앞의 넷 */
   const regionList = k => { const l = home.filter(p => p.r === k), all = [...WALKS.filter(x => x.r === k).map(x => item("w-" + x.id)), ...l.map(p => item("p-" + p.id))], n = regName(k);
-    return { n, all, say: L(`${n}에는 ${l.length}곳이 있어요.${all.length > 4 ? " 먼저 네 가지를 놓았어요." : ""}`, `There ${l.length === 1 ? "is 1 place" : `are ${l.length} places`} in ${n}.${all.length > 4 ? " Here are four to start with." : ""}`) }; };
+    return { n, all, say: L(n + "에 등록된 " + l.length + "곳을 모두 보여 드려요.", "Here are all " + l.length + " places in " + n + ".") }; };
   const regionsOn = REGIONS.map(r => [r.k, regName(r.k), home.filter(p => p.r === r.k).length]).filter(x => x[2]);
 
-  return { en, FD, item, answer, mine, follow, regionList, regionsOn, sortPrompt: S.prompt, readSort: S.read, settle: S.settle, guess, flags, narrow, prompt, tidy, words, cards, goneLine, share, catalog, SCENES, home, regName, REGIONS, WALKS, TODAY, NOW, nextDate, MAKE, day };
+  return { en, FD, duration, minAdults, fitsEvent, item, answer, mine, follow, regionList, regionsOn, sortPrompt: S.prompt, readSort: S.read, settle: S.settle, guess, flags, narrow, prompt, tidy, words, cards, goneLine, share, catalog, SCENES, home, regName, REGIONS, WALKS, TODAY, NOW, nextDate, MAKE, day };
 };
 
 /* 카드 모양: 두 방이 함께 써요. 색은 쓰는 쪽에서 --am-…로 바꿀 수 있고, 안 정하면 밝은 화면 색이에요 */

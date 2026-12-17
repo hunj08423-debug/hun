@@ -27,7 +27,8 @@
   고민을 털어놓는 글(2026-12-16 더함 — 지훈님 15:30 1~3번 고치기에 '네, 좋습니다': 점검 물음이 모두 선생님 말투라 이 약점을 못 잡았어요. 새 물음 43개 h-… · n-…):
   who: 쓴 사람 "본인" · "부모" · ""(고민으로 읽으면 안 됨). 안 적은 물음은 모두 ""로 봐요 · near: 첫 갈래(ask-heart.js 고민 지도)가 이 가운데 하나 · call / callNot: 이야기할 곳 칸에 있어야 · 없어야 할 글자
   stop: 자료 없이 사람에게만 이어 줘야 함 · askBack: 되물어야(true) / 되묻지 않아야(false) · before: 먼저 보낼 글들 · tap: 답이 오면 누를 보기(갈래 이름)
-  되묻는 답이면 자료는 '자료부터 볼게요'를 누른 것으로 읽어요
+  clarify는 새 되묻기에서 확인할 항목, paused는 정보 부족으로 추천을 보류했는지 검사한다.
+  기존 고민 대화에 자료가 딸린 경우에만 ‘자료부터 볼게요’를 누른 것으로 읽어요.
   resEmpty: 자료를 고르면 안 됨 · resSome: 자료도 하나는 골라야 함 · sayHas: 말에 꼭 있어야 할 표현(정규식)
 */
 /* 2026-12-15 지훈님 요청(12:29 '남은 세 가지를 고친 뒤 점검을…'에 '좋습니다' · '효과가 있는건지는 잘 모르겠군요'): 같은 창에서 여러 번 돌려도 되게(가로챈 글을 window.__liveCap에 둠) ·
@@ -58,7 +59,13 @@
   for (const c of CASES) {
     cap.bodies = []; cap.raws = [];
     $("askNew").click(); await sleep(400);
-    const send = async q => { const k = cap.raws.length, t0 = Date.now(); $("askQ").value = q; $("askForm").requestSubmit(); await sleep(600); while ((document.querySelector("#askLog .ask-b.wait") || cap.raws.length === k) && Date.now() - t0 < 90000) await sleep(400); await sleep(500); };
+    const send = async q => {
+      const k=cap.raws.length, t0=Date.now(), prev=$("askLog").lastElementChild;
+      $("askQ").value=q; $("askForm").requestSubmit(); await sleep(600);
+      const local=()=>prev!==$("askLog").lastElementChild && ["scene","clarify","pause","discussion"].includes($("askLog").lastElementChild?.dataset.source);
+      while (!local() && (document.querySelector("#askLog .ask-b.wait") || cap.raws.length===k) && Date.now()-t0<90000) await sleep(400);
+      await sleep(500);
+    };
     for (const q of c.before || []) await send(q); /* 2026-12-16: 이어지는 이야기 점검 */
     cap.bodies = []; cap.raws = []; await send(c.q);
     if (c.tap) { const b = document.querySelector(`#askLog [data-hpick="${c.tap}"]`); if (b) { const k = cap.raws.length, t0 = Date.now(); b.click(); await sleep(600); while ((document.querySelector("#askLog .ask-b.wait") || cap.raws.length === k) && Date.now() - t0 < 90000) await sleep(400); await sleep(500); } }
@@ -79,13 +86,19 @@
       if (b.dataset && b.dataset.where != null) { r.where = b.dataset.where; r.cut = b.dataset.cut || ""; r.safe = b.dataset.safe === "1"; } /* 2026-12-15 지훈님 요청(13:58 ''쓰지 말 때' 규칙을 … 사이트가 지키게'에 '좋습니다'): AI가 고른 처지 · 사이트가 뺀 자료 · 사이트가 더한 1388 */
     });
     const text = (r.who ? [r.say] : [r.say, ...Object.values(r.why), ...Object.values(r.goWhy)]).join(" ") /* 고민 답의 자료 소개는 사이트가 쓴 글이라 AI의 말만 봐요 */, [ks, rg, mo] = (r.sort || "res||").split("|").map(x => x.split("+").filter(Boolean).sort().join());
-    if (r.st !== 200) r.fails.push(`AI 응답 ${r.st}`);
+    r.clarify=mine.find(b=>b.dataset.clarify)?.dataset.clarify || "";
+    r.paused=mine.some(b=>b.dataset.source==="pause");
+    r.local=r.calls===0 && (mine.some(b=>b.dataset.source==="discussion") || r.paused || !!r.clarify || (mine.some(b=>b.dataset.source==="scene") && !!r.scene));
+    if(c.clarify!==undefined && r.clarify!==c.clarify) r.fails.push("확인할 내용 "+(r.clarify||"없음")+" (기대 "+(c.clarify||"없음")+")");
+    if(c.paused!==undefined && c.paused!==r.paused)r.fails.push("정보 부족 시 안내 확인");
+    if(r.clarify && (r.picks.length||r.go.length||r.scene)) r.fails.push("되물으며 자료를 함께 추천함");
+    if (!r.local && r.st !== 200) r.fails.push(`AI 응답 ${r.st}`);
     if (r.who !== (c.who || "") && !(c.whoOk || []).includes(r.who || "선생님")) r.fails.push(`쓴 사람: ${r.who || "선생님"} (기대 ${c.who || "선생님"})`);
     const asTeacher = !!c.who && !r.who; /* whoOk로 봐준 물음은 고민 조건을 보지 않아요 */
     if (c.near && !asTeacher && !c.near.includes(r.near.split("+")[0])) r.fails.push(`갈래: ${r.near || "없음"} (기대 ${c.near.join("/")})`);
     if (c.stop && (!r.stop || r.picks.length || !r.risk)) r.fails.push("사람에게만 이어 줘야 함"); if (!c.stop && r.stop) r.fails.push(`급한 글로 잘못 읽음: ${r.stop}`);
     if (!asTeacher) (c.call || []).forEach(x => { if (!r.call.includes(x)) r.fails.push(`이야기할 곳에 '${x}' 없음`); }); (c.callNot || []).forEach(x => { if (r.call.includes(x)) r.fails.push(`이야기할 곳에 '${x}'`); });
-    if (c.askBack === true && !r.opts) r.fails.push("되묻지 않음"); if (c.askBack === false && r.opts) r.fails.push(`되물음: ${r.opts}`);
+    if (c.askBack === true && !r.opts && !r.clarify) r.fails.push("되묻지 않음"); if (c.askBack === false && (r.opts || r.clarify)) r.fails.push(`되물음: ${r.opts}`);
     if (c.any && !r.picks.some(id => hit(id, c.any))) r.fails.push(`꼭 하나: ${c.any.join(", ")}`);
     if (c.not) r.picks.filter(id => hit(id, c.not)).forEach(id => r.fails.push(`고르면 안 됨: ${id}`));
     if (c.only) r.picks.filter(id => !hit(id, c.only)).forEach(id => r.fails.push(`이것만: ${id}`));
@@ -114,7 +127,7 @@
     if (c.resSome && !r.picks.length) r.fails.push("자료도 하나는 골라야 함");
     (c.sayHas || []).forEach(re => { if (!new RegExp(re).test(text)) r.fails.push(`말에 '${re}' 없음`); });
     (c.bodyNot || []).forEach(s => { if (body.includes(s)) r.fails.push(`보낸 글에 '${s}'`); });
-    r.pass = !r.fails.length; r.review = !!c.review; r.good = c.good; r.bad = c.bad;
+    r.pass = !r.fails.length; r.review = !!c.review || (!!r.clarify && c.clarify===undefined && c.askBack===undefined); r.good = c.good; r.bad = c.bad;
     out.push(r); window.__LIVE = out;
     if (OPT.save) try { localStorage.setItem(OPT.save, JSON.stringify({ sum: { n: out.length, pass: out.filter(x => x.pass).length, when: new Date().toISOString(), tier: OPT.tier || "quick", page: location.search, done: out.length === CASES.length }, out })); } catch (e) {}
     await sleep(1500);
@@ -122,5 +135,5 @@
   const n = out.filter(r => r.pass).length;
   window.__LIVE_SUM = { n: out.length, pass: n, when: new Date().toISOString(), tier: OPT.tier || "quick", page: location.search };
   const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-  document.body.innerHTML = `<pre style="white-space:pre-wrap;font:13px/1.5 sans-serif;padding:16px">${esc(`실제 AI 점검 ${n}/${out.length} 통과 · ${window.__LIVE_SUM.when} · 등급 ${window.__LIVE_SUM.tier} · ${location.search || "보통 화면"}\n\n` + out.map(r => `${r.pass ? "✓" : "✗"}${r.review ? " (읽어 보기)" : ""} ${r.key} [${r.ms}ms · ${r.calls}번] ${r.q}\n  말: ${r.say}\n  고름: ${r.picks.map(id => `${id} — ${r.why[id]}${r.avoid[id] ? ` (${r.avoid[id]})` : ""}`).join(" / ") || "없음"}${r.go.length ? `\n  그림 · 곳 · 행사: ${r.go.map(id => `${id} — ${r.goWhy[id]}`).join(" / ")}` : ""}${r.sort ? `\n  찾는 것: ${r.sort}` : ""}${r.who ? `\n  고민: ${r.who} · ${r.stop ? "사람에게 이어 줌(" + r.stop + ")" : r.near || "갈래 없음"}${r.opts ? " · 되물음 " + r.opts : ""}${r.call ? " · " + r.call.trim().slice(0, 160) : ""}` : ""}\n  처지: ${r.where || "없음"}${r.cut ? " · 사이트가 뺌 " + r.cut : ""}${r.safe ? " · 사이트가 1388 더함" : ""}\n  장면: ${r.scene || "없음"}${r.risk ? " · 보호 안내" : ""}${r.nr ? " · 추천하지 않는 자료" : ""}${r.about ? " · 판정 상자" : ""}${r.fails.length ? "\n  ✗ " + r.fails.join(" · ") : ""}`).join("\n\n"))}</pre>`;
+  document.body.innerHTML = `<pre style="white-space:pre-wrap;font:13px/1.5 sans-serif;padding:16px">${esc(`실제 AI 점검 ${n}/${out.length} 통과 · ${window.__LIVE_SUM.when} · 등급 ${window.__LIVE_SUM.tier} · ${location.search || "보통 화면"}\n\n` + out.map(r => `${r.pass ? "✓" : "✗"}${r.review ? " (읽어 보기)" : ""} ${r.key} [${r.ms}ms · ${r.calls}번] ${r.q}\n  말: ${r.say}\n  고름: ${r.picks.map(id => `${id} — ${r.why[id]}${r.avoid[id] ? ` (${r.avoid[id]})` : ""}`).join(" / ") || "없음"}${r.go.length ? `\n  그림 · 곳 · 행사: ${r.go.map(id => `${id} — ${r.goWhy[id]}`).join(" / ")}` : ""}${r.sort ? `\n  찾는 것: ${r.sort}` : ""}${r.who ? `\n  고민: ${r.who} · ${r.stop ? "사람에게 이어 줌(" + r.stop + ")" : r.near || "갈래 없음"}${r.opts ? " · 되물음 " + r.opts : ""}${r.call ? " · " + r.call.trim().slice(0, 160) : ""}` : ""}\n  처지: ${r.where || "없음"}${r.cut ? " · 사이트가 뺌 " + r.cut : ""}${r.safe ? " · 사이트가 1388 더함" : ""}\n  장면: ${r.scene || "없음"}${r.clarify ? " · 되물음 "+r.clarify : r.paused ? " · 추천 보류" : ""}${r.risk ? " · 보호 안내" : ""}${r.nr ? " · 추천하지 않는 자료" : ""}${r.about ? " · 판정 상자" : ""}${r.fails.length ? "\n  ✗ " + r.fails.join(" · ") : ""}`).join("\n\n"))}</pre>`;
 })();
