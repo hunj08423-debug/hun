@@ -33,7 +33,7 @@ function load(en=false) {
     vm.runInContext(read('next-week-en.js'),ctx);
   }
   vm.runInContext(page.slice(0,page.lastIndexOf('})();'))+
-    'Object.assign(window,{cardPlan,maskPII,ACT,VIEW,S,DB,byId,quickText,cardsFor,defaultSentence,checkedDraft,matchScenes,SCENES,AGES,MOODS,RESX,ageFits,urgentOf,audience,teacherFirst,resCard});})();',ctx);
+    'Object.assign(window,{speakerOf,aiKey,pastorLine,cardPlan,maskPII,ACT,VIEW,S,DB,byId,quickText,cardsFor,defaultSentence,checkedDraft,matchScenes,SCENES,AGES,MOODS,RESX,ageFits,urgentOf,audience,teacherFirst,resCard});})();',ctx);
   return ctx;
 }
 async function check(){
@@ -53,6 +53,31 @@ async function check(){
     max=Math.max(max,prompt.length);count++;
   };
   for(const [,text,age,mood] of cases)verify(q,sample(q.maskPII(text).t,mood,age));
+  {
+    const child=sample('엄마가 “우리 아들은 노래를 잘해”라고 했어요. 저도 찬양할 수 있나요?');
+    const caregiver=sample('저희 딸이 합창단에 들어가고 싶대요.');
+    const changed={...child,speaker:'guardian'};
+    assert.equal(q.speakerOf(child),'self');
+    assert.equal(q.speakerOf(sample('어제 아이가 건넨 책을 읽었어요.')),'self');
+    assert.equal(q.speakerOf(caregiver),'guardian');
+    assert.equal(q.speakerOf({...caregiver,speaker:'self'}),'self');
+    assert.notEqual(q.aiKey(child),q.aiKey(changed));
+    assert(cardPlan(child).prompt.includes('"who": "self"'));
+    assert(cardPlan(changed).prompt.includes('"who": "guardian"'));
+    assert(q.teacherFirst(changed) && !q.teacherFirst(child));
+    assert(q.pastorLine(changed).includes('보호자께서'));
+    for(const [d,wrong] of [[child,'guardian'],[changed,'self']]){
+      const ids=cardPlan(d).ids;
+      const x=checkedDraft(d,{...ai,who:wrong,asks:['엉뚱한 질문'],res:ids},ids);
+      assert.equal(x.who,q.speakerOf(d));
+      assert(!x.first && !x.sentence && !x.asks.length && !x.res.length);
+      assert.doesNotMatch(q.defaultSentence({...d,ai:x}),/알아봤|생각해 봤/);
+      const alert=checkedDraft(d,{...ai,who:wrong,risk:'abuse'},[]);
+      assert(!alert.first && q.urgentOf({...d,ai:alert}).includes('abuse'));
+    }
+    assert(!matchScenes('부활절에 달걀을 왜 꾸며요?').some(x=>x.id==='interfaith'));
+    assert(matchScenes('친구와 절에 가도 되나요?').some(x=>x.id==='interfaith'));
+  }
   for(const s of q.SCENES){
     assert.equal(matchScenes(s.opening)[0]?.id,s.id,s.id);
     for(const age of AGES)for(const {k} of MOODS)verify(q,sample(s.opening,k,age));

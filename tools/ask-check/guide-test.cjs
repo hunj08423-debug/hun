@@ -22,7 +22,7 @@ function search(check) {
     part("const ASK_PIN = ","const ASK_TWO = "),"({LIST,NR_IDS,RES,askRank,askLog,askCat,askPrompt,ASK_PIN,thread})"].join("\n");
   const lib=vm.runInContext("{\n"+src+"\n}",c);
   const rag=c.ASK_BOOK_RAG, books=Object.entries(c.ASK_BOOK_DATA), ids=new Set(lib.LIST);
-  check("검색 대목의 등록 자료와 출처",books.length===24 && books.every(([id,b])=>ids.has(id) && lib.RES[id].title===b.title &&
+  check("검색 대목의 등록 자료와 출처",books.length>0 && books.every(([id,b])=>ids.has(id) && lib.RES[id].title===b.title &&
     b.url.startsWith("https://") && b.notes.length>=3 && b.notes.every(n=>n.at&&n.keys&&n.guide&&n.basis&&n.question)));
   const text="선생님이 사해 사본을 비교하려고 합니다. 관련 책이 있나요?";
   const pool={ids}, state={goal:"자료",format:"책"};
@@ -53,6 +53,47 @@ function search(check) {
   check("보호 대화에서 책 대목 검색 중지",!danger.passages.size);
   check("짧은 주제어를 다른 낱말의 끝과 시작에서 조립하지 않음",
     ["준비됐어요. 나무를 그려도 될까요?", "행사 영상 제작을 배워요", "야구 전술을 알려주세요"].every(q=>!rag.find(q,ids).length));
+  {
+    // 등록 정보만 추가한다. 개별 책의 id나 대목 수를 검색 코드에 추가하지 않는다.
+    const catalog=page(), data=catalog.ASK_BOOK_DATA={...c.ASK_BOOK_DATA};
+    for(let i=0;i<1000;i++){
+      const term="색표본"+String(i).padStart(4,"0");
+      data["sample"+i]={title:term,limit:"견본",notes:[{keys:"!"+term,at:"부록 "+i,question:term+"을 찾아보자",guide:"기록 "+i,basis:"목차"}]};
+    }
+    data.sample999.notes[0].at="부록 999 · 식물로 물들이는 천";
+    vm.runInContext(read("ask-book-rag.js"),catalog);
+    const expanded=catalog.ASK_BOOK_RAG, all=new Set(Object.keys(data));
+    const last=expanded.find("염색 도감에서 색표본0999를 볼까요?",all);
+    check("가상 자료 천 권 중 새 항목 검색과 원래 자료 보존",last.length===1 && last[0].id==="sample999" &&
+      expanded.resolve(last[0].id,last[0].ref)?.at==="부록 999 · 식물로 물들이는 천" && expanded.find(text,all)[0]?.ref===hit.ref);
+    check("새 소제목 전체를 찾되 낱말 조각과 문장을 이어 붙이지 않음",
+      expanded.find("교사가 식물로 물들이는 천을 살펴보려 해요.",all)[0]?.id==="sample999" &&
+      ["식물로 만든 염료","식물로. 물들이는 천","미생식물로 물들이는 천","부록 999"].every(q=>!expanded.find(q,all).some(x=>x.id==="sample999")));
+    all.delete("sample999");
+    check("새 자료도 독자 조건을 벗어나면 제외",!expanded.find("색표본0999",all).length);
+    const resources={a:{kind:"책",note:"벽돌을 굽는 과정"},b:{kind:"책",note:"숲의 색"}};
+    const cue={id:"b",guide:"잎과 열매에서 색을 얻는 과정을 비교한다.",at:"2장과 4장"};
+    const turn={state:{goal:"자료",format:"책"},pool:{ids:new Set(["a","b"]),sent:new Set(["a","b"]),passages:new Map([["b",cue]])}};
+    const q="식물 염색에 관한 책과 읽을 부분을 찾아주세요.";
+    const a={status:"match",picks:[{id:"a",basis:resources.a.note,why:cue.guide}],say:cue.guide};
+    const api=lib.thread;
+    check("첫 후보라도 다른 책에만 요청한 대목이 있으면 한 번 검토",api.reviewReason(q,turn,a)==="book-passage" &&
+      !api.reviewReason("책을 한 권 추천해 주세요.",turn,a) && !api.reviewReason(q,{...turn,danger:true},a));
+    api.groundBooks(q,turn,a,a.picks,resources);
+    check("재검토 실패 시 다른 책을 대신 고르거나 근거를 섞지 않음",!a.picks.length && a.status==="unverified" && !a.say.includes(cue.guide));
+    const b={status:"match",picks:[{id:"b",why:resources.a.note}],say:"4장 제목은 식물 염색이에요."};
+    api.groundBooks(q,turn,b,b.picks,resources);
+    check("여러 장의 안내를 한 장의 제목으로 만들지 않음",b.picks[0].why===cue.guide && !b.say.includes("4장") && !api.reviewReason(q,turn,b));
+    const pair={picks:[{id:"b",why:"다른 책"},{id:"a",why:cue.guide}]};
+    api.groundBooks(q,turn,pair,pair.picks,resources);
+    check("두 책을 골라도 각자 등록한 설명만 사용",pair.picks[0].why===cue.guide && pair.picks[1].why===resources.a.note);
+    const intro={picks:[{id:"a",why:"10장"}]};
+    api.groundBooks(q,{...turn,pool:{...turn.pool,passages:new Map()}},intro,intro.picks,resources);
+    check("소개만 있으면 대목 미확인 표시",intro.say.includes("확인하지 못") && intro.picks[0].why===resources.a.note);
+    const none={status:"no_match",picks:[],say:"그 책은 등록되지 않았어요."};
+    api.groundBooks(q,turn,none,[],resources);
+    check("추천 보류를 미등록으로 단정하지 않음",!none.say.includes("등록") && none.say.includes("살펴본") && !none.picks.length);
+  }
   check("짧은 이름에 조사가 붙어도 인식하고 긴 용어의 띄어쓰기도 허용",
     ["요나는", "노아의", "방주를", "구전으로", "교만한", "니케아 공의회"].every(q=>rag.find(q,ids).length));
   check("한 문장 속 검색처 요청과 별도 문장에 등장한 장소를 구분",
@@ -173,6 +214,12 @@ async function run(){
       return {...t,ex};
     });
   };
+  const [readAsk,readPrep]=dialogue([["고등학생이 물어봤어요. 로마의 종교를 다룬 입문서 한 권 있나요?",{who:"선생님"}],"2"]);
+  check("질문한 학생과 읽을 사람을 구분하고 응답 후 책 조건 유지",readAsk.question?.key==="용도" &&
+    readPrep.related && !readPrep.question && readPrep.state.use==="어른 준비" && readPrep.state.format==="책");
+  check("책과 영상 안의 위치, 자료를 구할 경로 구분",thread.plan("도시 역사를 다룬 학술서에서 어디를 읽을까요?",[]).state.format==="책" &&
+    thread.plan("성당 건축 영상에서 어디서부터 볼까요?",[]).state.format==="영상" &&
+    thread.plan("원본 사진을 열람할 수 있는 누리집을 알려 주세요.",[]).state.format==="검색처");
   const [petAsk,petLine,petHeaven,brief]=dialogue([statement,"1","자꾸 천국에서 다시 만날 수 있냐고 물어요.","한 문장으로요"]);
   check("사건만 들으면 필요한 도움 한 가지만 질문",petAsk.question?.key==="목적" && petAsk.question.choices.length===2 && !petAsk.ex);
   check("숫자 답변을 직전 선택지에 연결",petLine.ex?.line.includes("콩이가 많이 보고 싶구나") && !petLine.question);
