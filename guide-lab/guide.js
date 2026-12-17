@@ -39,11 +39,11 @@ action은 show, clarify, none, listen, check 중 하나. say에는 제목·번�
 질문자가 직접 말하지 않은 수업, 상담, 독서 목적이나 직업을 덧붙이지 않는다. say와 why 모두 대화하듯 '해요, 있어요, 볼까요?'로 자연스럽게 끝낸다. why 예시 "이 장에서 저자는 낯선 이에게 식탁을 내어 주는 장면을 짚어요. 환대를 일상에서 어떻게 시작할지 생각해 볼 수 있어요." 예시의 소재는 사용하지 말고 말투만 참고한다. show에서는 추천 이유인 why부터 바로 보여주므로 say는 비워도 된다.
 `+JSON.stringify({이전:i.follow?recent(h).slice(-2):[],질문:q,잠정해석:{배경:i.fact,요청:i.need,용도:names[i.goal],제외:i.omit},후보:candidates,연결제안:relationships});
 }
-async function ask(input,signal){
+async function ask(input,signal,review=false){
  if(!ready||off())throw Error('AI 연결이 꺼져 있습니다.');
  if(input.length>15000)throw Error('전송할 자료가 너무 깁니다. 질문을 조금 나눠 주세요.');
  let resp;
- try{resp=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',redirect:'error',cache:'no-store',body:JSON.stringify({input,tier:'quick',json:true}),signal:AbortSignal.any([signal,AbortSignal.timeout(45000)])})}
+ try{resp=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',redirect:'error',cache:'no-store',body:JSON.stringify({input,tier:review?'deep':'quick',json:true}),signal:AbortSignal.any([signal,AbortSignal.timeout(review?90000:45000)])})}
  catch(err){if(signal.aborted)throw err;throw Error(err.name==='TimeoutError'?'하이쿠 응답을 기다리는 시간이 길어졌습니다.':'중계 서버와 연결되지 않았습니다. 인터넷 연결을 확인해 주세요.')}
  const data=await resp.json().catch(()=>({}));
  if(!resp.ok){
@@ -184,6 +184,58 @@ function decideResult(value,pool,i,q){
  if(!cards.length&&!say)throw Error('답변 문장을 확인할 수 없었습니다. 다시 보내 주세요.');
  return {say:cards.length&&!i.personal?'':say,cards,decision:({show:'자료 안내',clarify:'조금 더 듣기',none:'맞는 자료 보류',listen:'경청'})[value.action],basis}
 }
+// 앞선 선택 이유를 전달하지 않는다. 사용자의 말과 실제로 연결할 수 있는 기록만 다시 읽는다.
+function fitPrompt(q,h,cards){
+ const prior=h.slice(-4).map(t=>t.safety?{안전안내:true}:{
+  사용자:clip(t.q,420),직전대답:clip(t.say,340),
+  함께본자료:t.cards.length?t.cards.map(c=>[c.workName,c.label]):window.GUIDE_LIBRARY.records.get(t.work)?.name
+ });
+ const options=cards.map((d,k)=>{
+  const rec=window.GUIDE_LIBRARY.records.get(d.work);
+  const part=d.profile?.stated||d.guide||'';
+  const direct=d.source!=='기존 대표 위치'&&d.profile?.link!=='whole';
+  const evidence={};
+  if(direct&&part)evidence.part=part;
+  else if(direct&&d.source==='자막 기준')evidence.heading=d.title;
+  if(d.summary)evidence.whole=d.summary;
+  if(!direct&&part)evidence.intro=part;
+  return {번호:k+1,제목:d.workName,유형:d.kind,지은이:d.author,대목:direct?d.title:'위치 확인 전',근거유형:d.source,
+   근거:evidence,대상:d.profile?.audience||d.fit||rec.forWhom,주의:[d.bound,d.limit,d.profile?.gap,d.profile?.impact,rec.warning].filter(Boolean).join(' · ').slice(0,640),
+   확인범위:rec.scope};
+ });
+ const input=prefix+`추천 직전 적합성을 새로 판단한다. 이 목록의 어느 자료도 추천하지 않아도 된다. 지금의 질문을 가장 먼저 읽고, 이어진 대화라면 당사자가 직접 말한 사실·요구와 정정만 이어라. 이전 AI의 추측을 사실로 간주하지 않는다.
+먼저 사용자가 누구를 위해, 어떤 상황에서, 무엇을 얻으려는지 파악한다. 다음으로 실제 대목에서 저자가 누구에게 무엇을 말하는지 살펴본다. 이 대목을 지금 보여주면 특히 어떤 점에서 엉뚱하거나 해로울 수 있는지 따져라. 동일한 사건을 언급해도 목적, 입장, 독자, 맥락이나 매체가 어긋나면 제외한다. 개인 사정을 교훈이나 잘못으로 재단하지 않는다. 구체적으로 물은 대목이나 요청한 도움을 확인할 수 없으면 보류하라.
+JSON 하나만 반환한다. {"accepted":[{"n":1,"key":"part","evidence":"근거에서 그대로 옮긴 짧은 연속 구절","why":"무엇을 다루고 요청에 왜 맞는지 한두 문장"}],"outcome":"show"}
+근거의 키는 해당 후보 근거 안에 있어야 한다. part는 해당 대목의 내용, heading은 자막에서 확인한 표제뿐이므로 해당 위치 자체를 물을 때만 사용, whole과 intro는 자료 전체 안내만 가능하다. 특정 위치를 요청했는데 전체 소개만 있으면 보류한다. evidence는 해당 키 값에서 띄어쓰기와 문자를 바꾸지 말고 주제를 뒷받침하는 6~65자 한 구절을 복사한다. 표제가 짧으면 전체를 그대로 쓴다. 제목이나 주의 문구를 근거로 대신하지 않는다. 요청을 직접 뒷받침하는 한 곳이면 충분하다. 서로 다른 근거가 꼭 필요하면 두 곳까지 가능하다.
+why는 그 사람이 직접 말한 관심사와 확인한 내용만 담는다. 부드러운 해요체로 말한다. '~합니다, ~습니다, 적합합니다' 같은 보고서 표현은 피한다. 사용자가 언급하지 않은 수업이나 모임을 전제하지 않는다. 책 원문과 서평, 자막과 실청을 구분하고 AI가 지어낸 근거나 해석은 쓰지 않는다. 추가 정보로 판단이 달라질 때만 {"accepted":[],"outcome":"ask","question":"목적을 확인하는 짧고 따뜻한 질문 하나"}로 묻는다. 맞는 근거가 없으면 {"accepted":[],"outcome":"hold"}.
+`+JSON.stringify({이전:prior,현재사용자:q,후보:options});
+ return {input,options};
+}
+function verifyFit(value,options,cards,q){
+ const hold={cards:[],say:'지금 찾으시는 내용과 직접 이어지는 대목을 확인하기 어려웠어요. 이번에는 추천을 보류할게요.',decision:'적합성 확인 보류'};
+ if(value?.outcome==='ask'){
+  const question=visible(value.question,160);
+  if(question&&question.endsWith('?'))return {...hold,say:question,decision:'목적 확인'};
+ }
+ if(value?.outcome!=='show'||!Array.isArray(value.accepted))return hold;
+ const accepted=[];
+ for(const item of value.accepted.slice(0,2)){
+  if(!Number.isInteger(item?.n)||!['part','whole','intro','heading'].includes(item.key))continue;
+  const idx=item.n-1,d=cards[idx],s=options[idx]?.근거[item.key];
+  const evidence=clip(item.evidence,100),why=visible(item.why,250);
+  if(!d||!s||!why||!evidence||!s.includes(evidence)||evidence.length<Math.min(5,s.length)||accepted.some(c=>c.id===d.id))continue;
+  const part=item.key==='part'||item.key==='heading';
+  if(!part&&/몇\s*(?:분|초|장|쪽)|재생\s*(?:위치|시각)|타임스탬프|어느\s*(?:장|부분|대목)/.test(q))continue;
+  const source=byId.get(d.id);
+  if(!source)continue;
+  const card=formatCard(source,{part,why});
+  if(part&&card.whole||!card.why)continue;
+  card.matched=evidence;
+  card.matchedFrom=item.key==='heading'?'자막 기준 대목명':part?'대목 요약':'자료 소개';
+  accepted.push(card);
+ }
+ return accepted.length?{cards:accepted,say:'',decision:'대목 적합성 재확인'}:hold;
+}
 async function respond(q,h,signal,progress,model=ask,safetyOnly=false){
  const early=localProtection(q,h);if(early)return {...early,calls:0};
  warm();progress('대화의 맥락을 읽고 있어요');
@@ -212,7 +264,12 @@ async function respond(q,h,signal,progress,model=ask,safetyOnly=false){
  progress('하이쿠가 대목과 상황을 대조하고 있어요');
  let text=selectPrompt(q,history,i,pool);while(text.length>14600&&pool.length){pool.pop();text=selectPrompt(q,history,i,pool)}
  const result=decideResult(await model(text,signal),pool,i,q);
- return {...result,intent:i,count:pool.length,semantic,calls:2};
+ if(!result.cards.length)return {...result,intent:i,count:pool.length,semantic,calls:2};
+ progress('질문과 실제 대목이 맞는지 다시 읽고 있어요');
+ const {input,options}=fitPrompt(q,h,result.cards);
+ const checked=verifyFit(await model(input,signal,true),options,result.cards,q);
+ signal.throwIfAborted();
+ return {...checked,intent:i,count:pool.length,semantic,calls:3};
 }
 window.GUIDE_CHAT={respond,localProtection,safe,ready,off,warm,names,whoNames};
 })();
