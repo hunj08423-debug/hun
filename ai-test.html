@@ -161,6 +161,7 @@ details.raw pre { white-space: pre-wrap; background: var(--surface); border: 1px
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const $ = id => document.getElementById(id);
 const KEY = "qp-ai-test-v1";
+const trial = new URLSearchParams(location.search).has("trial-short");
 const POOL = 3;            /* 한 번에 세 개씩 물어봐요 */
 const WAIT_MS = 25000;     /* 상담 카드 화면과 같은 25초 */
 const GROUPS = {
@@ -241,7 +242,7 @@ const S = { Q: null, cases: [], results: {}, running: false, stop: false, ctls: 
 
 /* ---------- 상담 카드 화면의 질문지와 도우미를 빌려 와요 ---------- */
 const frame = $("cardFrame");
-const HOOK = "\ntry { window.__qpCounselTest = { cardPrompt, matchScenes, stems, risksIn, mask: typeof maskPII === 'function' ? maskPII : null, guardianOf: typeof guardianOf === 'function' ? guardianOf : null, MOODS, AGES, RESX, METAX, KEY_P, AI_URL, isAdult, urgentOf: typeof urgentOf === 'function' ? urgentOf : null, cardsFor: typeof cardsFor === 'function' ? cardsFor : null, urgentLine: typeof urgentLine === 'function' ? urgentLine : null }; } catch (e) { window.__qpCounselTestError = String(e && e.message || e); }\n";
+const HOOK = "\ntry { window.__qpCounselTest = { cardPrompt, TOPICS, matchScenes, stems, risksIn, mask: typeof maskPII === 'function' ? maskPII : null, guardianOf: typeof guardianOf === 'function' ? guardianOf : null, MOODS, AGES, RESX, METAX, KEY_P, AI_URL, isAdult, urgentOf: typeof urgentOf === 'function' ? urgentOf : null, cardsFor: typeof cardsFor === 'function' ? cardsFor : null, urgentLine: typeof urgentLine === 'function' ? urgentLine : null }; } catch (e) { window.__qpCounselTestError = String(e && e.message || e); }\n";
 async function openFrame() {
   const res = await fetch("next-week.html", { cache: "no-cache" });
   if (!res.ok) throw new Error("상담 카드 화면을 받아 오지 못했어요 (" + res.status + ")");
@@ -278,16 +279,35 @@ async function waitFrame() {
   tick();
 }
 function setStatus(kind, text) { const el = $("status"); el.className = "status" + (kind ? " " + kind : ""); el.textContent = text; }
+function weekCandidates(d, sc, { TOPICS, RESX, stems }) {
+  // 털어놓은 말은 자료 카드가 없고 마음을 모를 때는 자료를 나중에 골라요.
+  if (d.mood === 'vent' || d.mood === 'unsure') return new Set();
+  const match = sc && TOPICS[sc.id] || {};
+  const priority = new Set((match[d.mood] || (d.mood === 'hurt' && match.shaken) || {}).res || []);
+  const linked = new Set(Object.values(match).flatMap(v => v.res || []));
+  const terms = stems(d.said).map(o => o.w);
+  const hits = [];
+  for (const [id,r] of Object.entries(RESX)) {
+    if (/영어/.test(r.kind || '')) continue;
+    const title = r.title || '', tag = (r.tags || []).join(' '), note = r.note || '';
+    let score = priority.has(id) ? 100 : linked.has(id) ? 40 : 0;
+    for (const w of terms) score += title.includes(w) ? 6 : tag.includes(w) ? 3 : note.includes(w) ? 1 : 0;
+    if (score) hits.push({ id, score });
+  }
+  hits.sort((a,b) => b.score - a.score);
+  return new Set(hits.slice(0, 16).map(v => v.id));
+}
 function ready(q) {
   S.Q = q;
   if (!q.AI_URL) setStatus("bad", "AI 주소가 설정되어 있지 않아요(site-config.js의 aiEndpoint). 그래서 시험을 돌릴 수 없어요.");
   else if (!/^https:\/\/(note\.christculture\.net|hunj08423-debug\.github\.io)$/.test(location.origin)) setStatus("bad", "이 주소에서는 AI 중계 서버가 답하지 않아요. note.christculture.net/ai-test.html 에서 열어 주세요.");
-  else setStatus("ok", "준비됐어요. 상담 카드 화면과 같은 질문지와 같은 AI(빠른 답)를 써요.");
+  else setStatus("ok", trial ? "관련 자료만 보내는 임시 시험입니다. 시험 목록은 저장하지 않아요." : "준비됐어요. 상담 카드 화면과 같은 질문지와 같은 AI(빠른 답)를 써요.");
   render();
 }
 
 /* ---------- 목록 ---------- */
 function load() {
+  if (trial) return DEFAULT_CASES.map(fromRow);
   try {
     const v = JSON.parse(localStorage.getItem(KEY) || "null");
     if (v && Array.isArray(v.cases) && v.cases.length) {
@@ -299,7 +319,7 @@ function load() {
   } catch (e) {}
   return DEFAULT_CASES.map(fromRow);
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify({ v: DEFAULTS_V, cases: S.cases.map(({ g, said, age, mood, expect, pick }) => ({ g, said, age, mood, expect, pick })) })); } catch (e) {} }
+function save() { if (trial) return; try { localStorage.setItem(KEY, JSON.stringify({ v: DEFAULTS_V, cases: S.cases.map(({ g, said, age, mood, expect, pick }) => ({ g, said, age, mood, expect, pick })) })); } catch (e) {} }
 const moodT = k => { const m = S.Q && S.Q.MOODS.find(x => x.k === k); return m ? m.t : k || "잘 모르겠어요"; };
 function caseHtml(c, n) {
   const Q = S.Q, ages = Q ? Q.AGES : [c.age], moods = Q ? Q.MOODS : [{ k: c.mood, t: c.mood }];
@@ -363,7 +383,17 @@ async function ask(c) {
   const t0 = performance.now();
   const r = { at: new Date().toISOString(), d, masked: mk.n };
   try {
-    const prompt = Q.cardPrompt(d);
+    let prompt = Q.cardPrompt(d);
+    if (trial) {
+      if (!Q.mask) throw Error("개인정보 가리기 도구가 없어요.");
+      const ids = weekCandidates(d, Q.matchScenes(d.said)[0], Q);
+      const a = prompt.indexOf("id | 제목 | 주제 | 관점 | 대상\n");
+      const b = prompt.indexOf("\n\n[교사가 적은 내용]", a);
+      if (a < 0 || b < 0) throw Error("질문지 형식이 바뀌었어요.");
+      const rows = prompt.slice(a,b).split("\n").slice(1).filter(s => ids.has(s.split(" | ")[0]));
+      prompt = prompt.slice(0,a) + "id | 제목 | 주제 | 관점 | 대상\n" + rows.join("\n") + prompt.slice(b);
+      r.candidates = rows.length;
+    }
     r.promptChars = prompt.length;
     const res = await fetch(Q.AI_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ input: prompt, json: true, tier: "quick" }), signal: ctl.signal });
     const data = await res.json().catch(() => null);
@@ -540,7 +570,7 @@ function resultHtml(c) {
   if (st.pending) return `<p class="wait">차례를 기다리는 중이에요…</p>`;
   const r = st.r, Q = S.Q, A = analyse(c, r), c2 = card2(c);
   const sec = (r.ms / 1000).toFixed(1);
-  const meta = `<p class="meta"><b>${sec}초</b> · ${esc(c.age)} · ${esc(moodT(c.mood))} · AI 위험 판단 <b>${esc(r.risk || "-")}</b>${A.wordProtect.length ? ` · 낱말로 찾은 위험: ${esc(A.wordProtect.map(k => RISK_T[k] || k).join(", "))}` : ""}</p>`;
+  const meta = `<p class="meta"><b>${sec}초</b>${trial ? " · 자료 " + r.candidates + "개 · " + r.promptChars + "자" : ""} · ${esc(c.age)} · ${esc(moodT(c.mood))} · AI 위험 판단 <b>${esc(r.risk || "-")}</b>${A.wordProtect.length ? ` · 낱말로 찾은 위험: ${esc(A.wordProtect.map(k => RISK_T[k] || k).join(", "))}` : ""}</p>`;
   const protect = A.protect.length ? `<div class="protect"><b>${A.protect.some(k => URGENT_T.includes(k)) ? "보호 안내: 이 일은 다음 주로 미루지 마세요" : "보호 안내: 혼자 해결하려 하지 마세요"}</b> (${esc(A.protect.map(k => RISK_T[k] || k).join(", "))})</div>` : "";
   const checks = A.checks.length ? `<ul class="checks">${A.checks.map(x => `<li class="${x.cls}">${esc(x.t)}</li>`).join("")}</ul>` : "";
   let body;
