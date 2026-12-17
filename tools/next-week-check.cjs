@@ -64,12 +64,26 @@ async function check(){
     assert.doesNotMatch(JSON.stringify(q.cardsFor({...d,ai})),/참새|교회의 잘못|용서가 필요한|동물은|위선/);
   }
   assert.equal(matchScenes('헌금을 빼돌렸다는 뉴스가 나왔어요.')[0]?.id,'hypo');
+  const generic=checkedDraft(giving,{...ai,first:'헌금이 왜 궁금했는지 말해 줘서 고마워. 같이 생각해 보자.',sentence:'그 뒤로 더 생각해 봤니?'},[]);
+  assert(!generic.first && !generic.sentence);
+  assert.match(q.cardsFor({...giving,ai:generic})[0].big,/감사/);
+  assert.match(q.defaultSentence(giving),/어디에/);
+  const direct='헌금은 하나님께 감사하는 마음으로 드리는 거야.';
+  assert.equal(checkedDraft(giving,{...ai,first:direct},[]).first,direct);
+  const loaves=sample('친구가 빵 다섯 개로 오천 명이 먹었다니까 비웃었어요. 선생님은 진짜 믿어요?','skeptical',AGES[3]);
+  const invented=checkedDraft(loaves,{...ai,first:'그런 말 들으면 기분 상했겠다. 선생님은 기적을 진짜 일어난 일로 믿어. 너는 어떻게 생각해?',sentence:'선생님은 그 이야기를 믿어.',asks:['난 안 믿어. 너는?']},[]);
+  assert(!invented.first && !invented.sentence && !invented.asks.length);
+  assert.match(q.cardsFor({...loaves,ai:invented})[0].big,/내 생각부터/);
+  assert.match(q.cardsFor({...loaves,mood:'shaken',ai:invented})[0].big,/마음/);
+  const honest='선생님이 믿는지 물었지. 선생님 생각을 들려줄까?';
+  assert.equal(checkedDraft(loaves,{...ai,first:honest},[]).first,honest);
   assert.equal(checkedDraft(raised,{...ai,res:['bp-gen','bp-luke24','bp-luke24','fake']},cardPlan(raised).ids).res.join(','),'bp-luke24');
   const guilt=sample('매일 기도했는데도 할머니가 안 나아요. 제가 기도를 잘못한 거예요?','shaken',AGES[0]);
   assert.equal(cardPlan(guilt).ids.length,0);
   const safe=checkedDraft(guilt,ai,[]);
   assert(!safe.first && !safe.sentence);
   assert.match(q.defaultSentence(guilt),/탓이 아니/);
+  assert.match(q.defaultSentence({...guilt,age:AGES[4]}),/요즘은 마음이 어때/);
   assert.match(q.cardsFor({...guilt,ai:safe})[0].big,/탓이 아니/);
   assert(!q.cardsFor({...raised,ai}).some(c=>c.res));
   let calls=0;
