@@ -77,6 +77,18 @@ async function check(){
   assert.match(q.cardsFor({...loaves,mood:'shaken',ai:invented})[0].big,/마음/);
   const honest='선생님이 믿는지 물었지. 선생님 생각을 들려줄까?';
   assert.equal(checkedDraft(loaves,{...ai,first:honest},[]).first,honest);
+  const vague=checkedDraft(loaves,{...ai,first:'그 말을 듣고 많이 답답했겠다. 같이 따져 보자.'},[]);
+  assert(!vague.first && !vague.sentence);
+  const pet=sample('선생님, 우리 콩이가 죽었어요. 콩이도 천국에 갔어요?');
+  const assumed=checkedDraft(pet,{...ai,first:'콩이가 하늘나라에 갔다니 마음이 많이 아프겠다.',sentence:'콩이는 천국에 갔을 거야.'},[]);
+  assert(!assumed.first && !assumed.sentence);
+  assert.match(q.cardsFor({...pet,ai:assumed})[0].big,/콩이가.*궁금/);
+  assert.match(q.cardsFor({...pet,mood:'hurt',ai:assumed})[0].big,/듣고/);
+  const eyes=sample('기도할 때 꼭 눈 감아야 돼요?','curious',AGES[0]);
+  const noAnswer=checkedDraft(eyes,{...ai,first:'눈 감는 거 궁금했구나. 좋은 질문이야.'},[]);
+  assert(!noAnswer.first && !noAnswer.sentence);
+  assert.match(q.cardsFor({...eyes,ai:noAnswer})[0].big,/눈을 뜨고/);
+  assert.equal(checkedDraft(eyes,{...ai,first:'눈 떠도 돼.'},[]).first,'눈 떠도 돼.');
   assert.equal(checkedDraft(raised,{...ai,res:['bp-gen','bp-luke24','bp-luke24','fake']},cardPlan(raised).ids).res.join(','),'bp-luke24');
   const guilt=sample('매일 기도했는데도 할머니가 안 나아요. 제가 기도를 잘못한 거예요?','shaken',AGES[0]);
   assert.equal(cardPlan(guilt).ids.length,0);
