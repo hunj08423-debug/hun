@@ -864,16 +864,32 @@ function checkedDraft(d, ai, ids) {
   if (parent) clean.who="guardian";
   const fitsTone=t=>!polite || /(?:요|니다|시오|죠)[.!?“”"’\s]*$/.test(t);
   const topic=conversationTopic(d.said), belief=asksTeacherBelief(d.said);
+  const scene=matchScenes(d.said)[0]?.id;
+  const petQuestion=scene==="pet" && /천국|하늘\s*나라/.test(d.said);
+  // “갔어요?”라는 질문을 “갔다니”라는 전제로 바꾸지 않는다.
+  const assumesHeaven=t=>/(?:천국|하늘나라)(?:에|으?로)?(?:꼭|분명히|이미|잘|못|안)?(?:갔다니|갔구나|갔단다|갔지[.!]|갔어(?:[.!]|$)|갔을거|간거|가있|가서|있단다|있어[.!]|있을거)/.test(t.replace(/\s+/g,""));
   const inventsFaith=t=>/(?:선생님|쌤|나는|나도|저는|저도|난|전)[^.?!]{0,40}(?:믿(?:어(?!\?)|는단다|는다고|는다|지[.!]|고있|었|습니다)|믿지않|안믿|확신해)/.test(t.replace(/\s+/g,""));
   const bad=t=>!fitsTone(t)|| (preschool && t.length>42) || /\[(?:학교|주소|교회|연락처|전화번호)\]/.test(t)
-    || (belief && inventsFaith(t));
+    || (belief && inventsFaith(t)) || (petQuestion && assumesHeaven(t));
   if (bad(clean.first) || /지난\s*(주|번)|저번\s*주/.test(clean.first)) clean.first="";
   if (bad(clean.sentence)) clean.sentence="";
   clean.asks=clean.asks.filter(t=>!bad(t));
+  if (!polite && petQuestion && d.mood==="curious" && !/궁금|모르|어디|생각해/.test(clean.first)) clean.first="";
+  if (!polite && belief && scene==="loaves" && !["vent","hurt"].includes(d.mood)) {
+    const offersView=t=>/(선생님|내|나의|쌤).{0,12}(생각|믿음|믿는지|얘기|이야기).{0,12}(들려|말해|나눠|이야기해)/.test(t);
+    if (d.mood!=="unsure" && !offersView(clean.first)) clean.first="";
+    if (!offersView(clean.sentence)) clean.sentence="";
+  }
+  if (!polite && topic==="posture" && /눈/.test(d.said) && d.mood==="curious") {
+    const answersEyes=t=>/눈.{0,10}(떠도|뜨고|안\s*감|감지\s*않|감아도).{0,14}(괜찮|돼|된단|있어|좋아|편해)|눈.{0,14}(필요 없|아니|집중|도움)/.test(t);
+    if (!answersEyes(clean.first)) clean.first="";
+    if (!answersEyes(clean.sentence)) clean.sentence="";
+  }
+  if (!polite && topic==="resurrection" && d.mood==="skeptical" && !/다시|살아|죽|부활/.test(clean.first)) clean.first="";
   if (!polite && topic==="offering" && asksOfferingReason(d.said) && !["vent","hurt"].includes(d.mood)) {
     const meaning=/하나님.{0,10}(감사|고마|드리|드려)|감사하는\s*마음|고마운\s*마음|나누|나눠|도우|돕|드리는/;
     if (!meaning.test(clean.first)) clean.first="";
-    if (!meaning.test(clean.sentence) && !/쓰이|어디에|쓰는|알아보|살펴/.test(clean.sentence)) clean.sentence="";
+    if (/다음\s*주에/.test(clean.sentence) || (!meaning.test(clean.sentence) && !/쓰이|어디에|쓰는|알아보|살펴/.test(clean.sentence))) clean.sentence="";
   }
   if (!polite && topic==="blame") {
     const reassurance=/탓.{0,4}(아니|아냐|없)|잘못.{0,12}(아니|아냐|없)|때문.{0,4}(아니|아냐)|잘못하지\s*않/;
@@ -1175,7 +1191,7 @@ function replyTopic(d) {
   const kind=conversationTopic(d.said);
   if (kind) return kind;
   const scene=matchScenes(d.said)[0]?.id;
-  if (scene==="pet" && moodOf(d)==="hurt") return "pet";
+  if (scene==="pet" && (moodOf(d)==="hurt" || /천국|하늘\s*나라/.test(d.said))) return "pet";
   if (scene==="loaves" && asksTeacherBelief(d.said)) return "loaves";
   return "";
 }
@@ -1188,6 +1204,11 @@ function localReply(d, next=false) {
     return next?GUARD.sentence:GUARD.first;
   }
   if (adult) return "";
+  if (k==="pet" && /천국|하늘\s*나라/.test(d.said)) {
+    const name=d.said.trim()===samplePet?"콩이":"떠나보낸 친구";
+    if(moodOf(d)==="hurt")return next?"지난주에 "+name+" 얘기 했지. 오늘도 조금 더 이야기해 볼까?":"많이 보고 싶겠다. 선생님이 듣고 있을게.";
+    return next?"지난주에 "+name+"도 천국에 갔냐고 물어봤지. 오늘 조금 더 얘기해 볼까?":name+"가 지금 어디 있는지 궁금하구나. 선생님도 확실히는 모르겠어.";
+  }
   if (k==="loaves" && !next && /비웃|놀렸|놀림/.test(d.said)) {
     if(moodOf(d)==="shaken") return "친구가 비웃어서 마음이 복잡했겠다. 선생님 생각도 들려줄까?";
     if(moodOf(d)==="skeptical") return "선생님이 정말 믿는지 궁금하구나. 내 생각부터 들려줄까?";
@@ -1203,15 +1224,12 @@ function localReply(d, next=false) {
   }
   if (k==="alone" && /짝/.test(d.said))return next?"지난주에 짝이 없었다고 했지. 오늘은 같이 짝을 찾아볼까?":"짝이 없어서 속상했겠다. 그때 어떤 마음이 들었어?";
   if (d.age===AGES[0] && k==="posture")return next?"지난주에 눈 감고 기도하는 거 물어봤지. 눈 떠도 돼.":"눈을 뜨고 기도해도 돼.";
-  if (d.said.trim()===samplePet && !next && moodOf(d)==="curious")return "콩이가 지금 어디 있는지 궁금하구나. 너는 어떻게 생각해?";
   return localReplies[k]?.[next?1:0] || "";
 }
 
 function defaultSentence(d) {
   const reply=localReply(d,true);
   if(reply)return reply;
-  if (!NW_EN && d.said.trim()===samplePet && !isAdult(d) && moodOf(d)==="curious")
-    return "지난주에 콩이도 천국에 갔냐고 물어봤지. 오늘 콩이 얘기 조금 더 해도 괜찮을까?";
   if (guardianOf(d)) return GUARD.sentence;
   const nl = d.mood && FIRST_LINE[d.mood]; if (nl) return nl[isAdult(d) ? 1 : 0];
   const adult = isAdult(d);
