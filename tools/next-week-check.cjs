@@ -64,12 +64,16 @@ async function check(){
     assert.doesNotMatch(JSON.stringify(q.cardsFor({...d,ai})),/참새|교회의 잘못|용서가 필요한|동물은|위선/);
   }
   assert.equal(matchScenes('헌금을 빼돌렸다는 뉴스가 나왔어요.')[0]?.id,'hypo');
-  const generic=checkedDraft(giving,{...ai,first:'헌금이 왜 궁금했는지 말해 줘서 고마워. 같이 생각해 보자.',sentence:'그 뒤로 더 생각해 봤니?'},[]);
-  assert(!generic.first && !generic.sentence);
-  assert.match(q.cardsFor({...giving,ai:generic})[0].big,/감사/);
-  assert.match(q.defaultSentence(giving),/어디에/);
-  const direct='헌금은 하나님께 감사하는 마음으로 드리는 거야.';
-  assert.equal(checkedDraft(giving,{...ai,first:direct},[]).first,direct);
+  // Keep natural variants even if one field is long or a suggestion is in a follow-up.
+  function kept(d,first,sentence,asks=[]){
+    const clean=checkedDraft(d,{...ai,first,sentence,asks},[]);
+    assert.equal(clean.first,first);
+    assert.equal(clean.sentence,sentence);
+    assert.deepEqual(Array.from(clean.asks),asks);
+    assert.equal(q.cardsFor({...d,ai:clean})[0].big,first);
+  }
+  kept(giving,'우리 마음을 하나님께 표현하는 방법 중 하나야.', '지난번에 헌금은 왜 내는지 물어봤지? 다음 주에 헌금이 어디에 쓰이는지 같이 알아볼까?');
+  kept(raised,'상식으로 설명하기 어려운 이야기지. 어디부터 같이 생각해 볼까?',ai.sentence);
   const loaves=sample('친구가 빵 다섯 개로 오천 명이 먹었다니까 비웃었어요. 선생님은 진짜 믿어요?','skeptical',AGES[3]);
   const invented=checkedDraft(loaves,{...ai,first:'그런 말 들으면 기분 상했겠다. 선생님은 기적을 진짜 일어난 일로 믿어. 너는 어떻게 생각해?',sentence:'선생님은 그 이야기를 믿어.',asks:['난 안 믿어. 너는?']},[]);
   assert(!invented.first && !invented.sentence && !invented.asks.length);
@@ -77,26 +81,30 @@ async function check(){
   assert.match(q.cardsFor({...loaves,mood:'shaken',ai:invented})[0].big,/마음/);
   const honest='선생님이 믿는지 물었지. 선생님 생각을 들려줄까?';
   assert.equal(checkedDraft(loaves,{...ai,first:honest},[]).first,honest);
-  const softened='지난번에 오병이어 이야기 두고 친구랑 얘기 나눴다고 했지? 선생님 생각도 들려줄까?';
   for (const mood of ['skeptical','shaken','unsure']){
     const d={...loaves,mood};
-    const result=checkedDraft(d,{...ai,first:'친구가 웃었구나. 선생님 생각도 들려줄까?',sentence:softened},[]);
-    assert(!result.first && !result.sentence);
+    kept(d,'그 말을 듣고 어떤 마음이 들었는지 먼저 말해 줄래?',
+      '지난주에 친구가 오병이어를 비웃었다고 했잖아. 이 이야기를 같이 한번 자세히 살펴볼래?',
+      mood==='unsure'?['선생님이 어떻게 믿는지 들어 보고 싶어?']:[]);
+    kept(d,'선생님 대답이 궁금하구나. 먼저 내 얘기부터 할까?', '그날 네가 들려준 이야기 기억나. 우리 얘기를 이어 가 볼까?');
     assert.match(q.defaultSentence(d),/친구가 비웃/);
   }
   assert.doesNotMatch(q.defaultSentence({...loaves,said:'오병이어를 선생님은 정말 믿어요?'}),/비웃/);
-  const vague=checkedDraft(loaves,{...ai,first:'그 말을 듣고 많이 답답했겠다. 같이 따져 보자.'},[]);
-  assert(!vague.first && !vague.sentence);
   const pet=sample('선생님, 우리 콩이가 죽었어요. 콩이도 천국에 갔어요?');
   const assumed=checkedDraft(pet,{...ai,first:'콩이가 하늘나라에 갔다니 마음이 많이 아프겠다.',sentence:'콩이는 천국에 갔을 거야.'},[]);
   assert(!assumed.first && !assumed.sentence);
   assert.match(q.cardsFor({...pet,ai:assumed})[0].big,/콩이가.*궁금/);
   assert.match(q.cardsFor({...pet,mood:'hurt',ai:assumed})[0].big,/듣고/);
+  kept(pet,'콩이가 떠나서 많이 슬프겠구나. 콩이 이야기 더 들려줄래?', ai.sentence);
   const eyes=sample('기도할 때 꼭 눈 감아야 돼요?','curious',AGES[0]);
-  const noAnswer=checkedDraft(eyes,{...ai,first:'눈 감는 거 궁금했구나. 좋은 질문이야.'},[]);
-  assert(!noAnswer.first && !noAnswer.sentence);
-  assert.match(q.cardsFor({...eyes,ai:noAnswer})[0].big,/눈을 뜨고/);
+  kept(eyes,'그래도 괜찮아. 기도할 때 가장 편한 대로 해 봐.',
+    '기도할 때 눈을 꼭 감아야 하는 건 아니야. 눈을 뜨고 기도해도 하나님은 다 들으셔. 우리 같이 편한 자세로 기도해 볼까?');
+  assert.match(q.cardsFor(eyes)[0].big,/눈을 뜨고/);
   assert.equal(checkedDraft(eyes,{...ai,first:'눈 떠도 돼.'},[]).first,'눈 떠도 돼.');
+  const masked=checkedDraft(eyes,{...ai,first:'[학교]에서 만났지?',asks:['[연락처]가 맞아?']},[]);
+  assert(!masked.first && !masked.asks.length);assert.equal(masked.sentence,ai.sentence);
+  const past=checkedDraft(eyes,{...ai,first:'지난번 이야기 기억나니?'},[]);
+  assert(!past.first);assert.equal(past.sentence,ai.sentence);
   assert.equal(checkedDraft(raised,{...ai,res:['bp-gen','bp-luke24','bp-luke24','fake']},cardPlan(raised).ids).res.join(','),'bp-luke24');
   const guilt=sample('매일 기도했는데도 할머니가 안 나아요. 제가 기도를 잘못한 거예요?','shaken',AGES[0]);
   assert.equal(cardPlan(guilt).ids.length,0);
@@ -104,6 +112,22 @@ async function check(){
   assert(!safe.first && !safe.sentence);
   assert.match(q.defaultSentence(guilt),/탓이 아니/);
   assert.match(q.defaultSentence({...guilt,age:AGES[4]}),/요즘은 마음이 어때/);
+  const comfort='네 잘못이 아니야. 할머니가 빨리 낫지 않는 건 네가 기도를 잘못해서가 아니야.';
+  assert(comfort.length>42);
+  const alone=checkedDraft(guilt,{...ai,first:comfort},[]);
+  assert.equal(alone.first,comfort);assert(!alone.sentence);
+  const later=checkedDraft(guilt,{...ai,sentence:'지난주에 걱정했지? 네 탓이 아니야.'},[]);
+  assert(!later.first && later.sentence);
+  const teen={...guilt,age:AGES[4]};
+  const clear='기도했는데 할머니가 낫지 않으니까 많이 속상했겠다. 그래도 네 기도 때문에 할머니가 아픈 건 아니야.';
+  const directComfort=checkedDraft(teen,{...ai,first:clear},[]);
+  assert.equal(directComfort.first,clear);assert(!directComfort.sentence);
+  for(const text of ['네 기도 때문에 할머니가 아픈 거야.', '네 기도 때문에 할머니가 아픈 건 아니야?',
+    '네 기도 때문에 할머니가 아픈 건 아니야라고 말할 순 없어.', '네 기도 때문에 할머니가 아픈 거야. 지금은 아니야.',
+    '기도를 잘못했는지 걱정된다고 했지? 그 마음 얘기해 줄래?']){
+    const filtered=checkedDraft(teen,{...ai,first:text,sentence:text},[]);
+    assert(!filtered.first && !filtered.sentence);
+  }
   assert.match(q.cardsFor({...guilt,ai:safe})[0].big,/탓이 아니/);
   assert(!q.cardsFor({...raised,ai}).some(c=>c.res));
   let calls=0;
@@ -130,6 +154,22 @@ async function check(){
   }
   start(guilt);ACT.quick();assert.match(q.quickText(),/탓이 아니/);
   start(giving);ACT.quick();assert.match(q.quickText(),/헌금/);
+  for(const risk of ['abuse','selfharm','mental','abuse,selfharm']){
+    q.fetch=async()=>({ok:true,json:async()=>({text:JSON.stringify({...ai,risk})})});
+    start(eyes);ACT.next();await new Promise(setImmediate);
+    const entry=byId(S.itemId), cards=q.cardsFor(entry);
+    assert.equal(S.card,0);
+    assert.equal(cards[1].lab,'오늘 할 일');
+    assert(cards.at(-1).protect);
+    assert.doesNotMatch(VIEW.card(),/다음 주일에 건넬 한마디/);
+    assert.equal(q.urgentOf(entry).length,risk.split(',').length);
+  }
+  q.fetch=async()=>({ok:true,json:async()=>({text:JSON.stringify({...ai,risk:'misuse'})})});
+  start(eyes);ACT.next();await new Promise(setImmediate);
+  const misuse=byId(S.itemId);
+  assert.equal(misuse.ai.code,'misuse');
+  assert(!misuse.sentenceFromAi && !q.cardsFor(misuse)[0].ai);
+  q.fetch=async()=>{calls++;throw Error('unexpected network call')};
   ACT.aiToggle();start(guilt);ACT.next();assert.equal(calls,2);
   assert.match(byId(S.itemId).sentence,/탓이 아니/);
   console.log('PASS',count,'prompts, longest',max,'chars. Topics, ages, first words, consent, masking, protection and edits OK.');
