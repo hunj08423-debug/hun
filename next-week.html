@@ -297,10 +297,157 @@ details.cs-det[open] > summary.cs-row::after { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) { .cs-spin { animation: none; border-color: var(--accent); } }
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
 @media print { .top, .foot, .btn, .back, .link-btn, #landing { display: none !important; } }
+
+
+/* 다음 주일 대화 준비 */
+html.week-ko{--page:1120px}
+.week-ko body:is([data-view="s1"],[data-view="s2"],[data-view="s3"],[data-view="home"],[data-view="entries"],[data-view="quick"]) .wrap{max-width:calc(1120px + 2.2rem);margin-top:0}
+.week-ko .foot{max-width:760px;margin:2.2rem auto 0}
+.week-ko .top{margin-bottom:0}
+.week-ko .wrap [hidden]{display:none!important}
+.week-ko #app :is(.cc-flow,.cc-short,.cc-home,.cc-list){text-wrap:pretty;overflow-wrap:anywhere}
+.week-ko #app h1{font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.45;letter-spacing:-.04em;text-wrap:balance}
+.week-ko .cc-home,.cc-short,.cc-list{margin:auto;max-width:38rem;padding:1.5rem 0 0}
+.week-ko .cc-home{text-align:center;max-width:32rem}
+.cc-home .cc-return{display:block;width:fit-content;padding:.5rem 0;font-size:.94rem;color:var(--accent);text-decoration:none}
+.cc-home .cc-return:hover{text-decoration:underline}
+.cc-home .hilltop{width:min(76%,350px);margin:1rem auto;display:block}
+.cc-routes{display:grid;gap:.78rem;margin:1.7rem 0 1rem}
+.cc-routes button,.cc-urgent{display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:.95rem;text-align:left;color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:.78rem;min-height:4.4rem;width:100%;padding:.95rem 1.22rem;font:inherit;font-size:1.18rem;line-height:1.4;letter-spacing:-.04em;font-weight:650;cursor:pointer;transition:transform .18s,background .18s}
+.cc-urgent{display:block;min-height:0;text-align:center;color:var(--low);background:var(--low-soft);font-size:1rem;margin-top:1rem}
+.cc-routes button:hover,.cc-entry summary:hover{background:var(--accent-soft)}
+.cc-routes button:hover{transform:translateY(-2px)}
+.help-icon{vertical-align:-.21em;display:inline-block;flex:none;width:1.32em;height:1.32em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.week-ko .btn{gap:.52rem}
+.cc-safe{font-size:.89rem;display:flex;text-align:left;gap:.63rem;line-height:1.9;color:var(--muted);padding:1.3rem 0 .35rem;margin-top:1.1rem;border-top:1px solid var(--line)}
+.cc-safe .help-icon{margin-top:.21rem;color:var(--warm)}
+.cc-safe b{color:var(--warm)}
+.cc-safe a{font-weight:700;color:var(--ink)}
+.week-ko .cc-safe button{display:inline;font-size:.85rem;min-height:40px;padding:0}
+.cc-short>.back,.cc-list>.back{align-self:flex-start}
+.cc-quote{background:var(--me);border-radius:1rem;padding:1.3rem 1.5rem}
+.cc-quote:before{content:"“";display:block;font: bold 4.3rem/1 Georgia,serif;height:2.4rem;color:var(--warm)}
+.cc-quote blockquote{margin:0 0 .7rem;font-family:var(--font-head);font-size:1.42rem;font-weight:650;line-height:1.68}
+.cc-short select{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.65rem;border-radius:.5rem;width:100%;min-height:50px}
+.cc-short .link-btn + .link-btn{margin-left:.8rem}
+.week-ko .cc-extra,.week-ko .cc-info details,.cc-archive,.week-ko .cc-entry{padding:0;text-align:left;background:none;border-width:0 0 1px;border-color:var(--line);border-radius:0}
+.cc-extra summary,.cc-info summary,.cc-archive>summary{padding:.84rem 0;cursor:pointer;font-size:1rem;color:var(--accent)}
+.cc-extra p,.cc-info details p{margin:.45rem 0 .96rem}
+.cc-info details p{color:var(--muted);font-size:.95rem}
+.cc-row,.cc-steps,.cc-steps ol,.cc-tools{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.cc-steps{margin:1.6rem 0 2.35rem}
+.cc-steps ol{list-style:none;padding:0;margin:0;color:var(--muted);font-size:.92rem;gap:.78rem}
+.cc-steps li{display:flex;align-items:center;gap:.32rem}
+.cc-steps b{display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;width:1.72rem;height:1.72rem;font-size:.88rem}
+.cc-steps .reached b{background:var(--accent);color:var(--accent-ink)}
+.cc-steps [aria-current]{color:var(--accent);font-weight:750}
+.cc-spread{display:grid;grid-template-columns:minmax(0,1.94fr) minmax(288px,1fr);gap:clamp(2rem,5vw,4rem);padding-bottom:.65rem}
+.week-ko .cc-info{padding-left:clamp(1.2rem,2.7vw,2.4rem);border-left:1px solid var(--line);line-height:1.66}
+.cc-info .hint{margin-top:1rem}
+.cc-write{align-self:start}
+.cc-paper{border:1px solid var(--line);background:var(--surface);border-radius:.8rem;padding:.8rem 1.14rem .3rem;box-shadow:0 3px 9px #102e2106}
+.cc-paper:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.week-ko .cc-paper textarea{display:block;width:100%;min-height:8.3rem;line-height:1.75;background:transparent;color:var(--ink);font-size:1.1rem;border:0;padding:.25rem 0 .85rem;box-shadow:none;outline:0;resize:vertical}
+.cc-tools{border-top:1px solid var(--line);gap:.5rem;font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.cc-tools .link-btn{font-size:.92rem}
+.cc-flow #risk:empty{display:none}
+.cc-muted{font-size:.9rem;color:var(--muted);line-height:1.7}
+.cc-row .cc-muted{flex:1 1 13rem}
+.cc-row .btn{flex:none}
+.cc-choose{max-width:40rem;margin:auto}
+.week-ko .cc-choose .cs-opt{background:var(--surface);border-radius:.75rem;min-width:0;line-height:1.56}
+.week-ko .cc-choose .cs-opt:is([aria-pressed="true"],:hover){color:var(--accent);background:var(--accent-soft);border-color:var(--accent)}
+.cc-moods{display:grid;gap:.6rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.week-ko .cc-moods .cs-opt{display:flex;align-items:flex-start;justify-content:center;flex-direction:column;padding:.88rem 1rem;text-align:left}
+.cc-moods .cs-opt span{font-size:.88rem;color:var(--muted)}
+.cc-list .cc-week{position:relative;isolation:isolate;overflow:hidden;background:#1c473b;color:#fff;padding:1.4rem;line-height:1.55;border-radius:.95rem .95rem 0 0}
+.cc-week>small{color:#f2d49c}
+.cc-week h2{color:white;margin:.25rem 0 0;font-size:1.32rem}
+.cc-week h2 small{background:#efdcb4;color:#193e32;padding:.08rem .46rem;border-radius:1rem;font:600 .8rem/1.5 var(--font-body)}
+.cc-week>.help-icon{position:absolute;bottom:0;right:0;width:37%;height:100%;z-index:-1}
+.week-ko .cc-entry{background:var(--surface);border:1px solid var(--line);border-radius:.85rem;overflow:hidden}
+.cc-entry>summary{display:flex;align-items:center;gap:.8rem;padding:.92rem 1.04rem;cursor:pointer;list-style:none}
+.cc-entry>summary::-webkit-details-marker{display:none}
+.cc-entry summary small{display:block;color:var(--muted);font-weight:400;font-size:.88rem}
+.cc-entry summary .help-icon{color:var(--accent)}
+.cc-open{margin-left:auto;font-size:.89rem;color:var(--accent);white-space:nowrap}
+.cc-open:after{content:" ⌄"}
+.cc-entry[open] .cc-open{font-size:0}
+.cc-entry[open] .cc-open:after{content:"접기 ⌃";font-size:.89rem}
+.cc-entry .card{margin:0;box-shadow:none;border:0;border-top:1px solid var(--line);border-radius:0}
+.week-ko .cc-soon .cc-entry{border-radius:0}
+.week-ko .cc-soon .cc-entry:last-child{border-radius:0 0 .95rem .95rem}
+.cc-archive>.cc-entry{margin-bottom:.85rem}
+.cc-empty{padding:1.1rem 0}
+.cc-list .cc-empty h2{font-size:1.21rem}
+@media(max-width:820px){
+.cc-spread{grid-template-columns:1fr;gap:1.65rem}
+.week-ko .cc-info{border:0;padding:1.3rem 0 0;border-top:1px solid var(--line)}
+.cc-steps{margin:1rem 0 1.45rem}
+.cc-steps ol{font-size:.82rem;gap:.45rem}
+.cc-steps b{width:1.38rem;height:1.38rem}
+}
+@media(max-width:540px){
+.cc-steps{gap:.5rem}
+.cc-steps ol{width:100%;max-width:22rem;margin:auto}
+.cc-flow .cc-row .btn{width:100%}
+.cc-list .cc-row .btn{flex:0 1 auto;font-size:.95rem;padding-inline:.7rem}
+.cc-list .cc-week{padding:1rem}
+.cc-week>.help-icon{width:30%;opacity:.55}
+.cc-week h2{font-size:1.12rem}
+.cc-routes button{padding:.9rem .8rem;font-size:1.08rem;gap:.65rem}
+.cc-moods{grid-template-columns:1fr}
+.week-ko .cc-moods .cs-opt{padding:.72rem .92rem}
+.cc-entry>summary{gap:.5rem;padding:.75rem}
+.week-ko .cc-home{padding-top:.6rem}
+}
+@media(prefers-reduced-motion:no-preference){
+.week-ko #app.cc-enter>div,.week-ko #app.cc-enter>section{animation:ccPage .34s ease-out both}
+.week-ko .cc-routes button{animation:ccPage .45s ease-out backwards}
+.cc-routes button:nth-child(2){animation-delay:.12s}
+.cc-routes button:nth-child(3){animation-delay:.24s}
+@keyframes ccPage{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+}
+@media print{
+body.cc-print > *:not(#cc-print){display:none!important}
+body.cc-print #cc-print{display:block!important;font:20pt/1.8 var(--font-head);color:black;white-space:pre-wrap}
+}
 </style>
 <link rel="stylesheet" href="editorial-theme.css?v=20261203.4">
 </head>
 <body data-view="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="cc-book" viewBox="0 0 44 40"><path d="M22 34C15 29 11 29 2 29V8c8 0 13 2 20 7 6-5 12-7 20-7v21c-9 0-14 0-20 5Zm0 0V15M7 12.5c4 .4 7 1.6 10.5 4.3M7 17c4 .4 7 1.6 10.5 4.3M7 21.5c4 .4 7 1.6 10.5 4.3"/><path stroke-width="2.1" d="M32 14.5v11m-4-6.5 8-2.5"/></symbol>
+<symbol id="cc-right" viewBox="0 0 24 24"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></symbol>
+<symbol id="cc-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.4 2.1"/></symbol>
+<symbol id="cc-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="cc-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2.5-3 2.6-3 5M12 17h.01"/></symbol>
+<symbol id="cc-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="cc-pencil" viewBox="0 0 24 24"><path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1 1-5ZM14 6l4 4M4 16l4 4"/></symbol>
+<symbol id="cc-shield" viewBox="0 0 24 24"><path d="M12 2c2 2 5 3 8 3v6q0 6-8 11-8-5-8-11V5c3 0 6-1 8-3Zm0 6v5m0 3.5h.01"/></symbol>
+<symbol id="cc-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="cc-tick" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+<symbol id="cc-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4m8-4v4M3 10h18M8 14h1m3 0h1m3 0h.2M8 17h1m3 0h1"/></symbol>
+<symbol id="cc-rewind" viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 1 1 .3 7M3 4v6h5m4-3v6l3 2"/></symbol>
+<symbol id="cc-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15.5 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9.5a1 1 0 0 0 1 1h1"/></symbol>
+<symbol id="cc-heart" viewBox="0 0 24 24"><path d="M12 20S2 14 2 8.5C2 3.4 9 1 12 7c3-6 10-3.6 10 1.5C22 14 12 20 12 20Z"/></symbol>
+<symbol id="cc-leaf" viewBox="0 0 24 24"><path d="M5.3 17C2 8 11 6 20.5 3.5c-.2 10.6-3.2 18.4-12.1 15.8m-5 2.2L15 10.1"/></symbol>
+<symbol id="cc-chat" viewBox="0 0 24 24"><path d="M20.5 11.4a8.7 8.7 0 0 1-9 8.2A10 10 0 0 1 8 19l-5 2 1.3-5.1a7.5 7.5 0 0 1-1.5-4.5 8.7 8.7 0 0 1 8.8-8.3 8.7 8.7 0 0 1 8.9 8.3ZM7.7 11.6h.2m3.7 0h.2m3.7 0h.2"/></symbol>
+<symbol id="cc-look" viewBox="0 0 24 24"><circle cx="10.4" cy="10.3" r="7"/><path d="m15.5 15.5 5.5 5.4"/></symbol>
+<symbol id="cc-morning" viewBox="0 0 24 24"><path d="M2 17h20M4 20h16M7 17a5 5 0 1 1 10 0M12 4v4m-8.2-.8 2.4 2.4m14-2.4-2.4 2.4M2 12.5l1.9.8m16.2 0 1.9-.8"/></symbol>
+<symbol id="cc-chapel" viewBox="0 0 220 116">
+<g stroke="#d8c79d" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.2" fill="none">
+<circle cx="103" cy="62" r="32" fill="#d5b674" fill-opacity=".19" stroke="none"/>
+<path d="M73 51a32 32 0 0 1 54-10M104 22v-5m-18 9-3-5m-9 14-5-3m49-7 2-5" opacity=".6"/>
+<path d="M53 47q5-1 9 4 3-6 9-7M36 31q4 0 7 3 3-4 7-4m135-3q5 0 7 3 3-5 9-6"/>
+<path d="M9 92q23-7 41-18t41 2q17-13 34-11m34 10q16-12 32-11t37-9M53 81q9-5 19-5m115-2 31-9" opacity=".55"/>
+<g fill="#1c473b"><path d="M105 95V68l15-12 15 13v25zM135 69h45v26h-45zM120 56h45l15 13h-45z" />
+<path d="M110 62V46l10-22 10 22v16l-10-7zM109 46h22M120 12v14m-5-9h10M102 69l18-15 16 15h47"/>
+<path d="M117 54v-2a3 3 0 0 1 6 0v2M116 94V82a4 4 0 0 1 8 0v12M120 79v15M133 58l10 9m-4-9 10 9m-4-9 10 9m-4-9 10 9m-4-9 10 9m-4-9 10 9" />
+<circle cx="120" cy="68" r="3" fill="#eac682"/><path fill="#eac682" d="M143 85v-7a2.5 2.5 0 0 1 5 0v7zm12 0v-7a2.5 2.5 0 0 1 5 0v7zm12 0v-7a2.5 2.5 0 0 1 5 0v7z"/>
+<path d="M89 85c-9-4-4-32 2-42 5 8 11 39 1 42m-2 6 1-25m-16 22c-7-4-3-24 1-29 5 8 7 27 2 29m-2 4V76m114 13c-10-4-4-34 1-41 6 11 9 36 2 41m-2 5V68m14 21c-4-3-1-22 2-26 4 5 6 24 1 26m-1 5V78"/>
+<path d="M11 100q21-7 44-8t48 3m23 0q60-8 101 3v20H10m-9-7q48-17 96-11m8-4q-22 4-48 21m62-19q-23 5-28 18m44-17q58-3 91 12m-95-7q41 0 68 11M19 115q18-8 41-9" /></g></g></symbol>
+</defs></svg>
 <div class="shell">
   <header class="top">
     <a class="brand" href="./">그림과 질문 노트</a>
@@ -339,7 +486,7 @@ details.cs-det[open] > summary.cs-row::after { transform: rotate(90deg); }
 <!-- 영어판: 주소 끝에 ?lang=en 이 있을 때만 영어 사전(qp-content-en.js · qp-landing-en.js · next-week-en.js)을 불러와요. 한국어 화면에는 아무 영향이 없어요. -->
 <script src="qp-en.js?v=20261214.6"></script><!-- 2026-12-14 지훈님 요청(12:37 '판정에 걸릴 것 같다 싶은 것들은 가차없이 다시 보류로 바꾸고 내려버리세요. 정말 대다수가 동의할만한 검증된, 수준 높은 도서들만'): 영어 내용(qp-content-en.js)에서 내린 책 13권을 막음 — 판 번호 올림 --><!-- 2026-12-14 10:17 지훈님 요청: 창조 장면 아이 이름(채원) · 처음 온 분의 첫 연습에만 아이 목소리, 그다음엔 '듣기' 단추 — 판 번호 올림 --><!-- 2026-12-12 지훈님 요청(13:13): '지난 연습' 영어 글(qp-landing-en.js) — 판 번호 올림  · 2026-12-13 지훈님 요청: 지난 연습을 점 지도 대신 '되돌아보기'로 — 판 번호 올림 · 2026-12-13 11:34 지훈님 요청(가독성): 지난 연습 화면에서 필요한 것만 먼저 보이고 나머지는 접어 둠 — 판 번호 올림-->
 <script>if (window.QP_LANG === "en") document.write('<script src="next-week-en.js?v=20261209.1"><\/script>');</script>
-<script src="qp-landing.js?v=20261216.1"></script><!-- 2026-12-16 15:22 · 15:51 지훈님 요청: index.html의 첫 장면(qp-first.js)을 잇느라 이 파일이 바뀜(이 화면에는 달라진 것 없음) — 판 번호 올림 --><!-- 2026-12-15 10:02 지훈님 물음('자료 길잡이에 많은 것들이 추가됐어요, 더 알리거나 할 것?'): 오늘의 질문 결과 '이어서'에 생각의 스펙트럼 한 줄(채원·서연·태윤 장면) — 판 번호 올림 --><!-- 2026-12-14 10:17 지훈님 요청: 창조 장면 아이 이름(채원) · 처음 온 분의 첫 연습에만 아이 목소리, 그다음엔 '듣기' 단추 — 판 번호 올림 --><!-- 2026-12-14 05:03 지훈님 요청: 되돌아보기 제목 오른쪽에 네 잎(누르면 처음 → 지금, 달라진 점) — 판 번호 올림 --><!-- 2026-12-12 지훈님 요청: '다음엔, 이것 하나만'을 돌아보기 AI가 고른 하나로 — 판 번호 올림 · 같은 날 낮: 귀띔·돌아보기 예시를 '아까 하신 말 → 이번엔 이렇게' 한 줄씩으로 — 판 번호 올림 · 같은 날 오후(13:13·13:37): '지난 연습' — 판 번호 올림  · 2026-12-13 지훈님 요청: 지난 연습을 점 지도 대신 '되돌아보기'로 — 판 번호 올림 · 2026-12-13 11:34 지훈님 요청(가독성): 지난 연습 화면에서 필요한 것만 먼저 보이고 나머지는 접어 둠 — 판 번호 올림-->
+<script src="qp-landing.js?v=20261217.4"></script><!-- 2026-12-16 15:22 · 15:51 지훈님 요청: index.html의 첫 장면(qp-first.js)을 잇느라 이 파일이 바뀜(이 화면에는 달라진 것 없음) — 판 번호 올림 --><!-- 2026-12-15 10:02 지훈님 물음('자료 길잡이에 많은 것들이 추가됐어요, 더 알리거나 할 것?'): 오늘의 질문 결과 '이어서'에 생각의 스펙트럼 한 줄(채원·서연·태윤 장면) — 판 번호 올림 --><!-- 2026-12-14 10:17 지훈님 요청: 창조 장면 아이 이름(채원) · 처음 온 분의 첫 연습에만 아이 목소리, 그다음엔 '듣기' 단추 — 판 번호 올림 --><!-- 2026-12-14 05:03 지훈님 요청: 되돌아보기 제목 오른쪽에 네 잎(누르면 처음 → 지금, 달라진 점) — 판 번호 올림 --><!-- 2026-12-12 지훈님 요청: '다음엔, 이것 하나만'을 돌아보기 AI가 고른 하나로 — 판 번호 올림 · 같은 날 낮: 귀띔·돌아보기 예시를 '아까 하신 말 → 이번엔 이렇게' 한 줄씩으로 — 판 번호 올림 · 같은 날 오후(13:13·13:37): '지난 연습' — 판 번호 올림  · 2026-12-13 지훈님 요청: 지난 연습을 점 지도 대신 '되돌아보기'로 — 판 번호 올림 · 2026-12-13 11:34 지훈님 요청(가독성): 지난 연습 화면에서 필요한 것만 먼저 보이고 나머지는 접어 둠 — 판 번호 올림-->
 <script>
 (() => {
 "use strict";
@@ -700,7 +847,9 @@ const kDate = iso => { const p = String(iso || "").split("-").map(Number); retur
 /* ---------- 저장 (이 기기에만) ---------- */
 function load() { try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); if (v && Array.isArray(v.items)) return { items: v.items, draft: v.draft || null }; } catch (e) {} return { items: [], draft: null }; }
 let DB = load();
-function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {
+  if(!NW_EN)toast("이 기기에 저장하지 못했어요. 창을 닫기 전에 필요한 문장을 복사해 주세요.");
+} }
 const byId = id => DB.items.find(x => x.id === id) || null;
 const newDraft = () => ({ id: "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), created: new Date().toISOString(), said: "", age: "", mine: "", type: "", grief: false, sure: "", split: "", unknown: "", sentence: "", sentenceEdited: false, spoken: "", spokeOnce: false });
 const S = { view: "home", d: null, itemId: null, fromList: false, meetId: null, delId: null, polite: false, afterPick: "", afterFeel: "", afterNote: "" };
@@ -876,7 +1025,158 @@ function itemCard(it) {
 
 /* ---------- 화면들 ---------- */
 const VIEW = {};
+if(!NW_EN)document.documentElement.classList.add("week-ko");
+
+/* 한국어 대화 도우미는 기존 DB와 카드, 보호 절차, 주일 이후 기록을 그대로 사용한다. */
+const firstWords=[
+ ['아직 잘 모르겠어요','선생님한테 말해 줘서 고마워. 조금 더 들려줄래?'],
+ ['슬퍼 보여요','많이 속상했겠다. 선생님이 옆에 있을게.'],
+ ['궁금해해요','선생님도 궁금하다. 우리 같이 찾아볼까?'],
+ ['믿기 어렵다고 해요','어떤 부분이 제일 믿기 어려웠어? 네 생각을 좀 더 듣고 싶어.'],
+ ['자기 이야기를 털어놔요','그랬구나. 선생님한테 얘기해 줘서 고마워.']
+];
+const samplePet="선생님, 우리 콩이가 죽었어요. 콩이도 천국에 갔어요?";
+const hasDraft=()=>!!String(DB.draft?.said || "").trim();
+const icon=name=>`<svg aria-hidden="true" class="help-icon"><use href="#cc-${name}"/></svg>`;
+const helpBack=()=>`<button type="button" class="back" data-act="home">← 다른 도움 보기</button>`;
+const safeNote=()=>`<div class="cc-safe">${icon("shield")}<div><b>위험한 상황은 미루지 마세요</b><div>학대 의심·범죄 신고 <a href="tel:112">112</a> 　긴급 구조·구급 <a href="tel:119">119</a></div><button type="button" class="link-btn" data-act="help">연락할 곳 보기</button></div></div>`;
+const progressHead=n=>`<div class="cc-steps"><button class="back" type="button" data-act="prev">← ${n===1?"대화 도우미":"이전"}</button>
+  <ol aria-label="준비 순서">${["질문","나이","마음"].map((k,i)=>`<li ${i+1===n?'aria-current="step"':""} class="${i<n?"reached":""}"><b>${i+1}</b> ${k}</li>`).join("")}</ol></div>`;
+function planButton(label,cls="btn"){
+  return `<button class="${cls}" data-act="plan" type="button">${icon("pencil")}${hasDraft()?"쓰던 질문 이어서 준비하기":label}</button>`;
+}
+function helpHome(){
+  const links=[["quick","chat","지금 건넬 말 보기"],["plan","pencil",hasDraft()?"쓰던 질문 이어서 준비하기":"다음 주일 대화 준비하기"],["entries","book","준비한 말 다시 보기"]];
+  const protect=DB.items.some(x=>urgentOf(x).length && ["ready","absent","notyet"].includes(x.status));
+  return `<section class="cc-home" id="tool">
+    <a class="cc-return" href="./#memory">← 선생님의 기억</a>
+    <svg aria-hidden="true" class="hilltop" viewBox="0 0 408 124" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="wash"><stop stop-color="#faf9f4"/><stop offset=".26" stop-color="#faf9f4" stop-opacity="0"/><stop offset=".78" stop-color="#faf9f4" stop-opacity="0"/><stop offset="1" stop-color="#faf9f4"/></linearGradient>
+  <g id="cypress"><path fill="#44705b" d="M0 0c-8-3-6-16-4-28q2-10 4-13 3 4 5 15Q9-3 0 0"/><path stroke="#193f34" stroke-width="1.25" d="M0 5v-32m0 18 3-7m-3 4-3-6"/></g>
+</defs>
+<circle cx="170" cy="60" r="35" fill="#f4dfaf"/>
+<path d="M74 78q13-3 29-3t28 1m15-31h32m-51 4h16m101-10h23m-11-5h31" stroke="#dfc79c" stroke-width="1.4"/>
+<path fill="#dfdfcc" d="M0 100q39-7 74-20t68 4q48-21 78 0 67-42 94-31 30 13 94 27v27H0"/>
+<path fill="#b7c7ae" d="M0 82q74-31 184 15 65-10 105-20 67-15 119 3v29H0Z"/>
+<path fill="#97b098" d="M0 87q75 2 136 10t131-9q69-21 141 6v16H0"/>
+<path d="M67 94q32-12 87-11m148-5q40-8 76 2" stroke="#76917d"/>
+<g><use href="#cypress" transform="translate(151 97) scale(1.16 1.18)"/><use href="#cypress" transform="translate(139 97) scale(.89 .83)"/><use href="#cypress" transform="translate(273 95) scale(1.1 1.52)"/><use href="#cypress" transform="translate(286 94) scale(.91 1.06)"/><use href="#cypress" transform="translate(298 94) scale(.79 .8)"/></g>
+<g stroke="#214d40" stroke-width="1.35">
+<path d="M199 21V6m-5 5h10" stroke-width="1.9"/>
+<path fill="#fff7e3" d="M189 62V43h20v18l13 12v24h-46V73Z"/>
+<path fill="#2d5948" d="m187 44 12-24 12 24z"/>
+<path d="M196 53v-3a3 3 0 0 1 6 0v3" fill="#c88d43"/>
+<path d="M221 72h40v25h-40Z" fill="#efe1bf"/>
+<path fill="#35634f" d="m199 54 45 1 20 18h-43l-22-16-23 17h-5z"/>
+<path d="M193 97V83a6 6 0 0 1 12 0v14" fill="#285444"/>
+<circle cx="199" cy="68" r="3.7" fill="#e0a752"/>
+<path fill="#d49c51" d="M230 88v-6a2.5 2.5 0 0 1 5 0v6zm10 0v-6a2.5 2.5 0 0 1 5 0v6zm10 0v-6a2.5 2.5 0 0 1 5 0v6z"/>
+</g>
+<path fill="#688b6c" d="M0 110q126-23 197-15 84-1 211 9v7H0Z"/>
+<path fill="#e4c184" d="M197 95h8q-14 6 15 13l-24 6q-23-11 1-19"/>
+<path fill="#faf9f4" d="M0 101q105 1 169 9 53 10 110-2t129-8v24H0Z"/>
+<g stroke="#39584c" stroke-width="1.4"><path d="M84 43q6 0 10 3 3-6 10-7m4-10q5 0 8 3 2-5 7-5m157-9q6-1 8 2 3-4 9-5"/><path d="M40 102q64-11 118-3m120 2 43-4m-192 6 19 1m127 1-17 2"/></g>
+<path fill="url(#wash)" d="M0 24h408v100H0Z"/>
+</svg>
+    <h1>지금 어떤 도움이 필요하세요?</h1>
+    ${protect?`<button class="cc-urgent" type="button" data-act="entries">보호가 먼저인 기록 확인하기 ›</button>`:""}
+    <div class="cc-routes">${links.map(([act,mark,label])=>`<button type="button" data-act="${act}">${icon(mark)}<span>${label}${act==="entries"&&DB.items.length?` <small>${DB.items.length}개</small>`:""}</span>${icon("right")}</button>`).join("")}</div>
+    ${hasDraft()?`<details class="cc-extra"><summary>쓰던 질문 관리</summary><p>저장한 카드에는 영향을 주지 않아요.</p><button type="button" class="link-btn" data-act="discard">쓰던 질문 지우기</button></details>`:""}
+    <button type="button" class="link-btn" data-act="meet">교사 모임 10분 함께 하기</button>
+    <details class="cc-extra"><summary>대화 도우미 이용 안내</summary><p>오늘은 아이의 말을 들어 주고, 한 주 동안 다음 대화를 준비해 보세요. 나이와 마음을 골라 카드를 만들고 첫마디를 내 말로 고칠 수 있어요.</p><p>${aiLine()}</p><a href="./#memory">선생님의 기억으로 돌아가기</a></details>
+    ${safeNote()}
+  </section>`;
+}
+const quickText=()=>firstWords[S.quickIndex||0][1];
+VIEW.quick=()=>`<section class="cc-short stack">
+  ${helpBack()}<h1>이렇게 말을 건네 보세요.</h1>
+  <div class="cc-quote"><blockquote id="quickText" aria-live="polite">${esc(quickText())}</blockquote>
+    <button class="link-btn" data-act="copyQuick" type="button">${icon("copy")} 문장 복사</button></div>
+  <label for="quickMood">아이의 마음에 맞춰 볼까요?</label>
+  <select id="quickMood">${firstWords.map(([name],i)=>`<option value="${i}" ${i===(S.quickIndex||0)?"selected":""}>${name}</option>`).join("")}</select>
+  <details class="cc-extra" ${S.showPromise?"open":""}><summary>다음에 다시 이야기하자고 약속할 때</summary>
+    <p class="say">“${esc(S.polite?NOW_POLITE:NOW_KID)}”</p>
+    <button class="link-btn" type="button" data-act="copyNow">문장 복사</button>
+    <button class="link-btn" type="button" data-act="polite" aria-pressed="${S.polite}">${S.polite?"아이에게 하는 말로 보기":"청년·어른에게는 이렇게"}</button>
+    <p>주일에 다시 이야기하기로 한 약속은 꼭 지켜 주세요. 슬픈 일을 겪은 아이에게는 먼저 마음을 알아주세요.</p>
+  </details>${planButton("다음 주일 대화도 준비하기","btn ghost")}${safeNote()}
+</section>`;
+function closedEntry(it){
+  const n=DB.items.indexOf(it)+1,wait=["ready","absent","notyet"].includes(it.status),danger=urgentOf(it).length;
+  const date=kDate(it.sunday);
+  return `<details class="cc-entry"${S.delId===it.id?" open":""}><summary>
+    ${icon(danger?"shield":wait?"book":"tick")}<span><small>${date?esc(date)+" 주일 · ":""}기록 ${String(n).padStart(2,"0")}</small><b>${danger?"보호가 먼저인 이야기":esc((STATUS[it.status]||STATUS.ready)[0])}</b></span>
+    <span class="cc-open">말 보기</span></summary>${itemCard(it)}</details>`;
+}
+VIEW.entries=()=>{
+  const all=DB.items.slice().sort((a,b)=>String(b.created).localeCompare(String(a.created)));
+  const today=ymd(new Date()), next=nextSundayISO(),groups=[[],[],[],[],[]];
+  for(const it of all){
+    const active=["ready","notyet","absent"].includes(it.status);
+    groups[!active?(it.status==="quiet"?3:4):urgentOf(it).length?0:it.sunday>=today?1:2].push(it);
+  }
+  const titles=["보호가 먼저인 기록","이번 주일에 꺼낼 질문","다시 살펴볼 질문","열어 둔 문","열린 순간"];
+  const nodes=groups.map((items,i)=>{
+    if(!items.length)return "";
+    const inner=items.map(closedEntry).join("");
+    const text=`${titles[i]} <small>${items.length}개</small>`;
+    return i===1?`<section class="cc-soon"><div class="cc-week">${icon("chapel")}<small>${icon("calendar")} ${esc(kDate(items[0].sunday||next))} 주일</small><h2>${text}</h2></div>${inner}</section>`
+      :i===0?`<section><h2>${text}</h2>${inner}</section>`:`<details class="cc-archive" ${i===2||items.some(x=>x.id===S.delId)?"open":""}><summary>${text}</summary>${inner}</details>`;
+  }).join("");
+  return `<section class="stack cc-list">${helpBack()}
+     <div class="cc-row"><h1>준비한 말</h1>${planButton("질문 적기")}</div>
+     ${all.length?nodes:`<div class="cc-empty"><h2>아직 준비한 말이 없어요.</h2><p>아래 예시를 열어 보면 어떤 말이 남는지 알 수 있어요.</p></div>
+       <details class="cc-entry"><summary>${icon("book")}<span><small>예시</small>기도할 때 눈을 감는 이유</span><span class="cc-open">말 보기</span></summary>
+       <div class="card"><b>건네받은 질문</b><p>선생님, 기도할 때 꼭 눈을 감아야 해요?</p><b>준비한 첫마디</b><p>지난주에 눈을 감고 기도하는 게 궁금했었지? 언제 그런 생각이 들었어?</p></div></details>`}
+     <p class="cc-muted">${icon("lock")} 사연은 열어 볼 때만 보여요. 공용 기기에서는 사용 후 기록을 지워 주세요.</p>
+     <button class="link-btn" data-act="meet" type="button">교사 모임 10분 함께 하기</button>${safeNote()}</section>`;
+};
+function firstStep(d){
+  return `<div class="cc-flow">${progressHead(1)}
+    <div class="cc-spread">
+      <section class="cc-write stack">
+        <h1><label for="said">아이의 어떤 말이 기억에 남나요?</label></h1>
+        <p class="lead" id="noName">이름과 학교, 연락처는 빼고 적어 주세요.</p>
+        <div class="cc-paper">
+          <textarea id="said" data-f="said" rows="4" maxlength="600" aria-describedby="noName" autocomplete="off" placeholder="아이가 건넨 말을 여기에 적어 보세요.">${esc(d.said)}</textarea>
+          <div class="cc-tools"><button type="button" class="link-btn" data-act="sample" ${d.said?"hidden":""}>서아의 예시 넣기</button>
+          <button type="button" class="link-btn" data-act="clearSaid" ${d.said?"":"hidden"}>지우기</button><span id="ccCount">${d.said.length} / 600</span></div>
+        </div>
+        <div id="risk" data-k="${esc(riskKey(d.said))}">${riskHtml(d.said)}</div>
+        <div class="cc-row"><p class="cc-muted">${icon("lock")} ${aiLine()}</p>
+        <button class="btn" type="button" data-act="next" ${d.said.trim()?"":"disabled"}>나이 고르기 ${icon("right")}</button></div>
+      </section>
+      <aside class="cc-info"><h2>쓰기 전에</h2>
+      ${[["어떤 말을 빼야 하나요?",[0]],["기록과 AI는 어떻게 쓰이나요?",[1,2]],["아이가 위험해 보인다면요?",[3,4,5]]].map(([label,ids])=>{
+        const items=beforeItems(); if(items.length===5)items.splice(2,0,null);
+        return `<details><summary>${label}</summary>${ids.map(i=>items[i]?`<p>${esc(items[i][1])}</p>`:"").join("")}</details>`;
+      }).join("")}
+      <p class="hint" id="riskHint"${risksIn(d.said).length?" hidden":""}>아이가 지금 위험해 보이면, 카드를 만들기 전에 보호자나 교역자에게 먼저 알리세요. 위급하면 112·119에 연락하세요.</p>
+      ${safeNote()}</aside>
+    </div></div>`;
+}
+function chooseStep(n,d){
+  const waiting=S.aiWait;
+  return `<div class="cc-flow">${progressHead(n)}
+    <section class="cc-choose stack">
+     <p class="cs-ctx">${n===3?esc(d.age)+" · ":""}“${esc(short(d.said,55))}”</p>
+     <h1>${n===2?"누가 물었나요?":"어떤 마음으로 말했을까요?"}</h1>
+     <p>${n===2?"질문을 건넨 사람의 나이대를 골라 주세요.":"정확히 알기 어렵다면 ‘잘 모르겠어요’를 고르셔도 돼요."}</p>
+     ${n===2?`<div class="cs-grid" role="group" aria-label="나이대">${AGES.map(age=>`<button type="button" class="cs-opt" data-act="age" data-v="${esc(age)}" aria-pressed="${d.age===age}">${esc(age)}</button>`).join("")}</div>`:
+     `<div class="cs-list cc-moods" role="group" aria-label="아이의 마음">${MOODS.map(m=>`<button type="button" class="cs-opt" data-act="pickFeeling" data-k="${m.k}" aria-pressed="${d.mood===m.k}" ${waiting?"disabled":""}><b>${esc(m.t)}</b><span>${esc(m.d)}</span></button>`).join("")}</div>
+     ${waiting?`<div class="cs-wait" role="status"><span class="cs-spin" aria-hidden="true"></span><p>카드를 쓰고 있어요.</p><button class="link-btn" type="button" data-act="aiSkip">기다리지 않고 바로 보기</button></div>`:
+     `<div class="cc-row"><p class="cc-muted">${aiOn()?`‘첫마디 보기’를 누르면 질문과 나이대, 고른 마음을 AI(Claude)에 보내요. 답변은 초안이에요. ${aiBtn()}`:aiLine()}</p>
+       <button type="button" class="btn" data-act="mood" data-k="${esc(d.mood)}" ${d.mood?"":"disabled"}>첫마디 보기 ${icon("right")}</button></div>`}`}
+    </section></div>`;
+}
+function setSaid(s){
+  const el=app.querySelector("#said");if(!el)return;
+  el.value=s;el.dispatchEvent(new Event("input",{bubbles:true}));el.focus();
+}
+
 VIEW.home = () => {
+  if (!NW_EN) return helpHome();
   const items = DB.items.slice().sort((a, b) => String(b.created).localeCompare(String(a.created)));
   const up = items.filter(x => ["ready", "notyet", "absent"].includes(x.status));
   const doors = items.filter(x => x.status === "quiet");
@@ -929,6 +1229,7 @@ function startHtml(draft) {
 const landing = document.getElementById("landing");
 let landingKey = "";
 function renderLanding() {
+  if(!NW_EN){landing.hidden=true;return}
   if (S.view !== "home") { landing.hidden = true; if (landingKey) { landing.innerHTML = ""; landingKey = ""; } return; }
   landing.hidden = false;
   const key = "tool";
@@ -950,7 +1251,7 @@ function csHead(n) {
 /* ---------- 쓰기 전에 알아 둘 것 (2026-12-08): 입력 화면에는 꼭 필요한 줄만 두고, 나머지는 여기 모아 접어 둬요 ---------- */
 function beforeItems() {
   const ai = aiOn();
-  return [
+  const parts = [
     ["알아볼 수 있는 말은 빼 주세요", "아이·가족·친구·교회 사람의 이름, 학교와 반, 사는 동네, 연락처, SNS 아이디가 그래요. 날짜와 장소까지 다 들어간 사연처럼, 누구 이야기인지 알 만큼 자세한 내용도 줄여 주세요. 전화번호·학교와 반·주소·교회 이름·'성+직분'은 AI로 보내기 전에 자동으로 가리지만, 이름은 가려지지 않아요."],
     ["적은 말이 가는 곳", ai ? "적은 말은 이 기기(브라우저)에 남아요. 카드를 만들 때 그 말과 나이·마음만 AI(Anthropic의 Claude)로 보내져요. 'AI 끄기'를 누르면 어디로도 보내지 않아요. 여럿이 쓰는 컴퓨터라면 다 쓴 뒤 처음 화면에서 지워 주세요." : "적은 말은 이 기기(브라우저)에만 남고, 어디로도 보내지 않아요. 여럿이 쓰는 컴퓨터라면 다 쓴 뒤 처음 화면에서 지워 주세요."],
     ai ? ["AI가 쓴 문장은 초안이에요", "아이에게 맞는지 선생님이 보고 고쳐 주세요. 신앙 내용이 헷갈리면 담당 교역자와 확인하세요."] : null,
@@ -958,10 +1259,15 @@ function beforeItems() {
     ["비밀로 해 주겠다고 약속하지 마세요", "아이를 지키려고 도와줄 사람에게 알릴 수 있다고 말해 주세요."],
     ["상담을 대신하지 않아요", "이 사이트는 다음 주일 대화를 준비하도록 돕는 도구예요. 전문 상담이나 치료가 필요해 보이면 그쪽으로 이어 주세요."]
   ].filter(Boolean);
+  if(!NW_EN){
+    parts[1][1]=parts[1][1].replace("처음 화면에서","‘준비한 말 다시 보기’에서");
+  }
+  return parts;
 }
 const beforeList = () => `<ul class="before">${beforeItems().map(([b, t]) => `<li><b>${esc(b)}</b>${esc(t)}</li>`).join("")}</ul><p class="small"><a href="./?view=about">이용 안내 전체 보기</a></p>`;
 VIEW.s1 = () => {
   const d = S.d;
+  if (!NW_EN) return firstStep(d)
   return `<div class="stack stack-lg">${csHead(1)}
     <h1>오늘 받은 질문이 있나요?</h1>
     <p class="lead">아이가 한 말을 그대로 적어 주세요.</p>
@@ -977,6 +1283,7 @@ VIEW.s1 = () => {
 };
 VIEW.s2 = () => {
   const d = S.d;
+  if (!NW_EN) return chooseStep(2,d)
   return `<div class="stack stack-lg">${csHead(2)}
     ${kidBubble(d)}
     <h1>누가 물었나요?</h1>
@@ -985,6 +1292,7 @@ VIEW.s2 = () => {
 };
 VIEW.s3 = () => {
   const d = S.d;
+  if (!NW_EN) return chooseStep(3,d)
   return `<div class="stack stack-lg">${csHead(3)}
     <p class="cs-ctx">${esc([d.age, `“${short(d.said, 40)}”`].filter(Boolean).join(" · "))}</p>
     <h1>어떤 마음 같았나요?</h1>
@@ -1067,6 +1375,9 @@ function sayCard(it, c) {
     ${S.sentEdit && upcoming ? `<label class="sr" for="sentence">꺼낼 말</label><textarea id="sentence" data-f="sentence" maxlength="400">${esc(it.sentence)}</textarea><p class="hint">선생님 말투로 고쳐 주세요.${/초등/.test(it.age) ? " 초등학생에게는 한두 문장이면 충분해요." : ""}</p>` : `<p class="cs-big s">“${esc(it.sentence)}”</p>`}${upcoming && !S.sentEdit && it.sentenceFromAi && !it.sentenceEdited ? `<p class="hint">${who(it)}가 한 말에 맞춰 AI가 쓴 초안이에요. 선생님 말투로 고쳐 써도 돼요.</p>` : ""}
     ${upcoming ? `<div class="btn-row"><button class="btn" type="button" data-act="ics">다음 주일 알림 넣기</button><button class="btn ghost" type="button" data-act="copySent">꺼낼 말 복사</button></div>
     <p class="hint">${esc(kDate(it.sunday))} 주일에 꺼낼 말이에요. 캘린더에는 꺼낼 말만 들어가고, ${who(it)}가 한 말은 이 기기에만 남아요.</p>` : ""}
+    ${!NW_EN?`<div class="btn-row"><button type="button" class="btn ghost" data-act="printWord">첫마디만 인쇄하기</button>
+      ${(it.sentenceEdited||S.sentEdit)&&upcoming?'<button type="button" class="link-btn" data-act="restoreWord">처음 문장으로 되돌리기</button>':""}
+      <button type="button" class="btn" data-act="entries">준비한 말 다시 보기</button></div>`:""}
     <div class="cs-extra"><p>더 준비하고 싶으면</p>
       <button class="cs-row" type="button" data-act="notes"><span>정리해 두기<small>${esc(F.sure)}, ${esc(F.split)}, ${esc(F.unknown)}</small></span></button>
       <button class="cs-row" type="button" data-act="practice"><span>소리 내어 한 번 말해 보기<small>말한 그대로 적으면 ${who(it)}의 말을 받아 주었는지 비춰 봐요</small></span></button>
@@ -1075,7 +1386,7 @@ function sayCard(it, c) {
       <button class="cs-row" type="button" data-act="toPrep"><span>AI 준비 카드 받아 보기<small>대화 준비 화면으로 옮겨요. 거기서 ‘준비 카드 만들기’를 누를 때만 AI로 보내져요</small></span></button>
     </div>
     ${log.length ? `<section class="stack stack-sm"><p class="label">남긴 기록</p>${log.map(x => `<div class="card"><p class="small muted">${esc(kd(x.at))} · ${esc(AFTER[x.result].t)}${x.feel ? ` · ${esc(x.feel)}` : ""}</p>${x.note ? `<p class="moment">${esc(x.note)}</p>` : ""}</div>`).join("")}</section>` : ""}
-    ${upcoming ? `<p class="hint">이 카드는 처음 화면에 남아요. 주일이 지나면 거기서 ‘다녀와서 적기’를 눌러 주세요.</p>` : ""}
+    ${upcoming ? `<p class="hint">${NW_EN?"이 카드는 처음 화면에 남아요. 주일이 지나면 거기서 ‘다녀와서 적기’를 눌러 주세요.":"이 기기의 ‘준비한 말 다시 보기’에 저장돼요. 주일이 지나면 거기서 ‘다녀와서 적기’를 눌러 주세요."}</p>` : ""}
     <div class="btn-row"><button class="btn ghost" type="button" data-act="home">처음으로</button><button class="btn ghost" type="button" data-act="start">다른 질문 적기</button></div>`;
 }
 VIEW.card = () => {
@@ -1086,13 +1397,16 @@ VIEW.card = () => {
     : c.steps ? `<p class="cs-lab">${esc(c.lab)}</p><ol class="cs-steps">${c.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>`
     : `<p class="cs-lab">${esc(c.lab)}</p>${c.big ? `<p class="cs-big">“${esc(c.big)}”</p>` : ""}${c.mid ? `<p class="cs-mid">${esc(c.mid)}</p>` : ""}${c.note ? `<p class="cs-note">${c.note}</p>` : ""}${c.ai ? `<p class="hint">${who(it)}가 한 말에 맞춰 AI가 쓴 초안이에요.${it.ai && it.ai.masked ? ` 알아볼 수 있는 말 ${it.ai.masked}곳은 가리고 보냈어요.` : ""}</p>` : ""}${c.aiFail ? `<p class="hint">${esc(c.aiFail)}</p>` : ""}${c.link ? `<a class="cs-more" href="${esc(c.link[0])}" target="_blank" rel="noopener">${esc(c.link[1])} ›</a>` : ""}`;
   return `<div class="stack stack-lg">
-    <div class="cs-top"><button class="back" type="button" data-act="cardPrev">← ${i === 0 && S.fromList ? "처음으로" : "이전"}</button><span class="n">상담 카드 ${i + 1} / ${n}</span></div>
+    <div class="cs-top"><button class="back" type="button" data-act="cardPrev">← ${i === 0 && S.fromList ? (NW_EN?"처음으로":"준비한 말") : "이전"}</button><span class="n">상담 카드 ${i + 1} / ${n}</span></div>
     <div class="dots" aria-hidden="true">${cards.map((x, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</div>
     <p class="cs-ctx">${esc([it.age, mood && mood.t, `“${short(it.said, 40)}”`].filter(Boolean).join(" · "))}</p>
     <h1 class="sr">상담 카드 ${i + 1} / ${n} · ${esc(c.lab)}</h1>
     ${i === 0 ? riskAll(it) : ""}
     <section class="cs-card">${body}</section>
+    ${!NW_EN && i===0 && n>1 && !urgentOf(it).length && ["ready","notyet","absent"].includes(it.status)
+      ? '<button class="link-btn" type="button" data-act="writeWord">다음 주일에 건넬 한마디 바로 쓰기 →</button>' : ""}
     ${i < n - 1 ? `<button class="btn wide" type="button" data-act="cardNext">다음</button>` : ""}
+    ${!NW_EN && i<n-1?'<button type="button" class="link-btn" data-act="entries">준비한 말 다시 보기</button>':""}
   </div>`;
 };
 /* 마지막 카드 아래 '더 준비하고 싶으면' · 정리해 두기 (예전 3단계) */
@@ -1170,10 +1484,12 @@ function render(top) {
   const y = window.scrollY;
   document.body.dataset.view = S.view;
   renderLanding();
+  app.classList.toggle("cc-enter",!!top && !NW_EN);
   app.innerHTML = (VIEW[S.view] || VIEW.home)();
+  if(!NW_EN && S.view==="entries" && S.delId)app.querySelector('[data-act="delNo"]')?.focus({preventScroll:true});
   if (top) {
     window.scrollTo(0, 0);
-    const h = (S.view === "home" ? landing : app).querySelector("h1");
+    const h = (NW_EN && S.view === "home" ? landing : app).querySelector("h1");
     if (h) { h.tabIndex = -1; try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); } }
   } else window.scrollTo(0, y);
 }
@@ -1201,11 +1517,42 @@ function commit() {
 
 /* ---------- 할 일 ---------- */
 const ACT = {
-  start() { S.d = newDraft(); keep(); go("s1"); },
+  quick(){go("quick",{quickIndex:0,showPromise:false})},
+  copyQuick(){copy(quickText(),"문장을 복사했어요")},
+  entries(){go("entries",{delId:null})},
+  plan(){if(hasDraft())ACT.resume();else ACT.start()},
+  discard(){if(confirm("쓰던 질문을 지울까요?")) ACT.dropDraft()},
+  sample(){if(!S.d.said)setSaid(samplePet)},
+  clearSaid(){setSaid("")},
+  writeWord(){
+    const it=byId(S.itemId);
+    if(!it||urgentOf(it).length)return;
+    const cards=cardsFor(it);
+    if(cards.at(-1)?.say)go("card",{card:cards.length-1,sentEdit:true});
+  },
+  printWord(){
+    const it=byId(S.itemId);if(!it||urgentOf(it).length)return;
+    const line=document.createElement("p");line.id="cc-print";line.hidden=true;line.textContent=it.sentence;
+    document.body.append(line);document.body.classList.add("cc-print");
+    try{window.print()}finally{document.body.classList.remove("cc-print");line.remove()}
+  },
+  restoreWord(){
+    const it=byId(S.itemId);if(!it||!confirm("처음 제안한 문장으로 되돌릴까요?"))return;
+    const ai=it.ai?.status==="done" && it.ai.key===aiKey(it) && it.ai.sentence;
+    it.sentence=ai||TR(defaultSentence(it));it.sentenceFromAi=!!ai;it.sentenceEdited=false;save();render(false);
+  },
+  pickFeeling(el){
+    if(S.aiWait||!S.d||!MOODS.some(x=>x.k===el.dataset.k))return;
+    if(S.d.mood!==el.dataset.k&&!S.d.sentenceEdited)S.d.sentence="";
+    S.d.mood=el.dataset.k;keep();
+    app.querySelectorAll('[data-act="pickFeeling"]').forEach(b=>b.setAttribute("aria-pressed",String(b===el)));
+    const next=app.querySelector('[data-act="mood"]');next.dataset.k=S.d.mood;next.disabled=false;
+  },
+  start() { if(!NW_EN&&hasDraft()){ACT.resume();return} S.d = newDraft(); keep(); go("s1"); },
   resume() { S.d = DB.draft; const said = String(S.d.said || "").trim(); go(!said ? "s1" : S.d.age ? "s3" : "s2"); },
   dropDraft() { DB.draft = null; S.d = null; save(); render(false); },
   copyNow() { copy(S.polite ? NOW_POLITE : NOW_KID, "문장을 복사했어요"); },
-  polite() { S.polite = !S.polite; render(false); },
+  polite() { S.showPromise=true; S.polite = !S.polite; render(false); },
   help() { const h = document.getElementById("help"); h.open = true; h.scrollIntoView({ behavior: "smooth", block: "start" }); },
   meet() { go("meet", { meetId: null }); },
   after(el) { go("after", { itemId: el.dataset.id, afterPick: "", afterFeel: "", afterNote: "" }); },
@@ -1238,8 +1585,9 @@ const ACT = {
   },
   cardPrev() {
     if ((S.card || 0) > 0) { go("card", { card: S.card - 1, sentEdit: false }); return; }
-    if (S.fromList) { go("home", { fromList: false }); return; }
+    if (S.fromList) { go(NW_EN?"home":"entries", { fromList: false }); return; }
     const it = byId(S.itemId); if (!it) { go("home"); return; }
+    if(!NW_EN&&hasDraft()&&DB.draft.editOf!==it.id&&!confirm("쓰던 질문을 이 카드로 바꿀까요?"))return;
     /* 첫 장에서 '이전'이면 그 카드의 상담서로 돌아가 마음·누가·한 말을 고칠 수 있어요 */
     S.d = Object.assign(newDraft(), JSON.parse(JSON.stringify(it)), { editOf: it.id, sentenceEdited: it.sentenceEdited === undefined ? true : !!it.sentenceEdited });
     go("s3");
@@ -1274,7 +1622,7 @@ const ACT = {
   copySent() { const it = byId(S.itemId); if (it) copy(it.sentence, "꺼낼 말을 복사했어요"); },
   copyUrgent() { const it = byId(S.itemId); if (it) copy(urgentLine(it), "보낼 말을 복사했어요"); },
   home() { go("home", { fromList: false, delId: null }); },
-  edit() { const it = byId(S.itemId); if (!it) return; S.d = Object.assign(newDraft(), JSON.parse(JSON.stringify(it)), { editOf: it.id, sentenceEdited: true, spokeOnce: false }); keep(); go("s1"); },
+  edit() { const it = byId(S.itemId); if (!it) return; if (!NW_EN&&hasDraft()&&DB.draft.editOf!==it.id&&!confirm("쓰던 질문을 이 카드로 바꿀까요?")) return; S.d = Object.assign(newDraft(), JSON.parse(JSON.stringify(it)), { editOf: it.id, sentenceEdited: true, spokeOnce: false }); keep(); go("s1"); },
   meetWith() { go("meet", { meetId: S.itemId }); },
   /* 받은 질문을 주소에 싣지 않고, 이 탭의 sessionStorage로 '대화 준비'에 한 번만 건넵니다(index.html의 bootFromQuery가 읽고 지움) */
   toPrep() { const it = byId(S.itemId); if (!it) return; try { sessionStorage.setItem("qp-prep-handoff", JSON.stringify({ said: it.said })); } catch (e) {} location.href = "./?view=prep" + (NW_EN ? "&lang=en" : ""); },
@@ -1306,8 +1654,16 @@ app.addEventListener("input", e => {
   const onItem = ["card", "notes", "practice"].includes(S.view), d = onItem ? byId(S.itemId) : S.d;
   if (!d || f === "grief") return;
   d[f] = el.value;
-  if (f === "sentence") d.sentenceEdited = true;
+  if (f === "sentence") {
+    d.sentenceEdited = true;
+    if(!NW_EN)app.querySelectorAll('[data-act="ics"],[data-act="copySent"],[data-act="printWord"]').forEach(b=>b.disabled=!d.sentence.trim());
+  }
   if (f === "said") {
+    if(!NW_EN){
+      document.getElementById("ccCount").textContent=el.value.length+" / 600";
+      app.querySelector('[data-act="sample"]').hidden=!!el.value;
+      app.querySelector('[data-act="clearSaid"]').hidden=!el.value;
+    }
     const box = document.getElementById("risk"), k = riskKey(el.value);
     if (box && box.dataset.k !== k) { box.dataset.k = k; box.innerHTML = riskHtml(el.value); const rh = document.getElementById("riskHint"); if (rh) rh.hidden = !!k; }
     const nx = app.querySelector('[data-act="next"]'); if (nx) nx.disabled = !el.value.trim();
@@ -1316,6 +1672,11 @@ app.addEventListener("input", e => {
 });
 app.addEventListener("change", e => {
   const el = e.target;
+  if(el.id==="quickMood"){
+    S.quickIndex=el.selectedIndex;
+    document.getElementById("quickText").textContent=quickText();
+    return;
+  }
   if (el.dataset && el.dataset.f === "grief" && S.d) { S.d.grief = el.checked; if (!S.d.sentenceEdited) S.d.sentence = ""; keep(); render(false); }
 });
 
@@ -1337,15 +1698,22 @@ document.querySelector(".foot").addEventListener("click", e => { const b = e.tar
 document.getElementById("helpList").innerHTML = RISKS.map(r => `<div class="protect soft"><b>${esc(RISK_NAME[r.k] || "보호가 먼저입니다")}</b><span>${esc(r.text)}</span></div>`).join("");
 
 /* 본 화면의 '이번 주 준비 시작하기'(next-week.html?start=1)로 오면 바로 첫 단계를 엽니다. 쓰던 준비가 있으면 그것을 이어요. */
-let startNow = false;
+let startNow = false, exampleNow = false;
 try {
   const u = new URL(location.href);
+  if(!NW_EN && u.searchParams.get("example")==="pet"){
+    exampleNow=true;u.searchParams.delete("example");history.replaceState(null,"",u.pathname+u.search+u.hash);
+  }
   if (u.searchParams.has("start")) { startNow = true; u.searchParams.delete("start"); history.replaceState(null, "", u.pathname + u.search + u.hash); }
 } catch (e) {}
 /* 본 화면 첫 화면의 상담서('오늘 받은 질문이 있나요?')에서 '다음'을 누르면, 적은 말을 주소에 싣지 않고 이 탭의 sessionStorage로 한 번만 건네받아 '누가 물었나요?'부터 엽니다 */
 let hand = null;
 try { hand = JSON.parse(sessionStorage.getItem("qp-counsel-handoff") || "null"); sessionStorage.removeItem("qp-counsel-handoff"); } catch (e) {}
 if (hand && String(hand.said || "").trim()) { S.d = Object.assign(newDraft(), { said: String(hand.said).trim().slice(0, 600) }); keep(); go("s2"); }
+else if (exampleNow) {
+  if(hasDraft()){go("home");toast("쓰던 질문을 보관했어요. 이어서 준비하거나 지운 뒤 예시를 열어 주세요.")}
+  else {S.d=Object.assign(newDraft(),{said:samplePet});go("s1")}
+}
 else if (startNow) { if (DB.draft && String(DB.draft.said || "").trim()) ACT.resume(); else ACT.start(); }
 else render(false);
 })();
