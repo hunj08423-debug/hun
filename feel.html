@@ -85,6 +85,12 @@ a{color:var(--accent)}button{font:inherit;color:inherit}
 .tools .pill{white-space:nowrap;padding:0 13px}
 a.pill{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
 .pill{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:500;cursor:pointer}
+.lesson-entry{display:flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:15px;margin-block:-14px -8px}
+.lesson-entry b{margin-right:6px}.lesson-entry span span{color:var(--muted);display:inline-block}
+.lesson-entry svg,.lesson-entry>span:last-child{flex:none;color:var(--accent)}
+.lesson-entry>span:last-child{margin-left:auto;font-size:1.25em}
+.lesson-entry:hover,.lesson-entry:focus-visible{outline:2px solid var(--accent)}
+html[lang=en] .lesson-entry{display:none}
 .rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;background:var(--chip);border-radius:14px;margin-top:-12px}
 .rooms a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;color:var(--ink2);font-size:15px;font-weight:500;text-decoration:none}
 .rooms a[aria-current]{background:var(--accent);color:var(--on-accent);font-weight:700}
@@ -692,6 +698,10 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 <div class="page" id="page">
   <header class="top"><span class="brand" data-t>그림과 질문 노트</span><span class="tools"><a class="pill" id="langBtn" href="#en" hreflang="en" lang="en">English</a><button class="pill" id="sizeBtn" type="button" aria-pressed="false">글자 크게</button></span></header>
   <nav class="rooms" aria-label="탭 고르기" data-ta><a href="./" data-practice data-t>질문과 대화</a><a aria-current="page" data-t>절기와 그림</a></nav>
+  <a href="lesson.html" class="lesson-entry">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4.3"/></svg>
+    <span><b>공과책 한 쪽</b> <span>사진이나 장절로 그림 찾기</span></span><span aria-hidden="true">→</span>
+  </a>
   <section class="sec" id="jinggeom" aria-labelledby="jgb-title" hidden></section>
 
   <section class="stage" id="stage" aria-live="polite"></section>

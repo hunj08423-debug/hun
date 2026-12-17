@@ -86,6 +86,8 @@ h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 700; letter-spac
 .hero-art { order: -1; aspect-ratio: 4 / 3; }
 .hero h1 { font-size: clamp(42px, 11vw, 78px); line-height: 1.1; }
 .lede { max-width: 30em; margin: 22px 0 0; color: var(--ink2); font-size: 17px; }
+.hero .lesson-link { display:inline-flex; align-items:center; min-height:46px; margin-top:10px; font-size:16px; }
+html[lang=en] .hero .lesson-link { display:none; }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 30px; }
 .trust { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 30px 0 0; color: var(--muted); font-size: 14px; }
 .trust a { color: var(--ink2); }
@@ -1190,6 +1192,7 @@ details.sx[open] > summary .sx-tog::after { content: "접기 ▴"; }
       <h1>질문 앞에서<br>꺼내 볼 자료</h1>
       <p class="lede">믿지 않는 가족과 이야기할 때, 공과를 준비할 때, 아이 신앙이 흔들릴 때. 그때그때 꺼내 쓸 수 있게 자료 <span data-n></span>개를 상황별로 골라 뒀어요.</p>
       <div class="cta"><a class="btn" href="#sit">내 상황에서 찾기</a><a class="tlink" href="#pick">오늘의 한 편 보기</a></div>
+      <a class="tlink lesson-link" href="lesson.html?from=library">공과책 한 쪽 · 사진이나 장절로 그림 찾기 →</a>
       <p class="trust"><span data-flag></span><span>출처는 하나하나 직접 확인했어요 · <a href="#check">어떻게 골랐는지 보기</a></span></p>
     </div>
     <figure class="art hero-art">
