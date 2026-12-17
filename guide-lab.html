@@ -1,53 +1,100 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#f7f5ef">
-<title>자료 길잡이 · 하이쿠 대화 시험실</title>
-<link rel="stylesheet" href="guide-lab/style.css?v=1">
+<meta name="theme-color" content="#f8f6f0">
+<title>자료 길잡이 · 책과 영상 찾기</title>
+<link rel="stylesheet" href="mere/mere.css?v=4">
 <script defer src="site-config.js"></script>
 <script defer src="qp-guard.js"></script>
 <script defer src="ask-thread.js"></script>
 <script defer src="ask-hybrid.js"></script>
 <script defer src="guide-lab/catalog.js?v=1"></script>
+<script defer src="mere/book.js?v=2"></script>
+<script defer src="guide-lab/reviews.js?v=1"></script>
+<script defer src="guide-lab/registry.js?v=1"></script>
 <script defer src="guide-lab/finder.js?v=1"></script>
-<script defer src="guide-lab/guide.js?v=2"></script>
-<script defer src="guide-lab/ui.js?v=1"></script>
+<script defer src="guide-lab/guide.js?v=4"></script>
+<script defer src="mere/reader.js?v=5"></script>
+<script defer src="mere/app.js?v=4"></script>
 </head>
-<body>
-<header><div class="wrap row">
-<div class="brand"><svg width="34" height="38" viewBox="0 0 40 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M14 10a6 6 0 0 1 12 0M12 11h16l6 7H6zM9 19 7 36h26l-2-17M6 40h28"/><path fill="#edae43" stroke="none" d="M20 20q-12 13 0 13t0-13"/></svg>자료 길잡이 <span>대화 시험실</span></div>
-<button type="button" id="reset"><span aria-hidden="true">＋</span> 새 대화</button>
+<body data-start="B">
+<header><nav class="wrap flex" aria-label="자료 길잡이">
+<div class="brand">
+<svg width="29" height="31" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M16 9Q10 5 2 6v19q8-1 14 3 6-4 14-3V6q-8-1-14 3v19"/><path d="M21 3h5v12l-2.5-2-2.5 2z" fill="#c88939" stroke="none"/></svg>
+<span>자료 길잡이</span><small>그림과 질문 노트</small></div>
+<div class="flex"><button id="help" class="link" aria-haspopup="dialog">두 방식 비교</button><button id="clear">＋ 새 대화</button></div>
+</nav>
+<div class="wrap modes" role="group" aria-label="다음 답변 방식">
+<button type="button" id="modeB" aria-pressed="true"><span>B</span>자료 찾기</button>
+<button type="button" id="modeC" aria-pressed="false"><span>C</span>깊이 이야기하기</button>
 </div></header>
-<main class="wrap" id="main">
-<section id="intro">
-<div class="eyebrow">그림과 질문 노트 &nbsp; / &nbsp; 하이쿠</div>
-<h1>어떤 이야기를 나누고 싶으세요?</h1>
-<p>지금 겪고 있는 일이나 궁금한 점을 편하게 적어 주세요.<br>함께 읽거나 볼 만한 대목을 찾아보고, 더 알아야 할 때는 먼저 여쭤볼게요.</p>
-<div class="examples" aria-label="눌러서 질문을 고쳐 보세요">
-<button type="button"><b>곁에서 돕기</b><span>힘든 친구를 찾아가는데 무슨 말을 해야 할지 모르겠어요. 제가 먼저 볼 영상이 있을까요?</span></button>
-<button type="button"><b>강의 속 대목</b><span>김학철 교수님의 지혜서 강의에서 욥과 친구들의 논쟁은 어디부터 보면 좋을까요?</span></button>
-<button type="button"><b>책으로 공부하기</b><span>『순전한 기독교』에서 도덕법을 어떻게 설명하는지 읽으려면 어느 장을 펼치면 될까요?</span></button>
+<main class="wrap">
+<section id="hello">
+<div id="introB">
+<span class="kicker">자료 찾기</span>
+<h1>어떤 자료를 찾으세요?</h1>
+<p class="lead">무엇이 궁금한지, 누구와 함께 볼지 편하게 들려주세요.<br>선정 기준을 통과한 책과 영상에서 지금 필요한 대목을 찾아볼게요.</p>
+<div class="prompts">
+<button type="button"><b>책으로 시작하기</b><span>다른 사람의 말을 잘 듣는 법을 다룬 책이 있을까요?</span></button>
+<button type="button"><b>영상으로 살펴보기</b><span>욥과 친구들의 대화를 짚어 주는 영상이 궁금해요.</span></button>
+<button type="button"><b>읽을 곳 찾기</b><span>『순전한 기독교』에서 교만을 다루는 대목을 찾아주세요.</span></button>
 </div>
+</div>
+<div id="introC" hidden>
+<div id="feature">
+<div class="hero">
+<div class="cover" aria-hidden="true"><div>MERE<br>CHRISTIANITY</div><svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M11 72V39a31 31 0 0 1 62 0v33M20 72V39a22 22 0 0 1 44 0v33M31 72V39a11 11 0 0 1 22 0v33M8 72h68M42 19v53M14 19l28 20 28-20M11 39h62"/></svg><span>C. S. LEWIS</span></div>
+<div><span class="kicker">깊이 이야기하기</span>
+<h1>순전한 기독교</h1>
+<p class="meta">C. S. 루이스 지음 &nbsp;·&nbsp; 홍성사 &nbsp;·&nbsp; 4부 33장</p>
+<p class="lead">어디에서 이야기를 시작할까요?<br>책을 아직 읽지 않으셔도 괜찮아요. 궁금한 점이나 동의하기 어려운 대목을 들려주세요.</p></div>
+</div>
+<div class="prompts">
+<button type="button"><b>처음 만나는 책</b><span>왜 이 책을 썼을까요? 네 부분이 어떻게 이어지는지도 궁금해요.</span></button>
+<button type="button"><b>논증 따라가기</b><span>옳고 그름을 안다는 게 하나님이 계신다는 근거가 되나요?</span></button>
+<button type="button"><b>내 삶에 비춰 보기</b><span>용서하려면 그 사람을 다시 믿어야 할까요?</span></button>
+</div>
+</div>
+<div id="other" hidden><span class="kicker">깊이 이야기하기</span><h1 id="otherTitle"></h1><p class="meta" id="otherAuthor"></p><p class="lead" id="otherScope"></p></div>
+<div id="initialReview"></div></div>
+<p class="help">대화 중에도 위에서 방식을 바꿀 수 있어요. 자료마다 선정 근거를 확인해 보세요.</p>
 </section>
-<section id="log" role="log" aria-label="나눈 대화" aria-live="polite" aria-relevant="additions"></section>
-<div id="busy" role="status" hidden></div>
-<div id="error" role="alert" hidden></div>
+<section id="thread" role="log" aria-label="자료 대화" aria-live="polite" aria-relevant="additions"></section>
 </main>
 <footer><div class="wrap">
-<div id="disabled" hidden>사이트의 AI 기능이 꺼져 있어요. <button type="button" id="enable">사이트 AI 켜기</button></div>
-<form id="compose">
-<textarea id="draft" rows="2" maxlength="420" autocomplete="off" aria-label="길잡이에게 할 말" placeholder="상황이나 질문을 적어 주세요"></textarea>
-<div class="row actions"><span class="small"><span id="length">0</span> / 420 <span class="keyboard"> · Shift + Enter 줄바꿈</span></span><button id="send" type="submit" disabled>보내기 ↑</button><button type="button" id="stop" hidden>멈추기</button></div>
+<div id="disabled" hidden>사이트 AI가 꺼져 있습니다. <button id="enable">사이트 AI 켜기</button></div>
+<div id="error" role="alert" hidden></div>
+<form id="chat">
+<div class="flex" id="target" hidden><button type="button" id="choose" aria-haspopup="dialog"></button><button type="button" id="shelf" class="link">근거 메모</button></div>
+<textarea id="draft" placeholder="찾고 싶은 책이나 영상을 알려 주세요" autocomplete="off" rows="2" maxlength="420" aria-label="길잡이에게 질문하기"></textarea>
+<div class="flex"><span class="tiny" id="counter">0 / 420</span><span id="busy" role="status" hidden></span><button id="stop" type="button" hidden>멈추기</button><button id="send" type="submit" disabled>보내기 ↑</button></div>
 </form>
-<details id="notice"><summary>입력한 글과 최근 대화 일부가 AI에 전달됩니다. 실명과 연락처는 빼 주세요.</summary>
-<p>사이트 중계 서버를 거쳐 Anthropic 하이쿠에 최근 대화 최대 네 차례와 이번 질문, 검색된 자료 일부를 보냅니다. 한 번 보낼 때 API를 최대 두 번 사용합니다. 일부 개인정보는 전송 전에 가리지만 모두 걸러지지는 않습니다.</p>
-<p>이 페이지는 대화 내용을 브라우저 저장소에 기록하지 않습니다. 새 대화를 시작하면 이 화면의 대화를 지웁니다. AI는 틀릴 수 있어요. 펼침 항목에서 길잡이가 이해한 상황을 확인하고, 같은 대화에서 바로 고쳐 주세요.</p>
-<p id="scope"></p><button type="button" id="disable">사이트 AI 끄기</button>
+<details id="info"><summary>입력과 최근 대화 일부가 AI로 전송됩니다. 실명과 연락처는 빼 주세요.</summary>
+<p>현재 질문과 최근 대화 최대 네 차례, 관련 자료 메모를 사이트 중계 서버를 통해 Anthropic에 보냅니다. 개인정보를 일부 가리지만 모두 걸러지지는 않아요. 이 페이지는 대화를 브라우저 저장소에 기록하지 않아요. 새 대화나 새로고침으로 지워집니다.</p>
+<p>B는 질문당 최대 두 번, C는 최대 세 번 하이쿠에 요청해요. 두 방식 모두 최근 대화를 이어 받아요. 선정 판정은 자료에 관한 기록이에요. AI 설명과 예시는 틀릴 수 있어서 연결한 근거와 함께 읽어 주세요.</p>
+<button type="button" id="disable">사이트 AI 끄기</button> <a href="library.html" target="_blank" rel="noopener noreferrer">자료실 ↗</a>
 </details>
 </div></footer>
+<dialog id="library" aria-labelledby="libraryTitle">
+<div class="flex"><h2 id="libraryTitle">독서 메모</h2><button type="button" id="close">닫기</button></div>
+<div id="pages"></div>
+</dialog>
+<template id="comparison"><div class="comparison">
+<table><caption>어떻게 이용할까요?</caption>
+<thead><tr><th scope="col">📚 자료 찾기</th><th scope="col">💬 깊이 이야기하기</th></tr></thead>
+<tbody>
+<tr><td>지금 내게 필요한 자료를 찾아보고 싶어요.</td><td>궁금한 내용을 충분히 이해하고 싶어요.</td></tr>
+<tr><td>책과 영상 추천</td><td>자료에 관한 깊이 있는 대화</td></tr>
+<tr><td>읽을 곳과 재생 위치 안내</td><td>저자의 주장과 논리 탐구</td></tr>
+<tr><td>간결한 설명</td><td>반론과 다른 해석 검토</td></tr>
+<tr><td>B 방식</td><td>C 방식</td></tr>
+</tbody></table>
+<p class="sub">위에서 언제든 방식을 바꿀 수 있어요. 위치를 확인한 대목만 연결해요. C에서 이야기할 수 있는 깊이는 자료마다 달라요.</p>
+</div></template>
 <noscript>대화하려면 자바스크립트를 켜 주세요.</noscript>
-</body></html>
+</body>
+</html>

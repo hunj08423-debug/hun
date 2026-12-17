@@ -2,7 +2,6 @@
 'use strict';
 const $=id=>document.getElementById(id),g=window.GUIDE_CHAT,r=window.MERE_READER;
 const log=$('thread'),draft=$('draft'),dialog=$('library'),shelf=$('pages');
-const names={A:'A · 기존 추천',B:'B · 심층 자료로 추천'};
 let h=[],active,guard=null;
 function el(type,cls='',text=''){
  const a=document.createElement(type);if(cls)a.className=cls;a.textContent=text;return a;
@@ -14,7 +13,7 @@ function button(txt,on,cls=''){
  const b=el('button',cls,txt);b.type='button';b.onclick=on;return b;
 }
 function error(msg=''){$('error').textContent=msg;$('error').hidden=!msg}
-if(!g?.ready||!r||!window.ASK_THREAD||!window.LAB_FIND||typeof maskPII!=='function'||typeof riskOf!=='function'){
+if(!g?.ready||!r||!window.GUIDE_LIBRARY?.records.has(window.GUIDE_LIBRARY.mere)||!window.ASK_THREAD||!window.LAB_FIND||typeof maskPII!=='function'||typeof riskOf!=='function'){
  error('독서 자료를 모두 불러오지 못했어요. 새로고침해 주세요.');return
 }
 function limit(){
@@ -36,7 +35,7 @@ function sync(){
  $('stop').hidden=$('busy').hidden=!active;
  $('counter').textContent=draft.value.length+' / 420';draft.readOnly=!!active;
  $('disabled').hidden=!g.off();$('disable').hidden=g.off();
- for(const b of document.querySelectorAll('.variants button'))b.disabled=!!active;
+
 }
 function begin(task){
  if(active)return false;
@@ -58,80 +57,147 @@ function report(task,e){
 function progress(text){$('busy').textContent=text}
 function edit(s){if(active)return;draft.value=s;sync();draft.focus();draft.setSelectionRange(s.length,s.length)}
 function short(d){return [d.at,d.title].filter(Boolean).join(' · ')}
-function show(ids=[],focus=''){
- shelf.replaceChildren();
- $('libraryTitle').textContent=ids.length?'답변에 쓰인 근거':'독서 메모';
- shelf.append(el('p','','공개된 출판사 자료와 머리말, 해설, 발췌를 바탕으로 만든 요약입니다. 각 항목의 링크에서 맥락을 확인하세요. 장별 제목은 내용을 찾기 쉽게 풀어 썼습니다.'));
- const rows=ids.length?ids.map(id=>r.byId.get(id)):window.MERE.notes;
- let current='',target;
+const {records,mere,stamp,status}=window.GUIDE_LIBRARY;
+let mode=document.body.dataset.start,work=mere;
+function openDialog(title){
+ $('libraryTitle').textContent=title;
+ if(!dialog.open)dialog.showModal();
+ dialog.scrollTop=0;
+}
+function show(rec,ids=[],focus=''){
+ shelf.replaceChildren(el('p','',rec.scope));
+ const rows=ids.length?rec.notes.filter(d=>ids.includes(d.id)):rec.notes;
+ let target;
  for(const d of rows){
-  const chapter=d.at?d.id.split('.')[0]+'부':'배경과 독서 안내';
-  if(!ids.length&&chapter!==current){current=chapter;shelf.append(el('h3','',chapter))}
   const section=el('details');
   section.append(el('summary','',short(d)),el('p','',d.body));
-  if(d.reading)section.append(el('p','sub','함께 생각할 점 · '+d.reading));
-  for(const k of d.sources)section.append(link(...window.MERE.sources[k]));
+  if(d.reading)section.append(el('p','sub','길잡이의 해석과 참고 사항 · '+d.reading));
+  for(const [name,url] of d.links)section.append(link(name,url));
   if(d.id===focus||ids.length===1){section.open=true;target=section}
   shelf.append(section);
  }
- if(ids.length)shelf.append(button('전체 메모 보기',()=>show(),'link'));
- if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
+ if(ids.length)shelf.append(button('전체 메모 보기',()=>show(rec),'link'));
+ openDialog(rec.name+' · 근거 메모');
  if(target)dialog.scrollTop=Math.max(0,target.offsetTop-76);
 }
-function emitCompare(container,which,a){
- const details=el('details','compare');details.open=true;
- details.append(el('summary','',names[which]),el('p','',a.say));
- for(const d of a.cards){
-  details.append(el('h3','',[d.workName,d.label].filter(Boolean).join(' · ')),el('p','',d.why));
-  if(/^https:\/\//.test(d.url))details.append(link(d.kind==='책'?'도서 정보':'영상 보기',d.url))
+function review(rec){
+ const block=el('details','review');
+ block.append(el('summary','',stamp(rec)+'　선정 근거 보기'));
+ const body=el('div','reviewBody');
+ body.append(el('strong','',rec.title+' · '+rec.std+' · '+rec.date),
+  el('p','',rec.lead),el('p','sub','자료 기준표 1판 초안으로 살펴봤어요. 이 판정은 자료에 대한 기록이에요. AI의 추천과 해석은 아래 근거와 맞춰 보세요.'));
+ if(rec.level==='강의 묶음')body.append(el('p','warn',rec.scope));
+ for(const [no,name,m,s] of rec.rows){
+  const row=el('details','criterion');
+  row.append(el('summary',m==='y'?'':'warn',no+' '+name+' · '+status[m]),el('p','',s));
+  if(no==='③')for(const [a,b] of rec.checks.slice(1))row.append(el('strong','',a),el('p','',b));
+  if(no==='③'||no==='E1')row.open=true;
+  body.append(row);
  }
- const note=which==='A'?'기존 자료와 추천 절차':a.extra?'추천 단계에서 자율형이 열어 본 독서 메모를 추가했어요.':'추천 단계 전에 답이 끝나 추가 메모를 사용하지 않았어요.';
- details.append(el('p','sub',note+' · AI '+a.calls+'회'));
- container.append(details);return details;
+ for(const s of rec.limits)body.append(el('p','sub',s));
+ if(rec.warning)body.append(el('p','warn','살펴볼 점 · '+rec.warning));
+ body.append(link('자료실에서 판정표와 출처 보기',rec.reviewURL));
+ block.append(body);return block;
 }
-async function compare(container,b,which,turn,prev){
- const task={};if(!begin(task))return;
- try{
-  const a=await r.compare(which,turn,prev,task.ctrl.signal,progress);
-  if(active!==task)return;
-  const details=emitCompare(container,which,a);
-  b.textContent=which+' 답변 보기';b.onclick=()=>{details.open=true;details.scrollIntoView({block:'start'})};
-  active=null;sync();details.scrollIntoView({block:'start'});
- }catch(e){report(task,e)}
-}
-function render(turn,prev){
- const box=el('div','turn'),article=el('article','response');
- const head=el('div','book');head.append(el('span','','C'),turn.safety?'안전 안내':'하이쿠 · 자율형');article.append(head);
- for(const v of turn.parts){
-  const p=el('p','',v.t);
-  for(const id of v.r){
-   const b=button(String(turn.refs.indexOf(id)+1),()=>show(turn.refs,id),'cite');
-   b.title=short(r.byId.get(id));b.setAttribute('aria-label','근거 보기 · '+b.title);p.append(b);
+function choose(){
+ const input=el('input'),list=el('div','pickList');
+ input.type='search';input.placeholder='자료 제목이나 저자 찾기';input.setAttribute('aria-label',input.placeholder);
+ function fill(){
+  list.replaceChildren();
+  const norm=s=>s.replace(/\s/g,'').toLowerCase();
+  for(const rec of records.values()){
+   if(!norm(rec.name+rec.author).includes(norm(input.value)))continue;
+   const b=button(rec.name,()=>{dialog.close();select('C',rec.work);draft.focus({preventScroll:true})});
+   b.append(el('small','',[rec.kind,rec.author,rec.deep?'장별 메모':rec.level==='강의 묶음'?'강의 묶음 판정':''].filter(Boolean).join(' · ')));
+   list.append(b);
   }
-  article.append(p);
+  if(!list.children.length)list.append(el('p','','일치하는 자료가 없어요.'));
  }
- box.append(article);
- if(turn.safety){
-  article.append(el('div','foot',turn.calls?'자료 추천을 잠시 멈췄어요.':'이번 입력은 이 기기에서만 확인했어요.'));
+ input.oninput=fill;fill();shelf.replaceChildren(input,list);openDialog('함께 볼 자료 선택');input.focus();
+}
+function select(m,key=work){
+ mode=m;work=key;
+ const rec=records.get(key),c=m==='C';
+ $('modeB').setAttribute('aria-pressed',String(!c));$('modeC').setAttribute('aria-pressed',String(c));
+ $('introB').hidden=c;$('introC').hidden=!c;
+ $('target').hidden=!c;$('choose').textContent=rec.name+' ▾';$('choose').title='함께 볼 자료 바꾸기';
+ $('feature').hidden=!rec.deep;$('other').hidden=rec.deep;
+ $('otherTitle').textContent=rec.name;$('otherAuthor').textContent=rec.kind+' · '+rec.author;
+ $('otherScope').textContent=rec.scope;
+ $('scope').textContent=rec.deep?'장별 메모 · 공개 자료 요약':rec.scope;
+ $('scope').hidden=!c;
+ $('initialReview').replaceChildren(review(rec));
+ draft.placeholder=c?'이 자료에서 궁금한 점을 물어보세요':'찾고 싶은 책이나 영상을 알려 주세요';
+ if(!active)error();
+}
+function card(d){
+ const rec=records.get(d.work),box=el('section','card');
+ box.append(el('div','kicker',d.kind+' · '+d.author),el('h3','',d.workName));
+ if(d.label)box.append(el('strong','location',d.label));
+ box.append(el('p','',d.why));
+ const b=el('div','refs');
+ b.append(link(d.whole?d.shownSource:d.kind==='책'?'책 정보':'이 대목부터 보기',d.url));
+ if(!d.whole&&d.noteId)b.append(button('대목 확인',()=>show(rec,[d.noteId])));
+ b.append(button('C로 이어서 이야기하기',()=>focusChat('C',d.work),'go'));
+ box.append(b);
+ if(!d.whole)box.append(el('p','sub','대목 근거 · '+d.shownSource));
+ else if(d.kind!=='책')box.append(el('p','sub','이 질문에 맞는 재생 위치를 특정하지 못해 전체 영상을 연결했어요.'));
+ if(d.bound)box.append(el('p','sub','권하지 않는 쓰임 · '+d.bound));
+ box.append(review(rec));return box;
+}
+function focusChat(m,key){
+ select(m,key);
+ draft.focus({preventScroll:true});
+}
+function compareTable(){
+ const table=$('comparison').content.firstElementChild.cloneNode(true);
+ const bar=el('div','refs');
+ for(const m of ['B','C'])bar.append(button(m+' · '+$('mode'+m).lastChild.textContent,()=>{
+  if(dialog.open)dialog.close();focusChat(m);
+ }));
+ table.append(bar);
+ return table;
+}
+function render(turn){
+ const box=el('div','turn'),article=el('article','response'),head=el('div','book');
+ box.append(article);article.append(head);
+ if(turn.help){head.textContent='길잡이 사용법';article.append(compareTable())}
+ else if(turn.safety){head.textContent='먼저 함께 확인해요';article.append(el('p','',turn.say))}
+ else if(turn.mode==='B'){
+  head.textContent='B · 자료 찾기';
+  article.append(el('p','',turn.say));
+  for(const d of turn.cards)article.append(card(d));
  }else{
-  const basis=el('details','basis');
-  basis.append(el('summary','',turn.refs.length?'근거 '+turn.refs.length+'곳과 열람 기록':'열람 기록과 설명 범위'));
-  const refs=el('div','refs');
-  turn.refs.forEach((id,i)=>refs.append(button((i+1)+'. '+short(r.byId.get(id)),()=>show(turn.refs,id))));
-  basis.append(refs,el('p','sub','기본 메모 · 집필 목적, 출간 배경, 전체 구성'));
-  if(turn.carried.length)basis.append(el('p','sub','앞선 답변에서 이어 읽기 · '+turn.carried.map(id=>short(r.byId.get(id))).join(', ')));
-  for(const [j,ids] of turn.reading.entries())basis.append(el('p','sub','추가 열람 '+(j+1)+' · '+ids.map(id=>{const d=r.byId.get(id); return d.at||d.title}).join(', ')));
-  basis.append(el('p','sub','하이쿠 '+turn.calls+'회 호출 · 근거 표시는 모델이 선택한 독서 메모입니다. 실제 원문과 다를 수 있어요.'));
-  article.append(basis);
-  const bar=el('div','variants');bar.append(el('span','','같은 질문으로 비교'));
-  for(const k of ['A','B']){
-   const b=button(names[k],()=>compare(box,b,k,turn,prev));bar.append(b);
+  const rec=records.get(turn.work),r=window.MERE_READER.reader(turn.work);
+  head.textContent='C · '+rec.name;
+  for(const part of turn.parts){
+   const p=el('p','',part.t);
+   for(const id of part.r){
+    const b=button(String(turn.refs.indexOf(id)+1),()=>show(rec,turn.refs,id),'cite');
+    b.title=short(r.byId.get(id));b.setAttribute('aria-label','근거 보기 · '+b.title);p.append(b);
+   }
+   article.append(p);
   }
-  box.append(bar);
-  const info=el('details');info.append(el('summary','','비교 방법'),el('p','sub','A는 기존 시험판과 같은 분류와 자료 추천을 사용합니다. B는 같은 절차의 추천 단계에 C가 열어 본 메모를 더합니다. 책 이름이 없는 질문에는 A와 B에 이 책을 지정합니다. 비교는 각각 한 번만 요청하고 다음 대화에는 C의 답변만 이어집니다.'));
-  box.append(info)
+  if(turn.refs.length){
+   const basis=el('details','basis'),refs=el('div','refs');
+   basis.append(el('summary','','설명에 쓰인 근거 '+turn.refs.length+'곳'));
+   turn.refs.forEach((id,i)=>refs.append(button((i+1)+'. '+short(r.byId.get(id)),()=>show(rec,turn.refs,id))));
+   basis.append(refs,el('p','sub',rec.scope));
+   if(turn.carried.length)basis.append(el('p','sub','앞서 본 메모 · '+turn.carried.map(id=>short(r.byId.get(id))).join(', ')));
+   article.append(basis);
+  }else article.append(el('p','sub','이 답변에 연결된 자료 대목은 없어요.'));
+  article.append(review(rec));
+  const nav=el('div','refs');
+  nav.append(button('B로 관련 자료 찾기',()=>focusChat('B',rec.work),'go'),link(rec.kind==='책'?'책 정보':'전체 영상',rec.url));
+  article.append(nav);
  }
+ if(!turn.safety&&!turn.help)article.append(el('div','foot','AI가 작성한 '+(turn.mode==='C'&&turn.refs.length?'설명이에요. 숫자를 눌러 근거를 확인해 보세요.':'안내예요. 선정 기록과 함께 살펴보세요.')));
  log.append(box);return box;
+}
+function asksHelp(q){
+ const t=q.replace(/\s/g,'');
+ return /(?:B(?:와|랑|하고|\/|,)?C|C와B|두방식|두모드|자료찾기와깊이이야기|깊이이야기하기와자료찾기|[BC](?:방식|모드)|길잡이(?:는|를|의)?(?:어떻게|사용법|기능)|이기능|^사용법|답변방식)/i.test(t)&&
+ /차이|비교|다르|달라|어떻게|무엇|뭐|뭔|기능|설명|사용법|알려|궁금|구분/.test(t);
 }
 $('chat').onsubmit=async e=>{
  e.preventDefault();if(active)return;
@@ -139,24 +205,38 @@ $('chat').onsubmit=async e=>{
  if(!/[a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ]/i.test(q)){error('질문을 글로 적어 주세요.');return}
  const prev=window.ASK_THREAD.fresh(q)?[]:h;
  const local=g.localProtection(q,prev);
- const task={q,bubble:el('div','question',q)};
- if(!local&&!begin(task))return;
- if(local){task.ctrl=new AbortController();active=task;error()}
+ const help=!local&&asksHelp(q);
+ const task={q,work,mode,bubble:el('div','question',q)};
+ if(!local&&!help&&!begin(task))return;
+ if(local||help){task.ctrl=new AbortController();active=task;error()}
  $('hello').hidden=true;draft.value='';log.append(task.bubble);sync();
  window.scrollTo(0,document.documentElement.scrollHeight);
  try{
-  const a=await r.discuss(q,prev,task.ctrl.signal,progress);
+  const a=help?{help:true}:local?{...local,calls:0}:
+   task.mode==='B'?await g.respond(q,prev,task.ctrl.signal,progress):
+   await r.reader(task.work).discuss(q,prev,task.ctrl.signal,progress);
   if(active!==task)return;
-  const turn={q,...a};
-  const box=render(turn,prev);
-  h=[...prev,turn].slice(-4);active=null;sync();
+  const first=a.cards?.[0];
+  const key=first?.work||(task.mode==='C'?task.work:undefined);
+  const turn={q,mode:first?'B':task.mode,work:key,...a};
+  if(first)turn.refs=a.cards.filter(d=>d.work===first.work).map(d=>d.whole?'about':d.noteId).filter(id=>records.get(first.work).notes.some(n=>n.id===id));
+  const box=render(turn);
+  if(!help)h=[...prev,turn].slice(-4);
+  active=null;
+  if(first&&mode==='B'&&task.work===work)select('B',first.work);
+  sync();
   box.scrollIntoView({block:'start'});
   if(!matchMedia('(pointer:coarse)').matches)draft.focus({preventScroll:true});
  }catch(err){report(task,err)}
 };
-$('clear').onclick=()=>{cancel(false);h=[];log.replaceChildren();$('hello').hidden=false;$('info').open=false;error();edit('');window.scrollTo(0,0)};
+$('clear').onclick=()=>{cancel(false);h=[];select(mode,mode==='C'?work:mere);log.replaceChildren();$('hello').hidden=false;$('info').open=false;error();edit('');window.scrollTo(0,0)};
 $('stop').onclick=()=>cancel();
-$('shelf').onclick=()=>show();$('close').onclick=()=>dialog.close();
+const scope=el('div','tiny');scope.id='scope';$('target').after(scope);
+$('help').onclick=()=>{shelf.replaceChildren(compareTable());openDialog('두 방식 비교')};
+$('modeB').onclick=()=>select('B');
+$('modeC').onclick=()=>select('C');
+$('choose').onclick=choose;
+$('shelf').onclick=()=>show(records.get(work));$('close').onclick=()=>dialog.close();
 for(const b of document.querySelectorAll('.prompts button'))b.onclick=()=>edit(b.querySelector('span').textContent);
 function switchAI(off){
  if(off)cancel();
@@ -167,5 +247,5 @@ $('enable').onclick=()=>switchAI(false);$('disable').onclick=()=>switchAI(true);
 window.addEventListener('storage',e=>{if(e.key==='qp-ai-off'||e.key===null){if(g.off())cancel();sync()}});
 draft.addEventListener('input',sync);
 draft.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229&&(!matchMedia('(pointer:coarse)').matches||e.ctrlKey||e.metaKey)){e.preventDefault();if(!active)$('chat').requestSubmit()}});
-sync();
+select(mode);sync();
 })();
