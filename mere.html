@@ -6,31 +6,49 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f8f6f0">
-<title>순전한 기독교 · 한 권 깊이 읽기</title>
-<link rel="stylesheet" href="mere/mere.css?v=1">
+<title>순전한 기독교 · 자료 길잡이</title>
+<link rel="stylesheet" href="mere/mere.css?v=4">
 <script defer src="site-config.js"></script>
 <script defer src="qp-guard.js"></script>
 <script defer src="ask-thread.js"></script>
 <script defer src="ask-hybrid.js"></script>
 <script defer src="guide-lab/catalog.js?v=1"></script>
-<script defer src="guide-lab/finder.js?v=1"></script>
-<script defer src="guide-lab/guide.js?v=2"></script>
 <script defer src="mere/book.js?v=2"></script>
-<script defer src="mere/reader.js?v=3"></script>
-<script defer src="mere/app.js?v=2"></script>
+<script defer src="guide-lab/reviews.js?v=1"></script>
+<script defer src="guide-lab/registry.js?v=1"></script>
+<script defer src="guide-lab/finder.js?v=1"></script>
+<script defer src="guide-lab/guide.js?v=4"></script>
+<script defer src="mere/reader.js?v=5"></script>
+<script defer src="mere/app.js?v=4"></script>
 </head>
-<body>
-<header><nav class="wrap flex" aria-label="독서 대화">
+<body data-start="C">
+<header><nav class="wrap flex" aria-label="자료 길잡이">
 <div class="brand">
 <svg width="29" height="31" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M16 9Q10 5 2 6v19q8-1 14 3 6-4 14-3V6q-8-1-14 3v19"/><path d="M21 3h5v12l-2.5-2-2.5 2z" fill="#c88939" stroke="none"/></svg>
-<span>자료 길잡이</span><small>독서 실험실</small></div>
-<div class="flex"><button id="shelf" class="link">독서 메모</button><button id="clear">＋ 새 대화</button></div>
-</nav></header>
+<span>자료 길잡이</span><small>그림과 질문 노트</small></div>
+<div class="flex"><button id="help" class="link" aria-haspopup="dialog">두 방식 비교</button><button id="clear">＋ 새 대화</button></div>
+</nav>
+<div class="wrap modes" role="group" aria-label="다음 답변 방식">
+<button type="button" id="modeB" aria-pressed="false"><span>B</span>자료 찾기</button>
+<button type="button" id="modeC" aria-pressed="true"><span>C</span>깊이 이야기하기</button>
+</div></header>
 <main class="wrap">
 <section id="hello">
+<div id="introB" hidden>
+<span class="kicker">자료 찾기</span>
+<h1>어떤 자료를 찾으세요?</h1>
+<p class="lead">무엇이 궁금한지, 누구와 함께 볼지 편하게 들려주세요.<br>선정 기준을 통과한 책과 영상에서 지금 필요한 대목을 찾아볼게요.</p>
+<div class="prompts">
+<button type="button"><b>책으로 시작하기</b><span>다른 사람의 말을 잘 듣는 법을 다룬 책이 있을까요?</span></button>
+<button type="button"><b>영상으로 살펴보기</b><span>욥과 친구들의 대화를 짚어 주는 영상이 궁금해요.</span></button>
+<button type="button"><b>읽을 곳 찾기</b><span>『순전한 기독교』에서 교만을 다루는 대목을 찾아주세요.</span></button>
+</div>
+</div>
+<div id="introC">
+<div id="feature">
 <div class="hero">
 <div class="cover" aria-hidden="true"><div>MERE<br>CHRISTIANITY</div><svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M11 72V39a31 31 0 0 1 62 0v33M20 72V39a22 22 0 0 1 44 0v33M31 72V39a11 11 0 0 1 22 0v33M8 72h68M42 19v53M14 19l28 20 28-20M11 39h62"/></svg><span>C. S. LEWIS</span></div>
-<div><span class="kicker">한 권 깊이 읽기 &nbsp; / &nbsp; 01</span>
+<div><span class="kicker">깊이 이야기하기</span>
 <h1>순전한 기독교</h1>
 <p class="meta">C. S. 루이스 지음 &nbsp;·&nbsp; 홍성사 &nbsp;·&nbsp; 4부 33장</p>
 <p class="lead">어디에서 이야기를 시작할까요?<br>책을 아직 읽지 않으셔도 괜찮아요. 궁금한 점이나 동의하기 어려운 대목을 들려주세요.</p></div>
@@ -40,28 +58,43 @@
 <button type="button"><b>논증 따라가기</b><span>옳고 그름을 안다는 게 하나님이 계신다는 근거가 되나요?</span></button>
 <button type="button"><b>내 삶에 비춰 보기</b><span>용서하려면 그 사람을 다시 믿어야 할까요?</span></button>
 </div>
-<p class="help">먼저 자율형 하이쿠와 대화하세요. 답변 아래에서 같은 질문을 기존 방식과 비교할 수 있어요.</p>
+</div>
+<div id="other" hidden><span class="kicker">깊이 이야기하기</span><h1 id="otherTitle"></h1><p class="meta" id="otherAuthor"></p><p class="lead" id="otherScope"></p></div>
+<div id="initialReview"></div></div>
+<p class="help">대화 중에도 위에서 방식을 바꿀 수 있어요. 자료마다 선정 근거를 확인해 보세요.</p>
 </section>
-<section id="thread" role="log" aria-label="독서 대화" aria-live="polite" aria-relevant="additions"></section>
+<section id="thread" role="log" aria-label="자료 대화" aria-live="polite" aria-relevant="additions"></section>
 </main>
 <footer><div class="wrap">
 <div id="disabled" hidden>사이트 AI가 꺼져 있습니다. <button id="enable">사이트 AI 켜기</button></div>
 <div id="error" role="alert" hidden></div>
 <form id="chat">
-<label for="draft" class="book"><span>C</span> 자율형 하이쿠 <i>·</i> 순전한 기독교</label>
-<textarea id="draft" placeholder="책에 대해 편하게 물어보세요" autocomplete="off" rows="2" maxlength="420" aria-label="책에 대해 질문하기"></textarea>
+<div class="flex" id="target"><button type="button" id="choose" aria-haspopup="dialog"></button><button type="button" id="shelf" class="link">근거 메모</button></div>
+<textarea id="draft" placeholder="책에 대해 편하게 물어보세요" autocomplete="off" rows="2" maxlength="420" aria-label="길잡이에게 질문하기"></textarea>
 <div class="flex"><span class="tiny" id="counter">0 / 420</span><span id="busy" role="status" hidden></span><button id="stop" type="button" hidden>멈추기</button><button id="send" type="submit" disabled>보내기 ↑</button></div>
 </form>
 <details id="info"><summary>입력과 최근 대화 일부가 AI로 전송됩니다. 실명과 연락처는 빼 주세요.</summary>
-<p>현재 질문과 최근 대화 최대 네 차례, 일부 독서 메모를 사이트 중계 서버를 통해 Anthropic에 보냅니다. 개인정보를 일부 가리지만 모두 걸러지지는 않아요. 이 페이지는 대화를 브라우저 저장소에 기록하지 않아요. 새 대화나 새로고침으로 지워집니다.</p>
-<p>자율형은 질문당 최대 3회, 비교는 방식별 최대 2회 사이트 API를 사용합니다. 비교 답변은 이후 대화에 반영되지 않아요. 메모는 출판사 소개, 머리말, 공개 해설과 발췌를 바탕으로 정리했습니다. AI의 해석은 출처와 대조해 주세요.</p>
-<button type="button" id="disable">사이트 AI 끄기</button> <a href="guide-lab.html" target="_blank" rel="noopener noreferrer">기존 대화 시험실 ↗</a>
+<p>현재 질문과 최근 대화 최대 네 차례, 관련 자료 메모를 사이트 중계 서버를 통해 Anthropic에 보냅니다. 개인정보를 일부 가리지만 모두 걸러지지는 않아요. 이 페이지는 대화를 브라우저 저장소에 기록하지 않아요. 새 대화나 새로고침으로 지워집니다.</p>
+<p>B는 질문당 최대 두 번, C는 최대 세 번 하이쿠에 요청해요. 두 방식 모두 최근 대화를 이어 받아요. 선정 판정은 자료에 관한 기록이에요. AI 설명과 예시는 틀릴 수 있어서 연결한 근거와 함께 읽어 주세요.</p>
+<button type="button" id="disable">사이트 AI 끄기</button> <a href="library.html" target="_blank" rel="noopener noreferrer">자료실 ↗</a>
 </details>
 </div></footer>
 <dialog id="library" aria-labelledby="libraryTitle">
 <div class="flex"><h2 id="libraryTitle">독서 메모</h2><button type="button" id="close">닫기</button></div>
 <div id="pages"></div>
 </dialog>
+<template id="comparison"><div class="comparison">
+<table><caption>어떻게 이용할까요?</caption>
+<thead><tr><th scope="col">📚 자료 찾기</th><th scope="col">💬 깊이 이야기하기</th></tr></thead>
+<tbody>
+<tr><td>지금 내게 필요한 자료를 찾아보고 싶어요.</td><td>궁금한 내용을 충분히 이해하고 싶어요.</td></tr>
+<tr><td>책과 영상 추천</td><td>자료에 관한 깊이 있는 대화</td></tr>
+<tr><td>읽을 곳과 재생 위치 안내</td><td>저자의 주장과 논리 탐구</td></tr>
+<tr><td>간결한 설명</td><td>반론과 다른 해석 검토</td></tr>
+<tr><td>B 방식</td><td>C 방식</td></tr>
+</tbody></table>
+<p class="sub">위에서 언제든 방식을 바꿀 수 있어요. 위치를 확인한 대목만 연결해요. C에서 이야기할 수 있는 깊이는 자료마다 달라요.</p>
+</div></template>
 <noscript>대화하려면 자바스크립트를 켜 주세요.</noscript>
 </body>
 </html>
