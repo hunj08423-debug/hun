@@ -148,6 +148,13 @@
 
 /* 오늘의 질문 · 3초 연습 (대화 상자) */
 .nw-try { --deep: #172822; --gold: #D8AF63; --tw: min(700px, calc(100vw - 16px)); width: var(--tw); max-width: none; max-height: calc(100dvh - 16px); margin: auto; padding: 0; border: 0; border-radius: 20px; background: var(--surface); color: var(--ink); box-shadow: 0 40px 90px -30px rgba(20, 16, 10, 0.6); overflow: hidden; }
+.nw-try[data-step="result"].nw-reading{--tw:min(1120px, calc(100vw - 16px));background:#fbfaf5}
+.nw-try[data-step="result"].nw-reading .nw-try-top{position:absolute;inset:0 0 auto auto;width:54px;height:55px!important;z-index:2;background:none;transition:none}
+.nw-reading .nw-try-top>:not(.nw-try-x),.nw-reading .nw-try-body>:not(#nwPage){display:none!important}
+.nw-reading .nw-try-x{background:transparent;color:#173e33}
+.nw-try.nw-reading .nw-try-body{padding:0!important;display:block;overscroll-behavior:contain}
+.nw-reading #nwPage{display:block;animation:none}
+.nw-reading .nw-book{display:block}
 .nw-try::backdrop { background: rgba(18, 16, 12, 0.62); }
 .nw-try p { margin: 0; }
 .nw-try-in { display: flex; flex-direction: column; max-height: calc(100dvh - 16px); }
@@ -526,9 +533,6 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
 .nw-remind figcaption{position:absolute;bottom:8px;right:8px;background:#252b25b8;color:#fff;font-size:.75rem;padding:.14rem .39rem;border-radius:4px}
 .nw-remind .nw-begin{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .8rem}
 .nw-remind .nw-begin small{color:var(--muted);font-size:.88rem}
-.nw-remind .nw-actions{display:flex;flex-wrap:wrap;gap:.25rem 1.2rem;margin-top:.75rem}
-.nw-remind .nw-actions a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:.95rem;text-underline-offset:.25em;font-weight:650}
-.nw-remind .nw-actions a:last-child{color:var(--warm)}
 @media(max-width:700px){
 .nw .nw-remind{grid-template-columns:1fr;gap:1.4rem}
 .nw-remind figure{order:-1}
@@ -536,7 +540,6 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
 .nw-remind .nw-letter{padding:0}
 .nw-remind h2{font-size:clamp(1.5rem,6.3vw,2.12rem)}
 .nw-remind .nw-begin .btn{font-size:.94rem;padding-inline:.9rem}
-.nw-remind .nw-actions{gap:.25rem 1rem}
 .nw-options>div{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
 }
 @media(prefers-reduced-motion:reduce){.nw-try .nw-appear{animation:none}}
@@ -580,9 +583,9 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
         <p class="nw-eyebrow">오늘의 질문 · ${esc(todayLabel())}</p>
         <${H} class="nw-title" id="nwTitle"><span>아이가 지금 말을 걸어요.</span> <span>3초 안에, 어떤 말이 나올까요?</span></${H}>
         <p class="nw-line">아이의 말이 끝나면 3초가 흘러가요. 그 안에 소리 내어 대답해 보세요.</p>
-        <button class="nw-cta" type="button" data-nw-live>질문 듣기</button>
+        <button class="nw-cta" type="button" data-nw-live>${EN()?"질문 듣기":"질문 보기"}</button>
         <p class="nw-cta-note">3분이면 충분해요 · 질문은 날마다 하나씩 바뀌어요</p>
-        <div class="nw-links">${logLinkHtml() /* 2026-12-12 지훈 님 요청: 이 기기에 남겨 둔 연습이 있을 때만 '지난 연습 N개 보기' */}${!EN()?`<a class="nw-logbtn" href="next-week.html">대화 도우미</a>`:""}${firstLinkHtml() /* 2026-12-16 15:27 지훈님 요청: 처음 온 분의 첫 장면(qp-first.js)을 다시 볼 수 있게 */}</div>
+        <div class="nw-links">${logLinkHtml() /* 2026-12-12 지훈 님 요청: 이 기기에 남겨 둔 연습이 있을 때만 '지난 연습 N개 보기' */}${firstLinkHtml() /* 2026-12-16 15:27 지훈님 요청: 처음 온 분의 첫 장면(qp-first.js)을 다시 볼 수 있게 */}</div>
       ${practiceOptions()}
       </div>` : "";
     const doubtHead = live
@@ -622,7 +625,6 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
         <h2 id="nwMemT">어렵게 꺼낸 질문에<br><em>어떤 말<svg viewBox="0 0 132 13" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M1 11C27 3 91-3 131 5L128 7C82 3 36 7 1 12ZM31 12Q81 3 116 8Q87 6 31 12"/></svg></em>이 돌아왔나요?</h2>
         <p class="nw-story">그때 선생님이 듣고 싶었던 한마디를<br>이번에는 아이에게 건네 보세요.</p>
         <div class="nw-begin"><a class="btn" href="next-week.html?start=1">다음 주일 대화 준비하기 →</a><small>약 5분</small></div>
-        <div class="nw-actions"><a href="next-week.html?example=pet">서아의 질문으로 연습하기</a><a href="next-week.html">대화 도우미 ›</a></div>
       </div>
       <figure><img width="1254" height="1254" loading="lazy" src="img/sunday-steps.webp" alt="마을 교회 계단에 나란히 앉아 이야기를 나누는 아이와 선생님"><figcaption>AI 삽화</figcaption></figure>
     </section>` : `<section class="nw-memory" aria-labelledby="nwMemT">
@@ -919,7 +921,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     const hasWork = () => !!TRY && TRY.step !== "log" && (!!TRY.text || TRY.mine > 0 || [...d.querySelectorAll("textarea")].some(t => t.value.trim())); /* 2026-12-12: '지난 연습'을 보는 중에는 잃을 글이 없어요 */
     d.addEventListener("cancel", e => { if (hasWork()) e.preventDefault(); });
     /* 2026-12-12 지난 연습: 첫 화면에서 열었으면(연습 없이) 그 단추로 돌아가고, 닫을 때 '지난 연습 N개 보기'를 다시 세요 */
-    d.addEventListener("close", () => { clearTimers(); voStop(); /* 2026-12-14 목소리도 멈춰요 */ if (TRY && TRY.ctl) { try { TRY.ctl.abort(); } catch (e) {} } const back = (TRY && TRY.back) || (LOGV && LOGV.back); TRY = null; LOGV = null; paintLogLinks(); if (back && back.isConnected) { try { back.focus(); } catch (e) {} } });
+    d.addEventListener("close", () => { unmountStory(d); clearTimers(); voStop(); /* 2026-12-14 목소리도 멈춰요 */ if (TRY && TRY.ctl) { try { TRY.ctl.abort(); } catch (e) {} } const back = (TRY && TRY.back) || (LOGV && LOGV.back); TRY = null; LOGV = null; paintLogLinks(); if (back && back.isConnected) { try { back.focus(); } catch (e) {} } });
     const body = d.querySelector(".nw-try-body");
     body.addEventListener("click", e => {
       /* 지난 연습(2026-12-12): 첫 화면에서 열면 연습(TRY) 없이도 움직여요 */
@@ -927,7 +929,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       const b = e.target.closest("[data-t]"); if (!b || !TRY) return;
       const t = b.getAttribute("data-t"), T = TRY;
       if (t === "beginCount") { if(T.step==="ask")count();return; }
-      if (t === "toneAgain") { openTry(T.s,T.back,T.hop+1);return; }
+      if (["toneAgain","again","other"].includes(t)) { restartPractice(T,t);return; }
       if (t === "repeatPage") { T.readPages.delete(T.pages[T.page]);showPage(T.page);return; }
       if (t === "voice") { voToggle(T); return; } /* 2026-12-14 '듣기' 단추 */
       if (t === "say") {
@@ -952,10 +954,8 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       else if (t === "pickopen") step("pick");
       else if (t === "none") { T.mode = "none"; step("result"); }
       else if (t === "pick") { const k = b.getAttribute("data-k"); if (k === "none") T.mode = "none"; else { T.mode = "picked"; T.k = +k; } step("result"); }
-      else if (t === "again") { T.hint = hintOf(T); T.ready = false; resetTalk(T); step("ask"); }
       else if (t === "tip") showTip(b);
       else if (t === "ready") { T.ready = true; step("ask"); }
-      else if (t === "other") { const p = pool(), i = p.findIndex(x => x.id === T.s.id); openTry(p[(i + 1) % p.length], T.back, (T.hop || 0) + 1); }
       else if (t === "keep") keepNow(); /* 2026-12-12: '이 기기에 남겨 두기' */
       else if (t === "log") { LOGV = { back: T.back, from: "result", ask: "", msg: "" }; logShow("q", T.s.id); }
     });
@@ -1017,7 +1017,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     return `<details class="nw-options"><summary>아이와 말투 고르기</summary>
       <div><label>아이<select data-person>${scenes.map(s=>`<option value="${esc(s.id)}">${esc(EVERY.find(x=>x.scene===s.id)?.who || s.name+" · "+s.grade)}</option>`).join("")}</select></label>
       <label>말투<select data-mood><option value="">매번 다르게</option>${styleOptions(scenes[0])}</select></label>
-      <button type="button" class="btn" data-go-try>연습 시작하기</button></div></details>`;
+      <button type="button" class="btn" data-go-try>연습 시작하기</button></div><a class="nw-logbtn" href="children.html">열한 아이의 질문 둘러보기 →</a></details>`;
   }
   function customPractice(box) {
     const who=box.querySelector("[data-person]"), mood=box.querySelector("[data-mood]");
@@ -1244,13 +1244,15 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     else if (name === "result") {
       /* 결과는 한 장에 하나씩: 돌아보기 → 필요했던 것(다른 선생님의 대화 한 번) → 같은 핵심 → 이어서 */
       T.readPages=new Set();
-      T.pages = ["mine"].concat(T.state ? ["state"] : [], ["need"], coreHtml(T) ? ["core"] : [], ["next"]);
+      T.story = !EN() && window.QPDialogue?.find(s.id);
+      T.pages = T.story ? ["mine","story","next"] : ["mine"].concat(T.state ? ["state"] : [], ["need"], coreHtml(T) ? ["core"] : [], ["next"]);
       T.page = 0;
       h = `<div class="nw-pg" role="group" aria-label="결과 장 넘기기">${T.pages.map((id, i) => `<button class="nw-pg-seg" type="button" data-t="page" data-i="${i}" aria-label="${i + 1}장 · ${esc(PAGES[id])}"><span></span></button>`).join("")}</div>
         <p class="nw-pg-now nw-try-h" tabindex="-1"></p>
         <div class="nw-page" id="nwPage"></div>
         <div class="nw-pg-nav"></div>`;
     }
+    unmountStory(d);
     T.step = name;
     d.setAttribute("data-step", name);
     body.innerHTML = h;
@@ -1267,7 +1269,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     }
     if (name === "say") voSay(T); /* 2026-12-14: 처음 연습이면 안내 목소리 */
     if (name === "talk") talkFoot();
-    if (name === "result") { logAuto(T); showPage(0); } /* 2026-12-12: 켜 두었으면 결과가 나올 때 이 기기에 남겨요(지난 연습) */
+    if (name === "result") { logAuto(T); showPage(T.story && T.mode === "none" ? 1 : 0); } /* 2026-12-12: 켜 두었으면 결과가 나올 때 이 기기에 남겨요(지난 연습) */
   }
   /* 아이의 말이 끝나면 3초 */
   function count() {
@@ -1402,7 +1404,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     step("result");
   }
   /* ---------- 결과: 장 넘기기 ---------- */
-  const PAGES = { mine: "돌아보기", state: "오늘의 마음", need: "필요했던 것", core: "같은 핵심", next: "이어서" };
+  const PAGES = { story:"아이에게 건넬 말", mine: "돌아보기", state: "오늘의 마음", need: "필요했던 것", core: "같은 핵심", next: "이어서" };
   /* 첫 장은 '하나만 고쳐서 바로 다시 해 보기'로 끝나요(훈련의 고리). 나머지 장은 궁금한 분만 넘겨 보는 덤이에요 */
   const retryBtn = label => `<div class="nw-try-acts nw-retry"><button class="btn" type="button" data-t="again">${esc(label)}</button></div>`;
   /* ---------- '다시 3초' 귀띔 ----------
@@ -1613,7 +1615,8 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     if (id === "core") return coreHtml(T);
     const r = resOf(s);
     const rows = [
-      r ? resRow(r, `함께 볼 ${r.kind} · ${r.by}`) : "",
+      T.story && T.state ? `<details><summary>${esc(T.call)}의 마음과 함께 볼 자료</summary>${pageHtml(T,"state")}</details>` : "",
+      r && !(T.story && T.state && resById(T.state.res)===r) ? resRow(r, `함께 볼 ${r.kind} · ${r.by}`) : "",
       specRow(s), /* 2026-12-15 지훈님 물음(10:02): 자료 길잡이 '생각의 스펙트럼'의 같은 주제로 (위 SPEC_OF) */
       `<a class="nw-row" href="./?scene=${esc(s.id)}"><span class="nw-row-when">대답마다 ${esc(T.call)}의 반응을 보고 싶을 때</span><span class="nw-row-name">이 장면 끝까지 연습하기</span><span class="nw-row-go" aria-hidden="true">›</span></a>`,
       `<a class="nw-row" href="next-week.html?start=1"><span class="nw-row-when">실제로 받은 질문이 있을 때</span><span class="nw-row-name">이번 주 준비 시작하기 · 5분</span><span class="nw-row-go" aria-hidden="true">›</span></a>`,
@@ -1622,6 +1625,34 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     return `<div class="nw-rows"><p class="nw-label">필요할 때</p>${rows}</div>`;
   }
   /* keep: AI 돌아보기가 도착해 지금 장을 다시 그릴 때(자리와 초점을 그대로) */
+  function restartPractice(T,action){
+    if(action==="again"){T.hint=hintOf(T);T.ready=false;resetTalk(T);step("ask");return}
+    if(action==="toneAgain"){openTry(T.s,T.back,T.hop+1);return}
+    if(action==="other"){
+      const p=pool(),i=p.findIndex(x=>x.id===T.s.id);
+      openTry(p[(i+1)%p.length],T.back,(T.hop||0)+1);
+    }
+  }
+  function unmountStory(d){
+    if(d.disposeStory){d.disposeStory();d.disposeStory=null}
+    d.classList.remove("nw-reading");
+  }
+  function openStory(d,pg,T){
+    const host=document.createElement("div");
+    host.className="nw-book";
+    pg.replaceChildren(host);
+    d.classList.add("nw-reading");
+    d.disposeStory=window.QPDialogue.mount(host,{
+      story:T.story, tone:T.state?.id,
+      scroll(){d.querySelector(".nw-try-body").scrollTop=0},
+      action(key){
+        if(T!==TRY || T.step!=="result")return;
+        if(key==="review")showPage(0);
+        else if(key==="more")showPage(2);
+        else restartPractice(T,key);
+      }
+    });
+  }
   function showPage(i, keep) {
     const T = TRY, d = dialogEl(); if (!T || T.step !== "result" || !T.pages) return;
     i = Math.max(0, Math.min(T.pages.length - 1, i));
@@ -1631,6 +1662,17 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     const now = d.querySelector(".nw-pg-now"); if (now) now.textContent = `${i + 1} / ${T.pages.length} · ${PAGES[id]}`;
     const pg = d.querySelector("#nwPage"); if (!pg) return;
     finishPace();
+    unmountStory(d);
+    if(id==="story"){
+      try{openStory(d,pg,T);return}
+      catch(e){
+        unmountStory(d);
+        T.story=null;
+        T.pages=["mine","need","next"];
+        showPage(1);
+        return;
+      }
+    }
     pg.innerHTML = pageHtml(T, id);
     pg.classList.remove("nw-flip");
     if (moved && !keep && !reduced()) { void pg.offsetWidth; pg.classList.add("nw-flip"); }
@@ -1643,6 +1685,11 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     if (!EN() && nav) {
       if (id === "state" || id === "next") nav.insertAdjacentHTML("beforeend",'<button type="button" class="nw-link" data-t="toneAgain">다른 말투로 연습하기</button>');
       if (id === "need" && pg.querySelector(".nw-chat") && !reduced()) nav.insertAdjacentHTML("beforeend",'<button type="button" class="nw-link" data-t="repeatPage">대화 다시 보기</button>');
+    }
+    if(T.story && id==="mine" && nav){
+      nav.innerHTML='<button type="button" class="btn wide" data-t="next">아이에게 건넬 말 보기 →</button>';
+      const retry=pg.querySelector(".nw-retry .btn");
+      if(retry){retry.classList.add("ghost");}
     }
     if (!keep) pacePage(pg,id,T);
   }
@@ -2066,6 +2113,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   const nextName = x => { const k = x.mode === "ai" ? (x.review && x.review.next) : x.mode === "typed" ? (x.mirror && x.mirror.next) : ""; return k && x.mode === "ai" && NEXT[k] ? NEXT[k][0] : k && DO[k] ? DO[k][0] : ""; };
   function logTop() {
     const d = dialogEl();
+    unmountStory(d);
     d.setAttribute("data-step", "log");
     d.setAttribute("data-photo", "0");
     d.querySelector(".nw-try-kicker").textContent = "지난 연습";
