@@ -135,6 +135,12 @@ function card(d){
  box.append(el('div','kicker',d.kind+' · '+d.author),el('h3','',d.workName));
  if(d.label)box.append(el('strong','location',d.label));
  box.append(el('p','',d.why));
+ if(d.matched){
+  const checked=el('details','matched');
+  checked.append(el('summary','','질문과 맞춰 본 근거'),el('p','sub',d.matchedFrom+'에서 확인한 표현 · '+d.matched),
+   el('p','sub','하이쿠가 앞선 추천 이유를 보지 않고 질문과 자료 기록을 다시 대조했어요. 위 표현은 길잡이 기록에서 가져왔어요.'));
+  box.append(checked);
+ }
  const b=el('div','refs');
  b.append(link(d.whole?d.shownSource:d.kind==='책'?'책 정보':'이 대목부터 보기',d.url));
  if(!d.whole&&d.noteId)b.append(button('대목 확인',()=>show(rec,[d.noteId])));
