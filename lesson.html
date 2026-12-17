@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>공과책 한 쪽  ·  절기와 그림</title>
-<link rel="stylesheet" href="lesson/lesson.css?v=2">
+<link rel="stylesheet" href="lesson/lesson.css?v=3">
 </head>
 <body>
 <div class="wrap" id="site">
@@ -17,9 +17,17 @@
 <p class="eyebrow">선생님의 수업 준비</p>
 <h1>공과책 한 쪽</h1>
 <p class="lead">이번 주 성경 본문을 알려 주세요.<br>아이들과 볼 그림과 질문을 찾아드려요.</p>
-<button id="photo" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4.3"/></svg>성경·공과책 사진으로 찾기</button>
+<button id="photo" class="primary" aria-describedby="photo-tip photo-assurance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4.3"/></svg>성경·공과책 사진으로 찾기</button>
 <input type="file" accept="image/*" id="file" hidden>
-<p class="help">책 이름과 장이 보이게 찍어 주세요. 이름과 얼굴은 빼 주세요. 사진은 이 기기에서만 읽어요.</p>
+<p class="help" id="photo-tip">이름과 얼굴은 빼고 성경 장절을 찍어 주세요.</p>
+<details class="photo-privacy">
+  <summary>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></svg>
+    <span id="photo-assurance">사진은 서버로 보내지 않아요</span>
+  </summary>
+  <p>이 기기에서만 사진 속 글자를 읽어요. 아이의 이름이나 얼굴이 함께 찍혀도 이 사이트는 사진을 저장하거나 외부 AI 서비스에 보내지 않아요.</p>
+  <p>카메라 설정에 따라 원본은 사진첩에 남을 수 있어요.</p>
+</details>
 <div id="scan" hidden><img id="samplePreview" alt="장절 인쇄 예시" hidden><div id="progress" role="status"></div><div id="candidates"></div></div>
 <form id="lookup">
 <label for="verse">성경 장절 확인 또는 직접 입력</label>
