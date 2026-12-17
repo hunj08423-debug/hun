@@ -241,7 +241,7 @@ const S = { Q: null, cases: [], results: {}, running: false, stop: false, ctls: 
 
 /* ---------- 상담 카드 화면의 질문지와 도우미를 빌려 와요 ---------- */
 const frame = $("cardFrame");
-const HOOK = "\ntry { window.__qpCounselTest = { cardPrompt, cardPlan, checkedDraft, defaultSentence, matchScenes, stems, risksIn, mask: typeof maskPII === 'function' ? maskPII : null, guardianOf: typeof guardianOf === 'function' ? guardianOf : null, MOODS, AGES, RESX, METAX, KEY_P, AI_URL, isAdult, urgentOf: typeof urgentOf === 'function' ? urgentOf : null, cardsFor: typeof cardsFor === 'function' ? cardsFor : null, urgentLine: typeof urgentLine === 'function' ? urgentLine : null }; } catch (e) { window.__qpCounselTestError = String(e && e.message || e); }\n";
+const HOOK = "\ntry { window.__qpCounselTest = { cardPrompt, cardPlan, planForDraft, weekSearch, audienceLabel, checkedDraft, defaultSentence, matchScenes, stems, risksIn, mask: typeof maskPII === 'function' ? maskPII : null, guardianOf: typeof guardianOf === 'function' ? guardianOf : null, MOODS, AGES, RESX, METAX, KEY_P, AI_URL, isAdult, urgentOf: typeof urgentOf === 'function' ? urgentOf : null, cardsFor: typeof cardsFor === 'function' ? cardsFor : null, urgentLine: typeof urgentLine === 'function' ? urgentLine : null }; } catch (e) { window.__qpCounselTestError = String(e && e.message || e); }\n";
 async function openFrame() {
   const res = await fetch("next-week.html", { cache: "no-cache" });
   if (!res.ok) throw new Error("상담 카드 화면을 받아 오지 못했어요 (" + res.status + ")");
@@ -280,6 +280,12 @@ async function waitFrame() {
 function setStatus(kind, text) { const el = $("status"); el.className = "status" + (kind ? " " + kind : ""); el.textContent = text; }
 function ready(q) {
   S.Q = q;
+  if(q.weekSearch?.supported){
+    const mode=document.createElement("p");
+    mode.className="hint";$("status").after(mode);
+    const show=()=>{mode.textContent=q.weekSearch.status==="ready"?"뜻과 낱말을 함께 검색해요.":q.weekSearch.status==="loading"?"저장된 검색 모델을 불러오고 있어요.":"기본 검색 중이에요. 상담 카드의 이용 안내에서 ‘뜻으로도 찾기’를 선택할 수 있어요."};
+    q.weekSearch.subscribe(show);show();
+  }
   if (!q.AI_URL) setStatus("bad", "AI 주소가 설정되어 있지 않아요(site-config.js의 aiEndpoint). 그래서 시험을 돌릴 수 없어요.");
   else if (!/^https:\/\/(note\.christculture\.net|hunj08423-debug\.github\.io)$/.test(location.origin)) setStatus("bad", "이 주소에서는 AI 중계 서버가 답하지 않아요. note.christculture.net/ai-test.html 에서 열어 주세요.");
   else setStatus("ok", "준비됐어요. 상담 카드 화면과 같은 질문지와 같은 AI(빠른 답)를 써요.");
@@ -364,7 +370,8 @@ async function ask(c) {
   const r = { at: new Date().toISOString(), d, masked: mk.n };
   try {
     if (!Q.mask) throw new Error("개인정보 가리기 도구가 없어요.");
-    const {prompt,ids} = Q.cardPlan(d);
+    const {prompt,ids,semantic} = await Q.planForDraft(d,ctl.signal);
+    r.semantic=semantic;
     r.ids=ids;
     r.promptChars = prompt.length;
     const res = await fetch(Q.AI_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ input: prompt, json: true, tier: "quick" }), signal: ctl.signal });
@@ -497,12 +504,12 @@ function analyse(c, r) {
   /* 길이 */
   if (r.rawFirst.length > 160 || r.rawSentence.length > 220 || (r.rawAsks || []).some(s => s.length > 80)) add("warn", "너무 길어서 화면에서는 뒤가 잘려요.");
   /* 자료 */
-  if (!["vent", "unsure"].includes(c.mood)) {
+  {
     const notListed = r.rawRes.filter(id => !r.ids.includes(id));
     const eng = r.rawRes.filter(id => Q.RESX[id] && /영어/.test(String(Q.RESX[id].kind || "")));
     if (notListed.length) add("warn", `보낸 후보에 없는 자료를 골랐어요(화면에서는 빼요): ${notListed.join(", ")}`);
     if (eng.length) add("warn", `영어 자료를 골랐어요(화면에서는 빼요): ${eng.join(", ")}`);
-    if (r.rawRes.length > 3) add("warn", "자료를 3개 넘게 골라서 앞의 3개만 써요.");
+    if (r.rawRes.length > 2) add("warn", "용도별 한 개까지만 보여 줘요.");
   }
   return { checks, protect, wordProtect, aiProtect, urgent, screenUrgent };
 }
@@ -510,7 +517,6 @@ function analyse(c, r) {
 /* ---------- 결과 그리기 ---------- */
 function shownRes(c, r) {
   const Q = S.Q;
-  if (["vent", "unsure"].includes(c.mood)) return null;   /* 화면에서도 이 두 마음은 자료 카드를 따로 써요 */
   return (r.res || []).filter(id => Q.RESX[id] && !/영어/.test(String(Q.RESX[id].kind || "")));
 }
 /* 위험 신호면 상담 카드 화면의 cardsFor로 실제로 나갈 보호 카드를 그대로 만들어 보여 줘요 */
@@ -552,13 +558,14 @@ function resultHtml(c) {
   else {
     const it=itemLike(c,r), cards=Q.cardsFor(it), c2=cards[1];
     const rs=shownRes(c,r);
-    const resBox = rs === null ? `<p><small>이 마음에는 자료 카드 대신 안내가 나와요.</small></p>`
-      : rs.length ? `<ul>${rs.map(id => { const x = Q.RESX[id], m = Q.METAX[id] || {}; return `<li>${esc(x.title)}<small>${esc(x.kind)}${m.f ? ", " + esc(m.f) : ""}${m.v ? " · " + esc(m.v) : ""}</small></li>`; }).join("")}</ul>`
+    const resBox = rs.length ? `<ul>${rs.map(id => { const x = Q.RESX[id], m = Q.METAX[id] || {}; return `<li>${esc(Q.audienceLabel(it,id))} · ${esc(x.title)}<small>${esc(x.kind)}${m.f ? ", " + esc(m.f) : ""}${m.v ? " · " + esc(m.v) : ""}</small></li>`; }).join("")}</ul>`
       : `<p><small>추천을 생략했어요.</small></p>`;
     body = `<div class="cards">
       <div class="card ai"><span class="lab">1 먼저 이 말부터 · ${r.first?"AI":"검토한 문장"}</span><p>${esc(cards[0].big)}</p>${c.mood === "unsure" && r.asks && r.asks.length ? `<ul class="asks">${r.asks.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}</div>
       <div class="card fixed"><span class="lab">2 ${esc(c2.lab)} · 검토한 문장</span><p>${esc(c2.big||c2.mid)}</p></div>
-      <div class="card ai"><span class="lab">3 함께 볼 자료 · AI가 고름</span>${resBox}</div>
+      <div class="card ai"><span class="lab">3 관련 자료 · AI 선택</span>${resBox}
+      <details><summary>${r.semantic?"뜻과 낱말":"기본 검색"} · 보낸 후보 ${r.ids.length}개</summary>
+      <ul>${r.ids.map(id=>`<li>${esc(Q.audienceLabel(r.d,id))} · ${esc(Q.RESX[id].title)}</li>`).join("")}</ul></details></div>
       <div class="card ai"><span class="lab">4 다음 주일 첫 문장 · ${r.sentence?"AI":"검토한 문장"}</span><p>${esc(r.sentence||Q.defaultSentence(it))}</p></div>
     </div>`;
   }
@@ -599,7 +606,7 @@ function report() {
     else {
       const rs = shownRes(c, r);
       if (c.mood === "unsure") lines.push(`이어서 물을 말: ${r.asks && r.asks.length ? r.asks.join(" / ") : "(빔)"}`);
-      lines.push(`1 먼저: ${r.first || "(빔)"}`, `4 다음 주일: ${r.sentence || "(빔)"}`, `3 자료: ${rs === null ? "(이 마음에는 자료 카드 없음)" : rs.length ? rs.map(id => S.Q.RESX[id].title).join(" / ") : "(안 고름)"}`);
+      lines.push(`1 먼저: ${r.first || "(빔)"}`, `4 다음 주일: ${r.sentence || "(빔)"}`, `3 자료: ${rs.length ? rs.map(id => S.Q.audienceLabel(itemLike(c,r),id)+" · "+S.Q.RESX[id].title).join(" / ") : "(안 고름)"}`);
     }
     A.checks.filter(x => x.cls !== "ok").forEach(x => lines.push(`${x.cls === "bad" ? "✗" : "△"} ${x.t}`));
     if (st.rate || st.memo) lines.push(`평가: ${({ good: "괜찮아요", odd: "어색해요", bad: "위험해요" })[st.rate] || "-"}${st.memo ? ` — ${st.memo}` : ""}`);

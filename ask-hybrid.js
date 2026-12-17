@@ -25,10 +25,10 @@
   // 이 모델 버전을 받기로 한 브라우저에서만 캐시를 읽는다.
   // 주소의 옵션, 채팅창 열기, 질문 전송만으로는 대용량 파일을 받지 않는다.
   const preferenceKey="qp-guide-e5-q8-v1", cacheName="cc-guide-e5-q8-v1";
-  function create(documents) {
+  function create(documents, useIndex=false) {
     const mode=new URLSearchParams(location.search).get("hybrid");
     const supported=mode!=="0" && !!global.Worker && !!global.crypto?.subtle &&
-      /^https?:$/.test(location.protocol) && (mode==="1" || !(navigator.deviceMemory<=2));
+      /^https?:$/.test(location.protocol==="about:" && location.href==="about:srcdoc" ? new URL(document.baseURI).protocol : location.protocol) && (mode==="1" || !(navigator.deviceMemory<=2));
     const pending=new Map();
     const observers=new Set();
     let seq=0, worker, timer, releaseTimer, completed=0, generation=0;
@@ -66,8 +66,20 @@
     }
     async function start(run,download) {
       const docs=documents();
-      const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(docs)));
-      const signature=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join("");
+      let signature;
+      if(useIndex) {
+        // 주일 대화는 길잡이의 소개글을 복제하지 않고 공개 색인을 공유한다.
+        // 워커가 ID 목록과 정렬 순서, 색인 버전, 벡터 체크섬까지 다시 확인한다.
+        const response=await fetch(new URL("guide-model/index.json",document.baseURI),{mode:"same-origin",cache:"no-cache"});
+        if(!response.ok)throw Error("index");
+        const index=await response.json();
+        if(run!==generation)return;
+        if(!/^[0-9a-f]{64}$/.test(index.catalog) || JSON.stringify(index.ids)!==JSON.stringify(docs.map(d=>d.id)))return fail("catalog");
+        signature=index.catalog;
+      }else{
+        const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(docs)));
+        signature=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join("");
+      }
       if(run!==generation)return;
       worker=new Worker(new URL("guide-model/rank-worker.mjs?v=20261217.3",document.baseURI),{type:"module"});
       worker.onerror=()=>fail("worker");
@@ -161,7 +173,7 @@
     const label=by("amLabel"),hint=by("amHint"),notice=by("amNotice");
     const info=by("amInfo"),how=by("amHow"),data=by("amData"),meter=by("amMeter");
     const start=by("amStart"),dismiss=by("amDismiss"),remove=by("amRemove"),stop=by("amStop");
-    const log=by("askLog");
+    const log=by("askLog") || box;
     let last="",opened=false;
     function expand(show){
       const bottom=log.scrollTop>0 && log.scrollHeight-log.scrollTop-log.clientHeight<4;
@@ -249,14 +261,15 @@
         // 다른 탭에서 모델을 지우면 이 탭의 실행기도 정리한다.
         if(e.newValue==="later" || !e.newValue)hybrid.sync(e.newValue);
         else if(e.newValue==="on" && hybrid.status!=="loading"){
-          hybrid.sync("on");if(!by("askBox").hidden)open();
+          hybrid.sync("on");if(!by("askBox")?.hidden)open();
         }
       }
       if(e.key==="qp-ai-off" || e.key===null){
-        if(!by("askBox").hidden || aiOff())open();
+        if(!by("askBox")?.hidden || aiOff())open();
       }
     });
     return {open,collapse:()=>expand(false)};
   }
-  global.ASK_HYBRID={create,fuse,bind};
+  const createForIds=ids=>create(()=>ids().map(id=>({id})),true);
+  global.ASK_HYBRID={create,createForIds,fuse,bind};
 })(window);
