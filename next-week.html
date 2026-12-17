@@ -685,6 +685,8 @@ body[data-view] .wrap footer.foot{display:flex!important}
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="site-config.js?v=20261203.3"></script>
 <script src="ask-search-info.js?v=20261217.2"></script>
+<script src="ask-book-data.js?v=20261217.3"></script><script src="ask-book-rag.js?v=20261217.3"></script>
+
 <script src="ask-hybrid.js?v=20261217.10"></script>
 <script src="qp-content.js?v=20261215.23"></script><!-- 2026-12-14 판정표 12/9 메모('사생활 부분은 빼고, 자세한 건 이 시트에만')를 따라 사이트 표시는 '개인적인 잘못을 스스로 고백'으로 — 리폼드 저널 서평(비판)도 더함 — 판 번호 올림 --><!-- 2026-12-14 지훈님 요청(13:32 '켈러… 표기만 하고 넘기면 돼요' · 13:24 '저자 개인의 스캔들이라면 표기만 제대로'): 다시 판정한 책 3권 되살림 — 판 번호 올림 --><!-- 2026-12-14 지훈님 요청(13:24 '남은 기존 책 4권을 입문서 기준으로 정식 판정' → '네 좋습니다'): 기존 책 4권 정식 판정(만든 곳·조심할 점 보탬) — 판 번호 올림 --><!-- 2026-12-14 지훈님 요청(12:37 '판정에 걸릴 것 같다 싶은 것들은 가차없이 다시 보류로 바꾸고 내려버리세요. 정말 대다수가 동의할만한 검증된, 수준 높은 도서들만'): 책 13권 판정 보류로 내리고 새 책 7권 수록 — 판 번호 올림 -->
 <!-- 영어판: 주소 끝에 ?lang=en 이 있을 때만 영어 사전(qp-content-en.js · qp-landing-en.js · next-week-en.js)을 불러와요. 한국어 화면에는 아무 영향이 없어요. -->
@@ -836,17 +838,21 @@ const clip = (s, n) => String(s || "").replace(/\s+/g, " ").trim().slice(0, n);
 /* 후보와 실제 보낸 목록을 함께 유지한다. 길면 자료만 줄여 질문과 보호 지침을 온전히 보존한다. */
 function cardPlan(d,semantic=null) {
   const m=MOODS.find(x=>x.k===d.mood), adult=isAdult(d), sc=matchScenes(d.said)[0];
-  const ids=candidateIds(d,sc,semantic);
+  const passages=new Map();
+  const ids=candidateIds(d,sc,semantic,passages);
   for (;;) {
     const res=Object.fromEntries(ids.map(id=>[id,RESX[id]]));
-    const prompt=NW_EN ? NW_EN.cardPrompt(d,{mood:m,adult,scene:sc,res,meta:METAX}) : koreanPrompt(d,m,adult,sc,res);
-    if (prompt.length<=12000) return {prompt,ids};
+    const prompt=NW_EN ? NW_EN.cardPrompt(d,{mood:m,adult,scene:sc,res,meta:METAX}) : koreanPrompt(d,m,adult,sc,res,passages);
+    if (prompt.length<=12000) {
+      for(const id of passages.keys())if(!ids.includes(id))passages.delete(id);
+      return {prompt,ids,passages};
+    }
     if (!ids.length) throw new RangeError("too_long");
     ids.pop();
   }
 }
 function cardPrompt(d) { return cardPlan(d).prompt; }
-function koreanPrompt(d, m, adult, sc, res) {
+function koreanPrompt(d, m, adult, sc, res, passages) {
   const focus=conversationTopic(d.said);
   const faithQuestion=asksTeacherBelief(d.said);
   const guide={
@@ -856,7 +862,7 @@ function koreanPrompt(d, m, adult, sc, res) {
     posture:"특정 자세를 강요하지 말고 물음에 먼저 간단히 답한다.",
     alone:"혼자 남은 순간이나 짝이 없던 일을 짚는다. 출석을 권하지 않는다."
   }[focus] || (faithQuestion?"선생님의 믿음은 입력되지 않았다. '선생님은 믿어' 같은 고백을 만들지 말고 첫마디에서 '선생님 생각도 들려줄까?'처럼 물어본다.":sc?.id==="pet" && d.mood==="curious"?"슬프다고 단정하지 말고 반려동물이 어디 있는지 궁금한 마음을 먼저 받는다.":"");
-  const list=Object.entries(res).map(([id,r])=>`${id} | ${r.title} | ${(r.tags||[]).join(", ")} | 관점: ${METAX[id]?.v||"-"} | 대상: ${METAX[id]?.f||"-"} | 용도: ${audienceLabel(d,id)} | 소개: ${String(r.note||"").slice(0,220)} ${window.ASK_SEARCH_INFO?.cue(id)||""}`).join("\n");
+  const list=Object.entries(res).map(([id,r])=>`${id} | ${r.title} | ${(r.tags||[]).join(", ")} | 관점: ${METAX[id]?.v||"-"} | 대상: ${METAX[id]?.f||"-"} | 용도: ${audienceLabel(d,id)} | 소개: ${String(r.note||"").slice(0,220)} ${window.ASK_SEARCH_INFO?.cue(id)||""}${passages?.has(id)?" | "+window.ASK_BOOK_RAG.cue(passages.get(id)):""}`).join("\n");
   return `너는 교회학교 교사를 돕는 '상담 카드' 도우미다. 교사가 지난 주일에 받은 말을 적고, 누가 어떤 마음으로 말한 것 같은지 골랐다. 다음 주일에 교사가 그 이야기를 다시 꺼낼 수 있게, 상대가 실제로 한 말에 맞춘 짧은 문장 둘을 쓰고 함께 볼 자료를 고른다.
 
 [절대 원칙]
@@ -868,7 +874,7 @@ function koreanPrompt(d, m, adult, sc, res) {
 6. 말투: ${adult ? "상대가 청년·어른이니 쉬운 존댓말로 쓴다." : "상대가 아이·청소년이니 선생님이 아이에게 하는 다정한 반말로 쓴다."}${/초등|유아/.test(d.age || "") ? " 초등학생 이하라 아주 쉬운 말로 짧게 쓴다." : ""} 보호자의 말이면 10번을 따른다.
 7. 고른 마음에 맞춘다. 흔들림이면 안심과 함께 있겠다는 말, 호기심이면 같이 찾아보자는 말과 먼저 생각을 묻기, 반박하고 싶음이면 의문을 존중하고 이미 말한 사정을 되묻지 않기, 상처면 자료보다 마음을 먼저, 질문보다 털어놓는 말이면 설득 없이 형편을 알아주기, 잘 모르겠어요면 먼저 마음을 묻는 질문.
 8. 전화번호, 기관 이름, 성경 구절, 목록에 없는 책·영상·링크를 만들지 않는다.
-9. 자료는 후보의 소개를 읽고 이 질문의 핵심과 실제로 맞는 것만 고른다. 한 입장만 담은 자료를 정답처럼 건네지 않는다. 나이와 용도는 목록의 표기를 따른다. 같이 볼 자료는 아이의 물음에 직접 도움이 될 때, 선생님용은 교사가 그 대화를 준비할 구체적인 내용이 있을 때만 고른다. 단어만 겹치거나 주제가 너무 넓으면 비운다. 아이가 상처받거나 자책하거나 털어놓을 때는 경청과 안심이 먼저다. 위험 신호가 있으면 res는 비운다.
+9. ‘찾은 대목’은 읽을 곳을 안내하는 검토 메모다. 자료 선택에만 사용하며 아이에게 할 말에 인용하지 않는다. 목차나 서평만으로 저자의 결론을 추측하지 않는다. 자료는 후보의 소개를 읽고 이 질문의 핵심과 실제로 맞는 것만 고른다. 한 입장만 담은 자료를 정답처럼 건네지 않는다. 나이와 용도는 목록의 표기를 따른다. 같이 볼 자료는 아이의 물음에 직접 도움이 될 때, 선생님용은 교사가 그 대화를 준비할 구체적인 내용이 있을 때만 고른다. 단어만 겹치거나 주제가 너무 넓으면 비운다. 아이가 상처받거나 자책하거나 털어놓을 때는 경청과 안심이 먼저다. 위험 신호가 있으면 res는 비운다.
 10. 입력이 상대 본인의 말이 아니라 보호자(부모 등)가 자기 아이에 대해 한 말이면(예: '우리 아이가…', '저희 애가…') who를 "guardian"으로 한다. 이때 first, asks, sentence는 그 보호자에게 하는 쉬운 존댓말로 쓰고, 아이가 한 말이나 생각을 보호자가 한 것처럼 쓰지 않는다. 아이에게 직접 하는 말이나, 교사가 아이에게서 들은 것처럼 꺼내는 말은 쓰지 않는다. 그 밖에는 who를 "self"로 한다.
 11. [학교], [교회], [주소]처럼 대괄호로 가린 말은 알아볼 수 있는 정보를 지운 자리다. 그 말을 문장에 옮기지 않는다.
 
@@ -903,10 +909,14 @@ function asksOfferingReason(said) {
   return /헌금.{0,8}(왜|이유|뜻|뭐예|뭐에|뭔가)|왜.{0,6}헌금/.test(String(said).replace(/\s+/g,""));
 }
 // 모델이 답을 비우거나 대상·시점이 다른 경우 해당 칸에만 검토한 문장을 쓴다.
-function checkedDraft(d, ai, ids) {
+function checkedDraft(d, ai, ids, passages) {
   const clean={...ai, res:[...new Set(ai.res.filter(id=>ids.includes(id)))].slice(0,3)};
+  delete clean.readingRefs;
   if (!NW_EN) clean.res=selectedResources({...d,ai:clean},clean.res);
   if (NW_EN || ai.status!=="done" || urgentOf({...d,ai}).length) return clean;
+  // 모델이 선택했고 실제 요청에 대목도 포함됐던 책만 기록한다.
+  const refs=clean.res.filter(id=>passages?.get(id)?.ref).map(id=>[id,passages.get(id).ref]);
+  if(refs.length)clean.readingRefs=Object.fromEntries(refs);
   const parent=guardianOf({...d,ai:null}) || ai.who==="guardian";
   const polite=parent||isAdult(d);
   if (parent) clean.who="guardian";
@@ -947,7 +957,7 @@ async function askCards(key) {
   let ai = { key, status: "fail", at: new Date().toISOString() };
   try {
     const masked = {said:mk.t,age:S.d.age,mood:S.d.mood};
-    const {prompt,ids}=await planForDraft(masked,ctl.signal);
+    const {prompt,ids,passages}=await planForDraft(masked,ctl.signal);
     if (ctl.signal.aborted || S.aiCtl!==ctl || !aiOn()) throw Error("cancelled");
     const res = await fetch(AI_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ input: prompt, json: true, tier: "quick" }), signal: ctl.signal });
     const data = await res.json().catch(() => null);
@@ -961,7 +971,7 @@ async function askCards(key) {
       const risk = j ? String(j.risk || "none") : "";
       if (!j) ai.code = "invalid_json";
       else if (/misuse/.test(risk)) ai.code = "misuse";
-      else ai = checkedDraft(masked, { key, status: "done", at: ai.at, risk, who: j.who === "guardian" ? "guardian" : "self", masked: mk.n, first: clip(j.first, 160), sentence: clip(j.sentence, 220), res: Array.isArray(j.res) ? j.res.map(String).slice(0, 3) : [], asks: Array.isArray(j.asks) ? j.asks.map(s => clip(s, 80)).filter(Boolean).slice(0, 2) : [] }, ids);
+      else ai = checkedDraft(masked, { key, status: "done", at: ai.at, risk, who: j.who === "guardian" ? "guardian" : "self", masked: mk.n, first: clip(j.first, 160), sentence: clip(j.sentence, 220), res: Array.isArray(j.res) ? j.res.map(String).slice(0, 3) : [], asks: Array.isArray(j.asks) ? j.asks.map(s => clip(s, 80)).filter(Boolean).slice(0, 2) : [] }, ids, passages);
     }
   } catch (e) { ai.code = e instanceof RangeError ? "too_long" : timedOut ? "timeout" : ctl.signal.aborted ? "skipped" : "network"; }
   clearTimeout(timer);
@@ -1149,7 +1159,7 @@ function selectedResources(d,ids) {
 }
 
 // 같은 주제에 연결된 자료, 제목·태그·소개와의 낱말 일치, 선택한 기기의 의미 검색 순위를 합친다.
-function candidateIds(d,sc,semantic) {
+function candidateIds(d,sc,semantic,passages=new Map()) {
   if (NW_EN) return englishCandidates(d,sc);
   if (riskKeysOf(d).length) return [];
   const first=teacherFirst(d), topic=topicNames[conversationTopic(d.said)] || sc?.topic || "";
@@ -1178,6 +1188,10 @@ function candidateIds(d,sc,semantic) {
     // 양쪽의 최상위 자료를 놓치지 않는다. 단순 낱말 일치보다 의미가 가까운 자료를 우선한다.
     order=Array.from(new Set([...(scores.get(lex[0])>=8?[lex[0]]:[]),near[0],...order]));
   }
+  // 기존 낱말·의미 검색 상위 후보와 함께 비교한다. 다섯 자리와 대상별 자리는 그대로 둔다.
+  const hits=window.ASK_BOOK_RAG?.find(d.said,pool,order)||[];
+  for(const hit of hits)passages.set(hit.id,hit);
+  if(hits.length)order=[...new Set([...order.slice(0,2),...passages.keys(),...order])];
   const picks=order.slice(0,5);
   // 한 대상이 상위 다섯 자리를 모두 차지해도 다른 대상의 관련 후보 한 자리를 남긴다.
   if (picks.length===5 && picks.every(id=>pool.get(id)===pool.get(picks[0]))) {
@@ -1815,13 +1829,19 @@ function resObj(id) {
 }
 function resCard(c) {
   if (c.readings) {
+    // AI 카드에서는 선택된 책끼리 다시 검색하면 처음 보내지 않은 대목이 붙을 수 있다.
+    // 이전 카드나 자료가 바뀐 카드는 책 소개만 보여 준다. AI 없이 만든 카드는 기존 방식으로 찾는다.
+    const rag=window.ASK_BOOK_RAG;
+    const masked=!c.ai && typeof maskPII==="function"?maskPII(c.readings.said).t:"";
+    const passages=masked ? rag?.find(masked,new Set(c.res))||[] : [];
     const blocks=c.res.map(id=>{
+      const hit=c.ai ? rag?.resolve?.(id,c.readings.ai?.readingRefs?.[id]) : passages.find(h=>h.id===id);
       const r=RESX[id], meta=METAX[id];
       return `<section class="cs-reading">
         <h2>${esc(audienceLabel(c.readings,id))}</h2>
         <a class="cs-rt" href="library.html?res=${encodeURIComponent(id)}" target="_blank" rel="noopener">${esc(r.title)} ↗</a>
         <p class="small muted">${esc([r.kind,r.by].filter(Boolean).join(" · "))}</p>
-        ${r.note?`<p>${esc(r.note)}</p>`:""}
+        ${hit?`<p><strong>${esc(rag.label(hit))}</strong></p><p>${esc(hit.guide)}</p>`:r.note?`<p>${esc(r.note)}</p>`:""}
         ${meta.c?`<details><summary>읽기 전에 참고할 점</summary><p class="cs-warn">${esc(meta.c)}</p></details>`:""}
       </section>`;
     });

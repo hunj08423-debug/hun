@@ -397,7 +397,9 @@
     const delta=raw&&typeof raw==="object"?raw:{};
     const part=afterCorrection(q);
     const age=lastMatch(part,agePattern);
-    const lookup=/(?:검색|찾|조회|열람|볼|읽을|제공).{0,20}(?:서비스|사이트|누리집|홈페이지|어디|데이터베이스)|(?:사이트|누리집|홈페이지|어디).{0,18}(?:검색|찾|조회|열람|읽을|볼)/.test(part);
+    // 인용한 물음 속의 장소와 다음 문장의 자료 요청을 합쳐 '검색처'로 제한하지 않는다.
+    const lookup=part.split(/[.!?。！？\n]+/).some(sentence=>
+      /(?:검색|찾|조회|열람|볼|읽을|제공).{0,20}(?:서비스|사이트|누리집|홈페이지|어디|데이터베이스)|(?:사이트|누리집|홈페이지|어디).{0,18}(?:검색|찾|조회|열람|읽을|볼)/.test(sentence));
     const {wanted:mentioned,hint}=media(part);
     const rawFormat=lookup ? "검색처" : mentioned ||
       (/먼저\s*읽고\s*준비|읽을\s*(?:만한\s*)?자료/.test(part)?"읽는 자료":"");
