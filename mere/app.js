@@ -119,6 +119,7 @@ function render(turn,prev){
   const refs=el('div','refs');
   turn.refs.forEach((id,i)=>refs.append(button((i+1)+'. '+short(r.byId.get(id)),()=>show(turn.refs,id))));
   basis.append(refs,el('p','sub','기본 메모 · 집필 목적, 출간 배경, 전체 구성'));
+  if(turn.carried.length)basis.append(el('p','sub','앞선 답변에서 이어 읽기 · '+turn.carried.map(id=>short(r.byId.get(id))).join(', ')));
   for(const [j,ids] of turn.reading.entries())basis.append(el('p','sub','추가 열람 '+(j+1)+' · '+ids.map(id=>{const d=r.byId.get(id); return d.at||d.title}).join(', ')));
   basis.append(el('p','sub','하이쿠 '+turn.calls+'회 호출 · 근거 표시는 모델이 선택한 독서 메모입니다. 실제 원문과 다를 수 있어요.'));
   article.append(basis);
