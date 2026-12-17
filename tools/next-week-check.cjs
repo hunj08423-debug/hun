@@ -25,6 +25,8 @@ function load(en=false) {
   ctx.window=ctx;
   vm.runInContext(read('qp-content.js'),ctx);
   vm.runInContext(read('ask-search-info.js'),ctx);
+  vm.runInContext(read('ask-book-data.js'),ctx);
+  vm.runInContext(read('ask-book-rag.js'),ctx);
   vm.runInContext(read('ask-hybrid.js'),ctx);
   if(en){
     ctx.QP_LANG='en'; ctx.QP_EN={T:t=>t,ui:{},re:[],walk(){}};
@@ -109,6 +111,39 @@ async function check(){
   const past=checkedDraft(eyes,{...ai,first:'지난번 이야기 기억나니?'},[]);
   assert(!past.first);assert.equal(past.sentence,ai.sentence);
   assert.equal(checkedDraft(raised,{...ai,res:['bp-gen','bp-luke24','bp-luke24','fake']},cardPlan(raised).ids).res.join(','),'bp-luke24');
+  // 같은 책도 질문에 따라 다른 대목을 전송한다. 카드에는 검색 예문이 표시되지 않는다.
+  const example=sample("요나가 화를 냈는데 왜 니느웨를 살리셨어요?");
+  const reading=cardPlan(example);
+  const story="book-deyoung-story";
+  assert(reading.ids.includes(story) && reading.prompt.includes("50장 · 요나"));
+  assert(!reading.prompt.includes("4장 · 노아"));
+  const selected=checkedDraft(example,{...ai,res:[story]},reading.ids,reading.passages);
+  const reopen=(d,a)=>q.resCard(q.cardsFor({...d,ai:JSON.parse(JSON.stringify(a))}).find(c=>c.res));
+  const view=reopen(example,selected);
+  assert(view.includes("50장 · 요나") && !view.includes(q.ASK_BOOK_DATA[story].notes[2].question));
+  assert(!JSON.stringify(selected.readingRefs).includes("요나"));
+  assert(!reopen(example,{...selected,readingRefs:undefined}).includes("읽을 곳 ·"));
+  assert(!reopen(example,{...selected,readingRefs:{[story]:"unknown"}}).includes("읽을 곳 ·"));
+  // 후보 도서여도 요청에 대목을 싣지 않은 경우, 선택 후 다시 검색하여 새 대목을 붙이지 않는다.
+  const noCue=checkedDraft(example,{...ai,res:[story],readingRefs:selected.readingRefs},reading.ids,new Map());
+  assert(!noCue.readingRefs && !reopen(example,noCue).includes("읽을 곳 ·"));
+  const blocked=checkedDraft(example,{...ai,res:[story],risk:"abuse"},reading.ids,reading.passages);
+  assert(!blocked.res.length && !blocked.readingRefs);
+  assert(!checkedDraft(example,ai,reading.ids,reading.passages).readingRefs);
+  for(const b of Object.values(q.ASK_BOOK_DATA))for(const n of b.notes){
+    const d=sample(n.question),plan=cardPlan(d);
+    assert(plan.prompt.length<=12000 && plan.passages.size<=2);
+    for(const [key,hit] of plan.passages)assert(plan.ids.includes(key) && plan.prompt.includes(hit.guide));
+    for(const id of plan.ids.filter(key=>q.ASK_BOOK_DATA[key])){
+      const draft=checkedDraft(d,{...ai,res:[id]},plan.ids,plan.passages);
+      const c=q.cardsFor({...d,ai:draft}).find(x=>x.readings);
+      if(!c)continue;
+      const html=q.resCard(c),hit=plan.passages.get(id);
+      assert.equal(html.includes("읽을 곳 ·"),!!hit);
+      if(hit)assert(html.includes(hit.at) && html.includes(hit.guide));
+    }
+  }
+  assert(!cardPlan(sample("요나처럼 화가 났어요. 자해하고 싶어요.")).ids.length);
   const guilt=sample('매일 기도했는데도 할머니가 안 나아요. 제가 기도를 잘못한 거예요?','shaken',AGES[0]);
   assert(cardPlan(guilt).ids.every(id=>q.audience(guilt,id)==='teacher'));
   // 추천 방식에 관계없이 화면의 대상은 검토한 연령과 대화 상황에서 결정한다.
@@ -155,6 +190,18 @@ async function check(){
     return {ok:true,json:async()=>({text:JSON.stringify(calls===1?{...ai,who:'guardian',sentence:'',first:'걱정되셨겠어요.'}:ai)})};
   };
   const start=d=>{ACT.home();Object.assign(S.d,d)};
+  // 실제 요청 조립부터 저장과 다시 열기까지 확인한다. 응답만 로컬에서 대신한다.
+  {
+    const fresh=load();
+    let sent="";
+    fresh.fetch=async(url,opts)=>{
+      sent=JSON.parse(opts.body).input;
+      return {ok:true,json:async()=>({text:JSON.stringify({...ai,res:[story]})})};
+    };
+    fresh.ACT.home();Object.assign(fresh.S.d,example);fresh.ACT.next();await new Promise(setImmediate);
+    const savedCard=fresh.byId(fresh.S.itemId);
+    assert(sent.includes("50장 · 요나") && reopen(example,savedCard.ai).includes("50장 · 요나"));
+  }
   const guardian=sample('우리 아이가 교회에서 혼자 앉았대요. 010-0000-1234','unsure',AGES[2]);
   start(guardian);ACT.quick();
   assert.match(q.quickText(),/요[.?]$/);assert.equal(calls,0);

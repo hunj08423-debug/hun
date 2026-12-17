@@ -13,11 +13,51 @@ function search(check) {
   const decl=name=>part("const "+name+" = ","\n");
   vm.runInContext(read("qp-content.js"),c);
   vm.runInContext(read("ask-search-info.js"),c);
+  for(const file of ["ask-book-data.js","ask-book-rag.js","ask-cards.js"])vm.runInContext(read(file),c);
   vm.runInContext(read("ask-thread.js"),c);
   const src=["const askLog=[];",decl("thread"),decl("LB_EN"),part("const TR = ","const CHECKED = "),
     ...["IDS","NR_IDS","LIST","Q","T","M","byFirst"].map(decl),part("const SERIES = [","\n];")+"\n];",decl("inSeason"),
-    part("const askBi = ","const askCat = "),"({LIST,NR_IDS,RES,askRank,askLog})"].join("\n");
+    part("const adventWeek = ","const seriesNow = "),decl("seriesNow"),decl("ASK_START"),
+    part("const VERDICT = ","const vOf = "),decl("vOf"),"const VO_ON=false, ASK_NOCARD=false;",
+    part("const ASK_PIN = ","const ASK_TWO = "),"({LIST,NR_IDS,RES,askRank,askLog,askCat,askPrompt,ASK_PIN,thread})"].join("\n");
   const lib=vm.runInContext("{\n"+src+"\n}",c);
+  const rag=c.ASK_BOOK_RAG, books=Object.entries(c.ASK_BOOK_DATA), ids=new Set(lib.LIST);
+  check("검색 대목의 등록 자료와 출처",books.length===24 && books.every(([id,b])=>ids.has(id) && lib.RES[id].title===b.title &&
+    b.url.startsWith("https://") && b.notes.length>=3 && b.notes.every(n=>n.at&&n.keys&&n.guide&&n.basis&&n.question)));
+  const text="선생님이 사해 사본을 비교하려고 합니다. 관련 책이 있나요?";
+  const pool={ids}, state={goal:"자료",format:"책"};
+  const prompt=lib.askPrompt(text,[],{state,pool});
+  const hit=pool.passages.get("book-fischer-ot");
+  check("등록 대목만 전송하고 보호 자료와 길이 한도를 지킴",hit?.at.includes("쿰란") && pool.passages.size<=2 &&
+    prompt.includes(hit.guide) && !prompt.includes(c.ASK_BOOK_DATA[hit.id].notes[0].question) && prompt.length<=15000 &&
+    lib.ASK_PIN.every(id=>prompt.includes(id)) && lib.thread.cited({basis:hit.guide.slice(0,16)},pool.lines[hit.id]));
+  check("영상만 남은 목록에 책을 추가하지 않음",!rag.find(text,new Set(["bp-gen"])).length);
+  check("핵심 단서가 없으면 대목을 붙이지 않음",!rag.find("교사가 다음 주에 공부할 자료",ids).length);
+  check("등록된 근거가 없는 반려동물의 사후 질문은 보류",!rag.find("키우던 강아지도 천국에 가나요?",ids).length);
+  const history=q=>rag.find(q,ids).find(h=>h.id==="book-noll-turning")?.at;
+  check("같은 책 안에서 동서 교회 분열과 종교개혁을 구별",history("서방 교회와 동방 교회는 왜 갈라졌나요?")?.startsWith("6장") &&
+    history("가톨릭과 개신교는 왜 갈라졌나요?")?.startsWith("7장"));
+  check("끝맺음이나 일상 표현 하나로 대목을 정하지 않음",!history("교회와 교회는 왜 갈라졌나요?") &&
+    !rag.find("동생이 제 말을 들어 주지 않아요.",ids).length);
+  // 저장된 대목이 목록 순서나 다른 책의 위치를 가리키지 않는지 확인한다. 추천 정확도 검사가 아니다.
+  const refs=new Set();
+  check("모든 등록 대목의 식별값이 고유하고 책과 일치",books.every(([id,b])=>b.notes.every(n=>{
+    const hit=rag.find(n.question,new Set([id]))[0];
+    if(!hit?.ref || refs.has(hit.ref))return false;
+    refs.add(hit.ref);
+    const source=rag.resolve(id,hit.ref);
+    return source?.at===n.at && source.guide===n.guide && source.basis===n.basis && !rag.resolve("other",hit.ref);
+  })));
+  const danger={ids};
+  lib.askCat(text,10000,[],{...state,childSafety:true},danger);
+  check("보호 대화에서 책 대목 검색 중지",!danger.passages.size);
+  check("짧은 주제어를 다른 낱말의 끝과 시작에서 조립하지 않음",
+    ["준비됐어요. 나무를 그려도 될까요?", "행사 영상 제작을 배워요", "야구 전술을 알려주세요"].every(q=>!rag.find(q,ids).length));
+  check("짧은 이름에 조사가 붙어도 인식하고 긴 용어의 띄어쓰기도 허용",
+    ["요나는", "노아의", "방주를", "구전으로", "교만한", "니케아 공의회"].every(q=>rag.find(q,ids).length));
+  check("한 문장 속 검색처 요청과 별도 문장에 등장한 장소를 구분",
+    lib.thread.plan("당시 사람들은 어디에서 살았나요? 관련 책을 찾아주세요.",[]).state.format==="책" &&
+    lib.thread.plan("원문은 어디에서 검색할 수 있을까요?",[]).state.format==="검색처");
   const best=q=>lib.askRank(q)[0][0];
   check("사별한 배우자의 수기를 교회 이탈과 구분",best("배우자를 떠나보낸 뒤 읽을 애도 일기를 찾습니다")==="book-lewis-grief");
   check("자녀의 교회 이탈은 그대로 검색",best("자녀가 교회를 떠났어요. 가정의 신앙 대화를 다룬 기사")==="art-bridge");
