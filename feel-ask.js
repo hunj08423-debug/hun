@@ -84,6 +84,46 @@ html.qa-open .ccfb-fab{display:none!important}
 .qa-fab.beat{transform-origin:50% 100%;animation:qaHop 1.2s ease-in-out 5}.qa-fab.beat::before,.qa-fab.beat::after{content:"";position:absolute;top:-9px;left:4px;width:17px;height:17px;background:${STAR} center/contain no-repeat;opacity:0;pointer-events:none;animation:qaTw 1.2s ease-in-out 5}.qa-fab.beat::after{top:-6px;right:2px;left:auto;width:12px;height:12px;animation-delay:.45s}
 @container qa (min-width:640px){.qa-log{padding:22px max(20px,calc((100% - 800px)/2)) 30px}.qa-chips,.qa-regs,.qa-f,.qa-note,.qa-lim{padding-inline:max(20px,calc((100% - 800px)/2))}.am-its{grid-template-columns:repeat(2,minmax(0,1fr))}.qa-b.me{max-width:70%}}
 @media (max-width:719px){.qa-box,.qa-box.max{top:var(--qa-top,0px)!important;right:0!important;bottom:auto!important;left:0!important;width:auto!important;height:var(--qa-vh,100dvh)!important;border:0;border-radius:0;box-shadow:none}.qa-top{cursor:auto}.qa-top button{min-height:40px}.qa-top .qa-ic{width:40px}.qa-top .pc,.qa-grip{display:none!important}html.qa-open,html.qa-open body{overflow:hidden}.qa-note{padding-right:16px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}}
+.qa-subject{display:flex;align-items:center;gap:8px;border-radius:12px;background:var(--qtt);color:var(--qti);margin-bottom:8px;padding-left:10px}
+.qa-subject img{width:34px;height:34px;object-fit:cover;border-radius:6px;flex:none}
+.qa-subject select{min-width:0;flex:1;min-height:44px;font:500 15px/1.4 var(--sans);color:inherit;background:transparent;border:0;overflow:hidden;text-overflow:ellipsis;padding:0;opacity:1;-webkit-text-fill-color:currentColor;cursor:pointer}
+.qa-subject select.single{appearance:none;cursor:default}
+.qa-subject option{background:var(--qc);color:var(--qi)}
+.qa-f .qa-subject button{height:44px;min-width:44px;padding:0;font-size:20px;background:transparent;color:inherit}
+.qa-f .qa-subject button:hover{background:var(--ql)}
+.qa-box .qa-topics{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.qa-topics button{min-height:44px;padding:6px 12px;border-radius:22px;color:var(--qti);background:var(--qc);border:1px solid var(--ql2);font-size:15px}
+.qa-topics button:hover{border-color:var(--qt);background:var(--qtt)}
+.qa-b.me small{display:block;font-size:13px;color:#e4f3ef;margin-bottom:3px}
+.qa-fact{display:block;white-space:pre-line}.qa-fact+.qa-fact{margin-top:10px}
+.qa-fact b{display:block;color:var(--qti);font-weight:600}
+.qa-box.has-subject .qa-b.hi,.qa-box:not(.has-subject) .qa-b.context-hi{display:none}
+.qa-b.context-hi .qa-fine{margin-left:42px}
+.qa-box .qa-in{border-color:var(--ql2)}.qa-f button#qaGo{min-height:44px}
+.qa-box .qa-regs:not(.in){max-height:28%;overflow-y:auto}
+.qa-box .qa-part{font-size:14px;color:var(--qti);font-weight:600;margin-bottom:6px}
+#sheet .qa-fab{bottom:max(22px,env(safe-area-inset-bottom,0px))}
+#sheet .qa-box,#sheet .qa-fab{letter-spacing:normal}
+@media(min-width:720px){
+ #sheet .reel .next{right:calc(10px + var(--qa-r,0px))}
+ #sheet .reel .prev{left:calc(10px + var(--qa-l,0px))}
+}
+html.big #sheet .qa-box,html.big #sheet .qa-fab{zoom:calc(1 / 1.14)}
+@media(max-width:719px){
+ .qa-box:not(.max){top:auto!important;bottom:var(--qa-bottom,0px)!important;height:min(max(55dvh,352px),var(--qa-vh,100dvh))!important;border-radius:20px 20px 0 0;box-shadow:0 -5px 30px #171b1c30}
+ .qa-box .qa-top button.qa-ic.pc#qaMax{display:inline-flex!important}
+ .qa-box .qa-top{padding:7px 5px 7px 10px}.qa-top .qa-ava{width:32px;height:32px;background-size:26px;margin-right:5px}
+ .qa-box .qa-chips{flex-wrap:nowrap;overflow-x:auto;padding:7px 10px}
+ .qa-box .qa-chips button{min-height:44px;font-size:14px;padding:0 10px}
+ .qa-box .qa-note{font-size:12px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+ html.qa-open:not(.qa-full),html.qa-open:not(.qa-full) body{overflow:visible}
+ .qa-box .qa-f{padding-top:7px}
+ .qa-box .qa-topics{gap:4px;margin-bottom:5px}
+ .qa-box .qa-topics button{font-size:14px;padding:4px 8px}
+}
+@media(max-width:719px) and (max-height:510px){.qa-box:not(.max){height:min(94dvh,var(--qa-vh,100dvh))!important}}
+.qa-box.compact .qa-chips,.qa-box.compact .qa-regs:not(.in),.qa-box.compact .qa-note,.qa-box.compact .qa-top p{display:none}
+.qa-box.compact .qa-f{padding-bottom:8px}
 @keyframes qaIn{from{opacity:0;transform:translateY(14px)}}@keyframes qaUp{from{opacity:0;transform:translateY(8px)}}
 @keyframes qaLamp{0%,100%{box-shadow:0 0 0 1px rgba(212,160,58,.45),0 0 0 0 rgba(244,184,44,0)}50%{box-shadow:0 0 0 1px rgba(212,160,58,.8),0 0 18px 6px rgba(244,184,44,.6)}}
 @keyframes qaDot{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-4px);opacity:1}}
@@ -103,19 +143,25 @@ html.qa-open .ccfb-fab{display:none!important}
   <div class="qa-chips" role="group" aria-label="${L("바로 보기", "Quick looks")}"><button type="button" data-qa="soon">${L("다가오는 행사", "Coming up")}</button><button type="button" id="qaRegT" aria-expanded="false" aria-controls="qaReg">${L("지역으로 찾기", "By region")} <span aria-hidden="true">▾</span></button><button type="button" data-qa="season">${L("이번 절기", "This season")}</button></div>
   <div class="qa-regs" id="qaReg" role="group" aria-label="${L("지역 고르기", "Choose a region")}" hidden></div>
   <div class="qa-log" id="qaLog" role="log" aria-live="polite"></div>
+  <div class="qa-topics" id="qaSubjectQuick" hidden></div>
   <div class="qa-lim" id="qaLim" role="status" hidden></div>
-  <form class="qa-f" id="qaF"><div class="qa-in"><textarea id="qaQ" rows="1" maxlength="300" enterkeyhint="send" aria-label="${L("찾는 것을 적기", "What are you looking for?")}" placeholder="${L("어디로, 누구와, 언제 가시나요?", "Where, with whom, and when?")}"></textarea><button type="submit" id="qaGo">${L("보내기", "Send")}</button></div></form>
+  <form class="qa-f" id="qaF"><div class="qa-subject" id="qaSubject" hidden><img alt="" hidden><select aria-label="${L("함께 보는 자료", "Current material")}"></select><button type="button" aria-label="${L("자료 연결 해제", "Detach material")}" title="${L("자료 연결 해제", "Detach material")}">×</button></div><div class="qa-in"><textarea id="qaQ" rows="1" maxlength="300" enterkeyhint="send" aria-label="${L("찾는 것을 적기", "What are you looking for?")}" placeholder="${L("어디로, 누구와, 언제 가시나요?", "Where, with whom, and when?")}"></textarea><button type="submit" id="qaGo">${L("보내기", "Send")}</button></div></form>
   <p class="qa-note">${L("고르는 일만 AI가 하고, 안내는 이 방에 적힌 그대로예요.", "AI only does the picking. The details come from this room.")}</p>
   <span class="qa-grip" id="qaGrip" aria-hidden="true"></span>
 </div>`);
   const box = $q("#qaBox"), fab = $q("#qaFab"), logEl = $q("#qaLog"), inp = $q("#qaQ"), lim = $q("#qaLim"), go = $q("#qaGo"), FULL = matchMedia("(max-width:719px)");
+  const context = FEEL_CONTEXT.mount(M, en, L, box, fab);
+  const topics = $q("#qaSubjectQuick");
   const same = el => { if (typeof keepSize === "function") keepSize(el); el.__mfs = 1; };   /* 휴대폰판이 글씨를 제각각 키우지 않게 */
   same(box); same(fab); same($q("#qaTip"));
-  const add = (who, html) => { const el = document.createElement("div"); el.className = "qa-b " + who + (who !== "me" && html.startsWith('<p class="qa-say"') ? " say" : ""); el.innerHTML = html; logEl.appendChild(el); if (typeof guardImgs === "function") guardImgs(el); same(el);
+  const add = (who, html) => { const el = document.createElement("div"); el.className = "qa-b " + who + (who !== "me" && html.includes('class="qa-say"') ? " say" : ""); el.innerHTML = html; logEl.appendChild(el); if (typeof guardImgs === "function") guardImgs(el); same(el);
     let top = el; for (let p = el.previousElementSibling; p; p = p.previousElementSibling) if (p.classList.contains("me")) { top = p; break; }
     logEl.scrollTop = who === "bot" ? Math.max(0, top.offsetTop - 10) : who === "bot hi" ? 0 : logEl.scrollHeight; return el; };
   const say = s => `<p class="qa-say">${esc(s)}</p>`;
   const cards = M.cards;
+  const subjectText = (s, q) => (s ? "<small>"+esc(s.label)+"</small>" : "") + esc(q);
+  const factsHtml = rows => '<div class="qa-say">'+rows.map(([label,text]) =>
+    '<span class="qa-fact">'+(label ? '<b>'+esc(label)+'</b>' : '')+esc(text)+'</span>').join("")+'</div>';
   const share = picks => [L("함께 살펴볼 곳과 행사예요", "Places and events to look at together"), M.share(picks), "", L("그림과 질문 노트 '절기와 그림'의 AI 도우미가 골랐어요.", "Picked by the AI helper of 'Seasons & Art'.")].join("\n");
   /* 자료 길잡이 도우미로 이어 주기 */
   let lastQ = "";
@@ -135,11 +181,15 @@ html.qa-open .ccfb-fab{display:none!important}
     if (k === "soon") { const l = soon(45); add("me", esc(L("다가오는 행사를 보여 주세요", "Show me what's coming up"))); add("bot", say(l.length ? L("앞으로 한 달 반 안에 할 수 있는 행사예요.", "These events fall within the next six weeks.") : L("한 달 반 안에 정해진 행사는 없어요. 언제든 할 수 있는 활동부터 보여 드릴게요.", "Nothing is set for the next six weeks, so here are activities for any time.")) + cards(l.length ? l.slice(0, 4) : [item("m-illum"), item("m-treasure")].filter(Boolean))); }
     else if (k === "season") { const s = SEASONS[CUR.key].name; add("me", esc(L(`${s}에 볼 것을 보여 주세요`, `Show me ${s}`))); add("bot", say(L(`지금은 ${s}이에요. 코스와 그림, 곧 할 수 있는 행사를 놓았어요.`, `It is ${s} now. Here are a course, a painting, and events coming up.`)) + cards(seasonItems())); }
     else if (k.startsWith("r:")) { const r = k.slice(2), x = M.regionList(r); add("me", esc(L(`${x.n}에 가 볼 곳을 보여 주세요`, `Show me places in ${x.n}`)));
-      add("bot", say(x.say) + cards(x.all.slice(0, 4)) + (typeof EVPAGE !== "undefined" && EVPAGE ? "" : `<div class="qa-more"><button type="button" data-qa="map:${r}">${L("지도에서 보기", "See on the map")}</button></div>`)); }
+      add("bot", say(x.say) + cards(x.all) + (typeof EVPAGE !== "undefined" && EVPAGE ? "" : `<div class="qa-more"><button type="button" data-qa="map:${r}">${L("지도에서 보기", "See on the map")}</button></div>`)); }
   }
   const EX = en ? [["A day trip in Jeonju with children", "Where could we go for a day in Jeonju with elementary school children?"], ["Something for the Sunday before Christmas", "Is there an event we could do on the Sunday before Christmas?"], ["Where can we go on a Sunday afternoon?", "Where in Seoul can we go on a Sunday afternoon after church?"]]
     : [["초등부와 전주 하루 나들이", "초등부 아이들과 전주에 하루 나들이 가려는데 어디가 좋을까요?"], ["성탄 전 주일에 할 행사", "성탄 전 주일에 아이들과 할 만한 행사가 있나요?"], ["주일 오후, 서울에서 갈 곳", "주일 예배 마치고 오후에 서울에서 중고등부와 갈 만한 곳이 있나요?"]];
   function intro() { const s = soon(9).slice(0, 2);
+    const hi=add("bot context-hi",say(L("보고 계신 자료에서 무엇이 궁금하세요?", "What would you like to know about this item?")));
+    hi.append(topics);
+    topics.style.marginLeft="41px";
+    hi.insertAdjacentHTML("beforeend",'<p class="qa-fine">'+L("자료는 입력창 위에서 바꿀 수 있어요. 직접 넣은 사진과 설명은 이 기기에만 남아요. 아이 이름은 적지 말아 주세요.", "Change the item above the text box. Your own photos and captions stay on this device. Please omit children’s names.")+'</p>');
     add("bot hi", say(L("어디로 갈지, 무엇을 할지 찾고 계세요? 적어 주시면 이 방에 있는 곳과 행사, 그림 안에서 골라 드려요.", "Looking for somewhere to go or something to do? Tell me, and I'll pick from the places, events, and art in this room."))
       + (s.length ? `<section class="qa-soon"><p>${L("곧 다가와요", "Coming up soon")}</p>${cards(s)}</section>` : `<section class="qa-soon"><p>${L("이번 절기", "This season")}</p>${cards(seasonItems().slice(0, 2))}</section>`)
       + `<h3 class="qa-lb">${L("이렇게 물어보셔도 돼요", "You could ask")}</h3><div class="qa-more">${EX.map(([b, q]) => `<button type="button" data-ask="${esc(q)}">${esc(b)}</button>`).join("")}</div><p class="qa-fine">${L("학교 · 반 · 전화번호 · 주소 · 교회 이름은 보내기 전에 가려요. 아이 이름은 적지 말아 주세요.", "School, class, phone numbers, and addresses are hidden before sending. Please don't write a child's name.")}</p>`); }
@@ -156,34 +206,70 @@ html.qa-open .ccfb-fab{display:none!important}
   /* ---------- 묻고 답하기 ---------- */
   const BOOKS = L(/영상|유튜브|책|도서|기사|자료집|누리집/, /video|youtube|book|article|website/i);   /* 영상 · 책을 찾는 물음은 곧장 자료 길잡이 도우미로 */
   let busy = false, last = null, ctl = null;
-  async function run(raw) {
+  function partHtml(x) {
+    const sy = x.say || (x.picks.length ? "" : L("아직 여기에 맞는 것이 없어요.", "Nothing here fits yet."));
+    return (sy ? say(sy) : "") + (x.picks.length ? cards(x.picks) + `<button type="button" class="qa-copy" data-qa="copy">${L("단톡방에 보낼 글로 복사", "Copy for your group chat")}</button>` : "") + M.goneLine(x.c) + (x.regs ? `<p class="qa-fine">${L("지역을 고르시면 그곳만 모아 보여 드려요.", "Choose a region to see only the places there.")}</p><div class="qa-regs in">${regBtns}</div>` : "");
+  }
+  async function run(raw,topic="",fromList=false) {
     if (busy) return; const c = clean(raw), q = c.q; if (!q) return; lastQ = q;
     const rs = typeof riskOf === "function" ? riskOf(q) : [], urgent = rs.some(r => ["self", "abuse", "mental"].includes(r.k)), keep = () => { inp.value = q; size(); };
     /* 지금 도움이 급한 말이면 AI에게 묻지 않고 보호 안내와 전화부터 — 나들이를 고르는 도우미가 나설 때가 아니에요 */
     if (urgent) { add("me", esc(q)); add("bot", riskHtml(rs) + hand); inp.value = ""; size(); return; }
+    const attached = fromList ? null : context.contextForSend();
+    const nearPlace = attached?.kind==="go" && /근처|주변|가까운|nearby/i.test(q);
+    const nearby = nearPlace && (!attached.facts.near || /다른|추천|찾아|유모차|휠체어|무료|주일|요일|another|find|free|Sunday/i.test(q));
+    const fields = attached && !rs.length && !nearby ? context.answer(attached,q,nearPlace ? "near" : topic) : null;
+    const subject = fields ? attached : null;
+    if (fields?.length) {
+      if (!topic) { inp.value=""; size(); context.sent(); }
+      add("me",subjectText(subject,q)); add("bot",factsHtml(fields));
+      last=null;
+      return;
+    }
     if (aiOff()) { keep(); barOff(); return; }
     if (!c.ok) { if (count(false)) barRest(); else bar(L("어디로, 누구와 가시는지 한 문장만 적어 주세요.", "Please write one sentence about where and with whom.")); return; }
-    const key = keyOf(q); if (last && last.key === key && last.el.isConnected) { if (count(false)) { barRest(); return; } inp.value = ""; size(); logEl.scrollTop = Math.max(0, (last.el.previousElementSibling || last.el).offsetTop - 10); bar(L("조금 전에 답해 드린 물음이에요. 그 답을 다시 보여 드려요.", "You just asked this. Here is that answer again.")); return; }
+    const key = (subject?.stamp || (nearby ? attached.key : ""))+"|"+keyOf(q); if (last && last.key === key && last.el.isConnected) { if (count(false)) { barRest(); return; } inp.value = ""; size(); logEl.scrollTop = Math.max(0, (last.el.previousElementSibling || last.el).offsetTop - 10); bar(L("조금 전에 답해 드린 물음이에요. 그 답을 다시 보여 드려요.", "You just asked this. Here is that answer again.")); return; }
     const no = count(true); if (no) { keep(); if (no === "day") bar(L("오늘은 AI가 답할 수 있는 만큼 다 답해 드렸어요. 위의 단추로는 계속 보실 수 있어요.", "That's all the AI can answer today. The buttons above still work."), true); else barRest(); return; }
     busy = true; barHide(); inp.value = ""; size(); go.disabled = true; const m = hide(q);
-    add("me", esc(q)); if (rs.length) add("bot", riskHtml(rs));
+    context.sent(); add("me", subjectText(subject || (nearby ? attached : null),q)); if (rs.length) add("bot", riskHtml(rs));
     const wait = add("bot wait", `<p class="qa-say">${L("이 방에서 고르는 중이에요…", "Looking through this room…")}<span class="qa-dots" aria-hidden="true"><i></i><i></i><i></i></span></p><button type="button" class="qa-stop" data-qa="stop">${L("멈추기", "Stop")}</button>`);
     const ct = ctl = new AbortController(); ct.end = w => { ct.why = w; ct.abort(); }; const late = setTimeout(() => ct.end("late"), WAIT); let j = null, err = "", sec = 0, why = "";
-    let sort = null, ans = [];
+    let sort = null, ans = [], selected = null;
+    const parts=[];
+    const onPart = x => {
+      if(ct.signal.aborted || !wait.isConnected) return;
+      const tag={go:L("가 볼 곳","Places"),make:L("행사","Activities"),art:L("그림","Art")}[x.k];
+      const el=document.createElement("div");
+      el.className="qa-b bot";
+      el.innerHTML='<div class="qa-part">'+esc(tag)+'</div>'+partHtml(x);
+      el._share=x.picks.length?share(x.picks):"";
+      wait.before(el);same(el);parts.push(el);
+      if (parts.length===1) logEl.scrollTop=Math.max(0,el.previousElementSibling.offsetTop-10);
+      wait.querySelector(".qa-say").firstChild.textContent=L("나머지 자료도 확인하고 있어요…","Checking the remaining materials…");
+    };
     const bad = d => { sec = +d.retry_after || 0; why = String(d.reason || ""); err = why === "total" ? L("오늘 이 사이트의 AI가 답할 수 있는 횟수를 다 썼어요. 내일 다시 물어봐 주세요.", "This site's AI has reached today's limit. Please try again tomorrow.") : d.error === "rate_limited" ? L("지금 묻는 사람이 많아요. 조금 뒤에 다시 해 주세요.", "Many people are asking now. Please try again soon.") : L("AI가 지금 답하지 못했어요.", "The AI could not answer just now."); };
     if (!AI) err = L("이 주소에서는 AI를 쓸 수 없어요.", "AI is not available at this address.");
     else try {
       /* 1) 무엇을 · 어디서 · 언제(짧은 지시 글) 2) 사이트가 거르기 3) 거른 목록에서 고르기 — 까닭은 ask-more.js 맨 위 */
-      const r = await post(M.sortPrompt(m.t, log[log.length - 1]), ct.signal).catch(e => { if (ct.why) throw e; return { ok: true, j: null }; });
+      const askText = nearby ? attached.name+" · "+m.t : m.t;
+      const question = M.sortPrompt(askText, subject || nearby ? null : log[log.length-1]);
+      const r = await post(subject ? question+"\n"+context.prompt(subject,m.t) : question, ct.signal).catch(e => { if (ct.why) throw e; return { ok: true, j: null }; });
       if (!r.ok) bad(r.d);
       else { sort = r.j ? M.settle(M.readSort(r.j), q, log[log.length - 1]) : { kinds: M.guess(q), regions: [], months: [], abroad: false }; if (!r.j && !sort.kinds.length) sort.kinds = ["go"];
+        if (subject && !sort.care) selected = context.selected(subject,r.j);
+        if (nearby && !sort.care) {
+          const place = PLACES.find(x=>x.id===attached.id);
+          sort.kinds=["go"];sort.abroad=!!place.abroad;sort.regions=place.r?[place.r]:[];
+        }
         sort.ask = sort.kinds.length === 1 && sort.kinds[0] === "res";   /* 자료만 찾는 물음: 같은 물음을 여는 그림만 찾아 보고, 나머지는 자료 길잡이 도우미로 */
         const w = wait.querySelector(".qa-say"), names = { go: L("가 볼 곳", "places"), make: L("행사", "events"), art: L("그림", "paintings") }, wn = [sort.regions.map(M.regName).join(" · "), sort.ask ? names.art : sort.kinds.filter(k => k !== "res").map(k => names[k]).join(" · ")].filter(Boolean).join(" ");
         if (w && w.firstChild && wn) w.firstChild.textContent = L(`${wn}에서 고르는 중이에요…`, `Choosing from ${wn}…`);
-        if (sort.kinds.length && sort.care !== "now" && !(sort.ask && BOOKS.test(q))) ans = await M.answer({ q, text: m.t, sort, past: log.slice(-3), post, sig: ct.signal }).catch(e => { if (e.d) { bad(e.d); return []; } throw e; }); } }
+        if (!selected && sort.kinds.length && sort.care !== "now" && !(sort.ask && BOOKS.test(q))) ans = await M.answer({ q:nearby ? askText : q, text:askText, sort, past:nearby ? [] : log.slice(-3), post, sig: ct.signal, onPart: sort.care ? null : onPart }).catch(e => { if (e.d) { bad(e.d); return []; } throw e; }); } }
     catch (e) { err = ct.why === "stop" ? L("멈췄어요.", "Stopped.") : ct.why ? L("답이 너무 늦어져서 멈췄어요.", "It took too long, so I stopped.") : navigator.onLine === false ? L("인터넷이 끊겨 있어요.", "You are offline.") : L("AI가 지금 답하지 못했어요.", "The AI could not answer just now."); }
     clearTimeout(late); if (ct.why === "new") return; wait.remove(); busy = false; ctl = null; go.disabled = false; if (sec && why !== "total" && !off()) { rest(sec, why); barRest(); }
-    if (err) { add("bot", say(`${err} ${L("위의 '지역으로 찾기'나 '다가오는 행사'로 보셔도 돼요.", "You can also use the buttons above.")}`) + (why === "total" ? "" : `<div class="qa-more"><button type="button" data-ask="${esc(q)}">${L("다시 물어보기", "Ask again")}</button></div>`)); return; }
+    if (selected && !err) { const el=add("bot",factsHtml(selected));last={key,el};return; }
+    if (parts.length && ct.why) { add("bot",say(err || L("나머지 조회를 멈췄어요.","Stopped the remaining search."))); return; }
+    if (err) { add("bot", say(`${err} ${L("위의 '지역으로 찾기'나 '다가오는 행사'로 보셔도 돼요.", "You can also use the buttons above.")}`) + (why === "total" ? "" : `<div class="qa-more"><button type="button" data-retry data-ask="${esc(q)}">${L("다시 물어보기", "Ask again")}</button></div>`)); return; }
     /* 낱말로는 못 잡았지만 지금 도움이 급한 아이 이야기면: 나들이나 그림 대신 도움 받을 곳부터 */
     if (sort.care === "now") { add("bot", (rs.length ? "" : `<div class="qa-risk" role="note"><b>${L("보호가 먼저예요", "Safety first")}</b>${L("아이의 안전부터 살펴 주세요. 혼자 판단하지 마시고 담당 교역자, 그리고 아래 기관과 함께 의논해 주세요.", "Please look after the child's safety first. Do not decide alone; talk with your pastor and the organizations below.")}<span class="qa-call">${[["112", L("112 아동학대 신고", "112 child abuse report")], ["1388", L("1388 청소년상담", "1388 youth counseling")], ["109", L("109 자살예방상담", "109 suicide prevention")]].map(([n, l]) => `<a href="tel:${n}">${esc(l)} ${L("전화", "· call")}</a>`).join("")}</span></div>`) + hand); return; }
     /* 마음이 오래 힘든 아이 이야기면: 곳이나 그림은 찾아 드리되, 혼자 돕지 않게 도움 받을 곳을 먼저 */
@@ -193,42 +279,70 @@ html.qa-open .ccfb-fab{display:none!important}
     /* 자료를 찾는 물음: 같은 물음을 여는 그림이 있으면 그 그림과 함께, 없으면 곧장 자료 길잡이 도우미로 */
     if (sort.ask && !ans.some(x => x.picks.length)) ans = [{ k: "ask", picks: [], more: [], say: L("영상 · 책이나 아이의 물음에 답하는 일은 자료 길잡이 도우미가 찾아 드려요.", "The library helper can find videos and books, and help you answer a child's question."), c: { gone: [] } }];
     const more = [...new Set(ans.flatMap(x => x.more))].slice(0, 3), all = sort.regions.length === 1 && M.regionsOn.find(x => x[0] === sort.regions[0]); let el = null;
-    ans.forEach((x, i) => { const end = i === ans.length - 1, sy = x.say || (x.picks.length ? "" : L("아직 여기에 맞는 것이 없어요.", "Nothing here fits yet."));
-      el = add("bot", (sy ? say(sy) : "") + (x.picks.length ? cards(x.picks) + `<button type="button" class="qa-copy" data-qa="copy">${L("단톡방에 보낼 글로 복사", "Copy for your group chat")}</button>` : "") + M.goneLine(x.c) + (x.regs ? `<p class="qa-fine">${L("지역을 고르시면 그곳만 모아 보여 드려요.", "Choose a region to see only the places there.")}</p><div class="qa-regs in">${regBtns}</div>` : "")
-        + (end && sort.kinds.includes("res") ? hand : "") + (end && (more.length || all) ? `<div class="qa-more">${all && all[2] > 1 ? `<button type="button" data-qa="r:${all[0]}">${esc(L(`${all[1]} ${all[2]}곳 모두 보기`, `All ${all[2]} places in ${all[1]}`))}</button>` : ""}${more.map(y => `<button type="button" data-ask="${esc(y)}">${esc(y)}</button>`).join("")}</div>` : ""));
-      el._share = x.picks.length ? share(x.picks) : ""; });
+    const tail = (sort.kinds.includes("res") ? hand : "") + ((more.length || all) ? `<div class="qa-more">${all && all[2] > 1 ? `<button type="button" data-qa="r:${all[0]}">${esc(L(`${all[1]} ${all[2]}곳 모두 보기`, `All ${all[2]} places in ${all[1]}`))}</button>` : ""}${more.map(y => `<button type="button" data-ask="${esc(y)}">${esc(y)}</button>`).join("")}</div>` : "");
+    if(parts.length) {
+      el=parts[parts.length-1];el.insertAdjacentHTML("beforeend",tail);
+    } else ans.forEach((x,i)=>{
+      el=add("bot",partHtml(x)+(i===ans.length-1?tail:""));
+      el._share=x.picks.length?share(x.picks):"";
+    });
     el.dataset.sort = [sort.kinds.join("+"), sort.regions.join("+"), sort.months.join("+")].join("|");   /* 점검 도구가 읽어요 */
-    last = { key, el };
+    last = ans.some(x=>x.failed) ? null : { key, el };
     if (!FULL.matches && (document.activeElement === document.body || document.activeElement === go)) inp.focus({ preventScroll: true });
   }
 
   /* ---------- 여닫기 · 옮기기 · 크기 (컴퓨터) ---------- */
   const WK = "qp-ask-win-feel", num = v => parseFloat(v) || 0; let pushed = false, opened = false;
-  const place = (x, y, w, h) => { w = Math.max(320, Math.min(w, innerWidth - 16)); h = Math.max(360, Math.min(h, innerHeight - 16)); const vh = box.classList.contains("min") ? box.offsetHeight : h; x = Math.max(8, Math.min(x, innerWidth - w - 8)); y = Math.max(8, Math.min(y, innerHeight - vh - 8)); Object.assign(box.style, { left: x + "px", top: y + "px", right: "auto", bottom: "auto", width: w + "px", height: box.classList.contains("min") ? "" : h + "px" }); box.dataset.h = h; };
+  // 창을 이동하거나 줄여도 사진 넘김 단추를 창 바깥에 둔다.
+  const alignArrows = () => {
+    const sheet=$q("#sheet"), reel=sheet.open && sheet.querySelector(".reel");
+    if (!reel) return;
+    const b=box.getBoundingClientRect(), r=reel.getBoundingClientRect();
+    const over=!FULL.matches && !box.hidden && !box.classList.contains("max") && b.top<r.bottom && b.bottom>r.top;
+    const inset = d => over && d>0 && d<r.width-112 ? d+"px" : "0px";
+    reel.style.setProperty("--qa-r",inset(r.right-b.left));
+    reel.style.setProperty("--qa-l",inset(b.right-r.left));
+  };
+  const place = (x, y, w, h) => { w = Math.max(320, Math.min(w, innerWidth - 16)); h = Math.max(360, Math.min(h, innerHeight - 16)); const vh = box.classList.contains("min") ? box.offsetHeight : h; x = Math.max(8, Math.min(x, innerWidth - w - 8)); y = Math.max(8, Math.min(y, innerHeight - vh - 8)); Object.assign(box.style, { left: x + "px", top: y + "px", right: "auto", bottom: "auto", width: w + "px", height: box.classList.contains("min") ? "" : h + "px" }); box.dataset.h = h; alignArrows(); };
   const keepWin = () => { if (!FULL.matches && !box.hidden && !box.classList.contains("max")) save(WK, { x: num(box.style.left), y: num(box.style.top), w: num(box.style.width), h: num(box.dataset.h) }); };
-  const start = () => { if (FULL.matches) { box.classList.remove("min", "max"); box.removeAttribute("style"); return; } const s = load(WK, null), w = s && s.w ? s.w : 420, h = s && s.h ? s.h : Math.min(700, innerHeight - 48); place(s && s.w ? s.x : innerWidth - w - 24, s && s.w ? s.y : innerHeight - h - 24, w, h); };
+  const start = () => { if (FULL.matches) { box.classList.remove("min", "max"); box.removeAttribute("style"); return; } const s = load(WK, null), w = s && s.w ? s.w : $q('#sheet').open ? Math.max(320,Math.min(420,(innerWidth-$q('#sheet').offsetWidth)/2-28)) : 420, h = s && s.h ? s.h : Math.min(700, innerHeight - 48); place(s && s.w ? s.x : innerWidth - w - 24, s && s.w ? s.y : innerHeight - h - 24, w, h); };
   const drag = (el, cls, mv) => el.addEventListener("pointerdown", e => { if (FULL.matches || e.button !== 0 || e.target.closest("button") || box.classList.contains("max")) return; e.preventDefault(); const r = { x: num(box.style.left), y: num(box.style.top), w: num(box.style.width), h: num(box.dataset.h), a: e.clientX, b: e.clientY }; try { el.setPointerCapture(e.pointerId); } catch (x) {} document.documentElement.classList.add(cls);
     const on = v => mv(r, v.clientX - r.a, v.clientY - r.b), up = () => { el.removeEventListener("pointermove", on); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up); document.documentElement.classList.remove(cls); keepWin(); }; el.addEventListener("pointermove", on); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up); });
   drag(box.querySelector(".qa-top"), "qa-drag", (r, x, y) => place(r.x + x, r.y + y, r.w, r.h)); drag($q("#qaGrip"), "qa-size", (r, x, y) => place(r.x, r.y, r.w + x, r.h + y));
-  const fit = () => { const v = window.visualViewport, s = document.documentElement.style; if (v && FULL.matches && !box.hidden) { s.setProperty("--qa-vh", v.height + "px"); s.setProperty("--qa-top", v.offsetTop + "px"); } else { s.removeProperty("--qa-vh"); s.removeProperty("--qa-top"); } };
-  const open = () => { if (!box.hidden) return; still(); box.hidden = false; fab.hidden = true; fab.setAttribute("aria-expanded", "true"); document.documentElement.classList.add("qa-open"); start(); if (!opened) { opened = true; intro(); logEl.scrollTop = 0; } size(); if (aiOff()) barOff(); else if (left()) barRest();
+  const fit = () => {
+    const v=window.visualViewport, s=document.documentElement.style;
+    document.documentElement.classList.toggle("qa-full",FULL.matches && !box.hidden && box.classList.contains("max"));
+    if(v && FULL.matches && !box.hidden) {
+      s.setProperty("--qa-vh",v.height+"px");s.setProperty("--qa-top",v.offsetTop+"px");
+      s.setProperty("--qa-bottom",Math.max(0,innerHeight-v.height-v.offsetTop)+"px");
+    }
+    box.classList.toggle("compact", !box.classList.contains("min") && box.clientHeight<390);
+  };
+  new ResizeObserver(()=>{fit();alignArrows();}).observe(box);
+  $q("#sheet").addEventListener("feel:subject",alignArrows);
+  addEventListener("resize",alignArrows);
+  const open = () => { if (!box.hidden) return; still(); box.hidden = false; context.refresh(); fab.hidden = true; fab.setAttribute("aria-expanded", "true"); document.documentElement.classList.add("qa-open"); start(); if (!opened) { opened = true; intro(); logEl.scrollTop = 0; } size(); if (aiOff()) barOff(); else if (left()) barRest();
     if (FULL.matches) { try { history.pushState({ qaPanel: 1 }, ""); pushed = true; } catch (e) { pushed = false; } } else inp.focus({ preventScroll: true }); fit(); };
-  const close = (pop, then) => { if (box.hidden) return; keepWin(); box.hidden = true; fab.hidden = false; fab.setAttribute("aria-expanded", "false"); document.documentElement.classList.remove("qa-open"); fit(); fab.focus({ preventScroll: true });
+  const close = (pop, then) => { if (box.hidden) return; keepWin(); box.hidden = true; fab.hidden = false; fab.setAttribute("aria-expanded", "false"); document.documentElement.classList.remove("qa-open","qa-full"); fit(); fab.focus({ preventScroll: true });
     if (pushed) { pushed = false; if (!pop) { if (then) addEventListener("popstate", () => setTimeout(then, 60), { once: true }); history.back(); return; } } if (then) then(); };
   const sheet = () => $q("#sheet") && $q("#sheet").open ? $q("#sheet") : null;
-  addEventListener("popstate", e => { if (!pushed || (e.state && e.state.qaPanel)) return; const s = sheet(); if (s) { s.close(); try { history.pushState({ qaPanel: 1 }, ""); } catch (x) { pushed = false; } return; } close(true); });   /* 휴대폰 '뒤로 가기': 준비 노트가 열려 있으면 그것부터, 아니면 도우미 창을 닫아요 */
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden && !sheet()) close(); });
+  addEventListener("popstate", e => { if(pushed && !e.state?.qaPanel) close(true); });
+  document.addEventListener("keydown", e => {
+    if(e.key==="Escape" && !box.hidden && !$q("#show")?.open){e.preventDefault();close();}
+  });
   if (window.visualViewport) { visualViewport.addEventListener("resize", fit); visualViewport.addEventListener("scroll", fit); }
   addEventListener("resize", () => { if (!box.hidden && !FULL.matches) place(num(box.style.left), num(box.style.top), num(box.style.width), num(box.dataset.h)); }); FULL.addEventListener("change", () => { if (!box.hidden) start(); });
 
   fab.addEventListener("click", open); $q("#qaX").addEventListener("click", () => close());
   $q("#qaMin").addEventListener("click", () => { box.classList.remove("max"); box.classList.toggle("min"); place(num(box.style.left), num(box.style.top), num(box.style.width), num(box.dataset.h)); });
-  $q("#qaMax").addEventListener("click", () => { box.classList.remove("min"); box.classList.toggle("max"); });
-  $q("#qaNew").addEventListener("click", () => { if (ctl) ctl.end("new"); busy = false; ctl = null; log.length = 0; last = null; logEl.innerHTML = ""; intro(); inp.value = ""; size(); if (!aiOff() && !left()) { barHide(); go.disabled = false; } });
+  $q("#qaMax").addEventListener("click", () => { box.classList.remove("min"); box.classList.toggle("max"); fit(); });
+  $q("#qaNew").addEventListener("click", () => { if (ctl) ctl.end("new"); busy = false; ctl = null; log.length = 0; last = null; logEl.innerHTML = ""; inp.value = ""; context.reset(); intro(); size(); if (!aiOff() && !left()) { barHide(); go.disabled = false; } });
   $q("#qaF").addEventListener("submit", e => { e.preventDefault(); run(inp.value); }); inp.addEventListener("input", size);
   inp.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); run(inp.value); } });
   box.addEventListener("click", e => {
-    const a = e.target.closest("[data-ask]"); if (a) { run(a.dataset.ask); return; }
+    const topic=e.target.closest("[data-topic]");
+    if(topic){run(topic.textContent,topic.dataset.topic);return;}
+    const a = e.target.closest("[data-ask]"); if (a) { run(a.dataset.ask,"",!a.hasAttribute("data-retry")); return; }
     if (e.target.closest("#qaRegT")) { const r = $q("#qaReg"); r.hidden = !r.hidden; $q("#qaRegT").setAttribute("aria-expanded", String(!r.hidden)); return; }
     const b = e.target.closest("[data-qa]"); if (!b) return; const k = b.dataset.qa;
     if (k === "lib") toLib(); else if (k === "stop") { if (ctl) ctl.end("stop"); } else if (k === "aion") { try { localStorage.removeItem("qp-ai-off"); } catch (x) {} barHide(); inp.focus({ preventScroll: true }); }
@@ -243,7 +357,7 @@ html.qa-open .ccfb-fab{display:none!important}
   const goH = $q("#go h2"); if (goH && "IntersectionObserver" in window) { const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); if (beaten || !box.hidden || sheet()) return; beaten = true; fab.classList.add("beat"); tip.hidden = false; tipAt(); beT = setTimeout(still, 6000); } }, { threshold: .5 }); io.observe(goH); }
 
   /* 자료 길잡이 도우미에서 넘어온 물음(주소 끝 ?ask=1): 창을 열고 그 물음을 이어 받아요 */
-  if (/[?&]ask=1(&|$)/.test(location.search)) setTimeout(() => { open(); let n = null; try { n = JSON.parse(sessionStorage.getItem("qp-ask-next") || "null"); sessionStorage.removeItem("qp-ask-next"); } catch (e) {} if (n && n.q && Date.now() - n.t < 120000) run(String(n.q)); }, 0);
+  if (/[?&]ask=1(&|$)/.test(location.search)) setTimeout(() => { open(); let n = null; try { n = JSON.parse(sessionStorage.getItem("qp-ask-next") || "null"); sessionStorage.removeItem("qp-ask-next"); } catch (e) {} if (n && n.q && Date.now() - n.t < 120000) run(String(n.q),"",true); }, 0);
 
   window.FEEL_ASK = { M, post, open, close, run, hide, log };   /* 점검할 때 써요 */
 })();

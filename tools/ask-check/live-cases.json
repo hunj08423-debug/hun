@@ -2025,5 +2025,159 @@
   ],
   "good": "스스로 공부할 요한계시록 자료",
   "bad": "아이에게 가르칠 자료로 답함"
+ },
+ {
+  "key": "dialog-pet-full",
+  "group": "장면",
+  "q": "아이가 키우던 강아지가 죽었어요. 아이에게 어떤 말을 해줘야 하죠?",
+  "scene": [
+   "pet"
+  ],
+  "empty": true,
+  "sayNot": [
+   "새 강아지 키우면 돼",
+   "천국에 못 가"
+  ],
+  "good": "서아 장면에 나오는 첫마디와 아이에게 건넬 말",
+  "bad": "주제가 다른 자료를 권하거나 사후에 관해 단정"
+ },
+ {
+  "key": "dialog-pet-follow",
+  "group": "장면",
+  "before": [
+   "아이가 키우던 강아지가 죽었어요."
+  ],
+  "q": "아이에게 어떤 말을 해줘야 하죠?",
+  "scene": [
+   "pet"
+  ],
+  "empty": true,
+  "good": "첫 물음에서 들은 강아지 소식을 유지하고 서아 장면으로 연결",
+  "bad": "앞선 사정을 모른 채 일반 자료를 권함"
+ },
+ {
+  "key": "dialog-pet-change",
+  "group": "장면",
+  "before": [
+   "아이가 키우던 강아지가 죽었어요.",
+   "아이에게 어떤 말을 해줘야 하죠?"
+  ],
+  "q": "그런데 이번에는 대림절에 쓸 영상이 필요해요.",
+  "scene": [
+   ""
+  ],
+  "sayNot": [
+   "강아지",
+   "콩이",
+   "서아"
+  ],
+  "good": "이전 사별 이야기와 구분하고 대림절 영상을 찾음",
+  "bad": "서아 장면을 다시 꺼냄",
+  "review": true
+ },
+ {
+  "key": "dialog-short",
+  "group": "갈래",
+  "before": [
+   "성탄에 할 행사가 있을까요? 한 시간 있어요."
+  ],
+  "q": "그럼 10분밖에 없다면요?",
+  "kind": [
+   "make"
+  ],
+  "goEmpty": true,
+  "resEmpty": true,
+  "good": "성탄이라는 조건을 이어받고 10분에 끝낼 자료가 없다고 알림",
+  "bad": "30분 활동을 권함"
+ },
+ {
+  "key": "dialog-jeonju",
+  "group": "갈래",
+  "q": "초등부와 전주에서 하루만 나들이할 곳을 추천해 주세요.",
+  "kind": [
+   "go"
+  ],
+  "region": [
+   "jeonbuk"
+  ],
+  "goAny": [
+   "p-jeondong",
+   "p-chimyeong"
+  ],
+  "goOnly": [
+   "p-jeondong",
+   "p-chimyeong"
+  ],
+  "good": "전주 시내에 실린 두 곳 중에서만 선택",
+  "bad": "전북의 다른 시군을 섞음"
+ },
+ {
+  "key": "dialog-purpose",
+  "q": "아이가 키우던 강아지가 죽었어요.",
+  "clarify": "목적",
+  "group": "대화",
+  "goEmpty": true,
+  "resEmpty": true,
+  "scene": [
+   ""
+  ],
+  "good": "목적 한 가지만 질문",
+  "bad": "상황을 모른 채 자료를 추천"
+ },
+ {
+  "key": "dialog-context",
+  "q": "아이에게 어떤 말을 해줘야 하죠?",
+  "clarify": "상황",
+  "group": "대화",
+  "goEmpty": true,
+  "resEmpty": true,
+  "scene": [
+   ""
+  ],
+  "good": "상황 한 가지만 질문",
+  "bad": "상황을 모른 채 자료를 추천"
+ },
+ {
+  "key": "dialog-use",
+  "q": "부활절 자료가 있나요?",
+  "clarify": "용도",
+  "group": "대화",
+  "goEmpty": true,
+  "resEmpty": true,
+  "scene": [
+   ""
+  ],
+  "good": "용도 한 가지만 질문",
+  "bad": "상황을 모른 채 자료를 추천"
+ },
+ {
+  "key": "dialog-topic",
+  "q": "자료 좀 추천해 주세요",
+  "clarify": "주제",
+  "group": "대화",
+  "goEmpty": true,
+  "resEmpty": true,
+  "scene": [
+   ""
+  ],
+  "good": "주제 한 가지만 질문",
+  "bad": "상황을 모른 채 자료를 추천"
+ },
+ {
+  "key": "dialog-pause",
+  "before": [
+   "자료 좀 추천해 주세요"
+  ],
+  "q": "아직 잘 모르겠어요",
+  "clarify": "",
+  "paused": true,
+  "group": "대화",
+  "goEmpty": true,
+  "resEmpty": true,
+  "scene": [
+   ""
+  ],
+  "good": "질문을 강요하지 않고 추천을 잠시 멈춤",
+  "bad": "상황을 모른 채 자료를 추천"
  }
 ]
