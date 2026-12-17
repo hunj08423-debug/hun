@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f7f5ef">
+<title>자료 길잡이 · 하이쿠 대화 시험실</title>
+<link rel="stylesheet" href="guide-lab/style.css?v=1">
+<script defer src="site-config.js"></script>
+<script defer src="qp-guard.js"></script>
+<script defer src="ask-thread.js"></script>
+<script defer src="ask-hybrid.js"></script>
+<script defer src="guide-lab/catalog.js?v=1"></script>
+<script defer src="guide-lab/finder.js?v=1"></script>
+<script defer src="guide-lab/guide.js?v=1"></script>
+<script defer src="guide-lab/ui.js?v=1"></script>
+</head>
+<body>
+<header><div class="wrap row">
+<div class="brand"><svg width="34" height="38" viewBox="0 0 40 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M14 10a6 6 0 0 1 12 0M12 11h16l6 7H6zM9 19 7 36h26l-2-17M6 40h28"/><path fill="#edae43" stroke="none" d="M20 20q-12 13 0 13t0-13"/></svg>자료 길잡이 <span>대화 시험실</span></div>
+<button type="button" id="reset"><span aria-hidden="true">＋</span> 새 대화</button>
+</div></header>
+<main class="wrap" id="main">
+<section id="intro">
+<div class="eyebrow">그림과 질문 노트 &nbsp; / &nbsp; 하이쿠</div>
+<h1>어떤 이야기를 나누고 싶으세요?</h1>
+<p>지금 겪고 있는 일이나 궁금한 점을 편하게 적어 주세요.<br>함께 읽거나 볼 만한 대목을 찾아보고, 더 알아야 할 때는 먼저 여쭤볼게요.</p>
+<div class="examples" aria-label="눌러서 질문을 고쳐 보세요">
+<button type="button"><b>곁에서 돕기</b><span>힘든 친구를 찾아가는데 무슨 말을 해야 할지 모르겠어요. 제가 먼저 볼 영상이 있을까요?</span></button>
+<button type="button"><b>강의 속 대목</b><span>김학철 교수님의 지혜서 강의에서 욥과 친구들의 논쟁은 어디부터 보면 좋을까요?</span></button>
+<button type="button"><b>책으로 공부하기</b><span>『순전한 기독교』에서 도덕법을 어떻게 설명하는지 읽으려면 어느 장을 펼치면 될까요?</span></button>
+</div>
+</section>
+<section id="log" role="log" aria-label="나눈 대화" aria-live="polite" aria-relevant="additions"></section>
+<div id="busy" role="status" hidden></div>
+<div id="error" role="alert" hidden></div>
+</main>
+<footer><div class="wrap">
+<div id="disabled" hidden>사이트의 AI 기능이 꺼져 있어요. <button type="button" id="enable">사이트 AI 켜기</button></div>
+<form id="compose">
+<textarea id="draft" rows="2" maxlength="420" autocomplete="off" aria-label="길잡이에게 할 말" placeholder="상황이나 질문을 적어 주세요"></textarea>
+<div class="row actions"><span class="small"><span id="length">0</span> / 420 <span class="keyboard"> · Shift + Enter 줄바꿈</span></span><button id="send" type="submit" disabled>보내기 ↑</button><button type="button" id="stop" hidden>멈추기</button></div>
+</form>
+<details id="notice"><summary>입력한 글과 최근 대화 일부가 AI에 전달됩니다. 실명과 연락처는 빼 주세요.</summary>
+<p>사이트 중계 서버를 거쳐 Anthropic 하이쿠에 최근 대화 최대 네 차례와 이번 질문, 검색된 자료 일부를 보냅니다. 한 번 보낼 때 API를 최대 두 번 사용합니다. 일부 개인정보는 전송 전에 가리지만 모두 걸러지지는 않습니다.</p>
+<p>이 페이지는 대화 내용을 브라우저 저장소에 기록하지 않습니다. 새 대화를 시작하면 이 화면의 대화를 지웁니다. AI는 틀릴 수 있어요. 펼침 항목에서 길잡이가 이해한 상황을 확인하고, 같은 대화에서 바로 고쳐 주세요.</p>
+<p id="scope"></p><button type="button" id="disable">사이트 AI 끄기</button>
+</details>
+</div></footer>
+<noscript>대화하려면 자바스크립트를 켜 주세요.</noscript>
+</body></html>
