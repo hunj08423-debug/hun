@@ -860,7 +860,7 @@ function checkedDraft(d, ai, ids) {
   const clean={...ai, res:[...new Set(ai.res.filter(id=>ids.includes(id)))].slice(0,3)};
   if (NW_EN || ai.status!=="done" || urgentOf({...d,ai}).length) return clean;
   const parent=guardianOf({...d,ai:null}) || ai.who==="guardian";
-  const polite=parent||isAdult(d), preschool=!polite && d.age===AGES[0];
+  const polite=parent||isAdult(d);
   if (parent) clean.who="guardian";
   const fitsTone=t=>!polite || /(?:요|니다|시오|죠)[.!?“”"’\s]*$/.test(t);
   const topic=conversationTopic(d.said), belief=asksTeacherBelief(d.said);
@@ -869,36 +869,21 @@ function checkedDraft(d, ai, ids) {
   // “갔어요?”라는 질문을 “갔다니”라는 전제로 바꾸지 않는다.
   const assumesHeaven=t=>/(?:천국|하늘나라)(?:에|으?로)?(?:꼭|분명히|이미|잘|못|안)?(?:갔다니|갔구나|갔단다|갔지[.!]|갔어(?:[.!]|$)|갔을거|간거|가있|가서|있단다|있어[.!]|있을거)/.test(t.replace(/\s+/g,""));
   const inventsFaith=t=>/(?:선생님|쌤|나는|나도|저는|저도|난|전)[^.?!]{0,40}(?:믿(?:어(?!\?)|는단다|는다고|는다|지[.!]|고있|었|습니다)|믿지않|안믿|확신해)/.test(t.replace(/\s+/g,""));
-  const bad=t=>!fitsTone(t)|| (preschool && t.length>42) || /\[(?:학교|주소|교회|연락처|전화번호)\]/.test(t)
+  // 길이와 주제별 표현은 작성 지침이다. 특정 말이 없다는 이유로 초안을 버리지 않는다.
+  const bad=t=>!fitsTone(t)|| /\[(?:학교|주소|교회|연락처|전화번호)\]/.test(t)
     || (belief && inventsFaith(t)) || (petQuestion && assumesHeaven(t));
   if (bad(clean.first) || /지난\s*(주|번)|저번\s*주/.test(clean.first)) clean.first="";
   if (bad(clean.sentence)) clean.sentence="";
   clean.asks=clean.asks.filter(t=>!bad(t));
-  if (!polite && petQuestion && d.mood==="curious" && !/궁금|모르|어디|생각해/.test(clean.first)) clean.first="";
-  if (!polite && belief && scene==="loaves" && !["vent","hurt"].includes(d.mood)) {
-    const offersView=t=>/(선생님|내|나의|쌤).{0,12}(생각|믿음|믿는지|얘기|이야기).{0,12}(들려|말해|나눠|이야기해)/.test(t);
-    if (d.mood!=="unsure" && !offersView(clean.first)) clean.first="";
-    if (!offersView(clean.sentence)) clean.sentence="";
-    if (friendMocked(d.said)) {
-      if (/친구/.test(clean.first) && !/비웃|놀렸|놀림/.test(clean.first)) clean.first="";
-      if (!/비웃|놀렸|놀림/.test(clean.sentence)) clean.sentence="";
-    }
-  }
-  if (!polite && topic==="posture" && /눈/.test(d.said) && d.mood==="curious") {
-    const answersEyes=t=>/눈.{0,10}(떠도|뜨고|안\s*감|감지\s*않|감아도).{0,14}(괜찮|돼|된단|있어|좋아|편해)|눈.{0,14}(필요 없|아니|집중|도움)/.test(t);
-    if (!answersEyes(clean.first)) clean.first="";
-    if (!answersEyes(clean.sentence)) clean.sentence="";
-  }
-  if (!polite && topic==="resurrection" && d.mood==="skeptical" && !/다시|살아|죽|부활/.test(clean.first)) clean.first="";
-  if (!polite && topic==="offering" && asksOfferingReason(d.said) && !["vent","hurt"].includes(d.mood)) {
-    const meaning=/하나님.{0,10}(감사|고마|드리|드려)|감사하는\s*마음|고마운\s*마음|나누|나눠|도우|돕|드리는/;
-    if (!meaning.test(clean.first)) clean.first="";
-    if (/다음\s*주에/.test(clean.sentence) || (!meaning.test(clean.sentence) && !/쓰이|어디에|쓰는|알아보|살펴/.test(clean.sentence))) clean.sentence="";
-  }
+  // 자책하는 아이에게는 어느 문장을 먼저 보여 줘도 잘못이 아님을 분명하게 전한다.
   if (!polite && topic==="blame") {
     const reassurance=/탓.{0,4}(아니|아냐|없)|잘못.{0,12}(아니|아냐|없)|때문.{0,4}(아니|아냐)|잘못하지\s*않/;
-    if (!reassurance.test(clean.first)) clean.first="";
-    if (!reassurance.test(clean.sentence)) clean.sentence="";
+    // '네 기도 때문에 할머니가 아픈 건 아니야'처럼 원인과 결과 사이에 주어가 올 수 있다.
+    // 단순히 '때문' 뒤의 허용 거리를 늘리면 무관한 부정문도 통과하므로 명시적 부정만 인정한다.
+    const deniesCause=/(?:네|너의)\s*기도\s*때문에\s*(?:[가-힣]{1,8}(?:이|가|께서|는|은)\s*)?(?:아픈|아프신|아프게\s*된|낫지\s*않는|안\s*나으시는)\s*(?:건|게|것은|것이)\s*아니(?:야|란다|에요)(?=\s*[.!。]|$)/;
+    const reassures=t=>reassurance.test(t)||deniesCause.test(t);
+    if (!reassures(clean.first)) clean.first="";
+    if (!reassures(clean.sentence)) clean.sentence="";
   }
   return clean;
 }
