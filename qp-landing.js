@@ -328,7 +328,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
 /* 지난 연습 (2026-12-12 지훈 님 요청: 오늘의 질문 연습을 이 기기에만 남겨 다시 보기 · 같은 날 13:37: 질문별로 정리하고 변화가 보이게) */
 .nw-logbtn { margin-top: 0.4rem; min-height: 44px; padding: 0.3rem 0.7rem; border: 0; border-radius: 6px; background: none; color: rgba(239, 232, 220, 0.86); font: inherit; font-size: 0.9rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.22em; cursor: pointer; }
 .nw-logbtn:hover { color: #FBF6EC; }
-/* 2026-12-16 지훈님 요청: '지난 연습 N개 보기'와 '첫 장면 다시 보기'를 한 줄에 */
+.nw-links a.nw-logbtn { display: inline-flex; align-items: center; }
 .nw-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.6rem; }
 .nw-logbtn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .nw-logbtn[hidden] { display: none; }
@@ -514,12 +514,6 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
 @keyframes nwArrive {from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 .nw-try .nw-pg-nav{margin-top:auto}
 .nw-try .nw-say{overflow-wrap:anywhere}
-.nw-options{max-width:34rem;margin:.4rem auto 0;color:inherit;align-self:stretch;font-size:.93rem}
-.nw-options summary{font-weight:600;cursor:pointer;line-height:2.6}
-.nw-options>div{display:flex;gap:.7rem;flex-wrap:wrap;align-items:end;text-align:left;margin:.45rem auto}
-.nw-options label{display:grid;gap:.25rem;flex:auto;min-width:0}
-.nw-options select,.nw-options .btn{flex:1 0 auto;border:1px solid var(--line);border-radius:.5rem;padding:.5rem;min-height:46px;font:inherit;background:var(--surface);color:var(--ink);min-width:0;max-width:100%}
-.nw-options .btn{background:#efd49b;color:#1d3029;font-weight:700;cursor:pointer}
 .nw .nw-remind{margin:clamp(2.4rem,7vw,5rem) auto 0;display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);align-items:center;gap:5%;text-align:left;max-width:67rem;padding:1.1rem 0}
 .nw-remind .nw-letter{padding-left:2%}
 .nw-remind .nw-label{color:var(--warm);font-size:.94rem;display:flex;gap:.55rem;align-items:center}
@@ -540,7 +534,6 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
 .nw-remind .nw-letter{padding:0}
 .nw-remind h2{font-size:clamp(1.5rem,6.3vw,2.12rem)}
 .nw-remind .nw-begin .btn{font-size:.94rem;padding-inline:.9rem}
-.nw-options>div{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
 }
 @media(prefers-reduced-motion:reduce){.nw-try .nw-appear{animation:none}}
 
@@ -585,8 +578,10 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
         <p class="nw-line">아이의 말이 끝나면 3초가 흘러가요. 그 안에 소리 내어 대답해 보세요.</p>
         <button class="nw-cta" type="button" data-nw-live>${EN()?"질문 듣기":"질문 보기"}</button>
         <p class="nw-cta-note">3분이면 충분해요 · 질문은 날마다 하나씩 바뀌어요</p>
-        <div class="nw-links">${logLinkHtml() /* 2026-12-12 지훈 님 요청: 이 기기에 남겨 둔 연습이 있을 때만 '지난 연습 N개 보기' */}${firstLinkHtml() /* 2026-12-16 15:27 지훈님 요청: 처음 온 분의 첫 장면(qp-first.js)을 다시 볼 수 있게 */}</div>
-      ${practiceOptions()}
+        <div class="nw-links">
+          ${logLinkHtml()}${firstLinkHtml()}
+          ${EN() ? "" : `<a class="nw-logbtn" href="children.html">열한 아이의 질문</a>`}
+        </div>
       </div>` : "";
     const doubtHead = live
       ? `<${H2} class="nw-title nw-title2" id="nwDoubtT"><span>의심하는 아이는 믿음에서</span> <span>멀어지는 중일까요, 다가오는 중일까요?</span></${H2}>`
@@ -991,7 +986,6 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
      ai는 첫 장면이 흐르는 동안 미리 알아본 값이에요(적은 말을 AI에 보내는지 아닌지를 처음부터 바르게 알려야 해서) */
 
   /* 결과는 이전 장으로 돌아가도 기다리지 않게 한다. 스크린리더에는 처음부터 원문 전체가 있다. */
-  const moodsText = {shaken:"머뭇거리며", curious:"궁금해서", skeptical:"따지듯", hurt:"슬픔을 담아"};
   const responseExamples = {
  pet:{
   hurt:['콩이가 많이 보고 싶구나.', '선생님이 콩이 얘기를 좀 들어 주실까?', '서아에게 콩이와 함께 지냈던 시간을 이야기할 틈을 주세요.','슬픔을 느낀 순간, 위로할 말을 서둘러 찾지는 않았나요?'],
@@ -1006,34 +1000,6 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
  }
 };
   function sampleFor(T) { return !EN() && T.state && responseExamples[T.s.id]?.[T.state.id]; }
-  function styleOptions(s) {
-    const ids = MOODS[s.id] || Object.keys(moodsText);
-    return ids.map(id=>`<option value="${id}">${moodsText[id]}</option>`).join("");
-  }
-  function practiceOptions() {
-    if (EN()) return "";
-    const scenes=pool();
-    if (!scenes.length) return "";
-    return `<details class="nw-options"><summary>아이와 말투 고르기</summary>
-      <div><label>아이<select data-person>${scenes.map(s=>`<option value="${esc(s.id)}">${esc(EVERY.find(x=>x.scene===s.id)?.who || s.name+" · "+s.grade)}</option>`).join("")}</select></label>
-      <label>말투<select data-mood><option value="">매번 다르게</option>${styleOptions(scenes[0])}</select></label>
-      <button type="button" class="btn" data-go-try>연습 시작하기</button></div><a class="nw-logbtn" href="children.html">열한 아이의 질문 둘러보기 →</a></details>`;
-  }
-  function customPractice(box) {
-    const who=box.querySelector("[data-person]"), mood=box.querySelector("[data-mood]");
-    who.addEventListener("change",()=>{const sc=scenOf(who.value);if(sc)mood.innerHTML='<option value="">매번 다르게</option>'+styleOptions(sc)});
-    const button=box.querySelector("[data-go-try]");
-    button.addEventListener("click",()=>{
-      const sc=pool().find(s=>s.id===who.value);
-      if (!sc) return;
-      const hops=Array.from({length:mood.options.length-1},(_,i)=>i);
-      const choices=hops.filter(i=>stateOf(sc,i)?.id!==(button.dataset.last||""));
-      const hop=mood.value?hops.find(i=>stateOf(sc,i)?.id===mood.value):choices[Math.floor(Math.random()*choices.length)];
-      button.dataset.last=stateOf(sc,hop||0)?.id||"";
-      openTry(sc,button,hop||0);
-    });
-  }
-
   let pace = null;
   function finishPace() { if (pace) pace.end(false); }
   function paceLines(host, groups, after) {
@@ -2383,7 +2349,6 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     if (QPFirst.should()) playFirst(false);
   }
   function bind(root) {
-    (root || document).querySelectorAll(".nw-options").forEach(customPractice);
     if (location.hash==="#memory") requestAnimationFrame(()=>document.getElementById("memory")?.scrollIntoView());
     (root || document).querySelectorAll("[data-nw-first]").forEach(b => b.addEventListener("click", () => playFirst(true, b)));
     (root || document).querySelectorAll("[data-nw-live]").forEach(b => b.addEventListener("click", () => openTry(todayScene(), b)));
