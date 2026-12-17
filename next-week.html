@@ -415,6 +415,159 @@ body.cc-print > *:not(#cc-print){display:none!important}
 body.cc-print #cc-print{display:block!important;font:20pt/1.8 var(--font-head);color:black;white-space:pre-wrap}
 }
 </style>
+<style id="note-layout">
+
+:root{--font-head:"Gowun Batang","Batang",serif}
+body .shell{max-width:60rem;margin-inline:auto}
+.week-ko .top{display:flex;align-items:center;padding:.8rem 0;gap:1.2rem}
+.top .brand{margin-right:auto;background:none;border:0;cursor:pointer;letter-spacing:-.05em;padding:0;color:var(--accent);font:700 1.13rem var(--font-head)}
+.top #sizeBtn,button.soft,.top #openList{font:inherit;font-weight:550;display:inline-flex;align-items:center;gap:.45rem;color:var(--accent);background:transparent;cursor:pointer;border:0;font-size:.94rem;padding:0;min-height:44px;text-decoration:none}
+.top #sizeBtn{font-size:.86rem;color:var(--muted)}
+button.soft:hover,.top button:hover,.foot summary:hover{text-decoration:underline;text-underline-offset:.28rem}
+.top #openList[hidden],button.soft[hidden]{display:none!important}
+.week-ko .sheet,.week-ko .cc-flow,.week-ko .foot{max-width:37.5rem;margin:0 auto}
+.week-ko body[data-view="card"] .wrap{max-width:40rem}
+.week-ko #app .sheet{padding-top:clamp(1.25rem,6.5vh,4.4rem)}
+.sheet-title{display:flex;position:relative;align-items:flex-end;justify-content:space-between;gap:.5rem}
+.sheet-title .hilltop{width:30%;height:auto;flex:none;align-self:center;mix-blend-mode:multiply}
+.sheet-title p{font-size:.89rem;font-weight:700;color:var(--warm);letter-spacing:-.02em}
+.week-ko #app .sheet h1{margin:.47rem 0 0;font-size:clamp(1.42rem,3.8vw,1.95rem);font-family:var(--font-head);color:var(--accent);letter-spacing:-.067em;word-break:keep-all}
+.sheet .intro{margin:.8rem 0 1.6rem;font-size:1rem;line-height:1.7;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+.notepaper{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 22px #2d1f0a07;padding:1.3rem 1.5rem .55rem}
+.notepaper:focus-within{border-color:var(--accent)}
+.week-ko #app .notepaper textarea{display:block;box-sizing:border-box;background:transparent;padding:0;border:0;min-height:7rem;line-height:1.7;font-size:1.1rem;font-family:var(--font-body);height:auto;width:100%;outline:none}
+.notepaper:has(textarea:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.note-tools,.paper-go{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem 1rem;margin-top:1.15rem}
+.note-tools{margin-top:.8rem;color:var(--muted);padding-top:.3rem;border-top:1px solid var(--line)}
+.note-tools button.soft{font-size:.9rem}
+.note-tools small{font-size:.82rem}
+.week-ko #app .answer :is(textarea,blockquote){font:700 1.35rem/1.72 var(--font-head);letter-spacing:-.043em;word-break:keep-all;overflow-wrap:anywhere;color:var(--accent);margin:0;padding:.28rem 0 .82rem;white-space:pre-line}
+.paper-go>.btn{min-width:8.5rem;min-height:3.13rem;font-size:1.02rem;padding-inline:1.38rem;gap:.56rem}
+.paper-go .extras,.week-ko .foot details{background:none;border:0;padding:0;border-radius:0}
+.paper-go .extras summary,.week-ko .foot summary{font-weight:550;font-size:.95rem;cursor:pointer;color:var(--muted);padding:.62rem 0;min-height:44px}
+.context{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:.5rem 1.25rem;margin-top:1.2rem}
+.context[hidden]{display:none}
+.context label{font-size:.92rem;font-weight:600;color:var(--accent)}
+.context select{width:100%;display:block;min-height:46px;font:inherit;font-size:1rem;letter-spacing:-.03em;font-weight:400;background:transparent;color:var(--ink);border:0;border-bottom:1px solid #8b958f;cursor:pointer}
+.context small{grid-column:1/-1;color:var(--muted);font-size:.88rem;word-break:keep-all}
+@media(prefers-reduced-motion:no-preference){.context{animation:note-in .32s ease both}@keyframes note-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}}
+.paper-go.finish{display:grid;grid-template-columns:1fr;align-items:start}
+.paper-go.finish>*{grid-area:1/1}
+.paper-go.finish .btn{justify-self:end;z-index:1}
+.paper-go.finish .extras summary{width:max-content;max-width:calc(100% - 10rem);min-height:3.35rem;word-break:keep-all}
+.sheet .extras .cs-row{font-size:.96rem}
+.cc-flow{padding-top:2rem}
+.week-ko .foot{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:space-between;margin:clamp(2rem,8vh,6rem) auto 0;padding-top:.55rem;gap:.35rem .8rem}
+.week-ko .foot details[open]{width:100%;order:2}
+.week-ko .foot summary,.week-ko .foot button.soft,.week-ko .foot .security,.week-ko .foot>p{font-size:.83rem}
+.foot details[open] summary{font-weight:700;color:var(--accent)}
+.security{display:flex;align-items:center;gap:.66rem;color:var(--muted);flex-wrap:wrap}
+.security>a{color:var(--accent);text-underline-offset:.2rem}
+ .foot #footNote{width:100%;color:var(--muted);margin:0;font-size:.8rem}
+.foot .before{font-size:.94rem}
+.week-ko #app .cc-choose{max-width:100%}
+body[data-view] .wrap footer.foot{display:flex!important}
+@media print{body[data-view] .wrap footer.foot{display:none!important}}
+.answer .edit-hint{font-size:.88rem;color:var(--muted);display:flex;gap:.5rem;align-items:center;margin:.25rem 0 .65rem}
+.week-ko #app .answer textarea{min-height:4rem;field-sizing:content;resize:vertical}
+.extras [hidden]{display:none!important}
+.cc-list .cc-row{justify-content:space-between}
+@media(max-width:640px){
+ .week-ko .top{gap:.75rem;padding:.36rem 0}
+ .top .brand{font-size:1.01rem}
+ .top #sizeBtn,.top #openList{font-size:.84rem}
+ .top #openList svg{display:none}
+ .week-ko #app .sheet{padding-top:1.65rem}
+ .sheet-title .hilltop{width:32%;max-width:8rem;position:absolute;right:0;top:-.62rem}
+ .week-ko #app .sheet h1{margin-top:1.75rem;font-size:1.52rem}
+ .sheet .intro{font-size:.96rem;margin:.6rem 0 1.2rem}
+ .notepaper{padding:.95rem 1rem .44rem}
+ .paper-go>.btn{min-width:6rem;padding-inline:1rem}
+ .paper-go.finish .extras summary{font-size:.88rem;max-width:calc(100% - 9.3rem)}
+ .context{gap:.42rem .85rem}
+ .context select{font-size:.93rem}
+ .paper-go:not(.finish)>.btn{padding-inline:.8rem;font-size:.94rem}
+ .paper-go:not(.finish){column-gap:.45rem}
+ .paper-go button.soft{font-size:.87rem}
+ .week-ko #app .answer :is(textarea,blockquote){font-size:1.21rem}
+ .week-ko .foot{margin-top:2rem}
+}
+@media(max-width:360px){
+ .week-ko .top{gap:.45rem;flex-wrap:wrap}
+ .top #sizeBtn,.top #openList{font-size:.8rem}
+ .top .brand{font-size:.94rem}
+ .paper-go button.soft svg,.paper-go .btn svg{display:none}
+ .paper-go:not(.finish)>.btn{padding-inline:.6rem;font-size:.9rem}
+ .context{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.week-ko #app *{transition:none!important;animation:none!important}}
+
+.sheet.follow .past-word{font-size:.89rem;color:var(--warm);font-weight:650}
+.follow .past-question{font:700 1.35rem/1.6 var(--font-head);letter-spacing:-.046em;word-break:keep-all;overflow-wrap:anywhere;color:var(--accent);margin-top:.5rem}
+.sheet.follow .journal{padding:0;background:none;border:0;margin-top:.8rem}
+.sheet.follow .journal summary{font-size:.95rem;font-weight:550;min-height:44px;display:flex;align-items:center;gap:.6rem;cursor:pointer;list-style:none;color:var(--accent)}
+.sheet.follow summary::-webkit-details-marker{display:none}
+.sheet.follow summary::before{content:"";width:.43rem;height:.43rem;border:solid currentColor;border-width:0 0 1.7px 1.7px;transform:rotate(-45deg);margin:0 .25rem .2rem .13rem}
+.sheet.follow .journal[open] summary::before{transform:rotate(135deg);margin-bottom:-.24rem}
+.sheet.follow summary small{color:var(--muted);font-weight:400;font-size:.85rem}
+.sheet.follow .recollect{margin:.32rem 0 .9rem;padding-bottom:.94rem;border-bottom:1px solid var(--line);border-radius:0}
+.sheet.follow .recollect p{font-size:1rem;color:var(--muted);margin:.35rem 0;overflow-wrap:anywhere}
+.week-ko #app .sheet.follow h1{margin:1.4rem 0 1rem;line-height:1.5;font-size:1.62rem}
+.week-ko #app .follow select{border:1px solid #97a99c;border-radius:.55rem;padding:.7rem .82rem;display:block;max-width:100%;width:100%;color:var(--accent);background:var(--surface);min-height:54px;font:inherit;cursor:pointer;font-size:1rem;font-weight:550}
+.sheet.follow .follow-advice{margin:1.3rem 0 1rem;color:#43554d;word-break:keep-all;line-height:1.73;font-size:1rem}
+.sheet.follow .follow-advice blockquote{font:700 1.35rem/1.6 var(--font-head);color:var(--accent);border-left:2px solid #cba163;padding:0 0 0 1rem;margin:1rem 0;letter-spacing:-.03em;text-wrap:balance}
+.sheet.follow .journal label{display:block;margin:.65rem 0 .4rem;font-size:.95rem;color:#405349}
+.sheet.follow textarea{font:inherit;font-size:1rem;margin-bottom:0;min-height:4.7rem}
+.follow-save{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-top:1.15rem;border-top:1px solid var(--line);padding-top:1.15rem}
+.follow-save span{font-size:.89rem;color:var(--muted)}
+.follow-save .btn{margin-left:auto;width:auto;min-width:7.5rem;padding-inline:1.25rem;font-size:1.02rem;min-height:3.12rem}
+@media(max-width:640px){
+ .sheet.follow .past-question{font-size:1.12rem}
+ .week-ko #app .sheet.follow h1{font-size:1.38rem;margin-top:1rem}
+ .sheet.follow .follow-advice blockquote{font-size:1.2rem}
+ .sheet.follow .follow-advice{font-size:.95rem}
+ .sheet.follow .follow-save span{font-size:.78rem}
+ .sheet.follow .follow-save .btn{min-width:6rem;padding-inline:.84rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ .follow-response{animation:note-in .26s ease-out both}
+ .follow-advice blockquote{animation:note-in .42s .26s ease-out both}
+}
+
+.week-ko .top .top-rooms,.week-ko .foot>[hidden],.week-ko body[data-view="s1"] #footNote{display:none!important}
+.week-ko .top{flex-wrap:wrap}
+.week-ko #app .notepaper textarea{border:0!important;box-shadow:none!important;outline:0!important}
+.week-ko #app .notepaper:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:420px){
+ .week-ko #app .sheet .paper-go:not(.finish){flex-direction:column;gap:.25rem}
+ .week-ko #app .sheet .paper-go:not(.finish) .btn{width:100%;order:-1}
+ .week-ko #app .sheet .paper-go:not(.finish) button.soft{align-self:center}
+ .week-ko #app .sheet .paper-go.finish{display:flex;flex-wrap:wrap;gap:.3rem}
+ .week-ko #app .sheet .paper-go.finish .extras{width:100%}
+ .week-ko #app .sheet .paper-go.finish .extras summary{max-width:none}
+ .week-ko #app .sheet .paper-go.finish .btn{width:100%;order:-1}
+}
+.week-ko .foot>details,.week-ko .foot>p{margin:0}
+.week-ko .foot .security{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}
+.week-ko .foot .security a{padding:.35rem .1rem}
+.week-ko .sheet .privacy{font-size:.87rem;line-height:1.68;color:var(--muted);margin:.85rem 0 0}
+.week-ko .sheet .privacy .help-icon{vertical-align:middle}
+.week-ko .sheet .cc-urgent{margin:0 auto 1.2rem}
+.week-ko .sheet .paper-go{align-items:center}
+.week-ko .sheet .extras[open]{flex-basis:100%}
+.week-ko .sheet .extras[open]+button{margin-left:auto}
+.week-ko .sheet .extras .cs-row{display:flex;width:100%;text-align:left}
+.week-ko .sheet :is(.paper-go,.note-tools) button{height:auto}
+.week-ko .sheet .paper-go .btn{min-height:3rem}
+.week-ko .sheet .paper-go .btn svg,.week-ko .top #openList svg{width:1.25em!important;height:1.25em!important;flex:none}
+.week-ko #app .cc-list{max-width:42rem;margin:1.25rem auto}
+.week-ko .sheet .context select{width:100%;box-sizing:border-box}
+.week-ko .foot details[open]{flex-basis:100%}
+.week-ko .foot #before>button{display:block}
+.week-ko .foot #before>a{font-size:.93rem}
+.week-ko .foot .security a{font-weight:600}
+</style>
+
 <link rel="stylesheet" href="editorial-theme.css?v=20261203.4">
 </head>
 <body data-view="home">
@@ -454,6 +607,7 @@ body.cc-print #cc-print{display:block!important;font:20pt/1.8 var(--font-head);c
   <header class="top">
     <a class="brand" href="./">그림과 질문 노트</a>
     <nav class="rooms top-rooms" aria-label="방 고르기"><a href="./" aria-current="true">질문과 대화</a><a href="feel.html"><span class="dot" aria-hidden="true"></span>절기와 그림</a></nav>
+    <button type="button" id="openList" hidden>준비한 말</button>
     <button class="size-btn" id="sizeBtn" type="button" aria-pressed="false">글자 크게</button>
   </header>
 </div>
@@ -469,7 +623,7 @@ body.cc-print #cc-print{display:block!important;font:20pt/1.8 var(--font-head);c
       <summary>위험해 보일 때 연락할 곳</summary>
       <div class="stack stack-sm" id="helpList"></div>
     </details>
-    <details>
+    <details id="sources">
       <summary>이 순서는 어디서 왔나요?</summary>
       <div class="stack stack-sm small src-grid">
         <p><b>다음 시간에 답해도 되지만, 꼭 돌아온다</b><br>성교육 교사들은 익명 질문 상자를 쓰고, 시간이 필요하면 다음 시간으로 미루되 꼭 다시 답하라고 배웁니다. 질문을 네 갈래로 읽는 것도 거기서 빌려 왔어요. <a href="https://teachingsexualhealth.ca/teachers/sexual-health-education/responding-to-student-questions/" target="_blank" rel="noopener">Teaching Sexual Health</a></p>
@@ -478,8 +632,9 @@ body.cc-print #cc-print{display:block!important;font:20pt/1.8 var(--font-head);c
         <p><b>교사 모임 10분</b><br>평신도 돌봄 사역인 스데반 사역은 훈련 뒤에도 동료 감독 모임을 이어 가고, 미국 항공 안전 보고 시스템은 실수를 탓하지 않고 모아 모두의 배움으로 돌립니다. 그 둘을 작게 옮겼어요. <a href="https://www.stephenministries.org/faq" target="_blank" rel="noopener">Stephen Ministries</a> · <a href="https://www.nasa.gov/human-systems-integration-division/aviation-safety-reporting-system-overview" target="_blank" rel="noopener">NASA ASRS</a></p>
       </div>
     </details>
+    <div hidden id="contacts" class="security">학대 의심·범죄 <a href="tel:112">112</a> 긴급 구조·구급 <a href="tel:119">119</a></div>
     <p class="small muted" id="footNote">여기 적은 내용은 이 기기(브라우저)에 저장돼요. 상담 카드를 만들 때만 적은 말과 나이·마음이 AI로 보내져요.</p>
-    <p class="small muted"><a href="./">그림과 질문 노트 첫 화면으로</a></p>
+    <p class="small muted" id="footHome"><a href="./">그림과 질문 노트 첫 화면으로</a></p>
   </footer>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -488,7 +643,7 @@ body.cc-print #cc-print{display:block!important;font:20pt/1.8 var(--font-head);c
 <!-- 영어판: 주소 끝에 ?lang=en 이 있을 때만 영어 사전(qp-content-en.js · qp-landing-en.js · next-week-en.js)을 불러와요. 한국어 화면에는 아무 영향이 없어요. -->
 <script src="qp-en.js?v=20261214.6"></script><!-- 2026-12-14 지훈님 요청(12:37 '판정에 걸릴 것 같다 싶은 것들은 가차없이 다시 보류로 바꾸고 내려버리세요. 정말 대다수가 동의할만한 검증된, 수준 높은 도서들만'): 영어 내용(qp-content-en.js)에서 내린 책 13권을 막음 — 판 번호 올림 --><!-- 2026-12-14 10:17 지훈님 요청: 창조 장면 아이 이름(채원) · 처음 온 분의 첫 연습에만 아이 목소리, 그다음엔 '듣기' 단추 — 판 번호 올림 --><!-- 2026-12-12 지훈님 요청(13:13): '지난 연습' 영어 글(qp-landing-en.js) — 판 번호 올림  · 2026-12-13 지훈님 요청: 지난 연습을 점 지도 대신 '되돌아보기'로 — 판 번호 올림 · 2026-12-13 11:34 지훈님 요청(가독성): 지난 연습 화면에서 필요한 것만 먼저 보이고 나머지는 접어 둠 — 판 번호 올림-->
 <script>if (window.QP_LANG === "en") document.write('<script src="next-week-en.js?v=20261209.1"><\/script>');</script>
-<script src="qp-landing.js?v=20261217.4"></script><!-- 2026-12-16 15:22 · 15:51 지훈님 요청: index.html의 첫 장면(qp-first.js)을 잇느라 이 파일이 바뀜(이 화면에는 달라진 것 없음) — 판 번호 올림 --><!-- 2026-12-15 10:02 지훈님 물음('자료 길잡이에 많은 것들이 추가됐어요, 더 알리거나 할 것?'): 오늘의 질문 결과 '이어서'에 생각의 스펙트럼 한 줄(채원·서연·태윤 장면) — 판 번호 올림 --><!-- 2026-12-14 10:17 지훈님 요청: 창조 장면 아이 이름(채원) · 처음 온 분의 첫 연습에만 아이 목소리, 그다음엔 '듣기' 단추 — 판 번호 올림 --><!-- 2026-12-14 05:03 지훈님 요청: 되돌아보기 제목 오른쪽에 네 잎(누르면 처음 → 지금, 달라진 점) — 판 번호 올림 --><!-- 2026-12-12 지훈님 요청: '다음엔, 이것 하나만'을 돌아보기 AI가 고른 하나로 — 판 번호 올림 · 같은 날 낮: 귀띔·돌아보기 예시를 '아까 하신 말 → 이번엔 이렇게' 한 줄씩으로 — 판 번호 올림 · 같은 날 오후(13:13·13:37): '지난 연습' — 판 번호 올림  · 2026-12-13 지훈님 요청: 지난 연습을 점 지도 대신 '되돌아보기'로 — 판 번호 올림 · 2026-12-13 11:34 지훈님 요청(가독성): 지난 연습 화면에서 필요한 것만 먼저 보이고 나머지는 접어 둠 — 판 번호 올림-->
+<script src="qp-landing.js?v=20261217.5"></script><!-- 2026-12-16 15:22 · 15:51 지훈님 요청: index.html의 첫 장면(qp-first.js)을 잇느라 이 파일이 바뀜(이 화면에는 달라진 것 없음) — 판 번호 올림 --><!-- 2026-12-15 10:02 지훈님 물음('자료 길잡이에 많은 것들이 추가됐어요, 더 알리거나 할 것?'): 오늘의 질문 결과 '이어서'에 생각의 스펙트럼 한 줄(채원·서연·태윤 장면) — 판 번호 올림 --><!-- 2026-12-14 10:17 지훈님 요청: 창조 장면 아이 이름(채원) · 처음 온 분의 첫 연습에만 아이 목소리, 그다음엔 '듣기' 단추 — 판 번호 올림 --><!-- 2026-12-14 05:03 지훈님 요청: 되돌아보기 제목 오른쪽에 네 잎(누르면 처음 → 지금, 달라진 점) — 판 번호 올림 --><!-- 2026-12-12 지훈님 요청: '다음엔, 이것 하나만'을 돌아보기 AI가 고른 하나로 — 판 번호 올림 · 같은 날 낮: 귀띔·돌아보기 예시를 '아까 하신 말 → 이번엔 이렇게' 한 줄씩으로 — 판 번호 올림 · 같은 날 오후(13:13·13:37): '지난 연습' — 판 번호 올림  · 2026-12-13 지훈님 요청: 지난 연습을 점 지도 대신 '되돌아보기'로 — 판 번호 올림 · 2026-12-13 11:34 지훈님 요청(가독성): 지난 연습 화면에서 필요한 것만 먼저 보이고 나머지는 접어 둠 — 판 번호 올림-->
 <script>
 (() => {
 "use strict";
@@ -849,7 +1004,7 @@ const kDate = iso => { const p = String(iso || "").split("-").map(Number); retur
 /* ---------- 저장 (이 기기에만) ---------- */
 function load() { try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); if (v && Array.isArray(v.items)) return { items: v.items, draft: v.draft || null }; } catch (e) {} return { items: [], draft: null }; }
 let DB = load();
-function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {
+function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); return true; } catch (e) {
   if(!NW_EN)toast("이 기기에 저장하지 못했어요. 창을 닫기 전에 필요한 문장을 복사해 주세요.");
 } }
 const byId = id => DB.items.find(x => x.id === id) || null;
@@ -884,6 +1039,8 @@ const FIELDS = d => isVent(d)
   : { sure: "확실하게 말할 수 있는 것", split: "교회마다 생각이 갈리는 것", unknown: "아직 모르는 것" };
 const BUSY = /바빠|바쁘|공부|시험|학원|숙제|과제|수행평가|알바|아르바이트|야근|출근|회사|직장|일이 많|일 때문/;
 function defaultSentence(d) {
+  if (!NW_EN && d.said.trim()===samplePet && !isAdult(d) && moodOf(d)==="curious")
+    return "지난주에 콩이도 천국에 갔냐고 물어봤지. 오늘 콩이 얘기 조금 더 해도 괜찮을까?";
   if (guardianOf(d)) return GUARD.sentence;
   const nl = d.mood && FIRST_LINE[d.mood]; if (nl) return nl[isAdult(d) ? 1 : 0];
   const adult = isAdult(d);
@@ -1028,8 +1185,9 @@ function itemCard(it) {
 /* ---------- 화면들 ---------- */
 const VIEW = {};
 if(!NW_EN)document.documentElement.classList.add("week-ko");
+else document.getElementById("note-layout")?.remove();
 
-/* 한국어 대화 도우미는 기존 DB와 카드, 보호 절차, 주일 이후 기록을 그대로 사용한다. */
+/* 한국어 주일 준비는 기존 DB와 카드, 보호 절차, 주일 이후 기록을 그대로 사용한다. */
 const firstWords=[
  ['아직 잘 모르겠어요','선생님한테 말해 줘서 고마워. 조금 더 들려줄래?'],
  ['슬퍼 보여요','많이 속상했겠다. 선생님이 옆에 있을게.'],
@@ -1040,55 +1198,9 @@ const firstWords=[
 const samplePet="선생님, 우리 콩이가 죽었어요. 콩이도 천국에 갔어요?";
 const hasDraft=()=>!!String(DB.draft?.said || "").trim();
 const icon=name=>`<svg aria-hidden="true" class="help-icon" viewBox="0 0 ${name==="chapel"?"220 116":name==="book"?"44 40":"24 24"}"><use href="#cc-${name}"/></svg>`;
-const helpBack=()=>`<button type="button" class="back" data-act="home">← 다른 도움 보기</button>`;
-const safeNote=()=>`<div class="cc-safe">${icon("shield")}<div><b>위험한 상황은 미루지 마세요</b><div>학대 의심·범죄 신고 <a href="tel:112">112</a> 　긴급 구조·구급 <a href="tel:119">119</a></div><button type="button" class="link-btn" data-act="help">연락할 곳 보기</button></div></div>`;
-const progressHead=n=>`<div class="cc-steps"><button class="back" type="button" data-act="prev">← ${n===1?"대화 도우미":"이전"}</button>
-  <ol aria-label="준비 순서">${["질문","나이","마음"].map((k,i)=>`<li ${i+1===n?'aria-current="step"':""} class="${i<n?"reached":""}"><b>${i+1}</b> ${k}</li>`).join("")}</ol></div>`;
+const helpBack=()=>`<button type="button" class="back" data-act="home">← 질문 적기</button>`;
 function planButton(label,cls="btn"){
   return `<button class="${cls}" data-act="plan" type="button">${icon("pencil")}${hasDraft()?"쓰던 질문 이어서 준비하기":label}</button>`;
-}
-function helpHome(){
-  const links=[["quick","chat","지금 건넬 말 보기"],["plan","pencil",hasDraft()?"쓰던 질문 이어서 준비하기":"다음 주일 대화 준비하기"],["entries","book","준비한 말 다시 보기"]];
-  const protect=DB.items.some(x=>urgentOf(x).length && ["ready","absent","notyet"].includes(x.status));
-  return `<section class="cc-home" id="tool">
-    <a class="cc-return" href="./#memory">← 선생님의 기억</a>
-    <svg aria-hidden="true" class="hilltop" viewBox="0 0 408 124" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<defs>
-  <linearGradient id="wash"><stop stop-color="#faf9f4"/><stop offset=".26" stop-color="#faf9f4" stop-opacity="0"/><stop offset=".78" stop-color="#faf9f4" stop-opacity="0"/><stop offset="1" stop-color="#faf9f4"/></linearGradient>
-  <g id="cypress"><path fill="#44705b" d="M0 0c-8-3-6-16-4-28q2-10 4-13 3 4 5 15Q9-3 0 0"/><path stroke="#193f34" stroke-width="1.25" d="M0 5v-32m0 18 3-7m-3 4-3-6"/></g>
-</defs>
-<circle cx="170" cy="60" r="35" fill="#f4dfaf"/>
-<path d="M74 78q13-3 29-3t28 1m15-31h32m-51 4h16m101-10h23m-11-5h31" stroke="#dfc79c" stroke-width="1.4"/>
-<path fill="#dfdfcc" d="M0 100q39-7 74-20t68 4q48-21 78 0 67-42 94-31 30 13 94 27v27H0"/>
-<path fill="#b7c7ae" d="M0 82q74-31 184 15 65-10 105-20 67-15 119 3v29H0Z"/>
-<path fill="#97b098" d="M0 87q75 2 136 10t131-9q69-21 141 6v16H0"/>
-<path d="M67 94q32-12 87-11m148-5q40-8 76 2" stroke="#76917d"/>
-<g><use href="#cypress" transform="translate(151 97) scale(1.16 1.18)"/><use href="#cypress" transform="translate(139 97) scale(.89 .83)"/><use href="#cypress" transform="translate(273 95) scale(1.1 1.52)"/><use href="#cypress" transform="translate(286 94) scale(.91 1.06)"/><use href="#cypress" transform="translate(298 94) scale(.79 .8)"/></g>
-<g stroke="#214d40" stroke-width="1.35">
-<path d="M199 21V6m-5 5h10" stroke-width="1.9"/>
-<path fill="#fff7e3" d="M189 62V43h20v18l13 12v24h-46V73Z"/>
-<path fill="#2d5948" d="m187 44 12-24 12 24z"/>
-<path d="M196 53v-3a3 3 0 0 1 6 0v3" fill="#c88d43"/>
-<path d="M221 72h40v25h-40Z" fill="#efe1bf"/>
-<path fill="#35634f" d="m199 54 45 1 20 18h-43l-22-16-23 17h-5z"/>
-<path d="M193 97V83a6 6 0 0 1 12 0v14" fill="#285444"/>
-<circle cx="199" cy="68" r="3.7" fill="#e0a752"/>
-<path fill="#d49c51" d="M230 88v-6a2.5 2.5 0 0 1 5 0v6zm10 0v-6a2.5 2.5 0 0 1 5 0v6zm10 0v-6a2.5 2.5 0 0 1 5 0v6z"/>
-</g>
-<path fill="#688b6c" d="M0 110q126-23 197-15 84-1 211 9v7H0Z"/>
-<path fill="#e4c184" d="M197 95h8q-14 6 15 13l-24 6q-23-11 1-19"/>
-<path fill="#faf9f4" d="M0 101q105 1 169 9 53 10 110-2t129-8v24H0Z"/>
-<g stroke="#39584c" stroke-width="1.4"><path d="M84 43q6 0 10 3 3-6 10-7m4-10q5 0 8 3 2-5 7-5m157-9q6-1 8 2 3-4 9-5"/><path d="M40 102q64-11 118-3m120 2 43-4m-192 6 19 1m127 1-17 2"/></g>
-<path fill="url(#wash)" d="M0 24h408v100H0Z"/>
-</svg>
-    <h1>지금 어떤 도움이 필요하세요?</h1>
-    ${protect?`<button class="cc-urgent" type="button" data-act="entries">보호가 먼저인 기록 확인하기 ›</button>`:""}
-    <div class="cc-routes">${links.map(([act,mark,label])=>`<button type="button" data-act="${act}">${icon(mark)}<span>${label}${act==="entries"&&DB.items.length?` <small>${DB.items.length}개</small>`:""}</span>${icon("right")}</button>`).join("")}</div>
-    ${hasDraft()?`<details class="cc-extra"><summary>쓰던 질문 관리</summary><p>저장한 카드에는 영향을 주지 않아요.</p><button type="button" class="link-btn" data-act="discard">쓰던 질문 지우기</button></details>`:""}
-    <button type="button" class="link-btn" data-act="meet">교사 모임 10분 함께 하기</button>
-    <details class="cc-extra"><summary>대화 도우미 이용 안내</summary><p>오늘은 아이의 말을 들어 주고, 한 주 동안 다음 대화를 준비해 보세요. 나이와 마음을 골라 카드를 만들고 첫마디를 내 말로 고칠 수 있어요.</p><p>${aiLine()}</p><a href="./#memory">선생님의 기억으로 돌아가기</a></details>
-    ${safeNote()}
-  </section>`;
 }
 const quickText=()=>firstWords[S.quickIndex||0][1];
 VIEW.quick=()=>`<section class="cc-short stack">
@@ -1102,7 +1214,7 @@ VIEW.quick=()=>`<section class="cc-short stack">
     <button class="link-btn" type="button" data-act="copyNow">문장 복사</button>
     <button class="link-btn" type="button" data-act="polite" aria-pressed="${S.polite}">${S.polite?"아이에게 하는 말로 보기":"청년·어른에게는 이렇게"}</button>
     <p>주일에 다시 이야기하기로 한 약속은 꼭 지켜 주세요. 슬픈 일을 겪은 아이에게는 먼저 마음을 알아주세요.</p>
-  </details>${planButton("다음 주일 대화도 준비하기","btn ghost")}${safeNote()}
+  </details>${planButton("다음 주일 대화도 준비하기","btn ghost")}
 </section>`;
 function closedEntry(it){
   const n=DB.items.indexOf(it)+1,wait=["ready","absent","notyet"].includes(it.status),danger=urgentOf(it).length;
@@ -1126,59 +1238,16 @@ VIEW.entries=()=>{
     return i===1?`<section class="cc-soon"><div class="cc-week">${icon("chapel")}<small>${icon("calendar")} ${esc(kDate(items[0].sunday||next))} 주일</small><h2>${text}</h2></div>${inner}</section>`
       :i===0?`<section><h2>${text}</h2>${inner}</section>`:`<details class="cc-archive" ${i===2||items.some(x=>x.id===S.delId)?"open":""}><summary>${text}</summary>${inner}</details>`;
   }).join("");
-  return `<section class="stack cc-list">${helpBack()}
+  return `<section class="stack cc-list">
      <div class="cc-row"><h1>준비한 말</h1>${planButton("질문 적기")}</div>
      ${all.length?nodes:`<div class="cc-empty"><h2>아직 준비한 말이 없어요.</h2><p>아래 예시를 열어 보면 어떤 말이 남는지 알 수 있어요.</p></div>
        <details class="cc-entry"><summary>${icon("book")}<span><small>예시</small>기도할 때 눈을 감는 이유</span><span class="cc-open">말 보기</span></summary>
        <div class="card"><b>건네받은 질문</b><p>선생님, 기도할 때 꼭 눈을 감아야 해요?</p><b>준비한 첫마디</b><p>지난주에 눈을 감고 기도하는 게 궁금했었지? 언제 그런 생각이 들었어?</p></div></details>`}
      <p class="cc-muted">${icon("lock")} 사연은 열어 볼 때만 보여요. 공용 기기에서는 사용 후 기록을 지워 주세요.</p>
-     <button class="link-btn" data-act="meet" type="button">교사 모임 10분 함께 하기</button>${safeNote()}</section>`;
+     </section>`;
 };
-function firstStep(d){
-  return `<div class="cc-flow">${progressHead(1)}
-    <div class="cc-spread">
-      <section class="cc-write stack">
-        <h1><label for="said">아이의 어떤 말이 기억에 남나요?</label></h1>
-        <p class="lead" id="noName">이름과 학교, 연락처는 빼고 적어 주세요.</p>
-        <div class="cc-paper">
-          <textarea id="said" data-f="said" rows="4" maxlength="600" aria-describedby="noName" autocomplete="off" placeholder="아이가 건넨 말을 여기에 적어 보세요.">${esc(d.said)}</textarea>
-          <div class="cc-tools"><button type="button" class="link-btn" data-act="sample" ${d.said?"hidden":""}>서아의 예시 넣기</button>
-          <button type="button" class="link-btn" data-act="clearSaid" ${d.said?"":"hidden"}>지우기</button><span id="ccCount">${d.said.length} / 600</span></div>
-        </div>
-        <div id="risk" data-k="${esc(riskKey(d.said))}">${riskHtml(d.said)}</div>
-        <div class="cc-row"><p class="cc-muted">${icon("lock")} ${aiLine()}</p>
-        <button class="btn" type="button" data-act="next" ${d.said.trim()?"":"disabled"}>나이 고르기 ${icon("right")}</button></div>
-      </section>
-      <aside class="cc-info"><h2>쓰기 전에</h2>
-      ${[["어떤 말을 빼야 하나요?",[0]],["기록과 AI는 어떻게 쓰이나요?",[1,2]],["아이가 위험해 보인다면요?",[3,4,5]]].map(([label,ids])=>{
-        const items=beforeItems(); if(items.length===5)items.splice(2,0,null);
-        return `<details><summary>${label}</summary>${ids.map(i=>items[i]?`<p>${esc(items[i][1])}</p>`:"").join("")}</details>`;
-      }).join("")}
-      <p class="hint" id="riskHint"${risksIn(d.said).length?" hidden":""}>아이가 지금 위험해 보이면, 카드를 만들기 전에 보호자나 교역자에게 먼저 알리세요. 위급하면 112·119에 연락하세요.</p>
-      ${safeNote()}</aside>
-    </div></div>`;
-}
-function chooseStep(n,d){
-  const waiting=S.aiWait;
-  return `<div class="cc-flow">${progressHead(n)}
-    <section class="cc-choose stack">
-     <p class="cs-ctx">${n===3?esc(d.age)+" · ":""}“${esc(short(d.said,55))}”</p>
-     <h1>${n===2?"누가 물었나요?":"어떤 마음으로 말했을까요?"}</h1>
-     <p>${n===2?"질문을 건넨 사람의 나이대를 골라 주세요.":"정확히 알기 어렵다면 ‘잘 모르겠어요’를 고르셔도 돼요."}</p>
-     ${n===2?`<div class="cs-grid" role="group" aria-label="나이대">${AGES.map(age=>`<button type="button" class="cs-opt" data-act="age" data-v="${esc(age)}" aria-pressed="${d.age===age}">${esc(age)}</button>`).join("")}</div>`:
-     `<div class="cs-list cc-moods" role="group" aria-label="아이의 마음">${MOODS.map(m=>`<button type="button" class="cs-opt" data-act="pickFeeling" data-k="${m.k}" aria-pressed="${d.mood===m.k}" ${waiting?"disabled":""}><b>${esc(m.t)}</b><span>${esc(m.d)}</span></button>`).join("")}</div>
-     ${waiting?`<div class="cs-wait" role="status"><span class="cs-spin" aria-hidden="true"></span><p>카드를 쓰고 있어요.</p><button class="link-btn" type="button" data-act="aiSkip">기다리지 않고 바로 보기</button></div>`:
-     `<div class="cc-row"><p class="cc-muted">${aiOn()?`‘첫마디 보기’를 누르면 질문과 나이대, 고른 마음을 AI(Claude)에 보내요. 답변은 초안이에요. ${aiBtn()}`:aiLine()}</p>
-       <button type="button" class="btn" data-act="mood" data-k="${esc(d.mood)}" ${d.mood?"":"disabled"}>첫마디 보기 ${icon("right")}</button></div>`}`}
-    </section></div>`;
-}
-function setSaid(s){
-  const el=app.querySelector("#said");if(!el)return;
-  el.value=s;el.dispatchEvent(new Event("input",{bubbles:true}));el.focus();
-}
-
 VIEW.home = () => {
-  if (!NW_EN) return helpHome();
+  if (!NW_EN) return directEntry();
   const items = DB.items.slice().sort((a, b) => String(b.created).localeCompare(String(a.created)));
   const up = items.filter(x => ["ready", "notyet", "absent"].includes(x.status));
   const doors = items.filter(x => x.status === "quiet");
@@ -1262,14 +1331,14 @@ function beforeItems() {
     ["상담을 대신하지 않아요", "이 사이트는 다음 주일 대화를 준비하도록 돕는 도구예요. 전문 상담이나 치료가 필요해 보이면 그쪽으로 이어 주세요."]
   ].filter(Boolean);
   if(!NW_EN){
-    parts[1][1]=parts[1][1].replace("처음 화면에서","‘준비한 말 다시 보기’에서");
+    parts[1][1]=parts[1][1].replace("처음 화면에서","‘준비한 말’에서");
   }
   return parts;
 }
 const beforeList = () => `<ul class="before">${beforeItems().map(([b, t]) => `<li><b>${esc(b)}</b>${esc(t)}</li>`).join("")}</ul><p class="small"><a href="./?view=about">이용 안내 전체 보기</a></p>`;
 VIEW.s1 = () => {
   const d = S.d;
-  if (!NW_EN) return firstStep(d)
+  if (!NW_EN) return directEntry();
   return `<div class="stack stack-lg">${csHead(1)}
     <h1>오늘 받은 질문이 있나요?</h1>
     <p class="lead">아이가 한 말을 그대로 적어 주세요.</p>
@@ -1285,7 +1354,7 @@ VIEW.s1 = () => {
 };
 VIEW.s2 = () => {
   const d = S.d;
-  if (!NW_EN) return chooseStep(2,d)
+  if (!NW_EN) return directEntry();
   return `<div class="stack stack-lg">${csHead(2)}
     ${kidBubble(d)}
     <h1>누가 물었나요?</h1>
@@ -1294,7 +1363,7 @@ VIEW.s2 = () => {
 };
 VIEW.s3 = () => {
   const d = S.d;
-  if (!NW_EN) return chooseStep(3,d)
+  if (!NW_EN) return directEntry();
   return `<div class="stack stack-lg">${csHead(3)}
     <p class="cs-ctx">${esc([d.age, `“${short(d.said, 40)}”`].filter(Boolean).join(" · "))}</p>
     <h1>어떤 마음 같았나요?</h1>
@@ -1388,7 +1457,7 @@ function sayCard(it, c) {
       <button class="cs-row" type="button" data-act="toPrep"><span>AI 준비 카드 받아 보기<small>대화 준비 화면으로 옮겨요. 거기서 ‘준비 카드 만들기’를 누를 때만 AI로 보내져요</small></span></button>
     </div>
     ${log.length ? `<section class="stack stack-sm"><p class="label">남긴 기록</p>${log.map(x => `<div class="card"><p class="small muted">${esc(kd(x.at))} · ${esc(AFTER[x.result].t)}${x.feel ? ` · ${esc(x.feel)}` : ""}</p>${x.note ? `<p class="moment">${esc(x.note)}</p>` : ""}</div>`).join("")}</section>` : ""}
-    ${upcoming ? `<p class="hint">${NW_EN?"이 카드는 처음 화면에 남아요. 주일이 지나면 거기서 ‘다녀와서 적기’를 눌러 주세요.":"이 기기의 ‘준비한 말 다시 보기’에 저장돼요. 주일이 지나면 거기서 ‘다녀와서 적기’를 눌러 주세요."}</p>` : ""}
+    ${upcoming ? `<p class="hint">${NW_EN?"이 카드는 처음 화면에 남아요. 주일이 지나면 거기서 ‘다녀와서 적기’를 눌러 주세요.":"이 기기의 ‘준비한 말’에 저장돼요. 주일이 지나면 거기서 ‘다녀와서 적기’를 눌러 주세요."}</p>` : ""}
     <div class="btn-row"><button class="btn ghost" type="button" data-act="home">처음으로</button><button class="btn ghost" type="button" data-act="start">다른 질문 적기</button></div>`;
 }
 VIEW.card = () => {
@@ -1406,7 +1475,7 @@ VIEW.card = () => {
     ${i === 0 ? riskAll(it) : ""}
     <section class="cs-card">${body}</section>
     ${!NW_EN && i===0 && n>1 && !urgentOf(it).length && ["ready","notyet","absent"].includes(it.status)
-      ? '<button class="link-btn" type="button" data-act="writeWord">다음 주일에 건넬 한마디 바로 쓰기 →</button>' : ""}
+      ? '<button class="link-btn" type="button" data-act="writeWord">건넬 한마디로 돌아가기 →</button>' : ""}
     ${i < n - 1 ? `<button class="btn wide" type="button" data-act="cardNext">다음</button>` : ""}
     ${!NW_EN && i<n-1?'<button type="button" class="link-btn" data-act="entries">준비한 말 다시 보기</button>':""}
   </div>`;
@@ -1485,6 +1554,7 @@ VIEW.meet = () => {
 function render(top) {
   const y = window.scrollY;
   document.body.dataset.view = S.view;
+  if(!NW_EN) updateHead();
   renderLanding();
   app.classList.toggle("cc-enter",!!top && !NW_EN);
   app.innerHTML = (VIEW[S.view] || VIEW.home)();
@@ -1495,7 +1565,12 @@ function render(top) {
     if (h) { h.tabIndex = -1; try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); } }
   } else window.scrollTo(0, y);
 }
-function go(view, patch) { if (patch) Object.assign(S, patch); S.view = view; render(true); }
+function go(view, patch) {
+  if(!NW_EN && ["home","s2","s3"].includes(view)){
+    if(view==="home")S.d=DB.draft||newDraft();
+    view="s1";
+  }
+  if (patch) Object.assign(S, patch); S.view = view; render(true); }
 const stepNum = () => Number(String(S.view).replace("s", "")) || 0;
 /* 마음을 고르면 바로 카드로 저장하고 상담 카드 첫 장을 엽니다(고쳐 쓰는 중이면 그 카드를 고쳐요) */
 function commit() {
@@ -1514,7 +1589,8 @@ function commit() {
   const i = DB.items.findIndex(x => x.id === id);
   if (i >= 0) DB.items[i] = it; else DB.items.push(it);
   DB.draft = null; S.d = null; save();
-  go("card", { itemId: id, card: 0, resAt: 0, sentEdit: false, fromList: false });
+  if(NW_EN) go("card", { itemId: id, card: 0, resAt: 0, sentEdit: false, fromList: false });
+  else openWord(it,false);
 }
 
 /* ---------- 할 일 ---------- */
@@ -1524,14 +1600,6 @@ const ACT = {
   entries(){go("entries",{delId:null})},
   plan(){if(hasDraft())ACT.resume();else ACT.start()},
   discard(){if(confirm("쓰던 질문을 지울까요?")) ACT.dropDraft()},
-  sample(){if(!S.d.said)setSaid(samplePet)},
-  clearSaid(){setSaid("")},
-  writeWord(){
-    const it=byId(S.itemId);
-    if(!it||urgentOf(it).length)return;
-    const cards=cardsFor(it);
-    if(cards.at(-1)?.say)go("card",{card:cards.length-1,sentEdit:true});
-  },
   printWord(){
     const it=byId(S.itemId);if(!it||urgentOf(it).length)return;
     const line=document.createElement("p");line.id="cc-print";line.hidden=true;line.textContent=it.sentence;
@@ -1542,13 +1610,6 @@ const ACT = {
     const it=byId(S.itemId);if(!it||!confirm("처음 제안한 문장으로 되돌릴까요?"))return;
     const ai=it.ai?.status==="done" && it.ai.key===aiKey(it) && it.ai.sentence;
     it.sentence=ai||TR(defaultSentence(it));it.sentenceFromAi=!!ai;it.sentenceEdited=false;save();render(false);
-  },
-  pickFeeling(el){
-    if(S.aiWait||!S.d||!MOODS.some(x=>x.k===el.dataset.k))return;
-    if(S.d.mood!==el.dataset.k&&!S.d.sentenceEdited)S.d.sentence="";
-    S.d.mood=el.dataset.k;keep();
-    app.querySelectorAll('[data-act="pickFeeling"]').forEach(b=>b.setAttribute("aria-pressed",String(b===el)));
-    const next=app.querySelector('[data-act="mood"]');next.dataset.k=S.d.mood;next.disabled=false;
   },
   start() { if(!NW_EN&&hasDraft()){ACT.resume();return} S.d = newDraft(); keep(); go("s1"); },
   resume() { S.d = DB.draft; const said = String(S.d.said || "").trim(); go(!said ? "s1" : S.d.age ? "s3" : "s2"); },
@@ -1624,7 +1685,7 @@ const ACT = {
   copySent() { const it = byId(S.itemId); if (it) copy(it.sentence, "꺼낼 말을 복사했어요"); },
   copyUrgent() { const it = byId(S.itemId); if (it) copy(urgentLine(it), "보낼 말을 복사했어요"); },
   home() { go("home", { fromList: false, delId: null }); },
-  edit() { const it = byId(S.itemId); if (!it) return; if (!NW_EN&&hasDraft()&&DB.draft.editOf!==it.id&&!confirm("쓰던 질문을 이 카드로 바꿀까요?")) return; S.d = Object.assign(newDraft(), JSON.parse(JSON.stringify(it)), { editOf: it.id, sentenceEdited: true, spokeOnce: false }); keep(); go("s1"); },
+  edit() { const it = byId(S.itemId); if (!it) return; if (!NW_EN&&hasDraft()&&DB.draft.editOf!==it.id&&!confirm("쓰던 질문을 이 카드로 바꿀까요?")) return; S.d = Object.assign(newDraft(), JSON.parse(JSON.stringify(it)), { editOf: it.id, sentenceEdited: it.sentenceEdited!==false, spokeOnce: false }); keep(); go("s1"); },
   meetWith() { go("meet", { meetId: S.itemId }); },
   /* 받은 질문을 주소에 싣지 않고, 이 탭의 sessionStorage로 '대화 준비'에 한 번만 건넵니다(index.html의 bootFromQuery가 읽고 지움) */
   toPrep() { const it = byId(S.itemId); if (!it) return; try { sessionStorage.setItem("qp-prep-handoff", JSON.stringify({ said: it.said })); } catch (e) {} location.href = "./?view=prep" + (NW_EN ? "&lang=en" : ""); },
@@ -1634,11 +1695,12 @@ const ACT = {
   feelChip(el) { S.afterFeel = S.afterFeel === el.dataset.v ? "" : el.dataset.v; render(false); },
   saveAfter() {
     const it = byId(S.itemId), pick = S.afterPick; if (!it || !AFTER[pick]) return;
-    it.log = (it.log || []).concat({ result: pick, feel: S.afterFeel, note: String(S.afterNote || "").trim(), at: new Date().toISOString() });
+    it.log = (it.log || []).concat({ result: pick, feel: AFTER[pick].feel ? S.afterFeel : "", note: AFTER[pick].ph ? String(S.afterNote || "").trim() : "", at: new Date().toISOString() });
     const move = ["notyet", "absent", "again"].includes(pick);
     it.status = pick === "again" ? "ready" : pick;
     if (move) it.sunday = nextSundayISO();
-    save(); go("home");
+    const saved=save(); if(NW_EN)go("home");else ACT.entries();
+    if(!saved)return;
     toast(move ? `${kDate(it.sunday)} 주일로 옮겨 두었어요` : pick === "quiet" ? "열어 둔 문으로 남겨 두었어요" : "남겨 두었어요");
   }
 };
@@ -1658,10 +1720,15 @@ app.addEventListener("input", e => {
   d[f] = el.value;
   if (f === "sentence") {
     d.sentenceEdited = true;
+    const restore = app.querySelector('[data-act="restoreWord"]');
+    if(restore)restore.hidden=false;
     if(!NW_EN)app.querySelectorAll('[data-act="ics"],[data-act="copySent"],[data-act="printWord"]').forEach(b=>b.disabled=!d.sentence.trim());
   }
   if (f === "said") {
     if(!NW_EN){
+      document.getElementById("context").hidden=!d.said.trim();
+      if(!d.sentenceEdited)d.sentence="";
+      if(d.ai && d.ai.key!==aiKey(d))d.ai=null;
       document.getElementById("ccCount").textContent=el.value.length+" / 600";
       app.querySelector('[data-act="sample"]').hidden=!!el.value;
       app.querySelector('[data-act="clearSaid"]').hidden=!el.value;
@@ -1699,23 +1766,249 @@ footRefresh();
 document.querySelector(".foot").addEventListener("click", e => { const b = e.target.closest('[data-act="aiToggle"]'); if (b) { e.preventDefault(); ACT.aiToggle(); } });
 document.getElementById("helpList").innerHTML = RISKS.map(r => `<div class="protect soft"><b>${esc(RISK_NAME[r.k] || "보호가 먼저입니다")}</b><span>${esc(r.text)}</span></div>`).join("");
 
-/* 본 화면의 '이번 주 준비 시작하기'(next-week.html?start=1)로 오면 바로 첫 단계를 엽니다. 쓰던 준비가 있으면 그것을 이어요. */
-let startNow = false, exampleNow = false;
+/* 한국어 준비 화면 */
+const fullCard=VIEW.card;
+const valley = `<svg aria-hidden="true" class="hilltop" viewBox="0 0 408 124" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="wash"><stop stop-color="#faf9f4"/><stop offset=".26" stop-color="#faf9f4" stop-opacity="0"/><stop offset=".78" stop-color="#faf9f4" stop-opacity="0"/><stop offset="1" stop-color="#faf9f4"/></linearGradient>
+  <g id="cypress"><path fill="#44705b" d="M0 0c-8-3-6-16-4-28q2-10 4-13 3 4 5 15Q9-3 0 0"/><path stroke="#193f34" stroke-width="1.25" d="M0 5v-32m0 18 3-7m-3 4-3-6"/></g>
+</defs>
+<circle cx="170" cy="60" r="35" fill="#f4dfaf"/>
+<path d="M74 78q13-3 29-3t28 1m15-31h32m-51 4h16m101-10h23m-11-5h31" stroke="#dfc79c" stroke-width="1.4"/>
+<path fill="#dfdfcc" d="M0 100q39-7 74-20t68 4q48-21 78 0 67-42 94-31 30 13 94 27v27H0"/>
+<path fill="#b7c7ae" d="M0 82q74-31 184 15 65-10 105-20 67-15 119 3v29H0Z"/>
+<path fill="#97b098" d="M0 87q75 2 136 10t131-9q69-21 141 6v16H0"/>
+<path d="M67 94q32-12 87-11m148-5q40-8 76 2" stroke="#76917d"/>
+<g><use href="#cypress" transform="translate(151 97) scale(1.16 1.18)"/><use href="#cypress" transform="translate(139 97) scale(.89 .83)"/><use href="#cypress" transform="translate(273 95) scale(1.1 1.52)"/><use href="#cypress" transform="translate(286 94) scale(.91 1.06)"/><use href="#cypress" transform="translate(298 94) scale(.79 .8)"/></g>
+<g stroke="#214d40" stroke-width="1.35">
+<path d="M199 21V6m-5 5h10" stroke-width="1.9"/>
+<path fill="#fff7e3" d="M189 62V43h20v18l13 12v24h-46V73Z"/>
+<path fill="#2d5948" d="m187 44 12-24 12 24z"/>
+<path d="M196 53v-3a3 3 0 0 1 6 0v3" fill="#c88d43"/>
+<path d="M221 72h40v25h-40Z" fill="#efe1bf"/>
+<path fill="#35634f" d="m199 54 45 1 20 18h-43l-22-16-23 17h-5z"/>
+<path d="M193 97V83a6 6 0 0 1 12 0v14" fill="#285444"/>
+<circle cx="199" cy="68" r="3.7" fill="#e0a752"/>
+<path fill="#d49c51" d="M230 88v-6a2.5 2.5 0 0 1 5 0v6zm10 0v-6a2.5 2.5 0 0 1 5 0v6zm10 0v-6a2.5 2.5 0 0 1 5 0v6z"/>
+</g>
+<path fill="#688b6c" d="M0 110q126-23 197-15 84-1 211 9v7H0Z"/>
+<path fill="#e4c184" d="M197 95h8q-14 6 15 13l-24 6q-23-11 1-19"/>
+<path fill="#faf9f4" d="M0 101q105 1 169 9 53 10 110-2t129-8v24H0Z"/>
+<g stroke="#39584c" stroke-width="1.4"><path d="M84 43q6 0 10 3 3-6 10-7m4-10q5 0 8 3 2-5 7-5m157-9q6-1 8 2 3-4 9-5"/><path d="M40 102q64-11 118-3m120 2 43-4m-192 6 19 1m127 1-17 2"/></g>
+<path fill="url(#wash)" d="M0 24h408v100H0Z"/>
+</svg>`;
+function moodClue(d){
+ if(d.mood==="curious")return "정말 그런지 선생님에게 물어보고 싶어 해요.";
+ return MOODS.find(x=>x.k===(d.mood||"unsure"))?.d||"";
+}
+const noteHeading=(title,subtitle)=>`<div class="sheet-title"><div><p>${subtitle}</p><h1>${title}</h1></div>${valley}</div>`;
+function directEntry() {
+  const d=S.d || (S.d=DB.draft||newDraft());
+  if(S.aiWait)return `<section class="sheet">${noteHeading("첫마디를 준비하고 있어요","다음 주일 대화 준비")}
+    <div class="cs-wait" role="status"><span class="cs-spin" aria-hidden="true"></span><p>잠시만 기다려 주세요.</p>
+    <button class="link-btn" type="button" data-act="aiSkip">기다리지 않고 바로 보기</button></div></section>`;
+  const protect=DB.items.some(x=>urgentOf(x).length && ["ready","absent","notyet"].includes(x.status));
+  return `<div class="sheet">
+    ${protect?'<button type="button" class="cc-urgent" data-act="entries">보호가 먼저인 기록 확인하기 ›</button>':""}
+    ${noteHeading('<label for="said">아이가 어떤 말을 했나요?</label>',"다음 주일 대화 준비")}
+    <p class="intro" id="noName">이름과 학교, 연락처는 빼고 아이가 한 말을 적어 주세요.</p>
+    <div class="notepaper">
+      <textarea id="said" data-f="said" maxlength="600" rows="4" aria-describedby="noName" autocomplete="off" placeholder="기억나는 만큼만 적어도 괜찮아요.">${esc(d.said)}</textarea>
+      <div class="note-tools">
+        <button type="button" class="soft" data-act="sample" ${d.said?"hidden":""}>${icon("pencil")} 서아의 예시 넣기</button>
+        <button type="button" class="soft" data-act="clearSaid" ${d.said?"":"hidden"}>지우기</button>
+        <small id="ccCount">${d.said.length} / 600</small>
+      </div>
+    </div>
+    <div id="risk" data-k="${esc(riskKey(d.said))}">${riskHtml(d.said)}</div>
+    <div class="context" id="context" ${d.said.trim()?"":"hidden"}>
+     <label>나이대<select id="agePick" required>
+       <option value="">골라 주세요</option>
+       ${AGES.map(x=>`<option ${x===d.age?"selected":""}>${esc(x)}</option>`).join("")}
+     </select></label>
+     <label>말할 때의 마음<select id="feelingPick" aria-describedby="clue">
+       ${MOODS.map(x=>`<option value="${x.k}" ${x.k===(d.mood||'unsure')?"selected":""}>${esc(x.t)}</option>`).join("")}
+     </select></label>
+     <small id="clue">${esc(moodClue(d))}</small>
+    </div>
+    <p class="privacy">${icon("lock")} ${aiOn()?`이 기기에 저장돼요. ‘첫마디 보기’를 누르면 질문과 나이대, 마음을 AI(Claude)에 보내 초안을 받아요. ${aiBtn()}`:aiLine()}</p>
+    <div class="paper-go">
+      <button class="soft" type="button" data-act="quick">${icon("chat")} 지금 건넬 말이 필요해요</button>
+      <button type="button" class="btn" data-act="next" ${d.said.trim()?"":"disabled"}>첫마디 보기 ${icon("right")}</button>
+    </div>
+  </div>`;
+}
+if(!NW_EN){
+app.addEventListener("change",e=>{
+ if(!S.d||!["agePick","feelingPick"].includes(e.target.id))return;
+ S.d.age=document.getElementById("agePick").value;
+ S.d.mood=document.getElementById("feelingPick").value;
+ if(S.d.ai && S.d.ai.key!==aiKey(S.d))S.d.ai=null;
+ document.getElementById("clue").textContent=moodClue(S.d);
+ if(!S.d.sentenceEdited)S.d.sentence="";
+ keep();
+});
+ACT.sample=()=>{
+ if(!S.d.said){
+   S.d=Object.assign(newDraft(),{said:samplePet,age:"초등 저학년",mood:"curious"});
+   keep();render(false);document.getElementById("agePick").focus({preventScroll:true});
+ }
+};
+ACT.clearSaid=()=>{
+ S.d=newDraft();DB.draft=null;save();
+ render(false);document.getElementById("said").focus();
+};
+ACT.next=()=>{
+ if(!S.d?.said.trim())return;
+ if(!S.d.age&&!urgentOf(S.d).length){
+   toast("나이대를 골라 주세요.");
+   document.getElementById("agePick").focus();return;
+ }
+ if(urgentOf(S.d).length){
+   const mood=MOODS.find(x=>x.k===S.d.mood);
+   Object.assign(S.d,{type:mood?.type||"unsure",grief:!!mood?.grief});
+   commit();return;
+ }
+ ACT.mood({dataset:{k:S.d.mood||"unsure"}});
+};
+
+}
+function finalWord(it){
+  const upcoming=["ready","notyet","absent"].includes(it.status), F=FIELDS(it);
+  const log=(it.log||[]).filter(x=>AFTER[x.result]);
+  const kd=iso=>{const t=new Date(iso);return isNaN(t)?"":`${t.getMonth()+1}월 ${t.getDate()}일`};
+  return `<section class="sheet">
+    ${riskAll(it)}
+    ${noteHeading(upcoming?"다음 주일에 건넬 한마디":"그날 건넨 한마디",esc(kDate(it.sunday))+" 주일")}
+    <p class="intro asked">“${esc(short(it.said,94))}”</p>
+    <div class="notepaper answer">
+      ${upcoming?`<textarea aria-label="내가 건넬 한마디" id="sentence" data-f="sentence" maxlength="400" rows="3" placeholder="아이에게 건넬 말을 적어 주세요.">${esc(it.sentence)}</textarea>
+         <label class="edit-hint" for="sentence">${icon("pencil")} 문장을 눌러 내 말투로 고쳐 보세요.</label>`:`<blockquote>${esc(it.sentence)}</blockquote>`}
+    </div>
+    ${it.sentenceFromAi?'<p class="privacy">AI 초안이에요. 아이에게 맞게 고쳐 주세요.</p>':it.ai?.status==="fail"?'<p class="privacy">AI 초안 없이 검토한 문장으로 보여 드려요.</p>':""}
+    <div class="paper-go finish">
+      <details class="extras"><summary>복사·인쇄 등 더 보기</summary>
+        <button type="button" class="cs-row" data-act="copySent">한마디 복사하기</button>
+        ${upcoming?`<button class="cs-row" type="button" data-act="ics"><span>주일 알림 넣기<small>달력에는 건넬 말만 들어가요.</small></span></button>`:""}
+        <button class="cs-row" data-act="printWord" type="button">한마디만 인쇄하기</button>
+        <button class="cs-row" data-act="goDeep" type="button">아이의 마음과 관련 자료 살펴보기</button>
+        <button class="cs-row" type="button" data-act="notes"><span>정리해 두기<small>${esc(F.sure)}, ${esc(F.split)}, ${esc(F.unknown)}</small></span></button>
+      <button class="cs-row" type="button" data-act="practice"><span>소리 내어 한 번 말해 보기<small>말한 그대로 적으면 ${who(it)}의 말을 받아 주었는지 비춰 봐요</small></span></button>
+      <details class="cs-det"><summary class="cs-row"><span>교역자께 여쭐 한 줄<small>복사해서 문자로 보내요</small></span></summary>
+        <div class="stack stack-sm cs-detin"><p>${esc(pastorLine(it))}</p><div class="btn-row"><button class="btn ghost sm" type="button" data-act="copyPastor">복사하기</button></div></div></details>
+      <button class="cs-row" type="button" data-act="toPrep"><span>AI 준비 카드 받아 보기<small>대화 준비 화면으로 옮겨요. 거기서 ‘준비 카드 만들기’를 누를 때만 AI로 보내져요</small></span></button>
+        ${upcoming?`<button type="button" class="cs-row" data-act="restoreWord" ${it.sentenceEdited?"":"hidden"}>처음 문장으로 되돌리기</button>`:""}
+        ${upcoming?'<button type="button" class="cs-row" data-act="edit">질문과 나이, 마음 수정하기</button>':""}
+      </details>
+      <button type="button" class="btn" data-act="finishWord">${upcoming?"준비 마치기":"목록으로"} ${icon("tick")}</button>
+    </div>
+        ${log.length ? `<section class="stack stack-sm"><p class="label">남긴 기록</p>${log.map(x => `<div class="card"><p class="small muted">${esc(kd(x.at))} · ${esc(AFTER[x.result].t)}${x.feel ? ` · ${esc(x.feel)}` : ""}</p>${x.note ? `<p class="moment">${esc(x.note)}</p>` : ""}</div>`).join("")}</section>` : ""}
+  </section>`;
+}
+function wordCard(){
+ const it=byId(S.itemId);
+ if(!it||urgentOf(it).length||S.card<cardsFor(it).length-1)return fullCard();
+ return finalWord(it);
+};
+function openWord(it,fromList){
+ const end=urgentOf(it).length?0:cardsFor(it).length-1;
+ go("card",{itemId:it.id,card:end,fromList,resAt:0,sentEdit:false});
+}
+if(!NW_EN){
+VIEW.card=wordCard;
+ACT.view=el=>{const it=byId(el.dataset.id);if(it)openWord(it,true)};
+ACT.goDeep=()=>go("card",{card:0,sentEdit:false,fromList:true});
+ACT.writeWord=()=>openWord(byId(S.itemId),S.fromList);
+ACT.finishWord=()=>{
+ const it=byId(S.itemId);
+ if(!it||(["ready","notyet","absent"].includes(it.status)&&!String(it.sentence||"").trim())){
+   toast("건넬 말을 한 줄 적어 주세요.");
+   document.getElementById("sentence")?.focus();
+   return;
+ }
+ if(!save())return;
+ ACT.entries();
+ if(it.status==="ready")toast("이 기기의 ‘준비한 말’에 담았어요.");
+};
+ACT.home=()=>{S.d=DB.draft||newDraft();go("s1",{fromList:false,delId:null})};
+ACT.plan=ACT.home;
+const before=document.getElementById("before");
+before.querySelector("summary").textContent="이용 안내";
+before.append(document.getElementById("sources"));
+before.insertAdjacentHTML("beforeend",'<button type="button" class="soft" id="teacherMeet">교사 모임 10분 함께 하기 →</button><a href="feel.html">절기와 그림</a>');
+document.getElementById("contacts").hidden=false;
+document.getElementById("footHome").hidden=true;
+document.getElementById("openList").onclick=()=>{if(!S.aiWait)ACT.entries()};
+document.getElementById("teacherMeet").onclick=()=>{if(!S.aiWait)ACT.meet()};
+// 한 번에 한 결과만 보여 주고, 선택하지 않은 결과의 개인 메모는 저장하지 않는다.
+const followTexts={
+ more:['아이가 이야기를 더 들려줬군요.','마음에 남은 한마디가 있다면 선생님만 알아볼 수 있게 적어 두세요.'],
+ quiet:['조용히 들었다고 해서 대화가 끝난 건 아니에요.','아이가 나중에 먼저 말을 꺼낼 수도 있어요. 오늘은 이 한마디면 충분해요.','그 얘기 또 하고 싶으면 언제든 말해.'],
+ notyet:['아직 말을 못 꺼냈어도 괜찮아요.','준비한 말은 그대로 두고 다음 주일에 다시 볼 수 있어요.'],
+ absent:['다음에 만날 때 이야기를 이어 가세요.','한 주가 지나도 아이는 선생님이 기억해 준 걸 느낄 수 있어요.','그때 네 질문, 계속 생각했어.'],
+ later:['아이가 먼저 말을 꺼냈군요.','기다려 준 시간이 아이에게 어떤 도움이 됐는지 한 줄 남겨 보세요.'],
+ again:['다음 주일에 다시 말을 건네 보세요.','준비했던 한마디를 다시 읽고 지금 아이에게 맞게 고칠 수 있어요.']
+};
+function followResponse(){
+ const k=S.afterPick, a=AFTER[k];
+ if(!a)return "";
+ const [title,text,line]=followTexts[k];
+ const move=["notyet","absent","again"].includes(k);
+ return `<div class="follow-response">
+  <div class="follow-advice" role="status">
+   <p>${esc(title)} ${esc(text)}</p>
+   ${line?`<blockquote>“${esc(line)}”</blockquote>`:""}
+  </div>
+  ${a.feel||a.ph?`<details class="journal" ${(a.feel&&S.afterFeel)||(a.ph&&S.afterNote)?"open":""}>
+   <summary>${a.feel?"내 마음과 메모 남기기":"메모 남기기"} <small>선택</small></summary>
+   ${a.feel?`<label for="feel">그때 선생님 마음은 어땠나요?</label>
+    <select id="feel"><option value="">남기지 않기</option>${FEELS.map(f=>`<option ${S.afterFeel===f?"selected":""}>${esc(f)}</option>`).join("")}</select>`:""}
+   ${a.ph?`<label for="afterNote">기억해 두고 싶은 한 줄</label>
+    <textarea data-f="afterNote" id="afterNote" rows="2" maxlength="400" placeholder="${esc(a.ph.replace(/^예: /,""))}">${esc(S.afterNote)}</textarea>`:""}
+  </details>`:""}
+  <div class="follow-save"><span>${k==="quiet"?"‘열어 둔 문’에 보관해요.":move?esc(kDate(nextSundayISO()))+" 주일":"‘열린 순간’에 보관해요."}</span>
+   <button class="btn" type="button" data-act="saveAfter">${move?"다음 주일로 옮기기":"기록 남기기"}</button></div>
+ </div>`;
+}
+VIEW.after=()=>{
+ const it=byId(S.itemId);if(!it)return VIEW.entries();
+ const choices=afterFor(it.status);
+ return `<section class="sheet follow">
+  <p class="past-word">${esc(kDate(it.sunday))} 주일에 준비한 대화</p>
+  <p class="past-question">“${esc(it.said)}”</p>
+  <details class="journal recollect"><summary>준비했던 첫마디</summary><p>“${esc(it.sentence)}”</p></details>
+  <h1><label for="outcome">${it.status==="quiet"?"그 뒤로 어떻게 됐나요?":"그날 대화는 어땠나요?"}</label></h1>
+  <select id="outcome" aria-controls="followResult"><option value="" disabled ${S.afterPick?"":"selected"}>가장 가까운 상황을 골라 주세요</option>${choices.map(k=>`<option value="${k}" ${S.afterPick===k?"selected":""}>${esc(AFTER[k].t)}</option>`).join("")}</select>
+  <div id="followResult">${followResponse()}</div>
+ </section>`;
+};
+app.addEventListener("change",e=>{
+ if(S.view!=="after")return;
+ const field=e.target;
+ if(field.id==="outcome"&&afterFor(byId(S.itemId).status).includes(field.value)){
+   S.afterPick=field.value;
+   document.getElementById("followResult").innerHTML=followResponse();
+ }
+ if(field.id==="feel"&&(!field.value||FEELS.includes(field.value)))S.afterFeel=field.value;
+});
+}
+function updateHead(){
+ const list=document.getElementById("openList");
+ list.hidden=S.view==="entries"||S.view==="card"||!!S.aiWait;
+ list.innerHTML=icon("book")+" 준비한 말"+(DB.items.length?" "+DB.items.length:"");
+ document.querySelectorAll(".foot details[open]").forEach(x=>x.open=false);
+}
+
+let startNow = false;
 try {
   const u = new URL(location.href);
-  if(!NW_EN && u.searchParams.get("example")==="pet"){
-    exampleNow=true;u.searchParams.delete("example");history.replaceState(null,"",u.pathname+u.search+u.hash);
-  }
   if (u.searchParams.has("start")) { startNow = true; u.searchParams.delete("start"); history.replaceState(null, "", u.pathname + u.search + u.hash); }
 } catch (e) {}
 /* 본 화면 첫 화면의 상담서('오늘 받은 질문이 있나요?')에서 '다음'을 누르면, 적은 말을 주소에 싣지 않고 이 탭의 sessionStorage로 한 번만 건네받아 '누가 물었나요?'부터 엽니다 */
 let hand = null;
 try { hand = JSON.parse(sessionStorage.getItem("qp-counsel-handoff") || "null"); sessionStorage.removeItem("qp-counsel-handoff"); } catch (e) {}
 if (hand && String(hand.said || "").trim()) { S.d = Object.assign(newDraft(), { said: String(hand.said).trim().slice(0, 600) }); keep(); go("s2"); }
-else if (exampleNow) {
-  if(hasDraft()){go("home");toast("쓰던 질문을 보관했어요. 이어서 준비하거나 지운 뒤 예시를 열어 주세요.")}
-  else {S.d=Object.assign(newDraft(),{said:samplePet});go("s1")}
-}
+else if (!NW_EN) { S.view="s1"; S.d=DB.draft||newDraft(); render(false); }
 else if (startNow) { if (DB.draft && String(DB.draft.said || "").trim()) ACT.resume(); else ACT.start(); }
 else render(false);
 })();
