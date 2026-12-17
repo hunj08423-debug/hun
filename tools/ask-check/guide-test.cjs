@@ -246,6 +246,103 @@ async function run(){
   const halves=[{id:"a",kind:"영상",title:"교재 1 · 창세기 1~11장"},{id:"b",kind:"영상",title:"교재 2 · 창세기 12~50장"}];
   const half=(portion,subject="창세기")=>[...thread.shortlist({subject,portion,format:"영상",series:"교재",theme:true},halves).ids].join();
   check("본문 전반부와 후반부 구별",half("앞")==="a" && half("뒤")==="b" && half("","창세기 13장")==="b");
+
+  {
+  // 대화의 일반 조건만 점검한다. 특정 자료 제목이나 실제 대화 시험의 정답은 사용하지 않는다.
+  const update=(state,q,info={})=>thread.plan(q,[{q:"이전 발화",ids:[],state}],info);
+  const context=thread.plan("중학생과 볼 환경 영상이 필요해요",[],{intent:{topic:"환경",search:"바다 쓰레기"}}).state;
+  const constrained=update(context,"그걸 열한 분 안에 끝까지 보여 주고 싶어요.",{continues:false}).state;
+  check("보충 요청으로 기존 대상과 주제를 잃지 않음",constrained.topic==="환경" && constrained.age==="중학생" && constrained.duration==="11분" && constrained.full);
+  check("새 주제의 검색에 기존 단서를 넣지 않음",!thread.query(update(context,"다른 질문이에요. 서양 건축이 궁금해요.").state,"건축").includes("환경"));
+  check("명시적으로 대상이 교체되면 과거 후보 만료",!update({...context,focus:"old"},"계획을 변경해 음악을 찾습니다.",{continues:true,intent:{link:"교체"}}).state.focus);
+  check("보류 요청만 이어 말해도 주제 유지",update(context,"없으면 다른 자료를 권하지 마세요.").state.topic==="환경");
+  const withoutArticle=update(context,"기사는 제외하고요.").state;
+  check("제외 조건이 요청 매체를 덮지 않음",withoutArticle.format==="영상" && thread.reject(withoutArticle,{kind:"기사"})==="형태");
+  check("수사로 적은 시간과 인원 구분",formatCase("어르신 두 분과 열두 분 안에 볼 영상").duration==="12분" && !formatCase("어른 세 분이 함께 갑니다").duration && thread.seconds("이십삼 분 오 초")===1385);
+  const slot=update({...context,clip:true},"상영에 다섯 분을 비워 둘게요. 완편 한 편만요.").state;
+  check("시간표에 확보한 분량과 전체 상영",slot.duration==="5분" && slot.full && !slot.clip && !thread.reject(slot,{kind:"영상",seconds:300}) && thread.reject(slot,{kind:"영상",seconds:301})==="시간");
+  check("시간 배정과 인원 구분",formatCase("여덟 분을 할애할 수 있어요.").duration==="8분" && !formatCase("초대 손님 네 분을 모셔요.").duration);
+  check("앱 요청에 책 제외",thread.reject(formatCase("스마트폰 앱을 찾아주세요"),{kind:"책"})==="형태");
+  check("경청 전환은 추천 카드 상태 초기화",update({...context,focus:"old"},"지금은 그냥 제 말만 들어 줘요.").listen && !update(context,"제 말만 들어 줘요.").state.format);
+  check("정체 불명 지시어 확인",thread.plan("친구가 보여 준 그걸 건네도 괜찮을까요?",[]).question?.key==="자료명");
+  const empty={say:"아래 자료를 권해요.",picks:[],more:["관련 책"]};
+  thread.reconcile({state:{},pool:{message:"없음"}},empty,[],[]);
+  check("카드 없을 때 허위 안내 제거",empty.say==="없음" && !empty.more.length);
+  const go=[{picks:[{it:{name:"견학"},why:"아이와 보세요."}],say:"아이들이 좋아해요."}];
+  thread.checkExtra({state:{age:"시니어"}},go);
+  check("어른 동행자에게 어린이 활동을 단정하지 않음",!go[0].say.includes("아이") && !go[0].picks[0].why);
+  const safety=thread.childSafety("저는 고1이고 부모님한테 비밀로 만나자고 했어요.");
+  check("비밀 만남 안내는 후속 질문에서도 유지",safety==="meeting" && thread.childSafety("거기서 약속할까요?",[{q:"",state:{childSafety:safety}}])==="meeting");
+  }
+  {
+    // 임의의 자료와 분류 결과로 검사한다. 실제 지능검사 문항·자료 ID에 의존하지 않는다.
+    const log=[];
+    const step=(q,intent={},continues=true)=>{
+      const t=thread.plan(q,log,{intent,continues});
+      if(!t.related||t.replaces)log.length=0;
+      thread.remember(log,{q,state:t.state});
+      return t;
+    };
+    step("새벽 시장에 관한 영상을 찾아요",{topic:"새벽 시장",detail:"새벽 시장"});
+    step("오래된 철문이 장면에 나옵니다",{detail:"오래된 철문"});
+    step("공연장은 빼 주세요",{omit:"공연장",detail:"위조한 단서"});
+    step("청년들과 볼게요.");
+    const t=step("시간은 십이 분을 사용할 수 있어요.",{},false);
+    check("시간만 바꾸는 새 발화",t.related&&t.state.duration==="12분"&&t.state.format==="영상");
+    check("분류기가 중간 단서를 봄",log.length===3&&thread.forSort(log).includes("오래된 철문"));
+    check("사용자가 말한 단서와 모델 추정 분리",t.state.details.includes("새벽 시장")&&!t.state.details.includes("위조한 단서"));
+    check("제외 단서는 검색하지 않음",t.state.omit.includes("공연장")&&!thread.query(t.state,"찾아 주세요").includes("공연장"));
+    const next=step("새 질문입니다. 다른 가정의 식탁 이야기예요.",{link:"새로"},false);
+    check("기억과 제한 초기화",!next.state.duration&&!next.state.omit.length&&!thread.forSort(log).includes("철문"));
+    const docs={a:{title:"살림",note:"오래된 철문"},b:{title:"철문",note:"새벽 시장 오래된 철문"},c:{title:"운동회"}};
+    const order=thread.compareEvidence(["a","b","c"],t.state,id=>docs[id]);
+    check("서로 다른 발화의 단서로 비교",order[0]==="b"&&order.length===3);
+    const turn={pool:{message:"자료 부족"},state:{}};
+    const decide=(say,status)=>thread.decision(turn,{say,status},[]);
+    check("역할 거절은 검색 실패와 구분",decide("이 연습실에서는 대화 연습만 도울 수 있습니다.")==="refused");
+    check("답변이 불완전할 때 재시도",decide("","match")==="invalid");
+    check("조건을 확인할 수 없는 상태 구분",decide("근거가 부족해요.","unverified")==="unverified");
+    check("모호한 조건은 한 번 더 확인",decide("몇 살인가요?","clarify")==="clarify");
+    check("실제 자료 없음과 필터 탈락을 구분",decide("없어요","no_match")==="no-match"&&thread.decision(turn,{say:"추천"},[],1)==="filtered");
+    check("보호 안내는 일반 오류로 교체하지 않음",!thread.decision({...turn,danger:true},{status:"refused"},[]));
+  }
+  {
+    const draft={status:"match",picks:[{id:"doc1",basis:"서로 다른 문서"}]};
+    const pool={sent:new Set(["doc1","doc2"]),lines:{doc1:"서로 다른 문서",doc2:"교량과 운하의 역사"}};
+    const state={goal:"자료",one:true,format:"책"};
+    const turn={state,pool,related:true};
+    const past=[{q:"도시의 산업을 다룬 개론서가 있을까요?"}];
+    const q="그중에서 공장 말고 오래된 교량과 운하를 함께 다룬 한 권만요.";
+    check("단순 조회는 두 번 묻지 않음",!thread.reviewReason("건축사 개론을 열어주세요",turn,draft,[]));
+    const weak={picks:[{id:"doc2",basis:"다른 후보의 근거"}]};
+    const grounded={picks:[{id:"doc2",basis:"교량과 운하의 역사"}]};
+    check("대조가 있어도 검색 1위나 근거가 분명한 근접 후보는 유지",!thread.reviewReason(q,turn,draft,past) && !thread.reviewReason(q,turn,grounded,past));
+    check("검색 순위가 다르고 인용 근거가 없을 때 검토",thread.reviewReason(q,turn,weak,past)==="weak-evidence");
+    check("목록 밖 후보는 재확인",thread.reviewReason(q,turn,{picks:[{id:"none"}]},past)==="outside");
+    check("거부한 자료를 다시 선택할 때 재확인",thread.reviewReason("방금 그 책은 말고 다른 권으로요.",turn,draft,[{ids:["doc1"]}])==="repeated");
+    const proof=thread.plan("재배포 허가가 확인된 자료만 보여 주세요.",[]).state;
+    const required={...turn,state:{...state,proof:proof.proof}};
+    check("필수 이용 조건은 1위도 검토하되 이미 보류한 경우 생략",thread.reviewReason(q,required,draft,past)==="required-evidence" && !thread.reviewReason(q,required,{status:"unverified",picks:[]},past));
+    check("분류기 용도 추정은 확정된 제약이 아님",!thread.plan("옛 언어 관련 책을 찾아요.",[],{intent:{use:"함께 보기"}}).state.use);
+    const books=[{id:"novel",title:"여행 기록",kind:"책"},{id:"film",title:"룻기 개요",kind:"영상"},{id:"short",title:"이주민을 맞는 사람들",kind:"영상"}];
+    const shortlist=q=>thread.shortlist(thread.plan(q,[]).state,books).ids;
+    check("단순히 언급된 본문은 다른 제목도 열어 둠",shortlist("룻기에서 읽은 나그네 이야기를 설명하는 영상").has("short")&&!shortlist("룻기 개요 영상만 찾아요").has("short"));
+    check("방법을 물어도 특정 시리즈에만 가두지 않음",thread.shortlist({method:true,format:"영상"},[...books,{id:"guide",kind:"영상",title:"성경을 어떻게 읽을까 3"}]).ids.has("short"));
+    check("매체 선호와 필수 요청 구분",shortlist("영상이면 좋지만 다른 자료도 좋아요").has("novel") && shortlist("주제별 시리즈 한 편이면 돼요").has("novel") && !shortlist("영상만 원해요. 짧으면 좋아요.").has("novel"));
+    check("다른 책을 소개하는 소식지의 매체는 뉴스레터",thread.plan("책을 소개하는 소식지 찾아주세요.",[]).state.format==="뉴스레터");
+    check("아이에게 직접 주는 경우에는 분류기 추정을 따르지 않음",thread.reject(thread.plan("초등부 아이가 혼자 볼 영상",[],{intent:{use:"어른 준비"}}).state,{kind:"영상",age:"어른"})==="연령");
+    check("위기·경청·되묻기는 재검토하지 않음",["danger","listen","unresolved","question","invite"].every(k=>!thread.reviewReason(q,{...required,[k]:true},draft,past)));
+    check("후보 수와 추천 요청 수 구분",!!thread.reviewReason("같은 주제의 세 권 가운데 운하에 대한 한 권만 주세요.",turn,weak,past) && !thread.reviewReason("앞서 말한 것 대신 건축과 운하가 있는 두 권을 골라주세요.",turn,weak,past));
+    const opts=[{id:"doc1",title:"오래된 도시",note:"도심의 공장과 건축가들"},{id:"doc2",title:"물의 도시",note:"오래된 다리와 운하를 소개합니다."}];
+    const proposal={status:"match",id:"doc2",basis:"다리와 운하",why:"두 시설이 모두 나와요."};
+    const result=p=>thread.reviewResult(p,opts,draft);
+    check("다른 후보의 내용으로 교체 가능",result(proposal)?.picks[0].id==="doc2");
+    check("초안 공개 없이 후보를 검토",!thread.reviewPrompt(q,turn,past,opts).includes(draft.picks[0].basis));
+    check("다른 자료 근거, 후보 밖 ID, 근거 누락 거부",!result({...proposal,basis:"도심의 공장"})&&!result({...proposal,id:"unknown"})&&!result({...proposal,basis:""}));
+    check("보류와 후속 질문은 카드 없이",result({status:"unverified",say:"제공된 설명에서는 확인하기 어려워요."})?.picks.length===0&&result({status:"clarify",say:"어느 시대를 말씀하시나요?"})?.picks.length===0);
+    check("검토 실패 시 원래 선택 보존",!result(null)&&!result({status:"other"})&&draft.picks[0].id==="doc1");
+    check("같은 선택이면 초안 보존",result({...proposal,id:"doc1",basis:"도심의 공장"})===draft);
+  }
   const ranking=search(check);
   // 검색 결과 배열은 [문항 수, 1위, 상위 5개, 상위 20개] 순. 실제 AI 최종 답변의 점수가 아니다.
   console.log({checks:passed.length,failed,mismatches,examined,captions,total:ranking.eligible,excluded:ranking.excluded,all:ranking.all,topic:ranking.topic,personal:ranking.personal,exact:ranking.exact});
