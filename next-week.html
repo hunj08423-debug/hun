@@ -318,6 +318,8 @@ html.week-ko{--page:1120px}
 .cc-routes button:hover,.cc-entry summary:hover{background:var(--accent-soft)}
 .cc-routes button:hover{transform:translateY(-2px)}
 .help-icon{vertical-align:-.21em;display:inline-block;flex:none;width:1.32em;height:1.32em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.week-ko #app svg.help-icon{height:1.32em!important;max-height:1.32em}
+.week-ko #app .cc-week>svg.help-icon{height:100%!important;max-height:100%;stroke-width:1.25}
 .week-ko .btn{gap:.52rem}
 .cc-safe{font-size:.89rem;display:flex;text-align:left;gap:.63rem;line-height:1.9;color:var(--muted);padding:1.3rem 0 .35rem;margin-top:1.1rem;border-top:1px solid var(--line)}
 .cc-safe .help-icon{margin-top:.21rem;color:var(--warm)}
@@ -1037,7 +1039,7 @@ const firstWords=[
 ];
 const samplePet="선생님, 우리 콩이가 죽었어요. 콩이도 천국에 갔어요?";
 const hasDraft=()=>!!String(DB.draft?.said || "").trim();
-const icon=name=>`<svg aria-hidden="true" class="help-icon"><use href="#cc-${name}"/></svg>`;
+const icon=name=>`<svg aria-hidden="true" class="help-icon" viewBox="0 0 ${name==="chapel"?"220 116":name==="book"?"44 40":"24 24"}"><use href="#cc-${name}"/></svg>`;
 const helpBack=()=>`<button type="button" class="back" data-act="home">← 다른 도움 보기</button>`;
 const safeNote=()=>`<div class="cc-safe">${icon("shield")}<div><b>위험한 상황은 미루지 마세요</b><div>학대 의심·범죄 신고 <a href="tel:112">112</a> 　긴급 구조·구급 <a href="tel:119">119</a></div><button type="button" class="link-btn" data-act="help">연락할 곳 보기</button></div></div>`;
 const progressHead=n=>`<div class="cc-steps"><button class="back" type="button" data-act="prev">← ${n===1?"대화 도우미":"이전"}</button>
