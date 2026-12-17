@@ -165,11 +165,12 @@ function render(turn){
  else if(turn.safety){head.textContent='먼저 함께 확인해요';article.append(el('p','',turn.say))}
  else if(turn.mode==='B'){
   head.textContent='B · 자료 찾기';
-  article.append(el('p','',turn.say));
+  if(turn.say)article.append(el('p','',turn.say));
   for(const d of turn.cards)article.append(card(d));
  }else{
   const rec=records.get(turn.work),r=window.MERE_READER.reader(turn.work);
   head.textContent='C · '+rec.name;
+  if(turn.notesOnly)article.append(el('p','warn','AI 설명을 근거와 연결하지 못했어요. 확인할 수 있는 메모를 그대로 보여드릴게요.'));
   for(const part of turn.parts){
    const p=el('p','',part.t);
    for(const id of part.r){
@@ -191,7 +192,7 @@ function render(turn){
   nav.append(button('B로 관련 자료 찾기',()=>focusChat('B',rec.work),'go'),link(rec.kind==='책'?'책 정보':'전체 영상',rec.url));
   article.append(nav);
  }
- if(!turn.safety&&!turn.help)article.append(el('div','foot','AI가 작성한 '+(turn.mode==='C'&&turn.refs.length?'설명이에요. 숫자를 눌러 근거를 확인해 보세요.':'안내예요. 선정 기록과 함께 살펴보세요.')));
+ if(!turn.safety&&!turn.help&&!turn.notesOnly)article.append(el('div','foot','AI가 작성한 '+(turn.mode==='C'&&turn.refs.length?'설명이에요. 숫자를 눌러 근거를 확인해 보세요.':'안내예요. 선정 기록과 함께 살펴보세요.')));
  log.append(box);return box;
 }
 function asksHelp(q){
