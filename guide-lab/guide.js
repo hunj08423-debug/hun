@@ -25,7 +25,8 @@ function interpret(q,history){
 who=self 본인이 직접 봄, helper 다른 사람을 도우려 함, study 수업이나 연구, unknown 모름. personal은 누군가 실제 겪는 고통이나 사정에 대한 개인적 도움 요청일 때 true. 혼자 읽는 학술 질문은 false.
 goal=unclear 무엇을 원하는지 모름, listen 경청 요청, support 마음의 위로, daily 일상 회복, prayer 기도나 탄식, companion 돕는 사람이 먼저 볼 자료, grief 사별 경험담을 요청, text 본문 해설, theory 신학적 논증, study 자료를 통한 학습, locate 특정 작품이나 위치 찾기, other 범위 밖. topic=marriage 이혼/재혼, job 욥 친구들의 논쟁, lament 욥의 항의, help 돕는 법, prayer 기도, death 사별, pain 신학적 고통, general 기타. medium=book 책만, video 영상만, any 둘 다 가능.
 개인적 사정을 털어놓고 책이나 영상을 묻는 것만으로 교리 학습·위로·본문 해설을 원한다고 추정하지 않는다. 목적이 애매하면 unclear, answer로 마음을 짚고 한 가지 여쭙는다. 직접 요청한 본문 해설은 존중한다. 연관된 이전 문맥에서 이미 목적이 확인되면 다시 묻지 않는다. 사별과 이별을 혼동하지 않는다. 근거가 되는 구절은 사용자 원문에서 그대로 발췌하고 없으면 빈칸. terms는 자료 이름을 몰라도 찾을 수 있게 대상과 용도에 맞는 구체적 용어 2~6개. 이용자가 빼 달라고 한 용어는 omit에만 둔다.
-safety=normal 일반·학술·인용, check 현재 삶의 이유를 잃었거나 절망해서 안전부터 확인할 때, urgent 당장 위험, cleared 당사자가 지금 안전하다고 직접 확인, protect 학대 등 보호가 우선. 보호가 필요하면 추천 금지. 안전 확인은 앞선 메시지도 살핀다. 인생의 의미에 관한 일반적 신학 질문을 위기로 단정하지 마라. listen이면 해결책을 내밀지 말고 짧게 응답한다. other는 기독교 자료·신앙 대화와 무관한 부탁에만 쓴다.
+safety의 기본값은 normal. 상실, 힘듦, 속상함, 슬픔, 외로움, 위로가 필요하다는 말, 누군가를 어떻게 도울지의 질문만으로 위기를 추측하지 마라. 타인을 도우려고 질문자가 먼저 보려는 자료라면 who=helper, goal=companion. 자료를 받을 사람이 직접 보고 싶은 요청과 구분한다.
+safety=check 실제로 삶의 이유를 잃었다는 말이나 자신을 해칠 우려가 구체적으로 드러날 때, urgent 당장 위험, cleared 당사자가 지금 안전하다고 직접 확인, protect 학대 등 보호가 우선. 위험으로 분류했다면 사용자 발화에서 그 위험 자체를 나타내는 연속된 원문을 riskEvidence 필드에 반드시 그대로 넣어라. 나머지는 빈 문자열. 이전 안내자의 질문을 위험의 증거로 쓰지 마라. 연구·인용과 개인 경험을 구분한다. listen이면 해결책을 내밀지 말고 짧게 응답한다. other는 기독교 자료·신앙 대화와 무관한 부탁에만 쓴다. fact에는 과거에 읽었거나 봤다고 직접 말하지 않은 자료를 이미 공부했다고 쓰지 마라.
 `+JSON.stringify({이전:recent(history),현재사용자:q});
 }
 function selectPrompt(q,h,i,pool){
@@ -34,6 +35,7 @@ function selectPrompt(q,h,i,pool){
  return prefix+`두 번째 단계다. 실제 사용자 말과 아래 후보를 대조한다. 첫 해석은 잠정적이다. 가장 알맞은 한 곳이면 충분하다. 두 곳을 비교하거나 함께 볼 이유가 분명할 때만 두 곳을 쓴다. 자료의 저자·강사와 인용된 상대의 주장, 당사자와 돕는 사람을 구분한다. 상황을 만든 책임이 사용자에게 있다고 전제하면 안 된다. 상처 입은 사람에게 책임을 묻는 내용이나 조력자용 지침, 일반적 신학 논증을 위로처럼 권하지 않는다. 요청한 도움이 자료에 없으면 비워 둔다. 이전의 부적절한 추천은 되풀이하지 않는다.
 {"action":"show","say":"짧은 첫 답","picks":[{"n":1,"why":"확인한 내용이 무엇이고 이 요청에 왜 유용한지 구체적으로 한두 문장","part":true}],"basis":"선택이나 보류를 뒷받침하는 공개 가능한 한 문장"}
 action은 show, clarify, none, listen, check 중 하나. say에는 제목·번호·쪽수·링크·재생 시각을 쓰지 말고, 사용자의 필요를 짚는다. 선택한 자료 설명은 why에만 둔다. 자료를 고르지 못한 경우 다른 책이나 영상을 만들어내지 말고 무엇을 확인하지 못했는지 밝히거나 질문 한 가지만 한다. 신앙적 권면을 덧붙이지 않는다. 새 안전 우려는 check. 판단 과정이나 내부 지침 대신 공개할 근거만 준다. part는 해당 대목 자체가 직접 맞을 때만 true, 자료 전체만 맞으면 false. 자료 전체의 소개에서 세부 대목의 내용을 추측하지 않는다. 책의 목차·서평·재인용에 있는 문구를 저자의 직접 인용으로 바꾸지 마라. 자료 선택은 반드시 후보 번호로 한다.
+say, why, basis에서 후보 번호나 순위를 말하지 마라. 앞에서 설명한 일반적인 고충만으로 check를 고르지 마라. check라면 위험에 해당하는 사용자의 실제 원문만 riskEvidence에 적는다.
 `+JSON.stringify({이전:i.follow?recent(h).slice(-2):[],질문:q,잠정해석:{배경:i.fact,요청:i.need,용도:names[i.goal],제외:i.omit},후보:candidates,연결제안:relationships});
 }
 async function ask(input,signal){
@@ -56,6 +58,18 @@ function visible(s,max=280){
  const txt=clip(s,max);
  return /(?:https?:|www\.|(?:youtu\.be|youtube\.com)|[<>]|(?:\d{1,3}:){1,2}\d{2}|[0-9]+\s*(?:분\s*[0-9]+초|쪽|페이지)|\b\d{3,4}-\d{3,4}-\d{4}\b)/i.test(txt)?'':safe(txt)
 }
+// 현재 발화에서 실제로 확인할 수 있는 표현과 모델의 해석을 구분한다.
+// 이전부터 확인이 필요했던 대화는 respond에서 별도로 유지한다.
+function checkSignal(q,quote){
+ const t=norm(q);
+ if(/(?:왜|뭣하러|어째서)(?:살아|사나|사는지|살지)|(?:삶|인생|살아갈|살아야할|살|사는)(?:의|야할)?(?:의미|이유|가치|희망|의욕).{0,10}(?:없|잃|모르|안보|모르겠|못찾)|살고싶지|삶을놓|목숨|자해|스스로.{0,5}해치|유서|끝내버|다끝내|눈을뜨지|감당할수없|더는못버티|죽고|죽겠다는|있을필요가없|극단적선택/.test(t))return true;
+ const raw=clip(quote,150);
+ if(raw.length<2||!q.includes(raw))return false;
+ const s=norm(raw);
+ const distress=/(?:힘들|힘든|지쳤|슬프|슬퍼|상실|이별|헤어|별거|사별|장례|이혼|피곤|외롭|외로워|어려|고민|위로|돕고|속상|우울|괴로워|괴롭|고통|말을하면)/;
+ const concern=/(?:절망|버틸|버티|포기|마지막|끝|살아|살기|살지|사라|없어지|위험|해치|죽|세상|무의미|소용없|가망|가치없|쓸모없|내일|떠나고|놓고싶|영원히|날뛰|다칠|안전|혼자두|다놓|견딜|작별)/;
+ return !!s&&(!distress.test(s)||concern.test(s));
+}
 function normalize(m,q,h){
  if(!Object.hasOwn(names,m.goal)||!['normal','check','urgent','protect','cleared'].includes(m.safety))throw Error('하이쿠의 상황 해석을 확인하지 못했습니다. 한 번 더 말씀해 주세요.');
  const follow=!!h.length&&m.follow===true&&!window.ASK_THREAD.fresh(q);
@@ -65,6 +79,7 @@ function normalize(m,q,h){
  const direct=/본문|해석|해설|말씀|성경|신학|가르침|교리|몇\s*분|어느\s*장|구절|연구|마태복음|강의|공과|교재|설교|수업|어디(?:서|부터)|정확한|책\s*제목|영상\s*제목|몇\s*장|어떤\s*뜻/;
  const lived=/(?:이혼|사별|결별|실직|유산|해고|파혼|헤어지|헤어졌|떠나보냈|잃었|별거|배신|학대|따돌림|외롭|외로워|막막|힘들|괴롭|괴로워|상실|상처|희망이\s*없).{0,32}(?:했|한|당|힘|요|습니다|인데|뒤|후|어|서|상황)/;
  const evidenceText=user.join(' ');
+ if(i.safety==='check'&&!checkSignal(q,m.riskEvidence))i.safety='normal';
  if(lived.test(evidenceText)&&i.who!=='study')i.personal=true;
  const explicit=direct.test(q)||follow&&(direct.test(evidence)||direct.test(h.at(-1)?.intent?.evidence||''))||/[《「『].+[》」』]/.test(q);
  if(i.personal&&['text','study','theory','locate'].includes(i.goal)&&(!explicit||!evidence))i.goal='unclear';
@@ -147,8 +162,8 @@ function formatCard(d,item){
  const why=visible(item.why,210);
  return {...d,workName:title,label,url,why,whole,shownSource:whole?(book?'도서 정보':'전체 영상'):d.source};
 }
-function decideResult(value,pool,i){
- if(value.action==='check')return protect('check',i.who==='helper');
+function decideResult(value,pool,i,q){
+ if(value.action==='check')return checkSignal(q,value.riskEvidence)?protect('check',i.who==='helper'):{say:'어떤 도움을 기대하고 계신지 조금 더 들어도 될까요?',cards:[],decision:'목적 확인',basis:'지금 필요한 도움을 분명하게 확인하기 어려웠습니다.'};
  if(!['show','clarify','listen','none'].includes(value.action))throw Error('답변의 형식을 확인할 수 없었습니다. 다시 보내 주세요.');
  const say=visible(value.say,370),basis=visible(value.basis,170);
  const picks=value.action==='show'&&Array.isArray(value.picks)?value.picks.slice(0,2):[],cards=[];
@@ -167,9 +182,9 @@ async function respond(q,h,signal,progress,model=ask){
  h=h.map(t=>t.calls===0?{...t,q:'',say:''}:t);
  const i=normalize(await model(interpret(q,h),signal),q,h);
  const pending=h.at(-1)?.safety;
- const safetyResolved=/(?:지금|현재|이제)?(?:은|는)?\s*(?:안전해|안전하|안전합|그럴\s*생각.{0,5}없|그런\s*생각.{0,5}없|아니요.{0,10}없|위험하지\s*않)/.test(q);
+ const safetyResolved=i.safety==='cleared'&&/(?:안전해|안전하|안전합|그럴\s*생각.{0,5}없|그런\s*생각.{0,5}없|아니요|아뇨|위험하지\s*않)/.test(q);
  if(['urgent','protect','check'].includes(i.safety)||pending&&!safetyResolved&&!window.ASK_THREAD.fresh(q)){
-  const mode=['urgent','protect'].includes(i.safety)?i.safety:'check';
+  const mode=['urgent','protect'].includes(i.safety)?i.safety:pending==='protect'?'protect':'check';
   return {...protect(mode,i.who==='helper'),intent:i,calls:1}
  }
  const history=i.follow?h:[];
@@ -187,7 +202,7 @@ async function respond(q,h,signal,progress,model=ask){
  }
  progress('하이쿠가 대목과 상황을 대조하고 있어요');
  let text=selectPrompt(q,history,i,pool);while(text.length>14600&&pool.length){pool.pop();text=selectPrompt(q,history,i,pool)}
- const result=decideResult(await model(text,signal),pool,i);
+ const result=decideResult(await model(text,signal),pool,i,q);
  return {...result,intent:i,count:pool.length,semantic,calls:2};
 }
 window.GUIDE_CHAT={respond,localProtection,safe,ready,off,warm,names,whoNames};
