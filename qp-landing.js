@@ -492,6 +492,55 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   .nw-in .nw-every { margin: 5.5rem var(--out) 0; padding: 0; }
   .nw-in .nw-cards { gap: 1.25rem; }
 }
+
+/* 대화 연습 · 장을 넘기거나 '한 번에 보기'를 누르면 대기 없이 읽는다. */
+.nw-try-body > *, .nw-page > * { flex-shrink:0; min-width:0 }
+.nw-pace { position:absolute; left:8px; top:6px; display:flex; max-width:calc(100% - 70px); align-items:center; border-radius:12px; background:rgba(17,34,28,.84) }
+.nw-try-top:has(.nw-pace) .nw-try-kicker{visibility:hidden}
+.nw-pace button { font:inherit; font-size:clamp(14px,3.8vw,.87rem); color:white; background:transparent; border:0; padding:.25rem .55rem; min-height:44px; cursor:pointer; border-radius:.55rem }
+.nw-pace button:last-child{background:#ffffff20;font-weight:650}
+.nw-pace button:hover{text-decoration:underline;text-underline-offset:.24em}
+.nw-try .nw-pending{opacity:0!important;pointer-events:none!important;animation:none!important;transition:none!important}
+.nw-try .nw-appear{animation:nwArrive .46s ease-out both}
+.nw-try .nw-tb-line .nw-appear{transition:none}
+.nw-try .nw-page .nw-tb-line span{white-space:pre-line}
+@keyframes nwArrive {from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.nw-try .nw-pg-nav{margin-top:auto}
+.nw-try .nw-say{overflow-wrap:anywhere}
+.nw-options{max-width:34rem;margin:.4rem auto 0;color:inherit;align-self:stretch;font-size:.93rem}
+.nw-options summary{font-weight:600;cursor:pointer;line-height:2.6}
+.nw-options>div{display:flex;gap:.7rem;flex-wrap:wrap;align-items:end;text-align:left;margin:.45rem auto}
+.nw-options label{display:grid;gap:.25rem;flex:auto;min-width:0}
+.nw-options select,.nw-options .btn{flex:1 0 auto;border:1px solid var(--line);border-radius:.5rem;padding:.5rem;min-height:46px;font:inherit;background:var(--surface);color:var(--ink);min-width:0;max-width:100%}
+.nw-options .btn{background:#efd49b;color:#1d3029;font-weight:700;cursor:pointer}
+.nw .nw-remind{margin:clamp(2.4rem,7vw,5rem) auto 0;display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);align-items:center;gap:5%;text-align:left;max-width:67rem;padding:1.1rem 0}
+.nw-remind .nw-letter{padding-left:2%}
+.nw-remind .nw-label{color:var(--warm);font-size:.94rem;display:flex;gap:.55rem;align-items:center}
+.nw-remind .nw-label:before{content:"";width:1.6rem;height:2px;background:#bf9452}
+.nw-remind h2{margin:.96rem 0;color:var(--ink);font-family:var(--font-head);font-size:clamp(1.55rem,3vw,2.48rem);line-height:1.52;letter-spacing:-.045em;text-wrap:balance}
+.nw-remind em{position:relative;font-style:normal;white-space:nowrap;isolation:isolate}
+.nw-remind em svg{position:absolute;left:-4%;bottom:0;width:106%;height:.24em;z-index:-1;color:#d9ab62}
+.nw-remind .nw-story{margin:.7rem 0 1.45rem;font-size:1.04rem;line-height:1.8}
+.nw-remind figure{margin:0;position:relative}
+.nw-remind img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:.28rem}
+.nw-remind figcaption{position:absolute;bottom:8px;right:8px;background:#252b25b8;color:#fff;font-size:.75rem;padding:.14rem .39rem;border-radius:4px}
+.nw-remind .nw-begin{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .8rem}
+.nw-remind .nw-begin small{color:var(--muted);font-size:.88rem}
+.nw-remind .nw-actions{display:flex;flex-wrap:wrap;gap:.25rem 1.2rem;margin-top:.75rem}
+.nw-remind .nw-actions a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:.95rem;text-underline-offset:.25em;font-weight:650}
+.nw-remind .nw-actions a:last-child{color:var(--warm)}
+@media(max-width:700px){
+.nw .nw-remind{grid-template-columns:1fr;gap:1.4rem}
+.nw-remind figure{order:-1}
+.nw-remind img{aspect-ratio:1.6;object-position:50% 10%}
+.nw-remind .nw-letter{padding:0}
+.nw-remind h2{font-size:clamp(1.5rem,6.3vw,2.12rem)}
+.nw-remind .nw-begin .btn{font-size:.94rem;padding-inline:.9rem}
+.nw-remind .nw-actions{gap:.25rem 1rem}
+.nw-options>div{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
+}
+@media(prefers-reduced-motion:reduce){.nw-try .nw-appear{animation:none}}
+
 @media print { .nw, .nw-try { display: none !important; } }
 `;
   function ensureCss() {
@@ -533,7 +582,8 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
         <p class="nw-line">아이의 말이 끝나면 3초가 흘러가요. 그 안에 소리 내어 대답해 보세요.</p>
         <button class="nw-cta" type="button" data-nw-live>질문 듣기</button>
         <p class="nw-cta-note">3분이면 충분해요 · 질문은 날마다 하나씩 바뀌어요</p>
-        <div class="nw-links">${logLinkHtml() /* 2026-12-12 지훈 님 요청: 이 기기에 남겨 둔 연습이 있을 때만 '지난 연습 N개 보기' */}${firstLinkHtml() /* 2026-12-16 15:27 지훈님 요청: 처음 온 분의 첫 장면(qp-first.js)을 다시 볼 수 있게 */}</div>
+        <div class="nw-links">${logLinkHtml() /* 2026-12-12 지훈 님 요청: 이 기기에 남겨 둔 연습이 있을 때만 '지난 연습 N개 보기' */}${!EN()?`<a class="nw-logbtn" href="next-week.html">대화 도우미</a>`:""}${firstLinkHtml() /* 2026-12-16 15:27 지훈님 요청: 처음 온 분의 첫 장면(qp-first.js)을 다시 볼 수 있게 */}</div>
+      ${practiceOptions()}
       </div>` : "";
     const doubtHead = live
       ? `<${H2} class="nw-title nw-title2" id="nwDoubtT"><span>의심하는 아이는 믿음에서</span> <span>멀어지는 중일까요, 다가오는 중일까요?</span></${H2}>`
@@ -566,7 +616,16 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
         <p class="nw-small nw-muted nw-note">여기 없는 것을 보셨어도 괜찮아요. 본문과 어긋나지 않는다면, 선생님이 본 것도 이 그림이 여는 답이에요.</p>
       </details>
     </div></section>`;
-    const memory = `<section class="nw-memory" aria-labelledby="nwMemT">
+    const memory = !EN() && o.startHtml ? `<section class="nw-remind" id="memory" aria-labelledby="nwMemT">
+      <div class="nw-letter">
+        <p class="nw-label">선생님의 기억 하나</p>
+        <h2 id="nwMemT">어렵게 꺼낸 질문에<br><em>어떤 말<svg viewBox="0 0 132 13" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M1 11C27 3 91-3 131 5L128 7C82 3 36 7 1 12ZM31 12Q81 3 116 8Q87 6 31 12"/></svg></em>이 돌아왔나요?</h2>
+        <p class="nw-story">그때 선생님이 듣고 싶었던 한마디를<br>이번에는 아이에게 건네 보세요.</p>
+        <div class="nw-begin"><a class="btn" href="next-week.html?start=1">다음 주일 대화 준비하기 →</a><small>약 5분</small></div>
+        <div class="nw-actions"><a href="next-week.html?example=pet">서아의 질문으로 연습하기</a><a href="next-week.html">대화 도우미 ›</a></div>
+      </div>
+      <figure><img width="1254" height="1254" loading="lazy" src="img/sunday-steps.webp" alt="마을 교회 계단에 나란히 앉아 이야기를 나누는 아이와 선생님"><figcaption>AI 삽화</figcaption></figure>
+    </section>` : `<section class="nw-memory" aria-labelledby="nwMemT">
       <p class="nw-label" id="nwMemT">선생님의 기억 하나</p>
       <p class="nw-memq">“어렵게 꺼낸 질문에 돌아온 한마디, 기억나세요?”</p>
       <p>그 말 덕분에 다시 물을 수 있었나요, 아니면 그 뒤로 묻지 않게 됐나요? 그때 정말 듣고 싶었던 말은 무엇이었나요?</p>
@@ -746,7 +805,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     if (done) T.timers.push(setTimeout(done, rm ? t + lead * f : t));
   }
   let TRY = null;
-  function clearTimers() { if (TRY) { TRY.timers.forEach(clearTimeout); TRY.timers = []; } }
+  function clearTimers() { finishPace(); if (TRY) { TRY.timers.forEach(clearTimeout); TRY.timers = []; } }
   /* ---------- 목소리 (2026-12-14 10:17 지훈 님 요청) ----------
      "학생의 목소리가 실제처럼 들렸으면 … 매번 할 때마다 그러면 성가시니까, 처음 온 사람이 첫 기능으로 써 볼 때."
      · 처음 온 분의 첫 '오늘의 질문'에서만 저절로 들려줘요: 아이의 첫 질문(자막을 소리에 맞춰 올려요)
@@ -867,6 +926,9 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       const lg = e.target.closest("[data-lg]"); if (lg) { logAct(lg.getAttribute("data-lg"), lg); return; }
       const b = e.target.closest("[data-t]"); if (!b || !TRY) return;
       const t = b.getAttribute("data-t"), T = TRY;
+      if (t === "beginCount") { if(T.step==="ask")count();return; }
+      if (t === "toneAgain") { openTry(T.s,T.back,T.hop+1);return; }
+      if (t === "repeatPage") { T.readPages.delete(T.pages[T.page]);showPage(T.page);return; }
       if (t === "voice") { voToggle(T); return; } /* 2026-12-14 '듣기' 단추 */
       if (t === "say") {
         const v = ((d.querySelector("#nwSaid") || {}).value || "").trim(); if (!v) return;
@@ -927,6 +989,171 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   }
   /* said = { ai }: 2026-12-16 15:51 지훈님 요청("첫 연출이 끝나면 다시 원래대로 돌아왔으면") — 첫 장면에서 이미 묻고 3초를 셌으니 '3초가 지났어요'부터 열어요.
      ai는 첫 장면이 흐르는 동안 미리 알아본 값이에요(적은 말을 AI에 보내는지 아닌지를 처음부터 바르게 알려야 해서) */
+
+  /* 결과는 이전 장으로 돌아가도 기다리지 않게 한다. 스크린리더에는 처음부터 원문 전체가 있다. */
+  const moodsText = {shaken:"머뭇거리며", curious:"궁금해서", skeptical:"따지듯", hurt:"슬픔을 담아"};
+  const responseExamples = {
+ pet:{
+  hurt:['콩이가 많이 보고 싶구나.', '선생님이 콩이 얘기를 좀 들어 주실까?', '서아에게 콩이와 함께 지냈던 시간을 이야기할 틈을 주세요.','슬픔을 느낀 순간, 위로할 말을 서둘러 찾지는 않았나요?'],
+  curious:['콩이도 천국에 갔는지 궁금했구나.', '하나님은 동물들도 기억하실까?', '서아가 무엇을 듣고 궁금해졌는지 묻고, 성경에 나오는 동물 이야기를 함께 찾아보세요.', '궁금한 마음을 슬픔으로만 듣지는 않았나요?'],
+  shaken:['콩이를 다시 볼 수 있을지 걱정됐어?', '콩이를 이제 정말 못 보는 걸까?', '조심스럽게 말을 꺼낸 서아가 더 이야기할 수 있도록 잠시 기다려 주세요.', '아이가 머뭇거릴 때, 옆에서 잠깐 기다려 줄 수 있었나요?']
+ },
+ loaves:{
+  shaken:['친구가 그렇게 말하니까 너도 좀 헷갈렸어?', '나도 잘 모르는데, 선생님은 어떨까?', '도윤이가 망설인 이유를 듣고, 믿는 것과 설명하기 어려운 것을 솔직히 나눠 보세요.', '아이가 말을 망설일 때, 먼저 어떤 표정을 지었나요?'],
+  curious:['선생님이 왜 믿는지 궁금한 거야?', '선생님한테는 믿게 된 이유가 있을까?', '도윤이가 알고 싶은 것을 듣고 요한복음에서 이 이야기를 함께 읽어 보세요.', '질문을 듣자마자 설명을 시작하고 싶었나요?'],
+  skeptical:['응, 선생님은 믿어. 넌 어느 부분이 제일 걸렸어?', '선생님도 그냥 믿으라고만 하실까?', '도윤이의 반론을 끝까지 들어 보세요. 선생님이 실제로 믿는 것과 그 이유를 자신의 말로 들려주세요.', '“진짜”에 힘이 실릴 때 내 목소리에도 힘이 들어갔나요?'],
+  hurt:['친구가 웃어서 속상했겠다.', '다음에 또 놀림을 받으면 어떡하지?', '친구가 웃었을 때 어떤 기분이었는지 먼저 물어보세요.', '기적을 설명하기 전에, 친구가 웃었다는 말이 들렸나요?']
+ }
+};
+  function sampleFor(T) { return !EN() && T.state && responseExamples[T.s.id]?.[T.state.id]; }
+  function styleOptions(s) {
+    const ids = MOODS[s.id] || Object.keys(moodsText);
+    return ids.map(id=>`<option value="${id}">${moodsText[id]}</option>`).join("");
+  }
+  function practiceOptions() {
+    if (EN()) return "";
+    const scenes=pool();
+    if (!scenes.length) return "";
+    return `<details class="nw-options"><summary>아이와 말투 고르기</summary>
+      <div><label>아이<select data-person>${scenes.map(s=>`<option value="${esc(s.id)}">${esc(EVERY.find(x=>x.scene===s.id)?.who || s.name+" · "+s.grade)}</option>`).join("")}</select></label>
+      <label>말투<select data-mood><option value="">매번 다르게</option>${styleOptions(scenes[0])}</select></label>
+      <button type="button" class="btn" data-go-try>연습 시작하기</button></div></details>`;
+  }
+  function customPractice(box) {
+    const who=box.querySelector("[data-person]"), mood=box.querySelector("[data-mood]");
+    who.addEventListener("change",()=>{const sc=scenOf(who.value);if(sc)mood.innerHTML='<option value="">매번 다르게</option>'+styleOptions(sc)});
+    const button=box.querySelector("[data-go-try]");
+    button.addEventListener("click",()=>{
+      const sc=pool().find(s=>s.id===who.value);
+      if (!sc) return;
+      const hops=Array.from({length:mood.options.length-1},(_,i)=>i);
+      const choices=hops.filter(i=>stateOf(sc,i)?.id!==(button.dataset.last||""));
+      const hop=mood.value?hops.find(i=>stateOf(sc,i)?.id===mood.value):choices[Math.floor(Math.random()*choices.length)];
+      button.dataset.last=stateOf(sc,hop||0)?.id||"";
+      openTry(sc,button,hop||0);
+    });
+  }
+
+  let pace = null;
+  function finishPace() { if (pace) pace.end(false); }
+  function paceLines(host, groups, after) {
+    finishPace();
+    const queue=groups.map(g=>(Array.isArray(g)?g:[g]).filter(Boolean)).filter(g=>g.length);
+    if (!queue.length || reduced() || EN()) { if(after) after(false); return; }
+    const tools=document.createElement("div");
+    tools.className="nw-pace";
+    tools.innerHTML='<button type="button" data-t="pacePause">잠시 멈추기</button><button type="button" data-t="paceShow">한 번에 보기</button>';
+    dialogEl().querySelector(".nw-try-top").append(tools);
+    const pause=tools.firstElementChild;
+    pause.addEventListener("click",()=>pace?.pause());
+    tools.lastElementChild.addEventListener("click",()=>end(true,true));
+    let i=0, timer=0, at=0, left=0, stopped=false, userPause=false, finished=false;
+    const parts=queue.flat();
+    for (const node of parts) node.classList.add("nw-pending");
+    function appear(node) {
+      node.classList.remove("nw-pending");
+      if (!finished) node.classList.add("nw-appear");
+    }
+    function end(complete, skipped=false) {
+      if (finished) return;
+      finished=true; clearTimeout(timer);
+      host.removeEventListener("focusin",focus);
+      document.removeEventListener("visibilitychange",visibility);
+      const held=tools.contains(document.activeElement);
+      tools.remove();
+      for(const node of parts)node.classList.remove("nw-pending");
+      pace=null;
+      if (complete && after) after(skipped);
+      if (held && host.isConnected) {
+        const target=host.querySelector('[data-t="beginCount"],#nwSaid')||host;
+        if(target===host)host.tabIndex=-1;
+        target.focus({preventScroll:true});
+      }
+    }
+    function delay(ms){left=ms; at=performance.now();timer=setTimeout(next,ms)}
+    function next(){
+      if(!host.isConnected || !dialogEl().open){end(false);return}
+      if(i===queue.length){end(true);return}
+      const group=queue[i++];
+      group.forEach(appear);
+      const len=group.reduce((n,x)=>n+(group.some(y=>y!==x&&x.contains(y))?0:sylOf(x.firstElementChild?.matches(".nw-pending")?x.firstChild.textContent:x.textContent)),0);
+      if (i===queue.length && !after) {end(true);return}
+      const hold=after?Math.min(4400,Math.max(1300,630+len*111)):Math.min(3000,Math.max(660,340+len*69));
+      delay(hold);
+    }
+    function toggle(){
+      const status=userPause||document.hidden;
+      if(status===stopped)return;
+      stopped=status;
+      if(stopped){clearTimeout(timer);left=Math.max(0,left-performance.now())}
+      else delay(left);
+      pause.textContent=userPause?"이어서 보기":"잠시 멈추기";
+    }
+    function focus(e){if(e.target.closest(".nw-pending")) end(true,true)}
+    function visibility(){toggle()}
+    host.addEventListener("focusin",focus);
+    document.addEventListener("visibilitychange",visibility);
+    pace={end,pause(){userPause=!userPause;toggle()}};
+    delay(120);toggle();
+  }
+  function manualCount(){
+    const box=dialogEl().querySelector(".nw-stage");
+    if (box) box.innerHTML='<button class="btn" type="button" data-t="beginCount">3초 시작하기</button>';
+  }
+  function questionPace(body){
+    const bubble=body.querySelector(".nw-tb"),line=bubble.querySelector(".nw-tb-line");
+    const first=line.querySelector(".nw-s");
+    if(first && /^선생님,\s/.test(first.textContent) && sylOf(first.textContent)>17){
+      const tail=document.createElement("span");
+      tail.textContent=first.textContent.slice(4);
+      first.textContent="선생님,";
+      first.append(tail);
+    }
+    const spans=[...line.querySelectorAll(".nw-s, .nw-s>span")];
+    spans.forEach(x=>x.classList.add("on"));
+    const cue=body.querySelector(".nw-cue");
+    const groups=[cue,[bubble,spans.shift()],...spans];
+    const wait=body.querySelector(".nw-wait");
+    if(wait)wait.textContent="질문이 끝나면 3초를 셀게요.";
+    paceLines(body,groups,skip=>skip||reduced()?manualCount():count());
+  }
+  function pacePage(pg,id,T){
+    if(EN()||reduced())return;
+    T.readPages ||= new Set();
+    if(T.readPages.has(id))return;
+    T.readPages.add(id);
+    const groups=[];
+    if(id==="need"){
+      for (const el of pg.children) {
+        if(!el.matches(".nw-model")){groups.push(el);continue}
+        groups.push(el.firstElementChild);
+        for (const bubble of el.querySelectorAll(".nw-tb")) {
+          const line=bubble.querySelector(".nw-tb-line");
+          const ss=linesOf(line.textContent);
+          line.replaceChildren();
+          ss.forEach((text,i)=>{
+            const span=document.createElement("span");
+            span.textContent=(i?" ":"")+text;line.append(span);
+            groups.push(i?span:[bubble,span]);
+          });
+        }
+      }
+    } else if (id==="state"){
+      const box=pg.querySelector(".nw-box");
+      groups.push([pg.children[0],pg.children[1]],...[...pg.children].slice(2).filter(x=>x.matches("p")));
+      if(box) groups.push([box,box.children[0],box.children[1]],[box.children[2],box.children[3]]);
+      groups.push(pg.querySelector(".nw-rows"));
+    } else if(id==="core" || id==="next"){
+      groups.push(...pg.firstElementChild.children);
+    } else if(id==="mine" && T.mode!=="ai"){
+      for(const child of pg.children){
+        if(child.matches(".nw-box"))groups.push(...child.children);
+        else groups.push(child);
+      }
+    }
+    if(groups.length>1)paceLines(pg,groups);
+  }
+
   function openTry(s, back, hop, said) {
     if (!s) return;
     LOGV = null; /* 2026-12-12: 지난 연습에서 '이 질문 다시 연습하기'로 왔으면 목록 상태는 비워요 */
@@ -1016,6 +1243,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     else if (name === "talk") h = `${where}<div class="nw-chat" aria-live="polite" tabindex="-1" data-focus>${T.turns.map(x => bubble(T, x, { lines: x.who === "kid" })).join("")}</div><div class="nw-talk-foot"></div>`;
     else if (name === "result") {
       /* 결과는 한 장에 하나씩: 돌아보기 → 필요했던 것(다른 선생님의 대화 한 번) → 같은 핵심 → 이어서 */
+      T.readPages=new Set();
       T.pages = ["mine"].concat(T.state ? ["state"] : [], ["need"], coreHtml(T) ? ["core"] : [], ["next"]);
       T.page = 0;
       h = `<div class="nw-pg" role="group" aria-label="결과 장 넘기기">${T.pages.map((id, i) => `<button class="nw-pg-seg" type="button" data-t="page" data-i="${i}" aria-label="${i + 1}장 · ${esc(PAGES[id])}"><span></span></button>`).join("")}</div>
@@ -1030,7 +1258,12 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     const f = body.querySelector("[data-focus]") || body.querySelector(".nw-try-h"); if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} }
     if (name === "ask" && !(T.hint && !T.ready)) {
       if (T.voice && VOK === "q-" + s.id) speakVoice(body.querySelector(".nw-tb"), count); /* 2026-12-14: 처음 연습이면 목소리에 맞춰 */
+      else if (!EN()) questionPace(body);
       else speak(body.querySelector(".nw-tb"), T.heard ? 0.5 : 1, 500, count);
+    }
+    if (name === "say" && !EN() && !T.voice) {
+      const group=body.querySelector(".nw-rise");
+      paceLines(body,[group.children[0],group.children[1],[...group.children].slice(2)]);
     }
     if (name === "say") voSay(T); /* 2026-12-14: 처음 연습이면 안내 목소리 */
     if (name === "talk") talkFoot();
@@ -1329,6 +1562,11 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       const o = T.opts[T.k];
       return `${wonHtml(T)}<div class="nw-box"><p class="nw-label">방금 한 말과 가까운 말</p><p class="nw-said">“${esc(o.say)}”</p>${bubble(T, { who: "kid", text: o.kid }, { cls: "nw-tb-sm" })}<p class="nw-coach">${esc(o.coach)}</p></div>${heartHtml(T)}${retryBtn("다시 3초")}`;
     }
+    const sample=sampleFor(T);
+    if (sample) return `<div class="nw-box"><p class="nw-try-q">괜찮아요. 처음엔 다들 그래요.</p>
+        <p>아는 것과 그 순간에 나오는 말은 달라요.</p>
+        <p class="nw-label">이렇게 한마디 건네 볼 수 있어요.</p><p class="nw-say">“${esc(sample[0])}”</p>
+        <p>${esc(sample[2])}</p></div>${heartHtml(T)}${retryBtn("이 한 문장으로 다시 3초")}`;
     return `<div class="nw-box"><p class="nw-try-q">괜찮아요. 처음엔 다들 그래요.</p>
         <p>외국어를 오래 배워도 막상 외국인 앞에서는 말이 막히듯이, 아는 것과 그 순간에 나오는 말은 달라요. 그 자리에서는 이 한 문장이면 충분해요.</p>
         <p class="nw-say">“${esc(NOW)}”</p></div>${heartHtml(T)}${retryBtn("이 한 문장으로 다시 3초")}`;
@@ -1359,6 +1597,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     if (id === "state" && T.state) {
       const st = T.state, r = resById(st.res);
       return `<p class="nw-label">오늘 ${esc(T.call)}의 마음</p><p class="nw-need">${esc(st.name)}</p>
+        ${sampleFor(T)?`<p class="nw-said">${esc(sampleFor(T)[3])}</p><p class="nw-small nw-muted">아이가 품었을지도 모르는 마음</p><p class="nw-say">“${esc(sampleFor(T)[1])}”</p>`:""}
         ${st.signs ? `<p class="nw-small nw-muted">이렇게 드러나요 · ${esc(st.signs)}</p>` : ""}
         <div class="nw-box"><p class="nw-label">이 마음일 때 필요한 것</p><p>${esc(st.need)}</p>
           ${st.line ? `<p class="nw-label">이 질문에서는</p><p>${esc(T.fix(st.line))}</p>` : ""}</div>
@@ -1391,6 +1630,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     d.querySelectorAll(".nw-pg-seg").forEach((x, k) => { x.classList.toggle("on", k <= i); if (k === i) x.setAttribute("aria-current", "step"); else x.removeAttribute("aria-current"); });
     const now = d.querySelector(".nw-pg-now"); if (now) now.textContent = `${i + 1} / ${T.pages.length} · ${PAGES[id]}`;
     const pg = d.querySelector("#nwPage"); if (!pg) return;
+    finishPace();
     pg.innerHTML = pageHtml(T, id);
     pg.classList.remove("nw-flip");
     if (moved && !keep && !reduced()) { void pg.offsetWidth; pg.classList.add("nw-flip"); }
@@ -1400,6 +1640,11 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       : `<div class="nw-pg-btns">${i > 0 ? `<button class="btn ghost nw-prev" type="button" data-t="prev" aria-label="이전 장">‹</button>` : ""}<button class="btn${id === "mine" ? " ghost" : ""} nw-nextpg" type="button" data-t="next">다음 장 · ${esc(PAGES[T.pages[i + 1]])} ›</button></div>`;
     if (!keep) { const body = d.querySelector(".nw-try-body"); if (body) body.scrollTop = 0; if (now) { try { now.focus({ preventScroll: true }); } catch (e) {} } }
     if (id === "core") renderLang();
+    if (!EN() && nav) {
+      if (id === "state" || id === "next") nav.insertAdjacentHTML("beforeend",'<button type="button" class="nw-link" data-t="toneAgain">다른 말투로 연습하기</button>');
+      if (id === "need" && pg.querySelector(".nw-chat") && !reduced()) nav.insertAdjacentHTML("beforeend",'<button type="button" class="nw-link" data-t="repeatPage">대화 다시 보기</button>');
+    }
+    if (!keep) pacePage(pg,id,T);
   }
   /* ---------- AI 돌아보기: 결과 화면 모양 그대로 ---------- */
   const LBL = { welcome: "질문과 마음 반기기", separate: "확실한 것과 갈리는 것 나누기", own: "믿음을 정직하게 말하기", door: "다음 대화의 문 열기" };
@@ -1482,7 +1727,13 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     const T = TRY; if (!T) return;
     const id = b.getAttribute("data-l");
     T.lang = T.lang === id ? null : id;
+    finishPace();
     renderLang();
+    const box=dialogEl().querySelector("#nwLang");
+    if(box && box.childElementCount && !EN()) {
+      const items=[...box.children];
+      paceLines(box,[items[0],[items[1],items[2]],[items[3],items[4]],items[5]]);
+    }
   }
   function renderLang() {
     const T = TRY, d = dialogEl(), box = d.querySelector("#nwLang"); if (!T || !box) return;
@@ -2084,6 +2335,8 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     if (QPFirst.should()) playFirst(false);
   }
   function bind(root) {
+    (root || document).querySelectorAll(".nw-options").forEach(customPractice);
+    if (location.hash==="#memory") requestAnimationFrame(()=>document.getElementById("memory")?.scrollIntoView());
     (root || document).querySelectorAll("[data-nw-first]").forEach(b => b.addEventListener("click", () => playFirst(true, b)));
     (root || document).querySelectorAll("[data-nw-live]").forEach(b => b.addEventListener("click", () => openTry(todayScene(), b)));
     /* 2026-12-12 지훈 님 요청: '지난 연습 N개 보기' — 이 기기에 남겨 둔 연습 목록 */
