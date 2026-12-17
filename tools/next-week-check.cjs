@@ -24,12 +24,14 @@ function load(en=false) {
   });
   ctx.window=ctx;
   vm.runInContext(read('qp-content.js'),ctx);
+  vm.runInContext(read('ask-search-info.js'),ctx);
+  vm.runInContext(read('ask-hybrid.js'),ctx);
   if(en){
     ctx.QP_LANG='en'; ctx.QP_EN={T:t=>t,ui:{},re:[],walk(){}};
     vm.runInContext(read('next-week-en.js'),ctx);
   }
   vm.runInContext(page.slice(0,page.lastIndexOf('})();'))+
-    'Object.assign(window,{cardPlan,maskPII,ACT,VIEW,S,DB,byId,quickText,cardsFor,defaultSentence,checkedDraft,matchScenes,SCENES,AGES,MOODS,RESX,ageFits,urgentOf});})();',ctx);
+    'Object.assign(window,{cardPlan,maskPII,ACT,VIEW,S,DB,byId,quickText,cardsFor,defaultSentence,checkedDraft,matchScenes,SCENES,AGES,MOODS,RESX,ageFits,urgentOf,audience,teacherFirst,resCard});})();',ctx);
   return ctx;
 }
 async function check(){
@@ -40,11 +42,12 @@ async function check(){
   let max=0,count=0;
   const verify=(site,d)=>{
     const {prompt,ids}=site.cardPlan(d);
-    assert(prompt.length<16000 && ids.length<=16);
+    assert(prompt.length<16000 && ids.length<=5);
     assert(prompt.includes(d.said));
-    assert(ids.every(id=>site.RESX[id] && site.ageFits(d,id) && prompt.includes(id+' | ')));
+    assert(ids.every(id=>site.RESX[id] && (site===q ? site.audience(d,id) : site.ageFits(d,id)) && prompt.includes(id+' | ')));
     assert.equal(new Set(ids).size,ids.length);
-    if(['vent','unsure','hurt'].includes(d.mood))assert.equal(ids.length,0);
+    if(site===q && site.teacherFirst(d))assert(ids.every(id=>site.audience(d,id)==='teacher'));
+    if(site.urgentOf(d).length)assert.equal(ids.length,0);
     max=Math.max(max,prompt.length);count++;
   };
   for(const [,text,age,mood] of cases)verify(q,sample(q.maskPII(text).t,mood,age));
@@ -107,7 +110,21 @@ async function check(){
   assert(!past.first);assert.equal(past.sentence,ai.sentence);
   assert.equal(checkedDraft(raised,{...ai,res:['bp-gen','bp-luke24','bp-luke24','fake']},cardPlan(raised).ids).res.join(','),'bp-luke24');
   const guilt=sample('매일 기도했는데도 할머니가 안 나아요. 제가 기도를 잘못한 거예요?','shaken',AGES[0]);
-  assert.equal(cardPlan(guilt).ids.length,0);
+  assert(cardPlan(guilt).ids.every(id=>q.audience(guilt,id)==='teacher'));
+  // 추천 방식에 관계없이 화면의 대상은 검토한 연령과 대화 상황에서 결정한다.
+  const conversation=sample('성경을 읽고 있는데 뜻을 잘 모르겠어요.','curious',AGES[3]);
+  const intent=cardPlan(conversation,['bp-acts1','book-yancey','bp-gen','org-kacr']);
+  assert(intent.ids.includes('bp-acts1') && intent.ids.includes('book-yancey'));
+  assert(!intent.ids.includes('org-kacr') && intent.ids.length<=5);
+  const saved=checkedDraft(conversation,{...ai,res:['bp-acts1','book-yancey','bp-gen','invented']},intent.ids);
+  assert.equal(saved.res.join(','),'bp-acts1,book-yancey');
+  const resource=q.cardsFor({...conversation,ai:saved}).find(c=>c.res);
+  const output=q.resCard(resource);
+  assert.match(output,/아이와 함께 볼 자료/);assert.match(output,/선생님이 먼저 볼 자료/);
+  assert.match(output,/library.html\?res=bp-acts1/);
+  assert(!checkedDraft(conversation,{...saved,risk:'abuse'},intent.ids).res.length);
+  assert(!q.audience(conversation,'org-kacr'));
+  assert.equal(q.audience({...conversation,age:AGES[0]},'bp-acts1'),'teacher');
   const safe=checkedDraft(guilt,ai,[]);
   assert(!safe.first && !safe.sentence);
   assert.match(q.defaultSentence(guilt),/탓이 아니/);
