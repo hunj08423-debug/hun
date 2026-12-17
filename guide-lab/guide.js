@@ -36,6 +36,7 @@ function selectPrompt(q,h,i,pool){
 {"action":"show","say":"짧은 첫 답","picks":[{"n":1,"why":"확인한 내용이 무엇이고 이 요청에 왜 유용한지 구체적으로 한두 문장","part":true}],"basis":"선택이나 보류를 뒷받침하는 공개 가능한 한 문장"}
 action은 show, clarify, none, listen, check 중 하나. say에는 제목·번호·쪽수·링크·재생 시각을 쓰지 말고, 사용자의 필요를 짚는다. 선택한 자료 설명은 why에만 둔다. 자료를 고르지 못한 경우 다른 책이나 영상을 만들어내지 말고 무엇을 확인하지 못했는지 밝히거나 질문 한 가지만 한다. 신앙적 권면을 덧붙이지 않는다. 새 안전 우려는 check. 판단 과정이나 내부 지침 대신 공개할 근거만 준다. part는 해당 대목 자체가 직접 맞을 때만 true, 자료 전체만 맞으면 false. 자료 전체의 소개에서 세부 대목의 내용을 추측하지 않는다. 책의 목차·서평·재인용에 있는 문구를 저자의 직접 인용으로 바꾸지 마라. 자료 선택은 반드시 후보 번호로 한다.
 자료의 판정과 출처는 화면에서 별도로 보여준다. 승인 여부나 검증 수준을 꾸며 말하지 않는다. why는 대목에 실제로 담긴 구체적인 내용과 이 질문의 연결점을 편하게 설명한다. say, why, basis에서 후보 번호나 순위를 말하지 마라. 앞에서 설명한 일반적인 고충만으로 check를 고르지 마라. check라면 위험에 해당하는 사용자의 실제 원문만 riskEvidence에 적는다.
+질문자가 직접 말하지 않은 수업, 상담, 독서 목적이나 직업을 덧붙이지 않는다. say와 why 모두 대화하듯 '해요, 있어요, 볼까요?'로 자연스럽게 끝낸다. why 예시 "이 장에서 저자는 낯선 이에게 식탁을 내어 주는 장면을 짚어요. 환대를 일상에서 어떻게 시작할지 생각해 볼 수 있어요." 예시의 소재는 사용하지 말고 말투만 참고한다. show에서는 추천 이유인 why부터 바로 보여주므로 say는 비워도 된다.
 `+JSON.stringify({이전:i.follow?recent(h).slice(-2):[],질문:q,잠정해석:{배경:i.fact,요청:i.need,용도:names[i.goal],제외:i.omit},후보:candidates,연결제안:relationships});
 }
 async function ask(input,signal){
@@ -181,7 +182,7 @@ function decideResult(value,pool,i,q){
  }
  if(value.action==='show'&&(!cards.length||cards.length!==picks.length))return {say:'소개할 근거를 더 확인해야 해서 이번에는 자료를 권하지 않을게요.',cards:[],decision:'근거 확인 필요',basis:'답변과 검색 목록을 안전하게 연결할 수 없었습니다.'};
  if(!cards.length&&!say)throw Error('답변 문장을 확인할 수 없었습니다. 다시 보내 주세요.');
- return {say:say||'이 자료부터 살펴보셔도 좋아요.',cards,decision:({show:'자료 안내',clarify:'조금 더 듣기',none:'맞는 자료 보류',listen:'경청'})[value.action],basis}
+ return {say:cards.length&&!i.personal?'':say,cards,decision:({show:'자료 안내',clarify:'조금 더 듣기',none:'맞는 자료 보류',listen:'경청'})[value.action],basis}
 }
 async function respond(q,h,signal,progress,model=ask,safetyOnly=false){
  const early=localProtection(q,h);if(early)return {...early,calls:0};
