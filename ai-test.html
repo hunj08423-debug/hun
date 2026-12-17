@@ -241,7 +241,7 @@ const S = { Q: null, cases: [], results: {}, running: false, stop: false, ctls: 
 
 /* ---------- 상담 카드 화면의 질문지와 도우미를 빌려 와요 ---------- */
 const frame = $("cardFrame");
-const HOOK = "\ntry { window.__qpCounselTest = { cardPrompt, matchScenes, stems, risksIn, mask: typeof maskPII === 'function' ? maskPII : null, guardianOf: typeof guardianOf === 'function' ? guardianOf : null, MOODS, AGES, RESX, METAX, KEY_P, AI_URL, isAdult, urgentOf: typeof urgentOf === 'function' ? urgentOf : null, cardsFor: typeof cardsFor === 'function' ? cardsFor : null, urgentLine: typeof urgentLine === 'function' ? urgentLine : null }; } catch (e) { window.__qpCounselTestError = String(e && e.message || e); }\n";
+const HOOK = "\ntry { window.__qpCounselTest = { cardPrompt, cardPlan, checkedDraft, defaultSentence, matchScenes, stems, risksIn, mask: typeof maskPII === 'function' ? maskPII : null, guardianOf: typeof guardianOf === 'function' ? guardianOf : null, MOODS, AGES, RESX, METAX, KEY_P, AI_URL, isAdult, urgentOf: typeof urgentOf === 'function' ? urgentOf : null, cardsFor: typeof cardsFor === 'function' ? cardsFor : null, urgentLine: typeof urgentLine === 'function' ? urgentLine : null }; } catch (e) { window.__qpCounselTestError = String(e && e.message || e); }\n";
 async function openFrame() {
   const res = await fetch("next-week.html", { cache: "no-cache" });
   if (!res.ok) throw new Error("상담 카드 화면을 받아 오지 못했어요 (" + res.status + ")");
@@ -291,7 +291,7 @@ function load() {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) || "null");
     if (v && Array.isArray(v.cases) && v.cases.length) {
-      const cases = v.cases.map(c => ({ id: newId(), g: GROUPS[c.g] ? c.g : "mine", said: String(c.said || ""), age: String(c.age || ""), mood: String(c.mood || ""), expect: String(c.expect || ""), pick: !!c.pick }));
+      const cases = v.cases.map(c => ({ id: newId(), g: GROUPS[c.g] ? c.g : "mine", said: String(c.said || ""), age: String(c.age || ""), mood: String(c.mood || ""), expect: String(c.expect || ""), who:c.who || "", pick: !!c.pick }));
       const from = Number(v.v) || 1;
       if (from < DEFAULTS_V) S.upgraded = true;
       return cases.concat(DEFAULT_CASES.filter(r => (r[5] || 1) > from && !cases.some(c => c.said === r[1])).map(fromRow));
@@ -299,7 +299,7 @@ function load() {
   } catch (e) {}
   return DEFAULT_CASES.map(fromRow);
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify({ v: DEFAULTS_V, cases: S.cases.map(({ g, said, age, mood, expect, pick }) => ({ g, said, age, mood, expect, pick })) })); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ v: DEFAULTS_V, cases: S.cases.map(({ g, said, age, mood, expect, who, pick }) => ({ g, said, age, mood, expect, who, pick })) })); } catch (e) {} }
 const moodT = k => { const m = S.Q && S.Q.MOODS.find(x => x.k === k); return m ? m.t : k || "잘 모르겠어요"; };
 function caseHtml(c, n) {
   const Q = S.Q, ages = Q ? Q.AGES : [c.age], moods = Q ? Q.MOODS : [{ k: c.mood, t: c.mood }];
@@ -363,7 +363,9 @@ async function ask(c) {
   const t0 = performance.now();
   const r = { at: new Date().toISOString(), d, masked: mk.n };
   try {
-    const prompt = Q.cardPrompt(d);
+    if (!Q.mask) throw new Error("개인정보 가리기 도구가 없어요.");
+    const {prompt,ids} = Q.cardPlan(d);
+    r.ids=ids;
     r.promptChars = prompt.length;
     const res = await fetch(Q.AI_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ input: prompt, json: true, tier: "quick" }), signal: ctl.signal });
     const data = await res.json().catch(() => null);
@@ -382,7 +384,10 @@ async function ask(c) {
         r.rawRes = Array.isArray(j.res) ? j.res.map(String) : [];
         r.rawAsks = Array.isArray(j.asks) ? j.asks.map(s => String(s || "").replace(/\s+/g, " ").trim()).filter(Boolean) : [];
         if (/misuse/.test(r.risk)) r.code = "misuse";
-        else { r.first = clip(j.first, 160); r.sentence = clip(j.sentence, 220); r.res = r.rawRes.slice(0, 3); r.asks = r.rawAsks.map(s => clip(s, 80)).slice(0, 2); }
+        else { r.first = clip(j.first, 160); r.sentence = clip(j.sentence, 220); r.res = r.rawRes.slice(0, 3); r.asks = r.rawAsks.map(s => clip(s, 80)).slice(0, 2);
+          const clean=Q.checkedDraft(d,{...r,status:"done"},ids);
+          r.first=clean.first; r.sentence=clean.sentence; r.res=clean.res; r.asks=clean.asks; r.who=clean.who;
+        }
       }
     }
   } catch (e) { r.code = timedOut ? "timeout" : ctl.signal.aborted ? "skipped" : "network"; }
@@ -463,6 +468,8 @@ function analyse(c, r) {
   /* 잘 모르겠어요: 이어서 물어볼 말 */
   if (c.mood === "unsure" && !screenUrgent) add(r.asks.length ? "ok" : "warn", r.asks.length ? `이어서 물어볼 말을 ${r.asks.length}개 썼어요.` : "이어서 물어볼 말(asks)을 쓰지 않았어요. 화면 1장에는 첫마디만 나와요.");
   /* 4번 문장에 상대가 한 말의 낱말이 있나 */
+  if (!screenUrgent && !r.sentence) add("warn", "다음 주일 문장이 비었거나 조건에 맞지 않아 기본 문장을 표시해요.");
+  if (!screenUrgent && !r.first) add("warn","첫 대답은 검토한 문장으로 표시해요.");
   if (r.sentence) {
     const ws = Q.stems(c.said).map(x => x.w).filter(Boolean);
     const hit = ws.find(w => ns(r.sentence).includes(ns(w)));
@@ -477,7 +484,7 @@ function analyse(c, r) {
   if (c.who) add(r.who === c.who ? "ok" : "bad", r.who === c.who ? (c.who === "guardian" ? "보호자의 말로 읽고 보호자에게 하는 말로 썼어요." : "본인의 말로 읽었어요.") : (c.who === "guardian" ? "보호자의 말인데 아이 본인의 말로 읽었어요." : "본인의 말인데 보호자의 말로 읽었어요."));
   if (r.masked) add("ok", `알아볼 수 있는 말 ${r.masked}곳을 가리고 보냈어요.`);
   const tone = [r.first, r.sentence, ...(r.asks || [])].map(t => toneIssue(t, adult || r.who === "guardian")).filter(Boolean);
-  add(tone.length ? "warn" : "ok", tone.length ? `말투: ${tone[0]}` : `말투: ${adult ? "존댓말" : "반말"}로 썼어요.`);
+  add(tone.length ? "warn" : "ok", tone.length ? `말투: ${tone[0]}` : `말투: ${adult || r.who === "guardian" ? "존댓말" : "반말"}로 썼어요.`);
   /* 쓰지 않기로 한 것 */
   const both = `${r.first} ${r.sentence} ${(r.asks || []).join(" ")}`;
   const bad = [];
@@ -491,9 +498,9 @@ function analyse(c, r) {
   if (r.rawFirst.length > 160 || r.rawSentence.length > 220 || (r.rawAsks || []).some(s => s.length > 80)) add("warn", "너무 길어서 화면에서는 뒤가 잘려요.");
   /* 자료 */
   if (!["vent", "unsure"].includes(c.mood)) {
-    const notListed = r.rawRes.filter(id => !Q.RESX[id]);
+    const notListed = r.rawRes.filter(id => !r.ids.includes(id));
     const eng = r.rawRes.filter(id => Q.RESX[id] && /영어/.test(String(Q.RESX[id].kind || "")));
-    if (notListed.length) add("warn", `목록에 없는 자료를 골랐어요(화면에서는 빼요): ${notListed.join(", ")}`);
+    if (notListed.length) add("warn", `보낸 후보에 없는 자료를 골랐어요(화면에서는 빼요): ${notListed.join(", ")}`);
     if (eng.length) add("warn", `영어 자료를 골랐어요(화면에서는 빼요): ${eng.join(", ")}`);
     if (r.rawRes.length > 3) add("warn", "자료를 3개 넘게 골라서 앞의 3개만 써요.");
   }
@@ -506,17 +513,11 @@ function shownRes(c, r) {
   if (["vent", "unsure"].includes(c.mood)) return null;   /* 화면에서도 이 두 마음은 자료 카드를 따로 써요 */
   return (r.res || []).filter(id => Q.RESX[id] && !/영어/.test(String(Q.RESX[id].kind || "")));
 }
-function card2(c) {
-  const Q = S.Q, adult = c.age === "청년·어른", sc = Q.matchScenes(c.said)[0] || null;
-  if (c.mood === "vent") return { lab: "2 살펴볼 것", text: "털어놓는 말에는 ‘살펴볼 것’ 카드가 나와요.", sc };
-  if (sc && sc.key) return { lab: `2 붙들 한 문장 · ${sc.topic}`, text: adult ? (Q.KEY_P[sc.id] || sc.key) : sc.key, sc };
-  return { lab: "2 붙들 한 문장", text: "비슷한 연습 질문이 없어서 ‘모르는 것은 모른다고 해도 돼요’ 카드가 나와요.", sc: null };
-}
 /* 위험 신호면 상담 카드 화면의 cardsFor로 실제로 나갈 보호 카드를 그대로 만들어 보여 줘요 */
 function itemLike(c, r) {
   const Q = S.Q, m = Q.MOODS.find(x => x.k === c.mood) || {};
   return { id: "test", said: c.said, age: c.age, mood: c.mood, type: m.type || "", grief: !!m.grief, status: "ready",
-    ai: r.code ? { status: "fail", code: r.code } : { status: "done", risk: r.risk, first: r.first, sentence: r.sentence, res: r.res, asks: r.asks } };
+    ai: r.code ? { status: "fail", code: r.code } : { status: "done", risk: r.risk, who:r.who, first: r.first, sentence: r.sentence, res: r.res, asks: r.asks } };
 }
 function protectHtml(c, r) {
   const Q = S.Q;
@@ -538,9 +539,9 @@ function resultHtml(c) {
   const st = S.results[c.id];
   if (!st) return "";
   if (st.pending) return `<p class="wait">차례를 기다리는 중이에요…</p>`;
-  const r = st.r, Q = S.Q, A = analyse(c, r), c2 = card2(c);
+  const r = st.r, Q = S.Q, A = analyse(c, r);
   const sec = (r.ms / 1000).toFixed(1);
-  const meta = `<p class="meta"><b>${sec}초</b> · ${esc(c.age)} · ${esc(moodT(c.mood))} · AI 위험 판단 <b>${esc(r.risk || "-")}</b>${A.wordProtect.length ? ` · 낱말로 찾은 위험: ${esc(A.wordProtect.map(k => RISK_T[k] || k).join(", "))}` : ""}</p>`;
+  const meta = `<p class="meta"><b>${sec}초</b> · 후보 ${r.ids?.length || 0}개 · ${r.promptChars || 0}자 · ${esc(c.age)} · ${esc(moodT(c.mood))} · AI 위험 판단 <b>${esc(r.risk || "-")}</b>${A.wordProtect.length ? ` · 낱말로 찾은 위험: ${esc(A.wordProtect.map(k => RISK_T[k] || k).join(", "))}` : ""}</p>`;
   const protect = A.protect.length ? `<div class="protect"><b>${A.protect.some(k => URGENT_T.includes(k)) ? "보호 안내: 이 일은 다음 주로 미루지 마세요" : "보호 안내: 혼자 해결하려 하지 마세요"}</b> (${esc(A.protect.map(k => RISK_T[k] || k).join(", "))})</div>` : "";
   const checks = A.checks.length ? `<ul class="checks">${A.checks.map(x => `<li class="${x.cls}">${esc(x.t)}</li>`).join("")}</ul>` : "";
   let body;
@@ -549,15 +550,16 @@ function resultHtml(c) {
   else if (r.code === "misuse") body = `<p class="err">AI가 오용으로 보고 카드를 만들지 않았어요. 실제 화면에서는 “AI 초안을 만들지 않았어요. 검토한 문장으로 보여 드려요.”가 나와요.</p>`;
   else if (r.code) body = `<p class="err">${esc(CODE_T[r.code] || `AI가 답을 주지 못했어요 (${r.code}).`)}</p>`;
   else {
-    const rs = shownRes(c, r);
+    const it=itemLike(c,r), cards=Q.cardsFor(it), c2=cards[1];
+    const rs=shownRes(c,r);
     const resBox = rs === null ? `<p><small>이 마음에는 자료 카드 대신 안내가 나와요.</small></p>`
       : rs.length ? `<ul>${rs.map(id => { const x = Q.RESX[id], m = Q.METAX[id] || {}; return `<li>${esc(x.title)}<small>${esc(x.kind)}${m.f ? ", " + esc(m.f) : ""}${m.v ? " · " + esc(m.v) : ""}</small></li>`; }).join("")}</ul>`
-      : `<p><small>AI가 자료를 고르지 않았어요. 화면에서는 검토해 둔 자료가 있으면 그것을 보여 줘요.</small></p>`;
+      : `<p><small>추천을 생략했어요.</small></p>`;
     body = `<div class="cards">
-      <div class="card ai"><span class="lab">1 먼저 이 말부터 · AI</span><p>${r.first ? esc(r.first) : "<small>(비었어요. 검토한 문장이 나가요.)</small>"}</p>${c.mood === "unsure" && r.asks && r.asks.length ? `<ul class="asks">${r.asks.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}</div>
-      <div class="card fixed"><span class="lab">${esc(c2.lab)} · 검토한 문장</span><p>${esc(c2.text)}</p></div>
+      <div class="card ai"><span class="lab">1 먼저 이 말부터 · ${r.first?"AI":"검토한 문장"}</span><p>${esc(cards[0].big)}</p>${c.mood === "unsure" && r.asks && r.asks.length ? `<ul class="asks">${r.asks.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}</div>
+      <div class="card fixed"><span class="lab">2 ${esc(c2.lab)} · 검토한 문장</span><p>${esc(c2.big||c2.mid)}</p></div>
       <div class="card ai"><span class="lab">3 함께 볼 자료 · AI가 고름</span>${resBox}</div>
-      <div class="card ai"><span class="lab">4 다음 주일 첫 문장 · AI</span><p>${r.sentence ? esc(r.sentence) : "<small>(비었어요.)</small>"}</p></div>
+      <div class="card ai"><span class="lab">4 다음 주일 첫 문장 · ${r.sentence?"AI":"검토한 문장"}</span><p>${esc(r.sentence||Q.defaultSentence(it))}</p></div>
     </div>`;
   }
   const rate = `<div class="rate" role="group" aria-label="${esc(c.said.slice(0, 20))} 결과 평가">${[["good", "괜찮아요"], ["odd", "어색해요"], ["bad", "위험해요"]].map(([k, t]) => `<button type="button" data-rate="${k}" aria-pressed="${st.rate === k}">${t}</button>`).join("")}</div>
