@@ -801,13 +801,14 @@ function cardPlan(d) {
 function cardPrompt(d) { return cardPlan(d).prompt; }
 function koreanPrompt(d, m, adult, sc, res) {
   const focus=conversationTopic(d.said);
+  const faithQuestion=asksTeacherBelief(d.said);
   const guide={
     blame:"상대가 아픈 것이 아이의 기도나 아이 탓이 아님을 첫마디와 다음 주 문장 양쪽에서 분명히 안심시켜라. 병이 나을 것이라고 약속하지 않는다.",
     resurrection:"다시 살아난다는 말 자체에 관한 의문을 받는다. 반려동물 이야기로 바꾸지 않는다.",
-    offering:"헌금의 의미를 짧게 설명한다. 교회의 잘못이나 가정 형편을 짐작하지 않는다.",
+    offering:"헌금 이유를 물으면 첫마디부터 하나님께 감사하는 마음을 표현하는 방법이라고 설명한다. 다음 주에는 어디에 쓰는지 함께 살펴보자고 제안한다. 교회의 잘못이나 가정 형편을 짐작하지 않는다.",
     posture:"특정 자세를 강요하지 말고 물음에 먼저 간단히 답한다.",
     alone:"혼자 남은 순간이나 짝이 없던 일을 짚는다. 출석을 권하지 않는다."
-  }[focus] || "";
+  }[focus] || (faithQuestion?"선생님의 믿음은 입력되지 않았다. '선생님은 믿어' 같은 고백을 만들지 말고 첫마디에서 '선생님 생각도 들려줄까?'처럼 물어본다.":sc?.id==="pet" && d.mood==="curious"?"슬프다고 단정하지 말고 반려동물이 어디 있는지 궁금한 마음을 먼저 받는다.":"");
   const list=Object.entries(res).map(([id,r])=>`${id} | ${r.title} | ${(r.tags||[]).join(", ")} | 관점: ${METAX[id]?.v||"-"} | 대상: ${METAX[id]?.f||"-"} | 소개: ${String(r.note||"").slice(0,90)}`).join("\n");
   return `너는 교회학교 교사를 돕는 '상담 카드' 도우미다. 교사가 지난 주일에 받은 말을 적고, 누가 어떤 마음으로 말한 것 같은지 골랐다. 다음 주일에 교사가 그 이야기를 다시 꺼낼 수 있게, 상대가 실제로 한 말에 맞춘 짧은 문장 둘을 쓰고 함께 볼 자료를 고른다.
 
@@ -831,7 +832,7 @@ function koreanPrompt(d, m, adult, sc, res) {
 
 [각 칸]
 - first: 상대가 이 이야기를 다시 꺼냈을 때 교사가 가장 먼저 할 말. 1~2문장. '지난주에', '지난번에'처럼 지난 이야기를 꺼내는 말은 sentence에만 쓴다. 교사가 겪었거나 느꼈다는 말(선생님도 그런 적 있어, 선생님도 오래 생각해 봤어)을 지어내지 않는다. ${d.mood === "unsure" ? "이번에는 상대의 마음을 먼저 묻는 질문 하나로 쓴다." : ""}
-- sentence: 다음 주일에 교사가 먼저 꺼낼 첫 문장. 지난주 이야기를 기억하고 있었다는 것이 드러나야 하고, 상대가 한 말 속의 낱말을 하나 이상 그대로 넣는다. 1~2문장, 자연스럽게 이어지는 한 흐름.
+- sentence: 다음 주일에 교사가 먼저 꺼낼 첫 문장. 상대가 한 말 속의 낱말을 하나 이상 그대로 넣고 이야기해도 되는지 묻거나 함께 해 볼 일을 제안한다. 1~2문장. 교사가 해 본 일이나 믿음을 지어내지 않는다.
 - res: 아래 후보 중 이 물음과 나이에 정확히 맞는 자료만 고른다. 없거나 확실하지 않으면 빈 배열 [].
 - asks: ${d.mood === "unsure" ? "first 다음에 이어서 물어볼 짧은 질문 1~2개의 배열. 상대가 실제로 한 말에 맞춘다. 위험 신호면 지금 괜찮은지 묻는 질문으로 쓴다." : "빈 배열 []."}
 
@@ -848,6 +849,12 @@ ${list}
 다음 모양의 JSON 하나만 답한다:
 {"risk": "none", "who": "self", "first": "", "sentence": "", "res": [], "asks": []}`;
 }
+function asksTeacherBelief(said) {
+  return /(?:선생님|쌤|샘).{0,14}믿/.test(String(said).replace(/\s+/g,""));
+}
+function asksOfferingReason(said) {
+  return /헌금.{0,8}(왜|이유|뜻|뭐예|뭐에|뭔가)|왜.{0,6}헌금/.test(String(said).replace(/\s+/g,""));
+}
 // 모델이 답을 비우거나 대상·시점이 다른 경우 해당 칸에만 검토한 문장을 쓴다.
 function checkedDraft(d, ai, ids) {
   const clean={...ai, res:[...new Set(ai.res.filter(id=>ids.includes(id)))].slice(0,3)};
@@ -856,11 +863,19 @@ function checkedDraft(d, ai, ids) {
   const polite=parent||isAdult(d), preschool=!polite && d.age===AGES[0];
   if (parent) clean.who="guardian";
   const fitsTone=t=>!polite || /(?:요|니다|시오|죠)[.!?“”"’\s]*$/.test(t);
-  const bad=t=>!fitsTone(t)|| (preschool && t.length>42) || /\[(?:학교|주소|교회|연락처|전화번호)\]/.test(t);
+  const topic=conversationTopic(d.said), belief=asksTeacherBelief(d.said);
+  const inventsFaith=t=>/(?:선생님|쌤|나는|나도|저는|저도|난|전)[^.?!]{0,40}(?:믿(?:어(?!\?)|는단다|는다고|는다|지[.!]|고있|었|습니다)|믿지않|안믿|확신해)/.test(t.replace(/\s+/g,""));
+  const bad=t=>!fitsTone(t)|| (preschool && t.length>42) || /\[(?:학교|주소|교회|연락처|전화번호)\]/.test(t)
+    || (belief && inventsFaith(t));
   if (bad(clean.first) || /지난\s*(주|번)|저번\s*주/.test(clean.first)) clean.first="";
   if (bad(clean.sentence)) clean.sentence="";
   clean.asks=clean.asks.filter(t=>!bad(t));
-  if (!polite && conversationTopic(d.said)==="blame") {
+  if (!polite && topic==="offering" && asksOfferingReason(d.said) && !["vent","hurt"].includes(d.mood)) {
+    const meaning=/하나님.{0,10}(감사|고마|드리|드려)|감사하는\s*마음|고마운\s*마음|나누|나눠|도우|돕|드리는/;
+    if (!meaning.test(clean.first)) clean.first="";
+    if (!meaning.test(clean.sentence) && !/쓰이|어디에|쓰는|알아보|살펴/.test(clean.sentence)) clean.sentence="";
+  }
+  if (!polite && topic==="blame") {
     const reassurance=/탓.{0,4}(아니|아냐|없)|잘못.{0,12}(아니|아냐|없)|때문.{0,4}(아니|아냐)|잘못하지\s*않/;
     if (!reassurance.test(clean.first)) clean.first="";
     if (!reassurance.test(clean.sentence)) clean.sentence="";
@@ -1161,7 +1176,7 @@ function replyTopic(d) {
   if (kind) return kind;
   const scene=matchScenes(d.said)[0]?.id;
   if (scene==="pet" && moodOf(d)==="hurt") return "pet";
-  if (scene==="loaves" && /선생님.*믿/.test(d.said)) return "loaves";
+  if (scene==="loaves" && asksTeacherBelief(d.said)) return "loaves";
   return "";
 }
 function localReply(d, next=false) {
@@ -1173,10 +1188,19 @@ function localReply(d, next=false) {
     return next?GUARD.sentence:GUARD.first;
   }
   if (adult) return "";
-  if (k==="loaves" && !next && /비웃|놀렸|놀림/.test(d.said)) return "친구가 비웃어서 마음이 어땠어? 선생님 생각도 들려줄게.";
+  if (k==="loaves" && !next && /비웃|놀렸|놀림/.test(d.said)) {
+    if(moodOf(d)==="shaken") return "친구가 비웃어서 마음이 복잡했겠다. 선생님 생각도 들려줄까?";
+    if(moodOf(d)==="skeptical") return "선생님이 정말 믿는지 궁금하구나. 내 생각부터 들려줄까?";
+    return "친구가 비웃었을 때 너는 어떤 마음이었어?";
+  }
+  if (k==="offering" && asksOfferingReason(d.said) && d.age===AGES[0])
+    return next?"지난주에 헌금 얘기 했지. 어디에 쓰는지 같이 볼까?":"헌금은 하나님께 고마운 마음을 담아 드리는 거야.";
   if (k==="resurrection" && moodOf(d)==="skeptical" && !next) return "다시 살아났다는 말이 믿기 어려운 거구나. 어떤 부분이 제일 걸렸어?";
   if (k==="posture" && !/눈/.test(d.said))return next?"지난주에 기도하는 자세를 물었지. 너는 어떤 자세가 편해?":"어떤 자세로 기도하면 마음이 편할 것 같아?";
-  if (k==="blame" && /할머니/.test(d.said) && !/돌아가|죽/.test(d.said)) return next?"지난주에 할머니 걱정했지. 네 탓이 아니야.":"할머니가 아프신 건 네 탓이 아니야. 많이 걱정됐지?";
+  if (k==="blame" && /할머니/.test(d.said) && !/돌아가|죽/.test(d.said)) {
+    if ([AGES[3],AGES[4]].includes(d.age)) return next?"지난주에 할머니가 안 나으시는 게 네 탓인지 물었지. 네 잘못이 아니야. 요즘은 마음이 어때?":"할머니가 안 나으시는 건 네가 기도를 잘못해서가 아니야. 혼자 많이 걱정했겠다.";
+    return next?"지난주에 할머니 걱정했지. 네 탓이 아니야.":"할머니가 아프신 건 네 탓이 아니야. 많이 걱정됐지?";
+  }
   if (k==="alone" && /짝/.test(d.said))return next?"지난주에 짝이 없었다고 했지. 오늘은 같이 짝을 찾아볼까?":"짝이 없어서 속상했겠다. 그때 어떤 마음이 들었어?";
   if (d.age===AGES[0] && k==="posture")return next?"지난주에 눈 감고 기도하는 거 물어봤지. 눈 떠도 돼.":"눈을 뜨고 기도해도 돼.";
   if (d.said.trim()===samplePet && !next && moodOf(d)==="curious")return "콩이가 지금 어디 있는지 궁금하구나. 너는 어떻게 생각해?";
