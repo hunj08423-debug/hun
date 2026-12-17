@@ -88,3 +88,16 @@ figcaption b{display:block;font-size:18px;color:var(--ink);margin-bottom:4px}
 #overview>span:last-child{font-size:24px;color:var(--gold)}
 #overview:hover strong{text-decoration:underline}
 #related,#scan{scroll-margin-block:20px}
+#photo-tip{margin-top:10px;text-wrap:balance}
+.photo-privacy{font-size:15px;color:var(--muted)}
+.photo-privacy summary{display:flex;align-items:center;gap:6px;min-height:44px;width:fit-content;max-width:100%;cursor:pointer;list-style:none;border-radius:4px;-webkit-tap-highlight-color:rgba(35,58,124,.06);font-weight:500;color:var(--blue)}
+.photo-privacy summary::-webkit-details-marker{display:none}
+.photo-privacy svg{width:17px;height:17px;color:var(--gold)}
+.photo-privacy summary::after{content:"";flex:none;width:6px;height:6px;margin:0 4px 3px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.photo-privacy[open] summary::after{transform:rotate(225deg);margin-block:3px 0}
+.photo-privacy summary:focus-visible{outline-offset:0}
+@media(hover:hover){.photo-privacy summary:hover{color:var(--gold)}}
+.photo-privacy p{padding-left:12px;border-left:2px solid var(--line)}
+.photo-privacy p+p{padding-top:6px}
+.photo-privacy:not([open])+#scan[hidden]+form{margin-top:6px}
+.photo-privacy:not([open])+#scan:not([hidden]){margin-top:4px}
