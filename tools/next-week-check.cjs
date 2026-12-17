@@ -77,6 +77,14 @@ async function check(){
   assert.match(q.cardsFor({...loaves,mood:'shaken',ai:invented})[0].big,/마음/);
   const honest='선생님이 믿는지 물었지. 선생님 생각을 들려줄까?';
   assert.equal(checkedDraft(loaves,{...ai,first:honest},[]).first,honest);
+  const softened='지난번에 오병이어 이야기 두고 친구랑 얘기 나눴다고 했지? 선생님 생각도 들려줄까?';
+  for (const mood of ['skeptical','shaken','unsure']){
+    const d={...loaves,mood};
+    const result=checkedDraft(d,{...ai,first:'친구가 웃었구나. 선생님 생각도 들려줄까?',sentence:softened},[]);
+    assert(!result.first && !result.sentence);
+    assert.match(q.defaultSentence(d),/친구가 비웃/);
+  }
+  assert.doesNotMatch(q.defaultSentence({...loaves,said:'오병이어를 선생님은 정말 믿어요?'}),/비웃/);
   const vague=checkedDraft(loaves,{...ai,first:'그 말을 듣고 많이 답답했겠다. 같이 따져 보자.'},[]);
   assert(!vague.first && !vague.sentence);
   const pet=sample('선생님, 우리 콩이가 죽었어요. 콩이도 천국에 갔어요?');

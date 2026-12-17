@@ -879,6 +879,10 @@ function checkedDraft(d, ai, ids) {
     const offersView=t=>/(선생님|내|나의|쌤).{0,12}(생각|믿음|믿는지|얘기|이야기).{0,12}(들려|말해|나눠|이야기해)/.test(t);
     if (d.mood!=="unsure" && !offersView(clean.first)) clean.first="";
     if (!offersView(clean.sentence)) clean.sentence="";
+    if (friendMocked(d.said)) {
+      if (/친구/.test(clean.first) && !/비웃|놀렸|놀림/.test(clean.first)) clean.first="";
+      if (!/비웃|놀렸|놀림/.test(clean.sentence)) clean.sentence="";
+    }
   }
   if (!polite && topic==="posture" && /눈/.test(d.said) && d.mood==="curious") {
     const answersEyes=t=>/눈.{0,10}(떠도|뜨고|안\s*감|감지\s*않|감아도).{0,14}(괜찮|돼|된단|있어|좋아|편해)|눈.{0,14}(필요 없|아니|집중|도움)/.test(t);
@@ -1195,6 +1199,9 @@ function replyTopic(d) {
   if (scene==="loaves" && asksTeacherBelief(d.said)) return "loaves";
   return "";
 }
+function friendMocked(said) {
+  return /친구(?:가|들이|는|도)[^.?!]{0,65}비웃(?!지\s*않|은\s*게\s*아니)/.test(said);
+}
 function localReply(d, next=false) {
   if(NW_EN || !d || !String(d.said||"").trim())return "";
   const k=replyTopic(d), guardian=guardianOf(d), adult=isAdult(d);
@@ -1204,6 +1211,11 @@ function localReply(d, next=false) {
     return next?GUARD.sentence:GUARD.first;
   }
   if (adult) return "";
+  if (k==="loaves" && next && friendMocked(d.said)) {
+    if(moodOf(d)==="unsure") return "지난주에 친구가 비웃었다고 했지. 그때 네 마음은 어땠어?";
+    if(moodOf(d)==="shaken") return "지난주에 친구가 비웃었다고 했지. 그 뒤로 어땠어? 선생님 생각도 들려줄까?";
+    return "지난주에 친구가 비웃었다고 했지. 그 이야기에 대한 선생님 생각도 들려줄까?";
+  }
   if (k==="pet" && /천국|하늘\s*나라/.test(d.said)) {
     const name=d.said.trim()===samplePet?"콩이":"떠나보낸 친구";
     if(moodOf(d)==="hurt")return next?"지난주에 "+name+" 얘기 했지. 오늘도 조금 더 이야기해 볼까?":"많이 보고 싶겠다. 선생님이 듣고 있을게.";
