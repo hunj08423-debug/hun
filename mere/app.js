@@ -33,6 +33,8 @@ function limit(){
  return wait?'이용이 잦아 잠시 쉬고 있어요. '+Math.ceil((m.u-now)/1000)+'초 뒤 다시 시도해 주세요.':'';
 }
 function sync(){
+ draft.style.height='auto';
+ draft.style.height=draft.scrollHeight+'px';
  // 지금 열어 둔 자료와 마지막 답변의 제목이 같을 때만 중복을 피한다.
  const last=log.lastElementChild?.querySelector('.book[data-work]');
  for(const heading of log.querySelectorAll('.book[data-work]')){
@@ -73,11 +75,16 @@ const {records,mere,stamp,status}=window.GUIDE_LIBRARY;
 const start=document.body.dataset.start==='C'?mere:null;
 let work=start,all=false;
 const books=new Set(['book-keller','book-lewis-grief','book-lewis-pain','book-keller2','book-lewis-mere','book-yancey','book-bonhoeffer','book-dunn-nt','book-barclay-gift','book-dunn-jr','book-lexham-gospels','book-barton-history','book-pelikan-bible','book-drama','book-gordon-bible','book-noll-turning']);
-function thumbnail(rec){
+function thumbnail(rec,preview=false){
  const box=el('span',rec.kind==='책'?'cover':'cover video');
  box.setAttribute('aria-hidden','true');
- if(books.has(rec.id)){
-  const img=el('img');img.alt='';img.src='img/library/'+rec.id+'.jpg';box.append(img);
+ const book=books.has(rec.id);
+ if(book||preview&&rec.kind!=='책'&&/^[\w-]{11}$/.test(rec.work)){
+  const img=el('img');img.alt='';img.decoding='async';img.referrerPolicy='no-referrer';
+  img.onerror=()=>img.remove();
+  if(!book)img.crossOrigin='anonymous';
+  img.src=book?'img/library/'+rec.id+'.jpg':'https://i.ytimg.com/vi/'+rec.work+'/mqdefault.jpg';
+  box.append(img);
  }
  return box;
 }
@@ -152,11 +159,12 @@ function choose(){
   const query=norm(input.value),words=input.value.trim().split(/\s+/).map(norm).filter(Boolean);
   if(!query)return;
   const score=r=>norm(r.name)===query?0:norm(r.name).startsWith(query)?1:norm(r.name).includes(query)?2:3;
-  const matches=Array.from(records.values()).filter(r=>words.every(w=>norm(r.name+r.author).includes(w)));
+  const audience=panel?window.guideAudience?.():null;
+  const matches=Array.from(records.values()).filter(r=>(!audience||audience.ids.has(r.id))&&words.every(w=>norm(r.name+r.author).includes(w)));
   matches.sort((a,b)=>score(a)-score(b));
   for(const rec of matches.slice(0,3))list.append(row(rec));
   if(matches.length>3)list.append(el('p','sub','검색 결과가 더 있어요. 제목이나 저자 이름을 조금 더 적어 주세요.'));
-  if(!matches.length)list.append(el('p','sub','맞는 자료가 없어요. 제목을 모르시면 대화에서 주제로 물어보세요.'));
+  if(!matches.length)list.append(el('p','sub',audience?'선택하신 대상에 맞는 결과가 없어요. ‘모든 대상’으로 넓혀 보세요.':'맞는 자료가 없어요. 제목을 모르시면 대화에서 주제로 물어보세요.'));
  }
  input.oninput=fill;
  shelf.replaceChildren(input,list);openDialog('제목으로 바로 열기');input.focus();
@@ -180,12 +188,16 @@ function select(key){
  $('hello').querySelector('h1').textContent=rec?'어떤 점이 궁금하세요?':'어떤 자료를 찾으세요?';
  $('hello').querySelector('.lead').textContent=rec?(rec.deep?'C. S. 루이스 · 홍성사 · 4부 33장':rec.scope):'선정 기준을 통과한 책과 영상에서 찾아드려요.';
  $('examples').replaceChildren(...examples(rec).slice(0,2).map(s=>button(s,()=>edit(s))));
- draft.placeholder=rec?'이 '+rec.kind+'에 대해 이어서 물어보세요':'궁금한 점이나 고민을 적어 주세요';
+ draft.placeholder=rec?'이 '+rec.kind+'에 대해 이어서 물어보세요':matchMedia('(max-width:360px)').matches?'궁금한 점을 적어 주세요':'궁금한 점이나 고민을 적어 주세요';
  if(!active)error();
 }
 function card(d,number){
  const rec=records.get(d.work),box=el('section','card');
- box.append(el('div','kicker',(number?number+'번 · ':'')+d.kind+' · '+d.author),el('h3','',d.workName));
+ const top=el('div','cardTop'),meta=el('div');
+ meta.append(el('h3','',d.workName),el('div','kicker',[number?number+'번':'',d.kind,d.author].filter(Boolean).join(' · ')));
+ const image=el('span',d.kind==='책'?'jacket':'still');
+ image.append(thumbnail(rec,true));
+ top.append(image,meta);box.append(top);
  if(d.label)box.append(el('strong','location',d.label));
  box.append(el('p','',d.why));
  if(d.matched){
@@ -195,13 +207,21 @@ function card(d,number){
   box.append(checked);
  }
  const b=el('div','refs');
- b.append(link(d.whole?d.shownSource:d.kind==='책'?'책 정보':'이 대목부터 보기',d.url));
+ const watch=link(d.whole?d.shownSource:d.kind==='책'?'책 정보':'이 대목부터 보기',d.url);
+ if(d.kind!=='책')watch.className='play';
+ b.append(watch);
  if((!d.whole||d.heading)&&d.noteId)b.append(button('대목 확인',()=>show(rec,[d.noteId])));
  b.append(button('이 자료로 대화',()=>focusChat(d.work),'go'));
  box.append(b);
  if(!d.whole)box.append(el('p','sub','대목 근거 · '+d.shownSource));
  else if(d.kind!=='책')box.append(el('p','sub','이 질문에 맞는 재생 위치를 특정하지 못해 전체 영상을 연결했어요.'));
- if(d.bound)box.append(el('p','sub','권하지 않는 쓰임 · '+d.bound));
+ if(d.bound){
+  const [first,...rest]=d.bound.split(' · ');
+  const caution=el(rest.length?'details':'p','caution');
+  if(rest.length)caution.append(el('summary','','피할 것 · '+first+' 외 '+rest.length+'건'),el('p','','피할 것 · '+rest.join(' · ')));
+  else caution.textContent='피할 것 · '+first;
+  box.append(caution);
+ }
  box.append(review(rec));return box;
 }
 function focusChat(key){
@@ -228,7 +248,12 @@ function render(turn){
  else if(turn.mode==='B'){
   head.remove();
   if(turn.say)article.append(el('p','',turn.say));
-  turn.cards.forEach((d,i)=>article.append(card(d,turn.cards.length>1?i+1:0)));
+  if(turn.cards.length){
+   const collection=el('div','collection');
+   if(turn.cards.length>1)article.append(el('div','count','함께 살펴볼 자료 '+turn.cards.length+'개'));
+   turn.cards.forEach((d,i)=>collection.append(card(d,turn.cards.length>1?i+1:0)));
+   article.append(collection);
+  }
    if(turn.semantic!==undefined)article.append(el('p','sub',turn.semantic==='passages'?'작품과 대목을 뜻으로도 찾았어요.':turn.semantic==='works'?'작품을 뜻으로도 찾았어요.':'이번에는 기본 검색을 사용했어요.'));
  }else{
   const rec=records.get(turn.work),r=window.MERE_READER.reader(turn.work);
@@ -271,7 +296,8 @@ $('chat').onsubmit=async e=>{
  const fresh=window.ASK_THREAD.fresh(q),prev=fresh?[]:h;
  const local=g.localProtection(q,prev);
  const help=!local&&asksHelp(q);
- const task={q,work:fresh?null:work,all,bubble:el('div','question',q)};
+ const audience=panel?window.guideAudience?.():null;
+ const task={q,work:fresh?null:work,all,audience,bubble:el('div','question',audience?audience.label+' · '+q:q)};
  if(!local&&!help&&!begin(task))return;
  if(local||help){task.ctrl=new AbortController();active=task;error()}
  $('meaning').open=false;$('hello').hidden=true;draft.value='';log.append(task.bubble);sync();
@@ -294,7 +320,8 @@ $('chat').onsubmit=async e=>{
   sync();
   const header=document.querySelector('header');
   const inset=getComputedStyle(header).position==='sticky'?header.offsetHeight:0;
-  window.scrollBy(0,box.getBoundingClientRect().top-inset-16);
+  const anchor=task.bubble.offsetHeight<innerHeight*.24?task.bubble:box;
+  window.scrollBy(0,anchor.getBoundingClientRect().top-inset-16);
   if(!matchMedia('(pointer:coarse)').matches)draft.focus({preventScroll:true});
  }catch(err){report(task,err)}
 };
