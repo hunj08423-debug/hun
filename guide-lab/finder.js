@@ -28,7 +28,9 @@ function makeFinder(docs,links){
  const index=docs.map(d=>{
   const feats=new Map();
   const put=(k,w)=>feats.set(k,Math.max(w,feats.get(k)||0));
-  for(const [field,w] of [[d.title,1.65],[d.guide,.82],[d.tags,1.05],[d.chapter,.22],[d.workName,.33]])for(const t of parts(field))put(t,w);
+  // 활용 관점은 검색 단서일 뿐이다. 주의·금지 문구가 일치해 순위가 오르는 일은 피한다.
+  const c=d.context;
+  for(const [field,w] of [[d.title,1.65],[c?.body??d.guide,.82],[c?.use,.65],[d.profile?.audience,.55],[d.tags,1.05],[d.chapter,.22],[d.workName,.33]])for(const t of parts(field))put(t,w);
   for(const k of feats.keys())df.set(k,(df.get(k)||0)+1);
   const names=[d.workName,d.workName.split('·')[0].trim(),d.author?.replace(/\s*(?:교수|목사|박사)$/,'')].filter(Boolean).map(clean).filter(k=>k.length>=3);
   for(const field of [d.title,d.tags,d.guide,d.workName,d.author])for(const token of words(field))known.add(trim(token));

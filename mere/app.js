@@ -111,8 +111,18 @@ function show(rec,ids=[],focus=''){
  let target;
  for(const d of rows){
   const section=el('details');
-  section.append(el('summary','',short(d)),el('p','',d.body));
-  if(d.reading)section.append(el('p','sub','길잡이의 해석과 참고 사항 · '+d.reading));
+  section.append(el('summary','',short(d)));
+  const c=d.context;
+  if(c){
+   section.append(el('p','sub',c.source),el('p','',c.body));
+   if(c.use)section.append(el('p','sub','이런 관점으로 읽어 볼 수 있어요 · '+c.use));
+   if(c.editorial)section.append(el('p','sub','편집자의 제안 · '+c.editorial));
+   if(c.limit)section.append(el('p','sub','해석과 한계 · '+c.limit));
+   if(c.risk)section.append(el('p','sub','주의할 점 · '+c.risk));
+  }else{
+   section.append(el('p','',d.body));
+   if(d.reading)section.append(el('p','sub','길잡이의 해석과 참고 사항 · '+d.reading));
+  }
   for(const [name,url] of d.links)section.append(link(name,url));
   if(d.id===focus||ids.length===1){section.open=true;target=section}
   shelf.append(section);
@@ -194,16 +204,20 @@ function select(key){
 function card(d,number){
  const rec=records.get(d.work),box=el('section','card');
  const top=el('div','cardTop'),meta=el('div');
- meta.append(el('h3','',d.workName),el('div','kicker',[number?number+'번':'',d.kind,d.author].filter(Boolean).join(' · ')));
+ meta.append(el('h3','',d.workName),el('div','kicker',[number?number+'번':'',d.kind,d.author,d.relation==='applied'?'간접 연결':''].filter(Boolean).join(' · ')));
  const image=el('span',d.kind==='책'?'jacket':'still');
  image.append(thumbnail(rec,true));
  top.append(image,meta);box.append(top);
  if(d.label)box.append(el('strong','location',d.label));
  box.append(el('p','',d.why));
+ if(d.interpretation)box.append(el('p','','함께 생각해 보면 · '+d.interpretation));
+ if(d.application)box.append(el('p','',(d.relation==='applied'?'상황에 비춰 보면':'질문과의 연결')+' · '+d.application));
  if(d.matched){
   const checked=el('details','matched');
   checked.append(el('summary','','질문과 맞춰 본 근거'),el('p','sub',d.matchedFrom+'에서 확인한 표현 · '+d.matched),
-   el('p','sub','하이쿠가 앞선 추천 이유를 보지 않고 질문과 자료 기록을 다시 대조했어요. 위 표현은 길잡이 기록에서 가져왔어요.'));
+   el('p','sub','길잡이 기록에서 옮긴 표현이에요. 질문에 연결한 설명은 AI의 해석이에요.'));
+  if(d.relation==='applied')checked.append(el('p','sub','이 대목은 다른 맥락을 다뤄요. 지금 질문과 이어서 읽을 수 있는 한 가지 관점으로 소개했어요.'));
+  if(d.context?.limit)checked.append(el('p','sub','해석과 한계 · '+d.context.limit));
   box.append(checked);
  }
  const b=el('div','refs');
@@ -213,8 +227,8 @@ function card(d,number){
  if((!d.whole||d.heading)&&d.noteId)b.append(button('대목 확인',()=>show(rec,[d.noteId])));
  b.append(button('이 자료로 대화',()=>focusChat(d.work),'go'));
  box.append(b);
- if(!d.whole)box.append(el('p','sub','대목 근거 · '+d.shownSource));
- else if(d.kind!=='책')box.append(el('p','sub','이 질문에 맞는 재생 위치를 특정하지 못해 전체 영상을 연결했어요.'));
+ if(d.provenance||!d.whole)box.append(el('p','sub','확인한 출처 · '+(d.provenance||d.shownSource)));
+ if(d.whole&&d.kind!=='책')box.append(el('p','sub','이 질문에 맞는 재생 위치를 특정하지 못해 전체 영상을 연결했어요.'));
  if(d.bound){
   const [first,...rest]=d.bound.split(' · ');
   const caution=el(rest.length?'details':'p','caution');
