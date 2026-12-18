@@ -29,7 +29,7 @@ function show(k,ids=[],focus=''){
   item.append(el('summary','',heading(d)));
   if(d.loc)item.append(p('영문에서 찾을 곳 · '+d.loc,'small'));
   if(d.page)item.append(p('홍성사 '+d.page+'쪽 발췌 · '+d.excerpt,'small'));
-  item.append(p(d.body));
+  item.append(p(d.summary||d.body));
   if(d.reading){
    const [txt]=d.reading.split(' 함께 볼 질문 · ');
    item.append(p('길잡이의 해석과 주의점 · '+txt,'small'))
@@ -73,7 +73,7 @@ function criteria(){
 function how(){
  pages.replaceChildren(
   el('h3','','한 번 물어보고 두 답변 읽기'),
-  p('두 쪽 모두 같은 하이쿠와 자료 길잡이 C를 사용해요. 책 소개와 선정 기록은 같고, 읽을 수 있는 대목이 달라요. 각 답변의 숫자를 누르면 참조한 메모가 열려요.'),
+  p('두 쪽 모두 같은 하이쿠와 자료 길잡이 C를 사용해요. 책 소개와 정식 차례, 선정 기록, 답변 지침은 같고 읽을 수 있는 대목이 달라요. 각 답변의 숫자를 누르면 참조한 메모가 열려요.'),
   el('h3','','이어서 대화하기'),
   p('양쪽이 각자 자기 답변과 최근 질문을 최대 네 차례까지 기억해요. 한쪽에만 더 물어보면 그쪽에만 새 대화가 쌓여요. 다시 같은 조건에서 비교하려면 새 대화를 눌러 주세요.'),
   el('h3','','어떤 차이를 보면 좋을까요?'),
