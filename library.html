@@ -6197,15 +6197,25 @@ if (ASK_ON) {
     if (selected) $("askNote").textContent="검색 후보 "+selected.ids.size+"개";
   }
   $("askUse").addEventListener("change",audienceCount);
+  let readerReturn=null;
   // 첫 화면은 자료실의 실제 절기 영상과 인사말을 쓴다. 입력창과 이후 대화만 독서 화면이 맡는다.
   function readerLayout(){
     if (!loaded || !reading) return;
     const layer=inside("library").open || inside("meaning").open || inside("info").open;
     const home=!inside("hello").hidden && inside("target").hidden && !layer;
+    // 근거 창을 열면 상단 메뉴가 숨고 대화 영역이 커져 마지막 답변의 스크롤이 줄어든다.
+    if(inside("library").open && !box.classList.contains("reader-layer") && inside("hello").hidden){
+      readerReturn={y:frame.contentWindow.scrollY,turn:inside("thread").lastElementChild,target:inside("target").hidden};
+    }
     box.classList.toggle("reader-layer",layer);
     box.classList.toggle("reader-home",home);
     const height=frame.contentDocument.querySelector("footer").offsetHeight;
     if(height)reader.style.setProperty("--guide-input",Math.ceil(height)+2+"px");
+    if(!layer && readerReturn){
+      const {y,turn,target}=readerReturn;
+      readerReturn=null;
+      if(turn===inside("thread").lastElementChild && target===inside("target").hidden)frame.contentWindow.scrollTo(0,y);
+    }
   }
   function askExample(q){
     if (!reading || !loaded) { askRun(q); return; }
