@@ -8,7 +8,7 @@ function error(s=''){$('error').hidden=!s;$('error').textContent=s}
 if(!data||!g?.ready||!window.MERE_READER||!window.ASK_THREAD||typeof maskPII!=='function'||typeof riskOf!=='function'){
  error('자료나 AI 연결 설정을 불러오지 못했어요. 페이지를 새로고침해 주세요.');return
 }
-const readers=Object.fromEntries(sides.map(k=>[k,window.MERE_READER.reader(data[k])]));
+const readers=Object.fromEntries(sides.map(k=>[k,window.MERE_READER.reader(data[k],{includeIfSmall:notes[k].map(n=>n.id)})]));
 function el(tag,cls='',s=''){const t=document.createElement(tag);if(cls)t.className=cls;t.textContent=s;return t}
 function btn(s,fn,cls=''){const b=el('button',cls,s);b.type='button';b.onclick=fn;return b}
 function link(label,url){
@@ -73,7 +73,7 @@ function criteria(){
 function how(){
  pages.replaceChildren(
   el('h3','','한 번 물어보고 두 답변 읽기'),
-  p('두 쪽 모두 같은 하이쿠와 자료 길잡이 C를 사용해요. 책 소개와 정식 차례, 선정 기록, 답변 지침은 같고 읽을 수 있는 대목이 달라요. 각 답변의 숫자를 누르면 참조한 메모가 열려요.'),
+  p('두 쪽 모두 같은 하이쿠와 자료 길잡이 C를 사용해요. 책 소개와 정식 차례, 선정 기록, 답변 지침은 같아요. 이 책은 대목이 짧아 기존 쪽에는 세 곳을 모두, 심층 쪽에는 열 곳을 모두 보내요. 숫자를 누르면 그중 답변의 근거로 선택한 메모가 열려요.'),
   el('h3','','이어서 대화하기'),
   p('양쪽이 각자 자기 답변과 최근 질문을 최대 네 차례까지 기억해요. 한쪽에만 더 물어보면 그쪽에만 새 대화가 쌓여요. 다시 같은 조건에서 비교하려면 새 대화를 눌러 주세요.'),
   el('h3','','어떤 차이를 보면 좋을까요?'),
