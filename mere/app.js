@@ -15,6 +15,54 @@ function link(txt,url){
 function button(txt,on,cls=''){
  const b=el('button',cls,txt);b.type='button';b.onclick=on;return b;
 }
+function mark(icon){
+ const paths={
+  shield:'M12 2Q7 5 3 5v6q0 7 9 11 9-4 9-11V5q-4 0-9-3zM8 12l3 3 5-6',
+  alert:'M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3zM12 9v5m0 3v.1',
+  search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5',
+  bookmark:'M6 3h12v18l-6-4-6 4Z'
+ };
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+ svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+ path.setAttribute('d',paths[icon]);svg.append(path);return svg;
+}
+function disclosure(cls,title,icon='',badge=null){
+ const group=el('details','fold '+cls),row=el('summary');
+ if(icon)row.append(mark(icon));
+ row.append(el('span','foldTitle',title));
+ if(badge)row.append(badge);
+ group.append(row);return group;
+}
+// 문장 안의 가운데점은 성구나 책 이름에도 쓰이므로 줄 앞의 목록 표시만 인식한다.
+function readingText(parent,text){
+ let list;
+ for(const line of text.split(/\r?\n/)){
+  if(!line.trim())continue;
+  if(/^\s*·\s+/.test(line)){
+   if(!list){list=el('ul','points');parent.append(list)}
+   const item=el('li'),point=line.replace(/^\s*·\s+/,''),split=point.search(/ [—→] /);
+   // 출처 대조 문구는 주장 바로 아래에 둔다. 괄호 안의 출처 표시는 그대로 둔다.
+   if(split>0&&!/\([^)]*$/.test(point.slice(0,split))){
+    item.append(point.slice(0,split),el('span','comparisonText',point.slice(split)));
+   }else item.textContent=point;
+   list.append(item);
+  }else{
+   list=null;
+   const parts=line.length>140?line.split(/(?<=[가-힣][.!?])(?=\s)/):[line];
+   let paragraph='';
+   for(const part of parts){
+    if(paragraph.length>=65){parent.append(el('p','',paragraph));paragraph=''}
+    paragraph+=part;
+   }
+   if(paragraph)parent.append(el('p','',paragraph));
+  }
+ }
+}
+function readingPart(title,text,cls=''){
+ const part=el('div','readingPart '+cls);
+ part.append(el('strong','partTitle',title));readingText(part,text);
+ return part;
+}
 function error(msg=''){$('error').textContent=msg;$('error').hidden=!msg}
 if(!g?.ready||!r||!window.GUIDE_LIBRARY?.records.has(window.GUIDE_LIBRARY.mere)||!window.ASK_THREAD||!window.LAB_FIND||typeof maskPII!=='function'||typeof riskOf!=='function'){
  error('독서 자료를 모두 불러오지 못했어요. 새로고침해 주세요.');return
@@ -110,15 +158,14 @@ function show(rec,ids=[],focus=''){
  const rows=ids.length?rec.notes.filter(d=>ids.includes(d.id)):rec.notes;
  let target;
  for(const d of rows){
-  const section=el('details');
-  section.append(el('summary','',short(d)));
+  const section=disclosure('memo',short(d));
   const c=d.context;
   if(c){
    section.append(el('p','sub',c.source),el('p','',c.body));
-   if(c.use)section.append(el('p','sub','이런 관점으로 읽어 볼 수 있어요 · '+c.use));
-   if(c.editorial)section.append(el('p','sub','편집자의 제안 · '+c.editorial));
-   if(c.limit)section.append(el('p','sub','해석과 한계 · '+c.limit));
-   if(c.risk)section.append(el('p','sub','주의할 점 · '+c.risk));
+   if(c.use)section.append(readingPart('이런 관점으로 읽어 볼 수 있어요',c.use));
+   if(c.editorial)section.append(readingPart('편집자의 제안',c.editorial));
+   if(c.limit)section.append(readingPart('해석과 한계',c.limit));
+   if(c.risk)section.append(readingPart('주의할 점',c.risk,'risk'));
   }else{
    section.append(el('p','',d.body));
    if(d.reading)section.append(el('p','sub','길잡이의 해석과 참고 사항 · '+d.reading));
@@ -131,24 +178,39 @@ function show(rec,ids=[],focus=''){
  openDialog(rec.name+' · 근거 메모');
  if(target)dialog.scrollTop=Math.max(0,target.offsetTop-76);
 }
+function reviewLink(rec){
+ const b=button('',()=>review(rec),'reviewLink');
+ b.setAttribute('aria-haspopup','dialog');
+ b.append(mark('shield'),el('span','','선정 근거 보기'),el('span','stamp',stamp(rec)),el('span','right'));
+ return b;
+}
 function review(rec){
- const block=el('details','review');
- block.append(el('summary','',stamp(rec)+'　선정 근거 보기'));
  const body=el('div','reviewBody');
- body.append(el('strong','',rec.title+' · '+rec.std+' · '+rec.date),
-  el('p','',rec.lead),el('p','sub','자료 기준표 1판 초안으로 살펴봤어요. 이 판정은 자료에 대한 기록이에요. AI의 추천과 해석은 아래 근거와 맞춰 보세요.'));
+ const intro=el('div','reviewIntro');
+ const stampLine=el('div','stamp',stamp(rec));stampLine.prepend(mark('shield'));
+ intro.append(stampLine,el('h3','',rec.title),el('span','edition',rec.std+' · '+rec.date));
+ const guide=disclosure('method','어떤 기준으로 선정했나요?');
+ guide.append(el('p','',rec.lead),el('p','sub','자료 기준표 1판 초안으로 살펴봤어요. 이 판정은 자료 자체에 대한 기록이에요. AI의 추천과 해석은 별도로 확인해 주세요.'));
+ body.append(intro,guide);
  if(rec.level==='강의 묶음')body.append(el('p','warn',rec.scope));
+ const groups={
+  '입문서 기준':{'①':'필수 항목','⑤':'추가 확인'},
+  '영상관 기준':{'①':'필수 항목','④':'추가 확인'},
+  '학술 명저 기준':{E1:'필수 항목',E3:'이 중 한 가지 이상 충족해야 해요'}
+ }[rec.std];
  for(const [no,name,m,s] of rec.rows){
-  const row=el('details','criterion');
-  row.append(el('summary',m==='y'?'':'warn',no+' '+name+' · '+status[m]),el('p','',s));
-  if(no==='③')for(const [a,b] of rec.checks.slice(1))row.append(el('strong','',a),el('p','',b));
-  if(no==='③'||no==='E1')row.open=true;
+  if(groups?.[no])body.append(el('h4','groupTitle',groups[no]));
+  const row=disclosure('criterion',no+' '+name,'',el('span','verdict state-'+m,status[m]));
+  const content=el('div','criterionText');
+  readingText(content,s);
+  if(no==='③')for(const [a,b] of rec.checks.slice(1))content.append(readingPart(a,b,'fact'));
+  row.append(content);
   body.append(row);
  }
- for(const s of rec.limits)body.append(el('p','sub',s));
- if(rec.warning)body.append(el('p','warn','살펴볼 점 · '+rec.warning));
+ if(rec.limits.length)body.append(readingPart('판정 범위',rec.limits.join('\n')));
+ if(rec.warning)body.append(readingPart('살펴볼 점',rec.warning,'risk'));
  body.append(link('자료실에서 판정표와 출처 보기',rec.reviewURL));
- block.append(body);return block;
+ shelf.replaceChildren(body);openDialog('자료 선정 근거');
 }
 // 제목과 저자는 기기 안에서만 찾는다. 검색어가 없으면 목록을 표시하지 않는다.
 function choose(){
@@ -190,10 +252,7 @@ function select(key){
  if(rec){
   $('cover').replaceChildren(thumbnail(rec));
   $('title').textContent=rec.name;$('author').textContent=rec.author;
-  $('initialReview').onclick=()=>{
-   const details=review(rec);details.open=true;
-   shelf.replaceChildren(details);openDialog(rec.name);
-  };
+  $('initialReview').onclick=()=>review(rec);
  }
  $('hello').querySelector('h1').textContent=rec?'어떤 점이 궁금하세요?':'어떤 자료를 찾으세요?';
  $('hello').querySelector('.lead').textContent=rec?(rec.deep?'C. S. 루이스 · 홍성사 · 4부 33장':rec.scope):'선정 기준을 통과한 책과 영상에서 찾아드려요.';
@@ -208,20 +267,14 @@ function card(d,number){
  const image=el('span',d.kind==='책'?'jacket':'still');
  image.append(thumbnail(rec,true));
  top.append(image,meta);box.append(top);
- if(d.label)box.append(el('strong','location',d.label));
- box.append(el('p','',d.why));
- if(d.interpretation)box.append(el('p','','함께 생각해 보면 · '+d.interpretation));
- if(d.application)box.append(el('p','',(d.relation==='applied'?'상황에 비춰 보면':'질문과의 연결')+' · '+d.application));
- if(d.matched){
-  const checked=el('details','matched');
-  checked.append(el('summary','','질문과 맞춰 본 근거'),el('p','sub',d.matchedFrom+'에서 확인한 표현 · '+d.matched),
-   el('p','sub','길잡이 기록에서 옮긴 표현이에요. 질문에 연결한 설명은 AI의 해석이에요.'));
-  if(d.relation==='applied')checked.append(el('p','sub','이 대목은 다른 맥락을 다뤄요. 지금 질문과 이어서 읽을 수 있는 한 가지 관점으로 소개했어요.'));
-  if(d.context?.limit)checked.append(el('p','sub','해석과 한계 · '+d.context.limit));
-  box.append(checked);
+ if(d.application)box.append(readingPart(d.relation==='applied'?'이렇게 연결해 봤어요':'이 자료를 권하는 이유',d.application,'application'));
+ if(d.label){
+  const heading=el('strong','location',d.label);
+  heading.prepend(mark('bookmark'));box.append(heading);
  }
+ readingText(box,d.why);
  const b=el('div','refs');
- const watch=link(d.whole?d.shownSource:d.kind==='책'?'책 정보':'이 대목부터 보기',d.url);
+ const watch=link(d.whole?d.shownSource:d.kind==='책'?'책 정보':'여기부터 재생',d.url);
  if(d.kind!=='책')watch.className='play';
  b.append(watch);
  if((!d.whole||d.heading)&&d.noteId)b.append(button('대목 확인',()=>show(rec,[d.noteId])));
@@ -229,14 +282,24 @@ function card(d,number){
  box.append(b);
  if(d.provenance||!d.whole)box.append(el('p','sub','확인한 출처 · '+(d.provenance||d.shownSource)));
  if(d.whole&&d.kind!=='책')box.append(el('p','sub','이 질문에 맞는 재생 위치를 특정하지 못해 전체 영상을 연결했어요.'));
+ if(d.matched||d.interpretation){
+  const checked=disclosure('matched','추천 근거와 해석','search');
+  if(d.matched)checked.append(readingPart(d.matchedFrom+'에서 확인한 표현',d.matched,'sourceText'));
+  if(d.interpretation)checked.append(readingPart('길잡이의 해석',d.interpretation));
+  checked.append(el('p','sub',(d.relation==='applied'?'원래 대목은 다른 맥락을 다뤄요. ':'')+'질문과 연결한 설명은 AI의 해석이에요.'));
+  if(d.context?.limit)checked.append(readingPart('해석과 한계',d.context.limit));
+  box.append(checked);
+ }
  if(d.bound){
-  const [first,...rest]=d.bound.split(' · ');
-  const caution=el(rest.length?'details':'p','caution');
-  if(rest.length)caution.append(el('summary','','피할 것 · '+first+' 외 '+rest.length+'건'),el('p','','피할 것 · '+rest.join(' · ')));
-  else caution.textContent='피할 것 · '+first;
+  const items=d.bound.split(' · ').filter(Boolean);
+  const caution=disclosure('caution','피할 것','alert',el('span','quantity',items.length+'가지'));
+  const list=el('ul','points');
+  for(const item of items)list.append(el('li','',item));
+  caution.append(list);
+  caution.open=true;
   box.append(caution);
  }
- box.append(review(rec));return box;
+ box.append(reviewLink(rec));return box;
 }
 function focusChat(key){
  if(active)return;
@@ -290,11 +353,11 @@ function render(turn){
    }
    article.append(basis);
   }else article.append(el('p','sub','이 답변에 연결된 자료 대목은 없어요.'));
-  const extra=el('details','extra'),nav=el('div','refs');
-  extra.append(el('summary','',rec.name+' · 출처와 선정 근거'),el('p','sub',rec.scope));
+  const extra=disclosure('extra',rec.name+' · 출처와 선정 근거'),nav=el('div','refs');
+  extra.append(el('p','sub',rec.scope));
   if(turn.carried.length)extra.append(el('p','sub','앞서 본 메모 · '+turn.carried.map(id=>short(r.byId.get(id))).join(', ')));
   nav.append(button('관련 자료 찾기',()=>focusChat(null),'go'),link(rec.kind==='책'?'책 정보':'전체 영상',rec.url));
-  extra.append(review(rec),nav);article.append(extra);
+  extra.append(reviewLink(rec),nav);article.append(extra);
  }
  log.append(box);return box;
 }

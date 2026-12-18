@@ -275,6 +275,7 @@ Unsplash (무료로 쓸 수 있고 출처 표기 의무는 없음. 찍은 사람
 - advent3-rublev.jpg — 안드레이 루블료프(로 전해짐), 「그리스도의 탄생」(1405년 무렵, 모스크바 크렘린 블라고베셴스키 대성당) — 위키미디어 공용 ‘Nativity (15th c., Annunciation Cathedral in Moscow).jpg’(저작권 만료)
 - advent4-jacopo.jpg — 야코포 디 초네와 공방, 「그리스도의 탄생과 목자들」(1370~1371년, 런던 내셔널 갤러리) — 위키미디어 공용 ‘4 Jacopo di Cione Polyptych San Pier Maggiore, detail. 1370-71 London NG.jpg’(저작권 만료)
 - advent1-martini-s.jpg — 위 「수태고지」의 작은 판(가로 480px). 함께 느끼기 방의 '대림절 4주 코스' 한 줄에 씀
+- advent1-martini-greeting.jpg — 대림절 1주 ‘금빛 글자’ 부분 그림. [Diego Delso](https://delso.photo/)의 [위키미디어 공용 사진](https://commons.wikimedia.org/wiki/File:Galer%C3%ADa_Uffizi,_Florencia,_Italia,_2022-09-18,_DD_26.jpg)을 잘라 680×256px로 축소. 원본과 부분 그림 모두 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ko).
 
 ### 옛 사진 (미국 의회도서관 매슨 컬렉션, 알려진 저작권 제한 없음. 위키미디어 공용의 원본에서 테두리를 잘라 냄)
 - era1-nazareth-spring.jpg — 나사렛의 ‘마리아의 샘’ · 1930년대 — https://commons.wikimedia.org/wiki/File:Virgin%27s_Fountain_in_Nazareth_LOC_matpc.00447.jpg (AI 가상 복원: vr-nazareth-spring.jpg)
