@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f7f5ef">
+<title>헤아려 본 슬픔 · 독서 대화 비교</title>
+<link rel="stylesheet" href="grief/style.css?v=1">
+<script defer src="site-config.js"></script>
+<script defer src="qp-guard.js"></script>
+<script defer src="ask-thread.js"></script>
+<script defer src="ask-hybrid.js"></script>
+<script defer src="guide-lab/catalog.js?v=1"></script>
+<script defer src="mere/book.js?v=2"></script>
+<script defer src="guide-lab/reviews.js?v=1"></script>
+<script defer src="guide-lab/registry.js?v=1"></script>
+<script defer src="guide-lab/finder.js?v=1"></script>
+<script defer src="guide-lab/guide.js?v=6"></script>
+<script defer src="mere/reader.js?v=6"></script>
+<script defer src="grief/notes.js?v=1"></script>
+<script defer src="grief/talk.js?v=1"></script>
+</head>
+<body>
+<header>
+<nav class="wrap row" aria-label="자료 길잡이">
+<a href="guide-lab.html" class="brand" target="_blank" rel="noopener noreferrer"><svg width="28" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M16 9Q10 5 2 6v19q8-1 14 3 6-4 14-3V6q-8-1-14 3v19"/><path d="M21 3h5v12l-2.5-2-2.5 2z" fill="#c88939" stroke="none"/></svg>자료 길잡이</a>
+<span class="navtag">깊이 이야기하기</span>
+<button id="shelf" class="quiet" aria-haspopup="dialog">근거 메모</button>
+<button id="reset">＋ 새 대화</button>
+</nav>
+</header>
+<main class="wrap">
+<section id="intro">
+<div class="hero">
+<div class="jacket" aria-hidden="true">
+<svg viewBox="0 0 110 152" fill="none" width="100%" height="100%" stroke="#eddbb2" stroke-width="1.25">
+<circle cx="70" cy="37" r="18" fill="#e5bf82" stroke="none"/>
+<path d="M14 134Q43 103 55 64Q61 43 43 23M43 95Q47 83 42 67Q37 51 24 49M40 100Q64 87 88 91M56 61Q69 73 94 49M49 78Q60 81 76 75"/>
+<path d="M32 115Q36 96 17 83Q13 99 32 115M43 94Q56 80 72 98Q52 103 43 94M42 65Q44 45 32 36Q29 54 42 65M57 62Q78 55 86 65Q67 74 57 62M53 40Q35 40 26 20Q46 22 53 40M78 80Q90 76 93 88Q84 91 78 80" fill="#487063"/>
+</svg></div>
+<div>
+<div class="eyebrow">독서 대화 비교</div>
+<h1>헤아려 본 슬픔</h1>
+<p class="byline">C. S. 루이스 지음 <span>·</span> 강유나 옮김 <span>·</span> 홍성사</p>
+<p class="lead">같은 질문으로 두 답을 읽어 보세요.<br> 하이쿠가 읽는 대목을 바꾸면 어디까지 다르게 이야기할까요?</p>
+</div></div>
+<div class="materials">
+<button data-notes="before"><span class="label">기존 메모 <b>3곳</b></span><span>두려움, 아내의 기억, 하나님을 향한 항변</span></button>
+<button data-notes="after"><span class="label">심층 메모 <b>10곳</b></span><span>네 장의 주요 장면과 생각이 달라지는 과정</span></button>
+</div>
+<div class="examples">
+<h2>이렇게 시작해 보셔도 좋아요</h2>
+<div class="row" id="prompts">
+<button>덜 슬퍼지면 아내를 잊어가는 걸까요?</button>
+<button>첫 장과 마지막 장의 침묵은 어떻게 달라요?</button>
+<button>왜 지도 대신 역사를 써야 했을까요?</button>
+</div></div>
+</section>
+<div id="about" class="row">
+<span id="booktitle" hidden>헤아려 본 슬픔</span>
+<button class="quiet" id="why" aria-haspopup="dialog">선정 근거와 판본</button>
+<button class="quiet" id="how" aria-haspopup="dialog">비교 방법</button>
+</div>
+<div id="thread" aria-label="질문과 답변" role="log" aria-live="polite" aria-relevant="additions"></div>
+</main>
+<footer>
+<div class="wrap">
+<noscript>자바스크립트를 켜 주세요.</noscript>
+<div id="error" role="alert" hidden></div>
+<div id="disabled" hidden>사이트 AI가 꺼져 있어요. <button id="enable" type="button">켜기</button></div>
+<form id="chat">
+<div class="row">
+<div id="modes" role="group" aria-label="답변을 받을 방식">
+<button type="button" data-mode="pair" aria-pressed="true">나란히 비교</button>
+<button type="button" data-mode="before" aria-pressed="false">기존만</button>
+<button type="button" data-mode="after" aria-pressed="false">심층만</button>
+</div>
+<span id="modehint" class="muted">각자 앞선 대화를 이어가요</span>
+</div>
+<textarea id="draft" aria-label="헤아려 본 슬픔에 관해 질문하기" placeholder="두 쪽에 같은 질문을 보내 보세요" rows="2" maxlength="420" autocomplete="off"></textarea>
+<div class="row">
+<span id="count" class="muted">0 / 420</span>
+<span role="status" id="busy" hidden></span>
+<button type="submit" id="send" disabled>두 답변 받기 ↑</button>
+<button type="button" id="stop" hidden>멈추기</button>
+</div>
+</form>
+<details id="privacy"><summary>질문과 최근 대화 일부를 AI에 보내요. 실명과 연락처는 빼 주세요.</summary>
+<p>질문과 해당 쪽의 최근 대화 최대 네 차례, 관련 메모가 사이트 중계 서버를 거쳐 Anthropic에 전달돼요. 개인정보를 일부 가리지만 모두 걸러지지는 않아요. 이 화면은 대화를 기기에 따로 저장하지 않아요.</p>
+<p>한 쪽에 최대 3번, 비교할 때는 최대 6번 요청해요. AI의 해석은 틀릴 수 있어요. 숫자를 눌러 실제로 참조한 메모를 읽어 보세요.</p>
+<button type="button" id="disable">사이트 AI 끄기</button></details>
+</div>
+</footer>
+<dialog id="lib" aria-labelledby="heading">
+<div class="row"><h2 id="heading">근거 메모</h2><button id="close">닫기</button></div>
+<div id="pages"></div>
+</dialog>
+</body>
+</html>
