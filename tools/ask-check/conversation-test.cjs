@@ -36,6 +36,10 @@ async function run(q,h,opts,first,reply){
  const ungrounded=await run(q,prior,{}, {subject:2,read:[note.id]},{p:[{...answer.p[0],proof:note.context.editorial}]})
  assert(ungrounded.turn.notesOnly&&!ungrounded.turn.say.includes(note.context.editorial))
  assert.equal(result.turn.refs[0],note.id)
+ const repeats=[{...prior[0],cards:[prior[0].cards[0],prior[0].cards[0],prior[0].cards[1]]}]
+ const grouped=await run(q,repeats,{}, {subject:2,read:[note.id]},answer)
+ assert.equal(grouped.turn.talkWork,other.work)
+ assert.equal(grouped.turn.refs[0],note.id)
  for(const ref of ['두 번째 책의 주장','2번 책에서 다루는 문제','마지막 자료의 뜻']){
   const reply=await run(ref,prior,{},{subject:1,read:['3.6']},{p:[{kind:'reading',t:'이 책에 대한 안내예요.',r:['about']}]})
   assert.equal(reply.turn.talkWork,other.work)

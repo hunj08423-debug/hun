@@ -158,7 +158,7 @@ function addressedCard(q,cards){
  const refs=Array.from(q.matchAll(/(첫\s*(?:번\s*째|째)?|[두세]\s*번\s*째|둘째|셋째|마지막|\d+\s*번(?:\s*째)?)\s*(자료|책|도서|영상|강의|추천|것|거|작품|카드|$)/g));
  if(refs.length!==1)return;
  const [,label,kind]=refs[0],pos=label==='마지막'?cards.length:({첫:1,두:2,둘:2,세:3,셋:3})[label[0]]||parseInt(label,10);
- const card=cards[pos-1];
+ const card=g.groupCards(cards)[pos-1]?.[0];
  if(!card||kind==='영상'&&card.kind==='책'||/책|도서/.test(kind)&&card.kind!=='책'||kind==='강의'&&card.kind!=='강의')return;
  return card;
 }
@@ -177,7 +177,10 @@ async function converse(q,h,signal,progress,{work,all=false,model,audience}={}){
  const last=h.at(-1);
  if(!all&&!last?.safety){
   const cards=last?.cards||[],card=addressedCard(q,cards);
-  if(!work||card)cards.forEach((d,k)=>add(d.work,'직전 추천 '+(k+1)+'번'));
+  if(!work||card)g.groupCards(cards).forEach(([d],k)=>add(d.work,'직전 추천 '+(k+1)+'번'));
+  if(card&&!named.length&&!choices.some(x=>x.rec.work===card.work)){
+   choices.pop();add(card.work,'사용자가 번호로 지정한 자료');
+  }
   const target=choices.find(x=>x.rec.work===card?.work);
   if(target&&!named.length){
    target.addressed=true;

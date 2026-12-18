@@ -60,10 +60,23 @@ async function query({question=q,intent={},d=chosen,h=empty,alter={},audience,re
  assert.equal((await query({hold:true})).result.cards.length,0)
  assert.equal((await query({request:'저번에 했던 말'})).result.cards.length,0)
  const downstream={intent:{aspect:''},aspect:'남들은 제가 일을 하니 괜찮은 줄 알아요'}
- assert(!(await query(downstream)).result.cards.length)
- assert(!(await query({...downstream,selectionAspect:'앞선 AI가 덧붙인 말'})).result.cards.length)
+ const fromSelection=await query({intent:{aspect:''},aspect:'',selectionAspect:'아주 작은 일도 버거워요'})
+ assert.equal(fromSelection.result.cards[0].id,chosen.id)
+ const invented=await query({intent:{aspect:''},aspect:'',selectionAspect:'사용자가 말하지 않은 변화'})
+ assert.equal(invented.result.cards.length,0)
+ // 재검토가 사용자가 말한 구체적인 표현을 확인했다면 첫 선택의 빈칸만으로 막지 않는다.
+ assert.equal((await query(downstream)).result.cards[0].id,chosen.id)
+ assert.equal((await query({...downstream,selectionAspect:'앞선 AI가 덧붙인 말'})).result.cards[0].id,chosen.id)
  const recovered=await query({...downstream,selectionAspect:'작은 일도 버거워요'})
  assert.equal(recovered.result.cards[0].id,chosen.id)
+ const earlier=[{q:'일터에서 평소처럼 지내는 척해요.',say:'웃으려 애쓰시는군요.',cards:[],calls:1}]
+ const linked={...downstream,h:earlier,selectionAspect:'평소처럼 지내는 척해요'}
+ assert.equal((await query(linked)).result.cards[0].id,chosen.id)
+ assert.equal((await query({...linked,aspect:earlier[0].say})).result.cards.length,0)
+ assert.equal((await query({...linked,aspect:earlier[0].q})).result.cards[0].id,chosen.id)
+ assert.equal((await query({alter:{relation:'direct',application:''}})).result.cards[0].id,chosen.id)
+ assert.equal((await query({...linked,intent:{aspect:'',broader:true},aspect:earlier[0].q})).result.cards.length,0)
+ assert.equal((await query({...linked,request:earlier[0].q})).result.cards.length,0)
  const exact={demand:'exact',required:'이런 마음을 담은 책'}
  assert.equal((await query({intent:exact})).result.cards.length,0)
  assert.equal((await query({intent:exact,alter:{relation:'direct'}})).result.cards.length,1)
