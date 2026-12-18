@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f6f3ec">
 <title>자료 길잡이 · 책과 영상 찾기</title>
-<link rel="stylesheet" href="mere/mere.css?v=15">
+<link rel="stylesheet" href="mere/mere.css?v=16">
 <script defer src="site-config.js"></script>
 <script defer src="qp-guard.js"></script>
 <script defer src="ask-thread.js"></script>
@@ -21,9 +21,9 @@
 <script defer src="guide-lab/uses.js?v=1"></script>
 <script defer src="guide-lab/contexts.js?v=1"></script>
 <script defer src="guide-lab/finder.js?v=3"></script>
-<script defer src="guide-lab/guide.js?v=14"></script>
-<script defer src="mere/reader.js?v=14"></script>
-<script defer src="mere/app.js?v=15"></script>
+<script defer src="guide-lab/guide.js?v=16"></script>
+<script defer src="mere/reader.js?v=16"></script>
+<script defer src="mere/app.js?v=16"></script>
 </head>
 <body data-start="B">
 <header>
@@ -59,11 +59,12 @@
 <button id="meaningToggle" type="button">켜기</button></div>
 </details>
 <button type="button" id="shelf" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5z"/></svg>근거 메모</button>
+<span id="aiNotice"><span>AI의 추천과 해석은 틀릴 수 있어요.</span><span>AI도 실수할 수 있어요.</span></span>
 <span id="counter">0 / 420</span>
 <span id="busy" role="status" hidden></span>
 </div>
 <div class="entry">
-<textarea id="draft" placeholder="궁금한 점이나 고민을 적어 주세요" autocomplete="off" rows="1" maxlength="420" aria-label="길잡이에게 질문하기"></textarea>
+<textarea id="draft" placeholder="궁금한 점이나 고민을 적어 주세요" autocomplete="off" rows="1" maxlength="420" aria-label="길잡이에게 질문하기" aria-describedby="aiNotice"></textarea>
 <button id="stop" type="button" hidden>멈추기</button>
 <button id="send" type="submit" disabled>보내기</button>
 </div>

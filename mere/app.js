@@ -260,13 +260,28 @@ function select(key){
  draft.placeholder=rec?'이 '+rec.kind+'에 대해 이어서 물어보세요':matchMedia('(max-width:360px)').matches?'궁금한 점을 적어 주세요':'궁금한 점이나 고민을 적어 주세요';
  if(!active)error();
 }
-function card(d,number){
+function card(group,number){
+ const d=group[0];
  const rec=records.get(d.work),box=el('section','card');
  const top=el('div','cardTop'),meta=el('div');
- meta.append(el('h3','',d.workName),el('div','kicker',[number?number+'번':'',d.kind,d.author,d.relation==='applied'?'간접 연결':''].filter(Boolean).join(' · ')));
+ meta.append(el('h3','',d.workName),el('div','kicker',[number?number+'번':'',d.kind,d.author,d.adultFirst?'어른이 먼저':null,group.length>1?group.length+'개 대목':d.relation==='applied'?'간접 연결':''].filter(Boolean).join(' · ')));
  const image=el('span',d.kind==='책'?'jacket':'still');
  image.append(thumbnail(rec,true));
  top.append(image,meta);box.append(top);
+ group.forEach((item,index)=>passage(box,rec,item,index,group.length));
+ const items=[...new Set(group.flatMap(item=>(item.bound||'').split(' · ').filter(Boolean)))];
+ if(items.length){
+  const caution=disclosure('caution','피할 것','alert',el('span','quantity',items.length+'가지'));
+  const list=el('ul','points');
+  for(const item of items)list.append(el('li','',item));
+  caution.append(list);
+  caution.open=true;
+  box.append(caution);
+ }
+ box.append(reviewLink(rec));return box;
+}
+function passage(box,rec,d,index,count){
+ if(count>1)box.append(el('div','passageTitle','대목 '+(index+1)+(d.relation==='applied'?' · 간접 연결':'')));
  if(d.application)box.append(readingPart(d.relation==='applied'?'이렇게 연결해 봤어요':'이 자료를 권하는 이유',d.application,'application'));
  if(d.label){
   const heading=el('strong','location',d.label);
@@ -276,9 +291,9 @@ function card(d,number){
  const b=el('div','refs');
  const watch=link(d.whole?d.shownSource:d.kind==='책'?'책 정보':'여기부터 재생',d.url);
  if(d.kind!=='책')watch.className='play';
- b.append(watch);
+ if(!index||d.kind!=='책')b.append(watch);
  if((!d.whole||d.heading)&&d.noteId)b.append(button('대목 확인',()=>show(rec,[d.noteId])));
- b.append(button('이 자료로 대화',()=>focusChat(d.work),'go'));
+ if(index===count-1)b.append(button('이 자료로 대화',()=>focusChat(d.work),'go'));
  box.append(b);
  if(d.provenance||!d.whole)box.append(el('p','sub','확인한 출처 · '+(d.provenance||d.shownSource)));
  if(d.whole&&d.kind!=='책')box.append(el('p','sub','이 질문에 맞는 재생 위치를 특정하지 못해 전체 영상을 연결했어요.'));
@@ -290,16 +305,6 @@ function card(d,number){
   if(d.context?.limit)checked.append(readingPart('해석과 한계',d.context.limit));
   box.append(checked);
  }
- if(d.bound){
-  const items=d.bound.split(' · ').filter(Boolean);
-  const caution=disclosure('caution','피할 것','alert',el('span','quantity',items.length+'가지'));
-  const list=el('ul','points');
-  for(const item of items)list.append(el('li','',item));
-  caution.append(list);
-  caution.open=true;
-  box.append(caution);
- }
- box.append(reviewLink(rec));return box;
 }
 function focusChat(key){
  if(active)return;
@@ -327,8 +332,9 @@ function render(turn){
   if(turn.say)article.append(el('p','',turn.say));
   if(turn.cards.length){
    const collection=el('div','collection');
-   if(turn.cards.length>1)article.append(el('div','count','함께 살펴볼 자료 '+turn.cards.length+'개'));
-   turn.cards.forEach((d,i)=>collection.append(card(d,turn.cards.length>1?i+1:0)));
+   const groups=g.groupCards(turn.cards);
+   if(groups.length>1)article.append(el('div','count','함께 살펴볼 자료 '+groups.length+'개'));
+   groups.forEach((group,i)=>collection.append(card(group,groups.length>1?i+1:0)));
    article.append(collection);
   }
    if(turn.semantic!==undefined)article.append(el('p','sub',turn.semantic==='passages'?'작품과 대목을 뜻으로도 찾았어요.':turn.semantic==='works'?'작품을 뜻으로도 찾았어요.':'이번에는 기본 검색을 사용했어요.'));
@@ -384,7 +390,7 @@ $('chat').onsubmit=async e=>{
    await r.converse(q,prev,task.ctrl.signal,progress,task);
   if(active!==task)return;
   const first=a.cards?.[0];
-  const turn={q,mode:a.talkWork?'C':'B',work:a.talkWork||(a.cards?.length===1?first.work:undefined),...a};
+  const turn={q,mode:a.talkWork?'C':'B',work:a.talkWork||(first&&a.cards.every(d=>d.work===first.work)?first.work:undefined),...a};
   if(first&&turn.work)turn.refs=a.cards.map(d=>d.whole&&!d.heading?'about':d.noteId).filter(id=>records.get(first.work).notes.some(n=>n.id===id));
   const box=render(turn);
   if(!help)h=[...prev,turn].slice(-4);

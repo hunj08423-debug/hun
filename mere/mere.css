@@ -65,7 +65,16 @@ body:has(#hello[hidden]) footer{position:sticky;bottom:0;z-index:1;margin-inline
 .entry:focus-within{border-color:var(--sea);box-shadow:0 0 0 3px #2f6f6a22}
 #draft{background:transparent;padding:9px 9px;border:0;outline:none;flex:1;min-width:0;resize:none;min-height:42px;max-height:min(132px,23dvh);font-size:max(16px,1rem);line-height:1.5;caret-color:var(--teal);field-sizing:content}
 #draft::placeholder{color:#6f6a61;opacity:1}
-.tools{font-size:.88rem;gap:14px;min-height:41px;color:var(--teal);padding-inline:3px}
+.tools{font-size:.88rem;gap:0 clamp(6px,1.8vw,14px);min-height:41px;color:var(--teal);padding-inline:3px;flex-wrap:wrap}
+#aiNotice{margin-left:auto;text-align:right;line-height:1.5;white-space:nowrap;color:#6c6b66;font-size:clamp(12px,2.7vw,13px)}
+#aiNotice span+span,.pending #aiNotice{display:none}
+@media(max-width:540px){
+ #aiNotice span:first-child{display:none}
+ #aiNotice span+span{display:inline}
+ .tools:has(#counter.counting) #aiNotice{order:1;flex-basis:100%;margin-bottom:5px}
+}
+.passageTitle{font-size:.9rem;font-weight:600;color:var(--teal);margin-top:.95rem}
+.passageTitle~.passageTitle{border-top:1px solid var(--line);padding-top:.95rem}
 .tools button{gap:6px;font-weight:500}
 #counter{margin-left:auto;color:var(--muted);display:none;font-size:.85em}
 #counter.counting{display:block}
@@ -262,6 +271,7 @@ caption{display:none}th,td{padding:.55em;border-bottom:1px solid var(--line)}th{
  .prompts button{padding-inline:13px}
 }
 @media(max-width:360px){
+ #draft::placeholder{font-size:14px;letter-spacing:-.035em}
  :root{--pad:12px}#chat{padding:0}.tools,.tools button,#meaning summary{gap:4px}
  #meaning summary:before{margin:0 3px}#scope svg,#choose svg{display:none}
  #meaning.loading:not([open]) #meaningState{display:none}
