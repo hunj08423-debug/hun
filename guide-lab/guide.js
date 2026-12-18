@@ -11,8 +11,10 @@ const clip=(s,n=210)=>typeof s==='string'?s.trim().slice(0,n):'';
 const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[^가-힣a-z0-9]/g,'');
 const safe=s=>maskPII(String(s||'').normalize('NFC').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060\ufeff]/g,' ').replace(/\s+/g,' ').trim().replace(/https?:\/\/\S+/gi,'[링크]').replace(/\b(?:\d[ -]?){9,}\b/g,'[번호]')).t;
 const allowed=(v,opts,otherwise='')=>opts.includes(v)?v:otherwise;
-const engine=window.ASK_HYBRID?.createForIds(()=>base);
-function warm(){if(engine&&engine.preference==='on'&&!off()&&engine.status==='idle')engine.warm().catch(()=>{})}
+const engine=window.ASK_HYBRID?.createForIds(()=>base,window.GUIDE_SEMANTIC);
+function warm(){
+ if(engine?.preference==='on'&&!off()&&engine.status!=='fallback')return engine.warm();
+}
 const names={unclear:'필요한 도움을 더 확인',listen:'이야기 듣기',support:'당사자를 위한 위로',daily:'일상 회복',prayer:'탄식과 기도',companion:'곁에서 돕기',grief:'사별 경험담',text:'본문 해설',theory:'신학적 논증',study:'학습과 수업',locate:'특정 자료나 대목 찾기',other:'다른 요청'};
 const whoNames={self:'본인이 볼 자료',helper:'곁에서 돕는 분',study:'학습·수업 준비',unknown:'독자 미확인'};
 const sources={marriage:'이혼에 관한 본문',job:'욥과 친구들의 논쟁',lament:'욥의 항의',help:'곁에서 돕기',prayer:'탄식과 기도',death:'사별',pain:'고통에 대한 논증',general:'일반 주제'};
@@ -132,7 +134,11 @@ async function retrieve(i,q,h,signal){
   }
   for(const d of prev.cards)if(!/다른|제외|말고|빼고/.test(q))add(d,65);
  }
- const hits=engine?.status==='ready'?await engine.rank(input,signal):null;
+ if(engine?.status==='loading')await engine.warm();
+ signal.throwIfAborted();
+ const ranking=engine?.status==='ready'?await engine.rank(input,signal):null;
+ signal.throwIfAborted();
+ const hits=ranking?.works||ranking;
  if(Array.isArray(hits))for(const [n,id] of hits.slice(0,4).entries()){
   const d=docs.find(d=>d.workKey===id);if(d)add(d,57-n)
  }
@@ -146,7 +152,19 @@ async function retrieve(i,q,h,signal){
   if(seeds.includes(a))add(byId.get(b),60);
   if(seeds.includes(b))add(byId.get(a),60)
  }
- return {pool:ordered().slice(0,7).map(id=>byId.get(id)),semantic:Array.isArray(hits)};
+ const initial=ordered().slice(0,7),units=[],counts=new Map();
+ if(ranking?.passages)for(const id of ranking.passages){
+  const d=byId.get(id);
+  if(!d||skip.has(d.work)||!permitted(d,i)||(counts.get(d.work)||0)>=2)continue;
+  counts.set(d.work,(counts.get(d.work)||0)+1);
+  units.push(id);if(units.length===7)break;
+ }
+ const merged=new Set();
+ for(let k=0;k<Math.max(initial.length,units.length);k++){
+  if(initial[k])merged.add(initial[k]);
+  if(units[k])merged.add(units[k]);
+ }
+ return {pool:[...merged].slice(0,7).map(id=>byId.get(id)),semantic:ranking?.passages?'passages':Array.isArray(hits)?'works':false};
 }
 function protect(mode,helper=false){
  const text=mode==='check'?(helper?'그분이 지금 안전한지 먼저 살피고 싶어요. 스스로를 해치거나 목숨을 끊고 싶은 생각이 드는지 직접 물어볼 수 있을까요?':'그만큼 막막한 마음을 들려주셨군요. 지금 혹시 스스로를 해치거나 목숨을 끊고 싶은 생각이 드시나요?'):mode==='urgent'?(helper?'지금 그분이 위험하다면 가까운 사람과 현지 긴급 구조 서비스에 즉시 도움을 요청해 주세요. 함께 있는 분의 안전도 지켜 주세요.':'지금 바로 가까운 사람에게 와서 함께 있어 달라고 부탁하고, 현지 긴급 구조 서비스의 도움을 요청해 주세요. 위험한 물건이나 장소에서 벗어나 안전한 곳으로 이동해 주세요.'):'먼저 안전한 곳에서 믿을 만한 사람이나 전문기관에 도움을 요청해 주세요. 당장 위험하다면 현지 긴급 구조 서비스에 바로 연락해 주세요.';
@@ -165,7 +183,7 @@ function localProtection(q,h){
 function formatCard(d,item){
  const book=d.kind==='책',whole=d.profile?.link==='whole'||d.source==='기존 대표 위치'||item.part!==true;
  const title=d.workName;
- const label=whole?'':book?d.title:d.at+' · '+d.title;
+ const label=whole?'':book?(d.heading?'독서 메모 · '+d.heading:d.title):d.at+' · '+d.title;
  const url=whole&&!book?d.url.split('&t=')[0]:d.url;
  const why=visible(item.why,210);
  return {...d,workName:title,label,url,why,whole,shownSource:whole?(book?'도서 정보':'전체 영상'):d.source};
@@ -208,6 +226,7 @@ function fitPrompt(q,h,cards){
 JSON 하나만 반환한다. {"accepted":[{"n":1,"key":"part","evidence":"근거에서 그대로 옮긴 짧은 연속 구절","why":"무엇을 다루고 요청에 왜 맞는지 한두 문장"}],"outcome":"show"}
 근거의 키는 해당 후보 근거 안에 있어야 한다. part는 해당 대목의 내용, heading은 자막에서 확인한 표제뿐이므로 해당 위치 자체를 물을 때만 사용, whole과 intro는 자료 전체 안내만 가능하다. 특정 위치를 요청했는데 전체 소개만 있으면 보류한다. evidence는 해당 키 값에서 띄어쓰기와 문자를 바꾸지 말고 주제를 뒷받침하는 6~65자 한 구절을 복사한다. 표제가 짧으면 전체를 그대로 쓴다. 제목이나 주의 문구를 근거로 대신하지 않는다. 요청을 직접 뒷받침하는 한 곳이면 충분하다. 서로 다른 근거가 꼭 필요하면 두 곳까지 가능하다.
 why는 그 사람이 직접 말한 관심사와 확인한 내용만 담는다. 부드러운 해요체로 말한다. '~합니다, ~습니다, 적합합니다' 같은 보고서 표현은 피한다. 사용자가 언급하지 않은 수업이나 모임을 전제하지 않는다. 책 원문과 서평, 자막과 실청을 구분하고 AI가 지어낸 근거나 해석은 쓰지 않는다. 추가 정보로 판단이 달라질 때만 {"accepted":[],"outcome":"ask","question":"목적을 확인하는 짧고 따뜻한 질문 하나"}로 묻는다. 맞는 근거가 없으면 {"accepted":[],"outcome":"hold"}.
+성경 장절을 설명할 때는 ‘6장 19절’처럼 한글로 적어라. 메모 표제를 정식 목차로 여기거나 영문 대본의 위치를 한국어 재생 위치로 옮기지 마라. 근거 구절과 번호가 같은 자료에서 왔는지 확인해라.
 `+JSON.stringify({이전:prior,현재사용자:q,후보:options});
  return {input,options};
 }
@@ -271,5 +290,5 @@ async function respond(q,h,signal,progress,model=ask,safetyOnly=false){
  signal.throwIfAborted();
  return {...checked,intent:i,count:pool.length,semantic,calls:3};
 }
-window.GUIDE_CHAT={respond,localProtection,safe,ready,off,warm,names,whoNames};
+window.GUIDE_CHAT={respond,localProtection,safe,ready,off,warm,names,whoNames,engine};
 })();

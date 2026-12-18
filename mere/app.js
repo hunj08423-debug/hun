@@ -35,6 +35,7 @@ function sync(){
  $('stop').hidden=$('busy').hidden=!active;
  $('counter').textContent=draft.value.length+' / 420';draft.readOnly=!!active;
  $('disabled').hidden=!g.off();$('disable').hidden=g.off();
+ if($('meaningToggle'))$('meaningToggle').disabled=!!active;
 
 }
 function begin(task){
@@ -118,6 +119,7 @@ function choose(){
 function select(m,key=work){
  mode=m;work=key;
  const rec=records.get(key),c=m==='C';
+ if($('meaning'))$('meaning').hidden=c||g.off()||!g.engine?.supported||!window.GUIDE_SEMANTIC;
  $('modeB').setAttribute('aria-pressed',String(!c));$('modeC').setAttribute('aria-pressed',String(c));
  $('introB').hidden=c;$('introC').hidden=!c;
  $('target').hidden=!c;$('choose').textContent=rec.name+' ▾';$('choose').title='함께 볼 자료 바꾸기';
@@ -143,7 +145,7 @@ function card(d){
  }
  const b=el('div','refs');
  b.append(link(d.whole?d.shownSource:d.kind==='책'?'책 정보':'이 대목부터 보기',d.url));
- if(!d.whole&&d.noteId)b.append(button('대목 확인',()=>show(rec,[d.noteId])));
+ if((!d.whole||d.heading)&&d.noteId)b.append(button('대목 확인',()=>show(rec,[d.noteId])));
  b.append(button('C로 이어서 이야기하기',()=>focusChat('C',d.work),'go'));
  box.append(b);
  if(!d.whole)box.append(el('p','sub','대목 근거 · '+d.shownSource));
@@ -173,6 +175,7 @@ function render(turn){
   head.textContent='B · 자료 찾기';
   if(turn.say)article.append(el('p','',turn.say));
   for(const d of turn.cards)article.append(card(d));
+   if(turn.semantic!==undefined)article.append(el('p','sub',turn.semantic==='passages'?'작품과 대목을 뜻으로도 찾았어요.':turn.semantic==='works'?'작품을 뜻으로도 찾았어요.':'이번에는 기본 검색을 사용했어요.'));
  }else{
   const rec=records.get(turn.work),r=window.MERE_READER.reader(turn.work);
   head.textContent='C · '+rec.name;
@@ -226,7 +229,7 @@ $('chat').onsubmit=async e=>{
   const first=a.cards?.[0];
   const key=first?.work||(task.mode==='C'?task.work:undefined);
   const turn={q,mode:first?'B':task.mode,work:key,...a};
-  if(first)turn.refs=a.cards.filter(d=>d.work===first.work).map(d=>d.whole?'about':d.noteId).filter(id=>records.get(first.work).notes.some(n=>n.id===id));
+   if(first)turn.refs=a.cards.filter(d=>d.work===first.work).map(d=>d.whole&&!d.heading?'about':d.noteId).filter(id=>records.get(first.work).notes.some(n=>n.id===id));
   const box=render(turn);
   if(!help)h=[...prev,turn].slice(-4);
   active=null;
@@ -254,5 +257,28 @@ $('enable').onclick=()=>switchAI(false);$('disable').onclick=()=>switchAI(true);
 window.addEventListener('storage',e=>{if(e.key==='qp-ai-off'||e.key===null){if(g.off())cancel();sync()}});
 draft.addEventListener('input',sync);
 draft.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229&&(!matchMedia('(pointer:coarse)').matches||e.ctrlKey||e.metaKey)){e.preventDefault();if(!active)$('chat').requestSubmit()}});
+if($('meaning')&&g.engine&&window.GUIDE_SEMANTIC){
+ const e=g.engine,box=$('meaning'),toggle=$('meaningToggle'),state=$('meaningState');
+ function refresh(){
+  const pending=e.status==='loading',on=e.status==='ready';
+  box.hidden=mode==='C'||g.off()||!e.supported;
+  state.textContent=on?'작품과 대목 켜짐':pending?'준비 중 '+e.progress+'%':e.status==='fallback'?'준비 실패 · 기본 검색 중':'꺼짐';
+  toggle.textContent=pending?'준비 중단':on?'끄기':e.status==='fallback'?'다시 준비':'켜기';
+  if(on)box.open=false;
+ }
+ toggle.onclick=async()=>{
+  if(active)return;
+  if(e.status==='ready'||e.status==='loading'){e.disable();return}
+  await e.download();refresh();
+ };
+ e.subscribe(refresh);
+ window.addEventListener('storage',ev=>{
+  if(ev.key===e.preferenceKey||ev.key===null){e.sync(ev.newValue);g.warm();refresh()}
+  if(ev.key==='qp-ai-off'){if(g.off())e.pause();else g.warm();refresh()}
+ });
+ $('enable').addEventListener('click',()=>{g.warm();refresh()});
+ $('disable').addEventListener('click',()=>{e.pause();refresh()});
+ refresh();g.warm();
+}
 select(mode);sync();
 })();
