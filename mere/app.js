@@ -33,6 +33,11 @@ function limit(){
  return wait?'이용이 잦아 잠시 쉬고 있어요. '+Math.ceil((m.u-now)/1000)+'초 뒤 다시 시도해 주세요.':'';
 }
 function sync(){
+ // 지금 열어 둔 자료와 마지막 답변의 제목이 같을 때만 중복을 피한다.
+ const last=log.lastElementChild?.querySelector('.book[data-work]');
+ for(const heading of log.querySelectorAll('.book[data-work]')){
+  heading.hidden=heading===last&&heading.dataset.work===work;
+ }
  $('send').disabled=!!active||!draft.value.trim();
  $('send').hidden=$('counter').hidden=!!active;
  $('stop').hidden=$('busy').hidden=!active;
@@ -205,6 +210,7 @@ function focusChat(key){
  all=!key;
 
  select(key);
+ sync();
  draft.focus({preventScroll:true});
 }
 function compareTable(){
@@ -226,7 +232,7 @@ function render(turn){
    if(turn.semantic!==undefined)article.append(el('p','sub',turn.semantic==='passages'?'작품과 대목을 뜻으로도 찾았어요.':turn.semantic==='works'?'작품을 뜻으로도 찾았어요.':'이번에는 기본 검색을 사용했어요.'));
  }else{
   const rec=records.get(turn.work),r=window.MERE_READER.reader(turn.work);
-  head.textContent=rec.name;
+  head.textContent=rec.name;head.dataset.work=rec.work;
   if(turn.notesOnly)article.append(el('p','warn','AI 설명을 근거와 연결하지 못했어요. 확인할 수 있는 메모를 그대로 보여드릴게요.'));
   for(const part of turn.parts){
    const p=el('p','',part.t);
@@ -286,7 +292,9 @@ $('chat').onsubmit=async e=>{
    if(turn.talkWork||first||turn.semantic!==undefined||fresh)select(turn.talkWork||null);
   }
   sync();
-  box.scrollIntoView({block:'start'});
+  const header=document.querySelector('header');
+  const inset=getComputedStyle(header).position==='sticky'?header.offsetHeight:0;
+  window.scrollBy(0,box.getBoundingClientRect().top-inset-16);
   if(!matchMedia('(pointer:coarse)').matches)draft.focus({preventScroll:true});
  }catch(err){report(task,err)}
 };
