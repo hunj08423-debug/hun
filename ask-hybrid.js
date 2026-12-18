@@ -256,6 +256,7 @@
       if([stop,start,remove].some(el=>el.hidden && document.activeElement===el))toggle.focus({preventScroll:true});
     }
     function open(){
+      if(by("askBox")?.classList?.contains("reading")){if(aiOff())hybrid.pause();return}
       box.hidden=aiOff();
       if(box.hidden){hybrid.pause();expand(false);return}
       render();hybrid.warm();

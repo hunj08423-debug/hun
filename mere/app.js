@@ -3,6 +3,13 @@
 const $=id=>document.getElementById(id),g=window.GUIDE_CHAT,r=window.MERE_READER;
 const log=$('thread'),draft=$('draft'),dialog=$('library'),shelf=$('pages');
 let h=[],active,guard=null;
+const panel=window.frameElement?.id==='askGuideFrame';
+if(panel){
+ document.body.classList.add('in-guide');
+ document.querySelector('#introB .lead').textContent='선정 기준을 통과한 책과 영상에서 질문에 맞는 대목을 찾아드려요.';
+ document.querySelector('#hello .help').textContent='대화 중에도 위에서 방식을 바꿀 수 있어요.';
+}
+const visiblePanel=()=>!panel||!!window.frameElement?.getClientRects().length;
 function el(type,cls='',text=''){
  const a=document.createElement(type);if(cls)a.className=cls;a.textContent=text;return a;
 }
@@ -273,8 +280,8 @@ if($('meaning')&&g.engine&&window.GUIDE_SEMANTIC){
  };
  e.subscribe(refresh);
  window.addEventListener('storage',ev=>{
-  if(ev.key===e.preferenceKey||ev.key===null){e.sync(ev.newValue);g.warm();refresh()}
-  if(ev.key==='qp-ai-off'){if(g.off())e.pause();else g.warm();refresh()}
+  if(ev.key===e.preferenceKey||ev.key===null){e.sync(ev.newValue);if(visiblePanel())g.warm();refresh()}
+  if(ev.key==='qp-ai-off'){if(g.off())e.pause();else if(visiblePanel())g.warm();refresh()}
  });
  $('enable').addEventListener('click',()=>{g.warm();refresh()});
  $('disable').addEventListener('click',()=>{e.pause();refresh()});

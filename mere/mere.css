@@ -139,3 +139,25 @@ h3{font-size:1.12rem;line-height:1.5;letter-spacing:-.04em;margin:3px 0}
 }
 @media(max-width:370px){nav button{font-size:.76rem;padding:5px}.brand svg{display:none}}
 @media(max-height:580px){.turn{scroll-margin-top:9px}}
+
+/* 도우미 창에서는 바깥 제목줄이 새 대화와 비교 단추를 맡는다. */
+.in-guide header nav{display:none}
+.in-guide .modes{padding:9px 0}
+.in-guide #introB .kicker{display:none}
+.in-guide main{padding-top:16px}
+.in-guide h1{font-size:clamp(1.37rem,4.1vw,2.2rem)}
+.in-guide .prompts{margin:15px 0 10px}
+.in-guide .lead{margin:5px 0 9px}
+.in-guide .help{font-size:.81rem;text-align:center}
+.in-guide footer{padding-top:9px}
+@media(max-height:680px){
+ .in-guide main{padding-top:10px}
+ .in-guide .prompts{margin:10px 0;gap:6px}
+ .in-guide .prompts button{padding:7px 12px;line-height:1.5}
+ .in-guide .help{display:none}
+ .in-guide .lead{font-size:.92rem;line-height:1.55}
+}
+@media(max-height:470px){
+ .in-guide footer{position:static}
+ .in-guide .modes{padding:5px 0}
+}

@@ -54,13 +54,13 @@ function makeFinder(docs,links){
   return {q,f,two,sequence,named,labels:labels.map(([,s])=>s),removed:[...removed],negated,excluded:pieces.length>1}
  }
  const weight=t=>Math.log((docs.length+1)/(1+(df.get(t)||0)))*(.65+.35*(t.length-1));
- function search(input,ranks=[]){
+ function search(input,ranks=[],eligible=null,count=3){
   const info=analyze(input),{q,f,two,named,negated}=info;
   if(!f||negated)return {info,list:[],pair:null,reason:'주제 확인 필요',offer:false};
   const semantic=new Map(ranks.map((k,i)=>[k,i+1]));
   const grams=parts(q);
   const mentions=words(q).map(trim).filter(w=>w.length>=2&&!noise.test(w));
-  const pool=index.filter(({d})=>(!named.length||named.includes(d.work))&&!info.removed.includes(d.work));
+  const pool=index.filter(({d})=>(!named.length||named.includes(d.work))&&!info.removed.includes(d.work)&&(!eligible||eligible(d)));
   const scored=pool.map(({d,feats,terms,compact})=>{
    const seen=grams.filter(t=>feats.has(t));
    const hits=seen.filter(t=>!seen.some(s=>s!==t&&s.includes(t)));
@@ -90,6 +90,7 @@ function makeFinder(docs,links){
    const score=best+.85*weak+.008*Math.min(6,union.length);
    if(!pair||score>pair.score)pair={link,score};
   }
+  if(eligible)return {info,list:scored.filter(r=>r.score>0&&r.hits.length).slice(0,count),pair:null,offer:false};
   const shortlist=scored.filter(r=>r.score>0).slice(0,3);
   // 하나의 검색 경로가 다른 경로의 최상위 근거를 밀어내지 않도록 마지막 한 자리를 쓴다.
   if(shortlist.length===3&&!info.excluded&&!pair){
@@ -127,7 +128,8 @@ function locateOrSearch(docs,search){
  const works=new Map();
  for(const d of docs){const key=norm(d.workName);if(!works.has(key))works.set(key,[]);works.get(key).push(d)}
  const names=[...works.keys()].sort((a,b)=>b.length-a.length);
- return (input,ranks=[])=>{
+ return (input,ranks=[],eligible=null,count=3)=>{
+  if(eligible)return search(input,ranks,eligible,count);
   let text=norm(String(input).slice(0,550));
   const name=names.find(x=>text.startsWith(x)),pool=works.get(name);
   if(!name||new Set(pool.map(x=>x.work)).size!==1)return search(input,ranks);
