@@ -178,9 +178,9 @@ function select(key){
  draft.placeholder=rec?'이 '+rec.kind+'에 대해 이어서 물어보세요':'궁금한 점이나 고민을 적어 주세요';
  if(!active)error();
 }
-function card(d){
+function card(d,number){
  const rec=records.get(d.work),box=el('section','card');
- box.append(el('div','kicker',d.kind+' · '+d.author),el('h3','',d.workName));
+ box.append(el('div','kicker',(number?number+'번 · ':'')+d.kind+' · '+d.author),el('h3','',d.workName));
  if(d.label)box.append(el('strong','location',d.label));
  box.append(el('p','',d.why));
  if(d.matched){
@@ -222,7 +222,7 @@ function render(turn){
  else if(turn.mode==='B'){
   head.remove();
   if(turn.say)article.append(el('p','',turn.say));
-  for(const d of turn.cards)article.append(card(d));
+  turn.cards.forEach((d,i)=>article.append(card(d,turn.cards.length>1?i+1:0)));
    if(turn.semantic!==undefined)article.append(el('p','sub',turn.semantic==='passages'?'작품과 대목을 뜻으로도 찾았어요.':turn.semantic==='works'?'작품을 뜻으로도 찾았어요.':'이번에는 기본 검색을 사용했어요.'));
  }else{
   const rec=records.get(turn.work),r=window.MERE_READER.reader(turn.work);
@@ -275,8 +275,8 @@ $('chat').onsubmit=async e=>{
    await r.converse(q,prev,task.ctrl.signal,progress,task);
   if(active!==task)return;
   const first=a.cards?.[0];
-  const turn={q,mode:a.talkWork?'C':'B',work:a.talkWork||first?.work,...a};
-   if(first)turn.refs=a.cards.filter(d=>d.work===first.work).map(d=>d.whole&&!d.heading?'about':d.noteId).filter(id=>records.get(first.work).notes.some(n=>n.id===id));
+  const turn={q,mode:a.talkWork?'C':'B',work:a.talkWork||(a.cards?.length===1?first.work:undefined),...a};
+  if(first&&turn.work)turn.refs=a.cards.map(d=>d.whole&&!d.heading?'about':d.noteId).filter(id=>records.get(first.work).notes.some(n=>n.id===id));
   const box=render(turn);
   if(!help)h=[...prev,turn].slice(-4);
   active=null;

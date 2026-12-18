@@ -138,6 +138,16 @@ async function discuss(q,h,signal,progress,model=call,planned=null){
 }
 return {byId,discuss};
 }
+// 화면에서 부여한 번호는 검색 순위와 무관하다. 사용자가 한 카드를 가리킬 때만 그 카드에 연결한다.
+function addressedCard(q,cards){
+ if(!cards.length||/말고|제외|대신|비교|빼고|다른\s*(?:자료|책|영상|강의|도서|저자)/.test(q))return;
+ const refs=Array.from(q.matchAll(/(첫\s*(?:번\s*째|째)?|두\s*번\s*째|둘째|마지막|\d+\s*번(?:\s*째)?)\s*(자료|책|도서|영상|강의|추천|것|거|작품|카드|$)/g));
+ if(refs.length!==1)return;
+ const [,label,kind]=refs[0],pos=label.startsWith('첫')?1:/^두|^둘/.test(label)?2:label==='마지막'?cards.length:parseInt(label,10);
+ const card=cards[pos-1];
+ if(!card||kind==='영상'&&card.kind==='책'||/책|도서/.test(kind)&&card.kind!=='책'||kind==='강의'&&card.kind!=='강의')return;
+ return card;
+}
 // 전체 목록은 기기에 둔다. 현재 자료, 직접 언급한 제목, 직전 추천에서만 대화 후보를 만든다.
 async function converse(q,h,signal,progress,{work,all=false,model}={}){
  const {records}=window.GUIDE_LIBRARY,choices=[];
@@ -151,7 +161,15 @@ async function converse(q,h,signal,progress,{work,all=false,model}={}){
  const named=Array.from(records.values()).filter(r=>norm(r.name).length>=4&&text.includes(norm(r.name)));
  named.sort((a,b)=>b.name.length-a.name.length).forEach(r=>add(r.work,'질문에 나온 제목'));
  const last=h.at(-1);
- if(!all&&!work&&!last?.safety)for(const d of last?.cards||[])add(d.work,'직전 추천');
+ if(!all&&!last?.safety){
+  const cards=last?.cards||[],card=addressedCard(q,cards);
+  if(!work||card)cards.forEach((d,k)=>add(d.work,'직전 추천 '+(k+1)+'번'));
+  const target=choices.find(x=>x.rec.work===card?.work);
+  if(target&&!named.length){
+   target.addressed=true;
+   target.source='사용자가 번호로 지정한 자료';
+  }
+ }
  const plan=await g.respond(q,h,signal,progress,model,false,choices);
  if(!plan.discuss)return plan;
  const result=await reader(plan.discuss).discuss(q,h,signal,progress,model,plan.read);

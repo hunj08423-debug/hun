@@ -7,7 +7,7 @@ for(const name of ['qp-guard','ask-thread','guide-lab/catalog','mere/book','guid
 }
 const {mere,records}=g.GUIDE_LIBRARY
 const other=records.get('book-bonhoeffer'),note=other.notes[1]
-const prior=[{q:'공동체에 대한 책이 있나요?',say:'',mode:'B',work:mere,refs:[],cards:[mere,other.work].map(work=>({work,workName:records.get(work).name}))}]
+const prior=[{q:'공동체에 대한 책이 있나요?',say:'',mode:'B',cards:[mere,other.work].map(work=>({work,kind:'책',workName:records.get(work).name}))}]
 async function run(q,h,opts,first,reply){
  const calls=[],ctrl=new AbortController()
  const model=async(input,signal,deep)=>{
@@ -33,6 +33,13 @@ async function run(q,h,opts,first,reply){
  assert.equal(result.calls.length,2)
  assert(result.calls[1].includes(note.body)&&!result.calls[1].includes('made-up'))
  assert.equal(result.turn.refs[0],note.id)
+ for(const ref of ['두 번째 책의 주장','2번 책에서 다루는 문제','마지막 자료의 뜻']){
+  const reply=await run(ref,prior,{},{subject:1,read:['3.6']},{p:[{t:'이 책에 대한 안내예요.',r:['about']}]})
+  assert.equal(reply.turn.talkWork,other.work)
+  assert(!reply.turn.opened.includes('3.6'))
+ }
+ const excluded=await run('두 번째 책 말고 다른 책을 찾아주세요.',prior,{}, {subject:0})
+ assert(!excluded.turn.talkWork)
  const next={...result.turn,q,work:other.work,mode:'C'}
  const more=await run('그 설명을 조금 더 풀어 주세요.',[...prior,next],{work:other.work},{subject:1,read:[]},answer)
  assert(more.turn.carried.includes(note.id))
