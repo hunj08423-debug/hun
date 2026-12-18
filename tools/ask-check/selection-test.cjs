@@ -4,7 +4,7 @@ const site=path.resolve(__dirname,'../..'),g=vm.createContext({AbortController,U
 g.window=g
 const engine={preference:'off',status:'idle'}
 g.ASK_HYBRID={createForIds:()=>engine}
-for(const name of ['qp-guard','ask-thread','guide-lab/catalog','mere/book','guide-lab/reviews','guide-lab/registry','guide-lab/passages','guide-lab/enrich','guide-lab/finder','guide-lab/guide']){
+for(const name of ['qp-guard','ask-thread','guide-lab/catalog','mere/book','guide-lab/reviews','guide-lab/registry','guide-lab/passages','guide-lab/enrich','guide-lab/uses','guide-lab/contexts','guide-lab/finder','guide-lab/guide']){
  vm.runInContext(fs.readFileSync(path.join(site,name+'.js'),'utf8'),g,{filename:name})
 }
 const {docs,base}=g.GUIDE_CATALOG
@@ -23,12 +23,16 @@ async function check(mode,prev=[]){
    if(!prev.length)assert(pool.length>7)
    const found=pool.find(row=>row.자료===target.workName&&row.대목===target.title)
    assert(found)
-   if(prev.length)assert(input.용도대조)
-   return {action:'show',sameUse:true,beforeQuote:prev[0]?.q,nowQuote:mode==='wrongQuote'?'없는 문구':q,
+   if(prev.length){
+    assert.equal(input.이전[0].사용자,prev[0].q)
+    assert(pool.some(t=>t.자료!==target.workName))
+   }
+   return {action:'show',
     picks:[{n:mode==='wrongPick'?999:found.번호,part:true,why:'경청을 다루는 부분이에요.'}]}
   }
   assert.equal(calls,3)
-  return {outcome:'show',accepted:[{id:mode==='wrongId'?'book-bonhoeffer_1':target.id,key:'part',
+  assert.equal(input.현재사용자,q)
+  return {outcome:'show',request:mode==='wrongQuote'?prev[0].q:q,accepted:[{relation:'direct',application:'경청에 관해 살펴볼 수 있어요.',id:mode==='wrongId'?'book-bonhoeffer_1':target.id,key:'part',
    evidence:mode==='wrongEvidence'?'없는 문구입니다':target.profile.stated,why:'경청에 관한 대목이에요.'}]}
  })
  assert.equal(result.cards.length,mode==='ok'?1:0,mode)
@@ -57,9 +61,9 @@ async function recommendations(limit,invalid=false,audience=null){
   }
   const accepted=pool.slice(0,limit).map((row,k)=>{
    const key=['part','intro','whole'].find(x=>row.근거[x])
-   return {id:row.대목ID,key,evidence:invalid&&k===1?'잘못 연결한 근거':row.근거[key].slice(0,38),why:'검사한 자료예요.'}
+   return {id:row.대목ID,relation:'direct',key,evidence:invalid&&k===1?'잘못 연결한 근거':row.근거[key].slice(0,38),why:'검사한 자료예요.'}
   })
-  return {outcome:accepted.length?'show':'hold',accepted}
+  return {request:question,outcome:accepted.length?'show':'hold',accepted}
  },false,[],audience)
  assert.equal(calls,3)
  assert.deepEqual(Array.from(result.cards,d=>d.workName),titles.slice(0,limit).filter((_,k)=>!invalid||k!==1))
@@ -81,5 +85,5 @@ async function recommendations(limit,invalid=false,audience=null){
   intent:{who:'helper',goal:'companion',medium:'book',safety:'normal',omit:[]}}]
  await check('ok',prev)
  await check('wrongQuote',prev)
- console.log('PASS expanded selection, source binding, follow-up quotes')
+ console.log('PASS expanded selection, source binding, current request and follow-up quotes')
 })().catch(e=>{console.error(e.message.slice(0,220),e.stack.split('\n').find(x=>x.includes('selection-test')));process.exitCode=1})
