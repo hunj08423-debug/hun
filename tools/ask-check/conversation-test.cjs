@@ -2,7 +2,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict')
 const g=vm.createContext({AbortController,URL,console})
 g.window=g
-for(const name of ['qp-guard','ask-thread','guide-lab/catalog','mere/book','guide-lab/reviews','guide-lab/registry','guide-lab/passages','guide-lab/enrich','guide-lab/finder','guide-lab/guide','mere/reader']){
+for(const name of ['qp-guard','ask-thread','guide-lab/catalog','mere/book','guide-lab/reviews','guide-lab/registry','guide-lab/passages','guide-lab/enrich','guide-lab/uses','guide-lab/contexts','guide-lab/finder','guide-lab/guide','mere/reader']){
  vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../..',name+'.js'),'utf8'),g,{filename:name})
 }
 const {mere,records}=g.GUIDE_LIBRARY
@@ -27,14 +27,17 @@ async function run(q,h,opts,first,reply){
 }
 ;(async()=>{
  const q='두 번째 책의 첫 장은 무슨 뜻이에요?'
- const answer={p:[{t:'이 장에서 공동체의 의미를 짚어요.',r:[note.id]}]}
+ const answer={p:[{kind:'record',proof:note.context.body.slice(0,12),t:'이 장에서 공동체의 의미를 짚어요.',r:[note.id]}]}
  const result=await run(q,prior,{}, {subject:2,read:[note.id,'made-up']},answer)
  assert.equal(result.turn.talkWork,other.work)
  assert.equal(result.calls.length,2)
- assert(result.calls[1].includes(note.body)&&!result.calls[1].includes('made-up'))
+ assert(result.calls[1].includes(note.context.body)&&!result.calls[1].includes('made-up'))
+ assert(result.calls[1].includes('"편집자제안":"'+note.context.editorial))
+ const ungrounded=await run(q,prior,{}, {subject:2,read:[note.id]},{p:[{...answer.p[0],proof:note.context.editorial}]})
+ assert(ungrounded.turn.notesOnly&&!ungrounded.turn.say.includes(note.context.editorial))
  assert.equal(result.turn.refs[0],note.id)
  for(const ref of ['두 번째 책의 주장','2번 책에서 다루는 문제','마지막 자료의 뜻']){
-  const reply=await run(ref,prior,{},{subject:1,read:['3.6']},{p:[{t:'이 책에 대한 안내예요.',r:['about']}]})
+  const reply=await run(ref,prior,{},{subject:1,read:['3.6']},{p:[{kind:'reading',t:'이 책에 대한 안내예요.',r:['about']}]})
   assert.equal(reply.turn.talkWork,other.work)
   assert(!reply.turn.opened.includes('3.6'))
  }
@@ -42,12 +45,12 @@ async function run(q,h,opts,first,reply){
  assert(!excluded.turn.talkWork)
  const third=records.get('book-lewis-pain')
  const group=[{...prior[0],cards:[...prior[0].cards,{work:third.work,kind:third.kind,workName:third.name}]}]
- const thirdReply=await run('세 번째 책의 주장을 설명해 주세요.',group,{}, {subject:1},{p:[{t:'이 책의 관점이에요.',r:['about']}]})
+ const thirdReply=await run('세 번째 책의 주장을 설명해 주세요.',group,{}, {subject:1},{p:[{kind:'reading',t:'이 책의 관점이에요.',r:['about']}]})
  assert.equal(thirdReply.turn.talkWork,third.work)
  const next={...result.turn,q,work:other.work,mode:'C'}
  const more=await run('그 설명을 조금 더 풀어 주세요.',[...prior,next],{work:other.work},{subject:1,read:[]},answer)
  assert(more.turn.carried.includes(note.id))
- const direct=await run('『순전한 기독교』에서 3부 6장은 어떤 뜻인가요?',[],{},{subject:1,read:['3.6']},{p:[{t:'이 대목에서 다루는 문제예요.',r:['3.6']}]})
+ const direct=await run('『순전한 기독교』에서 3부 6장은 어떤 뜻인가요?',[],{},{subject:1,read:['3.6']},{p:[{kind:'record',proof:records.get(mere).notes.find(n=>n.id==='3.6').context.body.slice(0,15),t:'이 대목에서 다루는 문제예요.',r:['3.6']}]})
  assert.equal(direct.turn.talkWork,mere)
  assert(direct.turn.refs.includes('3.6'))
  for(const [opt,subject] of [[{work:other.work},0],[{work:other.work},88],[{all:true},1]]){
