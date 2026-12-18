@@ -25,7 +25,7 @@
   // 이 모델 버전을 받기로 한 브라우저에서만 캐시를 읽는다.
   // 주소의 옵션, 채팅창 열기, 질문 전송만으로는 대용량 파일을 받지 않는다.
   const preferenceKey="qp-guide-e5-q8-v1", cacheName="cc-guide-e5-q8-v1";
-  function create(documents, useIndex=false) {
+  function create(documents, useIndex=false, passages=null) {
     const mode=new URLSearchParams(location.search).get("hybrid");
     const supported=mode!=="0" && !!global.Worker && !!global.crypto?.subtle &&
       /^https?:$/.test(location.protocol==="about:" && location.href==="about:srcdoc" ? new URL(document.baseURI).protocol : location.protocol) && (mode==="1" || !(navigator.deviceMemory<=2));
@@ -81,7 +81,15 @@
         signature=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join("");
       }
       if(run!==generation)return;
-      worker=new Worker(new URL("guide-model/rank-worker.mjs?v=20261217.3",document.baseURI),{type:"module"});
+      let unit;
+      if(passages){
+        const rows=passages.entries();
+        const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(rows)));
+        if(run!==generation)return;
+        if(Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join("")!==passages.catalog)return fail("catalog");
+        unit={ids:rows.map(row=>row[0]),sha256:passages.sha256};
+      }
+      worker=new Worker(new URL("guide-model/rank-worker.mjs?v=20261218.1",document.baseURI),{type:"module"});
       worker.onerror=()=>fail("worker");
       worker.onmessageerror=()=>fail("message");
       worker.onmessage=({data})=>{
@@ -90,17 +98,21 @@
           resetTimer();
           progress=Math.max(progress,Math.min(100,Math.floor(data.loaded*100/data.total)));
           emit();
-        }else if(data.type==="ready" && data.count===docs.length){
+        }else if(data.type==="ready" && data.count===docs.length && (!unit||data.units===unit.ids.length)){
           clearTimeout(timer);
           status="ready"; progress=100; saving=false;
           if(data.cached===false){reason="temporary";remember("partial")}
           else remember("on");
           settle(true);emit();
         }else if(data.type==="rank" && Array.isArray(data.ids) && data.ids.length===docs.length){
-          pending.get(data.seq)?.(data.ids);
+          if(unit){
+            const set=new Set(data.passages);
+            if(!Array.isArray(data.passages)||set.size!==unit.ids.length||data.passages.length!==set.size||unit.ids.some(id=>!set.has(id)))return fail("index");
+          }
+          pending.get(data.seq)?.(unit?{works:data.ids,passages:data.passages}:data.ids);
         }else fail(data.reason||"invalid");
       };
-      worker.postMessage({type:"init",signature,ids:docs.map(d=>d.id),download,cacheName});
+      worker.postMessage({type:"init",signature,ids:docs.map(d=>d.id),download,cacheName,unit});
     }
     function prepare(download) {
       if(!supported || status==="clearing")return Promise.resolve(false);
@@ -128,7 +140,7 @@
       return new Promise(resolve=>{
         const id=++seq;
         const abort=()=>finish(null);
-        const timeout=setTimeout(abort,1500);
+        const timeout=setTimeout(abort,passages?10000:1500);
         const finish=ids=>{
           if(!pending.delete(id))return;
           clearTimeout(timeout);
@@ -160,7 +172,8 @@
       warm:()=>prepare(false),download:()=>prepare(true),pause,remove,subscribe,
       later:()=>{if(!preference)remember("later")},
       sync(value){preference=value||"";if(preference!=="on")stop("idle")},
-      rank,releaseLater,supported,
+      rank,releaseLater,supported,preferenceKey,
+      disable(){stop("idle");remember("later");emit()},
       get status(){return status},get reason(){return reason},get preference(){return preference},
       get progress(){return progress},get downloading(){return saving},get completed(){return completed}
     };
@@ -270,6 +283,6 @@
     });
     return {open,collapse:()=>expand(false)};
   }
-  const createForIds=ids=>create(()=>ids().map(id=>({id})),true);
+  const createForIds=(ids,passages)=>create(()=>ids().map(id=>({id})),true,passages);
   global.ASK_HYBRID={create,createForIds,fuse,bind};
 })(window);

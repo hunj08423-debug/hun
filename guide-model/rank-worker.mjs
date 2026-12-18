@@ -21,13 +21,18 @@ const assets=[
   ["part7.bin",867673,"b4f2dfeb74766902d5ea41ae8d2fe6070d8b4b21642fe7442c4024524dc9224a"],
   ["pieces.json",8763132,"d477c542bf9c987938301e332162f6dc022d7cce6cdd55a2346294d02c9e9118"]
 ];
-let ort,encode,session,vectors,index;
-async function init({signature,ids,download,cacheName}){
+let ort,encode,session,vectors,index,units,unitVectors;
+async function matrix({ids,sha256}){
+  if(!/^[0-9a-f]{64}$/.test(sha256)||!ids.length||new Set(ids).size!==ids.length)throw Error('index');
+  const data=await (await file(new URL("./vectors-"+sha256.slice(0,14)+".bin",import.meta.url))).arrayBuffer();
+  if(data.byteLength!==ids.length*384*4||await digest(data)!==sha256)throw Error('index');
+  return new Float32Array(data);
+}
+async function init({signature,ids,download,cacheName,unit}){
   index=await (await file(new URL('./index.json?v='+signature,import.meta.url))).json();
   if(index.model!=='e5-q8-v1'||index.width!==384||index.catalog!==signature||JSON.stringify(index.ids)!==JSON.stringify(ids)||!/^[0-9a-f]{64}$/.test(index.sha256))throw Error("catalog");
-  const data=await (await file(new URL("./vectors-"+index.sha256.slice(0,14)+".bin",import.meta.url))).arrayBuffer();
-  if(data.byteLength!==index.ids.length*384*4||await digest(data)!==index.sha256)throw Error('index');
-  vectors=new Float32Array(data);
+  units=unit;
+  [vectors,unitVectors]=await Promise.all([matrix(index),unit?matrix(unit):null]);
   let cache;
   try{cache=await caches.open(cacheName)}catch{}
   let cached=!!cache,loaded=0,last=-1;
@@ -102,9 +107,12 @@ async function rank(text){
   const norm=Math.hypot(...query);
   if(!norm||!Number.isFinite(norm))throw Error('norm');
   for(let j=0;j<384;j++)query[j]/=norm;
-  return index.ids.map((id,i)=>{
+  return {ids:order(index.ids,vectors,query),passages:units?order(units.ids,unitVectors,query):undefined};
+}
+function order(ids,table,query){
+  return ids.map((id,i)=>{
     let cos=0;
-    for(let j=0;j<384;j++)cos+=vectors[i*384+j]*query[j];
+    for(let j=0;j<384;j++)cos+=table[i*384+j]*query[j];
     return [id,cos];
   }).sort((a,b)=>b[1]-a[1]).map(pair=>pair[0]);
 }
@@ -112,9 +120,9 @@ self.onmessage=async({data})=>{
   try {
     if(data.type==='init'){
       const cached=await init(data);
-      self.postMessage({type:'ready',cached,count:index.ids.length});
+      self.postMessage({type:'ready',cached,count:index.ids.length,units:units?.ids.length});
     }else if(data.type==='query' && typeof data.text==='string'){
-      self.postMessage({type:'rank',seq:data.seq,ids:await rank(data.text.slice(0,750))});
+      self.postMessage({type:'rank',seq:data.seq,...await rank(data.text.slice(0,750))});
     }
   }catch(e){self.postMessage({type:'failed',reason:e.message?.slice(0,120)||"worker"});}
 };

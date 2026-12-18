@@ -7,19 +7,21 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f8f6f0">
 <title>자료 길잡이 · 책과 영상 찾기</title>
-<link rel="stylesheet" href="mere/mere.css?v=4">
+<link rel="stylesheet" href="mere/mere.css?v=5">
 <script defer src="site-config.js"></script>
 <script defer src="qp-guard.js"></script>
 <script defer src="ask-thread.js"></script>
-<script defer src="ask-hybrid.js"></script>
+<script defer src="ask-hybrid.js?v=20261218"></script>
 <script defer src="guide-lab/catalog.js?v=1"></script>
 <script defer src="mere/book.js?v=2"></script>
 <script defer src="guide-lab/reviews.js?v=1"></script>
 <script defer src="guide-lab/registry.js?v=1"></script>
+<script defer src="guide-lab/passages.js?v=1"></script>
+<script defer src="guide-lab/enrich.js?v=1"></script>
 <script defer src="guide-lab/finder.js?v=1"></script>
-<script defer src="guide-lab/guide.js?v=6"></script>
+<script defer src="guide-lab/guide.js?v=7"></script>
 <script defer src="mere/reader.js?v=6"></script>
-<script defer src="mere/app.js?v=6"></script>
+<script defer src="mere/app.js?v=7"></script>
 </head>
 <body data-start="B">
 <header><nav class="wrap flex" aria-label="자료 길잡이">
@@ -69,6 +71,11 @@
 <div id="disabled" hidden>사이트 AI가 꺼져 있습니다. <button id="enable">사이트 AI 켜기</button></div>
 <div id="error" role="alert" hidden></div>
 <form id="chat">
+<details id="meaning" hidden>
+<summary>뜻으로도 찾기 · <span id="meaningState">꺼짐</span></summary>
+<p class="tiny">작품과 개별 대목을 뜻으로도 찾아요. 이 브라우저에 검색 모델을 처음 받을 때 약 140MB가 필요해요. 이미 받은 모델은 다시 써요.</p>
+<button id="meaningToggle" type="button">켜기</button>
+</details>
 <div class="flex" id="target" hidden><button type="button" id="choose" aria-haspopup="dialog"></button><button type="button" id="shelf" class="link">근거 메모</button></div>
 <textarea id="draft" placeholder="찾고 싶은 책이나 영상을 알려 주세요" autocomplete="off" rows="2" maxlength="420" aria-label="길잡이에게 질문하기"></textarea>
 <div class="flex"><span class="tiny" id="counter">0 / 420</span><span id="busy" role="status" hidden></span><button id="stop" type="button" hidden>멈추기</button><button id="send" type="submit" disabled>보내기 ↑</button></div>
