@@ -4,11 +4,7 @@ const $=id=>document.getElementById(id),g=window.GUIDE_CHAT,r=window.MERE_READER
 const log=$('thread'),draft=$('draft'),dialog=$('library'),shelf=$('pages');
 let h=[],active,guard=null;
 const panel=window.frameElement?.id==='askGuideFrame';
-if(panel){
- document.body.classList.add('in-guide');
- document.querySelector('#introB .lead').textContent='선정 기준을 통과한 책과 영상에서 질문에 맞는 대목을 찾아드려요.';
- document.querySelector('#hello .help').textContent='대화 중에도 위에서 방식을 바꿀 수 있어요.';
-}
+if(panel)document.body.classList.add('in-guide');
 const visiblePanel=()=>!panel||!!window.frameElement?.getClientRects().length;
 function el(type,cls='',text=''){
  const a=document.createElement(type);if(cls)a.className=cls;a.textContent=text;return a;
@@ -42,6 +38,9 @@ function sync(){
  $('stop').hidden=$('busy').hidden=!active;
  $('counter').textContent=draft.value.length+' / 420';draft.readOnly=!!active;
  $('disabled').hidden=!g.off();$('disable').hidden=g.off();
+ for(const k of ['scope','choose'])$(k).disabled=!!active;
+ $('chat').classList.toggle('pending',!!active);
+ $('counter').classList.toggle('counting',draft.value.length>320);
  if($('meaningToggle'))$('meaningToggle').disabled=!!active;
 
 }
@@ -66,7 +65,29 @@ function progress(text){$('busy').textContent=text}
 function edit(s){if(active)return;draft.value=s;sync();draft.focus();draft.setSelectionRange(s.length,s.length)}
 function short(d){return [d.at,d.title].filter(Boolean).join(' · ')}
 const {records,mere,stamp,status}=window.GUIDE_LIBRARY;
-let mode=document.body.dataset.start,work=mere;
+const start=document.body.dataset.start==='C'?mere:null;
+let work=start,all=false;
+const books=new Set(['book-keller','book-lewis-grief','book-lewis-pain','book-keller2','book-lewis-mere','book-yancey','book-bonhoeffer','book-dunn-nt','book-barclay-gift','book-dunn-jr','book-lexham-gospels','book-barton-history','book-pelikan-bible','book-drama','book-gordon-bible','book-noll-turning']);
+function thumbnail(rec){
+ const box=el('span',rec.kind==='책'?'cover':'cover video');
+ box.setAttribute('aria-hidden','true');
+ if(books.has(rec.id)){
+  const img=el('img');img.alt='';img.src='img/library/'+rec.id+'.jpg';box.append(img);
+ }
+ return box;
+}
+function standards(){
+ const byStandard=new Map();
+ for(const rec of records.values())if(!byStandard.has(rec.std))byStandard.set(rec.std,rec.rows);
+ shelf.replaceChildren(el('p','','이 대화에서는 자료실 판정표에서 기준을 통과하고, 소개할 대목과 출처를 연결한 자료를 다뤄요. 자료마다 어떤 근거로 판단했는지 ‘선정 근거’에서 확인할 수 있어요.'));
+ for(const [name,rows] of byStandard){
+  const section=el('section','standard');
+  section.append(el('h3','',name),el('p','',rows.map(row=>row[1]).join(' · ')));
+  shelf.append(section);
+ }
+ shelf.append(el('p','sub','자료 선정과 AI의 해석은 별개예요. 개별 항목에는 부분 확인이나 미확인도 표시해요. 강의 묶음은 일부 회차만 검토한 경우가 있어요.'),link('자료실에서 판정표 보기','library.html'));
+ openDialog('자료 선정 기준');
+}
 function openDialog(title){
  $('libraryTitle').textContent=title;
  if(!dialog.open)dialog.showModal();
@@ -107,36 +128,54 @@ function review(rec){
  body.append(link('자료실에서 판정표와 출처 보기',rec.reviewURL));
  block.append(body);return block;
 }
+// 제목과 저자는 기기 안에서만 찾는다. 검색어가 없으면 목록을 표시하지 않는다.
 function choose(){
+ if(active)return;
  const input=el('input'),list=el('div','pickList');
- input.type='search';input.placeholder='자료 제목이나 저자 찾기';input.setAttribute('aria-label',input.placeholder);
+ input.type='search';input.placeholder='제목이나 저자 이름';input.setAttribute('aria-label',input.placeholder);
+ const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[^가-힣ㄱ-ㅎa-z0-9]/g,'');
+ list.setAttribute('aria-live','polite');
+ function row(rec){
+  const b=button('',()=>focusChat(rec.work),'pick');
+  const info=el('span');
+  info.append(el('strong','',rec.name),el('small','',[rec.kind,rec.author,rec.level==='강의 묶음'?'일부 회차 확인':''].filter(Boolean).join(' · ')));
+  b.append(thumbnail(rec),info,el('span','right'));
+  return b;
+ }
  function fill(){
   list.replaceChildren();
-  const norm=s=>s.replace(/\s/g,'').toLowerCase();
-  for(const rec of records.values()){
-   if(!norm(rec.name+rec.author).includes(norm(input.value)))continue;
-   const b=button(rec.name,()=>{dialog.close();select('C',rec.work);draft.focus({preventScroll:true})});
-   b.append(el('small','',[rec.kind,rec.author,rec.deep?'장별 메모':rec.level==='강의 묶음'?'강의 묶음 판정':''].filter(Boolean).join(' · ')));
-   list.append(b);
-  }
-  if(!list.children.length)list.append(el('p','','일치하는 자료가 없어요.'));
+  const query=norm(input.value),words=input.value.trim().split(/\s+/).map(norm).filter(Boolean);
+  if(!query)return;
+  const score=r=>norm(r.name)===query?0:norm(r.name).startsWith(query)?1:norm(r.name).includes(query)?2:3;
+  const matches=Array.from(records.values()).filter(r=>words.every(w=>norm(r.name+r.author).includes(w)));
+  matches.sort((a,b)=>score(a)-score(b));
+  for(const rec of matches.slice(0,3))list.append(row(rec));
+  if(matches.length>3)list.append(el('p','sub','검색 결과가 더 있어요. 제목이나 저자 이름을 조금 더 적어 주세요.'));
+  if(!matches.length)list.append(el('p','sub','맞는 자료가 없어요. 제목을 모르시면 대화에서 주제로 물어보세요.'));
  }
- input.oninput=fill;fill();shelf.replaceChildren(input,list);openDialog('함께 볼 자료 선택');input.focus();
+ input.oninput=fill;
+ shelf.replaceChildren(input,list);openDialog('제목으로 바로 열기');input.focus();
 }
-function select(m,key=work){
- mode=m;work=key;
- const rec=records.get(key),c=m==='C';
- if($('meaning'))$('meaning').hidden=c||g.off()||!g.engine?.supported||!window.GUIDE_SEMANTIC;
- $('modeB').setAttribute('aria-pressed',String(!c));$('modeC').setAttribute('aria-pressed',String(c));
- $('introB').hidden=c;$('introC').hidden=!c;
- $('target').hidden=!c;$('choose').textContent=rec.name+' ▾';$('choose').title='함께 볼 자료 바꾸기';
- $('feature').hidden=!rec.deep;$('other').hidden=rec.deep;
- $('otherTitle').textContent=rec.name;$('otherAuthor').textContent=rec.kind+' · '+rec.author;
- $('otherScope').textContent=rec.scope;
- $('scope').textContent=rec.deep?'장별 메모 · 공개 자료 요약':rec.scope;
- $('scope').hidden=!c;
- $('initialReview').replaceChildren(review(rec));
- draft.placeholder=c?'이 자료에서 궁금한 점을 물어보세요':'찾고 싶은 책이나 영상을 알려 주세요';
+const prompts=['위로할 때 어떤 말부터 해야 할까요?','아이와 함께 볼 짧은 영상이 있나요?','다른 사람의 말을 잘 듣는 법을 다룬 책이 있을까요?','욥과 친구들의 대화를 짚어 주는 영상이 궁금해요.','『순전한 기독교』에서 교만을 다루는 대목을 찾아주세요.'];
+const examples=rec=>!rec?prompts:rec.deep?['왜 이 책을 썼을까요? 네 부분이 어떻게 이어지는지도 궁금해요.','옳고 그름을 안다는 게 하나님이 계신다는 근거가 되나요?','용서하려면 그 사람을 다시 믿어야 할까요?']:['이 자료의 핵심을 쉽게 설명해 주세요.','어떤 근거로 이 자료를 선정했나요?'];
+function select(key){
+ const rec=records.get(key);
+ work=rec?.work||null;
+ $('target').hidden=$('shelf').hidden=!rec;
+ $('scope').hidden=!!rec;
+ $('meaning').hidden=!!rec||g.off()||!g.engine?.supported||!window.GUIDE_SEMANTIC;
+ if(rec){
+  $('cover').replaceChildren(thumbnail(rec));
+  $('title').textContent=rec.name;$('author').textContent=rec.author;
+  $('initialReview').onclick=()=>{
+   const details=review(rec);details.open=true;
+   shelf.replaceChildren(details);openDialog(rec.name);
+  };
+ }
+ $('hello').querySelector('h1').textContent=rec?'어떤 점이 궁금하세요?':'어떤 자료를 찾으세요?';
+ $('hello').querySelector('.lead').textContent=rec?(rec.deep?'C. S. 루이스 · 홍성사 · 4부 33장':rec.scope):'선정 기준을 통과한 책과 영상에서 찾아드려요.';
+ $('examples').replaceChildren(...examples(rec).slice(0,2).map(s=>button(s,()=>edit(s))));
+ draft.placeholder=rec?'이 '+rec.kind+'에 대해 이어서 물어보세요':'궁금한 점이나 고민을 적어 주세요';
  if(!active)error();
 }
 function card(d){
@@ -153,24 +192,26 @@ function card(d){
  const b=el('div','refs');
  b.append(link(d.whole?d.shownSource:d.kind==='책'?'책 정보':'이 대목부터 보기',d.url));
  if((!d.whole||d.heading)&&d.noteId)b.append(button('대목 확인',()=>show(rec,[d.noteId])));
- b.append(button('C로 이어서 이야기하기',()=>focusChat('C',d.work),'go'));
+ b.append(button('이 자료로 대화',()=>focusChat(d.work),'go'));
  box.append(b);
  if(!d.whole)box.append(el('p','sub','대목 근거 · '+d.shownSource));
  else if(d.kind!=='책')box.append(el('p','sub','이 질문에 맞는 재생 위치를 특정하지 못해 전체 영상을 연결했어요.'));
  if(d.bound)box.append(el('p','sub','권하지 않는 쓰임 · '+d.bound));
  box.append(review(rec));return box;
 }
-function focusChat(m,key){
- select(m,key);
+function focusChat(key){
+ if(active)return;
+ if(dialog.open)dialog.close();
+ all=!key;
+
+ select(key);
  draft.focus({preventScroll:true});
 }
 function compareTable(){
  const table=$('comparison').content.firstElementChild.cloneNode(true);
- const bar=el('div','refs');
- for(const m of ['B','C'])bar.append(button(m+' · '+$('mode'+m).lastChild.textContent,()=>{
-  if(dialog.open)dialog.close();focusChat(m);
- }));
- table.append(bar);
+ const bar=el('div','prompts');
+ for(const s of examples(records.get(work)))bar.append(button(s,()=>{dialog.close();edit(s)}));
+ table.append(button('자료 선정 기준 보기',standards,'link'),el('h3','','질문 예시'),bar);
  return table;
 }
 function render(turn){
@@ -179,36 +220,37 @@ function render(turn){
  if(turn.help){head.textContent='길잡이 사용법';article.append(compareTable())}
  else if(turn.safety){head.textContent='먼저 함께 확인해요';article.append(el('p','',turn.say))}
  else if(turn.mode==='B'){
-  head.textContent='B · 자료 찾기';
+  head.remove();
   if(turn.say)article.append(el('p','',turn.say));
   for(const d of turn.cards)article.append(card(d));
    if(turn.semantic!==undefined)article.append(el('p','sub',turn.semantic==='passages'?'작품과 대목을 뜻으로도 찾았어요.':turn.semantic==='works'?'작품을 뜻으로도 찾았어요.':'이번에는 기본 검색을 사용했어요.'));
  }else{
   const rec=records.get(turn.work),r=window.MERE_READER.reader(turn.work);
-  head.textContent='C · '+rec.name;
+  head.textContent=rec.name;
   if(turn.notesOnly)article.append(el('p','warn','AI 설명을 근거와 연결하지 못했어요. 확인할 수 있는 메모를 그대로 보여드릴게요.'));
   for(const part of turn.parts){
    const p=el('p','',part.t);
    for(const id of part.r){
-    const b=button(String(turn.refs.indexOf(id)+1),()=>show(rec,turn.refs,id),'cite');
+    const b=button('['+(turn.refs.indexOf(id)+1)+']',()=>show(rec,turn.refs,id),'cite');
     b.title=short(r.byId.get(id));b.setAttribute('aria-label','근거 보기 · '+b.title);p.append(b);
    }
    article.append(p);
   }
   if(turn.refs.length){
-   const basis=el('details','basis'),refs=el('div','refs');
-   basis.append(el('summary','','설명에 쓰인 근거 '+turn.refs.length+'곳'));
-   turn.refs.forEach((id,i)=>refs.append(button((i+1)+'. '+short(r.byId.get(id)),()=>show(rec,turn.refs,id))));
-   basis.append(refs,el('p','sub',rec.scope));
-   if(turn.carried.length)basis.append(el('p','sub','앞서 본 메모 · '+turn.carried.map(id=>short(r.byId.get(id))).join(', ')));
+   const basis=el('div','basis');
+   for(const id of turn.refs){
+    const b=button('',()=>show(rec,turn.refs,id),'note');
+    b.append(el('span','noteTitle',short(r.byId.get(id))),el('span','more','대목 확인'),el('span','right'));
+    basis.append(b);
+   }
    article.append(basis);
   }else article.append(el('p','sub','이 답변에 연결된 자료 대목은 없어요.'));
-  article.append(review(rec));
-  const nav=el('div','refs');
-  nav.append(button('B로 관련 자료 찾기',()=>focusChat('B',rec.work),'go'),link(rec.kind==='책'?'책 정보':'전체 영상',rec.url));
-  article.append(nav);
+  const extra=el('details','extra'),nav=el('div','refs');
+  extra.append(el('summary','',rec.name+' · 출처와 선정 근거'),el('p','sub',rec.scope));
+  if(turn.carried.length)extra.append(el('p','sub','앞서 본 메모 · '+turn.carried.map(id=>short(r.byId.get(id))).join(', ')));
+  nav.append(button('관련 자료 찾기',()=>focusChat(null),'go'),link(rec.kind==='책'?'책 정보':'전체 영상',rec.url));
+  extra.append(review(rec),nav);article.append(extra);
  }
- if(!turn.safety&&!turn.help&&!turn.notesOnly)article.append(el('div','foot','AI가 작성한 '+(turn.mode==='C'&&turn.refs.length?'설명이에요. 숫자를 눌러 근거를 확인해 보세요.':'안내예요. 선정 기록과 함께 살펴보세요.')));
  log.append(box);return box;
 }
 function asksHelp(q){
@@ -220,41 +262,48 @@ $('chat').onsubmit=async e=>{
  e.preventDefault();if(active)return;
  const q=g.safe(draft.value).slice(0,420);
  if(!/[a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ]/i.test(q)){error('질문을 글로 적어 주세요.');return}
- const prev=window.ASK_THREAD.fresh(q)?[]:h;
+ const fresh=window.ASK_THREAD.fresh(q),prev=fresh?[]:h;
  const local=g.localProtection(q,prev);
  const help=!local&&asksHelp(q);
- const task={q,work,mode,bubble:el('div','question',q)};
+ const task={q,work:fresh?null:work,all,bubble:el('div','question',q)};
  if(!local&&!help&&!begin(task))return;
  if(local||help){task.ctrl=new AbortController();active=task;error()}
- $('hello').hidden=true;draft.value='';log.append(task.bubble);sync();
+ $('meaning').open=false;$('hello').hidden=true;draft.value='';log.append(task.bubble);sync();
  window.scrollTo(0,document.documentElement.scrollHeight);
  try{
   const a=help?{help:true}:local?{...local,calls:0}:
-   task.mode==='B'?await g.respond(q,prev,task.ctrl.signal,progress):
-   await r.reader(task.work).discuss(q,prev,task.ctrl.signal,progress);
+   await r.converse(q,prev,task.ctrl.signal,progress,task);
   if(active!==task)return;
   const first=a.cards?.[0];
-  const key=first?.work||(task.mode==='C'?task.work:undefined);
-  const turn={q,mode:first?'B':task.mode,work:key,...a};
+  const turn={q,mode:a.talkWork?'C':'B',work:a.talkWork||first?.work,...a};
    if(first)turn.refs=a.cards.filter(d=>d.work===first.work).map(d=>d.whole&&!d.heading?'about':d.noteId).filter(id=>records.get(first.work).notes.some(n=>n.id===id));
   const box=render(turn);
   if(!help)h=[...prev,turn].slice(-4);
   active=null;
-  if(first&&mode==='B'&&task.work===work)select('B',first.work);
+  if(!help&&!turn.safety){
+   all=false;
+
+   if(turn.talkWork||first||turn.semantic!==undefined||fresh)select(turn.talkWork||null);
+  }
   sync();
   box.scrollIntoView({block:'start'});
   if(!matchMedia('(pointer:coarse)').matches)draft.focus({preventScroll:true});
  }catch(err){report(task,err)}
 };
-$('clear').onclick=()=>{cancel(false);h=[];select(mode,mode==='C'?work:mere);log.replaceChildren();$('hello').hidden=false;$('info').open=false;error();edit('');window.scrollTo(0,0)};
+$('clear').onclick=()=>{
+ cancel(false);if(dialog.open)dialog.close();h=[];all=false;select(start);
+ log.replaceChildren();$('hello').hidden=false;$('info').open=$('meaning').open=false;error();edit('');window.scrollTo(0,0);
+};
 $('stop').onclick=()=>cancel();
-const scope=el('div','tiny');scope.id='scope';$('target').after(scope);
-$('help').onclick=()=>{shelf.replaceChildren(compareTable());openDialog('두 방식 비교')};
-$('modeB').onclick=()=>select('B');
-$('modeC').onclick=()=>select('C');
-$('choose').onclick=choose;
+$('help').onclick=()=>{shelf.replaceChildren(compareTable());openDialog('길잡이 이용 방법')};
+$('choose').onclick=()=>focusChat(null);
+$('scope').onclick=choose;
+$('standards').onclick=standards;
 $('shelf').onclick=()=>show(records.get(work));$('close').onclick=()=>dialog.close();
-for(const b of document.querySelectorAll('.prompts button'))b.onclick=()=>edit(b.querySelector('span').textContent);
+document.addEventListener('pointerdown',e=>{if(!$('meaning').contains(e.target))$('meaning').open=false});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('meaning').open&&!dialog.open){$('meaning').open=false;e.stopImmediatePropagation()}
+});
 function switchAI(off){
  if(off)cancel();
  try{localStorage.setItem('qp-ai-off',off?'1':'0')}catch{error('AI 사용 설정을 저장할 수 없어요.');return}
@@ -268,14 +317,14 @@ if($('meaning')&&g.engine&&window.GUIDE_SEMANTIC){
  const e=g.engine,box=$('meaning'),toggle=$('meaningToggle'),state=$('meaningState');
  function refresh(){
   const pending=e.status==='loading',on=e.status==='ready';
-  box.hidden=mode==='C'||g.off()||!e.supported;
+  box.hidden=!!work||g.off()||!e.supported;box.classList.toggle('on',on);box.classList.toggle('loading',pending);
   state.textContent=on?'작품과 대목 켜짐':pending?'준비 중 '+e.progress+'%':e.status==='fallback'?'준비 실패 · 기본 검색 중':'꺼짐';
   toggle.textContent=pending?'준비 중단':on?'끄기':e.status==='fallback'?'다시 준비':'켜기';
   if(on)box.open=false;
  }
  toggle.onclick=async()=>{
   if(active)return;
-  if(e.status==='ready'||e.status==='loading'){e.disable();return}
+  if(e.status==='ready'||e.status==='loading'){e.disable();box.open=false;return}
   await e.download();refresh();
  };
  e.subscribe(refresh);
@@ -287,5 +336,5 @@ if($('meaning')&&g.engine&&window.GUIDE_SEMANTIC){
  $('disable').addEventListener('click',()=>{e.pause();refresh()});
  refresh();g.warm();
 }
-select(mode);sync();
+select(start);sync();
 })();

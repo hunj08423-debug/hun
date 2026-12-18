@@ -76,11 +76,11 @@ function checkParagraphs(p,opened){
  }
  return parts;
 }
-async function discuss(q,h,signal,progress,model=call){
+async function discuss(q,h,signal,progress,model=call,planned=null){
  const danger=g.localProtection(q,h);
  if(danger)return {...care(danger.safety),say:danger.say,parts:[{t:danger.say,r:[]}],calls:0};
  const last=h.at(-1);
- const recheck=last?.safety&&!window.ASK_THREAD.fresh(q);
+ const recheck=!planned&&last?.safety&&!window.ASK_THREAD.fresh(q);
  if(recheck){
   const result=await g.respond(q,h,signal,progress,undefined,true);
   if(result?.safety)return {...care(result.safety),say:result.say,parts:[{t:result.say,r:[]}],calls:result.calls};
@@ -112,7 +112,7 @@ async function discuss(q,h,signal,progress,model=call){
    opened.splice(startIds.length,1);request=makeRequest();
   }
   let v;
-  try{v=await model(request,signal,n>1)}catch(e){
+  try{v=n===1&&planned?{read:planned}:await model(request,signal,n>1)}catch(e){
    if(e.truncated||e.badFormat){if(n===3)return notesOnly();repair='형식을 확인할 수 없었다. JSON 객체 하나에 근거를 붙인 짧은 답변을 담는다.';continue}
    throw e;
   }
@@ -138,6 +138,25 @@ async function discuss(q,h,signal,progress,model=call){
 }
 return {byId,discuss};
 }
-window.MERE_READER={reader};
+// 전체 목록은 기기에 둔다. 현재 자료, 직접 언급한 제목, 직전 추천에서만 대화 후보를 만든다.
+async function converse(q,h,signal,progress,{work,all=false,model}={}){
+ const {records}=window.GUIDE_LIBRARY,choices=[];
+ function add(id,source){
+  const rec=records.get(id);
+  if(rec&&choices.length<3&&!choices.some(x=>x.rec===rec))choices.push({rec,source});
+ }
+ if(!all)add(work,'현재 자료');
+ const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[^가-힣a-z0-9]/g,'');
+ const text=norm(q);
+ const named=Array.from(records.values()).filter(r=>norm(r.name).length>=4&&text.includes(norm(r.name)));
+ named.sort((a,b)=>b.name.length-a.name.length).forEach(r=>add(r.work,'질문에 나온 제목'));
+ const last=h.at(-1);
+ if(!all&&!work&&!last?.safety)for(const d of last?.cards||[])add(d.work,'직전 추천');
+ const plan=await g.respond(q,h,signal,progress,model,false,choices);
+ if(!plan.discuss)return plan;
+ const result=await reader(plan.discuss).discuss(q,h,signal,progress,model,plan.read);
+ return {...result,talkWork:plan.discuss,intent:plan.intent};
+}
+window.MERE_READER={reader,converse};
 })();
 
