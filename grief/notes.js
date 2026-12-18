@@ -96,7 +96,7 @@ const {items,english,korean}={
    "at": "3장",
    "title": "덜 울면 덜 사랑하나",
    "body": "어느 아침, 슬픔이 가장 잦아든 순간 오히려 H.를 가장 또렷이 기억했다. 남이 그랬다면 벌써 잊었다고 오해했을지도 모른다고 돌아본다. 앞서 닫힌 문 같았던 기도도 다시 생각하며 자신의 절박함과 듣기의 관계를 묻는다. 절단 뒤의 회복처럼 생활의 방식이 달라지고 통증이 다시 올 수 있다. 장 끝 무렵에는 비탄이 되돌아온 밤을 기록한다.",
-   "reading": "기억과 통증이 비례한다는 생각의 반례 하나다. 기도가 간절해서 잘못됐다고 돌리지 않는다. 함께 볼 질문 · 1장 무서운 대상이 없어도 왜 가슴이 뛰나 / 4장 기록이 끝나면 애도도 끝나는가",
+   "reading": "기억과 통증이 비례한다는 생각의 반례 하나다. 기도가 간절해서 잘못됐다고 돌리지 않는다. 함께 볼 질문 · 1장 무서운 대상이 없어도 왜 가슴이 뛰나 / 4장 첫머리 기록이 끝나면 애도도 끝나는가",
    "loc": "이른 아침의 기억과 닫힌 문, 절단과 나선의 비유",
    "related": [
     "gr_a",
@@ -105,9 +105,9 @@ const {items,english,korean}={
   },
   {
    "id": "gr_i",
-   "at": "4장",
+   "at": "4장 첫머리",
    "title": "기록이 끝나면 애도도 끝나는가",
-   "body": "집에 남은 마지막 빈 공책까지만 쓰기로 한다. 슬픔을 지도에 옮기듯 그리려 했으나 시간에 따라 달라지니 역사를 쓰듯 기록하게 됐다. 예전에 함께 행복했던 곳에 오라는 초대도 그 행복에 돌아갈 수 없다는 새로운 상실로 느껴진다.",
+   "body": "루이스는 마지막 장을 시작하며 집에 남은 네 번째 공책까지만 쓰기로 한다. 슬픔을 지도에 옮기듯 그리려 했으나 시간에 따라 달라지니 역사를 쓰듯 기록하게 됐다. 그 뒤 예전에 함께 행복했던 곳에 오라는 초대가 그 행복에 돌아갈 수 없다는 새로운 상실로 느껴진 일을 쓴다.",
    "reading": "기록을 닫는 결정과 경험의 끝은 다르다. 네 장을 보편적 회복 단계로 적용하지 않는다. 함께 볼 질문 · 3장 덜 울면 덜 사랑하나 / 4장 다시 만나려는 마음은 상대의 행복과 같은가",
    "loc": "마지막 공책과 예전에 행복했던 곳으로의 초대",
    "page": 87,
@@ -142,8 +142,12 @@ if(!base||base.state!=='기준 통과'||base.level!=='도서별')return;
 const oldIds=new Set(base.docs.map(d=>d.noteId));
 const earlier=base.notes.filter(d=>oldIds.has(d.id));
 if(earlier.length!==3||!earlier.every(d=>d.body))return;
-const newer=items.map(n=>({...n,links:[['영문 본문 열기',english],...(n.page?[['홍성사 발췌 보기',korean]]:[])]}));
-const notes=base.notes.flatMap(n=>n===earlier[0]?newer:oldIds.has(n.id)?[]:[n]);
-records.set(after,{...base,work:after,notes});
+const newer=items.map(n=>({...n,summary:n.body,body:'영문 본문 위치 · '+n.loc+' / '+n.body,links:[['영문 본문 열기',english],...(n.page?[['홍성사 발췌 보기',korean]]:[])]}));
+const contents='홍성사 개정무선판 차례는 머리말, 1장, 2장, 3장, 4장, 해설 순이다. 본문은 4장에서 끝난다. 머리말과 해설은 검토하지 않았다.';
+const common=base.notes.map(n=>n.id==='about'?{...n,body:n.body+' '+contents}:n);
+const shared={...base,scope:base.scope+' 독자의 신분이나 상실 경험을 추측하지 않고 묻는 내용에 바로 답한다. 책에 나온 구체적인 장면을 먼저 설명하고, 요청하지 않은 비유나 모임 진행 조언은 덧붙이지 않는다. 장의 순서와 위치는 메모로 확인할 수 있는 범위에서만 밝힌다. 근거 없는 부분을 상상해서 채우지 않는다.'};
+const notes=common.flatMap(n=>n===earlier[0]?newer:oldIds.has(n.id)?[]:[n]);
+records.set(before,{...shared,notes:common});
+records.set(after,{...shared,work:after,notes});
 window.GRIEF_READING={before,after,earlier,newer,base};
 })();
