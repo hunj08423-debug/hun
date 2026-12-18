@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const g=window.GUIDE_CHAT;
-function reader(work){
+function reader(work,{includeIfSmall=[]}={}){
 const rec=window.GUIDE_LIBRARY.records.get(work),{notes,deep}=rec;
 const byId=new Map(notes.map(d=>[d.id,d]));
 const index=opened=>notes.filter(d=>!opened.includes(d.id)).map(d=>[d.id,d.at,d.title].filter(Boolean).join(' ')).join('\n');
@@ -15,6 +15,9 @@ const clip=(t,n)=>String(t||'').trim().slice(0,n);
 const title=rec.kind+' 『'+rec.name+'』 ('+rec.author+')';
 const endpoint=window.QP_SITE?.aiEndpoint;
 const startIds=deep?['purpose','origin','map']:['about'];
+// 선택한 자료 안에서만, 호출자가 지정한 소규모 대목 묶음을 함께 읽는다.
+const group=unique(includeIfSmall).filter(id=>byId.has(id));
+const compact=group.length&&bundle([...startIds,...group]).length<=5800?group:[];
 const chapterIds=t=>Array.from(String(t||'').matchAll(/(\d+)\s*부\s*(\d+)\s*장/g),m=>m[1]+'.'+m[2]).filter(id=>byId.has(id));
 // 장을 명시한 메모와 비평에는 그 장의 요지까지 함께 제공한다.
 function expand(ids,opened){
@@ -96,6 +99,10 @@ async function discuss(q,h,signal,progress,model=call){
  }
  let repair='';
  for(let n=recheck?2:1;n<=3;n++){
+  if(n===2&&compact.length){
+   const more=compact.filter(id=>!opened.includes(id));
+   opened.push(...more);
+  }
   progress(n===1?'하이쿠가 질문을 읽고 있어요':repair?'답변과 근거를 대조하고 있어요':'선택한 대목을 읽고 있어요');
   const tools=n===2?'추가 근거가 더 필요할 때만 {"read":[]}에 아직 열지 않은 색인의 ID를 문자열로 최대 8개 지정해라. 이미 열람한 메모가 충분하면 답하라.\n아직 열지 않은 색인\n'+index(opened):'지금 제공된 자료 범위에서 답한다. 추가 열람은 끝났다.';
   const makeRequest=()=>{const context=JSON.stringify({이전대화:prev,지금질문:q});return n===1?plan+'이미 열리는 ID '+opened.join(', ')+'\n선택 가능한 추가 자료\n'+index(opened)+'\n'+context:rules+tools+'\n열어 본 독서 메모. 답변에 사용 가능한 ID는 '+opened.join(', ')+'이다.\n'+bundle(opened)+'\n'+repair+'\n'+context};
@@ -133,3 +140,4 @@ return {byId,discuss};
 }
 window.MERE_READER={reader};
 })();
+
