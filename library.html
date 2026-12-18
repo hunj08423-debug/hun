@@ -403,6 +403,20 @@ html[lang=en] .hero .lesson-link { display:none; }
 .ask-nav a { color:var(--teal-ink); font-size:13px; }
 .ask-reader { flex:1; display:flex; min-height:0; align-items:center; justify-content:center; font-size:14px; }
 .ask-reader iframe { width:100%; height:100%; border:0; display:block; background:var(--paper); }
+.askbox.reading { background:white; border-color:#dde4e8; box-shadow:0 12px 50px #17283c25,0 2px 9px #17283c10; }
+.reading .ask-top { background:white; color:#101620; padding:9px 12px 9px 18px; border-bottom:1px solid #edf0f2; }
+.reading .ask-h { font:750 clamp(18px,4.5cqw,24px)/1.35 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; letter-spacing:-.05em; }
+.reading .ask-top .ask-ava { background:transparent url("mere/mark.svg") center/contain no-repeat; width:clamp(29px,7cqw,39px); border-radius:0; }
+.reading .ask-k,.reading:not(.min) .ask-mn,.reading .ask-mx,.reading.min #askMore,.askbox:not(.reading) #askMore,.askbox:not(.reading) .reader-action { display:none; }
+.reading .ask-top button { color:#353d49; border:0; width:40px; height:40px; padding:0; border-radius:11px; }
+.reading .ask-top button:hover,.reading .ask-top button[aria-expanded=true],.reading .ask-nav button:hover { background-color:#f0f5f5; }
+.reading .ask-top .ask-ic svg { width:23px; height:23px; }
+.reading .ask-top #askNew { margin:0; font-size:0; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23353d49' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M10 14l1-4 8-8 3 3-8 8z'/%3E%3C/svg%3E"); background-size:22px; background-position:center; background-repeat:no-repeat; }
+.reading .ask-nav { position:absolute; top:53px; right:16px; z-index:5; flex-direction:column; align-items:stretch; gap:1px; padding:6px; background:white; border:1px solid #dfe7e7; border-radius:16px; box-shadow:0 7px 30px #14273422; }
+.reading .ask-nav:not(.expanded) { display:none; }
+.reading .ask-nav button,.reading .ask-nav a { color:#23313d; font:500 15px/1.45 "Apple SD Gothic Neo","Malgun Gothic",sans-serif; text-align:left; padding:10px 18px; border-radius:10px; text-decoration:none; }
+@media(max-width:719px){.reading .ask-nav .reader-action{display:none}}
+@container ask (min-width:540px){.reading .ask-top{padding:13px 21px 13px 28px;gap:8px}.reading .ask-nav{top:60px;right:32px}}
 /* 바로 보기 단추줄: 이번 절기 · 상황별 · 갈래별 — 휴대폰에서도 한 줄에 */
 .ask-chips { flex: none; display: flex; flex-wrap: wrap; gap: 7px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--sheet); }
 .ask-chips button { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 1px solid var(--line2); border-radius: 999px; background: #fff; color: var(--ink2); font: 500 14px/1.3 var(--sans); white-space: nowrap; cursor: pointer; }
@@ -1317,15 +1331,18 @@ details.sx[open] > summary .sx-tog::after { content: "접기 ▴"; }
   <div class="ask-top">
     <span class="ask-ava" aria-hidden="true"></span><!-- 2026-12-15 지훈님 요청(12:42 '자료 도우미 디자인은 좀 어떤가요? 그 외에 또 다른 면들은요? 개선해야 할 부분들이 있어보이나요?'): 길잡이 '등불' 얼굴 -->
     <div><h2 class="ask-h" id="askTitle">자료 길잡이 도우미</h2><p class="ask-k">시험판 · 엄선한 자료 안에서만</p></div>
-    <button type="button" id="askNew">새 대화</button>
+    <button type="button" id="askNew" title="새 대화">새 대화</button>
+    <button type="button" class="ask-ic" id="askMore" aria-expanded="false" aria-controls="askNav" aria-label="더보기" title="더보기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="3" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="21" cy="12" r="2"/></svg></button>
     <button type="button" class="ask-ic ask-mn" id="askMin" aria-label="창 접기" title="접기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     <button type="button" class="ask-ic ask-mx" id="askMax" aria-label="창 크게" title="크게"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="10" height="10" rx="1.5"/></svg></button>
     <button type="button" class="ask-ic" id="askX" aria-label="도우미 닫기" title="닫기"><svg viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
   </div>
   <div class="ask-nav" id="askNav" hidden>
     <button type="button" id="askBrowse">절기·상황별 보기 →</button>
-    <button type="button" id="askCompare" aria-haspopup="dialog" hidden>두 방식 비교</button>
-    <a href="guide-lab.html" id="askStandalone" target="_blank" rel="noopener">B/C 새 창 ↗</a>
+    <button type="button" id="askCompare" aria-haspopup="dialog" hidden>길잡이 이용 방법</button>
+    <a href="guide-lab.html" id="askStandalone" target="_blank" rel="noopener">새 창에서 열기 ↗</a>
+    <button type="button" class="reader-action" id="readerMax">창 크게</button>
+    <button type="button" class="reader-action" id="readerMin">창 접기</button>
   </div>
   <div class="ask-reader" id="askReader" hidden></div>
   <div class="ask-chips" id="askChips" role="group" aria-label="바로 보기"></div>
@@ -6133,10 +6150,24 @@ if (ASK_ON) {
   addEventListener("resize", () => { if (!box.hidden && !FULL.matches) place(num(box.style.left), num(box.style.top), num(box.style.width), num(box.dataset.h)); });
   FULL.addEventListener("change", () => { if (!box.hidden) { placeStart(); icons(); } });
   const fit = () => { const vv = window.visualViewport, st = document.documentElement.style; if (vv && FULL.matches && !box.hidden) { st.setProperty("--ask-vh", vv.height + "px"); st.setProperty("--ask-top", vv.offsetTop + "px"); } else { st.removeProperty("--ask-vh"); st.removeProperty("--ask-top"); } };
-  // 일반 입구는 독립 페이지와 같은 B/C 대화를 쓴다. 절기, 상황, 갈래와 기존 연결 주소도 유지한다.
+  // 독립 페이지와 같은 대화를 쓴다. 절기, 상황, 갈래와 기존 연결 주소도 유지한다.
   const useReader = !LB_EN && !ASK_TWO && /^https?:$/.test(location.protocol);
   const reader = $("askReader"), browse = $("askBrowse"), compare = $("askCompare"), standalone = $("askStandalone");
   let reading = useReader, frame = null, loaded = false;
+  const more = $("askMore"), nav = $("askNav"), oldTitle = $("askTitle").textContent;
+  function moreMenu(open) {
+    nav.classList.toggle("expanded", open);
+    more.setAttribute("aria-expanded", String(open));
+    if (open) $("readerMax").textContent = box.classList.contains("max") ? "원래 크기로" : "창 크게";
+  }
+  more.addEventListener("click", () => { moreMenu(!nav.classList.contains("expanded")); if (nav.classList.contains("expanded")) browse.focus(); });
+  nav.addEventListener("click", () => moreMenu(false));
+  $("readerMin").addEventListener("click", () => { setMin(true); $("askMin").focus(); });
+  $("readerMax").addEventListener("click", () => { setMax(!box.classList.contains("max")); more.focus(); });
+  document.addEventListener("pointerdown", e => { if (nav.classList.contains("expanded") && !nav.contains(e.target) && !more.contains(e.target)) moreMenu(false); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && nav.classList.contains("expanded")) { e.stopImmediatePropagation(); moreMenu(false); more.focus(); }
+  });
   const inside = id => frame?.contentDocument?.getElementById(id);
   const focusDraft = () => {
     if (FULL.matches || box.hidden || box.classList.contains("min")) return;
@@ -6145,9 +6176,11 @@ if (ASK_ON) {
   function showReader(on) {
     reading = useReader && on;
     box.classList.toggle("reading",reading);
+    moreMenu(false);
+    $("askTitle").textContent = reading ? "자료 길잡이" : oldTitle;
     $("askNav").hidden = !useReader;
     reader.hidden = !reading;
-    browse.textContent = reading ? "절기·상황별 보기 →" : "← B/C 대화로 돌아가기";
+    browse.textContent = reading ? "절기·상황별 보기" : "← 대화로 돌아가기";
     compare.hidden = !reading || !loaded;
     standalone.hidden = !reading || loaded;
     if (!reading) {
@@ -6160,18 +6193,19 @@ if (ASK_ON) {
     if (frame) { frame.contentWindow?.GUIDE_CHAT?.warm(); return; }
     frame = document.createElement("iframe");
     frame.id = "askGuideFrame";
-    frame.title = "자료 찾기와 깊이 이야기하기";
+    frame.title = "자료 길잡이 대화";
     frame.addEventListener("load", () => {
       loaded = !!inside("draft") && !!frame.contentWindow?.GUIDE_CHAT?.ready && !!inside("chat")?.onsubmit;
       compare.hidden = !reading || !loaded;
       standalone.hidden = !reading || loaded;
       if (!loaded) return;
+      frame.contentDocument.addEventListener("pointerdown", () => moreMenu(false));
       frame.contentDocument.addEventListener("keydown", e => {
         if (e.key === "Escape" && !inside("library")?.open && !e.isComposing) close();
       });
       if (reading && document.activeElement === document.body) focusDraft();
     });
-    frame.src = "guide-lab.html?v=8";
+    frame.src = "guide-lab.html?v=10";
     reader.append(frame);
   }
   browse.addEventListener("click", () => {
