@@ -126,6 +126,34 @@ h1,h2,h3{font-family:var(--serif);margin:0;line-height:1.2;letter-spacing:-.02em
 .blk h3{font-family:var(--sans);font-size:14px;font-weight:700;color:var(--accent);letter-spacing:0;margin-bottom:6px}
 .blk p{margin:0 0 8px}
 .blk ol,.blk ul{margin:0;padding-left:21px;display:flex;flex-direction:column;gap:6px}
+/* 그림 속에서 찾아보기 · 한 주에 한 곳만 부분 그림으로 열기 */
+.detail-word{display:inline-block;white-space:nowrap}
+.art-lens{position:relative;white-space:nowrap;cursor:pointer;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;font-weight:600;color:var(--accent);text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:.22em;text-decoration-thickness:1.5px}
+.art-lens::before{content:"";position:absolute;inset:-.25em -.1em}
+.art-lens svg{width:.84em;height:.84em;margin-right:.13em;vertical-align:-.025em;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.art-lens:hover,.art-lens:focus-visible,.art-lens[aria-expanded=true]{background:var(--brass-soft)}
+.art-lens:focus-visible,.art-detail :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.art-detail{position:fixed;inset:auto;margin:0;padding:0;width:min(425px,100vw - 38px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;background:var(--sheet);color:var(--ink-strong);border:1px solid var(--hairline-strong);border-radius:10px;box-shadow:0 12px 50px rgba(32,23,8,.2);font:15px/1.55 var(--sans)}
+.detail-head{padding:4px 6px 4px 16px;display:flex;align-items:center;justify-content:space-between}
+.detail-head b{font:600 16px/1.5 var(--serif)}
+.detail-head button{border:none;cursor:pointer;flex:none;width:36px;height:36px;background:transparent;color:inherit;font:23px/1 var(--sans)}
+.art-detail img{display:block;width:100%;height:auto}
+.detail-credit{padding:9px 15px 8px;color:var(--ink-muted);font-size:12px;line-height:1.5}
+.detail-credit a{color:inherit;text-underline-offset:2px;white-space:nowrap}
+@media(max-width:370px){
+ .detail-head{padding-left:10px}
+ .detail-head b{font-size:14px}
+ .detail-credit{padding:6px 10px}
+ .detail-visit{font-size:14px}
+}
+.detail-visit{border-top:1px solid var(--hairline);text-decoration:none;color:var(--accent);padding:13px 16px;display:flex;align-items:center;justify-content:space-between;font-weight:650}
+.detail-visit:hover{background:var(--soft)}
+.art-detail .detail-visit:focus-visible{outline-offset:-4px}
+@media(prefers-reduced-motion:no-preference){
+ .art-lens{transition:background-color .18s ease}
+ .art-detail:popover-open{animation:showDetail .17s ease-out}
+ @keyframes showDetail{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+}
 /* 그 시절로 가 보기 */
 .era{background:var(--sand);border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:14px}
 .era>h3{font-family:var(--sans);font-size:14px;font-weight:700;color:var(--earth);letter-spacing:0}
@@ -243,10 +271,16 @@ details.src ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:colu
    <div class="opener"><small>이 그림이 여는 질문</small><h2>마리아는 왜 몸을 움츠렸을까요?</h2></div>
    <p class="line">금빛 바탕 위로 천사의 인사말이 글자가 되어 날아갑니다. 마리아는 옷깃을 여미며 몸을 뒤로 뺍니다.</p>
    <section class="blk look"><h3>그림 속에서 찾아보기</h3><ol>
-    <li>천사의 입에서 마리아 쪽으로 이어지는 금빛 글자를 따라가 보세요.</li>
+    <li>천사의 입에서 마리아 쪽으로 이어지는 <span class="detail-word"><span data-detail="martini-greeting">금빛 글자</span>를</span> 따라가 보세요.</li>
     <li>천사가 든 나뭇가지와 가운데 꽃병의 하얀 꽃을 찾아보세요. 둘은 어떻게 다른가요?</li>
     <li>맨 위 가운데, 천사들에게 둘러싸인 하얀 비둘기를 찾아보세요. 성령을 뜻해요(1:35).</li>
    </ol></section>
+   <div class="art-detail" id="martini-greeting" hidden popover="auto" role="dialog" aria-labelledby="martini-greeting-title">
+    <div class="detail-head"><b id="martini-greeting-title">금빛 글자는 어디까지 이어질까요?</b><button type="button" popovertarget="martini-greeting" popovertargetaction="hide" aria-label="부분 그림 닫기">×</button></div>
+    <img src="img/advent1-martini-greeting.jpg" width="680" height="256" alt="천사의 입에서 시작해 몸을 기울인 마리아의 귀로 이어지는 금빛 라틴어 글자.">
+    <div class="detail-credit">사진 Diego Delso, <a href="https://delso.photo/" target="_blank" rel="noopener">delso.photo</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 4.0</a><br><a href="https://commons.wikimedia.org/wiki/File:Galer%C3%ADa_Uffizi,_Florencia,_Italia,_2022-09-18,_DD_26.jpg" target="_blank" rel="noopener">위키미디어 공용</a> 사진을 잘라 축소했습니다. VCS 제공 사진이 아닙니다.</div>
+    <a class="detail-visit" target="_blank" rel="noopener" href="https://hunj08423-debug.github.io/vcs-ko/annunciation.html#simone-s6" data-vcs-ko="annunciation.html#simone-s6">VCS 한국어 해설에서 이어 읽기 <span aria-hidden="true">↗</span></a>
+   </div>
    <section class="blk"><h3>이야기</h3>
     <p>천사 가브리엘이 갈릴리의 작은 마을 나사렛에 사는 마리아를 찾아와 인사했어요. “은혜를 받은 자여 평안할지어다 주께서 너와 함께 하시도다”(1:28). 마리아는 이 말을 듣고 놀랐어요(1:29).</p>
     <p>1333년 시모네 마르티니와 처남 리포 멤미가 시에나 대성당 제단에 놓으려고 그렸어요. 천사의 인사말은 라틴어 글자로 금바탕에 도드라지게 새겨, 천사의 입에서 마리아 쪽으로 흘러가게 했어요. 700년 전의 말풍선이에요.</p>
@@ -273,7 +307,7 @@ details.src ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:colu
    <div class="care"><b>조심할 점</b> 마리아를 바라보는 방식은 교회마다 달라요. ‘하나님이 한 사람을 먼저 찾아오신 이야기’로 소개하면 좋아요.</div>
    <section class="blk more"><h3>함께 보기 · 선생님이 더 읽을 것</h3><ul>
     <li>‘절기와 그림’의 프라 안젤리코 「수태고지」와 나란히 보세요. 같은 장면인데 마리아의 몸짓이 어떻게 다른가요?</li>
-    <li><a href="https://hunj08423-debug.github.io/vcs-ko/annunciation.html#simone" data-vcs-ko="annunciation.html#simone">그림으로 읽는 성경(vcs-ko) 「수태고지」 한국어 전시</a> <span class="note">부분 확대 · 로세티, 필리포 리피의 수태고지도 우리말로 나란히 비교</span></li>
+    <li><a href="https://hunj08423-debug.github.io/vcs-ko/annunciation.html#comparative" data-vcs-ko="annunciation.html#comparative">세 그림의 마리아 나란히 보기</a> <span class="note">그림으로 읽는 성경 · VCS 한국어 비교 해설</span></li>
     <li><a href="https://thevcs.org/annunciation">VCS 전시 「The Annunciation」</a> <span class="note">영어 원문 · 로세티, 필리포 리피의 수태고지도 함께</span></li>
     <li><a href="https://bible.bskorea.or.kr/resources/handbook/biblelands/nazareth">대한성서공회 「성서의 땅을 찾아서」 ‘나사렛과 갈릴래아 북쪽’</a> <span class="note">동영상 · 성경플랫폼 회원 로그인</span></li>
     <li><a href="https://bible.bskorea.or.kr/resources/handbook/biblelands/olives-2">대한성서공회 ‘올리브와 올리브기름’</a> <span class="note">동영상 · 회원 로그인</span></li>
@@ -526,10 +560,16 @@ details.src ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:colu
    <div class="opener"><small>The question this painting opens</small><h2>Why did Mary shrink back?</h2></div>
    <p class="line">Across the gold background, the angel’s greeting flies toward Mary as letters. Mary pulls her cloak close and leans away.</p>
    <section class="blk look"><h3>Things to find in the painting</h3><ol>
-    <li>Follow the gold letters that run from the angel’s mouth toward Mary.</li>
+    <li>Follow the <span data-detail="martini-greeting-en">gold letters</span> that run from the angel’s mouth toward Mary.</li>
     <li>Find the branch the angel is holding and the white flowers in the vase in the middle. How are they different?</li>
     <li>At the top in the middle, find the white dove surrounded by angels. It stands for the Holy Spirit (1:35).</li>
    </ol></section>
+   <div class="art-detail" id="martini-greeting-en" hidden popover="auto" role="dialog" aria-labelledby="martini-greeting-en-title">
+    <div class="detail-head"><b id="martini-greeting-en-title">Where do the letters lead?</b><button type="button" popovertarget="martini-greeting-en" popovertargetaction="hide" aria-label="Close detail">×</button></div>
+    <img src="img/advent1-martini-greeting.jpg" width="680" height="256" alt="Gold Latin letters lead from the angel’s mouth to Mary’s ear as she leans away.">
+    <div class="detail-credit">Diego Delso, <a href="https://delso.photo/" target="_blank" rel="noopener">delso.photo</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a><br>Cropped and resized from <a href="https://commons.wikimedia.org/wiki/File:Galer%C3%ADa_Uffizi,_Florencia,_Italia,_2022-09-18,_DD_26.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>. Image not supplied by VCS.</div>
+    <a class="detail-visit" target="_blank" rel="noopener" href="https://hunj08423-debug.github.io/vcs-ko/annunciation.html#simone-s6" data-vcs-ko="annunciation.html#simone-s6">VCS commentary in Korean <span aria-hidden="true">↗</span></a>
+   </div>
    <section class="blk"><h3>The story</h3>
     <p>The angel Gabriel came to Mary, who lived in Nazareth, a small town in Galilee, and greeted her: “Rejoice, you highly favored one! The Lord is with you” (1:28). Mary was “greatly troubled at the saying” (1:29).</p>
     <p>Simone Martini and his brother-in-law Lippo Memmi painted it in 1333 for an altar in Siena Cathedral. They wrote the angel’s greeting in Latin letters raised from the gold ground, so that it flows from the angel’s mouth toward Mary. It is a speech bubble from 700 years ago.</p>
@@ -556,7 +596,7 @@ details.src ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:colu
    <div class="care"><b>Take care</b> Churches see Mary in different ways. It helps to introduce this as ‘the story of God coming first to one person.’</div>
    <section class="blk more"><h3>See also · For teachers to read further</h3><ul>
     <li>Compare it with Fra Angelico’s <i>Annunciation</i> in Seasons &amp; Art. It is the same scene, but how is Mary’s posture different?</li>
-    <li><a href="https://hunj08423-debug.github.io/vcs-ko/annunciation.html#simone" data-vcs-ko="annunciation.html#simone">Korean Visual Commentary (vcs-ko): <i>The Annunciation</i></a> <span class="note">Interactive zoom &amp; side-by-side comparison in Korean</span></li>
+    <li><a href="https://hunj08423-debug.github.io/vcs-ko/annunciation.html#comparative" data-vcs-ko="annunciation.html#comparative">Compare Mary in three paintings</a> <span class="note">VCS comparative commentary in Korean</span></li>
     <li><a href="https://thevcs.org/annunciation">VCS exhibition <i>The Annunciation</i></a> <span class="note">Also with Annunciations by Rossetti and Filippo Lippi</span></li>
     <li><a href="https://smarthistory.org/simone-martini-annunciation">Smarthistory, <i>Simone Martini, Annunciation</i></a> <span class="note">Video lesson</span></li>
    </ul></section>
@@ -834,6 +874,59 @@ const langOf=el=>{const b=el&&el.closest(".L");return b&&b.lang==="en"?"en":"ko"
  document.documentElement.classList.add("js");
  show(false);
  addEventListener("hashchange",()=>show(W.includes(location.hash.slice(1))));
+}
+{
+ /* 주별로 처음 표시한 한 구절만 돋보기로 만든다. 다른 전시는 하단의 기존 교사용 링크에서 모아 본다.
+    아이에게 보여 줄 때는 li의 글만 읽으므로 부분 그림과 해설은 목록 밖에 둔다. */
+ if("showPopover" in HTMLElement.prototype){
+  document.querySelectorAll(".card").forEach(card=>{
+   const mark=card.querySelector(".look li [data-detail]");
+   if(!mark)return;
+   const panel=document.getElementById(mark.dataset.detail);
+   if(!panel||!card.contains(panel))return;
+   const lens=document.createElement("button");
+   lens.type="button";
+   lens.className="art-lens";
+   lens.setAttribute("popovertarget",panel.id);
+   lens.setAttribute("aria-haspopup","dialog");
+   lens.setAttribute("aria-label",langOf(mark)==="en"?"View detail: "+mark.textContent:mark.textContent+" 부분 그림 보기");
+   lens.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.2" cy="8.2" r="5.9"/><path d="M12.5 12.5L18 18M5.7 8.2h5M8.2 5.7v5"/></svg>';
+   lens.append(mark.textContent);
+   mark.replaceWith(lens);
+   panel.hidden=false;
+   const position=()=>{
+    if(!panel.matches(":popover-open"))return;
+    const r=lens.getBoundingClientRect(),line=lens.closest("li").getBoundingClientRect();
+    const w=panel.offsetWidth,h=panel.offsetHeight;
+    const fit=(value,limit)=>Math.max(12,Math.min(limit-12,value));
+    const below=line.bottom+10,above=line.top-h-10;
+    const y=below+h+12<=innerHeight||innerHeight-line.bottom>=line.top?below:above;
+    panel.style.top=fit(y,innerHeight-h)+"px";
+    panel.style.left=fit(r.left+(r.width-w)/2,document.documentElement.clientWidth-w)+"px";
+   };
+   const dismiss=()=>{if(panel.matches(":popover-open"))panel.hidePopover();};
+   let openedAt=0;
+   const onScroll=()=>{if(Math.abs(scrollY-openedAt)>8)dismiss();};
+   panel.addEventListener("toggle",e=>{
+    lens.setAttribute("aria-expanded",String(e.newState==="open"));
+    if(e.newState==="open"){
+     openedAt=scrollY;
+     position();
+     panel.querySelector("button").focus({preventScroll:true});
+     addEventListener("scroll",onScroll,{passive:true});
+     addEventListener("resize",position);
+     addEventListener("hashchange",dismiss);
+    }else{
+     removeEventListener("scroll",onScroll);
+     removeEventListener("resize",position);
+     removeEventListener("hashchange",dismiss);
+    }
+   });
+   panel.addEventListener("focusout",e=>{
+    if(e.relatedTarget&&e.relatedTarget!==lens&&!panel.contains(e.relatedTarget))dismiss();
+   });
+  });
+ }
 }
 {
  /* 아이에게 보여 주기: 그림 → 찾아보기 → 옛 사진 → 눈 감고 상상 → 물어볼 것 */
