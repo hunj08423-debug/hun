@@ -40,6 +40,10 @@ async function run(q,h,opts,first,reply){
  }
  const excluded=await run('두 번째 책 말고 다른 책을 찾아주세요.',prior,{}, {subject:0})
  assert(!excluded.turn.talkWork)
+ const third=records.get('book-lewis-pain')
+ const group=[{...prior[0],cards:[...prior[0].cards,{work:third.work,kind:third.kind,workName:third.name}]}]
+ const thirdReply=await run('세 번째 책의 주장을 설명해 주세요.',group,{}, {subject:1},{p:[{t:'이 책의 관점이에요.',r:['about']}]})
+ assert.equal(thirdReply.turn.talkWork,third.work)
  const next={...result.turn,q,work:other.work,mode:'C'}
  const more=await run('그 설명을 조금 더 풀어 주세요.',[...prior,next],{work:other.work},{subject:1,read:[]},answer)
  assert(more.turn.carried.includes(note.id))

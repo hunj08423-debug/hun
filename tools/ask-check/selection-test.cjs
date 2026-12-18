@@ -34,7 +34,40 @@ async function check(mode,prev=[]){
  assert.equal(result.cards.length,mode==='ok'?1:0,mode)
  if(mode==='ok')assert.equal(result.cards[0].id,target.id)
 }
+// 한 번의 검토에서 각 근거를 따로 확인하고 같은 자료를 거듭 노출하지 않는다.
+async function recommendations(limit,invalid=false,audience=null){
+ const question='고통과 신앙을 다룬 책과 영상이 있나요?'
+ const titles=['고통의 문제','지혜서를 통해 배우는 삶의 기술','헤아려 본 슬픔']
+ let calls=0
+ const result=await g.GUIDE_CHAT.respond(question,[],new AbortController().signal,()=>{},async text=>{
+  assert(text.length<=15000)
+  if(++calls===1)return {goal:'study',who:'study',medium:'any',safety:'normal',terms:['고통','상실','신앙','욥기']}
+  const {후보:pool,사용자가고른대상}=JSON.parse(text.split('\n').at(-1))
+  if(audience){
+   assert.equal(사용자가고른대상,audience.label)
+   assert(pool.every(d=>(d.자료||d.제목)==='고통의 문제'))
+  }
+  if(calls===2){
+   const picks=titles.slice(0,audience?1:3).map(t=>{
+    const d=pool.find(r=>r.자료===t)
+    assert(d)
+    return {n:d.번호,part:true,why:'검토할 후보예요.'}
+   })
+   return {action:'show',picks}
+  }
+  const accepted=pool.slice(0,limit).map((row,k)=>{
+   const key=['part','intro','whole'].find(x=>row.근거[x])
+   return {id:row.대목ID,key,evidence:invalid&&k===1?'잘못 연결한 근거':row.근거[key].slice(0,38),why:'검사한 자료예요.'}
+  })
+  return {outcome:accepted.length?'show':'hold',accepted}
+ },false,[],audience)
+ assert.equal(calls,3)
+ assert.deepEqual(Array.from(result.cards,d=>d.workName),titles.slice(0,limit).filter((_,k)=>!invalid||k!==1))
+}
 ;(async()=>{
+ for(const n of [0,1,2,3])await recommendations(n)
+ await recommendations(3,true)
+ await recommendations(1,false,{label:'선생님이 먼저',ids:new Set(['book-lewis-pain'])})
  await check('ok')
  const inputs=[]
  Object.assign(engine,{status:'ready',preference:'on',warm:async()=>true,rank:async text=>{

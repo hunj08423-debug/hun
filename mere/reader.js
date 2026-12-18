@@ -141,15 +141,15 @@ return {byId,discuss};
 // 화면에서 부여한 번호는 검색 순위와 무관하다. 사용자가 한 카드를 가리킬 때만 그 카드에 연결한다.
 function addressedCard(q,cards){
  if(!cards.length||/말고|제외|대신|비교|빼고|다른\s*(?:자료|책|영상|강의|도서|저자)/.test(q))return;
- const refs=Array.from(q.matchAll(/(첫\s*(?:번\s*째|째)?|두\s*번\s*째|둘째|마지막|\d+\s*번(?:\s*째)?)\s*(자료|책|도서|영상|강의|추천|것|거|작품|카드|$)/g));
+ const refs=Array.from(q.matchAll(/(첫\s*(?:번\s*째|째)?|[두세]\s*번\s*째|둘째|셋째|마지막|\d+\s*번(?:\s*째)?)\s*(자료|책|도서|영상|강의|추천|것|거|작품|카드|$)/g));
  if(refs.length!==1)return;
- const [,label,kind]=refs[0],pos=label.startsWith('첫')?1:/^두|^둘/.test(label)?2:label==='마지막'?cards.length:parseInt(label,10);
+ const [,label,kind]=refs[0],pos=label==='마지막'?cards.length:({첫:1,두:2,둘:2,세:3,셋:3})[label[0]]||parseInt(label,10);
  const card=cards[pos-1];
  if(!card||kind==='영상'&&card.kind==='책'||/책|도서/.test(kind)&&card.kind!=='책'||kind==='강의'&&card.kind!=='강의')return;
  return card;
 }
 // 전체 목록은 기기에 둔다. 현재 자료, 직접 언급한 제목, 직전 추천에서만 대화 후보를 만든다.
-async function converse(q,h,signal,progress,{work,all=false,model}={}){
+async function converse(q,h,signal,progress,{work,all=false,model,audience}={}){
  const {records}=window.GUIDE_LIBRARY,choices=[];
  function add(id,source){
   const rec=records.get(id);
@@ -170,7 +170,7 @@ async function converse(q,h,signal,progress,{work,all=false,model}={}){
    target.source='사용자가 번호로 지정한 자료';
   }
  }
- const plan=await g.respond(q,h,signal,progress,model,false,choices);
+ const plan=await g.respond(q,h,signal,progress,model,false,choices,audience);
  if(!plan.discuss)return plan;
  const result=await reader(plan.discuss).discuss(q,h,signal,progress,model,plan.read);
  return {...result,talkWork:plan.discuss,intent:plan.intent};

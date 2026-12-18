@@ -3,6 +3,7 @@
 "use strict";
 const {docs,links,base}=window.GUIDE_CATALOG;
 const byId=new Map(docs.map(d=>[d.id,d]));
+const maxRecommendations=3;
 const profile=d=>d.profile;
 const endpoint=window.QP_SITE?.aiEndpoint;
 const ready=endpoint==='https://ap-ai.hunji08423.workers.dev';
@@ -95,11 +96,11 @@ function widePrompt(q,h,i,pool){
   if(limits)meta.해석과한계=clip(limits,150);
   return meta;
  });
- const request={이전:prior,질문:q,잠정해석:{독자:i.reader,독자가원한것:i.task,배경:i.fact,원하는도움:i.need,대상:whoNames[i.who],쓰임:names[i.goal],요청매체:i.medium,제외:i.omit},후보:candidates};
+ const request={이전:prior,질문:q,사용자가고른대상:i.audience?.label,잠정해석:{독자:i.reader,독자가원한것:i.task,배경:i.fact,원하는도움:i.need,대상:whoNames[i.who],쓰임:names[i.goal],요청매체:i.medium,제외:i.omit},후보:candidates};
  return prefix+`두 번째 단계다. 검색 순위와 관계없이 후보 전체를 대조해 이 사람에게 지금 건네도 좋은 첫 대목을 고른다. 앞 대화에서 사용자가 실제로 한 말과 이번 정정을 우선한다. 앞서 안내한 자료나 잠정해석을 사용자가 한 말로 보지 마라. 누가 누구에게 어떤 도움을 원했는지, 이미 알고 있는 점과 아직 풀리지 않은 점을 구별해라.
 사건이나 낱말이 겹치는 것만으로 고르지 마라. 각 대목을 지금 건네면 실제로 무엇을 읽거나 보게 되는지 살펴라. 매체, 독자 입장, 화자, 저자의 의견과 인용된 상대, 시대, 앞뒤 원인 및 결과를 대조한다. 상처를 경험한 사람에게 가해자에 대한 질책이나 조력자용 지침을 건네지 마라. 사용자의 책임을 추정하지 마라.
 대목요지는 확인한 자료의 요약이다. 쓰임·해석과한계는 편집자 의견과 별도 대조 자료를 포함하므로 저자의 주장으로 쓸 수 없다. 구체적 설명이 필요한 질문에는 제목과 소개만 일치하는 후보보다 해당 연결을 실제로 설명하는 요지를 우선한다. 비교 대상 중 하나만 언급된 기록을 둘을 비교했다는 근거로 쓰지 마라. 메모 표제를 정식 목차로, 영어 대본을 한국어 영상의 시간으로 둔갑시키지 마라.
-충분한 근거가 하나면 하나만 고른다. 둘이 모두 필요한 비교에만 서로 다른 근거 두 개까지 고른다. 실제로 맞는 대목이 없으면 none으로 이번에 확인하지 못한 부분을 한두 문장으로 알린다. 관련 없는 후보와 목록 밖 지식을 언급하지 않는다. 사용자가 답하면 선택이 달라질 핵심 정보가 빠졌을 때만 clarify로 한 가지를 묻는다. 요청이 이미 분명하면 같은 말을 되묻지 마라. 이야기만 원하면 listen이다. 위험 신호가 새로 드러나면 check와 사용자 원문 riskEvidence를 쓴다.
+첫 대목을 고른 뒤에도 나머지를 검토한다. 각각 단독으로도 질문에 직접 맞고 다른 관점이나 쓰임을 보태는 자료가 있으면 함께 제안한다. 가장 맞는 순서로 서로 다른 자료를 최대 ${maxRecommendations}개까지 고른다. 같은 자료에서는 가장 적절한 대목만 택한다. 사용자가 한 편이나 특정 자료만 원하면 그 범위를 지킨다. 맞는 것이 하나면 하나만, 없으면 none으로 이번에 확인하지 못한 부분을 한두 문장으로 알린다. 주제만 비슷한 자료로 수를 채우지 마라. 관련 없는 후보와 목록 밖 지식을 언급하지 않는다. 사용자가 답하면 선택이 달라질 핵심 정보가 빠졌을 때만 clarify로 한 가지를 묻는다. 요청이 이미 분명하면 같은 말을 되묻지 마라. 이야기만 원하면 listen이다. 위험 신호가 새로 드러나면 check와 사용자 원문 riskEvidence를 쓴다.
 내부 판단 과정은 출력하지 말고 JSON 하나로 응답한다. {"action":"show","say":"","picks":[{"n":후보의 정수 번호,"part":true,"why":"확인한 대목과 사용자의 요청이 만나는 지점을 해요체로 한두 문장"}],"basis":"확인한 근거 한 문장"} 추천 외에는 picks를 비우고 say로 답한다. part는 대목 자체가 직접 맞을 때만 true다. 사용자에게 순번, 쪽수와 시간을 말하지 마라.
 `+JSON.stringify(request);
 }
@@ -155,6 +156,7 @@ function normalize(m,q,h){
  return i;
 }
 function permitted(d,i){
+ if(i.audience&&!i.audience.ids.has(window.GUIDE_LIBRARY.records.get(d.work)?.id))return false;
  if(d.hold||d.avoidFor?.length&&i.who!=='study'&&i.child)return false;
  if((i.medium==='book'&&d.kind!=='책')||(i.medium==='video'&&d.kind==='책'))return false;
  const p=profile(d);
@@ -288,18 +290,18 @@ function decideResult(value,pool,i,q){
  if(value.action==='check')return checkSignal(q,value.riskEvidence)?protect('check',i.who==='helper'):{say:'어떤 도움을 기대하고 계신지 조금 더 들어도 될까요?',cards:[],decision:'목적 확인',basis:'지금 필요한 도움을 분명하게 확인하기 어려웠습니다.'};
  if(!['show','clarify','listen','none'].includes(value.action))throw Error('답변의 형식을 확인할 수 없었습니다. 다시 보내 주세요.');
  const say=visible(value.say,370),basis=visible(value.basis,170);
- const picks=value.action==='show'&&Array.isArray(value.picks)?value.picks.slice(0,2):[],cards=[];
+ const picks=value.action==='show'&&Array.isArray(value.picks)?value.picks.slice(0,maxRecommendations):[],cards=[];
  for(const p of picks){
   const d=Number.isInteger(p?.n)?pool[p.n-1]:null;
   if(!d||!permitted(d,i)||cards.some(c=>c.id===d.id)||!visible(p.why,210))continue;
   cards.push(formatCard(d,p))
  }
- if(value.action==='show'&&(!cards.length||cards.length!==picks.length))return {say:'소개할 근거를 더 확인해야 해서 이번에는 자료를 권하지 않을게요.',cards:[],decision:'근거 확인 필요',basis:'답변과 검색 목록을 안전하게 연결할 수 없었습니다.'};
+ if(value.action==='show'&&!cards.length)return {say:'소개할 근거를 더 확인해야 해서 이번에는 자료를 권하지 않을게요.',cards:[],decision:'근거 확인 필요',basis:'답변과 검색 목록을 안전하게 연결할 수 없었습니다.'};
  if(!cards.length&&!say)throw Error('답변 문장을 확인할 수 없었습니다. 다시 보내 주세요.');
  return {say:cards.length&&!i.personal?'':say,cards,decision:({show:'자료 안내',clarify:'조금 더 듣기',none:'맞는 자료 보류',listen:'경청'})[value.action],basis}
 }
 // 앞선 선택 이유를 전달하지 않는다. 사용자의 말과 실제로 연결할 수 있는 기록만 다시 읽는다.
-function fitPrompt(q,h,cards){
+function fitPrompt(q,h,cards,audience){
  const prior=h.slice(-4).map(t=>t.safety?{안전안내:true}:{
   사용자:clip(t.q,420),직전대답:clip(t.say,340),
   함께본자료:t.cards.length?t.cards.map(c=>[c.workName,c.label]):window.GUIDE_LIBRARY.records.get(t.work)?.name
@@ -320,10 +322,11 @@ function fitPrompt(q,h,cards){
  const input=prefix+`추천 직전 적합성을 새로 판단한다. 이 목록의 어느 자료도 추천하지 않아도 된다. 지금의 질문을 가장 먼저 읽고, 이어진 대화라면 당사자가 직접 말한 사실·요구와 정정만 이어라. 이전 AI의 추측을 사실로 간주하지 않는다.
 먼저 사용자가 누구를 위해, 어떤 상황에서, 무엇을 얻으려는지 파악한다. 다음으로 실제 대목에서 저자가 누구에게 무엇을 말하는지 살펴본다. 이 대목을 지금 보여주면 특히 어떤 점에서 엉뚱하거나 해로울 수 있는지 따져라. 동일한 사건을 언급해도 목적, 입장, 독자, 맥락이나 매체가 어긋나면 제외한다. 개인 사정을 교훈이나 잘못으로 재단하지 않는다. 구체적으로 물은 대목이나 요청한 도움을 확인할 수 없으면 보류하라.
 JSON 하나만 반환한다. {"accepted":[{"id":"해당 대목ID 그대로","key":"part","evidence":"근거에서 그대로 옮긴 짧은 연속 구절","why":"무엇을 다루고 요청에 왜 맞는지 한두 문장"}],"outcome":"show"}
-근거의 키는 해당 후보 근거 안에 있어야 한다. part는 해당 대목의 내용, heading은 자막에서 확인한 표제뿐이므로 해당 위치 자체를 물을 때만 사용, whole과 intro는 자료 전체 안내만 가능하다. 특정 위치를 요청했는데 전체 소개만 있으면 보류한다. evidence는 해당 키 값에서 띄어쓰기와 문자를 바꾸지 말고 주제를 뒷받침하는 6~65자 한 구절을 복사한다. 표제가 짧으면 전체를 그대로 쓴다. 제목이나 주의 문구를 근거로 대신하지 않는다. 요청을 직접 뒷받침하는 한 곳이면 충분하다. 서로 다른 근거가 꼭 필요하면 두 곳까지 가능하다.
+근거의 키는 해당 후보 근거 안에 있어야 한다. part는 해당 대목의 내용, heading은 자막에서 확인한 표제뿐이므로 해당 위치 자체를 물을 때만 사용, whole과 intro는 자료 전체 안내만 가능하다. 특정 위치를 요청했는데 전체 소개만 있으면 보류한다. evidence는 해당 키 값에서 띄어쓰기와 문자를 바꾸지 말고 주제를 뒷받침하는 6~65자 한 구절을 복사한다. 표제가 짧으면 전체를 그대로 쓴다. 제목이나 주의 문구를 근거로 대신하지 않는다.
+후보를 하나씩 독립적으로 대조한다. 질문에 직접 답하면서 서로 다른 도움을 주는 자료는 가장 맞는 순서로 최대 ${maxRecommendations}개까지 모두 남긴다. 같은 관점의 반복, 주제만 겹치는 자료는 뺀다. 한 편이나 특정 자료를 지정하면 그 요청을 우선한다. 각 why에서 그 자료만의 쓰임을 짧게 설명한다. 다른 후보를 몰라도 이해되도록 쓴다. 한 개만 통과하거나 전부 보류해도 된다.
 why는 그 사람이 직접 말한 관심사와 확인한 내용만 담는다. 부드러운 해요체로 말한다. '~합니다, ~습니다, 적합합니다' 같은 보고서 표현은 피한다. 사용자가 언급하지 않은 수업이나 모임을 전제하지 않는다. 책 원문과 서평, 자막과 실청을 구분하고 AI가 지어낸 근거나 해석은 쓰지 않는다. 추가 정보로 판단이 달라질 때만 {"accepted":[],"outcome":"ask","question":"목적을 확인하는 짧고 따뜻한 질문 하나"}로 묻는다. 맞는 근거가 없으면 {"accepted":[],"outcome":"hold"}.
 성경 장절을 설명할 때는 ‘6장 19절’처럼 한글로 적어라. 메모 표제를 정식 목차로 여기거나 영문 대본의 위치를 한국어 재생 위치로 옮기지 마라. 순번을 새로 만들지 말고 대목ID를 그대로 쓴다. 왜 이 자료가 지금 필요한지 구체적으로 설명할 때 그 대목ID의 근거에 직접 있는 내용을 먼저 짚는다. 단순한 주제 일치와 내용 일치를 구분한다. 대목이 실제 질문에 더 가까우면 전체 소개보다 해당 part 또는 intro에서 뽑는다. intro는 실제 장면 요약을 사용할 수 있지만 재생 위치를 확인하지 않았음을 밝힌다. 비교 자료나 주의 문구의 내용을 저자나 화자가 말했다고 쓰면 안 된다. 구체적 질문에 답이 빠져 있으면 보류하거나 확인 범위를 명확히 한정해 안내한다.
-`+JSON.stringify({이전:prior,현재사용자:q,후보:options});
+`+JSON.stringify({이전:prior,현재사용자:q,사용자가고른대상:audience?.label,후보:options});
  return {input,options};
 }
 function verifyFit(value,options,cards,q){
@@ -334,11 +337,11 @@ function verifyFit(value,options,cards,q){
  }
  if(value?.outcome!=='show'||!Array.isArray(value.accepted))return hold;
  const accepted=[];
- for(const item of value.accepted.slice(0,2)){
+ for(const item of value.accepted.slice(0,maxRecommendations)){
   if(typeof item?.id!=='string'||!['part','whole','intro','heading'].includes(item.key))continue;
   const idx=cards.findIndex(d=>d.id===item.id),d=cards[idx],s=options[idx]?.근거[item.key];
   const evidence=clip(item.evidence,100),why=visible(item.why,250);
-  if(!d||!s||!why||!evidence||!s.includes(evidence)||evidence.length<Math.min(5,s.length)||accepted.some(c=>c.id===d.id))continue;
+  if(!d||!s||!why||!evidence||!s.includes(evidence)||evidence.length<Math.min(5,s.length)||accepted.some(c=>c.work===d.work))continue;
   const part=item.key==='part'||item.key==='heading';
   if(!part&&/몇\s*(?:분|초|장|쪽)|재생\s*(?:위치|시각)|타임스탬프|어느\s*(?:장|부분|대목)/.test(q))continue;
   const source=byId.get(d.id);
@@ -363,11 +366,12 @@ function readingPlan(q,h,choices){
  if(input.length>15000)return {input:interpret(q,h),choices:[]};
  return {input,choices:choices.slice(0,index.length)};
 }
-async function respond(q,h,signal,progress,model=ask,safetyOnly=false,choices=[]){
+async function respond(q,h,signal,progress,model=ask,safetyOnly=false,choices=[],audience=null){
  const early=localProtection(q,h);if(early)return {...early,calls:0};
  warm();progress('대화의 맥락을 읽고 있어요');
  h=h.map(t=>t.calls===0?{...t,q:'',say:''}:t);
  const plan=choices.length?readingPlan(q,h,choices):{input:interpret(q,h),choices:[]};
+ if(audience)plan.input+='\n사용자가 화면에서 고른 자료 대상은 '+audience.label+'이다. 지금 이 대상이 활용할 자료를 고른다.';
  const raw=await model(plan.input,signal);
  signal.throwIfAborted();
  const i=normalize(raw,q,h);
@@ -379,7 +383,8 @@ async function respond(q,h,signal,progress,model=ask,safetyOnly=false,choices=[]
  }
  if(safetyOnly)return null;
  const history=i.follow||/다른\s*(책|자료|영상|강의|저자)/.test(q)?h:[];
- i.child=/아이|어린이|유치|초등|중학생|고등학생|청소년/.test([q,i.fact,i.need].join(' '));
+ if(audience)i.audience=audience;
+ i.child=!!audience?.child||/아이|어린이|유치|초등|중학생|고등학생|청소년/.test([q,i.fact,i.need].join(' '));
  if(['listen','unclear','other'].includes(i.goal)){
   const say=i.goal==='other'?outOfScope:i.answer||(i.goal==='listen'?'편하게 말씀해 주세요. 듣고 있을게요.':'어떤 도움을 얻고 싶으신지 조금 더 들려주실 수 있을까요?');
   return {intent:i,say,cards:[],decision:i.goal==='other'?'범위 안내':i.goal==='listen'?'경청':'목적 확인',basis:i.need,calls:1};
@@ -387,7 +392,7 @@ async function respond(q,h,signal,progress,model=ask,safetyOnly=false,choices=[]
  const number=typeof raw.subject==='string'&&/^\d+$/.test(raw.subject)?Number(raw.subject):raw.subject;
  const proposed=Number.isInteger(number)&&plan.choices[number-1];
  const chosen=plan.choices.find(x=>x.addressed)||proposed;
- if(chosen&&(i.medium==='any'||(i.medium==='book')===(chosen.rec.kind==='책'))){
+ if(chosen&&(!audience||audience.ids.has(chosen.rec.id))&&(i.medium==='any'||(i.medium==='book')===(chosen.rec.kind==='책'))){
   // 다른 자료를 골랐던 때에는 그 자료의 메모 번호를 가져오지 않는다.
   const read=chosen===proposed&&Array.isArray(raw.read)?raw.read.filter(id=>typeof id==='string'&&chosen.rec.notes.some(n=>n.id===id)).slice(0,8):[];
   return {discuss:chosen.rec.work,read,intent:i};
@@ -410,7 +415,12 @@ async function respond(q,h,signal,progress,model=ask,safetyOnly=false,choices=[]
  const result=decideResult(selected,pool,alt||i,q);
  if(!result.cards.length)return {...result,intent:i,count:pool.length,semantic,calls:2};
  progress('질문과 실제 대목이 맞는지 다시 읽고 있어요');
- const {input,options}=fitPrompt(q,history,result.cards);
+ let {input,options}=fitPrompt(q,history,result.cards,audience);
+ // 긴 대화에서도 독자 맥락과 검증 근거를 자르지 않는다. 하위 후보만 줄인다.
+ while(input.length>15000&&result.cards.length>1){
+  result.cards.pop();
+  ({input,options}=fitPrompt(q,history,result.cards,audience));
+ }
  const checked=verifyFit(await model(input,signal,true),options,result.cards,q);
  signal.throwIfAborted();
  return {...checked,intent:checked.cards.length&&alt?alt:i,count:pool.length,semantic,calls:3};

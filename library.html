@@ -396,27 +396,43 @@ html[lang=en] .hero .lesson-link { display:none; }
 .ask-top button:hover { background: rgba(255, 255, 255, .16); }
 .ask-top button:focus-visible { background: rgba(255, 255, 255, .16); outline-color: #fff; outline-offset: -2px; }
 .askbox.min .ask-top { border-radius: 17px; }
-.askbox.reading > :not(.ask-top, .ask-grip, .ask-nav, .ask-reader) { display: none !important; }
+.askbox.reading > :not(.ask-top,.ask-grip,.ask-nav,.ask-reader,.ask-chips,.ask-tags,#askUse,#askLog) { display:none!important; }
+.askbox.reading:not(.reader-home) #askLog,.askbox.reading.reader-layer :is(.ask-chips,.ask-tags,#askUse){display:none!important}
+.askbox.reading .ask-reader{order:1}
+.askbox.reading.reader-home .ask-reader{flex:0 0 var(--guide-input,128px);max-height:61%}
+.askbox.reading #askReader iframe{background:var(--sheet)}
+.askbox.reading .ask-tags{max-height:33%}
+@media(max-height:540px){.askbox.reading:not(.reader-home) :is(.ask-chips,.ask-tags,#askUse){display:none!important}}
 .ask-nav { display:flex; align-items:center; justify-content:space-between; flex:none; padding:2px 12px; gap:4px; border-bottom:1px solid var(--line); background:var(--paper); }
 .ask-nav button { border:0; background:none; color:var(--teal-ink); font:600 13px/1.4 var(--sans); padding:6px 4px; min-height:36px; cursor:pointer; }
 .ask-nav button:hover { text-decoration:underline; }
 .ask-nav a { color:var(--teal-ink); font-size:13px; }
 .ask-reader { flex:1; display:flex; min-height:0; align-items:center; justify-content:center; font-size:14px; }
 .ask-reader iframe { width:100%; height:100%; border:0; display:block; background:var(--paper); }
-.askbox.reading { background:white; border-color:#dde4e8; box-shadow:0 12px 50px #17283c25,0 2px 9px #17283c10; }
-.reading .ask-top { background:white; color:#101620; padding:9px 12px 9px 18px; border-bottom:1px solid #edf0f2; }
-.reading .ask-h { font:750 clamp(18px,4.5cqw,24px)/1.35 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; letter-spacing:-.05em; }
-.reading .ask-top .ask-ava { background:transparent url("mere/mark.svg") center/contain no-repeat; width:clamp(29px,7cqw,39px); border-radius:0; }
-.reading .ask-k,.reading:not(.min) .ask-mn,.reading .ask-mx,.reading.min #askMore,.askbox:not(.reading) #askMore,.askbox:not(.reading) .reader-action { display:none; }
-.reading .ask-top button { color:#353d49; border:0; width:40px; height:40px; padding:0; border-radius:11px; }
-.reading .ask-top button:hover,.reading .ask-top button[aria-expanded=true],.reading .ask-nav button:hover { background-color:#f0f5f5; }
-.reading .ask-top .ask-ic svg { width:23px; height:23px; }
-.reading .ask-top #askNew { margin:0; font-size:0; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23353d49' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M10 14l1-4 8-8 3 3-8 8z'/%3E%3C/svg%3E"); background-size:22px; background-position:center; background-repeat:no-repeat; }
-.reading .ask-nav { position:absolute; top:53px; right:16px; z-index:5; flex-direction:column; align-items:stretch; gap:1px; padding:6px; background:white; border:1px solid #dfe7e7; border-radius:16px; box-shadow:0 7px 30px #14273422; }
-.reading .ask-nav:not(.expanded) { display:none; }
-.reading .ask-nav button,.reading .ask-nav a { color:#23313d; font:500 15px/1.45 "Apple SD Gothic Neo","Malgun Gothic",sans-serif; text-align:left; padding:10px 18px; border-radius:10px; text-decoration:none; }
+.reading.min #askMore,.askbox:not(.reading) #askMore,.askbox:not(.reading) .reader-action {display:none}
+.reading .ask-top { padding:10px 10px 10px 14px; }
+.reading .ask-top button[aria-expanded=true] {background:#ffffff27}
+.reading .ask-top #askMore svg {width:19px;height:19px}
+.reading .ask-nav {position:absolute;top:54px;right:12px;z-index:5;flex-direction:column;align-items:stretch;gap:1px;padding:6px;background:var(--sheet);border:1px solid var(--line);border-radius:15px;box-shadow:0 7px 28px #251c1324}
+.reading .ask-nav:not(.expanded) {display:none}
+.reading .ask-nav button,.reading .ask-nav a {color:var(--teal-ink);font:500 15px/1.45 var(--sans);text-align:left;padding:10px 16px;border-radius:10px;text-decoration:none}
+.reading .ask-nav button:hover {background:var(--teal-tint)}
 @media(max-width:719px){.reading .ask-nav .reader-action{display:none}}
-@container ask (min-width:540px){.reading .ask-top{padding:13px 21px 13px 28px;gap:8px}.reading .ask-nav{top:60px;right:32px}}
+@container ask (max-width:449px){.reading:not(.min) .ask-mn,.reading .ask-mx{display:none}}
+@container ask (min-width:450px){.reading .ask-nav .reader-action{display:none}}
+@container ask (max-width:370px){
+ .reading .ask-top{padding-inline:9px 5px}
+ .reading .ask-top .ask-ava{width:33px;height:33px;margin-right:5px;background-size:27px}
+ .reading .ask-top #askNew{padding:0 8px;margin-right:0}
+ .reading .ask-top .ask-ic{width:34px}
+ .reading .ask-h{font-size:15px}
+ .reading .ask-k{font-size:11px}
+}
+@container ask (min-width:540px){
+ .reading .ask-top {padding:10px 14px 10px 18px;gap:4px}
+ .reading .ask-nav {top:57px;right:20px}
+ .reading .ask-h{font-size:18px}
+}
 /* 바로 보기 단추줄: 이번 절기 · 상황별 · 갈래별 — 휴대폰에서도 한 줄에 */
 .ask-chips { flex: none; display: flex; flex-wrap: wrap; gap: 7px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--sheet); }
 .ask-chips button { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 1px solid var(--line2); border-radius: 999px; background: #fff; color: var(--ink2); font: 500 14px/1.3 var(--sans); white-space: nowrap; cursor: pointer; }
@@ -1340,6 +1356,7 @@ details.sx[open] > summary .sx-tog::after { content: "접기 ▴"; }
   <div class="ask-nav" id="askNav" hidden>
     <button type="button" id="askBrowse">절기·상황별 보기 →</button>
     <button type="button" id="askCompare" aria-haspopup="dialog" hidden>길잡이 이용 방법</button>
+    <button type="button" id="askStandards" aria-haspopup="dialog" hidden>자료 선정 기준 보기</button>
     <a href="guide-lab.html" id="askStandalone" target="_blank" rel="noopener">새 창에서 열기 ↗</a>
     <button type="button" class="reader-action" id="readerMax">창 크게</button>
     <button type="button" class="reader-action" id="readerMin">창 접기</button>
@@ -6169,6 +6186,39 @@ if (ASK_ON) {
     if (e.key === "Escape" && nav.classList.contains("expanded")) { e.stopImmediatePropagation(); moreMenu(false); more.focus(); }
   });
   const inside = id => frame?.contentDocument?.getElementById(id);
+  function audience(){
+    const key=ccKey("ask");
+    if (!key || !loaded) return null;
+    const rows=Array.from(frame.contentWindow.GUIDE_LIBRARY.records.values());
+    return {label:ccWhoText(key),child:$("askWho").value==="kids",ids:new Set(rows.filter(r=>ccRole(r.id,key)).map(r=>r.id))};
+  }
+  function audienceCount(){
+    const selected=reading && audience();
+    if (selected) $("askNote").textContent="검색 후보 "+selected.ids.size+"개";
+  }
+  $("askUse").addEventListener("change",audienceCount);
+  // 첫 화면은 자료실의 실제 절기 영상과 인사말을 쓴다. 입력창과 이후 대화만 독서 화면이 맡는다.
+  function readerLayout(){
+    if (!loaded || !reading) return;
+    const layer=inside("library").open || inside("meaning").open || inside("info").open;
+    const home=!inside("hello").hidden && inside("target").hidden && !layer;
+    box.classList.toggle("reader-layer",layer);
+    box.classList.toggle("reader-home",home);
+    const height=frame.contentDocument.querySelector("footer").offsetHeight;
+    if(height)reader.style.setProperty("--guide-input",Math.ceil(height)+2+"px");
+  }
+  function askExample(q){
+    if (!reading || !loaded) { askRun(q); return; }
+    // 장소와 제작 단체 판정은 독서 자료 목록 밖이므로 해당 자료실의 원래 안내를 연다.
+    if ((ASK_TRUST.test(q) && askAbout(q).length) || (ASK_S && q===ASK_PLACE_EX[1])) {
+      showReader(false); askRun(q); return;
+    }
+    const draft=inside("draft");
+    if(draft.readOnly)return;
+    draft.value=q;
+    draft.dispatchEvent(new Event("input",{bubbles:true}));
+    inside("chat").requestSubmit();
+  }
   const focusDraft = () => {
     if (FULL.matches || box.hidden || box.classList.contains("min")) return;
     (reading ? inside("draft") : $("askQ"))?.focus({preventScroll:true});
@@ -6176,8 +6226,12 @@ if (ASK_ON) {
   function showReader(on) {
     reading = useReader && on;
     box.classList.toggle("reading",reading);
+    box.classList.toggle("reader-home",reading&&!loaded);
+    $("askStandards").hidden=!reading||!loaded;
+    if (reading) { readerLayout(); audienceCount(); }
+    else if(ccKey("ask"))$("askNote").textContent="검색 후보 "+LIST.filter(id=>ccRole(id,ccKey("ask"))).length+"개";
     moreMenu(false);
-    $("askTitle").textContent = reading ? "자료 길잡이" : oldTitle;
+    $("askTitle").textContent = reading ? "자료 길잡이 도우미" : oldTitle;
     $("askNav").hidden = !useReader;
     reader.hidden = !reading;
     browse.textContent = reading ? "절기·상황별 보기" : "← 대화로 돌아가기";
@@ -6199,13 +6253,23 @@ if (ASK_ON) {
       compare.hidden = !reading || !loaded;
       standalone.hidden = !reading || loaded;
       if (!loaded) return;
+      $("askStandards").hidden=!reading;
+      frame.contentWindow.guideAudience=audience;
+      inside("chat").addEventListener("submit",()=>{
+        $("askTags").hidden=$("askSits").hidden=true;
+        for (const id of ["askTagT","askSitT"])$(id).setAttribute("aria-expanded","false");
+      });
+      const layoutObserver=new MutationObserver(readerLayout);
+      for(const id of ["hello","target","library","meaning","info"])layoutObserver.observe(inside(id),{attributes:true,attributeFilter:["hidden","open"]});
+      new ResizeObserver(readerLayout).observe(frame.contentDocument.querySelector("footer"));
+      readerLayout();audienceCount();
       frame.contentDocument.addEventListener("pointerdown", () => moreMenu(false));
       frame.contentDocument.addEventListener("keydown", e => {
         if (e.key === "Escape" && !inside("library")?.open && !e.isComposing) close();
       });
       if (reading && document.activeElement === document.body) focusDraft();
     });
-    frame.src = "guide-lab.html?v=12";
+    frame.src = "guide-lab.html?v=13";
     reader.append(frame);
   }
   browse.addEventListener("click", () => {
@@ -6214,6 +6278,7 @@ if (ASK_ON) {
     focusDraft();
   });
   compare.addEventListener("click", () => inside("help")?.click());
+  $("askStandards").addEventListener("click",()=>inside("standards")?.click());
   const open = () => { if (!box.hidden) return; beatStop(); box.hidden = false; showReader(reading); fab.hidden = true; fab.setAttribute("aria-expanded", "true"); document.documentElement.classList.add("ask-open"); placeStart(); icons();
     if (!opened) { opened = true; $("askLog").scrollTop = 0; }
     if (!reading) { askSize(); if (askAiOff()) askBarOff(); else if (agLeft()) askBarRest(); } /* 2026-12-15: AI를 꺼 둔 기기 · 쉬는 시간이면 열 때 바로 알려요 */
@@ -6234,7 +6299,8 @@ if (ASK_ON) {
   $("askSits").innerHTML = SITS.map(x => `<button type="button" data-sitgo="${esc(x.id)}"${x.protect ? ' class="pr"' : ""}>${esc(x.name)}</button>`).join(""); /* 2026-12-15 지훈님 요청(10:23 '이거 굳이 필요할까요? 자료 길잡이 도우미가 카톡창 기능으로 존재하는데요. 괜히 보기에만 더 복잡해질 것 같은데요. 누구나 왔을 때, 직관적으로 쉽게 쓸 수 있다면 좋겠는데'): 누르면 예전 칸처럼 '상황별 안내' 창(오늘 해 볼 일 하나 · 맞는 자료 · 보호 안내)이 열려요 — 글을 쓰지 않아도, AI 없이도 돼요 */
   const s0 = seriesNow().find(inSeason);
   /* 2026-12-15 지훈님 요청(12:42 '자료 도우미 디자인은 좀 어떤가요? 그 외에 또 다른 면들은요? 개선해야 할 부분들이 있어보이나요?'): 첫 화면 순서를 인사 → 이번 절기 → 물음 예시로, 한눈에 들어오게 */
-  const intro = () => askAdd("bot hi", `<p>어떤 고민이 있으세요? 적어 주시면 판정을 거친 이 길잡이 자료 안에서만 골라 드려요.</p>${s0 ? askSeason(s0) : ""}<h3 class="ask-lb">이렇게 물어보셔도 돼요</h3><div class="ask-more">${ASK_EX.concat(ASK_S ? [[AL("주일 오후, 아이들과 갈 만한 곳", "Somewhere to go on a Sunday afternoon"), AL("주일 예배 마치고 오후에 아이들과 갈 만한 곳이 있나요?", "Is there somewhere we could go with the children on a Sunday afternoon after church?")]] : []).map(([b, t]) => `<button type="button" data-ask="${esc(t)}">${esc(b)}</button>`).join("")}</div><p class="ask-fine">학교·반·전화번호·주소·교회 이름은 보내기 전에 가려요. 아이 이름은 적지 말아 주세요.</p>${"" /* 2026-12-15 지훈님 요청(10:06) 점검 중 바로잡음: maskPII는 '이름은 ○○' 꼴만 가리고 이름만 있는 말은 못 가려서, '이름을 가려요'라고 하면 사실과 달라요 */}`);
+  const ASK_PLACE_EX=[AL("주일 오후, 아이들과 갈 만한 곳", "Somewhere to go on a Sunday afternoon"), AL("주일 예배 마치고 오후에 아이들과 갈 만한 곳이 있나요?", "Is there somewhere we could go with the children on a Sunday afternoon after church?")];
+  const intro = () => askAdd("bot hi", `<p>어떤 고민이 있으세요? 적어 주시면 판정을 거친 이 길잡이 자료 안에서만 골라 드려요.</p>${s0 ? askSeason(s0) : ""}<h3 class="ask-lb">이렇게 물어보셔도 돼요</h3><div class="ask-more">${ASK_EX.concat(ASK_S ? [ASK_PLACE_EX] : []).map(([b, t]) => `<button type="button" data-ask="${esc(t)}">${esc(b)}</button>`).join("")}</div><p class="ask-fine">학교·반·전화번호·주소·교회 이름은 보내기 전에 가려요. 아이 이름은 적지 말아 주세요.</p>${"" /* 2026-12-15 지훈님 요청(10:06) 점검 중 바로잡음: maskPII는 '이름은 ○○' 꼴만 가리고 이름만 있는 말은 못 가려서, '이름을 가려요'라고 하면 사실과 달라요 */}`);
   intro();
   if (s0) { $("askFabNow").textContent = sName(s0); $("askFabNow").hidden = false; }
   fab.hidden = false;
@@ -6251,7 +6317,17 @@ if (ASK_ON) {
   addEventListener("resize", () => { if (!tip.hidden) tipPlace(); });
   fab.addEventListener("click", open);
   $("askX").addEventListener("click", () => close());
-  $("askNew").addEventListener("click", () => { if (reading) { inside("clear")?.click(); return; } $("askWho").value=""; $("askWho").dispatchEvent(new Event("change")); if (askCtl) askCtl.end("new"); askBusy = false; askCtl = null; askForget(); askLast = null; $("askLog").innerHTML = ""; intro(); $("askLog").scrollTop = 0; $("askQ").value = ""; askSize(); if (!askAiOff() && !agLeft()) { askBarHide(); $("askGo").disabled = false; } }); /* 2026-12-15: 고르는 중에 눌러도 바로 새로 시작해요(전에는 아무 일도 안 일어났어요) · 쉬는 시간은 풀리지 않아요 */
+  $("askNew").addEventListener("click", () => {
+    if (reading) inside("clear")?.click();
+    $("askWho").value=""; $("askWho").dispatchEvent(new Event("change"));
+    $("askTags").hidden=$("askSits").hidden=true;
+    for(const id of ["askTagT","askSitT"])$(id).setAttribute("aria-expanded","false");
+    if (askCtl) askCtl.end("new");
+    askBusy=false;askCtl=null;askForget();askLast=null;
+    $("askLog").replaceChildren();intro();$("askLog").scrollTop=0;$("askQ").value="";
+    if (!reading) askSize();
+    if (!askAiOff() && !agLeft()) { askBarHide(); $("askGo").disabled = false; }
+  });
   $("askQ").addEventListener("input", askSize); /* 2026-12-14 지훈님 요청(15:53) 입력칸 스크롤바는 넘칠 때만 */
   $("askQ").addEventListener("paste", e => { const t = $("askQ"), s = (e.clipboardData && e.clipboardData.getData("text")) || ""; if (t.value.length - (t.selectionEnd - t.selectionStart) + s.length > 300 && !agLeft() && !askAiOff()) askBar("300자까지만 담겼어요. 핵심만 남겨 주셔도 충분해요."); }); /* 2026-12-15 점검에서 찾음: 긴 글을 붙여 넣으면 말없이 뒤가 잘렸어요 */
   $("askChips").addEventListener("wheel", e => { const c = $("askChips"); if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && c.scrollWidth > c.clientWidth) { c.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false }); /* 마우스 휠로도 갈래 단추를 옆으로 넘겨요 */
@@ -6261,10 +6337,10 @@ if (ASK_ON) {
     const sg = e.target.closest("#askSitT"); if (sg) { const on = $("askSits").hidden; $("askSits").hidden = !on; sg.setAttribute("aria-expanded", String(on)); if (on) { $("askTags").hidden = true; $("askTagT").setAttribute("aria-expanded", "false"); } return; } /* 2026-12-15 지훈님 요청(10:23 '이거 굳이 필요할까요? 자료 길잡이 도우미가 카톡창 기능으로 존재하는데요. 괜히 보기에만 더 복잡해질 것 같은데요. 누구나 왔을 때, 직관적으로 쉽게 쓸 수 있다면 좋겠는데') */
     const sgo = e.target.closest("[data-sitgo]"); if (sgo) { openSit(sgo.dataset.sitgo); return; }
     const tt = e.target.closest("#askTagT"); if (tt) { const on = $("askTags").hidden; $("askTags").hidden = !on; tt.setAttribute("aria-expanded", String(on)); if (on) { $("askSits").hidden = true; $("askSitT").setAttribute("aria-expanded", "false"); } return; }
-    const c = e.target.closest("[data-chip]"); if (c) { if (c.closest("#askTags")) { $("askTags").hidden = true; $("askTagT").setAttribute("aria-expanded", "false"); } askChip(c.dataset.chip); return; }
+    const c = e.target.closest("[data-chip]"); if (c) { if (c.closest("#askTags")) { $("askTags").hidden = true; $("askTagT").setAttribute("aria-expanded", "false"); } if(reading&&!box.classList.contains("reader-home"))showReader(false); askChip(c.dataset.chip); return; }
     const reply=e.target.closest("[data-reply]");
     if (reply) { if (!reply.disabled && askChoices?.contains(reply)) askRun(reply.textContent); return; }
-    const a = e.target.closest("[data-ask]"); if (a) { askRun(a.dataset.ask); return; }
+    const a = e.target.closest("[data-ask]"); if (a) { askExample(a.dataset.ask); return; }
     const hk = e.target.closest("[data-hpick]"); if (hk) { askHeartPick(hk); return; } /* 2026-12-16: 되물은 보기 */
     const hl = e.target.closest("[data-hlater]"); if (hl) { const b = hl.closest(".ask-b"), t = b && b._heart; if (t) { hl.remove(); askAdd("bot", (t.picks.length ? "<p>지금 들은 이야기에 가까운 자료예요.</p>" : "") + askHeartBody(t).trim() + askHeartEnd).dataset.later = t.picks.join("+"); } return; } /* 2026-12-16: 되묻기를 건너뛰고 지금 알아들은 만큼의 자료부터(AI를 다시 부르지 않아요) */
     const ar = e.target.closest("[data-amr]"); if (ar) { askRegion(ar.dataset.amr); return; } const gr = e.target.closest("[data-goreg]"); if (gr) { if (gr.dataset.goreg) try { localStorage.setItem("feel-go-region", JSON.stringify(gr.dataset.goreg)); } catch (er) {} return; } /* 2026-12-15: 가 볼 곳 답의 지역 단추 · 지도로 가기(고른 지역이 지도에 켜진 채 열려요) */
