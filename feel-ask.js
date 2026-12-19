@@ -83,7 +83,7 @@ html.qa-open .ccfb-fab{display:none!important}
 .qa-tip{position:fixed;z-index:46;max-width:calc(100vw - 24px);padding:9px 13px;border-radius:10px;background:#1B1A17;color:#fff;font-size:14px;font-weight:500;line-height:1.45;white-space:nowrap;box-shadow:0 8px 20px rgba(27,26,23,.25);pointer-events:none;animation:qaIn .25s ease-out}.qa-tip::after{content:"";position:absolute;top:50%;right:-5px;width:10px;height:10px;margin-top:-5px;background:#1B1A17;transform:rotate(45deg)}.qa-tip.up::after{top:auto;right:26px;bottom:-5px;margin-top:0}
 .qa-fab.beat{transform-origin:50% 100%;animation:qaHop 1.2s ease-in-out 5}.qa-fab.beat::before,.qa-fab.beat::after{content:"";position:absolute;top:-9px;left:4px;width:17px;height:17px;background:${STAR} center/contain no-repeat;opacity:0;pointer-events:none;animation:qaTw 1.2s ease-in-out 5}.qa-fab.beat::after{top:-6px;right:2px;left:auto;width:12px;height:12px;animation-delay:.45s}
 @container qa (min-width:640px){.qa-log{padding:22px max(20px,calc((100% - 800px)/2)) 30px}.qa-chips,.qa-regs,.qa-f,.qa-note,.qa-lim{padding-inline:max(20px,calc((100% - 800px)/2))}.am-its{grid-template-columns:repeat(2,minmax(0,1fr))}.qa-b.me{max-width:70%}}
-@media (max-width:719px){.qa-box,.qa-box.max{top:var(--qa-top,0px)!important;right:0!important;bottom:auto!important;left:0!important;width:auto!important;height:var(--qa-vh,100dvh)!important;border:0;border-radius:0;box-shadow:none}.qa-top{cursor:auto}.qa-top button{min-height:40px}.qa-top .qa-ic{width:40px}.qa-top .pc,.qa-grip{display:none!important}html.qa-open,html.qa-open body{overflow:hidden}.qa-note{padding-right:16px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:719px), (orientation:landscape) and (max-width:1024px) and (max-height:520px) and (any-pointer:coarse){.qa-box,.qa-box.max{top:var(--qa-top,0px)!important;right:0!important;bottom:auto!important;left:0!important;width:auto!important;height:var(--qa-vh,100dvh)!important;border:0;border-radius:0;box-shadow:none}.qa-top{cursor:auto}.qa-top button{min-height:40px}.qa-top .qa-ic{width:40px}.qa-top .pc,.qa-grip{display:none!important}html.qa-open,html.qa-open body{overflow:hidden}.qa-note{padding-right:16px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}}
 .qa-subject{display:flex;align-items:center;gap:8px;border-radius:12px;background:var(--qtt);color:var(--qti);margin-bottom:8px;padding-left:10px}
 .qa-subject img{width:34px;height:34px;object-fit:cover;border-radius:6px;flex:none}
 .qa-subject select{min-width:0;flex:1;min-height:44px;font:500 15px/1.4 var(--sans);color:inherit;background:transparent;border:0;overflow:hidden;text-overflow:ellipsis;padding:0;opacity:1;-webkit-text-fill-color:currentColor;cursor:pointer}
@@ -109,7 +109,7 @@ html.qa-open .ccfb-fab{display:none!important}
  #sheet .reel .prev{left:calc(10px + var(--qa-l,0px))}
 }
 html.big #sheet .qa-box,html.big #sheet .qa-fab{zoom:calc(1 / 1.14)}
-@media(max-width:719px){
+@media(max-width:719px), (orientation:landscape) and (max-width:1024px) and (max-height:520px) and (any-pointer:coarse){
  .qa-box:not(.max){top:auto!important;bottom:var(--qa-bottom,0px)!important;height:min(max(55dvh,352px),var(--qa-vh,100dvh))!important;border-radius:20px 20px 0 0;box-shadow:0 -5px 30px #171b1c30}
  .qa-box .qa-top button.qa-ic.pc#qaMax{display:inline-flex!important}
  .qa-box .qa-top{padding:7px 5px 7px 10px}.qa-top .qa-ava{width:32px;height:32px;background-size:26px;margin-right:5px}
@@ -124,6 +124,26 @@ html.big #sheet .qa-box,html.big #sheet .qa-fab{zoom:calc(1 / 1.14)}
 @media(max-width:719px) and (max-height:510px){.qa-box:not(.max){height:min(94dvh,var(--qa-vh,100dvh))!important}}
 .qa-box.compact .qa-chips,.qa-box.compact .qa-regs:not(.in),.qa-box.compact .qa-note,.qa-box.compact .qa-top p{display:none}
 .qa-box.compact .qa-f{padding-bottom:8px}
+/* 행사 노트 안에서도 실제 입력창과 대화, 제한·보호 안내를 그대로 쓴다. */
+#qaBox.fm-event:not([hidden]){position:fixed;inset:var(--qa-top,0px) 0 auto!important;margin:0!important;width:auto!important;height:var(--qa-vh,100dvh)!important;max-height:none!important;border:0;border-radius:0;box-shadow:none}
+#qaBox.fm-event>:not(.fm-host),#qaBox.fm-event #qaSubject,#qaBox.fm-event .qa-b.context-hi,#qaBox.fm-event .qa-b.hi{display:none!important}
+#qaBox.fm-event .fm-host{flex:1;min-height:0;width:100%;display:block;overflow:hidden}
+html.qa-open:has(#qaBox.fm-event),html.qa-open:has(#qaBox.fm-event) body{overflow:hidden}
+#qaBox.fm-event #qaLog{display:flex!important;min-height:0;height:100%;overflow-y:auto;box-sizing:border-box;background:var(--qp);padding:14px 12px 20px}
+#qaBox.fm-event #qaF{min-width:0;box-sizing:border-box;margin:0;padding:0;border:0;background:none;grid-column:2;grid-row:1}
+#qaBox.fm-event .qa-in{background:var(--qc);border:1px solid var(--ql2);border-radius:24px;gap:0;padding:0 1px 0 15px;min-width:0;align-items:center}
+#qaBox.fm-event .qa-in:focus-within{border-color:var(--qt);box-shadow:0 0 0 2px #21655920}
+#qaBox.fm-event #qaQ{font:400 16px/24px PCSans,'Malgun Gothic',sans-serif;box-sizing:border-box;min-height:44px;max-height:min(132px,28dvh);padding:10px 0;letter-spacing:-.02em}
+#qaBox.fm-event #qaGo{border:0;width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;font-size:0;background:radial-gradient(circle,#20665b 55%,transparent 57%);color:white}
+#qaBox.fm-event #qaQ:placeholder-shown{height:44px!important}
+#qaBox.fm-event #qaGo svg{display:none}
+#qaBox.fm-event #qaGo::before{content:"";width:19px;height:19px;background:center/100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.3'%3E%3Cpath d='M12 20V4M5 11l7-7 7 7'/%3E%3C/svg%3E")}
+#qaBox.fm-event #qaLim{max-height:24dvh;overflow:auto;font-size:14px}
+#qaBox.fm-event #qaLog .fm-intro{font:500 16px/1.55 PCSans,sans-serif;color:var(--qti);margin:0 auto;padding:8px}
+#qaBox.fm-event #qaLog .fm-intro:not(:last-child){display:none}
+#qaBox.fm-event #qaLog .fm-scope{margin:2px auto;color:var(--qm);font-size:14px}
+#qaBox.fm-event .fm-large #qaLog .qa-say{font-size:19px}
+
 @keyframes qaIn{from{opacity:0;transform:translateY(14px)}}@keyframes qaUp{from{opacity:0;transform:translateY(8px)}}
 @keyframes qaLamp{0%,100%{box-shadow:0 0 0 1px rgba(212,160,58,.45),0 0 0 0 rgba(244,184,44,0)}50%{box-shadow:0 0 0 1px rgba(212,160,58,.8),0 0 18px 6px rgba(244,184,44,.6)}}
 @keyframes qaDot{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-4px);opacity:1}}
@@ -149,12 +169,12 @@ html.big #sheet .qa-box,html.big #sheet .qa-fab{zoom:calc(1 / 1.14)}
   <p class="qa-note">${L("고르는 일만 AI가 하고, 안내는 이 방에 적힌 그대로예요.", "AI only does the picking. The details come from this room.")}</p>
   <span class="qa-grip" id="qaGrip" aria-hidden="true"></span>
 </div>`);
-  const box = $q("#qaBox"), fab = $q("#qaFab"), logEl = $q("#qaLog"), inp = $q("#qaQ"), lim = $q("#qaLim"), go = $q("#qaGo"), FULL = matchMedia("(max-width:719px)");
+  const box = $q("#qaBox"), fab = $q("#qaFab"), logEl = $q("#qaLog"), inp = $q("#qaQ"), lim = $q("#qaLim"), go = $q("#qaGo"), FULL = matchMedia("(max-width:719px), (orientation:landscape) and (max-width:1024px) and (max-height:520px) and (any-pointer:coarse)");
   const context = FEEL_CONTEXT.mount(M, en, L, box, fab);
   const topics = $q("#qaSubjectQuick");
   const same = el => { if (typeof keepSize === "function") keepSize(el); el.__mfs = 1; };   /* 휴대폰판이 글씨를 제각각 키우지 않게 */
   same(box); same(fab); same($q("#qaTip"));
-  const add = (who, html) => { const el = document.createElement("div"); el.className = "qa-b " + who + (who !== "me" && html.includes('class="qa-say"') ? " say" : ""); el.innerHTML = html; pcDesk?.beforeBubble(who); logEl.appendChild(el); if (typeof guardImgs === "function") guardImgs(el); same(el);
+  const add = (who, html) => { const el = document.createElement("div"); el.className = "qa-b " + who + (who !== "me" && html.includes('class="qa-say"') ? " say" : ""); el.innerHTML = html; if (who === "me" || who === "bot" || who === "bot wait") mobile?.showChat(); pcDesk?.beforeBubble(who); logEl.appendChild(el); if (typeof guardImgs === "function") guardImgs(el); same(el);
     let top = el; for (let p = el.previousElementSibling; p; p = p.previousElementSibling) if (p.classList.contains("me")) { top = p; break; }
     logEl.scrollTop = who === "bot" ? Math.max(0, top.offsetTop - 10) : who === "bot hi" ? 0 : logEl.scrollHeight; return el; };
   const say = s => `<p class="qa-say">${esc(s)}</p>`;
@@ -225,12 +245,13 @@ html.big #sheet .qa-box,html.big #sheet .qa-fab{zoom:calc(1 / 1.14)}
     if (fields?.length) {
       if (!topic) { inp.value=""; size(); context.sent(); }
       add("me",subjectText(subject,q)); add("bot",factsHtml(fields,subject,q));
+      mobile?.answer(fields,subject,topic);
       last=null;
       return;
     }
     if (aiOff()) { keep(); barOff(); return; }
     if (!c.ok) { if (count(false)) barRest(); else bar(L("어디로, 누구와 가시는지 한 문장만 적어 주세요.", "Please write one sentence about where and with whom.")); return; }
-    const key = (subject?.stamp || (nearby ? attached.key : ""))+"|"+keyOf(q); if (last && last.key === key && last.el.isConnected) { if (count(false)) { barRest(); return; } inp.value = ""; size(); pcDesk?.showChat(); logEl.scrollTop = Math.max(0, (last.el.previousElementSibling || last.el).offsetTop - 10); bar(L("조금 전에 답해 드린 물음이에요. 그 답을 다시 보여 드려요.", "You just asked this. Here is that answer again.")); return; }
+    const key = (subject?.stamp || (nearby ? attached.key : ""))+"|"+keyOf(q); if (last && last.key === key && last.el.isConnected) { if (count(false)) { barRest(); return; } inp.value = ""; size(); pcDesk?.showChat(); mobile?.showChat(); logEl.scrollTop = Math.max(0, (last.el.previousElementSibling || last.el).offsetTop - 10); bar(L("조금 전에 답해 드린 물음이에요. 그 답을 다시 보여 드려요.", "You just asked this. Here is that answer again.")); return; }
     const no = count(true); if (no) { keep(); if (no === "day") bar(L("오늘은 AI가 답할 수 있는 만큼 다 답해 드렸어요. 위의 단추로는 계속 보실 수 있어요.", "That's all the AI can answer today. The buttons above still work."), true); else barRest(); return; }
     busy = true; barHide(); inp.value = ""; size(); go.disabled = true; const m = hide(q);
     context.sent(); add("me", subjectText(subject || (nearby ? attached : null),q)); if (rs.length) add("bot", riskHtml(rs));
@@ -269,7 +290,7 @@ html.big #sheet .qa-box,html.big #sheet .qa-fab{zoom:calc(1 / 1.14)}
         if (!selected && sort.kinds.length && sort.care !== "now" && !(sort.ask && BOOKS.test(q))) ans = await M.answer({ q:nearby ? askText : q, text:askText, sort, past:nearby ? [] : log.slice(-3), post, sig: ct.signal, onPart: sort.care ? null : onPart }).catch(e => { if (e.d) { bad(e.d); return []; } throw e; }); } }
     catch (e) { err = ct.why === "stop" ? L("멈췄어요.", "Stopped.") : ct.why ? L("답이 너무 늦어져서 멈췄어요.", "It took too long, so I stopped.") : navigator.onLine === false ? L("인터넷이 끊겨 있어요.", "You are offline.") : L("AI가 지금 답하지 못했어요.", "The AI could not answer just now."); }
     clearTimeout(late); if (ct.why === "new") return; wait.remove(); busy = false; ctl = null; go.disabled = false; if (sec && why !== "total" && !off()) { rest(sec, why); barRest(); }
-    if (selected && !err) { const el=add("bot",factsHtml(selected,subject,q));last={key,el};return; }
+    if (selected && !err) { const el=add("bot",factsHtml(selected,subject,q));mobile?.answer(selected,subject);last={key,el};return; }
     if (parts.length && ct.why) { add("bot",say(err || L("나머지 조회를 멈췄어요.","Stopped the remaining search."))); return; }
     if (err) { add("bot", say(`${err} ${L("위의 '지역으로 찾기'나 '다가오는 행사'로 보셔도 돼요.", "You can also use the buttons above.")}`) + (why === "total" ? "" : `<div class="qa-more"><button type="button" data-retry data-ask="${esc(q)}">${L("다시 물어보기", "Ask again")}</button></div>`)); return; }
     /* 낱말로는 못 잡았지만 지금 도움이 급한 아이 이야기면: 나들이나 그림 대신 도움 받을 곳부터 */
@@ -331,8 +352,9 @@ html.big #sheet .qa-box,html.big #sheet .qa-fab{zoom:calc(1 / 1.14)}
   $q("#sheet").addEventListener("feel:subject",alignArrows);
   addEventListener("resize",alignArrows);
   const open = () => { if (!box.hidden) return; still(); box.hidden = false; context.refresh(); fab.hidden = true; fab.setAttribute("aria-expanded", "true"); document.documentElement.classList.add("qa-open"); start(); if (!opened) { opened = true; intro(); logEl.scrollTop = 0; } size(); if (aiOff()) barOff(); else if (left()) barRest();
+    mobile?.sync();
     if (FULL.matches) { try { history.pushState({ qaPanel: 1 }, ""); pushed = true; } catch (e) { pushed = false; } } else inp.focus({ preventScroll: true }); fit(); };
-  const close = (pop, then) => { if (box.hidden) return; keepWin(); box.hidden = true; fab.hidden = false; fab.setAttribute("aria-expanded", "false"); document.documentElement.classList.remove("qa-open","qa-full"); fit(); fab.focus({ preventScroll: true });
+  const close = (pop, then) => { if (box.hidden) return; mobile?.leave(); keepWin(); box.hidden = true; fab.hidden = false; fab.setAttribute("aria-expanded", "false"); document.documentElement.classList.remove("qa-open","qa-full"); fit(); fab.focus({ preventScroll: true });
     if (pushed) { pushed = false; if (!pop) { if (then) addEventListener("popstate", () => setTimeout(then, 60), { once: true }); history.back(); return; } } if (then) then(); };
   const sheet = () => $q("#sheet") && $q("#sheet").open ? $q("#sheet") : null;
   addEventListener("popstate", e => { if(pushed && !e.state?.qaPanel) close(true); });
@@ -340,12 +362,12 @@ html.big #sheet .qa-box,html.big #sheet .qa-fab{zoom:calc(1 / 1.14)}
     if(e.key==="Escape" && !box.hidden && !$q("#show")?.open){e.preventDefault();close();}
   });
   if (window.visualViewport) { visualViewport.addEventListener("resize", fit); visualViewport.addEventListener("scroll", fit); }
-  addEventListener("resize", () => { if (!box.hidden && !FULL.matches) place(num(box.style.left), num(box.style.top), num(box.style.width), num(box.dataset.h)); }); FULL.addEventListener("change", () => { if (!box.hidden) start(); });
+  addEventListener("resize", () => { if (!box.hidden && !FULL.matches) place(num(box.style.left), num(box.style.top), num(box.style.width), num(box.dataset.h)); }); FULL.addEventListener("change", () => { if (!box.hidden) { start(); mobile?.sync(); fit(); } });
 
   fab.addEventListener("click", open); $q("#qaX").addEventListener("click", () => close());
   $q("#qaMin").addEventListener("click", () => { box.classList.remove("max"); box.classList.toggle("min"); place(num(box.style.left), num(box.style.top), num(box.style.width), num(box.dataset.h)); });
   $q("#qaMax").addEventListener("click", () => { box.classList.remove("min"); box.classList.toggle("max"); fit(); });
-  $q("#qaNew").addEventListener("click", () => { if (ctl) ctl.end("new"); busy = false; ctl = null; log.length = 0; last = null; logEl.innerHTML = ""; inp.value = ""; context.reset(); intro(); size(); if (!aiOff() && !left()) { barHide(); go.disabled = false; } });
+  $q("#qaNew").addEventListener("click", () => { if (ctl) ctl.end("new"); busy = false; ctl = null; log.length = 0; last = null; logEl.innerHTML = ""; inp.value = ""; context.reset(); intro(); mobile?.reset(); size(); if (!aiOff() && !left()) { barHide(); go.disabled = false; } });
   $q("#qaF").addEventListener("submit", e => { e.preventDefault(); run(inp.value); }); inp.addEventListener("input", size);
   inp.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); run(inp.value); } });
   box.addEventListener("click", e => {
@@ -371,5 +393,6 @@ html.big #sheet .qa-box,html.big #sheet .qa-fab{zoom:calc(1 / 1.14)}
   // 자료 길잡이 PC판과 같은 기준. m/에서 불러온 본문과 영어판은 원래 창을 유지한다.
   const pcDesk = !en && !FULL.matches && !$q('meta[name="qp-mobile"]') && matchMedia("(any-hover:hover)").matches
     ? window.createFeelDesk?.({box, context, topics, inp, go, logEl, lim, soon, seasonItems, cards, EX, MX, close, isBusy:()=>busy}) : null;
+  const mobile = window.createFeelMobile?.({box,context,topics,inp,logEl,lim,FULL,en,L,run,close,fit,isBusy:()=>busy});
   window.FEEL_ASK = { M, post, open, close, run, hide, log };   /* 점검할 때 써요 */
 })();
