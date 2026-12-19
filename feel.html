@@ -811,7 +811,7 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 <!-- 함께 가 볼 곳의 지도·장소·하루 길 자료 (2026-12-15 지훈님 요청 — 곳을 더할 때 이 파일만 고치면 되게 따로 둠) -->
 <script src="feel-places.js?v=20261216.5"></script>
 <!-- 그림 · 행사 · 장소 · 절기의 글과 날짜 (2026-12-15 feel.html에서 옮김 — 자료 길잡이 도우미와 함께 읽는 파일) -->
-<script src="feel-data.js?v=20261219.gallery1"></script>
+<script src="feel-data.js?v=20261219.covers1"></script>
 <script>
 const PRACTICE_URL = "./";
 /* 영어판: feel-en.html이 feel-en.js(FEEL_EN)를 먼저 불러오면 화면 글과 내용이 영어로 바뀝니다. */
@@ -1159,7 +1159,9 @@ const monthName = d => EN ? MONTH_EN[d.getMonth()] : `${d.getMonth()+1}월`;
 const cnt = n => EN ? (n === 1 ? "1 activity" : `${n} activities`) : `${n}가지`;
 const SEEN = (() => { const nk = seasonOf(add(CUR.end,1)).key; return new Set([SEASONS[CUR.key].together, SEASONS[CUR.key].hand, SEASONS[nk].together, SEASONS[nk].hand]); })();
 const evPics = m => galleryOf("make:"+m.id, m.gallery);
-const evStart = m => SEEN.has(m.id) && evPics(m).length > 1 ? 1 : 0;
+// 이 세 행사는 절기 카드와 이번 달 추천에서 같은 첫 장면을 씁니다.
+const fixedEventCovers = new Set(["livenativity", "lammas", "saojoao"]);
+const evStart = m => !fixedEventCovers.has(m.id) && SEEN.has(m.id) && evPics(m).length > 1 ? 1 : 0;
 const evDesc = (m, long) => (!SEEN.has(m.id) || EVPAGE) && FEEL[m.id] ? FEEL[m.id][1] : (m.story ? m.story.slice(0, long ? 2 : 1).join(" ") : m.root || "");
 const evSeason = d => d ? SEASONS[seasonOf(d).key].name : "";
 const evBorrow = m => { const b = BORROW[m.id]; return b && b[0] !== m.name ? t("우리 교회식 '{as}'", {as: b[0]}) : ""; };

@@ -504,7 +504,7 @@ MAKE.push(
 const GALLERY = {
   christingle:[["christingle-4","50% 45%","작은 오렌지 위에 켜진 빛 하나.",["https://commons.wikimedia.org/wiki/File:Christingle_reinvented._(8304327645).jpg","마시멜로 크리스팅글","vincent Angler","CC BY 2.0"]],["christingle-3","50% 50%","성탄 전야 예배를 위해, 아이들 몫을 하나씩 준비해요.",["https://commons.wikimedia.org/wiki/File:Christingles_(3182614809).jpg","상자에 담긴 크리스팅글","Andrew Fogg","CC BY 2.0"]],["christingle-1","58% 50%","오렌지는 세상, 꽂은 간식은 하나님이 지으신 것들, 초는 빛이에요."],["christingle-5","50% 58%","어두운 예배당, 손바닥 위 오렌지에 작은 불이 켜졌어요."],["christingle-2","55% 50%","작은 촛불 하나, 그 빛에 환해지는 얼굴."],["christingle-6","50% 50%","불을 끄면 예배당 가득 작은 빛들이 떠올라요."],["christingle-7","50% 30%","작은 빛들이 모이면 예배당이 환해져요. 그 빛 너머로 십자가가 보여요."]],
   wreath:[["wreath-1","50% 42%","성냥 긋는 소리에 아이들이 숨을 죽여요."],["wreath-2","50% 52%","한 주에 하나씩, 기다림이 조금씩 밝아져요."],["wreath-4","50% 55%","푸른 저녁, 초에 불이 켜지면 기다림도 따뜻해져요."],["wreath-5","50% 50%","보랏빛 초들이 켜졌어요. 보라는 기다리며 준비하는 대림절의 색이에요."],["wreath-6","50% 60%","집 식탁에도 솔방울과 리본으로 꾸민 화환을 두어요. 아직은 네 초 모두 꺼져 있어요."],["wreath-3","50% 55%","넷째 주일 저녁, 집 식탁에도 초 네 개가 다 켜졌어요."]],
-  livenativity:[["nativity-1","45% 45%","그날 밤, 마구간에서 아기가 태어났어요."],["nativity-2","50% 55%","짚 지붕 아래, 이번엔 인형 대신 우리가 들어가요."],["nativity-3","50% 50%","아기 예수 앞에서 아이가 한참을 머물러요.",["ai","Google Flow"]]],
+  livenativity:[["nativity-1","28% 45%","그날 밤, 마구간에서 아기가 태어났어요."],["nativity-2","50% 55%","짚 지붕 아래, 이번엔 인형 대신 우리가 들어가요."],["nativity-3","50% 50%","아기 예수 앞에서 아이가 한참을 머물러요.",["ai","Google Flow"]]],
   dawn:[["carol-3","50% 48%","어르신 댁 문 앞. 숨을 한 번 고르고, 첫 소절을 시작해요."],["carol-5","60% 50%","추운 새벽, 손에 든 작은 등불이 얼굴을 비춰요."],["carol-1","50% 52%","옛날 옷을 차려입고 거리에서 캐럴을 부르는 마을도 있어요."],["carol-6","55% 50%","악보를 하나씩 펴 들고, 한 목소리로 불러요."],["carol-2","50% 50%","촛불 하나씩 들고, 목소리를 모아요."],["carol-7","90% 50%","성탄 새벽, 불빛을 두른 예배당 위로 별 하나가 떠 있어요."]],
   sunrise:[["sunrise-1","50% 40%","바닷가든 뒷산이든, 동쪽이 트인 곳이면 돼요."],["sunrise-4","50% 60%","돗자리를 펴고 언덕에 둘러앉아 해를 기다려요."],["sunrise-2","50% 45%","새들이 먼저 깨어 날아오르는 시간."],["sunrise-5","50% 55%","산등성이 너머로 첫 햇살이 번져 와요."],["sunrise-6","50% 50%","들판 끝에서 해가 떠올라요. 그 아침, 무덤은 비어 있었어요."],["sunrise-3","28% 50%","빈 십자가 뒤로 아침 빛이 번져요."]],
   garden:[["garden-3","50% 50%","넓은 화분에 흙을 담고, 나무 십자가 셋과 돌을 굴려 놓은 무덤, 봄꽃을 놓았어요. 이게 바로 부활절 정원이에요.",["https://commons.wikimedia.org/wiki/File:Miniature_Easter_garden_at_St._Pega%27s_church,_Peakirk_-_geograph.org.uk_-_8293472.jpg","피크커크 성 페가 교회의 작은 부활절 정원","Paul Bryan","CC BY-SA 2.0"]],["garden-4","50% 50%","손으로 만든 'EASTER GARDEN' 글씨 아래, 알록달록한 돌길이 작은 무덤까지 이어져요.",["https://commons.wikimedia.org/wiki/File:Easter_Garden,_Fretherne_-_geograph.org.uk_-_7476025.jpg","프레던 교회의 부활절 정원","Neil Owen","CC BY-SA 2.0"]],["garden-5","50% 50%","오래된 교회 안, 초록 천 위에 꾸민 부활절 정원. 하얀 돌길이 굽이굽이 이어져요.",["https://commons.wikimedia.org/wiki/File:Christchurch_Priory,_The_Easter_Garden_-_geograph.org.uk_-_8064344.jpg","크라이스트처치 수도원 교회의 부활절 정원","Michael Garlick","CC BY-SA 2.0"]],["garden-6","50% 50%","대성당 담장 옆에는 큰 돌을 쌓아 무덤을 만든 커다란 부활절 정원도 있어요.",["https://commons.wikimedia.org/wiki/File:Easter_Garden,_Salisbury_Cathedral_1.jpg","솔즈베리 대성당의 부활절 정원","Richard Avery","CC BY-SA 4.0"]],["garden-1","50% 50%","영국의 한 마을 풀밭. 부활절이 오면 뜨개 꽃과 병아리로 벤치를 꾸며요. 부활절 정원도 영국 교회에서 널리 하는 전통이에요."]],
@@ -953,8 +953,8 @@ const fields = {
     {"src":"img/field-welldressing-5.jpg","cap":["2000년 6월, 마을 악대가 행렬의 앞에 섰어요. 좁은 길을 따라 어떤 소리가 울렸을까요?","In June 2000 the village band led the procession. How might the narrow street have sounded?"],"pos":"50% 50%","credit":["https://commons.wikimedia.org/wiki/File:Youlgreave_Well_Dressing_-_geograph.org.uk_-_2031.jpg","Youlgreave Well Dressing","David Stowell","CC BY-SA 2.0"]}
   ],
   saojoao: [
+    {"src":"img/field-saojoao-2.jpg","cap":["상파울루의 성 안토니오 성당 앞이에요. 깃발이 건물 사이로 쭉 이어져요.","Flags stretch between buildings outside Santo Antônio Church in São Paulo."],"pos":"50% 12%","credit":["https://commons.wikimedia.org/wiki/File:Igreja_de_Santo_Antonio_em_junho_2019_01.jpg","Igreja de Santo Antonio em junho 2019 01","Cecioka","CC BY-SA 4.0"]},
     {"src":"img/field-saojoao-1.jpg","cap":["리우데자네이루의 성당 앞에 노란 불이 켜졌어요. 천막 아래로 사람들이 모여요.","Lights glow outside a church in Rio de Janeiro. People gather beneath the tents."],"pos":"50% 50%","credit":["https://commons.wikimedia.org/wiki/File:Festa_Junina_(9062891212).jpg","Festa Junina (9062891212)","Leandro Neumann Ciuffo","CC BY 2.0"]},
-    {"src":"img/field-saojoao-2.jpg","cap":["상파울루의 성 안토니오 성당 앞이에요. 깃발이 건물 사이로 쭉 이어져요.","Flags stretch between buildings outside Santo Antônio Church in São Paulo."],"pos":"50% 50%","credit":["https://commons.wikimedia.org/wiki/File:Igreja_de_Santo_Antonio_em_junho_2019_01.jpg","Igreja de Santo Antonio em junho 2019 01","Cecioka","CC BY-SA 4.0"]},
     {"src":"img/field-saojoao-3.jpg","cap":["캄피나스의 본당에서는 색색의 리본으로 세 그림을 꾸몄어요. 가운데 그림을 살펴볼까요?","At a parish in Campinas, colorful ribbons frame three pictures. Look closely at the middle one."],"pos":"50% 50%","credit":["https://commons.wikimedia.org/wiki/File:Festa_Junina_de_Par%C3%B3quia_S%C3%A3o_Paulo_Ap%C3%B3stolo,_Campinas,_S%C3%A3o_Paulo,_Brasil.7.jpg","Festa Junina de Paróquia São Paulo Apóstolo, Campinas, São Paulo, Brasil.7","Mtvdanilo","CC BY 4.0"]},
     {"src":"img/field-saojoao-4.jpg","cap":["천막마다 사람들이 줄을 이었어요. 친구와 함께라면 어느 쪽부터 가 볼까요?","People line up by the stalls in Campinas. Where would you go with a friend?"],"pos":"50% 50%","credit":["https://commons.wikimedia.org/wiki/File:Festa_Junina_de_Par%C3%B3quia_S%C3%A3o_Paulo_Ap%C3%B3stolo,_Campinas,_S%C3%A3o_Paulo,_Brasil.9.jpg","Festa Junina de Paróquia São Paulo Apóstolo, Campinas, São Paulo, Brasil.9","Mtvdanilo","CC BY 4.0"]},
     {"src":"img/field-saojoao-5.jpg","cap":["길게 놓인 식탁에 이웃들이 나란히 앉았어요. 건너편 사람에게 무슨 말을 건네고 싶나요?","Neighbors sit together at long tables. What might you say to someone across from you?"],"pos":"50% 50%","credit":["https://commons.wikimedia.org/wiki/File:Festa_Junina_de_Par%C3%B3quia_S%C3%A3o_Paulo_Ap%C3%B3stolo,_Campinas,_S%C3%A3o_Paulo,_Brasil.13.jpg","Festa Junina de Paróquia São Paulo Apóstolo, Campinas, São Paulo, Brasil.13","Mtvdanilo","CC BY 4.0"]},
@@ -1209,9 +1209,9 @@ const extraScenes = {
     {"src":"img/gallery-alleluia-2.jpg","cap":["화가 고치가 그린 「할렐루야」예요. 다시 이 노래를 부르는 부활절 아침에는 누구 목소리가 먼저 들릴까요?","Thomas Cooper Gotch called this painting Alleluia. Whose voice will you hear first when the song returns on Easter morning?"],"credit":["https://commons.wikimedia.org/wiki/File:Thomas_Cooper_Gotch_-_Alleluia_-_Google_Art_Project.jpg",["토머스 쿠퍼 고치의 할렐루야","Alleluia by Thomas Cooper Gotch"],"Thomas Cooper Gotch","PD"],"pos":"fit"}
   ],
   livenativity:[
+    0,
     {"src":"img/gallery-livenativity-1.jpg","cap":["이탈리아 페레토에서는 돌집 사이 좁은 골목도 성탄극 무대가 돼요.","In Pereto, Italy, even a narrow lane between stone houses becomes part of the Christmas play."],"credit":["https://commons.wikimedia.org/wiki/File:Il_presepe_vivente_di_Pereto.jpg",["페레토의 구유극","Living Nativity in Pereto"],"Marica Massaro","CC BY-SA 4.0"],"pos":"50% 50%"},
     {"src":"img/gallery-livenativity-2.jpg","cap":["이탈리아 이올로의 구유극에는 수놓는 사람도 나와요. 베들레헴 마을 사람들의 하루를 보여 줘요.","In Iolo, Italy, an embroiderer plays a part in the living Nativity. What work would you show in a scene of Bethlehem?"],"credit":["https://commons.wikimedia.org/wiki/File:Presepe_vivente_di_iolo-ricamatrice.jpg",["이올로의 수놓는 사람","Embroiderer in Iolo"],"Tuscanycalling","CC BY-SA 3.0"],"pos":"50% 50%"},
-    0,
     1,
     2
   ],
@@ -1230,9 +1230,9 @@ const extraScenes = {
     1
   ],
   lammas:[
+    0,
     {"src":"img/gallery-lammas-1.jpg","cap":["라마스에 구운 빵이에요. 두 눈과 부리, 겹겹이 붙인 깃털을 찾으면 올빼미 한 마리가 보여요.","A Lammas loaf shaped like an owl. Find its eyes, beak and layers of feathers."],"credit":["https://commons.wikimedia.org/wiki/File:Lammas_loaf_Owl_with_salt_eyes.png",["올빼미 모양 라마스 빵","Owl-shaped Lammas loaf"],"Synthiaks","CC BY-SA 4.0"],"pos":"fit"},
     2,
-    0,
     3,
     1
   ],
