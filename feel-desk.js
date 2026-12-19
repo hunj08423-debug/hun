@@ -35,6 +35,8 @@ window.createFeelDesk = function({box,context,topics,inp,go,logEl,lim,soon,seaso
   historyButton.type='button';
   let chat=false, lastKey='', frameKey='', lastStamp='', firstShow=true, media=[], position=0;
   let historyKey='', activeTrack=null;
+  const notebook=window.createFeelNotebook?.({box,space,side,topics,logEl,context,svg,notices,isBusy,
+    setChat(value){chat=value;layout()}});
   const seasonName=SEASONS[CUR.key].name;
   const chooseArt=()=>ART.find(a=>a.id===SEASONS[CUR.key].art) || ART.find(a=>a.id===CUR.art);
   // 원자료의 care에는 안전 수칙과 해설이 섞여 있다. 확인한 해설 문장만 분리하고
@@ -124,6 +126,7 @@ window.createFeelDesk = function({box,context,topics,inp,go,logEl,lim,soon,seaso
   }
   // 질문의 원문 항목을 그대로 사용한다. 숨길 수 있는 부분은 이야기와 추가 관찰 질문뿐이다.
   function factsHtml(rows,subject,q) {
+    notebook?.answer(rows,subject);
     const art=subject?.kind==='art';
     const source=art && rows.some(([label])=>['담긴 뜻','이야기'].includes(label))
       ? '<div class="pc-origin">'+svg('book')+'작품 노트에서 찾은 내용</div>' : '';
@@ -261,6 +264,7 @@ window.createFeelDesk = function({box,context,topics,inp,go,logEl,lim,soon,seaso
     }
     lastStamp=stamp;
     if(c)showGallery(c);
+    notebook?.sync(c,force);
     for(const b of topics.children){
       if(c?.kind==='art'&&b.dataset.topic==='photo'&&b.textContent!=='그림 설명')b.textContent='그림 설명';
       if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',svg(b.dataset.topic));
@@ -270,13 +274,16 @@ window.createFeelDesk = function({box,context,topics,inp,go,logEl,lim,soon,seaso
   function layout(){
     const c=context.current();
     front.hidden=!!c||chat;desk.hidden=!front.hidden;
-    space.classList.toggle('pc-talking',chat);
+    const eventNote=!!notebook&&c?.kind==='make';
+    space.classList.toggle('pc-talking',chat||eventNote);
+    notebook?.layout(chat);
     space.classList.toggle('pc-bound',!!c);
-    gallery.hidden=introCard.hidden=!c;
+    gallery.hidden=!c;
+    introCard.hidden=!c||(eventNote&&!chat);
     logEl.hidden=!chat;
     const deck=front.hidden?side:front.querySelector('.pc-slot');
     if(author.parentElement!==deck)deck.append(author);
-    historyButton.hidden=chat||!logEl.childElementCount;
+    historyButton.hidden=eventNote||chat||!logEl.childElementCount;
     note.textContent=c?'직접 넣은 사진과 설명은 이 기기에만 남아요. 아이 이름은 적지 마세요.':originalNote+' 아이 이름은 적지 마세요.';
     note.title='학교 · 반 · 전화번호 · 주소 · 교회 이름은 보내기 전에 가려요.';
     if(!chat && front.hidden)side.scrollTop=0;
