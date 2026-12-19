@@ -695,6 +695,19 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 }
 @media (min-width:700px){.wk-pic{aspect-ratio:21/9}}
 @media (prefers-reduced-motion:reduce){.gm-walk img,.gm-map path[data-go-land]{transition:none}}
+.manger-option{border-top:1px solid var(--line);padding-top:12px}
+.manger-option summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;min-height:52px}
+.manger-option summary::-webkit-details-marker{display:none}
+.manger-option svg{flex:none}
+.manger-option b{color:#483863}
+.manger-option small{display:block;color:var(--muted);font-size:.93em;line-height:1.65}
+.manger-option summary:after{margin-left:auto;content:"＋";font-size:1.3em;color:#483863}
+.manger-option[open] summary:after{content:"−"}
+.manger-option summary:focus-visible{outline:3px solid #654e95;outline-offset:4px}
+.manger-option>div{padding:5px 0 0 52px}
+.manger-option p,.manger-option .btn{margin:9px 0}
+@media(max-width:560px){.manger-option>div{padding-left:0}}
+@media print{.manger-option{display:none}}
 </style>
 <link rel="stylesheet" href="events.css?v=20261219.4">
 </head>
@@ -1438,6 +1451,13 @@ function makeHtml(m){
      ${blk(t("준비물"),ul(m.need))}${blk(t("이렇게 해요"),ol(m.steps))}${blk(t("우리 교회에서 할 때"),`<p>${esc(m.church)}</p>`)}${m.home?blk(t("집에서 이어 가기"),`<p>${esc(m.home)}</p>`):""}
      ${m.care?blk(t("조심할 점"),`<div class="care">${esc(m.care)}</div>`):""}
      <div class="btns"><button class="btn" type="button" data-copy="make:${m.id}">${t("준비물과 순서 복사")}</button><button class="btn line" type="button" data-plan-toggle="${m.id}" aria-pressed="${inPlan(m.id)}">${inPlan(m.id)?t("계획표에 넣었어요 · 빼기"):t("＋ 한 해 계획표에 넣기")}</button>${MAIN.has(m.id)?`<button class="btn line" type="button" data-stamp-open="m-${m.id}">${stamps["m-"+m.id]?t("도장 찍었어요"):t("해 봤어요 · 도장 찍기")}</button>`:""}</div>
+     ${m.id==="manger" ? `<details class="manger-option">
+       <summary><svg aria-hidden="true" viewBox="0 0 48 48" width="40" height="40" fill="none"><rect width="48" height="48" rx="13" fill="#eae5f2"/><path d="M10 25L24 14L38 25M14 24V37H34V24M19 28L27 36M29 28L21 36M19 28H29" stroke="#503970" stroke-linejoin="round" stroke-width="2"/><path d="M33 6L34.3 11.7L40 13L34.3 14.3L33 20L31.7 14.3L26 13L31.7 11.7Z" fill="#bf8520"/></svg><span><b>${EN?"Fill the manger scene with our drawings":"우리 그림으로 구유를 채워요"}</b><small>${EN?"Optional · For groups with a shared screen":"선택 활동　·　화면을 함께 볼 수 있을 때"}</small></span></summary>
+       <div><p>${EN?"Watch the sheep and shepherds the children draw follow the star to the manger.":"아이들이 그린 양과 목자가 별을 따라 구유로 걸어가요. 성탄을 기다리며 우리 반이 그린 그림을 한자리에 모아 보세요."}</p>
+       <p>${EN?"Connect one device to a TV or projector. Take turns drawing or photographing paper drawings and choose “Send to the manger”.":"화면을 TV나 빔프로젝터에 연결해요. 한 기기에서 한 명씩 그림을 그리거나 종이 그림을 찍은 뒤 ‘구유로 보내기’를 눌러요."}</p>
+       <a class="btn" href="drawing-manger.html${EN?'?lang=en':''}" target="_blank" rel="noopener noreferrer">${EN?"Open drawing activity ↗":"그림 구유 열기　↗"}</a>
+       <small>${EN?"Drawings stay in the activity window and disappear when you refresh or close it.":"그림은 활동 창에서만 보여요. 새로고침하거나 활동 창을 닫으면 사라져요."}</small></div>
+     </details>` : ""}
    </div>
    ${ownBlock("make:"+m.id)}`;
 }
