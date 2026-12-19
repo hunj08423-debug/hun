@@ -18,13 +18,18 @@ for(const name of ['guide-lab/uses','guide-lab/contexts','guide-lab/finder','gui
  let round=0
  const result=await g.GUIDE_CHAT.respond(q,[],new AbortController().signal,()=>{},async input=>{
   if(++round===1)return {goal:'daily',safety:'normal',personal:true,medium:'book',who:'self',terms:[marker],evidence:q}
-  assert.equal(round,2)
+  if(round>2){
+   const stage=require('./review-fixture.cjs')(input)
+   assert(stage?.ratings)
+   return stage
+  }
   const pool=JSON.parse(input.split('\n').at(-1)).후보
   assert(input.length<=14600&&pool.length<=32)
   assert(pool.some(row=>row.대목===marker))
   return {action:'none',say:'내용을 확인하지 못했어요.'}
  })
- assert.equal(round,2)
+ assert.equal(round,result.calls)
+ assert(round>=2&&round<=4)
  assert.equal(result.cards.length,0)
  assert.equal(records.size,original+1000)
  console.log('PASS',records.size,'works',docs.length,'records',result.count,'candidates. Only retrieval tested.')

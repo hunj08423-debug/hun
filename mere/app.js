@@ -308,7 +308,7 @@ function card(group,number){
  return box;
 }
 function passage(box,rec,d,index,count){
- if(count>1)box.append(el('div','passageTitle','대목 '+(index+1)+(d.relation==='applied'?' · 간접 연결':'')));
+ if(count>1 || d.role==='extra')box.append(el('div','passageTitle',[d.role==='extra'?'함께 참고할 대목':'',count>1?'대목 '+(index+1):'',d.relation==='applied'?'간접 연결':''].filter(Boolean).join(' · ')));
  if(d.application)box.append(readingPart(d.relation==='applied'?'이렇게 연결해 봤어요':'이 자료를 권하는 이유',d.application,'application'));
  if(d.label){
   const heading=el('strong','location',d.label);

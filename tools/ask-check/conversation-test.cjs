@@ -18,11 +18,14 @@ async function run(q,h,opts,first,reply){
    return {goal:'study',safety:'normal',follow:!!h.length,medium:'book',terms:['공동체','경청'],evidence:q,...first}
   }
   assert(deep)
+  const stage=require('./review-fixture.cjs')(input)
+  if(stage)return stage
   return reply||{action:'none',say:'자료를 더 확인해 볼게요.'}
  }
  const turn=await g.MERE_READER.converse(q,h,ctrl.signal,()=>{},{...opts,model})
  assert.equal(calls.length,turn.calls)
- assert(calls.length<=3)
+ const reviews=calls.filter(s=>s.includes('대목별 읽을 이유 검사')).length
+ assert(reviews<=2&&calls.length<=3+reviews+(turn.proof?.calls||0))
  return {turn,calls}
 }
 ;(async()=>{
@@ -30,7 +33,9 @@ async function run(q,h,opts,first,reply){
  const answer={p:[{kind:'record',proof:note.context.body.slice(0,12),t:'이 장에서 공동체의 의미를 짚어요.',r:[note.id]}]}
  const result=await run(q,prior,{}, {subject:2,read:[note.id,'made-up']},answer)
  assert.equal(result.turn.talkWork,other.work)
- assert.equal(result.calls.length,2)
+ assert.equal(result.calls.length,3)
+ assert.equal(result.turn.proof.status,'checked')
+ assert(result.calls[2].includes('문장별 출처 대조'))
  assert(result.calls[1].includes(note.context.body)&&!result.calls[1].includes('made-up'))
  assert(result.calls[1].includes('"편집자제안":"'+note.context.editorial))
  const ungrounded=await run(q,prior,{}, {subject:2,read:[note.id]},{p:[{...answer.p[0],proof:note.context.editorial}]})
