@@ -94,6 +94,7 @@ function sync(){
  $('counter').textContent=draft.value.length+' / 420';draft.readOnly=!!active;
  $('disabled').hidden=!g.off();$('disable').hidden=g.off();
  pcDesk?.setBusy(!!active);
+ mobileDesk?.setBusy(!!active);
  for(const k of ['scope','choose'])$(k).disabled=!!active;
  $('chat').classList.toggle('pending',!!active);
  $('counter').classList.toggle('counting',draft.value.length>320);
@@ -150,11 +151,13 @@ function standards(){
  openDialog('자료 선정 기준');
 }
 function openDialog(title){
+ dialog.classList.toggle('searching',!!shelf.querySelector('input[type=search]'));
  $('libraryTitle').textContent=title;
  if(!dialog.open)dialog.showModal();
  dialog.scrollTop=0;
 }
 function show(rec,ids=[],focus='',pane){
+ if(!pane&&mobileDesk?.enabled)return mobileDesk.open(rec,focus||ids[0]);
  if(!pane&&pcDesk?.openFor(rec,'notes',focus||ids[0]))return;
  const content=pane||shelf;
  content.replaceChildren(el('p','',rec.scope));
@@ -162,6 +165,7 @@ function show(rec,ids=[],focus='',pane){
  let target;
  for(const d of rows){
   const section=disclosure('memo',short(d));
+  section.dataset.note=d.id;
   const c=d.context;
   if(c){
    section.append(el('p','sub',c.source),el('p','',c.body));
@@ -189,6 +193,7 @@ function reviewLink(rec){
  return b;
 }
 function review(rec,pane){
+ if(!pane&&mobileDesk?.enabled)return mobileDesk.open(rec,'',true);
  if(!pane&&pcDesk?.openFor(rec,'criteria'))return;
  const body=el('div','reviewBody');
  const intro=el('div','reviewIntro');
@@ -262,6 +267,7 @@ const examples=rec=>!rec?prompts:rec.deep?['왜 이 책을 썼을까요? 네 부
 function select(key){
  const rec=records.get(key);
  work=rec?.work||null;
+ mobileDesk?.select(work,h);
  pcDesk?.select(work,h);
  $('target').hidden=$('shelf').hidden=!rec;
  $('scope').hidden=!!rec;
@@ -285,6 +291,7 @@ function card(group,number){
  meta.append(el('h3','',d.workName),el('div','kicker',[number?number+'번':'',d.kind,d.author,d.adultFirst?'어른이 먼저':null,group.length>1?group.length+'개 대목':d.relation==='applied'?'간접 연결':''].filter(Boolean).join(' · ')));
  const image=el('span',d.kind==='책'?'jacket':'still');
  image.append(thumbnail(rec,true));
+ mobileDesk?.addLink(meta,rec,group);
  top.append(image,meta);box.append(top);
  group.forEach((item,index)=>passage(box,rec,item,index,group.length));
  const items=[...new Set(group.flatMap(item=>(item.bound||'').split(' · ').filter(Boolean)))];
@@ -335,7 +342,8 @@ function focusChat(key){
  select(key);
  sync();
  pcDesk?.transitionLine(prior);
- if(!panel||!matchMedia("(pointer:coarse)").matches)draft.focus({preventScroll:true});
+ mobileDesk?.transitionLine(prior);
+ if(!panel||(!mobileDesk?.enabled&&!matchMedia("(pointer:coarse)").matches))draft.focus({preventScroll:true});
 }
 function compareTable(){
  const table=$('comparison').content.firstElementChild.cloneNode(true);
@@ -409,7 +417,7 @@ $('chat').onsubmit=async e=>{
  if(!local&&!help&&!begin(task))return;
  if(local||help){task.ctrl=new AbortController();active=task;error()}
  $('meaning').open=false;$('hello').hidden=true;draft.value='';log.append(task.bubble);sync();
- if(pcDesk?.enabled)log.parentElement.scrollTop=log.parentElement.scrollHeight;
+ if(pcDesk?.enabled||mobileDesk?.enabled)log.parentElement.scrollTop=log.parentElement.scrollHeight;
  else window.scrollTo(0,document.documentElement.scrollHeight);
  try{
   const a=help?{help:true}:local?{...local,calls:0}:
@@ -430,13 +438,16 @@ $('chat').onsubmit=async e=>{
   const header=document.querySelector('header');
   const inset=getComputedStyle(header).position==='sticky'?header.offsetHeight:0;
   const anchor=task.bubble.offsetHeight<innerHeight*.24?task.bubble:box;
-  (pcDesk?.enabled?log.parentElement:window).scrollBy(0,anchor.getBoundingClientRect().top-inset-16);
-  if(!matchMedia('(pointer:coarse)').matches)draft.focus({preventScroll:true});
+  (pcDesk?.enabled||mobileDesk?.enabled?log.parentElement:window).scrollBy(0,anchor.getBoundingClientRect().top-inset-16);
+  if(!mobileDesk?.enabled&&!matchMedia('(pointer:coarse)').matches)draft.focus({preventScroll:true});
  }catch(err){report(task,err)}
 };
 $('clear').onclick=()=>{
  cancel(false);if(dialog.open)dialog.close();h=[];all=false;select(start);
- log.replaceChildren();$('hello').hidden=false;$('info').open=$('meaning').open=false;error();edit('');(pcDesk?.enabled?log.parentElement:window).scrollTo(0,0);
+ log.replaceChildren();$('hello').hidden=false;$('info').open=$('meaning').open=false;error();
+ mobileDesk?.reset();
+ if(mobileDesk?.enabled){draft.value='';sync();draft.blur()}else edit('');
+ (pcDesk?.enabled||mobileDesk?.enabled?log.parentElement:window).scrollTo(0,0);
 };
 $('stop').onclick=()=>cancel();
 $('help').onclick=()=>{shelf.replaceChildren(compareTable());openDialog('길잡이 이용 방법')};
@@ -482,5 +493,7 @@ if($('meaning')&&g.engine&&window.GUIDE_SEMANTIC){
 }
 const pcDesk=panel?window.createGuideDesk?.({$,el,link,button,mark,thumbnail,show,review,choose,log,records}):null;
 if(pcDesk)window.pcDesk=pcDesk;
+const mobileDesk=panel?window.createMobileDesk?.({$,el,button,mark,show,review,edit,focusChat,log,draft,dialog,records}):null;
+if(mobileDesk)window.mobileDesk=mobileDesk;
 select(start);sync();
 })();

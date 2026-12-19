@@ -1,0 +1,92 @@
+.firstQuestions,#mobileSearch,#mobileSource{display:none}
+.guide-phone .reading .ask-h{font-family:var(--sans)}
+html.guide-phone.ask-open,html.guide-phone.ask-open body{overflow:hidden}
+.guide-phone .askbox,.guide-phone .askbox.max{inset:var(--ask-top,0) 0 auto!important;width:auto!important;height:var(--ask-vh,100dvh)!important;border:0;border-radius:0;box-shadow:none}
+.guide-phone .ask-top{cursor:auto}
+.guide-phone :is(.ask-mn,.ask-mx,.ask-grip,.reader-action){display:none!important}
+.guide-phone .askbox.reading .ask-top{min-height:54px;padding:6px 7px 6px 13px;gap:3px;background:#225c55}
+.guide-phone .reading .ask-top button{min-height:42px}
+.guide-phone .reading .ask-ava{width:34px;height:34px;background-size:29px;margin-right:5px}
+.guide-phone .reading :is(.ask-k,#askNew){display:none}
+.guide-phone .reading #askSiteName{font:600 17px/1.4 var(--sans);letter-spacing:-.045em}
+.guide-phone .reading #askAgain{display:block}
+.guide-phone .reading .ask-top :is(#mobileSearch,#mobileSource):not([hidden]){
+ display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:0 10px;font:500 14px/1.3 var(--sans);border:0;border-radius:10px}
+.guide-phone #mobileSearch svg,.guide-phone #mobileSource svg,.guide-phone .firstQuestions svg:not(.flame svg){
+ fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:19px;height:19px;flex:none}
+.guide-phone .reading .ask-top #askAll{border-color:#ffffff59;padding:0 9px;gap:3px}
+.guide-phone .reading .ask-top .ask-ic{width:39px}
+.guide-phone .reading .ask-top #askX svg{width:18px;height:18px}
+.guide-phone .reading .ask-nav{top:var(--bar-end);right:8px;max-height:calc(100% - var(--bar-end) - 6px);padding:5px;border-radius:0 0 16px 16px}
+.guide-phone .reading.focus-work .ask-nav{left:var(--book-start);right:auto;max-width:calc(100% - 12px);width:260px}
+.guide-phone .reading.focus-work #askCurrent{font-size:16px}
+@media(max-width:430px){
+ .guide-phone .reading.focus-work .ask-top #askAll svg{display:none}
+ .guide-phone .reading.focus-work .ask-top #askAll{font-size:13px;padding-inline:7px}
+ .guide-phone .reading.focus-work .ask-top #mobileSource:not([hidden]){padding-inline:6px;gap:3px}
+ .guide-phone .reading.focus-work #askCurrent{font-size:15.5px}
+}
+@media(max-width:364px){.guide-phone .reading.focus-work .ask-top #mobileSource svg{display:none}}
+.guide-phone .reading .ask-nav button{min-height:44px}
+.guide-phone #askExplore.single-row #askChips{min-height:47px;padding-block:0}
+.guide-phone .reading #askLog{padding:0 18px 20px;gap:12px;background:#f7f5ee;scrollbar-width:thin}
+.guide-phone .reading .ask-b.hi:before,.guide-phone .reading .ask-b.hi>:not(.firstQuestions,.ask-week.unfolded){display:none}
+.guide-phone .reading .firstQuestions{display:block}
+.guide-phone .mobilePrompts button:disabled{opacity:.65;cursor:wait}
+.firstQuestions h3{font:600 21px/1.45 var(--sans);color:#203d38;letter-spacing:-.05em;margin:clamp(14px,3.75vh,32px) 0 14px}
+.mobilePrompts{display:grid;gap:8px}
+.mobilePrompts button,.mobileSeason{
+ display:flex;align-items:center;text-align:left;width:100%;min-height:clamp(52px,8.6vh,68px);gap:11px;
+ padding:9px 12px;cursor:pointer;background:#fffefa;border:1px solid #e0dfd5;border-radius:14px;
+ color:#273e38;font:500 15px/1.45 var(--sans);letter-spacing:-.032em;word-break:keep-all;
+ box-shadow:0 2px 3px #67451505}
+.mobilePrompts i{width:32px;height:32px;border-radius:11px;background:#e2f0e8;color:#2e7261;display:grid;place-items:center;flex:none}
+.mobilePrompts button:nth-child(2) i{background:#fae8e0;color:#ac5e48}
+.mobilePrompts button:nth-child(3) i{background:#f8eecf;color:#96692e}
+.mobilePrompts button:nth-child(4) i{background:#e6ebf3;color:#47668c}
+.firstQuestions :is(.mobilePrompts button,.mobileSeason)>svg:last-child{margin-left:auto;width:17px;height:17px;color:#65827a}
+.mobilePrompts button:active,.mobilePrompts button:hover{border-color:#63968c;background:#f8fffa}
+.mobileSeason{margin-top:17px;gap:12px;padding:10px 14px;border:1px solid #eaddbf;background:#fbf1da;color:#6f5025}
+.mobileSeason .flame{display:grid;width:32px;height:34px;place-items:center;border-radius:50%;background:#fffaf0}
+.mobileSeason .flame svg{width:13px;height:28px}
+.mobileSeason small,.mobileSeason b{display:block}
+.mobileSeason small{font-size:12px;letter-spacing:0;color:#85663c}
+.mobileSeason b{font-weight:600}
+.mobileSeason[aria-expanded=true]>svg{transform:rotate(90deg)}
+.guide-phone .askbox.reading.reader-home .ask-reader{max-height:80%}
+@media(max-width:374px){
+ .guide-phone .reading #askLog{padding-inline:12px}
+ .mobilePrompts button{gap:8px;font-size:14px;padding:8px}
+ .guide-phone .reading .ask-top{padding-inline:8px 4px!important;gap:1px!important}
+ .guide-phone .reading.focus-work .ask-top .ask-ava{display:none}
+ .guide-phone .reading .ask-top :is(#mobileSource,#mobileSearch):not([hidden]){padding:0 6px}
+ .guide-phone .reading .ask-top .ask-ic{width:36px}
+ .guide-phone .reading .ask-top #askAll{padding:0 6px}
+ .guide-phone .reading #askSiteName{font-size:15.5px}
+}
+@media(max-height:630px){
+ .firstQuestions h3{font-size:19px;margin:12px 0 9px}
+ .mobilePrompts{gap:6px}.mobilePrompts button{min-height:49px;padding-block:6px}
+ .mobileSeason{margin-top:10px}
+}
+@media(min-width:560px){
+ .guide-phone .reading .mobilePrompts{grid-template-columns:1fr 1fr}
+ .guide-phone .reading #askLog{padding-inline:max(18px,(100vw - 800px)/2)}
+}
+@media(min-width:560px) and (max-height:520px){
+ .guide-phone .askbox.reading .ask-top{min-height:44px;padding:1px 12px}
+ .guide-phone .reading #askExplore.single-row #askChips{min-height:41px}
+ .guide-phone .reading #askChips .browseKey{min-height:40px}
+ .guide-phone .reading .firstQuestions h3{font-size:17px;margin:8px 0}
+ .guide-phone .reading .mobilePrompts button{min-height:44px;padding:5px 10px}
+ .guide-phone .reading .mobileSeason{min-height:44px;padding-block:6px}
+ .guide-phone .reading .ask-ava{width:29px;height:29px;background-size:25px}
+}
+@media(max-height:290px){
+ .guide-phone .reading:has(#askGuideFrame):not(.exploring) #askExplore{display:none}
+ .guide-phone .reading.reader-home .ask-reader{max-height:calc(100% - var(--bar-end))}
+}
+@media(max-height:185px){
+ .guide-phone .reading .ask-top{display:none}
+ .guide-phone .reading.reader-home .ask-reader{max-height:100%}
+}

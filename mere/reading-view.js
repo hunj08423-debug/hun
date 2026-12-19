@@ -23,6 +23,7 @@
 // 같은 답변 요소를 옮겨 담는다. 원래 순서와 이벤트, 열린 상세 정보는 보기 방식과 무관하게 유지한다.
 (()=>{
  const log=document.getElementById('thread');
+ const scroller=()=>window.mobileDesk?.enabled?log.parentElement:document.scrollingElement;
  const states=new WeakMap();
  let enabled=false,uid=0;
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
@@ -50,7 +51,7 @@
    };
    refresh();
    b.onclick=()=>{state.full=!state.full;refresh()};
-   if(label.scrollWidth<=label.clientWidth&&!state.full){q.replaceChildren(text);return}
+   if(label.scrollWidth<=label.clientWidth&&!state.full&&text.textContent.length<24){q.replaceChildren(text);return}
    return ()=>q.replaceChildren(text);
  }
  function makeDeck(card,state,follow){
@@ -134,7 +135,7 @@
      tabs.style.setProperty('--page',state.index);tabs.style.setProperty('--total',pages.length);
      position(0);
      if(!first&&tabs.getBoundingClientRect().top<0)tabs.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
-     else if(!first&&card.closest('.turn')===log.querySelector('.turn')&&window.scrollY<65)window.scrollTo(0,0);
+     else if(!first&&card.closest('.turn')===log.querySelector('.turn')&&scroller().scrollTop<65)scroller().scrollTo(0,0);
    }
    prev.onclick=()=>visit(state.index-1);next.onclick=()=>visit(state.index+1);
    group.append(tabs,strip,nav);
@@ -162,6 +163,8 @@
      position(Math.min(max,Math.max(-max,dx))*(edge ? .18 : 1));
    });
    function end(e){
+     // 글자에서 본문으로 터치 포인터를 넘길 때 하위 요소가 보낸 해제 이벤트는 무시한다.
+     if(e.type==='lostpointercapture'&&e.target!==strip)return;
      if(!touch||e.pointerId!==touch.id)return;
      const start=touch;touch=null;
      if(!start.panning)return;
@@ -205,8 +208,8 @@
      const anchor=turns.find(t=>t.getBoundingClientRect().bottom>0);
      const before=anchor?.getBoundingClientRect().top;
      turns.forEach(paint);
-     if(anchor&&before<0)window.scrollBy(0,anchor.getBoundingClientRect().top-before);
-     else if(turns.length===1&&anchor)window.scrollTo(0,0);
+     if(anchor&&before<0)scroller().scrollBy(0,anchor.getBoundingClientRect().top-before);
+     else if(turns.length===1&&anchor)scroller().scrollTo(0,0);
    }
  };
 })();
