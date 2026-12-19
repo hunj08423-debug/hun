@@ -696,7 +696,7 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 @media (min-width:700px){.wk-pic{aspect-ratio:21/9}}
 @media (prefers-reduced-motion:reduce){.gm-walk img,.gm-map path[data-go-land]{transition:none}}
 </style>
-<link rel="stylesheet" href="events.css?v=20261219.3">
+<link rel="stylesheet" href="events.css?v=20261219.4">
 </head>
 <body data-page="seasons">
 
@@ -786,12 +786,12 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 
 <script src="site-config.js"></script>
 <!-- 2026-12-15 22:5x 지훈님 요청(19:38 '이미지도 필요하시면 … 프로그램 만들어주시면 제가 다운 받으면 되니까요')으로 행사 그림 34장과 가 볼 곳 사진 35장을 더해, 아래 네 파일의 판 번호를 .7로 맞춤(자료 길잡이의 도우미와 같은 번호) -->
-<script src="feel-en.js?v=20261216.5"></script>
+<script src="feel-en.js?v=20261219.5"></script>
 <script src="qp-bridge.js?v=20261219.3"></script>
 <!-- 함께 가 볼 곳의 지도·장소·하루 길 자료 (2026-12-15 지훈님 요청 — 곳을 더할 때 이 파일만 고치면 되게 따로 둠) -->
 <script src="feel-places.js?v=20261216.5"></script>
 <!-- 그림 · 행사 · 장소 · 절기의 글과 날짜 (2026-12-15 feel.html에서 옮김 — 자료 길잡이 도우미와 함께 읽는 파일) -->
-<script src="feel-data.js?v=20261219.3"></script>
+<script src="feel-data.js?v=20261219.5"></script>
 <script>
 const PRACTICE_URL = "./";
 /* 영어판: feel-en.html이 feel-en.js(FEEL_EN)를 먼저 불러오면 화면 글과 내용이 영어로 바뀝니다. */
@@ -1374,11 +1374,17 @@ function placeMedia(p){
     return '<div class="btns">'+links+'</div>'+(art?'<figure class="ev-place-art"><span class="ai-badge">'+t("AI 그림")+'</span><img src="'+esc(art.src)+'" alt="'+esc(art.cap)+'" style="display:block;width:100%;border-radius:12px" loading="lazy"><figcaption class="small muted">'+esc(art.cap)+'<br><small>'+esc(art.credit[1])+'</small>'+'</figcaption></figure>':"");
   }
   if(g.length===1&&!own.length) return `<img class="full go-one" src="${g[0].src}" alt="${esc(p.name)}" data-emb="${p.emb||"hanok"}">${g[0].cap?`<p class="small muted">${esc(g[0].cap)}</p>`:""}`;
-  return reel(g,p.emb||"hanok","full big"+(p.gallery&&(p.photoSrc==="kto"||p.whole)?" whole":""));
+  const original=p.photoSrc==="seoul" && g.some(x=>!x.own);
+  return reel(g,p.emb||"hanok","full big"+(p.gallery&&(p.photoSrc==="kto"||p.whole)?" whole":"")+(original?" original-photos":""));
 }
 function placeCredit(p){
   const tg="place:"+p.id, own=OWN.get(tg)||[]; if(own.length&&!OWN_MIX[tg]) return "";
   if(p.gallery){
+    if(p.photoSrc==="seoul"){
+      const source=EN?"Seoul Metropolitan Government · Citizen reporter Baek Jin-suk, 2025 · Visit to the Salvation Army History Museum":"서울시 내 손안에 서울 · 시민기자 백진숙(2025) 「연말이 되면 더 생각나는 곳, 구세군역사박물관 다녀왔어요!」";
+      const terms=EN?"KOGL Type 4 · Attribution, non-commercial use, no changes":"공공누리 제4유형 · 출처 표시, 상업적 이용 금지, 변경 금지";
+      return '<p class="src"><a target="_blank" rel="noopener noreferrer" href="'+esc(p.gallery[0].credit[0])+'">'+source+'</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.kogl.or.kr/info/license.do?lCode=4">'+terms+'</a></p>';
+    }
     const cr=p.gallery.filter(x=>x.credit);
     if(p.photoSrc==="county"||p.photoSrc==="commons"||(p.photoSrc==="kto1"&&cr.some(x=>x.credit[0]==="kto"))) return galleryCredit(p.gallery,false);
     if(p.photoSrc==="kto1") return `<p class="src">${t("사진")}: ${cr.map(x=>`<a href="${x.credit[0]}" target="_blank" rel="noopener noreferrer">${esc(t(x.credit[1]))}</a> (${esc(t(x.credit[2]))}, ${esc(t(x.credit[3]))})`).join(" · ")}. ${t("크기를 줄여 실었어요.")}</p>`;
