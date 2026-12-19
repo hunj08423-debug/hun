@@ -114,7 +114,7 @@ Object.assign(FEEL_EN.make, {
   },
   christingle: {
     name: "Christingle", title: "A small light on an orange", branch: "Protestant", origin: "Moravian Church · Germany, 1747",
-    when: "A candlelight service in Advent or on Christmas Eve", time: "30 minutes", keep: "The Christingle I made",
+    when: "Choose a service date between Advent Sunday and Christmas Eve for this activity.", time: "30 minutes", keep: "The Christingle I made",
     story: ["In 1747, at a children's service in Marienborn, Germany, Moravian bishop Johannes de Watteville gave the children candles wrapped in red ribbon.", "Today it has spread through churches in Britain as a candle set in an orange.", "The orange is the world, the red ribbon is the love of Christ, the fruit and sweets are everything God made, and the candle is light in the darkness."],
     root: "Love wrapped around the world, with a light shining on top.",
     need: ["One orange each", "Red ribbon or red tape", "4 cocktail sticks each", "Small sweets such as jelly sweets or raisins", "LED candles or small candles"],
@@ -135,16 +135,16 @@ Object.assign(FEEL_EN.make, {
   },
   manger: {
     name: "Building a nativity scene", title: "The baby in the feeding trough", branch: "Catholic", origin: "Catholic · Greccio, Italy, 1223",
-    when: "From the first Sunday of Advent until Epiphany", time: "1 hour", keep: "A small figure each child made",
+    when: "From the first Sunday of Advent until Epiphany", time: "1 hour for the first session, then one addition each week", keep: "A small figure each child made",
     story: ["On Christmas Eve in 1223, in the small Italian town of Greccio, Francis set up a manger with an ox and a donkey in a cave and invited people to come.", "He wanted them to see the Bethlehem they had only heard about.", "After that, setting up a nativity scene spread to churches all over the world."],
     root: "The story of God coming to the lowest place, a feeding trough.",
     need: ["A cardboard box", "Straw or yellow paper", "Toilet paper tubes, scraps of cloth, markers"],
-    steps: ["Turn the box on its side to make a stable.", "Make Mary, Joseph, and the shepherds from paper tubes.", "Lay the baby Jesus in the manger on Christmas morning.", "Let the wise men arrive on Epiphany, January 6."],
+    steps: ["Turn the box on its side to make a stable.", "Make Mary, Joseph, the shepherds, baby Jesus and the wise men from tubes and cloth. Add a figure each week in Advent.", "On Christmas morning, lay baby Jesus in the manger or place a Christmas Scripture card there.", "Let the wise men arrive on Epiphany, January 6."],
     church: "Put out an empty stable in the first week of Advent and add one figure each week to learn how to wait. Many Protestant churches do this too."
   },
   nicholas: {
     name: "Saint Nicholas Day", title: "The bishop who gave in secret", branch: "Many churches", origin: "Catholic, Orthodox, Lutheran · December 6",
-    when: "December 6", time: "20 minutes", keep: "An encouraging note in a shoe",
+    when: "St Nicholas Day is December 6. Try the paper shoe activity on a nearby Sunday.", time: "20 minutes", keep: "An encouraging note in a shoe",
     story: ["The roots of the Santa Claus story go back to Nicholas, a bishop who lived in what is now Türkiye.", "The story goes that he secretly threw bags of gold into the house of three daughters too poor to marry.", "So in many European countries, children find small gifts on the morning of December 6 in the shoes they put out the night before."],
     root: "Love that gives quietly, without showing off.",
     need: ["Shoe-shaped paper cards", "Small snacks", "Notes of encouragement"],
@@ -178,19 +178,19 @@ Object.assign(FEEL_EN.make, {
     when: "First Sunday of the new year", time: "30 minutes", keep: "The star sticker found under a plate",
     story: ["In the Greek Orthodox Church, families share a bread baked with a coin hidden inside on New Year's Day.", "The first slice is for Jesus. Slices for Mary, for Saint Basil, and for the poor are set aside next, and then everyone gathered gets one.", "The bread carries the story of Saint Basil, who helped poor neighbors."],
     root: "Beginning the new year by sharing.",
-    need: ["A large loaf or pound cake", "One star sticker", "Plates"],
+    need: ["A large loaf or pound cake", "One star sticker", "Plates and a basket for a neighbor’s share"],
     steps: ["Without the children seeing, stick a star under one plate.", "Cut the first slice for Jesus and put it in a basket to send to a neighbor.", "Share the bread in turn, and bless the child who finds the star together."],
     church: "Good for snack time on the first Sunday of the year. Give Jesus' slice to an elder of the church or a neighbor.",
     care: "A coin or small object inside the bread is a choking hazard. Use a sticker under a plate instead."
   },
   starsingers: {
     name: "Star singers", title: "Dressed as the wise men, house to house", branch: "Catholic", origin: "German Catholic Church · Epiphany, January 6",
-    when: "The Sunday nearest Epiphany (January 6)", time: "Half a day", keep: "A paper crown and star",
+    when: "Around Epiphany on January 6. Agree on a Sunday visit with your hosts.", time: "Half a day", keep: "A paper crown and star",
     story: ["In Germany, around the new year, children dress as the wise men and carry a star from house to house.", "They sing, bless the home, and collect an offering for children in need around the world.", "They chalk the year and C+M+B on the door frame. The letters first stood for the names of the three wise men. Today they are read as the Latin for 'May Christ bless this house.'"],
     root: "Children helping other children, carrying joy as they go.",
-    need: ["Paper crowns", "A gold star on a stick", "Chalk", "A small offering box"],
-    steps: ["Make crowns and a star, and practice one carol.", "Visit the homes of elders or neighborhood shops that have agreed ahead of time.", "Sing and share a one-line blessing.", "Decide together with the children where the offering will go."],
-    church: "It fits well with the daytime version of the dawn carols.",
+    need: ["Paper crowns", "A gold star on a stick", "Paper and pens for blessing cards", "A Bible verse chosen by the children"],
+    steps: ["Make crowns and a star, and practice one carol.", "Visit the homes of elders or neighborhood shops that have agreed ahead of time.", "Sing and give your hosts the handwritten blessing card.", "Do not collect money from hosts. If the class wants to give, decide together whom to help."],
+    church: "Before visiting, write the verse on a card and agree on a time with the household.",
     care: "Arrange visits ahead of time, and always go with at least two adults."
   },
   questions: {
@@ -231,8 +231,8 @@ Object.assign(FEEL_EN.make, {
     when: "Around October 4", time: "30 minutes", keep: "A pet name tag and a blessing card",
     story: ["Francis of Assisi loved every living thing, so much that stories say he even preached to the birds.", "So around October 4, when he is remembered, many churches bring their pets to be blessed.", "Dogs, cats, even goldfish gather in the churchyard on this happy day."],
     root: "The confession that every life God made is precious.",
-    need: ["Pet photos (if pets come, a guardian comes too)", "Name tags", "A short prayer of blessing"],
-    steps: ["Children bring photos of their pets or favorite animals.", "One by one, they introduce their animal.", "The teacher says a short prayer of blessing."],
+    need: ["Pet photos (if pets come, a guardian comes too)", "Name tags, blank cards and pens", "A short prayer of blessing"],
+    steps: ["Children bring photos of their pets or favorite animals.", "Add a name tag beside the picture, introduce the animal and write a blessing on a card.", "The teacher says a short prayer of blessing."],
     church: "Children without pets can join with a drawing of a favorite animal.",
     care: "Check ahead for animal allergies and for children who are afraid of animals."
   },
@@ -248,7 +248,7 @@ Object.assign(FEEL_EN.make, {
   },
   thanks: {
     name: "Thanksgiving fruit basket", title: "Fruit with a thank-you on each one", branch: "Korean churches", origin: "Korean churches · third Sunday of November",
-    when: "Thanksgiving Sunday", time: "20 minutes", keep: "A photo of our thank-you notes",
+    when: "Often the third Sunday of November in Korea. Some congregations celebrate near Chuseok.", time: "20 minutes", keep: "A photo of our thank-you notes",
     story: ["Most Korean Protestant churches keep Thanksgiving on the third Sunday of November. In 1914 the Presbyterian assembly chose November, recalling the day missionaries first came to Korea, and churches discussed the date several times after that.", "They decorate the front of the sanctuary with fruit and grain and give thanks for the year.", "Some churches now keep thanksgiving at Chuseok, the Korean harvest holiday."],
     root: "A day to count, one by one, what we received this year.",
     need: ["A small basket", "One piece of fruit per child", "Thank-you notes and tape"],
@@ -266,14 +266,14 @@ Object.assign(FEEL_EN.make, {
     story: ["Lent is the forty days before Easter, a time to give things up and look back.", "For a long time the church has spent these days fasting, praying, and helping neighbors in need.", "When children put into a box what they saved by skipping one snack, they learn that giving up can become giving."],
     root: "Forty days of making room for our neighbors in the space we cleared.",
     need: ["A small box or empty container", "Colored paper and stickers", "A 40-day calendar sheet"],
-    steps: ["Decorate the box and decide together whom to help.", "Each day, put in a little of the money saved on snacks and mark the calendar.", "At Easter, open the box together and deliver it where you decided."],
+    steps: ["Decorate the box and decide together whom to help.", "On our class calendar, skip the six Sundays from Ash Wednesday through Holy Saturday. Set something aside and mark one square on each of the other 40 days.", "At Easter, open the box together and deliver it where you decided."],
     church: "When children choose where it goes, their hearts stay with it longer. A place with real faces, like a local children's center or an elder nearby, works best.",
     care: "Use one box for the whole class so no one compares amounts.",
     home: "Keep a small box at home too. Collect what the family gives up and add it to the church box at Easter."
   },
   pretzel: {
     name: "Baking pretzels", title: "Bread shaped like praying arms", branch: "Catholic", origin: "A story passed down from medieval European monasteries · Lent",
-    when: "One Sunday in Lent", time: "1 hour", keep: "The pretzel I twisted",
+    when: "Any Sunday in Lent. The calendar suggests the second Sunday.", time: "1 hour", keep: "The pretzel I twisted",
     story: ["People say the pretzel looks like arms folded across the chest in prayer.", "In old Europe, it's said, people ate no butter or eggs during Lent and baked bread like this from flour, water, and salt.", "No one knows exactly how it began, but it's a happy tradition of shaping a prayer with your hands."],
     root: "The shape of prayer, learned with the body.",
     need: ["Store-bought bread dough or a flour dough", "A little coarse salt", "An oven or air fryer"],
@@ -295,13 +295,13 @@ Object.assign(FEEL_EN.make, {
     when: "The Thursday before Easter", time: "30 minutes", keep: "A thank-you note from my partner",
     story: ["On the night of the Last Supper, Jesus wrapped a towel around his waist and washed his disciples' feet himself.", "In those days, washing feet was a job for the lowest person in the house.", "So many churches hold a foot washing on this day. With children, washing hands is plenty."],
     root: "The highest one did the lowest work.",
-    need: ["A basin and warm water", "Towels", "Small notes"],
+    need: ["A basin and warm water", "Towels", "Slips of paper and pens for thank-you notes"],
     steps: ["Sit down in pairs.", "One person pours water over their partner's hands, washes them, and dries them with a towel.", "Switch roles.", "Write a note saying what you are thankful for about your partner, and give it to them."],
     church: "Pair children with each other and do it with the whole group together in one room. The teacher brings water and towels and stays close by.",
     care: "Children who are uncomfortable being touched can join by writing notes only."
   },
   alleluia: {
-    name: "Burying the alleluia", title: "Bury it for Lent, bring it out at Easter", branch: "Many churches", origin: "Began in the medieval church · Lent and Easter",
+    name: "Burying the alleluia", title: "Put it away before Lent and bring it out at Easter", branch: "Many churches", origin: "Began in the medieval church · Lent and Easter",
     when: "Bury it the Sunday before Lent begins, and bring it out at Easter", time: "20 minutes, twice", keep: "The alleluia banner we brought back out",
     story: ["Long ago, churches in Western Europe did not sing 'Alleluia' during Lent.", "So as Lent drew near, some churches wrote 'Alleluia' on a board or a piece of parchment and buried it in the churchyard.", "Then at Easter they dug it up and carried it back into the church."],
     root: "Easter joy that bursts out all the bigger for the waiting.",
@@ -312,32 +312,32 @@ Object.assign(FEEL_EN.make, {
   },
   garden: {
     name: "Easter garden", title: "A morning when the stone rolls away", branch: "Protestant", origin: "A tradition common in British churches · Holy Week",
-    when: "Make it in Holy Week and open it on Easter morning", time: "1 hour", keep: "A small garden in a pot",
+    when: "Make it during Holy Week and open it on Easter morning. Monday is a suggested preparation day.", time: "1 hour", keep: "A small garden in a pot",
     story: ["In British churches and schools, people make small gardens of soil, moss, and stones during Holy Week.", "In one corner they make a tomb and close its entrance with a round stone.", "On Easter morning, the children roll the stone away and open the empty tomb."],
     root: "The morning the closed tomb was opened.",
-    need: ["A wide pot or tray", "Soil, moss or sprouting seeds", "A small pot (the tomb) and a round stone", "Three twigs"],
-    steps: ["Spread soil on the tray and plant moss or seeds.", "Lay a small pot on its side to make the tomb and close it with a round stone.", "Stand three twig crosses on the hill.", "On Easter morning, roll away the stone and add flowers."],
+    need: ["A wide pot or tray", "Soil, moss or sprouting seeds", "A small pot (the tomb) and a round stone", "Six twigs, string and flowers for Easter morning"],
+    steps: ["Spread soil on the tray and plant moss or seeds.", "Lay a small pot on its side to make the tomb and close it with a round stone.", "Tie the twigs in pairs to make three crosses and stand them on the hill.", "On Easter morning, roll away the stone and add flowers."],
     church: "Keep it at the church entrance during Holy Week, and let the children roll away the stone together before the Easter service."
   },
   sunrise: {
     name: "Easter sunrise service", title: "Meeting the resurrection at dawn", branch: "Protestant", origin: "Moravian Church · Herrnhut, Germany, 1732",
-    when: "Easter at dawn", time: "1 hour", keep: "A group photo in front of the sunrise",
+    when: "Easter at dawn", time: "1 hour", keep: "The Easter greeting we shared at sunrise",
     story: ["When the women went to the tomb very early in the morning, it was empty.", "In 1732, young people of the Moravian church in Herrnhut, Germany, gathered in the cemetery at dawn on Easter and worshiped as they watched the sun rise.", "The tradition of gathering for worship at dawn on Easter then spread to churches around the world."],
     root: "Meeting the resurrection at dawn, as the darkness gives way.",
     need: ["Warm clothes and blankets", "Flashlights", "Hot tea and snacks"],
-    steps: ["Check the sunrise time ahead and choose a place open to the east.", "Gather while it's still dark and wait quietly.", "When the sun comes up, shout together, 'Christ is risen!' and sing.", "Eat breakfast together."],
+    steps: ["Check the sunrise time ahead and choose a place open to the east.", "Gather while it's still dark and wait quietly.", "When the sun comes up, shout together, 'Christ is risen!' and sing.", "Share tea and a snack. Allow extra time after the service if you plan to have breakfast together."],
     church: "Great to do with the youth group or young adults. With young children, a short time in the churchyard is plenty.",
     care: "For early-morning travel, arrange guardian consent and transportation ahead of time.",
     home: "Look up the sunrise time for Easter morning together, and watch the sunrise and pray briefly, even if only from a window."
   },
   birthday: {
     name: "Church birthday party", title: "The day we come dressed in red", branch: "Many churches", origin: "Many churches · Pentecost",
-    when: "Pentecost Sunday", time: "30 minutes", keep: "A group photo with the birthday cake",
+    when: "Pentecost Sunday", time: "30 minutes", keep: "The birthday song we sang for the Church",
     story: ["After Jesus went up to heaven, at the Feast of Pentecost, tongues like fire came to rest on the disciples as they prayed.", "Because the church went out into the world that day, Pentecost is also called the church's birthday.", "So many churches come dressed in red that day and share a birthday cake."],
     root: "The church is not a club people made. It is life breathed into it by the Spirit.",
     need: ["Red clothes or something red", "A cake and candles", "A birthday song"],
-    steps: ["A week before, announce 'Come dressed in red.'", "Put candles on the cake and count together the years since our church began.", "Sing a birthday song for the church and pray for it."],
-    church: "It's even better to hear from elders the story and photos of the day your church began. You can carry on with a picnic in the churchyard after worship, everyone sharing food they brought.",
+    steps: ["A week before, announce 'Come dressed in red.'", "Place candles on the cake and tell how people heard the good news in many languages at Pentecost.", "Sing a birthday song for the church and pray for it."],
+    church: "Talk about why Pentecost is called the birthday of the Church. Then ask an elder about the separate anniversary of your own congregation.",
     home: "Tell your child about the day your family first came to this church, and look for church photos together in the family album.",
     q: "I'm the only one who didn't get the gift of tongues. Does that mean I didn't receive the Holy Spirit?"
   },
@@ -353,11 +353,11 @@ Object.assign(FEEL_EN.make, {
   },
   tongues: {
     name: "Greetings in many languages", title: "The day everyone heard in their own language", branch: "Many churches", origin: "Many churches · Pentecost",
-    when: "Around Pentecost", time: "20 minutes", keep: "A greeting card in another language",
+    when: "Around Pentecost", time: "20 minutes", keep: "A card with the Bible verse in another language",
     story: ["On the day the Spirit came, the disciples told about what God had done in many languages.", "People from many countries gathered in Jerusalem each heard it in their own language.", "It's the story of people with different languages and faces becoming one church."],
     root: "A community where difference does not become a wall.",
-    need: ["Greeting cards written in many languages", "A world map"],
-    steps: ["Hand out cards with 'God loves you' written in many languages.", "Each person reads a card and finds that country on the map.", "Pray together for friends from other countries who live in your neighborhood."],
+    need: ["Cards with the same Bible verse in several languages", "A world map"],
+    steps: ["Choose one Bible verse and hand out the cards in different languages.", "Read the same verse in turn. Find places where each language is spoken on the map.", "Pray together for friends from other countries who live in your neighborhood."],
     church: "If people from other countries are part of your church, learn a greeting in their language.",
     care: "Talk beforehand about not mimicking other languages' accents to tease."
   },
@@ -375,7 +375,7 @@ Object.assign(FEEL_EN.make, {
     when: "Around the first Sunday of September", time: "1 hour", keep: "A leaf thank-you card",
     story: ["Many churches keep September 1 to October 4 as a time to care for the world God made.", "Walk slowly through a park near the church and look for things God made, one by one.", "Make thank-you cards with the leaves you pick up."],
     root: "Caring together for a world that God saw was good.",
-    need: ["Envelopes", "Drawing paper and glue", "Magnifying glasses (if you have them)", "Trash bags"],
+    need: ["Envelopes", "Drawing paper, glue and pencils", "Magnifying glasses (if you have them)", "Trash bags"],
     steps: ["Walk slowly through the park and each pick up your favorite leaf.", "Look at the veins of the leaf through a magnifying glass.", "Glue it on paper and write one line of thanks.", "On the way back, pick up a bag of trash together."],
     church: "Linked with the October 4 blessing of the animals, the Season of Creation can run all month.",
     care: "Take care when crossing roads and near water."
@@ -392,10 +392,10 @@ Object.assign(FEEL_EN.make, {
   },
   livenativity: {
     name: "Living nativity", title: "Christmas with real sheep", branch: "Many churches", origin: "Many churches · around Christmas",
-    when: "The Sunday afternoon before Christmas", time: "Half a day", keep: "A group photo dressed as shepherds",
+    when: "Around Christmas. Our class performs on the last Sunday afternoon before Christmas.", time: "Half a day", keep: "The Nativity scene we made together",
     story: ["Ever since Francis showed Christmas with a real ox and donkey in a cave in 1223, churches have set up nativity scenes with figures, or with people and animals together.", "The children become shepherds and wise men, and sheep or rabbits join them in the yard.", "It's a Christmas that opens outward, where passing neighbors stop to watch."],
     root: "Seeing Christmas right before our eyes: the Word became flesh and came to live among us.",
-    need: ["Shepherd and wise men costumes (cloth and string are enough)", "A small stable backdrop and straw", "An animal petting farm booking (optional)", "Hot tea and snacks"],
+    need: ["Cloth and cord for Mary, Joseph and the shepherds", "A small stable backdrop and straw", "An animal petting farm booking (optional)", "Hot tea and snacks"],
     steps: ["Assign roles and read Luke 2 together.", "Set up a stable in the churchyard.", "At set times, act out a short scene and hand neighbors a cup of hot tea.", "At the end, sing carols all together."],
     church: "For animals, try a nearby petting farm or a mobile zoo. Even without animals, the children in their roles are beautiful enough.",
     care: "Watch for the cold and for hygiene around animals (hand washing). Share photos of children's faces only with guardian consent.",
@@ -619,7 +619,7 @@ const addTo = (sec, id, o) => Object.assign(FEEL_EN[sec][id] = FEEL_EN[sec][id] 
 addTo("make", "star", { home: "Hang a star in a window at home too, and each day until Christmas, look at it and pray briefly for someone." });
 addTo("make", "manger", { home: "Set out an empty stable at home too, and lay the baby Jesus in it together as a family on Christmas morning." });
 addTo("make", "nicholas", { home: "Draw names in the family and do small kindnesses for each other in secret until Christmas." });
-addTo("make", "lucia", { home: "On the evening of the shortest day, turn off the lights, keep one small lamp on, and pray together as a family.", q: "I've been feeling down for a long time. Is it because my faith is weak?" });
+addTo("make", "lucia", { home: "On an evening near St Lucia’s Day, light a small lamp and pray together as a family.", q: "I've been feeling down for a long time. Is it because my faith is weak?" });
 addTo("make", "vasilopita", { home: "At the first meal of the new year, set aside the first portion and decide together whom to share it with." });
 addTo("make", "starsingers", { home: "Put the new year and a one-line blessing on the inside of your front door, and pray for everyone who comes and goes through it." });
 addTo("make", "questions", { home: "At dinner, let your child ask one thing they wonder about, and before answering, ask them first, 'What do you think?'" });
@@ -1643,8 +1643,8 @@ Object.assign(FEEL_EN.make, {
     bible: "Luke 24:13–35", since: "It is an Easter Monday custom in Austria and southern Germany. Lutheran churches in Bavaria also walk 'Emmaus ways' together on this day.",
     story: ["After Jesus died, two disciples were walking sadly to a village called Emmaus.", "A stranger they met on the road walked with them and told them stories from Scripture.", "Only when he broke bread that evening did they see that he was the risen Jesus."],
     root: "The one who walked the sad road with them was Jesus.",
-    need: ["Story cards (one each)", "A few round loaves", "Water and wet wipes", "A first-aid kit"],
-    steps: ["Set out in pairs, asking each other, 'What stayed with you most this week?'", "Walk slowly for about 1 km. Stop in two places and read half of the Emmaus story at each.", "When you arrive, sit in a circle, tear the bread by hand, and give a piece to the person next to you.", "Share in a few words when your heart felt warm. Walk back a little faster, like the disciples with good news."],
+    need: ["A story card and pen for each person", "A few round loaves", "Water and wet wipes", "A first-aid kit"],
+    steps: ["Set out in pairs, asking each other, 'What stayed with you most this week?'", "Walk slowly for about 1 km. Stop in two places and read half of the Emmaus story at each.", "When you arrive, sit in a circle, tear the bread by hand, and give a piece to the person next to you.", "Write a moment that warmed your heart on the card and share it. Think of the disciples carrying good news as you walk back."],
     church: "Pair an older person who came alone with a child. On a rainy or dusty day, a few laps of the church hallway work too.",
     care: "Have an adult walk the route beforehand, and put one adult at the front and one at the back. Avoid crossing roads. Tell the children this bread is a snack, not Communion. Check for wheat, milk, and egg allergies.",
     home: "After dinner, walk once around the neighborhood and share one moment today when your heart felt warm.",
@@ -1696,7 +1696,7 @@ Object.assign(FEEL_EN.make, {
     story: ["It was two older people, Simeon and Anna, who knew who the baby Jesus was in the temple.", "Paul wrote to Timothy that his faith had first lived in his grandmother Lois and his mother Eunice.", "That is how faith has come down, hand to hand, from those who have lived long to those who are young."],
     root: "Thankful that the stories of older people have reached us.",
     need: ["Paper fans", "Markers", "A cool drink or tea", "Rice cakes or fruit, cut small"],
-    steps: ["Invite one or two older members and listen to 'the summer I remember most from childhood.'", "Let each child ask one question.", "Draw and write thanks on a paper fan and give it to them.", "Sit face to face, hold hands, and pray one sentence for each other."],
+    steps: ["Invite one or two older members and listen to 'the summer I remember most from childhood.'", "Ask a question each and retell a moment you remember in one sentence.", "Draw and write thanks on a paper fan and give it to them.", "Sit face to face, hold hands, and pray one sentence for each other."],
     church: "Many children have no grandparents nearby. Make it a day for 'all the older people of our church,' and have teachers choose the pairs beforehand.",
     care: "Use a cool room so the July heat is not hard on older guests. Cut rice cakes small so no one chokes, and serve them with tea.",
     home: "Call a grandparent and ask what they played in the summer when they were small.",
@@ -1748,7 +1748,7 @@ Object.assign(FEEL_EN.make, {
     story: ["When Jesus went up a high mountain with three disciples, his clothes became dazzling white and shone.", "The Orthodox Church remembers this on August 6, and people bring the first grapes, ripened in the summer sun, to church and give thanks.", "They say that fruit made sweet by the light makes them think of the day when the whole world will be made beautiful."],
     root: "Thankful for everything that is changed by light.",
     need: ["Grapes (or any fruit you are eating for the first time this year)", "Scissors", "Plates and wet wipes", "Thank-you stickers"],
-    steps: ["A week ahead, agree: 'Let's save the first grapes of the year and eat them together next week.'", "Darken the room a little, then turn on the light and tell how Jesus shone on the mountain.", "With the grapes in front of you, say thanks for the sun, the rain, and the people who grew them, and pray.", "Put the first grape in your mouth all together and say how it tastes. Put a sticker on small bunches and send them to neighbors."],
+    steps: ["A week ahead, agree: 'Let's save the first grapes of the year and eat them together next week.'", "Darken the room a little, then turn on the light and tell how Jesus shone on the mountain.", "With the grapes in front of you, say thanks for the sun, the rain, and the people who grew them, and pray.", "Taste a piece of the prepared, cut fruit. Add a thank-you sticker to the bunch for a neighbor."],
     church: "If grapes are not in season yet, peaches or plums are fine. If a church member grows fruit, ask them to tell about it.",
     care: "For young children, cut each grape lengthwise into four. A whole grape can block the throat. Check for fruit allergies and keep the fruit cold until you eat it.",
     home: "When you eat a fruit for the first time this year, say one thing you are thankful for before the first bite.",
@@ -1824,7 +1824,7 @@ Object.assign(FEEL_EN.feel, {
 Object.assign(FEEL_EN.borrow, {
   john: ["Six months to Christmas", "Not taking the center, but pointing to Jesus who is coming", "Keeping it as a saint's day, and the bonfire", "On the last Sunday of June, read the story of Zechariah in Luke 1, write names on boards, and fill a calendar with one small task for each month until Christmas. Children's eyes light up when they hear that Jesus' birthday is exactly six months away."],
   elders: ["A Sunday of older people's stories", "The story in 2 Timothy of faith passed from a grandmother and a mother to Timothy", "The name of the Catholic day and the order of its Mass", "It does not have to be the fourth Sunday of July. Around Parents' Day in May, or at a summer event, invite older members, listen to their childhood summers, then hold hands and pray for one another."],
-  grape: ["First-fruit thanksgiving", "Giving thanks first, with the first taste of the year in front of you", "The rite of blessing the fruit, and keeping the feast day", "With the year's first fruit in front of you, read how Jesus shone in Mark 9, say thanks for the sun, the rain, and the people who grew it, and taste the first piece all together."],
+  grape: ["First-fruit thanksgiving", "Giving thanks first, with the first taste of the year in front of you", "The rite of blessing the fruit, and keeping the feast day", "Read about the Transfiguration in Mark 9. Give thanks for sunshine, rain and the growers, then taste a piece of the cut fruit."],
   lammas: ["First-bread thanksgiving", "Offering the first of everything and sharing it with neighbors", "The old name that means 'loaf mass,' and the rite of blessing the bread", "Set one loaf of locally grown wheat in front and read about the first sheaf in Leviticus. Eat half together and take half to a neighbor. It also suits Early Harvest Thanksgiving, the first Sunday of July in many Korean churches."]
 });
 Object.assign(FEEL_EN.captions, {
@@ -2077,8 +2077,8 @@ Object.assign(FEEL_EN.make, {
     bible: "2 Kings 2:1–12", since: "Around this day an Orthodox church in Delaware, in the United States, blesses cars after the service and asks children to bring their bikes. Another church blesses strollers and skateboards too.",
     story: ["When the day came for the prophet Elijah to leave, his student Elisha stayed with him to the end.", "As they walked and talked, a chariot and horses of fire appeared, and Elijah went up to heaven in a whirlwind.", "In July, churches that remember this story pray for the cars and bikes that travel our roads."],
     root: "Wishing a safe road for everyone who leaves home.",
-    need: ["Bikes or scooters (sneakers if you have none)", "Bright reflective stickers", "A bicycle pump", "Cold watermelon"],
-    steps: ["Move every car out of the yard, and line up all the wheels people brought.", "With an adult, check the brakes, the air in the tires, and the helmet straps.", "Put on the reflective stickers and listen to the story of Elijah.", "Think of the road you take every day and pray. Then shout together, 'Stop, look, and cross!'"],
+    need: ["Bikes or scooters (sneakers if you have none)", "Bright reflective stickers", "A bike pump and the helmets you normally wear", "Cold watermelon"],
+    steps: ["Line up bikes and scooters in a car-free courtyard. Those with walking shoes can check their laces alongside them.", "With an adult, check the brakes, the air in the tires, and the helmet straps.", "Put reflective stickers on the bikes, scooters or walking shoes and listen to the story of Elijah.", "Think of the road you take every day and pray. Then shout together, 'Stop, look, and cross!'"],
     church: "Line up wheelchairs, strollers, and older members' walkers as well. It is also a good day to invite children from the neighborhood.",
     care: "An adult stands at the entrance so that no car comes in. Wear a helmet for every ride, and start early to avoid the midday heat. Say first that our feet are precious wheels too, so a child without a bike does not feel left out.",
     home: "Before going out to ride, check the brakes and the helmet strap together.",

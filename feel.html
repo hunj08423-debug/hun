@@ -786,12 +786,12 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 
 <script src="site-config.js"></script>
 <!-- 2026-12-15 22:5x 지훈님 요청(19:38 '이미지도 필요하시면 … 프로그램 만들어주시면 제가 다운 받으면 되니까요')으로 행사 그림 34장과 가 볼 곳 사진 35장을 더해, 아래 네 파일의 판 번호를 .7로 맞춤(자료 길잡이의 도우미와 같은 번호) -->
-<script src="feel-en.js?v=20261219.5"></script>
+<script src="feel-en.js?v=20261219.6"></script>
 <script src="qp-bridge.js?v=20261219.3"></script>
 <!-- 함께 가 볼 곳의 지도·장소·하루 길 자료 (2026-12-15 지훈님 요청 — 곳을 더할 때 이 파일만 고치면 되게 따로 둠) -->
 <script src="feel-places.js?v=20261216.5"></script>
 <!-- 그림 · 행사 · 장소 · 절기의 글과 날짜 (2026-12-15 feel.html에서 옮김 — 자료 길잡이 도우미와 함께 읽는 파일) -->
-<script src="feel-data.js?v=20261219.5"></script>
+<script src="feel-data.js?v=20261219.6"></script>
 <script>
 const PRACTICE_URL = "./";
 /* 영어판: feel-en.html이 feel-en.js(FEEL_EN)를 먼저 불러오면 화면 글과 내용이 영어로 바뀝니다. */
@@ -1083,7 +1083,7 @@ const inPlan = id => plan.includes(id);
 function planDate(m,d){
   if(m.id==="kettle")return EN?"December":"12월";
   if(FD.till(m,TODAY))return (EN?"Until ":"")+md(FD.till(m,TODAY))+(EN?"":"까지");
-  return d?dayLabel(d):t("언제든");
+  return d?[dayLabel(d),m.dateLabel].filter(Boolean).join(" · "):t("언제든");
 }
 function planItems(ids){ return ids.map(id=>{const m=findMake(id);return {m, d:FD.till(m,TODAY)?TODAY:nextDate(m,TODAY)};}).sort((a,b)=>(a.d?a.d.getTime():Infinity)-(b.d?b.d.getTime():Infinity)); }
 function who(id){ for (const k in SEASONS){ if (SEASONS[k].together===id) return t("온 교회"); if (SEASONS[k].hand===id) return t("우리 반"); } return ""; }
@@ -1192,7 +1192,7 @@ function renderMonth(){
 }
 function evCard({m, d, past}){
   const p = evPics(m)[0], bw = evBorrow(m);
-  return `<article class="ev-card${past ? " is-past" : ""}"><button class="ev-pic" type="button" data-open="make:${m.id}" aria-label="${esc(m.name)}">${evImg(p, m)}</button><div class="ev-tx"><p class="ev-when">${esc([m.id==="kettle"?(EN?"December · dates vary":"12월 · 일정은 해마다 달라요"):d ? dayLabel(d) : t("언제든"), m.id==="kettle"?"":FD.till(m,TODAY)?(EN?"Under way":"진행 중"):past ? t("지난 행사") : who(m.id)].filter(Boolean).join(" · "))}</p><h3><button type="button" data-open="make:${m.id}">${esc(m.name)}</button></h3><p class="ev-origin">${esc(m.origin)}</p><p class="ev-sub">${esc(m.title || evDesc(m))}</p>${bw ? `<p class="ev-borrow">${esc(bw)}</p>` : ""}<p class="ev-meta">${esc([(TASTE[m.id] || []).map(tasteName).join(", "), m.time].filter(Boolean).join(" · "))}</p><div class="ev-act">${pickBtn(m)}<button class="ev-go" type="button" data-open="make:${m.id}">${EN ? "Story & notes" : "이야기와 준비 노트"} <span aria-hidden="true">→</span></button></div></div></article>`;
+  return `<article class="ev-card${past ? " is-past" : ""}"><button class="ev-pic" type="button" data-open="make:${m.id}" aria-label="${esc(m.name)}">${evImg(p, m)}</button><div class="ev-tx"><p class="ev-when">${esc([m.id==="kettle"?(EN?"December · dates vary":"12월 · 일정은 해마다 달라요"):d && d >= at(TODAY.getFullYear(),TODAY.getMonth()+12,1) ? [ymd(d),m.dateLabel].filter(Boolean).join(" · ") : planDate(m,d), m.id==="kettle"?"":FD.till(m,TODAY)?(EN?"Under way":"진행 중"):past ? t("지난 행사") : who(m.id)].filter(Boolean).join(" · "))}</p><h3><button type="button" data-open="make:${m.id}">${esc(m.name)}</button></h3><p class="ev-origin">${esc(m.origin)}</p><p class="ev-sub">${esc(m.title || evDesc(m))}</p>${bw ? `<p class="ev-borrow">${esc(bw)}</p>` : ""}<p class="ev-meta">${esc([(TASTE[m.id] || []).map(tasteName).join(", "), m.time].filter(Boolean).join(" · "))}</p><div class="ev-act">${pickBtn(m)}<button class="ev-go" type="button" data-open="make:${m.id}">${EN ? "Story & notes" : "이야기와 준비 노트"} <span aria-hidden="true">→</span></button></div></div></article>`;
 }
 function renderEvents(list){
   const box = $("#evList"); if (!box) return;
@@ -1208,7 +1208,12 @@ function renderEvents(list){
   $("#evReset").hidden = !query && !tasteSel;
   /* 이번 달 1일부터 열두 달을 차례로 보여 줘요. 이번 달에 이미 지난 행사는 같은 자리에 두고 '지난 행사'라고 적어요 */
   const y0 = TODAY.getFullYear(), m0 = TODAY.getMonth(), ws = at(y0, m0, 1), we = at(y0, m0 + 12, 1);
-  const inWin = m => [dateIn(m, y0 - 1), dateIn(m, y0), dateIn(m, y0 + 1)].find(d => d && d >= ws && d < we) || null;
+  const inWin = m => {
+    const dates = [dateIn(m, y0 - 1), dateIn(m, y0), dateIn(m, y0 + 1)].filter(Boolean);
+    // 지난달부터 이어지는 활동은 이번 달에 두고, 시작일 대신 마치는 날을 표시한다.
+    if (FD.till(m,TODAY)) return dates.find(d => d >= ws && d <= TODAY) || TODAY;
+    return dates.find(d => d >= ws && d < we) || null;
+  };
   const L = list.map(({m}) => { const d = inWin(m); return {m, d, past: !!d && d < TODAY && !FD.till(m,TODAY) && m.id!=="kettle"}; }).sort((a, b) => (a.d ? +a.d : Infinity) - (b.d ? +b.d : Infinity));
   const groups = [];
   for (const x of L) { const k = x.d ? `${x.d.getFullYear()}-${x.d.getMonth()}` : "any", g = groups[groups.length-1]; if (g && g.k === k) g.items.push(x); else groups.push({k, d: x.d, items: [x]}); }
@@ -1220,12 +1225,19 @@ function renderEvents(list){
     return `<button type="button" class="ev-m s-${seasonOf(g.items[0].d).key}" data-ev-jump="${i}" aria-label="${esc(`${monthName(dt)} ${dt.getFullYear()} · ${cnt(g.items.length)}`)}"><b>${esc(lab)}</b><span>${num(g.items.length)}</span></button>`;
   }).join("");
   const ai = gi("any");
-  const nav = `<div class="ev-nav-hd"><p class="ev-nav-h"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 11h18m-14 4h2m3 0h2"/></svg>${t("달 바로 가기")}</p><span>${esc(t("{month}부터", {month: EN ? `${MONTH_EN[m0]} ${y0}` : `${y0}년 ${m0+1}월`}))}</span></div><div class="ev-cal">${cells}</div>${ai >= 0 ? `<button type="button" class="ev-m ev-any" data-ev-jump="${ai}"><b>${t("언제든")}</b><span>${num(groups[ai].items.length)}</span></button>` : ""}`;
+  // 이동 축일이 향후 열두 달 밖으로 밀리면 다음 연도와 일자를 함께 안내한다.
+  const extraTitle = EN ? "Beyond these 12 months" : "열두 달 이후";
+  if (ai >= 0) {
+    const extra=groups[ai].items;
+    for(const x of extra) x.d=nextDate(x.m,TODAY);
+    extra.sort((x,y)=>x.d-y.d);
+  }
+  const nav = `<div class="ev-nav-hd"><p class="ev-nav-h"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 11h18m-14 4h2m3 0h2"/></svg>${t("달 바로 가기")}</p><span>${esc(t("{month}부터", {month: EN ? `${MONTH_EN[m0]} ${y0}` : `${y0}년 ${m0+1}월`}))}</span></div><div class="ev-cal">${cells}</div>${ai >= 0 ? `<button type="button" class="ev-m ev-any" data-ev-jump="${ai}"><b>${extraTitle}</b><span>${num(groups[ai].items.length)}</span></button>` : ""}`;
   document.querySelectorAll("#events .ev-nav").forEach(n => { n.innerHTML = nav; });
   box.innerHTML = groups.map(({d, items}) => {
     const keys = [...new Set(items.filter(x => x.d).map(x => seasonOf(x.d).key))];
     const sub = [d ? (EN ? String(d.getFullYear()) : `${d.getFullYear()}년`) : "", ...keys.map(k => SEASONS[k].name)].filter(Boolean).join(" · ");
-    return `<section class="ev-month${keys[0] ? " s-" + keys[0] : ""}"><div class="ev-mh"><b>${esc(d ? monthName(d) : t("언제든"))}</b>${sub ? `<span>${esc(sub)}</span>` : ""}<em>${esc(cnt(items.length))}</em></div><div class="ev-grid">${items.map(evCard).join("")}</div></section>`;
+    return `<section class="ev-month${keys[0] ? " s-" + keys[0] : ""}"><div class="ev-mh"><b>${esc(d ? monthName(d) : extraTitle)}</b>${sub ? `<span>${esc(sub)}</span>` : ""}<em>${esc(cnt(items.length))}</em></div><div class="ev-grid">${items.map(evCard).join("")}</div></section>`;
   }).join("");
   if (!groups.length) box.innerHTML = `<div class="ev-none"><h3>${EN ? "No matching traditions" : "조건에 맞는 행사가 없어요"}</h3><button type="button" class="btn line" data-ev-reset>${EN ? "Show all traditions" : "전체 행사 보기"}</button></div>`;
   guardImgs(box); evMark();
@@ -1331,7 +1343,7 @@ function artHtml(a,open){
    <p class="src">${esc(a.credit)}</p>
    <div class="btns"><button class="btn" type="button" data-show="${a.id}">${t("아이에게 보여 주기")}</button></div>`;
 }
-function makeText(m){const b=BORROW[m.id];return [`${EN?"[Classroom adaptation]":"[교회학교 응용 활동]"} ${b?b[0]+" · ":""}${m.name} · ${(FEEL[m.id]||[m.title])[0]}`,`${t("어디서 온 전통")}: ${m.origin}`,bibleOf(m)?`${t("성경")}: ${bibleOf(m)}`:"",...(b?[`${t("우리 교회식으로")}: ${b[0]}`,`${t("가져올 것")}: ${b[1]}`,`${t("덜어 낼 것")}: ${b[2]}`,`${t("이렇게")}: ${b[3]}`]:[]),`${t("언제")}: ${m.when}`,`${t("걸리는 시간")}: ${m.time}`,"",t("준비물"),...m.need.map(x=>`- ${x}`),"",t("순서"),...m.steps.map((x,i)=>`${i+1}. ${x}`),"",`${t("아이가 가져갈 것")}: ${m.keep}`,`${t("담긴 뜻")}: ${m.root}`,m.home?`${t("가정에 보내는 한 줄")}: ${m.home}`:"",m.care?`${t("조심할 것")}: ${m.care}`:"","",t("절기와 그림 · 그림과 질문 노트에서 옮김")].filter((x,i,a)=>!(x===""&&a[i-1]==="")).join("\n").trim();}
+function makeText(m){const b=BORROW[m.id];return [`${EN?"[Classroom adaptation]":"[교회학교 응용 활동]"} ${b?b[0]+" · ":""}${m.name} · ${(FEEL[m.id]||[m.title])[0]}`,`${t("어디서 온 전통")}: ${m.origin}`,bibleOf(m)?`${t("성경")}: ${bibleOf(m)}`:"",...(b?[`${t("우리 교회식으로")}: ${b[0]}`,`${t("가져올 것")}: ${b[1]}`,`${t("덜어 낼 것")}: ${b[2]}`,`${t("이렇게")}: ${b[3]}`]:[]),`${t("언제")}: ${m.when}`,`${EN?"Class activity time":"우리 반 활동 시간"}: ${m.time}`,"",t("준비물"),...m.need.map(x=>`- ${x}`),"",t("순서"),...m.steps.map((x,i)=>`${i+1}. ${x}`),"",`${t("아이가 가져갈 것")}: ${m.keep}`,`${t("담긴 뜻")}: ${m.root}`,m.home?`${t("가정에 보내는 한 줄")}: ${m.home}`:"",m.care?`${t("조심할 것")}: ${m.care}`:"","",t("절기와 그림 · 그림과 질문 노트에서 옮김")].filter((x,i,a)=>!(x===""&&a[i-1]==="")).join("\n").trim();}
 const LIC={"CC BY 2.0":"https://creativecommons.org/licenses/by/2.0/","CC BY 3.0":"https://creativecommons.org/licenses/by/3.0/","CC BY 4.0":"https://creativecommons.org/licenses/by/4.0/","CC BY-SA 2.0":"https://creativecommons.org/licenses/by-sa/2.0/","CC BY-SA 2.5":"https://creativecommons.org/licenses/by-sa/2.5/","CC BY-SA 2.0 KR":"https://creativecommons.org/licenses/by-sa/2.0/kr/","CC BY-SA 3.0":"https://creativecommons.org/licenses/by-sa/3.0/","CC BY-SA 3.0 GR":"https://creativecommons.org/licenses/by-sa/3.0/gr/","CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/","CC0":"https://creativecommons.org/publicdomain/zero/1.0/"};
 function galleryCredit(g, intro){
   /* 2026-12-15 지훈님 요청(18:17 '관광 콘텐츠랩 … 그곳 사진들도 필요하다면 얼마든지 쓸 수 있습니다'): 한국관광콘텐츠랩 사진은 그곳이 정한 대로 'ⓒ한국관광콘텐츠랩-찍은 분'으로 적어요.
@@ -1414,7 +1426,7 @@ function makeHtml(m){
   const d=nextDate(m,TODAY), until=FD.till?FD.till(m,TODAY):null, [title,feel]=FEEL[m.id]||[m.title,""];   /* until: 한동안 하는 행사의 끝 날(2026-12-15 — 성탄 전야 전인데 '다음은 내년'으로 나오던 것 고침) */
   return `${makeMedia(m)}
    <div><p class="small muted">${esc(m.origin)}</p><p class="serif" style="font-size:21px;font-weight:700;line-height:1.4;margin-top:4px">${esc(title)}</p></div>
-   ${feel?`<p class="sh-feel">${esc(feel)}</p>`:""}
+   ${feel&&!m.story.includes(feel)?`<p class="sh-feel">${esc(feel)}</p>`:""}
    ${(m.documented||m.story.length>1)?m.story.map(line=>`<p>${esc(line)}</p>`).join(""):`<p>${m.story.map(esc).join(" ")}</p>`}
    <div class="root">${esc(m.root)}</div>
    ${srcs(m.src)}
@@ -1422,7 +1434,7 @@ function makeHtml(m){
    ${m.scene?`<a class="btn prac" href="${practiceHref(m)}" target="_blank" rel="noopener noreferrer" style="justify-content:flex-start;border-radius:14px;min-height:52px;padding:10px 16px">${t("아이가 “{q}” 하고 물으면 · 질문과 대화에서 보기",{q:esc(m.q)})}</a>`:""}
    ${window.QPBridge ? QPBridge.feelLinksHtml("make", m.id, !!EN) : ""}${m.course?sceneLink(m):""}${goLink(m)}
    <div class="note"><h4>${EN?"Teacher’s notes · A classroom adaptation":"선생님 준비 노트 · 우리 반에서 응용하기"}</h4>
-     <dl class="facts"><dt>${t("언제")}</dt><dd>${esc(m.when)}${until&&m.id!=="kettle"?` · ${t("지금부터 {date}까지 할 수 있어요",{date:md(until)})}`:d&&m.id!=="kettle"?` · ${t("다음은 {date}",{date:ymd(d)})}`:""}</dd><dt>${t("시간")}</dt><dd>${esc(m.time)}</dd>${FD.ageT(m) ? `<dt>${t("나이")}</dt><dd>${esc(FD.ageT(m))}</dd>` : ""}${bibleOf(m)?`<dt>${t("성경")}</dt><dd>${esc(bibleOf(m))}</dd>`:""}<dt>${t("손에 남는 것")}</dt><dd>${esc(m.keep)}</dd>${m.since?`<dt>${t("해 온 곳")}</dt><dd>${esc(m.since)}</dd>`:""}</dl>
+     <dl class="facts"><dt>${t("언제")}</dt><dd>${esc(m.when)}${until&&m.id!=="kettle"?` · ${t("지금부터 {date}까지 할 수 있어요",{date:md(until)})}`:d&&m.id!=="kettle"?` · ${m.dateLabel?esc(m.dateLabel+" "+ymd(d)):t("다음은 {date}",{date:ymd(d)})}`:""}</dd><dt>${EN?"Class time":"활동 시간"}</dt><dd>${esc(m.time)}</dd>${FD.ageT(m) ? `<dt>${t("나이")}</dt><dd>${esc(FD.ageT(m))}</dd>` : ""}${bibleOf(m)?`<dt>${t("성경")}</dt><dd>${esc(bibleOf(m))}</dd>`:""}<dt>${t("손에 남는 것")}</dt><dd>${esc(m.keep)}</dd>${m.since?`<dt>${t("해 온 곳")}</dt><dd>${esc(m.since)}</dd>`:""}</dl>
      ${blk(t("준비물"),ul(m.need))}${blk(t("이렇게 해요"),ol(m.steps))}${blk(t("우리 교회에서 할 때"),`<p>${esc(m.church)}</p>`)}${m.home?blk(t("집에서 이어 가기"),`<p>${esc(m.home)}</p>`):""}
      ${m.care?blk(t("조심할 점"),`<div class="care">${esc(m.care)}</div>`):""}
      <div class="btns"><button class="btn" type="button" data-copy="make:${m.id}">${t("준비물과 순서 복사")}</button><button class="btn line" type="button" data-plan-toggle="${m.id}" aria-pressed="${inPlan(m.id)}">${inPlan(m.id)?t("계획표에 넣었어요 · 빼기"):t("＋ 한 해 계획표에 넣기")}</button>${MAIN.has(m.id)?`<button class="btn line" type="button" data-stamp-open="m-${m.id}">${stamps["m-"+m.id]?t("도장 찍었어요"):t("해 봤어요 · 도장 찍기")}</button>`:""}</div>
