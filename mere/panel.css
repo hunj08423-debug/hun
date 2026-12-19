@@ -1,0 +1,112 @@
+/* 2026-12-19 지훈님 요청. 첫 질문이 접수되면 모바일 탐색 도구만 접는다. */
+#askExplore {display:contents}
+#askExplore.single-row {display:block;position:relative;flex:none;z-index:5}
+#askFold,#askAll,#askAgain,#askWorkMenu,#askWorkInfo,#askSearchOther {display:none}
+.askbox.reading .ask-nav #askWorkMenu {font-size:14px;max-width:min(250px,65vw);white-space:normal;overflow-wrap:anywhere;color:var(--ink);padding:8px 16px;border-bottom:1px solid var(--line)}
+#askFold svg {width:14px;height:14px;margin-left:6px;transition:transform .2s ease}
+#askFold[aria-expanded=true] svg {transform:rotate(180deg)}
+.askbox.reading.focus-work :is(#askWorkInfo,#askSearchOther,#askWorkMenu,#askAgain),
+.askbox.reading.foldable #askAgain{display:block}
+.askbox.reading.focus-work:not(.min) #askAll,
+.askbox.reading.foldable:not(.min):not(.focus-work) #askFold {
+ display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin-right:2px;white-space:nowrap;
+ padding:0 10px;gap:1px;border-color:#ffffff70;font:600 13px/1.3 var(--sans)
+}
+.askbox.reading:is(.foldable,.focus-work) #askNew {display:none}
+.askbox.reading.focus-work .ask-top #askAll {gap:4px}
+.askbox.reading.focus-work .ask-top #askAll svg {width:15px;height:15px}
+#askAll:disabled {opacity:.6;cursor:wait}
+#askCurrent {display:none}
+.askbox.reading.focus-work #askCurrent {
+ display:flex; align-items:center; gap:5px; min-width:0;max-width:100%;
+ font:inherit; padding:0; border:0; border-radius:3px; min-height:0;line-height:1.35;text-align:left
+}
+#askCurrent span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#askCurrent svg {width:15px;height:15px;flex:none}
+.askbox.reading.focus-work #askSiteName {display:none}
+.askbox.reading.focus-work #askMore {display:none}
+.askbox.reading.focus-work #askCurrent {min-height:40px}
+.askbox.reading.focus-work .ask-k {display:none}
+.askbox.reading.focus-work #askCurrent span {
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+ white-space:normal;overflow-wrap:anywhere;word-break:keep-all
+}
+.askbox.reading .ask-nav {max-height:calc(100% - 68px);overflow:auto;overscroll-behavior:contain;z-index:8}
+.askbox.reading .ask-top {z-index:6}
+.askbox.reading.focus-work #askExplore {display:none}
+.askbox.reading.foldable #askExplore {display:none}
+.askbox.reading.foldable:not(.exploring) #askExplore.folding {display:block;min-height:0;overflow:hidden;flex:none;pointer-events:none}
+.askbox.reading.foldable.exploring:not(.focus-work) #askExplore {
+ display:block;position:absolute;top:var(--explore-top,60px);left:0;right:0;z-index:5;
+ background:var(--paper);box-shadow:0 7px 25px #182a2920;
+}
+@container ask (max-width:380px){
+ .askbox.reading.focus-work .ask-top #askAll {padding-inline:7px;gap:2px;font-size:12.5px}
+ .reading.focus-work .ask-top .ask-ava {width:31px;height:31px;margin-right:4px}
+ .reading.focus-work .ask-top {padding-inline:8px 5px}
+}
+@container ask (max-width:345px){
+ .reading.focus-work .ask-top .ask-ava{display:none}
+ .reading.foldable .ask-top {padding-inline:8px 4px}
+ .reading.foldable .ask-top #askFold {padding-inline:7px}
+}
+@media(prefers-reduced-motion:reduce){#askFold svg{transition:none}}
+/* 한 줄 탐색 막대. 여는 목록은 대화창 높이를 바꾸지 않는다. */
+.askbox.reading.reader-layer #askExplore.single-row{display:none}
+#askExplore.single-row #askChips{
+ display:flex!important;align-items:center;justify-content:flex-start;flex-wrap:nowrap;
+ padding:2px 9px;gap:0;min-height:50px;background:#fffefa;border-bottom:1px solid #e4e2da
+}
+#askChips .browseKey{
+ display:flex;position:relative;align-items:center;justify-content:center;flex:1 1 auto;
+ padding:0 7px;min-width:0;min-height:45px;gap:5px;white-space:nowrap;border:0;
+ background:transparent;color:#39524e;border-radius:8px;font:500 14px/1.25 var(--sans)
+}
+#askChips .browseKey b{font-weight:550}
+#askChips .browseKey svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#askChips .season{color:#925914}
+#askChips .season svg{width:19px;height:21px;fill:#ffedc2}
+#askChips .who{margin:0 0 0 7px;gap:4px}
+#askChips .who::before{content:'';position:absolute;top:12px;bottom:12px;left:-4px;border-left:1px solid #e2dfd6}
+#askChips .who::after{content:'';margin:0 2px 3px 4px;width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#askChips .chosen{color:#146558}
+#askChips .browseKey:hover{background:#f4f6f2}
+#askChips .browseKey[aria-expanded=true]{background:#e9f3ef;color:#1b6057}
+#askChips .browseKey[aria-expanded=true]::after{transform:rotate(225deg);margin-top:6px}
+#askExplore.single-row .browseLayer[hidden]{display:none!important}
+#askExplore.single-row .browseLayer:not([hidden]){
+ position:absolute;top:100%;inset-inline:0;z-index:4;display:grid!important;
+ grid-template-columns:1fr;gap:0;padding:3px 14px 10px;
+ max-height:var(--browse-height,42vh);overflow:auto;overscroll-behavior:contain;
+ border:0;border-bottom:1px solid #dcded6;border-radius:0 0 17px 17px;
+ background:#fffefa;box-shadow:0 12px 18px #2128201a
+}
+#askExplore.single-row .browseLayer button{
+ display:flex;align-items:center;gap:10px;padding:10px 6px;min-height:47px;
+ font:500 14.5px/1.5 var(--sans);border:0;border-bottom:1px solid #eeede7;
+ background:transparent;letter-spacing:-.025em;color:#263832;text-align:left;
+ border-radius:0;word-break:keep-all;cursor:pointer
+}
+#askExplore.single-row .browseLayer button:last-child{border:0}
+#askExplore.single-row .browseLayer button:after{content:'';width:7px;height:7px;margin:0 6px 0 auto;flex:none;border:solid #7d938a;border-width:1.4px 1.4px 0 0;transform:rotate(45deg)}
+#askExplore.single-row .browseLayer button.pr{color:#155950;font-weight:600}
+#askExplore.single-row .browseLayer button:hover,#askExplore.single-row .browseLayer button:focus-visible{background:#edf5f1;color:#11594e}
+#askExplore.single-row .browseLayer button svg{width:12px;height:21px}
+#askExplore.single-row #askUse:not([hidden]){display:flex!important;gap:10px;padding:14px 15px 18px;align-items:center}
+#askExplore.single-row #askUse label,#askExplore.single-row #askUse:has(#askLevel:not([hidden])) label{position:static;clip-path:none;flex-basis:100%;font-weight:600;color:#334f49}
+#askExplore.single-row #askUse select{flex:1;min-height:44px;padding:7px;border-radius:10px;font-size:15px;background:white}
+#askExplore.single-row #askNote{flex-basis:100%;font-size:13px}
+@container ask (min-width:551px){
+ #askExplore.single-row #askChips{padding-inline:max(12px,(100% - 820px)/2);gap:8px}
+ #askChips .browseKey{flex:0 1 auto;min-width:85px;padding-inline:15px}
+ #askExplore.single-row .browseLayer:not([hidden]){right:auto;left:max(12px,(100% - 820px)/2);width:450px}
+ #askExplore.single-row #askUse:not([hidden]){left:max(200px,(100% - 460px)/2);width:320px}
+}
+@container ask (max-width:370px){
+ #askExplore.single-row #askChips{padding-inline:4px}
+ #askChips .browseKey{padding-inline:4px;gap:3px;font-size:13.5px}
+ #askChips .who svg{display:none}
+}
+@container ask (max-width:316px){
+ #askChips .browseKey svg{display:none}
+}
