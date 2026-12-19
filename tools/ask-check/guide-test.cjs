@@ -155,6 +155,22 @@ async function run(){
   check("준비물만 물으면 순서를 덧붙이지 않음",a.answer(dawn,"준비물 뭐가 필요해요?").length===1&&reply(dawn,"준비물 뭐가 필요해요?").includes("캐럴"));
   check("어른 수와 연령",reply(dawn,"이거 혼자 되나요?").includes("두 명") && reply(dawn,"유치부도 돼요?").includes("권장 연령"));
   check("그림과 대화 질문",reply(art,"아이에게 어떤 질문을 할까요?").includes(data.ART.find(x=>x.id==="thomas").ask));
+  const ann=a.subject("art:angelico");
+  for (const [id,q,n] of [
+    ["angelico","천사가 왜 몸을 숙여요?",0],["angelico","마리아가 고개를 숙인 이유가 뭔가요?",0],
+    ["angelico","왜 그림에 빛줄기가 있나요?",1],["angelico","왜 새가 있나요?",2],
+    ["thomas","도마 이마에는 왜 주름이 있나요?",1],["prodigal","아버지의 두 손 모양이 왜 달라요?",0],
+    ["isenheim","예수님의 손가락은 왜 그래요?",0],["latour","촛불은 왜 안 보여요?",0],
+    ["elgreco","머리 위에 왜 불꽃이 있나요?",0],["millet","두 사람이 왜 고개를 숙여요?",2]
+  ]) {
+    const rows=a.answer(a.subject("art:"+id),q);
+    check("세부 관찰 "+q,rows?.length===2 && rows[1][1]===data.ART.find(x=>x.id===id).look[n] &&
+      rows[0][0]!=="담긴 뜻" && (id!=="angelico" || rows[0][1].includes("알기 어려워요")));
+  }
+  check("영어 그림 관찰",en.a.answer(en.a.subject("art:angelico"),"Why is the angel bowing?")?.[1][1]===en.data.ART.find(x=>x.id==="angelico").look[0]);
+  check("작품 주제와 관찰 메뉴 유지",a.answer(ann,"이 그림의 주제는 무슨 뜻이에요?")[0][1]===ann.facts.root &&
+    a.answer(ann,"그림 속에서 찾아보기","look")[0][1]===ann.facts.look);
+  check("그림 추천은 별개",a.answer(ann,"다른 그림을 추천해 주세요")===null);
   check("다른 주제는 현재 자료로 끌어오지 않음",a.answer(dawn,"성탄 그림을 추천해 주세요")===null);
   check("주변 장소",reply(a.subject("go:jeondong"),"이곳 주변은요?").includes("치명자산"));
   check("새로 만든 필드는 표시 불가",a.selected(dawn,{keys:["fake","__proto__","need","url"]}).length===1 && a.selected(dawn,{keys:["fake"]})[0][1]===a.none);

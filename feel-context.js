@@ -67,6 +67,36 @@
       const kinds = {make:["need","time","steps","care"],art:["look","ask","artist"],go:["visit","near","ask"],walk:["route","visit"]};
       return [...(ctx.hasPhoto ? ["photo"] : []), ...kinds[ctx.kind].filter(k=>ctx.facts[k])].slice(0,4).map(k=>[k,labels[k]]);
     };
+    // 그림의 세부에 관한 물음에는 작품 주제를 원인으로 붙이지 않는다.
+    // 단어가 겹치는 것은 관찰할 곳을 고르는 단서일 뿐, 작가의 의도를 뒷받침하지 않는다.
+    function artReason(ctx, q) {
+      const why = /왜|어째서|이유|\bwhy\b|\breason\b/i.test(q);
+      if (!why && !/뜻|의미|상징|\bmean(?:ing)?\b|symbol/i.test(q)) return null;
+      if (/아이에게|물어|발문|조심|주의|교훈|전체|주제|ask|precaution|theme/i.test(q)) return null;
+      const words = text => (text.toLowerCase().replace(/왜/g," ").match(/[가-힣]+|[a-z]+/g)||[])
+        .map(w=>w.replace(/(?:에서|에게|에는|으로|인가요|는지|이라서|을|를|이|가|의|은|는|와|과|도|에|로|만|요)$/,"")
+          .replace(/^숙[이여였인일].*$/,"숙이다"))
+        .filter(w=>w && !/^(그림|작품|장면|무슨|어떤|이유|어째서|의미|상징|뜻|뭐|뭔가|있나|하나|두|그|저|안|더|the|are|why|does|did|what|this|that|painting|mean|of|in|is|a|to|and|it|do|for|on)$/.test(w));
+      const terms=[...new Set(words(q))];
+      const score = text => {
+        const line=words(text);
+        return terms.filter(t=>line.some(w=>t===w || (t.length>=2 && w.length>=2 &&
+          (t.startsWith(w) || w.startsWith(t))))).length;
+      };
+      const look=(ctx.facts.look||"").split("\n").filter(line=>score(line)>0)
+        .sort((a,b)=>score(b)-score(a))[0];
+      if (!look && !why) return null;
+      const rows=[];
+      // 이야기 문장은 관찰 단서가 실제로 겹칠 때만 배경으로 보인다.
+      const scene=why && (ctx.facts.about||"").split(/(?<=[.!?])\s+/)
+        .find(s=>score(s)>=Math.max(2,look ? score(look) : 0));
+      if (scene) rows.push([labels.about,scene]);
+      else rows.push(["",why
+        ? L("작품 설명만으로는 왜 그런지 알기 어려워요.", "The notes don’t explain why.")
+        : L("작품 설명에는 그 뜻이 따로 나와 있지 않아요.", "The notes don’t explain what it means.")]);
+      if (look) rows.push([labels.look,look]);
+      return rows;
+    }
     // 새 추천 요청은 자료 하나에 묶지 않는다. 애매한 후속 질문은 현재 자료의 원문 항목만 고른다.
     function answer(ctx, q, hint) {
       if (!ctx) return null;
@@ -74,7 +104,8 @@
       if (!hint && (has(/다른|대신|추천|찾아(?!보)|나들이|갈 만한|할 만한|할\s*수\s*있는\s*(?:거|게|건|것|행사|활동)|또 뭐|비슷한|recommend|find me|other |instead|alternative/i)
           || has(/영상|동영상|유튜브|도서|그림책|자료집|책을|video|book/i) || M.guess(q).length > 1
           || (M.guess(q).length && !has(/이거|이건|이걸|이것|이\s*(행사|그림|활동|사진|장소|작품)|여기|그\s*(행사|그림|활동|사진)|해당|this |here/i)
-          && !q.includes(ctx.name) && !has(/사진|그림 속|photo/i)))) return null;
+          && !q.includes(ctx.name) && !has(/사진|그림 속|photo/i)
+          && !(ctx.kind==="art" && has(/그림에|그림의|작품에|작품의|in the painting/i))))) return null;
       if (!hint && Object.values(sources).some(rows => rows.some(x => {
         const title=x.name || x.title;
         return title && title.length>=3 && title!==ctx.name && q.includes(title);
@@ -83,6 +114,10 @@
       const f = M.flags(q);
       if (hint) keys.push(hint);
       else {
+        if (ctx.kind === "art") {
+          const detail=artReason(ctx,q);
+          if (detail) return detail;
+        }
         if (has(/사진|이미지|무슨 장면|이 장면|뭐가 보|photo|image|pictured/i)) keys.push("photo");
         if (has(/주의|조심|위험|주의점|허락|안전|careful|safety|precaution/i)) keys.push("care");
         if (has(/무슨 뜻|의미|왜 |유래|배경|어디서 온|meaning|origin|why /i)) keys.push("root","about");
