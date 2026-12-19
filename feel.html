@@ -178,6 +178,13 @@ button.bd:focus-visible{outline-offset:-4px}
 .reel.whole figure{aspect-ratio:3/2}.reel.whole figure img{object-fit:contain}.reel.whole figure.on img{transform:none}
 .reel figure.tall{background:#14110d}.reel figure.tall::before{content:"";position:absolute;inset:-30px;background:var(--tall) center/cover no-repeat;filter:blur(22px) brightness(.5)}.reel figure.tall img{position:relative;object-fit:contain}.reel figure.tall.on img{transform:none}
 .reel figure.fit img{object-fit:contain;box-sizing:border-box;padding:26px 12px 74px}.reel.big figure.fit img{padding-bottom:92px}.reel figure.fit.on img{transform:none}
+/* 원고와 세로 사진은 설명을 사진 아래에 놓아 여백을 두 번 잡지 않습니다. */
+#sheet .reel.original-photos figure.fit img{padding:0}
+#sheet .reel.original-photos .nav{top:auto!important;bottom:2px}
+@media(max-width:600px){
+  #sheet .reel.original-photos figure img{aspect-ratio:5/4}
+  #sheet .reel.original-photos figcaption{padding:12px 16px 8px}
+}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .chip span{font-size:12px;font-weight:500;color:var(--muted)}
@@ -804,7 +811,7 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 <!-- 함께 가 볼 곳의 지도·장소·하루 길 자료 (2026-12-15 지훈님 요청 — 곳을 더할 때 이 파일만 고치면 되게 따로 둠) -->
 <script src="feel-places.js?v=20261216.5"></script>
 <!-- 그림 · 행사 · 장소 · 절기의 글과 날짜 (2026-12-15 feel.html에서 옮김 — 자료 길잡이 도우미와 함께 읽는 파일) -->
-<script src="feel-data.js?v=20261219.6"></script>
+<script src="feel-data.js?v=20261219.gallery1"></script>
 <script>
 const PRACTICE_URL = "./";
 /* 영어판: feel-en.html이 feel-en.js(FEEL_EN)를 먼저 불러오면 화면 글과 내용이 영어로 바뀝니다. */
@@ -1357,21 +1364,24 @@ function artHtml(a,open){
    <div class="btns"><button class="btn" type="button" data-show="${a.id}">${t("아이에게 보여 주기")}</button></div>`;
 }
 function makeText(m){const b=BORROW[m.id];return [`${EN?"[Classroom adaptation]":"[교회학교 응용 활동]"} ${b?b[0]+" · ":""}${m.name} · ${(FEEL[m.id]||[m.title])[0]}`,`${t("어디서 온 전통")}: ${m.origin}`,bibleOf(m)?`${t("성경")}: ${bibleOf(m)}`:"",...(b?[`${t("우리 교회식으로")}: ${b[0]}`,`${t("가져올 것")}: ${b[1]}`,`${t("덜어 낼 것")}: ${b[2]}`,`${t("이렇게")}: ${b[3]}`]:[]),`${t("언제")}: ${m.when}`,`${EN?"Class activity time":"우리 반 활동 시간"}: ${m.time}`,"",t("준비물"),...m.need.map(x=>`- ${x}`),"",t("순서"),...m.steps.map((x,i)=>`${i+1}. ${x}`),"",`${t("아이가 가져갈 것")}: ${m.keep}`,`${t("담긴 뜻")}: ${m.root}`,m.home?`${t("가정에 보내는 한 줄")}: ${m.home}`:"",m.care?`${t("조심할 것")}: ${m.care}`:"","",t("절기와 그림 · 그림과 질문 노트에서 옮김")].filter((x,i,a)=>!(x===""&&a[i-1]==="")).join("\n").trim();}
-const LIC={"CC BY 2.0":"https://creativecommons.org/licenses/by/2.0/","CC BY 3.0":"https://creativecommons.org/licenses/by/3.0/","CC BY 4.0":"https://creativecommons.org/licenses/by/4.0/","CC BY-SA 2.0":"https://creativecommons.org/licenses/by-sa/2.0/","CC BY-SA 2.5":"https://creativecommons.org/licenses/by-sa/2.5/","CC BY-SA 2.0 KR":"https://creativecommons.org/licenses/by-sa/2.0/kr/","CC BY-SA 3.0":"https://creativecommons.org/licenses/by-sa/3.0/","CC BY-SA 3.0 GR":"https://creativecommons.org/licenses/by-sa/3.0/gr/","CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/","CC0":"https://creativecommons.org/publicdomain/zero/1.0/"};
+const LIC={"CC BY-SA 3.0 de":"https://creativecommons.org/licenses/by-sa/3.0/de/","CC BY 2.0":"https://creativecommons.org/licenses/by/2.0/","CC BY 3.0":"https://creativecommons.org/licenses/by/3.0/","CC BY 4.0":"https://creativecommons.org/licenses/by/4.0/","CC BY-SA 2.0":"https://creativecommons.org/licenses/by-sa/2.0/","CC BY-SA 2.5":"https://creativecommons.org/licenses/by-sa/2.5/","CC BY-SA 2.0 KR":"https://creativecommons.org/licenses/by-sa/2.0/kr/","CC BY-SA 3.0":"https://creativecommons.org/licenses/by-sa/3.0/","CC BY-SA 3.0 GR":"https://creativecommons.org/licenses/by-sa/3.0/gr/","CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/","CC0":"https://creativecommons.org/publicdomain/zero/1.0/"};
+const hasOriginalPhotos=g=>g.some(p=>/제4유형|KOGL Type 4/.test(p.credit?.[3]||""));
 function galleryCredit(g, intro){
   /* 2026-12-15 지훈님 요청(18:17 '관광 콘텐츠랩 … 그곳 사진들도 필요하다면 얼마든지 쓸 수 있습니다'): 한국관광콘텐츠랩 사진은 그곳이 정한 대로 'ⓒ한국관광콘텐츠랩-찍은 분'으로 적어요.
      자료에는 ["kto", 찍은 분, "", "공공누리 제1유형"]으로 적으면 돼요. */
   const ai=g.filter(p=>p.credit&&p.credit[0]==="ai"), kt=g.filter(p=>p.credit&&p.credit[0]==="kto"), wm=g.filter(p=>p.credit&&!["ai","kto"].includes(p.credit[0])), parts=[];
   if(g.some(p=>!p.credit)) parts.push(t("Unsplash 무료 사진"));
-  const one=([u,n,by,lic])=>{const l=lic==="PD"?t("퍼블릭 도메인"):LIC[lic]?`<a href="${LIC[lic]}" target="_blank" rel="noopener noreferrer">${esc(lic)}</a>`:esc(t(lic||""));return `<a href="${u}" target="_blank" rel="noopener noreferrer">${esc(t(n))}</a>${by?` (${esc(t(by))}${l?`, ${l}`:""})`:""}`;};
+  const one=([u,n,by,lic])=>{
+    const kind=/^공공누리 제([1-4])유형$/.exec(lic||"");
+    const l=kind?'<a href="https://www.kogl.or.kr/info/licenseType'+kind[1]+'.do" target="_blank" rel="noopener noreferrer">'+(EN?"KOGL Type "+kind[1]:lic)+'</a>': lic==="PD"?t("퍼블릭 도메인"):LIC[lic]?`<a href="${LIC[lic]}" target="_blank" rel="noopener noreferrer">${esc(lic)}</a>`:esc(t(lic||""));return `<a href="${u}" target="_blank" rel="noopener noreferrer">${esc(t(n))}</a>${by?` (${esc(t(by))}${l?`, ${l}`:""})`:""}`;};
   const site=wm.filter(p=>p.credit[4]), nuri=wm.filter(p=>!p.credit[4]&&/^(공공누리|KOGL)/.test(p.credit[3]||"")), cm=wm.filter(p=>!p.credit[4]&&!nuri.includes(p));   /* 공공누리 사진(치명자산 · 애양원 · 공생원)이 위키미디어로 적히지 않게 */
   if(cm.length) parts.push(`${t("위키미디어 공용")}(${cm.map(p=>one(p.credit)).join(" · ")}${cm.some(p=>!p.credit[2])?`, ${t("저작자와 이용 조건은 링크에서")}`:""})`);
   /* 2026-12-15 지훈님 요청(19:38 '이미지도 필요하시면 딥리서치 조사로 맡겨버리세요')으로 행사 사진을 더하며: 미술관의 공개 그림과 Pexels 사진은 곳 이름으로 묶어 적어요. 자료의 다섯째 칸에 곳 이름을 적으면 돼요 */
   [...new Set(site.map(p=>p.credit[4]))].forEach(s=>parts.push(`${esc(t(s))}(${site.filter(p=>p.credit[4]===s).map(p=>one(p.credit)).join(" · ")})`));
   if(nuri.length) parts.push(nuri.map(p=>one(p.credit)).join(" · "));
   if(kt.length) parts.push([...new Set(kt.map(p=>`ⓒ${t("한국관광콘텐츠랩")}${p.credit[1]?"-"+t(p.credit[1]):""} (${t(p.credit[3])})`))].map(x=>esc(x)).join(" · "));
-  if(ai.length) parts.push(`${t("AI로 만든 그림")}(${[...new Set(ai.map(p=>p.credit[1]||""))].map(s=>esc(s)).join(" · ")})`);
-  return `<p class="src">${t("사진")}: ${parts.join(", ")}. ${kt.some(p=>/제3유형/.test(p.credit[3]||""))?t("자르거나 고치지 않고 크기만 줄여 실었어요.")+" ":wm.some(p=>p.credit[2])||kt.length?t("크기를 줄여 실었어요.")+" ":""}${intro===false?"":intro||t("분위기를 보여 주는 예시예요.")}</p>`;
+  if(ai.length) parts.push(`${EN && ai.length>1?"AI-generated images ":t("AI로 만든 그림")}(${[...new Set(ai.map(p=>p.credit[1]||""))].map(s=>esc(s)).join(" · ")})`);
+  return `<p class="src">${t("사진")}: ${parts.join(", ")}. ${hasOriginalPhotos(g)?(EN?"KOGL Type 4 photographs are shown unchanged. ":"공공누리 제4유형 사진은 원본 그대로 실었어요. "):kt.some(p=>/제3유형/.test(p.credit[3]||""))?t("자르거나 고치지 않고 크기만 줄여 실었어요.")+" ":wm.some(p=>p.credit[2])||kt.length?t("크기를 줄여 실었어요.")+" ":""}${intro===false?"":intro||t("분위기를 보여 주는 예시예요.")}</p>`;
 }
 /* 12월 6일: 화면 정면에서 내린 실물 사진을 접어 두는 '실제 사진 보기' */
 function realPics(m){
@@ -1381,7 +1391,8 @@ function realPics(m){
 function makeMedia(m){
   const tg="make:"+m.id, own=OWN.get(tg)||[], g=galleryOf(tg, m.gallery), showEx=!own.length||OWN_MIX[tg];
   if(!g.length) return lb(m.emb,"full");
-  return reel(g,m.emb,"full big") + (showEx&&m.gallery ? galleryCredit(m.gallery, m.documented?false:m.course&&m.gallery.length===1?t("행사 사진이 아니라, 같은 성경 이야기를 그린 그림이에요."):BORROW[m.id]?t("분위기를 보여 주는 예시 사진이에요. 그대로 따라 하기보다 아래 '우리 교회식으로 빌려 오기'를 참고하세요."):"") : "") + (showEx ? realPics(m) : "");
+  const separate=showEx && m.gallery?.some(p=>p.pos==="fit" && p.src.startsWith("img/gallery-")) && !g.some(p=>p.pos==="tall" || p.vid);
+  return reel(g,m.emb,separate?"full big whole original-photos":"full big") + (showEx&&m.gallery ? galleryCredit(m.gallery, (m.documented||m.id==="lovefeast")?false:m.course&&m.gallery.length===1?t("행사 사진이 아니라, 같은 성경 이야기를 그린 그림이에요."):BORROW[m.id]?t("분위기를 보여 주는 예시 사진이에요. 그대로 따라 하기보다 아래 '우리 교회식으로 빌려 오기'를 참고하세요."):"") : "") + (showEx ? realPics(m) : "");
 }
 /* 우리 교회식으로 빌려 오기 */
 function borrowHtml(m){
@@ -1396,10 +1407,15 @@ function placeMedia(p){
     if(!p.photoLinks)return lb(p.emb||"hanok","full");
     const art=p.illustration;
     const links=p.photoLinks.map(([label,url])=>'<a class="btn line" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>').join("");
+    if(p.relatedGallery?.length){
+      return '<div class="btns">'+links+'</div><h3>'+esc(p.relatedTitle)+'</h3>'
+        +reel(p.relatedGallery,p.emb||"hanok","full big whole original-photos")
+        +galleryCredit(p.relatedGallery,false);
+    }
     return '<div class="btns">'+links+'</div>'+(art?'<figure class="ev-place-art"><span class="ai-badge">'+t("AI 그림")+'</span><img src="'+esc(art.src)+'" alt="'+esc(art.cap)+'" style="display:block;width:100%;border-radius:12px" loading="lazy"><figcaption class="small muted">'+esc(art.cap)+'<br><small>'+esc(art.credit[1])+'</small>'+'</figcaption></figure>':"");
   }
   if(g.length===1&&!own.length) return `<img class="full go-one" src="${g[0].src}" alt="${esc(p.name)}" data-emb="${p.emb||"hanok"}">${g[0].cap?`<p class="small muted">${esc(g[0].cap)}</p>`:""}`;
-  const original=p.photoSrc==="seoul" && g.some(x=>!x.own);
+  const original=(p.photoSrc==="seoul" || hasOriginalPhotos(g) || g.some(x=>x.pos==="fit" && x.src.startsWith("img/gallery-"))) && g.some(x=>!x.own);
   return reel(g,p.emb||"hanok","full big"+(p.gallery&&(p.photoSrc==="kto"||p.whole)?" whole":"")+(original?" original-photos":""));
 }
 function placeCredit(p){
