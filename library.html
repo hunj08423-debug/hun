@@ -396,7 +396,8 @@ html[lang=en] .hero .lesson-link { display:none; }
 .ask-top button:hover { background: rgba(255, 255, 255, .16); }
 .ask-top button:focus-visible { background: rgba(255, 255, 255, .16); outline-color: #fff; outline-offset: -2px; }
 .askbox.min .ask-top { border-radius: 17px; }
-.askbox.reading > :not(.ask-top,.ask-grip,.ask-nav,.ask-reader,.ask-chips,.ask-tags,#askUse,#askLog,#askExplore) { display:none!important; }
+.askbox.reading > :not(.ask-top,.ask-grip,.ask-nav,.ask-reader,.ask-chips,.ask-tags,#askUse,#askLog,#askExplore,#pcStage) { display:none!important; }
+#pcStage {display:contents}
 .askbox.reading:not(.reader-home) #askLog,.askbox.reading.reader-layer :is(.ask-chips,.ask-tags,#askUse){display:none!important}
 .askbox.reading .ask-reader{order:1}
 .askbox.reading.reader-home .ask-reader{flex:0 0 var(--guide-input,128px);max-height:61%}
@@ -1252,6 +1253,7 @@ details.sx[open] > summary .sx-tog::after { content: "접기 ▴"; }
 </style>
 <!-- 2026-12-19 지훈님 요청. 탐색을 한 줄에 모으고 대화를 읽을 때 접는다. -->
 <link rel="stylesheet" href="mere/panel.css?v=17">
+<link id="pcPanelStyle" rel="stylesheet" href="mere/pc-panel.css?v=18" media="(min-width:720px) and (any-hover:hover)">
 </head>
 <body>
 <header class="top">
@@ -1442,6 +1444,7 @@ details.sx[open] > summary .sx-tog::after { content: "접기 ▴"; }
 </dialog>
 
 <noscript><p style="padding:24px;text-align:center">자료 목록을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+<script src="mere/pc-panel.js?v=18"></script>
 <script src="site-config.js?v=20261203.3"></script><!-- 2026-12-14 지훈님 요청(14:07 '이런 걸 원한거예요' · 14:24 '대림절을 원하면 추천 영상을 즉각 띄우고, 고민을 입력하면 맞는 영상을 추천 — 챗GPT처럼, 엄선한 자료 안에서'): 도우미가 AI 중계 서버 주소(aiEndpoint)를 읽어요 -->
 <script src="qp-content.js?v=20261215.23"></script><script src="ask-cards.js?v=20261215.3"></script><script src="ask-more.js?v=20261217.9"></script><script src="ask-heart.js?v=20261216.1"></script><script src="ask-search-info.js?v=20261217.2"></script>
 <script src="ask-book-data.js?v=20261217.4"></script><script src="ask-book-rag.js?v=20261217.4"></script>
@@ -6158,7 +6161,7 @@ if (ASK_ON) {
     const vh = box.classList.contains("min") ? box.offsetHeight : h; x = Math.max(8, Math.min(x, W - w - 8)); y = Math.max(8, Math.min(y, H - vh - 8));
     Object.assign(box.style, { left: x + "px", top: y + "px", right: "auto", bottom: "auto", width: w + "px", height: box.classList.contains("min") ? "" : h + "px" }); box.dataset.h = h; };
   const placeStart = () => { if (FULL.matches) { box.classList.remove("min", "max"); box.removeAttribute("style"); return; }
-    const s = loadWin(), w = s ? s.w : 420, h = s ? s.h : Math.min(700, innerHeight - 48); place(s ? s.x : innerWidth - w - 24, s ? s.y : innerHeight - h - 24, w, h); };
+    const s = loadWin(), w = s ? s.w : (pc?.enabled ? 540 : 420), h = s ? s.h : Math.min(pc?.enabled ? 784 : 700, innerHeight - 48); place(s ? s.x : innerWidth - w - 24, s ? s.y : innerHeight - h - 24, w, h); };
   const icons = () => { const mx = box.classList.contains("max"), mn = box.classList.contains("min");
     $("askMax").setAttribute("aria-label", mx ? "원래 크기로" : "창 크게"); $("askMax").title = mx ? "원래 크기로" : "크게";
     $("askMax").innerHTML = mx ? '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="5" width="8.5" height="8.5" rx="1.3"/><path d="M5.5 5V3.8c0-.7.6-1.3 1.3-1.3h5.4c.7 0 1.3.6 1.3 1.3v5.4c0 .7-.6 1.3-1.3 1.3H11"/></svg>' : '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="10" height="10" rx="1.5"/></svg>';
@@ -6188,7 +6191,7 @@ if (ASK_ON) {
   function moreMenu(open) {
     nav.classList.toggle("expanded", open);
     more.setAttribute("aria-expanded", String(open));
-    current.setAttribute("aria-expanded",String(open));
+    current.setAttribute("aria-expanded",String(open));if(open)pc?.alignMenu();
     if (open) $("readerMax").textContent = box.classList.contains("max") ? "원래 크기로" : "창 크게";
   }
   more.addEventListener("click", () => { moreMenu(!nav.classList.contains("expanded")); if (nav.classList.contains("expanded")) browse.focus(); });
@@ -6202,6 +6205,7 @@ if (ASK_ON) {
   const inside = id => frame?.contentDocument?.getElementById(id);
   /* 2026-12-19 지훈님 요청. PC와 모바일의 질문·추천·주의사항은 그대로 유지한다. */
   const explore=$('askExplore'),fold=$('askFold'),allWorks=$('askAll'),current=$('askCurrent');
+  const pc=useReader?window.createGuidePanel?.(box,reader,()=>reading,readerLayout):null;
   const sub=box.querySelector('.ask-k'),subDefault=sub.textContent;
   const reduce=matchMedia('(prefers-reduced-motion:reduce)');
   let slideMode=true;
@@ -6235,7 +6239,10 @@ if (ASK_ON) {
    box.classList.toggle('focus-work',selected);
    box.classList.toggle('foldable',small);
    if(loaded&&reading)frame.contentDocument.body.classList.toggle('compact-chat',small);
+   // PC 대목을 원래 순서로 돌린 뒤에만 모바일 넘겨보기를 켠다.
+   if(loaded&&!pc?.enabled)frame.contentWindow.pcDesk?.setEnabled(false);
    if(loaded&&reading)frame.contentWindow.mobileReading?.setMode(slides);
+   if(loaded&&pc?.enabled)frame.contentWindow.pcDesk?.setEnabled(true);
    const name=selected?inside('title').textContent:'';
    const author=selected?inside('author').textContent:'';
    const label=ccWhoText(ccKey('ask'));
@@ -6375,21 +6382,24 @@ if (ASK_ON) {
   // 첫 화면은 자료실의 실제 절기 영상과 인사말을 쓴다. 입력창과 이후 대화만 독서 화면이 맡는다.
   function readerLayout(){
     if (!loaded || !reading) return;
-    const layer=inside("library").open || inside("meaning").open || inside("info").open;
-    const home=!inside("hello").hidden && inside("target").hidden && !layer;
+    const atStart=!inside("hello").hidden && inside("target").hidden;
+    const inlineTools=pc?.enabled && atStart && box.clientWidth>=740;
+    const layer=inside("library").open || (!inlineTools && (inside("meaning").open || inside("info").open));
+    const home=atStart && !layer;
     // 근거 창을 열면 상단 메뉴가 숨고 대화 영역이 커져 마지막 답변의 스크롤이 줄어든다.
     if(inside("library").open && !box.classList.contains("reader-layer") && inside("hello").hidden){
-      readerReturn={y:frame.contentWindow.scrollY,turn:inside("thread").lastElementChild,target:inside("target").hidden};
+      readerReturn={y:pc?.enabled?inside("thread").parentElement.scrollTop:frame.contentWindow.scrollY,turn:inside("thread").lastElementChild,target:inside("target").hidden};
     }
     box.classList.toggle("reader-layer",layer);
     updatePanel();
     box.classList.toggle("reader-home",home);
+    pc?.layout();
     const height=frame.contentDocument.querySelector("footer").offsetHeight;
     if(height)reader.style.setProperty("--guide-input",Math.ceil(height)+2+"px");
     if(!layer && readerReturn){
       const {y,turn,target}=readerReturn;
       readerReturn=null;
-      if(turn===inside("thread").lastElementChild && target===inside("target").hidden)frame.contentWindow.scrollTo(0,y);
+      if(turn===inside("thread").lastElementChild && target===inside("target").hidden)(pc?.enabled?inside("thread").parentElement:frame.contentWindow).scrollTo(0,y);
     }
   }
   function askExample(q){
@@ -6416,7 +6426,7 @@ if (ASK_ON) {
     if (reading) { readerLayout(); audienceCount(); }
     else if(ccKey("ask"))$("askNote").textContent="검색 후보 "+LIST.filter(id=>ccRole(id,ccKey("ask"))).length+"개";
     moreMenu(false);
-    if(!reading) updatePanel();
+    if(!reading) {updatePanel();pc?.layout()}
     $("askNav").hidden = !useReader;
     reader.hidden = !reading;
     browse.textContent = reading ? "자료 둘러보기" : "← 대화로 돌아가기";
@@ -6449,10 +6459,17 @@ if (ASK_ON) {
         }
       });
       const layoutObserver=new MutationObserver(readerLayout);
-      layoutObserver.observe(inside("title"),{childList:true});
-      layoutObserver.observe(inside("choose"),{attributes:true,attributeFilter:["disabled"]});
-      for(const id of ["hello","target","library","meaning","info"])layoutObserver.observe(inside(id),{attributes:true,attributeFilter:["hidden","open"]});
-      new ResizeObserver(readerLayout).observe(frame.contentDocument.querySelector("footer"));
+      function observeReader(id,options){
+        const node=inside(id);
+        if(node)layoutObserver.observe(node,options);
+      }
+      observeReader("title",{childList:true});
+      observeReader("choose",{attributes:true,attributeFilter:["disabled"]});
+      for(const id of ["hello","target","library","meaning","info"])observeReader(id,{attributes:true,attributeFilter:["hidden","open"]});
+      new ResizeObserver(()=>{
+        if(pc?.enabled)requestAnimationFrame(readerLayout);
+        else readerLayout();
+      }).observe(frame.contentDocument.querySelector("footer"));
       readerLayout();audienceCount();
       frame.contentDocument.addEventListener("pointerdown", () => {hideBrowse();foldExplore(false);moreMenu(false)});
       frame.contentDocument.addEventListener("keydown", e => {
@@ -6465,7 +6482,7 @@ if (ASK_ON) {
       });
       if (reading && document.activeElement === document.body) focusDraft();
     });
-    frame.src = "guide-lab.html?v=17";
+    frame.src = "guide-lab.html?v=18";
     reader.append(frame);
   }
   browse.addEventListener("click", () => {
@@ -6498,7 +6515,7 @@ if (ASK_ON) {
   /* 2026-12-15 지훈님 요청(12:42 '자료 도우미 디자인은 좀 어떤가요? 그 외에 또 다른 면들은요? 개선해야 할 부분들이 있어보이나요?'): 첫 화면 순서를 인사 → 이번 절기 → 물음 예시로, 한눈에 들어오게 */
   const ASK_PLACE_EX=[AL("주일 오후, 아이들과 갈 만한 곳", "Somewhere to go on a Sunday afternoon"), AL("주일 예배 마치고 오후에 아이들과 갈 만한 곳이 있나요?", "Is there somewhere we could go with the children on a Sunday afternoon after church?")];
   const intro = () => askAdd("bot hi", `<p>어떤 고민이 있으세요? 적어 주시면 판정을 거친 이 길잡이 자료 안에서만 골라 드려요.</p>${s0 ? askSeason(s0) : ""}<h3 class="ask-lb">이렇게 물어보셔도 돼요</h3><div class="ask-more">${ASK_EX.concat(ASK_S ? [ASK_PLACE_EX] : []).map(([b, t]) => `<button type="button" data-ask="${esc(t)}">${esc(b)}</button>`).join("")}</div><p class="ask-fine">학교·반·전화번호·주소·교회 이름은 보내기 전에 가려요. 아이 이름은 적지 말아 주세요.</p>${"" /* 2026-12-15 지훈님 요청(10:06) 점검 중 바로잡음: maskPII는 '이름은 ○○' 꼴만 가리고 이름만 있는 말은 못 가려서, '이름을 가려요'라고 하면 사실과 달라요 */}`);
-  intro();
+  intro();pc?.layout();
   if (s0) { $("askFabNow").textContent = sName(s0); $("askFabNow").hidden = false; }
   fab.hidden = false;
   document.querySelector("main").insertAdjacentHTML("beforeend", '<div class="ask-gap" aria-hidden="true"></div>'); /* 단추가 맨 아래 글을 가리지 않게 */
@@ -6521,7 +6538,7 @@ if (ASK_ON) {
     for(const id of ["askTagT","askSitT"])$(id).setAttribute("aria-expanded","false");
     if (askCtl) askCtl.end("new");
     askBusy=false;askCtl=null;askForget();askLast=null;
-    $("askLog").replaceChildren();intro();$("askLog").scrollTop=0;$("askQ").value="";
+    $("askLog").replaceChildren();intro();pc?.layout();$("askLog").scrollTop=0;$("askQ").value="";
     if (!reading) askSize();
     if (!askAiOff() && !agLeft()) { askBarHide(); $("askGo").disabled = false; }
   });
