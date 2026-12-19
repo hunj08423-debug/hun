@@ -1,6 +1,6 @@
 /* 절기와 그림의 글과 날짜 (feel-data.js)
    ---------------------------------------------------------------------
-   그림 7점(ART) · 행사 56가지(MAKE · 사진 · 집에서 이어 가기 · 우리 교회식 이름 · 취향 꼬리표) · 가 볼 곳(PLACES) · 절기(SEASONS) · 절기 코스(COURSES) ·
+   그림 7점(ART) · 행사 40가지(MAKE · 사진 · 집에서 이어 가기 · 우리 교회식 이름 · 취향 꼬리표) · 가 볼 곳(PLACES) · 절기(SEASONS) · 절기 코스(COURSES) ·
    교회력 날짜 셈(nextDate …)이 들어 있어요. 글을 고칠 때는 여기만 고치면 돼요. (가 볼 곳의 지도 · 새로 더한 곳 · 먼저 볼 카드 · 하루 길은 feel-places.js)
 
    2026-12-15 feel.html 안에 있던 것을 한 글자도 바꾸지 않고 옮겼어요.
@@ -596,7 +596,7 @@ const PLACE_GALLERY = {
 };
 /* 2026-12-15 지훈님 요청: 카드 사이트에서 확인한 국내 19곳을 더해 모두 27곳 → 같은 날 19:36 요청으로 열다섯 곳을 더해 42곳 → 12-16 00:01 '넵 좋습니다'로 열아홉 곳을 더해 61곳 (자료는 feel-places.js).
    feel-places.js를 못 불러오면 예전 12곳만으로 목록을 보여 줘요. */
-const FP = window.FEEL_PLACES || {regions:[], base:{}, add:[], walks:[], land:{}};
+const FP = window.FEEL_PLACES ? JSON.parse(JSON.stringify(window.FEEL_PLACES)) : {regions:[], base:{}, add:[], walks:[], land:{}};
 FP.add.forEach(p => { PLACES.push(p); if (p.gallery) PLACE_GALLERY[p.id] = p.gallery; });
 if (FP.bethel) PLACE_GALLERY.jeongdong.unshift(FP.bethel);
 /* 장소 사진의 출처: 기본은 한국관광공사, 해외 장소는 Unsplash, commons는 위키미디어 공용(사진마다 찍은 사람·라이선스를 네 번째 칸에) */
@@ -822,7 +822,7 @@ const AGE_T = EN ? ["Preschool and up", "Grade school and up", "Upper grade scho
 PLACES.forEach(p => { if (PLACE_ASK[p.id]) [p.scene, p.q] = PLACE_ASK[p.id]; });
 /* 영어판: 내용을 영어로 덮어씁니다 (feel-en.js). 한국어판에서는 아무 일도 하지 않습니다. */
 if (EN) {
-  const put = (o, e) => { if (o && e) for (const k in e) o[k] = e[k]; };
+  const put = (o, e) => { if (o && e) Object.assign(o, JSON.parse(JSON.stringify(e))); };
   for (const k in SEASONS) put(SEASONS[k], EN.seasons && EN.seasons[k]);
   ART.forEach(a => put(a, EN.art && EN.art[a.id]));
   MAKE.forEach(m => put(m, EN.make && EN.make[m.id]));
@@ -836,6 +836,224 @@ if (EN) {
   const cap = (g, own) => { if (g) g.forEach(x => { const f = x.src.split("/").pop().replace(/\.jpg$/, ""), c = EN.captions && (EN.captions[own + "/" + f] || EN.captions[f]); if (c) x.cap = c; }); };   /* 2026-12-15 같은 그림을 두 창에서 쓸 때, 창마다 다른 영어 한 줄은 "행사나 곳 이름/그림 이름"으로 적어요 */
   MAKE.forEach(m => { cap(m.gallery, m.id); cap(m.real, m.id); }); PLACES.forEach(p => cap(p.gallery, p.id));
 }
+/* 2026-12-19 지훈 님 요청. 기록이 있는 전통과 우리 반에서 만든 활동을 분리한다.
+   기존 id는 다른 행사에 재사용하지 않는다. 예전 주소와 개인 저장 자료를 보존한다. */
+const activityIds = new Set("pinwheel illum treasure sukkot galilee ruth john potato vbs100 stones samaritan water dongju jemulpo camera bell hankie samuel meskel translate type braille seal".split(" "));
+const jewishIds = new Set(["questions","honey"]);
+const RETIRED = MAKE.filter(m => activityIds.has(m.id) || jewishIds.has(m.id));
+const active = MAKE.filter(m => !RETIRED.includes(m));
+SEASONS.pentecost.hand = "tongues";
+SEASONS.ordinary.together = "thanks";
+
+const labels = {
+  handwash:["세족목요일의 발 씻김","Foot washing on Maundy Thursday","예수님은 누구의 발을 씻으셨나요?","Whose feet did Jesus wash?"],
+  tongues:["성령강림절의 여러 언어 낭독","Pentecost readings in many languages","여러 말로 들려오는 한 말씀","One reading, many languages"],
+  creation:["창조절","Season of Creation","교회가 한 달 넘게 기억하는 것","What churches remember for over a month"],
+  birthday:["성령강림절과 교회의 생일","Pentecost and the birthday of the Church","교회에도 생일이 있나요?","Does the Church have a birthday?"],
+  elders:["세계 조부모와 노인의 날","World Day for Grandparents and the Elderly","어른에게서 배운 믿음의 이야기","Faith passed from one generation to the next"],
+  worldbread:["세계성찬주일","World Communion Sunday","멀리 떨어져서도 한 식탁에","One table across many places"],
+  wheels:["엘리야 축일의 차량 축복","Blessing vehicles on the feast of Elijah","길을 떠나는 사람들을 위한 기도","A prayer for travelers"]
+};
+// 기존 31개 전통의 근거 자료와 권장 활동을 구분한다. [한국어, 영어] 순서다.
+const traditionSources = {
+  wreath: ["독일 개신교회","EKD","https://www.ekd.de/news_2009_11_27_2_wichern_adventskranz.htm"],
+  christingle: ["영국 어린이협회","The Children's Society","https://www.childrenssociety.org.uk/how-you-can-help/fundraise-and-events/christingle/what-is-christingle"],
+  star: ["헤른후트 별 제작소","Herrnhuter Sterne","https://www.herrnhuter-sterne.de/en/Entstehungsgeschichte.html"],
+  manger: ["교황청","Holy See","https://www.vatican.va/content/francesco/en/apost_letters/documents/papa-francesco-lettera-ap_20191201_admirabile-signum.html"],
+  nicholas: ["독일 가톨릭교회","Katholisch.de","https://www.katholisch.de/kirche-erklaert/riten-braeuche-und-traditionen/nikolaus/das-ist-der-heilige-nikolaus"],
+  lucia: ["스웨덴 교회","Church of Sweden","https://www.svenskakyrkan.se/jul/lucia"],
+  dawn: ["가스펠투데이","Gospel Today","https://www.gospeltoday.co.kr/news/articleView.html?idxno=2580"],
+  vasilopita: ["성 게오르기오스 그리스 정교회","St George Greek Orthodox Church","https://www.stgeorge.ia.goarch.org/photos"],
+  starsingers: ["독일 어린이 선교회","Kindermissionswerk","https://www.sternsinger.de/sternsingen/faq"],
+  eggs: ["오하이오주립대 종교 소리 자료관","American Religious Sounds Project","https://gallery.religioussounds.osu.edu/tsougrisma/"],
+  animals: ["가톨릭신문","Catholic Times","https://www.catholictimes.org/article/20260102500036"],
+  martin: ["독일 가톨릭교회","Katholisch.de","https://katholisch.de/artikel/1947-wer-ist-sankt-martin"],
+  thanks: ["한국민족문화대백과사전","Encyclopedia of Korean Culture","https://encykorea.aks.ac.kr/Article/E0057868"],
+  lentbox: ["가톨릭 구호회","CRS Rice Bowl","https://www.crsricebowl.org/about-us"],
+  pretzel: ["가톨릭 리뷰","Catholic Review","https://catholicreview.org/beer-and-pretzels-the-official-beverage-and-food-of-lent/"],
+  palm: ["영국 성공회","Church of England","https://www.churchofengland.org/faith/lent-holy-week-and-easter/common-questions-about-lent-and-easter"],
+  handwash: ["한국가톨릭대사전","Korean Catholic Encyclopedia","https://encyclopedia.catholic.or.kr/entry/2366"],
+  alleluia: ["버지니아 신학교 교육 자료","Building Faith","https://buildfaith.org/origin-burying-alleluia/"],
+  garden: ["영국 성공회","Church of England","https://www.churchofengland.org/faith/children-and-families/things-do-children-through-seasons-0/things-do-children-spring"],
+  sunrise: ["미국 모라비아 교회","Moravian Church in America","https://www.moravian.org/2021/04/the-easter-morning-liturgy-a-moravian-profession-of-faith/"],
+  birthday: ["연합감리교회","United Methodist Church","https://www.umc.org/en/content/ideas-for-celebrating-pentecost-at-home"],
+  tongues: ["미국 성공회","The Episcopal Church","https://www.episcopalchurch.org/sermons/it-is-the-custom-day-of-pentecost-a-2005/"],
+  creation: ["세계교회협의회","World Council of Churches","https://www.oikoumene.org/events/season-of-creation"],
+  livenativity: ["볼티모어 대교구","Archdiocese of Baltimore","https://www.archbalt.org/event/annual-live-nativity/"],
+  emmaus: ["바이에른 루터교회","Evangelical Lutheran Church in Bavaria","https://www.bayern-evangelisch.de/downloads/ELKB_emmauspilgern2023.pdf"],
+  elders: ["교황청 평신도가정생명부","Holy See","https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2026/02/10/260210b.html"],
+  lammas: ["영국 성공회","Church of England","https://www.churchofengland.org/liturgy/common-worship/book/times-and-seasons/agricultural-year"],
+  grape: ["성 안드레아 그리스 정교회","St Andrew Greek Orthodox Church","https://saintandrewgoc.org/blog/2019/8/6/the-tradition-of-blessing-fruit-on-the-transfiguration"],
+  lovefeast: ["미국 모라비아 교회","Moravian Church in America","https://www.moravian.org/moravianlovefeasts/about/"],
+  worldbread: ["연합감리교회","United Methodist Church","https://www.umc.org/content/what-is-world-communion-sunday"],
+  wheels: ["성 미카엘 정교회","St Michael Orthodox Church","https://www.stmichaelsdelaware.org/news_170718_2"]
+};
+const traditionDetails = {
+  lucia: {"title":["겨울 새벽의 촛불 행렬","A procession of lights in winter"],"story":[["스웨덴에서는 12월 13일에 흰옷을 입고 촛불을 들며 노래해요. 앞장서는 루치아는 빛나는 관을 써요.","옛 스웨덴 사람들은 루치아의 밤을 유난히 긴 밤으로 여겼어요. 긴 겨울에 이웃과 빛을 나누는 풍습이 오늘날에도 이어져요."],["In Sweden, people in white robes carry lights and sing on December 13. Lucia leads the procession wearing a crown of lights.","In Swedish folklore Lucia’s night was thought to be especially long. The custom of sharing light still brings people together in winter."]]},
+  dawn: {"when":["12월 25일 새벽","Early on December 25"],"date":{"fixed":"12-25"},"title":["성탄 새벽, 문 앞에서 부르는 노래","Carols on Christmas morning"],"story":[["성탄절 새벽, 한국 교회의 청년들과 아이들이 교인들 집을 돌며 캐럴과 찬송을 불렀어요. 문을 열고 간식을 내주던 기억이 있는 분들도 있어요.","오늘날에는 이웃과 시간을 미리 정해 낮에 찾아가는 방법도 있어요."],["In Korea, young church members would visit homes to sing hymns and carols early on Christmas morning. Some families welcomed them with snacks.","A daytime visit arranged in advance is one way to adapt the custom today."]]},
+  vasilopita: {"when":["1월 1일 새해 첫날","New Year’s Day, January 1"],"story":[["그리스에서는 성 바실리오를 기념하는 새해 첫날에 동전을 넣어 구운 빵이나 케이크를 나눠요.","그리스도나 어려운 이웃의 몫을 따로 떼기도 해요. 누구에게 어떤 순서로 나눌지는 가정과 교회마다 조금씩 달라요."],["In Greece, families share a loaf or cake baked with a coin on New Year’s Day, the feast of St Basil.","Some reserve slices for Christ or for people in need. The order of the pieces varies among families and parishes."]]},
+  starsingers: {"story":[["독일에서는 주현절 무렵 아이들이 동방박사 차림으로 별을 들고 집집이 찾아가요. 노래하며 집을 축복하고 세계의 어린이들을 위한 기부금을 모읍니다.","문틀에 분필로 그해의 숫자와 C+M+B를 적어요. 이 글자를 ‘그리스도께서 이 집을 축복하시기를’이라는 라틴어 문장의 첫 글자로 풀이해요."],["Around Epiphany, children in Germany dress as the Magi, carry a star from door to door, bless homes and collect donations for children around the world.","They chalk the year and C+M+B on the door frame. The letters can stand for the Latin blessing “May Christ bless this house.”"]]},
+  eggs: {"name":["그리스 정교회의 부활절 달걀","Greek Orthodox Easter eggs"],"origin":["그리스 정교회 · 부활절","Greek Orthodox tradition · Pascha"],"when":["그리스 정교회 부활절 아침 · 서방 교회와 날짜가 다를 수 있어요","Greek Orthodox Easter morning, which can differ from Western Easter"],"date":{"rel":"pascha"}},
+  martin: {"name":["성 마르티노의 날 등불 행렬","St Martin’s Day lantern procession"],"story":[["마르티노가 군인이었을 때 추위에 떠는 사람에게 자기 망토를 반으로 잘라 나누어 주었다는 이야기가 전해져요.","독일에서는 11월 11일 무렵 아이들이 손수 만든 등불을 들고 노래하며 동네를 걸어요."],["A story tells of Martin, a soldier who cut his cloak in two to share it with a man shivering in the cold.","In Germany, around November 11, children carry handmade lanterns through their neighborhoods and sing."]]},
+  thanks: {"name":["한국 교회의 추수감사절","Harvest thanksgiving in Korean churches"],"title":["한 해의 수확을 함께 기뻐하는 날","Giving thanks for the harvest"],"story":[["한국 개신교회에서는 흔히 11월 셋째 주일에 추수감사예배를 드려요. 교회에 따라 추석 무렵에 드리기도 해요.","초기 한국 교회는 감사일을 여러 차례 의논했어요. 1914년 장로교 총회가 정한 날은 11월 셋째 주일 다음 수요일이었어요."],["Many Korean Protestant churches give thanks for the harvest on the third Sunday in November. Some observe it around Chuseok.","The date changed over time. In 1914 the Presbyterian assembly chose the Wednesday after the third Sunday of November."]]},
+  lentbox: {"name":["사순절 구제와 나눔 상자","Lenten almsgiving and collection boxes"],"origin":["사순절 구제 · 미국 가톨릭 구호회의 라이스 볼","Lenten giving · CRS Rice Bowl in the United States"],"story":[["사순절은 부활절을 앞두고 기도하고 절제하며 어려운 이웃을 돌보는 때예요.","미국의 가톨릭 구호회는 사순절에 종이 모금함을 집에 두고 이웃의 식사를 위해 기부하는 ‘라이스 볼’ 활동을 이어 오고 있어요."],["During Lent, Christians pray, fast and give to people in need.","In the United States, Catholic Relief Services invites households to collect donations in a cardboard Rice Bowl to help fight hunger."]]},
+  pretzel: {"name":["사순절의 프레첼","Lenten pretzels"],"origin":["유럽의 사순절 음식 · 기원에 얽힌 전승","A European Lenten food · a story about its origins"]},
+  alleluia: {"origin":["서방 교회 일부 공동체 · 사순절과 부활절","Some Western Christian communities · Lent and Easter"],"story":[["서방 교회의 여러 공동체는 사순절에 ‘할렐루야’를 쉬었다가 부활절에 다시 불러요.","중세 유럽에는 할렐루야와 작별하는 풍습이 있었어요. 오늘날에도 아이들과 함께 이 말을 쓴 종이나 깃발을 잠시 넣어 두는 교회가 있어요."],["Many Western churches set the Alleluia aside during Lent and sing it again at Easter.","Medieval communities had ways of bidding farewell to the Alleluia. Some churches today put away a paper or banner bearing the word until Easter."]]},
+  birthday: {"story":[["오순절에 성령이 임하자 제자들이 여러 언어로 말하기 시작했다고 사도행전 2장은 전해요.","이날을 ‘교회의 생일’이라고도 불러요. 어떤 교회에서는 빨간 옷을 입거나 생일 케이크를 나누며 기념해요."],["Acts 2 describes the disciples speaking in different languages when the Holy Spirit came at Pentecost.","Pentecost is sometimes called the birthday of the Church. Some communities mark it by wearing red or sharing a birthday cake."]]},
+  tongues: {"when":["성령강림절 주일","Pentecost Sunday"],"date":{"rel":"easter","off":49},"story":[["사도행전 2장에는 여러 곳에서 온 사람들이 제자들의 말을 저마다 자기 언어로 알아들었다는 이야기가 나와요.","이날을 기념해 같은 성경 구절을 여러 언어로 동시에 읽는 교회가 있어요. 아래에서는 아이들이 한 사람씩 읽을 수 있도록 바꿨어요."],["In Acts 2, people from different places hear the disciples speaking in their own languages.","Some churches read a Scripture passage in several languages at once on Pentecost. In the activity below children take turns."]]},
+  emmaus: {"title":["엠마오로 가는 두 제자를 따라","On the road to Emmaus"],"origin":["독일 남부 등의 엠마오 순례 · 부활절 월요일","Emmaus walks in places such as southern Germany · Easter Monday"],"when":["부활절 바로 다음 날인 월요일","Easter Monday, the day after Easter Sunday"],"date":{"rel":"easter","off":1},"intro":["독일 바이에른 등에서는 부활절 다음 날에 엠마오 이야기를 떠올리며 함께 길을 걸어요.","In places such as Bavaria, people walk together on Easter Monday in remembrance of the journey to Emmaus."]},
+  elders: {"intro":["가톨릭교회는 2021년부터 7월 넷째 주일을 세계 조부모와 노인의 날로 기념해요.","Since 2021 the Catholic Church has observed the World Day for Grandparents and the Elderly on the fourth Sunday in July."]},
+  lammas: {"name":["라마스 · 첫 곡식으로 구운 빵","Lammas · bread from the first grain"],"title":["첫 수확으로 굽는 빵","A loaf from the first harvest"],"when":["8월 1일","August 1"]},
+  grape: {"name":["주님 변모 축일의 포도 축복","Blessing grapes at the Transfiguration"],"title":["첫 열매를 들고 교회로","Bringing the first fruits to church"],"when":["8월 6일 · 교회력에 따라 달라요","August 6 in the church calendar, which varies by community"],"story":[["정교회에서는 예수님의 모습이 빛나게 바뀐 일을 기리는 변모 축일에 포도와 여러 열매를 교회로 가져와 축복해요.","무엇이 먼저 익는지에 따라 지역마다 바치는 열매가 달라요."],["On the feast of the Transfiguration, Orthodox Christians bring grapes and other produce to church for a blessing.","The fruits people bring vary with the local harvest."]]},
+  lovefeast: {"name":["모라비아 교회의 애찬","Moravian lovefeast"],"title":["노래하며 빵과 음료를 나누는 예배","Sharing bread and a drink with hymns"],"when":["8월 13일은 첫 애찬 기념일 · 다른 때에도 열려요","August 13 marks the first Moravian lovefeast. Other dates are also common."],"story":[["1727년 8월 13일 독일 헤른후트에서 함께 예배한 사람들이 음식을 나눈 일을 모라비아 교회는 첫 애찬으로 기억해요.","오늘날에도 함께 노래하며 빵과 커피 같은 음료를 나누어요. 성탄절을 비롯해 여러 때에 여는 친교의 예배예요."],["Moravians trace their first lovefeast to the food shared after worship in Herrnhut, Germany, on August 13, 1727.","People sing and share buns and a drink such as coffee. Lovefeasts are held on many occasions, including Christmas."]]},
+  wheels: {"when":["7월 20일 엘리야 축일이나 그 무렵 주일","July 20 or a nearby Sunday"],"origin":["일부 정교회와 동방 가톨릭 공동체 · 엘리야 축일","Some Orthodox and Eastern Catholic parishes · Feast of Elijah"],"intro":["미국 델라웨어의 성 미카엘 정교회처럼, 엘리야 축일 무렵 자동차를 축복하고 여행자의 안전을 위해 기도하는 교회가 있어요.","Some parishes, including St Michael’s in Delaware, bless vehicles and pray for travelers around the feast of Elijah."]},
+  handwash: {"intro":["성목요일의 세족 예식에서는 예수님이 하신 일을 기억하며 서로의 발을 씻어 줘요. 아래 활동에서는 손을 씻어 주는 방식으로 바꾸었어요.","The Maundy Thursday rite recalls Jesus washing his disciples’ feet. The activity below adapts it by washing hands."],"story":[["요한복음 13장에는 예수님이 저녁을 드시다가 허리에 수건을 두르고 제자들의 발을 씻어 주시는 장면이 나와요."],["John 13 describes Jesus rising from supper, tying a towel around his waist and washing the disciples’ feet."]]},
+  livenativity: {"story":[["1223년 성탄 무렵 프란치스코는 이탈리아 그레초에 여물통과 건초를 준비하고 소와 나귀를 데려왔어요.","오늘날에는 사람들이 직접 목자나 마리아와 요셉의 역할을 맡고, 동물도 함께하는 성탄 재현 행사가 있어요."],["In Greccio in 1223, Francis prepared a manger with hay and brought an ox and a donkey.","Today some communities stage a Nativity with people playing the shepherds, Mary and Joseph. Some include live animals."]]}
+};
+for (const m of active) {
+  const names=labels[m.id], lang=EN?1:0;
+  if(names){ m.name=names[lang]; m.title=names[2+lang]; }
+  const source=traditionSources[m.id], detail=traditionDetails[m.id];
+  if(!source) continue;
+  for(const [field,value] of Object.entries(detail||{})){
+    if(field==="date") m.date=value;
+    else if(field!=="intro") m[field]=value[lang];
+  }
+  if(detail?.intro) m.story=[detail.intro[lang], ...m.story];
+  if(m.id==="creation"){m.story=m.story.slice(0,1);m.when=EN?"September 1 to October 4":"9월 1일부터 10월 4일까지";}
+  if(m.id==="wheels") m.story=m.story.slice(0,3);
+  const keep={manger:0,nicholas:0,vasilopita:0,martin:0,alleluia:0,sunrise:0,birthday:0,livenativity:0,elders:0,grape:0,wheels:1};
+  const other=m.src?.[keep[m.id]];
+  m.src=[[source[lang],source[2]]];
+  if(other)m.src.push(other);
+  if(m.id==="eggs")m.src.push([EN?"Orthodox Church in America · Paschal cycle":"미국 정교회 · 부활절 날짜표","https://www.oca.org/fs/paschal-cycle"]);
+  if(detail||names)FEEL[m.id]=[m.title,m.id==="tongues"?m.story.at(-1):m.story[0]];
+}
+
+// 두 언어의 사진과 사용 조건은 같은 자료를 쓴다. cap은 [한국어, 영어] 순서.
+const fields = {
+  ganghwamuseum: [{"src":"img/field-ganghwamuseum-1.jpg","pos":"50% 50%","cap":["갈색 외벽을 따라가면 입구 위에 강화기독교 역사기념관 글자가 보여요.","The name of the Ganghwa Christian History Memorial appears above the entrance."],"credit":["https://www.ganghwa.go.kr/GCM/bbs/bbsMsgDetail.do?msg_seq=2&bcd=gcm_photo","기독교역사기념관 외부사진","강화군","공공누리 제1유형"]},{"src":"img/field-ganghwamuseum-2.jpg","pos":"50% 50%","cap":["기념관 안쪽 쉼터예요. 벽에 그려진 나무와 인물 그림을 찾아보세요.","Look for the tree on the wall and the portraits in this seating area inside the museum."],"credit":["https://www.ganghwa.go.kr/GCM/bbs/bbsMsgDetail.do?msg_seq=1&bcd=gcm_photo","기독교역사기념관 내부사진","강화군","공공누리 제1유형"]}],
+  saemunan: [
+    {"src":"img/field-saemunan-1.jpg","pos":"tall","cap":["저녁빛이 켜진 새문안교회예요. 벽이 양팔처럼 휘어져 있어요.","The curving façade of Saemoonan Church at dusk."],"credit":["https://commons.wikimedia.org/wiki/File:10_%EC%96%B4%EB%A8%B8%EB%8B%88_%ED%92%88_%ED%98%95%EC%83%81%EC%9D%98_%EC%A0%95%EB%A9%B4.jpg","10 어머니 품 형상의 정면","임준영","CC BY-SA 4.0"]},
+    {"src":"img/field-saemunan-2.jpg","pos":"50% 50%","cap":["2010년, 이전 예배당으로 들어가는 길이에요.","The approach to the former church in 2010."],"credit":["https://commons.wikimedia.org/wiki/File:Saemoonan_Front.JPG","Saemoonan Front","Ryuch","CC BY-SA 3.0"]},
+    {"src":"img/field-saemunan-3.jpg","pos":"50% 50%","cap":["이전 예배당 입구에서 십자가를 찾아보세요.","Can you spot the cross at the old entrance?"],"credit":["https://commons.wikimedia.org/wiki/File:Saemoonan_hall.JPG","Saemoonan hall","Ryuch","CC BY-SA 3.0"]},
+    {"src":"img/field-saemunan-4.jpg","pos":"50% 50%","cap":["1913년 김규식을 보내며 모인 새문안교회 사람들입니다.","Members of Saemoonan Church seeing Kim Kyu-sik off in 1913."],"credit":["https://commons.wikimedia.org/wiki/File:%EC%83%88%EB%AC%B8%EC%95%88%EA%B5%90%ED%9A%8C_%EC%A0%84%EB%B3%84%EC%82%AC%EC%A7%84.jpg","새문안교회 전별사진","Unknown","PD"]},
+    {"src":"img/field-saemunan-5.jpg","pos":"tall","cap":["1884년의 언더우드 목사예요. 단체 사진에서도 찾아볼까요?","Horace Underwood in 1884. Can you pick him out in the group portrait?"],"credit":["https://commons.wikimedia.org/wiki/File:Underwood1884.jpg","Underwood1884","Lillias Horton Underwood","PD"]},
+    {"src":"img/field-saemunan-6.jpg","pos":"50% 50%","cap":["1916년의 언더우드 목사입니다. 두 사진 사이에 32년이 흘렀어요.","Underwood in 1916, thirty-two years after the earlier portrait."],"credit":["https://commons.wikimedia.org/wiki/File:Horace_Grant_Underwood_in_1916.jpg","Horace Grant Underwood in 1916","Unknown","PD"]}
+  ],
+  kettle: [
+    {"src":"img/field-kettle-1.jpg","pos":"50% 50%","cap":["자선냄비 옆에서 종을 울리는 모습을 AI로 그렸어요.","AI illustration of a handbell ringing beside a red kettle."],"credit":["ai","OpenAI · ChatGPT Images"]},
+    {"src":"img/field-kettle-2.jpg","pos":"50% 50%","cap":["서울광장에서 열린 2012년 자선냄비 시종식이에요.","Opening the 2012 kettle appeal at Seoul Plaza."],"credit":["https://commons.wikimedia.org/wiki/File:Salvation_Army_Sketch_15_(8231195003).jpg","Salvation Army Sketch 15 (8231195003)","Korea.net / Korean Culture and Information Service (Jeon Han)","CC BY-SA 2.0"]},
+    {"src":"img/field-kettle-3.jpg","pos":"50% 50%","cap":["이날은 카드로도 기부할 수 있는 디지털 자선냄비를 소개했어요.","A digital kettle for card donations was introduced at the ceremony."],"credit":["https://commons.wikimedia.org/wiki/File:Salvation_Army_Sketch_13_(8231195369).jpg","Salvation Army Sketch 13 (8231195369)","Korea.net / Korean Culture and Information Service (Jeon Han)","CC BY-SA 2.0"]},
+    {"src":"img/field-kettle-4.jpg","pos":"50% 50%","cap":["옛 모금 사진 속 에방젤린 부스의 손에도 종이 들려 있어요.","Look for the bell in Evangeline Booth’s hand in this early campaign photograph."],"credit":["https://commons.wikimedia.org/wiki/File:Christmas_-_Evangeline_Booth_Standing_Beside_Kettle.jpg","Christmas - Evangeline Booth Standing Beside Kettle","Evabooth","PD"]},
+    {"src":"img/field-kettle-5.jpg","pos":"50% 50%","cap":["빨간 장갑을 낀 손이 종을 울려요. 겨울 거리의 모금 풍경을 상상한 AI 그림이에요.","An AI illustration of a volunteer ringing a bell by a red kettle on a winter street."],"credit":["ai","Google Flow · Nano Banana 3"]}
+  ],
+  demera: [
+    {"src":"img/field-demera-1.jpg","pos":"50% 50%","cap":["광장 한가운데 우뚝 선 장작더미를 찾아보세요.","Find the tall stack of wood in the square."],"credit":["https://commons.wikimedia.org/wiki/File:Meskel-festival-in-Ethiopia_01.jpg","Meskel-festival-in-Ethiopia 01","EsubalewA","CC BY-SA 4.0"]},
+    {"src":"img/field-demera-2.jpg","pos":"50% 50%","cap":["해가 지고 사람들이 푸른 가지를 두른 장작더미 곁에 모였어요.","At dusk people gather around the pile of green branches."],"credit":["https://commons.wikimedia.org/wiki/File:Meskel,_Efiopiya_bayram%C4%B1_26-Sep-2024_01.jpg","Meskel, Efiopiya bayramı 26-Sep-2024 01","Mamed077","CC0"]},
+    {"src":"img/field-demera-3.jpg","pos":"50% 50%","cap":["불이 오르자 둘러선 사람들의 흰옷이 환해져요.","The flames light up the white garments around the fire."],"credit":["https://commons.wikimedia.org/wiki/File:Meskel,_Efiopiya_bayram%C4%B1_26-Sep-2024_06.jpg","Meskel, Efiopiya bayramı 26-Sep-2024 06","Mamed077","CC0"]},
+    {"src":"img/field-demera-4.jpg","pos":"tall","cap":["불꽃 사이로 십자가가 보여요.","Look for the cross among the sparks."],"credit":["https://commons.wikimedia.org/wiki/File:DEMERA.jpg","DEMERA","Redietmd","CC BY-SA 4.0"]},
+    {"src":"img/field-demera-5.jpg","pos":"50% 50%","cap":["2013년 메스켈 광장의 저녁입니다.","Evening in Meskel Square in 2013."],"credit":["https://commons.wikimedia.org/wiki/File:Demera_engulfed_in_flame_Meskel_2013.JPG","Demera engulfed in flame Meskel 2013","Brendan Vaughn (Beevo)","CC BY-SA 3.0"]}
+  ],
+  timkat: [
+    {"src":"img/field-timkat-1.jpg","pos":"50% 50%","cap":["곤다르의 파실라다스 목욕장에 사람들이 모였어요.","A crowd at Fasilides’ Bath in Gondar."],"credit":["https://commons.wikimedia.org/wiki/File:Gondar_Fasiladas_Bath_Timket.jpg","Gondar Fasiladas Bath Timket","Jialiang Gao www.peace-on-earth.org","CC BY-SA 3.0"]},
+    {"src":"img/field-timkat-2.jpg","pos":"50% 50%","cap":["색색의 양산을 따라 행렬이 거리를 지나가요.","A procession makes its way through the street under bright parasols."],"credit":["https://commons.wikimedia.org/wiki/File:Gondar_procession.JPG","Gondar procession","Brian Dell","CC0"]},
+    {"src":"img/field-timkat-3.jpg","pos":"50% 50%","cap":["사제가 천으로 감싼 성물인 타보트를 모시고 갑니다.","A priest carries a sacred tabot wrapped in cloth."],"credit":["https://commons.wikimedia.org/wiki/File:Timket_Ceremony_Gondar_Ethio.jpg","Timket Ceremony Gondar Ethio","Jialiang Gao www.peace-on-earth.org","CC BY-SA 3.0"]},
+    {"src":"img/field-timkat-4.jpg","pos":"50% 50%","cap":["물가의 담을 따라 사람들이 줄지어 있어요.","People line the wall beside the pool."],"credit":["https://commons.wikimedia.org/wiki/File:Fasilides_Bath_Timkat_people.JPG","Fasilides Bath Timkat people","Brian Dell Bdell555","CC0"]},
+    {"src":"img/field-timkat-5.jpg","pos":"50% 50%","cap":["낮이 된 목욕장입니다. 첫 장면과 빛깔이 어떻게 다른가요?","The pool by day. How have the colors changed since the first picture?"],"credit":["https://commons.wikimedia.org/wiki/File:Fasilides_Bath_Timkat.JPG","Fasilides Bath Timkat","Brian Dell Bdell555","CC0"]}
+  ],
+  alfombras: [
+    {"src":"img/field-alfombras-1.jpg","pos":"50% 50%","cap":["색을 입힌 톱밥을 조금씩 놓아 무늬를 채워요.","Dyed sawdust fills in the design, a little at a time."],"credit":["https://commons.wikimedia.org/wiki/File:Dyed_Sawdust_Carpet_(Alfombra_de_Aserrin)_3.JPG","Dyed Sawdust Carpet (Alfombra de Aserrin) 3","Roberto Medina (GuateRob)","CC BY 3.0"]},
+    {"src":"img/field-alfombras-2.jpg","pos":"50% 50%","cap":["1981년 안티과 거리에서 나무틀을 맞추고 있어요.","Neighbors position wooden frames in Antigua in 1981."],"credit":["https://commons.wikimedia.org/wiki/File:Antigua_Guatemala_Semana_Santa_1981_Alfombra_del_Carcel_01.jpg","Antigua Guatemala Semana Santa 1981 Alfombra del Carcel 01","Infrogmation of New Orleans","CC BY-SA 4.0"]},
+    {"src":"img/field-alfombras-3.jpg","pos":"50% 50%","cap":["날개가 보이나요? 1980년 안티과의 나비 무늬예요.","Can you see the wings? A butterfly pattern in Antigua in 1980."],"credit":["https://commons.wikimedia.org/wiki/File:AntiguaEasterCarpetMakingButterflies.jpg","AntiguaEasterCarpetMakingButterflies","Infrogmation of New Orleans","CC BY-SA 2.0"]},
+    {"src":"img/field-alfombras-4.jpg","pos":"tall","cap":["아치가 보이는 길 위에 융단을 길게 깔았어요.","A long carpet stretches down the street near the arch."],"credit":["https://commons.wikimedia.org/wiki/File:AntiguaEasterCarpetArch.jpg","AntiguaEasterCarpetArch","Infrogmation of New Orleans","CC BY-SA 2.5"]},
+    {"src":"img/field-alfombras-5.jpg","pos":"tall","cap":["햇살이 무늬 위를 지나가요.","Sunlight crosses the carpet."],"credit":["https://commons.wikimedia.org/wiki/File:Sunlit_Alfombra_in_Antigua.jpg","Sunlit Alfombra in Antigua","Aandhu","CC BY 4.0"]},
+    {"src":"img/field-alfombras-6.jpg","pos":"50% 50%","cap":["1981년 성금요일, 행렬이 지나간 뒤 남은 자국이에요.","Traces left after the Good Friday procession in 1981."],"credit":["https://commons.wikimedia.org/wiki/File:Viernes_Santo_1981_Antigua_Guatemala_30.jpg","Viernes Santo 1981 Antigua Guatemala 30","Infrogmation","CC BY-SA 4.0"]}
+  ],
+  simbang: [
+    {"src":"img/field-simbang-1.jpg","pos":"50% 50%","cap":["별 장식 아래, 라스피냐스 성당 밖까지 사람들이 서 있어요.","The crowd spills out of Las Piñas Church under a bright star."],"credit":["https://commons.wikimedia.org/wiki/File:Las_Pinas_Church_during_Simbang_Gabi.jpg","Las Pinas Church during Simbang Gabi","Ervin Malicdem","CC BY-SA 4.0"]},
+    {"src":"img/field-simbang-2.jpg","pos":"50% 50%","cap":["2018년 12월 16일 아침, 바클라란 성당이에요.","Baclaran Church on the morning of December 16, 2018."],"credit":["https://commons.wikimedia.org/wiki/File:Simbang_Gabi_Baclaran_Church_Dec_16_2018.jpg","Simbang Gabi Baclaran Church Dec 16 2018","Avito C. Dalan for the Philippine News Agency","PD"]},
+    {"src":"img/field-simbang-3.jpg","pos":"50% 50%","cap":["2023년 12월 20일, 마닐라 대성당 안을 보세요.","Inside Manila Cathedral on December 20, 2023."],"credit":["https://commons.wikimedia.org/wiki/File:Manila_Cathedral_(Simbang_Gabi)_(004)_2023-12-20.jpg","Manila Cathedral (Simbang Gabi) (004) 2023-12-20","LMP 2001","CC BY-SA 4.0"]},
+    {"src":"img/field-simbang-4.jpg","pos":"50% 50%","cap":["라스피냐스 성당에서 만난 먹거리예요. 잎 위에 무엇을 얹었을까요?","A snack at Las Piñas Church. What can you see on the leaf?"],"credit":["https://commons.wikimedia.org/wiki/File:Simbang_Gabi_at_Las_Pi%C3%B1as_Church_in_December_2024_04.jpg","Simbang Gabi at Las Piñas Church in December 2024 04","Sean Ronquillo (Ubediplomacy)","CC BY-SA 4.0"]},
+    {"src":"img/field-simbang-5.jpg","pos":"50% 50%","cap":["어두운 하늘 아래 산아구스틴 성당에 불이 켜져 있어요.","San Agustin Church lit against the dark sky."],"credit":["https://commons.wikimedia.org/wiki/File:Simbang_Gabi_-_San_Agustin_Church.jpg","Simbang Gabi - San Agustin Church","Richmond Chi","CC BY-SA 4.0"]}
+  ],
+  posadas: [
+    {"src":"img/field-posadas-1.jpg","pos":"50% 50%","cap":["문밖에서 숙소를 청하고 안에서 노래로 답하는 모습을 AI로 그렸어요.","AI illustration of neighbors asking for lodging and answering in song."],"credit":["ai","OpenAI · ChatGPT Images"]},
+    {"src":"img/field-posadas-2.jpg","pos":"tall","cap":["멕시코의 포사다스 축하 자리에서 연주하는 악사들이에요.","Musicians at a Posadas celebration in Mexico."],"credit":["https://commons.wikimedia.org/wiki/File:Posada_mexicana.jpg","Posada mexicana","Karycalde","CC BY-SA 4.0"]},
+    {"src":"img/field-posadas-3.jpg","pos":"tall","cap":["라구나 지역에서 열린 포사다의 피냐타예요.","A piñata at a posada in the Laguna region."],"credit":["https://commons.wikimedia.org/wiki/File:Posada_Ejidal.jpg","Posada Ejidal","Emmanuel Hernández López","CC BY-SA 4.0"]},
+    {"src":"img/field-posadas-4.jpg","pos":"50% 50%","cap":["문 안과 밖에서 노래로 말을 주고받는 이웃들을 AI로 그렸어요.","An AI illustration of neighbors singing in response across the doorway."],"credit":["ai","Google Flow · Nano Banana 3"]}
+  ],
+  szopka: [
+    {"src":"img/field-szopka-3.jpg","pos":"tall","cap":["2006년 크라쿠프 중앙광장 대회에 나온 쇼프카예요. 가장 높은 탑 아래 구유가 보이나요?","A szopka at Kraków’s 2006 market square competition. Can you spot the manger below the tallest tower?"],"credit":["https://commons.wikimedia.org/wiki/File:Szopka_krakowska2.JPG","Szopka krakowska2","Cancre","CC BY-SA 2.5"]},
+    {"src":"img/field-szopka-1.jpg","pos":"50% 50%","cap":["크라쿠프의 탑과 아기 예수의 구유를 함께 담은 AI 예시예요. 실제 작품은 유네스코 기록에서 볼 수 있어요.","AI illustration of a crib with towers inspired by Kraków. See UNESCO for actual works."],"credit":["ai","OpenAI · ChatGPT Images"]},
+    {"src":"img/field-szopka-2.jpg","pos":"50% 50%","cap":["작은 탑을 꾸미는 손을 보세요. 제작 과정을 떠올려 그린 AI 예시예요.","Hands decorating a little tower. An AI illustration of the craft."],"credit":["ai","Google Flow · Nano Banana 3"]}
+  ],
+  lotu: [
+    {"src":"img/field-lotu-1.jpg","pos":"50% 50%","cap":["흰옷을 입고 예배를 이끄는 어린이들을 AI로 그렸어요. 테파파 박물관에 당시 사진이 있어요.","AI illustration of children leading worship. Te Papa holds a photograph of the service."],"credit":["ai","OpenAI · ChatGPT Images"]},
+    {"src":"img/field-lotu-2.jpg","pos":"50% 50%","cap":["아이들이 앞에서 노래하고 어른들이 귀를 기울여요. 로투 타마이티를 떠올리며 만든 AI 그림이에요.","Children singing to the congregation. An AI illustration of Lotu Tamaiti."],"credit":["ai","Google Flow · Nano Banana 3"]}
+  ],
+  watchnight: [
+    {"src":"img/field-watchnight-1.jpg","pos":"50% 50%","cap":["윌리엄 톨먼 칼턴이 그린 기다림의 밤이에요. 사람들의 시선이 어디에 모이나요?","William Tolman Carlton’s painting of the vigil. Where is everyone looking?"],"credit":["https://commons.wikimedia.org/wiki/File:Carlton-Waiting-For-the-Hour-1863-White-House.jpg","Carlton-Waiting-For-the-Hour-1863-White-House","William Tolman Carlton (1816-1888), painter","PD"]},
+    {"src":"img/field-watchnight-2.jpg","pos":"50% 50%","cap":["1862년 마지막 밤, 교회에 모여 기도하는 이들을 상상한 AI 삽화예요.","An AI illustration imagining a congregation in prayer on the last night of 1862."],"credit":["ai","Google Flow · Nano Banana 3"]},
+    {"src":"img/field-watchnight-3.jpg","pos":"50% 50%","cap":["1863년의 작은 인쇄물이에요. 테두리에 적힌 날짜와 가운데 인물이 손에 든 물건을 찾아보세요.","An 1863 printed card. Look for the date in the border and the watch at the center."],"credit":["https://commons.wikimedia.org/wiki/File:Carte-de-visite-Watch-Meeting-December-31-1862-Wating-for-the-Hour-African-Americans-Emancipation-Proclamation.jpg","Waiting for the Hour · 1863","Unknown","PD"]}
+  ]
+};
+const fieldGallery = id => fields[id].map(p=>({...p,cap:p.cap[EN?1:0]}));
+const additions = [
+  {"id":"kettle","emb":"bell","tags":["share","word"],"age":0,"seasons":["advent"],"date":{"fixed":"12-01"},
+   "ko":{"branch":"구세군","when":"12월 연말 모금 · 시종식 날짜는 해마다 달라요.","story":["겨울 거리에서 종이 울려요. 빨간 냄비를 지키는 사람은 왜 이 추운 날 밖에 서 있을까요?","한국 구세군은 1928년 서울에서 자선냄비 모금을 시작했어요. 2025년에는 광화문광장에서 시작을 알리는 시종식을 열고 명동 거리로 나갔어요."],"root":"종소리를 듣고 잠깐 멈추는 동안, 겨울을 함께 날 이웃을 생각해 봐요.","need":["서울광장 시종식 사진","작은 종"],"steps":["사진 속에서 종과 모금 도구를 찾아요. 2012년에 새로 소개한 기부 방법도 찾아보세요.","종을 한 번 울리고 돈을 쓰지 않고도 이웃을 도울 수 있는 방법을 한 가지씩 말해요."],"keep":"우리 반이 해 볼 나눔 한 가지","church":"아이들이 이야기한 것 가운데 이번 주에 함께 할 수 있는 일을 하나 골라요.","care":"기부 여부나 금액을 서로 비교하지 않아요.","name":"구세군 자선냄비","origin":"한국 · 구세군","title":"거리에서 듣는 종소리는 무엇의 시작을 알릴까요?","time":"10분","src":[["구세군 한국군국","https://www.thesalvationarmy.or.kr/story/media/3066?uid=press"]]},
+   "en":{"branch":"Salvation Army","when":"December appeal · The opening date varies each year.","story":["A bell rings beside a red kettle. Why would someone stand outside in the cold?","The Salvation Army began its Korean kettle appeal in Seoul in 1928. In 2025 it held the opening ceremony at Gwanghwamun Square and took the appeal to Myeongdong."],"root":"A bell invites passersby to pause and think about their neighbors this winter.","need":["Seoul Plaza photographs","A small bell"],"steps":["Find the collection stands. What new way of giving was introduced in 2012?","Ring the bell once. Name one way to help someone without spending money."],"keep":"One act of kindness to try","church":"Choose something the class can do together this week.","care":"Keep gifts and amounts private.","name":"The Salvation Army Red Kettle","origin":"South Korea · The Salvation Army","title":"What does the bell on a winter street announce?","time":"10 min","src":[["The Salvation Army Korea","https://www.thesalvationarmy.or.kr/story/media/3066?uid=press"]]},"go":["salvation"]},
+  {"id":"demera","emb":"flame","tags":["word"],"age":1,"seasons":["ordinary"],"date":{"ethiopian":"meskel"},
+   "ko":{"branch":"에티오피아 정교회","when":"9월 27일 또는 28일 · 전날 저녁에 데메라에 불을 붙여요.","story":["아디스아바바의 광장 한가운데 장작을 높이 쌓고 푸른 풀과 노란 꽃으로 꾸며요. 이 장작더미를 데메라라고 불러요.","메스켈은 예수님의 십자가를 찾아냈다는 전승을 기념하는 축제예요. 해 질 무렵 장작에 불을 붙이면 광장에 모인 사람들의 얼굴이 밝아져요."],"root":"십자가를 기억하려고 온 마을이 함께 준비하는 저녁이에요.","need":["낮과 밤의 광장 사진"],"steps":["사진을 가리고 한 장씩 보여 주세요. 어느 쪽이 먼저였을까요?","장작을 쌓는 사람부터 둘러선 사람까지 각자 맡은 일을 찾아 이야기해요."],"keep":"사진 두 장에 붙일 제목","church":"십자가가 보이는 사진 옆에 아이들이 고른 제목을 적어요.","care":"불을 피우는 과정은 사진으로만 살펴봐요.","name":"메스켈","origin":"에티오피아 · 에티오피아 정교회","title":"노란 꽃을 어디에 장식할까요?","time":"10분","src":[["유네스코","https://ich.unesco.org/en/RL/commemoration-feast-of-the-finding-of-the-true-holy-cross-of-christ-00858?RL=00858"]]},
+   "en":{"branch":"Ethiopian Orthodox","when":"September 27 or 28 · The Demera is lit on the eve of the feast.","story":["In Addis Ababa, people stack wood high in the square and decorate it with green grass and yellow flowers. The pile is called the Demera.","Meskel commemorates the tradition of the discovery of the cross of Jesus. At dusk the fire lights the faces gathered around it."],"root":"A community prepares together to remember the cross.","need":["Daytime and evening photographs of the square"],"steps":["Show the pictures one by one. Which came first?","Look for the different roles of those preparing and attending the gathering."],"keep":"Two titles for the photographs","church":"Put a title beside the photograph with the cross.","care":"Explore the fire through the photographs only.","name":"Meskel","origin":"Ethiopia · Ethiopian Orthodox Tewahedo Church","title":"Where do the yellow flowers go?","time":"10 min","src":[["UNESCO","https://ich.unesco.org/en/RL/commemoration-feast-of-the-finding-of-the-true-holy-cross-of-christ-00858?RL=00858"]]}},
+  {"id":"lotu","emb":"note","tags":["music","word"],"age":0,"seasons":["ordinary"],"date":{"sun":[10,2]},
+   "ko":{"branch":"회중교회","when":"10월 둘째 주일","story":["흰옷을 입은 어린이가 강단에 섭니다. 어른들은 자리에 앉아 귀를 기울여요. 사모아 공동체의 어린이 주일, 로투 타마이티예요.","뉴질랜드 오클랜드 그레이린의 사모아 회중교회에서는 아이들이 찬송을 부르고 짧은 극을 올리며 구절을 외웠어요. 큰 아이 한 명은 설교도 맡았어요."],"root":"아이들이 전하는 말을 어른들이 가만히 듣는 시간이에요.","need":["박물관의 사진","어린이가 고른 노래나 구절"],"steps":["테파파 박물관의 사진에서 아이들이 서 있는 곳을 살펴봐요.","하고 싶은 아이가 고른 한 구절을 읽거나 노래해요. 듣던 어른은 기억에 남은 한마디를 들려줘요."],"keep":"어른의 귀에 남은 한마디","church":"아이에게 어떤 역할을 해 보고 싶은지 먼저 물어보세요.","care":"옷을 새로 사거나 앞에 나설 필요는 없어요. 듣는 역할도 좋아요.","name":"로투 타마이티","origin":"사모아 공동체 · 뉴질랜드 오클랜드 회중교회 사례","title":"흰옷 입은 어린이들이 예배에서 맡은 일은 무엇일까요?","time":"15분","src":[["테파파 박물관","https://collections.tepapa.govt.nz/object/1224244"],["뉴질랜드 백과사전 테아라","https://teara.govt.nz/en/photograph/15927/white-sunday"]]},
+   "en":{"branch":"Congregational","when":"Second Sunday in October","story":["A child stands at the lectern and the adults listen. It is Lotu Tamaiti, the Samoan celebration of children known as White Sunday.","At a Samoan Congregational church in Grey Lynn, Auckland, children sang hymns, performed short plays and recited verses. An older child preached."],"root":"Adults make time to listen to children.","need":["Museum photograph","A song or verse chosen by a child"],"steps":["Look at the Te Papa photograph. Where are the children standing?","Invite a volunteer to sing or read a line. Ask an adult to repeat the words that stayed with them."],"keep":"Words an adult remembers","church":"Let children choose their own roles.","care":"Listening is a welcome role. No special clothes are needed.","name":"Lotu Tamaiti · White Sunday","origin":"Samoan community · A Congregational church in Auckland, New Zealand","title":"What do the children in white do during worship?","time":"15 min","src":[["Museum of New Zealand Te Papa Tongarewa","https://collections.tepapa.govt.nz/object/1224244"],["Te Ara · Encyclopedia of New Zealand","https://teara.govt.nz/en/photograph/15927/white-sunday"]]}},
+  {"id":"posadas","emb":"manger","tags":["music","word"],"age":0,"seasons":["advent"],"date":{"fixed":"12-16"},
+   "ko":{"branch":"가톨릭","when":"12월 16일부터 24일까지","story":["성탄을 앞둔 아흐레 동안 마리아와 요셉이 묵을 곳을 찾던 길을 떠올려요. 문밖에서 잠자리를 청하면 안에서 노래로 답해요.","멕시코 아틀릭스코의 나우아 공동체에서는 찾아갈 집과 노래를 이끌 사람을 정해요. 성탄 전야에는 아이들이 아기 예수상을 구유에 눕혀요. 마을마다 순서와 모습이 조금씩 달라요."],"root":"문 안쪽과 바깥쪽에 서 보면 서로 다른 말이 필요해요.","need":["교실 문","작은 종이 두 장"],"steps":["문밖에 선 사람의 부탁과 안에 있는 사람의 대답을 한 줄씩 써요.","두 모둠이 읽고 자리를 바꿔요. 어떤 대답에 마음이 놓였나요?"],"keep":"처음 온 사람을 맞는 인사","church":"직접 만든 인사를 이번 주 교실 입구에 붙여 보세요.","care":"여기서 만든 대사는 우리 반의 글이에요. 현지 노랫말과 구분해 주세요.","name":"라스 포사다스","origin":"멕시코 · 푸에블라주 아틀릭스코의 나우아 공동체","title":"성탄을 앞두고 누구의 집 문을 두드릴까요?","time":"15분","src":[["멕시코 문화부","https://sic.cultura.gob.mx/ficha.php?table=festividad&table_id=706"]]},
+   "en":{"branch":"Catholic","when":"December 16–24","story":["For nine nights people remember Mary and Joseph looking for lodging. A group outside asks for shelter and voices inside answer in song.","In Atlixco a Nahua community chooses homes to visit and people to lead the singing. On Christmas Eve children lay a figure of Jesus in the manger. Customs vary by community."],"root":"It takes different words to ask at a door and to welcome someone in.","need":["A classroom door","Two slips of paper"],"steps":["Write one request from outside and one answer from inside.","Read in two groups and switch places. Which answer put you at ease?"],"keep":"A greeting for a newcomer","church":"Post a greeting written by the class at the entrance this week.","care":"Identify the words as your own. The local song has its own lyrics.","name":"Las Posadas","origin":"Mexico · A Nahua community in Atlixco, Puebla","title":"Whose door will the travelers knock on before Christmas?","time":"15 min","src":[["Mexico’s Ministry of Culture","https://sic.cultura.gob.mx/ficha.php?table=festividad&table_id=706"]]}},
+  {"id":"simbang","emb":"star","tags":["word"],"age":1,"seasons":["advent"],"date":{"fixed":"12-16"},
+   "ko":{"branch":"가톨릭","when":"12월 16일부터 24일까지 · 전날 저녁 미사는 15일부터","story":["어두운 하늘 아래 별 장식에 불이 켜지고 성당 안과 밖에 사람들이 모여요. 필리핀의 심방 가비는 성탄을 기다리며 아흐레 동안 드리는 미사예요.","마닐라 대교구는 새벽과 아침, 그리고 전날 저녁에 참여하는 이들을 위해 미사 시간을 따로 안내해요."],"root":"누군가에게는 하루를 여는 시간이고, 누군가에게는 하루를 마치는 시간이에요.","need":["성당 사진","12월 달력"],"steps":["사진에 보이는 하늘과 불빛으로 시간을 짐작해요.","16일부터 24일까지 손을 짚어 세고, 매일 아침 기억하고 싶은 한 사람을 떠올려요."],"keep":"달력에 표시한 아흐레","church":"다음에 만날 때 아침에 떠올린 사람에게 어떤 말을 하고 싶었는지 들어 보세요.","care":"미사에 참여할 때는 해당 본당의 안내를 확인하세요.","name":"심방 가비","origin":"필리핀 · 마닐라 가톨릭 대교구","title":"아직 해가 뜨지 않았는데 왜 성당에 모일까요?","time":"10분","src":[["마닐라 대교구","https://rcam.org/misa-de-aguinaldo-simbang-gabi-masses/"]]},
+   "en":{"branch":"Catholic","when":"December 16–24 · Anticipated evening Masses begin on December 15","story":["A star shines over a crowd outside the church. Simbang Gabi is a series of nine Masses in preparation for Christmas in the Philippines.","The Archdiocese of Manila gives times for dawn and morning Masses and for Masses on the preceding evenings."],"root":"Some people are starting their day together. Others are ending it.","need":["Church photographs","A December calendar"],"steps":["Use the sky and the lights in each photograph to guess the time.","Count the dates from the 16th to the 24th. Think of someone to remember each morning."],"keep":"Nine days marked on a calendar","church":"Next time you meet, ask what the children wanted to say to the people they remembered.","care":"Check the local parish schedule before attending.","name":"Simbang Gabi","origin":"Philippines · Roman Catholic Archdiocese of Manila","title":"Why gather at church before sunrise?","time":"10 min","src":[["Archdiocese of Manila","https://rcam.org/misa-de-aguinaldo-simbang-gabi-masses/"]]}},
+  {"id":"szopka","emb":"manger","tags":["craft"],"age":1,"seasons":["advent"],"date":{"thu":[12,1]},
+   "ko":{"branch":"성탄 전통","when":"12월 첫 목요일 · 중앙광장에 모이는 날","story":["아기 예수가 누운 구유 위로 크라쿠프의 탑이 솟아 있어요. 폴란드 크라쿠프의 제작자들은 자기 도시에 있는 집과 기념물의 모습을 따서 쇼프카를 만들어요.","12월 첫 목요일이면 제작자들이 중앙광장에 모여 저마다 만든 작품을 선보여요. 같은 도시를 보고도 어느 지붕을 고르는지, 창문을 어떻게 꾸미는지 조금씩 달라요."],"root":"성탄 이야기를 들려주는 작은 무대에 내 동네의 풍경이 들어와요.","need":["유네스코의 작품 사진","종이와 색연필"],"steps":["작품 하나를 골라 가장 눈에 띄는 탑과 가장 작은 인물을 찾아요.","우리 동네에서 눈에 익은 지붕을 하나 그리고 그 아래에 구유를 놓아 보세요."],"keep":"우리 동네 지붕 아래 그린 구유","church":"그림을 나란히 세워 두고 어느 건물을 떠올렸는지 맞혀 보세요.","care":"아이들이 그린 그림은 우리 동네의 성탄 풍경으로 소개해요.","name":"크라쿠프 쇼프카","origin":"폴란드 · 크라쿠프 구유 제작 공동체","title":"예수 탄생 장면에 왜 우리 동네 건물이 보일까요?","time":"25분","src":[["유네스코","https://ich.unesco.org/en/RL/nativityscene-szopka-tradition-in-krakow-01362"]]},
+   "en":{"branch":"Christmas tradition","when":"First Thursday of December · Gathering in the main square","story":["The towers of Kraków rise over the manger. Local makers borrow the shapes of houses and monuments in their city to build a szopka.","On the first Thursday in December they bring their work to the main square. Look at the different ways they choose roofs and decorate windows."],"root":"The streets of home become a setting for the Christmas story.","need":["UNESCO photographs","Paper and colored pencils"],"steps":["Pick one work and find a tall tower and a tiny figure.","Draw a familiar local roof and place a manger beneath it."],"keep":"A Nativity drawing set in your neighborhood","church":"Put the drawings together. Can anyone recognize the buildings?","care":"Describe the drawings as your neighborhood’s own Christmas scenes.","name":"Kraków szopka","origin":"Poland · Nativity scene makers in Kraków","title":"Why are local buildings in a Nativity scene?","time":"25 min","src":[["UNESCO","https://ich.unesco.org/en/RL/nativityscene-szopka-tradition-in-krakow-01362"]]}},
+  {"id":"timkat","emb":"basin","tags":["word"],"age":1,"seasons":["ordinary"],"date":{"ethiopian":"timkat"},
+   "ko":{"branch":"에티오피아 정교회","when":"1월 19일 또는 20일 · 전날부터 물가에 모여요","story":["에티오피아의 주현절 축제 팀카트는 예수님이 요르단강에서 세례받으신 일을 기념해요. 전날 사제들이 천에 싸인 성물인 타보트를 모시고 물가로 향하면 사람들이 뒤따라가요.","밤을 지새우며 기도하고 찬송해요. 이튿날 사제들이 축복한 물을 사람들에게 뿌리고 행렬은 다시 교회로 돌아갑니다."],"root":"교회에서 물가로, 다시 교회로 이어지는 길이 세례 이야기를 들려줘요.","need":["곤다르의 행렬 사진","종이와 연필"],"steps":["종이 양쪽에 교회와 물가를 그려요.","사진에서 양산과 물을 찾아보세요. 사람들이 오가는 길을 화살표로 표시해요."],"keep":"사진을 보고 그린 행렬 지도","church":"마가복음 1장 9절을 읽고 요르단강과 사진 속 곤다르가 서로 다른 곳임을 짚어 주세요.","care":"타보트와 축복 예식은 현지 교회가 소중히 여겨요. 사진을 보며 의미를 들어요.","name":"팀카트","origin":"에티오피아 · 정교회 본당 공동체","title":"행렬은 왜 교회에서 물가로 향할까요?","time":"15분","src":[["유네스코","https://ich.unesco.org/en/RL/ethiopian-epiphany-01491"],["에티오피아 무형유산 등록 자료","https://ich.unesco.org/doc/src/39370.pdf"]]},
+   "en":{"branch":"Ethiopian Orthodox","when":"January 19 or 20 · People gather on the eve of the feast","story":["Timkat remembers Jesus’ baptism in the Jordan. On the eve of the feast priests carry sacred tabots wrapped in cloth to the water. People follow.","After a night of prayer and song, priests sprinkle blessed water on the people. The procession returns to church."],"root":"A journey from church to water and back recalls a baptism.","need":["Photographs of the Gondar procession","Pencil and paper"],"steps":["Draw a church and a pool at opposite ends of the page.","Find the parasols and the water in the pictures. Add arrows to show the journey."],"keep":"A map of the procession","church":"Read Mark 1:9. Point out that the Jordan and Gondar are different places.","care":"Use the pictures to learn about the tabot and the blessing with respect.","name":"Timkat · Ethiopian Epiphany","origin":"Ethiopia · Orthodox parish communities","title":"Why does the procession go to the water?","time":"15 min","src":[["UNESCO","https://ich.unesco.org/en/RL/ethiopian-epiphany-01491"],["Ethiopian inventory of intangible heritage","https://ich.unesco.org/doc/src/39370.pdf"]]}},
+  {"id":"alfombras","emb":"leaf","tags":["craft","word"],"age":0,"seasons":["lent"],"date":{"rel":"easter","off":-7},
+   "ko":{"branch":"가톨릭","when":"종려주일부터 부활절 전날까지","story":["길바닥에 나비 한 마리가 나타났어요. 과테말라 안티과의 성주간 사진을 보면 이웃들이 색을 입힌 톱밥으로 커다란 융단을 만들고 있어요.","예수님의 수난과 죽음, 부활을 기억하는 주간이에요. 정성껏 만든 무늬는 행렬이 지나가면 흩어져요. 마지막 사진에 그 흔적이 남아 있어요."],"root":"잠깐만 남을 길을 위해서도 이웃이 함께 시간을 내요.","need":["사진 여섯 장","색종이 조각"],"steps":["완성된 길과 행렬이 지나간 뒤의 길을 먼저 비교해요.","두 사람씩 색종이로 무늬를 맞춘 다음, 걷어 내기 전에 누구를 위한 길인지 이야기해요."],"keep":"함께 만든 무늬에 붙일 이름","church":"무늬를 걷어 낸 뒤에도 기억나는 색을 하나씩 말해 보세요.","care":"보행로는 비워 두고 탁자 위에서 해요.","name":"성주간의 거리 융단","origin":"과테말라 · 지역 교회와 주민","title":"행렬이 지나가는 길에 어떤 무늬를 놓을까요?","time":"20분","src":[["유네스코","https://ich.unesco.org/en/RL/holy-week-in-guatemala-01854?RL=01854"]]},
+   "en":{"branch":"Catholic","when":"Palm Sunday through Holy Saturday","story":["There is a butterfly on the road. In photographs from Antigua, Guatemala, neighbors use dyed sawdust to make great carpets in the street.","Holy Week remembers the passion, death and resurrection of Jesus. The procession scatters the patterns as it passes. Look at the traces in the last picture."],"root":"Neighbors give their time to make a path that lasts only a little while.","need":["Six photographs","Pieces of colored paper"],"steps":["Compare a finished carpet with the street after the procession.","Make a pattern in pairs. Before gathering up the paper, discuss who the path is for."],"keep":"A name for a shared design","church":"Ask which colors people still remember after the paper is put away.","care":"Work on a table and keep paths clear.","name":"Holy Week street carpets · Alfombras","origin":"Guatemala · Parishes and their neighbors","title":"What patterns will the procession walk over?","time":"20 min","src":[["UNESCO","https://ich.unesco.org/en/RL/holy-week-in-guatemala-01854?RL=01854"]]}},
+  {"id":"watchnight","emb":"candle","tags":["word"],"age":2,"seasons":["christmas"],"date":{"fixed":"12-31"},
+   "ko":{"branch":"흑인 교회","when":"12월 31일 밤","story":["1862년 12월 31일 밤, 노예 신분이던 사람들과 자유인이던 아프리카계 미국인들이 함께 모였어요. 새해 첫날 노예해방선언이 발효된다는 소식을 기다렸어요.","선언은 남부의 반란 지역을 대상으로 했고, 그날 모든 사람이 자유를 얻은 것은 아니었어요. 미국 흑인 교회의 워치 나이트 예배에는 그 기다림과 자유를 향한 기도가 담겨 있어요."],"root":"똑같은 자정을 기다리면서도 누군가에게는 새해가 자유의 약속이었어요.","need":["칼턴의 그림","스미스소니언의 기록"],"steps":["그림에서 시계를 든 사람과 그를 바라보는 사람들을 찾아요.","1862년의 마지막 날과 1863년의 첫날을 나란히 쓰고, 그 사이 사람들이 기다린 소식을 적어 보세요."],"keep":"두 날짜 사이에 쓴 한 문장","church":"지금도 자유를 기다리는 이들을 위해 조용히 기도할 시간을 두세요.","care":"노예 역할을 나누어 연기하지 않아요. 이 예배에 담긴 흑인 공동체의 역사를 먼저 들어요.","name":"워치 나이트와 자유의 전야","origin":"미국 · 아프리카계 미국인 교회","title":"1862년의 마지막 밤, 사람들은 어떤 소식을 기다렸을까요?","time":"15분","src":[["스미스소니언 국립 아프리카계 미국인 역사문화박물관","https://nmaahc.si.edu/explore/stories/historical-legacy-watch-night"],["미국 국립문서기록관리청 · 노예해방선언","https://www.archives.gov/milestone-documents/emancipation-proclamation"]]},
+   "en":{"branch":"Black churches","when":"December 31 at night","story":["On December 31, 1862, enslaved and free African Americans gathered to await news that the Emancipation Proclamation would take effect on New Year’s Day.","The order applied to designated areas in rebellion. Freedom did not reach everyone that day. Watch Night in Black churches carries the memory of that vigil and its prayers for freedom."],"root":"For those keeping watch, midnight held a promise of freedom.","need":["Carlton’s painting","The Smithsonian account"],"steps":["Find the person holding a watch and the faces turned toward him.","Write the last day of 1862 and the first day of 1863 side by side. Between them, write the news people awaited."],"keep":"One sentence between two dates","church":"Leave a moment for quiet prayer for people still waiting for freedom.","care":"Listen to this history in the voices of Black communities. Avoid role-playing enslavement.","name":"Watch Night · Freedom’s Eve","origin":"United States · African American churches","title":"What news were people waiting for on the last night of 1862?","time":"15 min","src":[["Smithsonian National Museum of African American History and Culture","https://nmaahc.si.edu/explore/stories/historical-legacy-watch-night"],["US National Archives · Emancipation Proclamation","https://www.archives.gov/milestone-documents/emancipation-proclamation"]]}}
+];
+for (const {ko,en,tags,age,...meta} of additions) {
+  const m={...meta,...(EN?en:ko),gallery:fieldGallery(meta.id), documented:true};
+  active.push(m);
+  AGE[m.id]=age; TASTE[m.id]=tags;
+}
+const saemunan=PLACES.find(p=>p.id==="saemunan");
+if (saemunan) {
+  const gallery=fieldGallery("saemunan");
+  Object.assign(saemunan,{img:gallery[0].src,gallery,photoSrc:"commons",whole:true,
+    photoNote:EN?"Church exteriors and archival portraits. For the exhibition, see the church’s guide.":"새문안교회 건물과 역사 자료예요. 역사관 전시 안내는 아래 교회 홈페이지에서 볼 수 있어요."});
+}
+const gh=PLACES.find(p=>p.id==="ganghwamuseum");
+if(gh){
+  const gallery=fieldGallery(gh.id);
+  if(EN)gallery.forEach((g,i)=>g.credit=[g.credit[0],i?"Museum interior":"Museum exterior","Ganghwa County","KOGL Type 1"]);
+  Object.assign(gh,{img:gallery[0].src,gallery,whole:true,photoSrc:"county"});
+}
+// 상징 삽화는 장소 사진과 구별해 상세 설명에만 붙인다.
+const placeArt={"haman":{"src":"img/field-haman-1.jpg","pos":"50% 50%","cap":["이웃을 돌본 손양원 목사의 이야기에서 떠올린 장면이에요.","Inspired by Pastor Son’s care for his neighbors."],"credit":["ai","Google Flow · Nano Banana 3"]},"martyrs":{"src":"img/field-martyrs-1.jpg","pos":"50% 50%","cap":["이름이 전해지지 않은 이들을 기억하는 마음을 담았어요.","In remembrance of people whose names have been lost."],"credit":["ai","Google Flow · Nano Banana 3"]}};
+const museumLinks={"haman":[["기념관 안내","The memorial","https://sonyangwon.org/%EA%B8%B0%EB%85%90%EA%B4%80-%EC%95%88%EB%82%B4-2"],["손양원 생가","Pastor Son’s birthplace","https://sonyangwon.org/%EC%86%90%EC%96%91%EC%9B%90-%EC%83%9D%EA%B0%80"],["하늘사랑관","Heavenly Love Hall","https://sonyangwon.org/%ED%95%98%EB%82%98%EB%8B%98%EC%9D%98-%EC%82%AC%EB%9E%91%EA%B4%80"]],"martyrs":[["1전시실 · 순교","Gallery 1 · Martyrdom","https://martyr.or.kr/sub/sub03_01.php"],["2전시실 · 순교자라 불리다","Gallery 2 · Called Martyrs","https://www.martyr.or.kr/sub/sub03_02.php"]]};
+for(const p of PLACES) if(placeArt[p.id]){
+  const art=placeArt[p.id];
+  p.illustration={...art,cap:art.cap[EN?1:0]};
+  p.photoLinks=museumLinks[p.id].map(([ko,en,url])=>[EN?en:ko,url]);
+}
+
 const MAIN = new Set(Object.values(SEASONS).flatMap(s => [s.hand, s.together]));
 const FRONT_PLACES = ["ganghwa","yanghwajin","cheongna","kwon"];
 
@@ -857,12 +1075,30 @@ function seasonOf(t){
   return {key:"ordinary",start:add(pent,1),end:add(a1,-1),after:"성령강림절 후"};
 }
 function churchYear(t){const y=t.getFullYear();let s=advent1(y);if(t<s)s=advent1(y-1);return {start:s,end:add(advent1(s.getFullYear()+1),-1)};}
-function dateIn(m,y){if(!m.date)return null;const d=m.date;if(d.fixed){const [mm,dd]=d.fixed.split("-").map(Number);return at(y,mm-1,dd);}if(d.rel==="advent1")return add(advent1(y),d.off||0);if(d.rel==="easter")return add(easter(y),d.off||0);if(d.rel==="thanks")return thanksDay(y);if(d.sun){const a=at(y,d.sun[0]-1,1);return add(a,(7-a.getDay())%7+(d.sun[1]-1)*7);}return null;}   /* sun:[달, 몇째 주일] — 2026-12-15 조부모와 노인의 날(7월 넷째 주일) · 세계성찬주일(10월 첫 주일) 같은 행사를 더하며 */
+function dateIn(m,y){if(!m.date)return null;const d=m.date;
+  if(d.rel==="pascha") {
+    // 그리스 정교회 부활절. 율리우스력에서 부활절을 구한 뒤 양력으로 옮긴다.
+    const a=(19*(y%19)+15)%30, b=(2*(y%4)+4*(y%7)-a+34)%7;
+    return at(y,2,22+a+b+Math.floor(y/100)-Math.floor(y/400)-2);
+  }
+  // 에티오피아 교회력의 고정 축일을 양력으로 표시. 1900~2099년의 13일 차이와 세기 전환을 반영한다.
+  if(d.ethiopian) {
+    const jan=d.ethiopian==="timkat", prior=jan?y-1:y;
+    const offset=Math.floor(prior/100)-Math.floor(prior/400)-2;
+    return jan?at(y,0,6+offset+(y%4===0?1:0)):at(y,8,14+offset+(y%4===3?1:0));
+  }
+  if(d.thu){const [month,n]=d.thu,a=at(y,month-1,1);return add(a,(11-a.getDay())%7+7*(n-1));}
+  if(d.fixed){const [mm,dd]=d.fixed.split("-").map(Number);return at(y,mm-1,dd);}if(d.rel==="advent1")return add(advent1(y),d.off||0);if(d.rel==="easter")return add(easter(y),d.off||0);if(d.rel==="thanks")return thanksDay(y);if(d.sun){const a=at(y,d.sun[0]-1,1);return add(a,(7-a.getDay())%7+(d.sun[1]-1)*7);}return null;}   /* sun:[달, 몇째 주일] — 2026-12-15 조부모와 노인의 날(7월 넷째 주일) · 세계성찬주일(10월 첫 주일) 같은 행사를 더하며 */
 function nextDate(m,t){const a=dateIn(m,t.getFullYear());if(!a)return null;return a>=add(t,-2)?a:dateIn(m,t.getFullYear()+1);}
 /* 2026-12-15 하루가 아니라 한동안 하는 행사: 첫날이 지났어도 그 기간 안이면 지금 할 수 있어요.
    까닭: 12월 15일에 크리스팅글 준비 노트를 열면 성탄 전야가 아흐레 남았는데도 '다음은 2027년 12월 5일'로 나왔어요.
    도우미(ask-more.js)에만 있던 셈을 여기로 옮겨, 준비 노트와 도우미가 같은 것을 써요(지훈님 요청 16:27 '같은 자료 파일 하나를 도우미도 읽게'). 기간이 있는 행사를 더하면 여기에 한 줄 적어 주세요. */
-const SPAN = { christingle: y => [advent1(y), at(y, 11, 24)], manger: y => [advent1(y), at(y + 1, 0, 6)], lentbox: y => [add(easter(y), -46), add(easter(y), -7)], vbs100: y => [at(y, 6, 15), at(y, 7, 20)] };   /* vbs100(2026-12-15): 여름방학 동안 */
+const SPAN = {
+  kettle:y=>[at(y,11,1),at(y,11,31)], // 모금 시즌을 달 단위로만 표시한다.
+  posadas:y=>[at(y,11,16),at(y,11,24)], simbang:y=>[at(y,11,16),at(y,11,24)],
+  alfombras:y=>[add(easter(y),-7),add(easter(y),-1)],
+  creation:y=>[at(y,8,1),at(y,9,4)],
+  christingle: y => [advent1(y), at(y, 11, 24)], manger: y => [advent1(y), at(y + 1, 0, 6)], lentbox: y => [add(easter(y), -46), easter(y)], vbs100: y => [at(y, 6, 15), at(y, 7, 20)] };   /* vbs100(2026-12-15): 여름방학 동안 */
 function till(m,t){const f=SPAN[m.id];if(!f)return null;for(const y of [t.getFullYear()-1,t.getFullYear()]){const [a,b]=f(y);if(t>=a&&t<=b)return b;}return null;}
 const md = d => EN ? `${EN.months[d.getMonth()]} ${d.getDate()}` : `${d.getMonth()+1}월 ${d.getDate()}일`, ymd = d => EN ? `${md(d)}, ${d.getFullYear()}` : `${d.getFullYear()}년 ${md(d)}`;
 function seasonStart(key,t){const cy=churchYear(t);let d=cy.start;while(d<=cy.end){const z=seasonOf(d);if(z.key===key)return z;d=add(z.end,1);}return null;}
@@ -883,7 +1119,10 @@ FP.add.concat({gallery:[FP.bethel]}).forEach(p=>(p.gallery||[]).forEach(g=>{cons
 /* 절기 코스의 명화는 그 코스에서 쓰는 작은 판(-t, 560×420)을 함께 써요. 같은 그림을 하나 더 만들지 않으려고요 (2026-12-15) */
 "emmaus-1 emmaus-2 galilee-1 ruth-1 ruth-2 ruth-3 john-1 john-2 john-3 elders-1 potato-1 potato-2 potato-3 potato-4 vbs100-1 vbs100-2 vbs100-3 lammas-1 lammas-2 lammas-3 lammas-4 grape-1 grape-2 lovefeast-1 lovefeast-2 worldbread-1 worldbread-2 worldbread-3 stones-1 stones-2 stones-3 samaritan-1 samaritan-2 samaritan-3".split(" ").forEach(f => BIGPIC.add(f));   /* 2026-12-15 지훈님이 받아 주신 행사 그림 — 큰 판과 작은 판(-s) */
 "water-1 dongju-1 dongju-2 dongju-3 dongju-4 jemulpo-1 jemulpo-2 camera-1 bell-1 hankie-1 wheels-1 wheels-2 wheels-3 samuel-1 samuel-2 samuel-3 meskel-1 meskel-2 meskel-3 translate-1 translate-2 type-1 type-2 type-3 braille-1 braille-2 seal-1 seal-2 seal-3 pinwheel-2 galilee-2 ruth-4 elders-2".split(" ").forEach(f => BIGPIC.add(f));   /* 2026-12-15 밤에 더한 행사 그림 — 큰 판과 작은 판(-s) */
+Object.values(fields).flat().forEach(p=>BIGPIC.add(p.src.slice(4,-4)));
 const COURSEPIC = new Set("ep1-piero east3-caravaggio east4-witz advent2-visitation xmas2-rembrandt ep4-bellini pt4-tintoretto pt3-vangogh".split(" "));
+// 2026-12-19 장소 사진 중 작은 파일이 따로 없는 27장은 원본 경로를 유지한다.
+"go-myeongdong-2 go-myeongdong-3 go-myeongdong-4 go-anglican-2 go-anglican-3 go-jeoldusan-2 go-jeoldusan-3 go-gongseri-2 go-gongseri-3 go-gongseri-4 go-solmoe-2 go-solmoe-3 go-solmoe-4 go-haemi-2 go-haemi-3 go-jeondong-2 go-jeondong-3 go-sorokdo-2 go-sorokdo-3 go-gyesan-2 go-gyesan-3 go-isidore-2 go-isidore-3 go-baeron-2 go-baeron-3 go-daegujeil-2 go-bangju-2".split(" ").forEach(f=>BIGPIC.delete(f));
 function thumb(s){const m=/^img\/([^/]+)\.jpg$/.exec(s||"");return m&&BIGPIC.has(m[1])?`img/${m[1]}-s.jpg`:m&&COURSEPIC.has(m[1])?`img/${m[1]}-t.jpg`:s;}
 /* 사진에서 보일 곳. "fit"(여백 두고 통째로)과 "tall"(흐린 배경 위에 통째로)은 자르지 않습니다 */
 /* 공공누리 제3유형 사진은 고치면 안 돼서, 목록의 작은 사진에서도 자르지 않고 통째로 보여요 (2026-12-15 가 볼 곳 사진을 더하며) */
@@ -894,5 +1133,5 @@ const posOf=p=>(p&&p.pos&&p.pos!=="fit"&&p.pos!=="tall"?p.pos:"50% 50%")+(noCut(
 const WD = ["일","월","화","수","목","금","토"], wd = d => EN && EN.wd ? EN.wd[d.getDay()] : WD[d.getDay()];
 const dayLabel = d => EN ? `${md(d)} (${wd(d)})` : `${md(d)}(${wd(d)})`;
 
-return { ART, MAKE, PLACES, SEASONS, FEEL, BORROW, TASTE, FP, AGE, ageT, MAIN, FRONT_PLACES, COURSES, thumb, posOf, DAY, at, add, easter, advent1, seasonOf, churchYear, dateIn, nextDate, till, md, ymd, WD, wd, dayLabel, seasonStart };
+return { ART, MAKE:active, RETIRED, PLACES, SEASONS, FEEL, BORROW, TASTE, FP, AGE, ageT, MAIN, FRONT_PLACES, COURSES, thumb, posOf, DAY, at, add, easter, advent1, seasonOf, churchYear, dateIn, nextDate, till, md, ymd, WD, wd, dayLabel, seasonStart };
 };
