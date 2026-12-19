@@ -37,6 +37,52 @@ window.createFeelDesk = function({box,context,topics,inp,go,logEl,lim,soon,seaso
   let historyKey='', activeTrack=null;
   const seasonName=SEASONS[CUR.key].name;
   const chooseArt=()=>ART.find(a=>a.id===SEASONS[CUR.key].art) || ART.find(a=>a.id===CUR.art);
+  // 원자료의 care에는 안전 수칙과 해설이 섞여 있다. 확인한 해설 문장만 분리하고
+  // 새로 추가되거나 분류되지 않은 문장은 항상 주의 쪽에 먼저 표시한다.
+  const references={
+    'art:angelico':/^(마리아를 높이는|'하나님이 사람에게)/,
+    'art:elgreco':/^(교회마다 성령의|'처음 교회가)/,
+    'art:thomas':/^(성경에는 도마가|화가가 상상한)/,
+    'make:worldbread':/^(이 식탁은 성찬|성찬에 누가)/,
+    'make:lovefeast':/^성찬과 헷갈리지/,
+    'make:emmaus':/^이 빵은 성찬/,
+    'make:lammas':/^성찬이 아니라/,
+    'make:posadas':/^(여기서 만든 대사는|현지 노랫말과)/,
+    'make:szopka':/^아이들이 그린 그림은/,
+    'make:timkat':/^(타보트와 축복|사진을 보며 의미)/,
+    'go:geumsan':/^(ㄱ자 모양은|그 시절 이야기)/,
+    'go:dudong':/^(ㄱ자 모양은|그 시절 이야기)/,
+    'go:history':/^(개신교 역사가|천주교 이야기는)/,
+    'go:ganghwa':/^(성공회 성당 안에는|아이들이 물으면 교회마다)/,
+    'go:saemunan':/^'첫 교회'라는 말은/,
+    'go:naeri':/^'첫 교회'라는 말은/,
+    'go:nabawi':/^김대건 신부가 배에서/,
+    'go:baeron':/^(편지에는 박해를|토굴과 초가집은)/,
+    'go:pearlbuck':/^선교에 대한 펄 벅의/,
+    'go:haman':/^여순사건은 지금도/
+  };
+  function notices(key,text,style='pc-warning') {
+    if(!text)return '';
+    const safety=[],notes=[];
+    for(const sentence of text.trim().split(/(?<=[.!?])\s+/)) {
+      (references[key]?.test(sentence)?notes:safety).push(sentence);
+    }
+    const line=(items,type,icon,label)=>items.length
+      ? '<span class="'+style+' '+type+'"><span class="pc-notice-label">'+svg(icon)+label+'</span> '+esc(items.join(' '))+'</span>' : '';
+    return line(safety,'pc-safety','care',key.startsWith('go:')?'방문 전 확인':'안전 안내')
+      +line(notes,'pc-reference','book','해설 참고');
+  }
+  // 공용 추천 카드의 한 문장 미리보기에서 뒤에 있는 안전 수칙도 빠지지 않게 한다.
+  function labelCards(root) {
+    for(const el of root.querySelectorAll('.am-card[data-open] .c:not(.pc-notices)')){
+      const key=el.closest('.am-card').dataset.open;
+      const [kind,id]=key.split(':');
+      const care=({art:ART,make:MAKE,go:PLACES})[kind]?.find(x=>x.id===id)?.care;
+      if(!care)continue;
+      el.classList.add('pc-notices');
+      el.innerHTML=notices(key,care,'pc-care');
+    }
+  }
   function feature(it) {
     const d=MAKE.find(m=>it.open==='make:'+m.id);
     if(!d) return cards([it]);
@@ -48,7 +94,7 @@ window.createFeelDesk = function({box,context,topics,inp,go,logEl,lim,soon,seaso
         <span class="pc-cover">${it.img?'<img src="'+esc(it.img)+'" alt="" style="object-position:'+esc(it.pos||'50% 50%')+'">':svg('candle')}${alt?'<small>'+alt+'</small>':''}</span>
         <span class="pc-details"><span class="pc-date">${esc(date)}</span>
           <strong>${esc(it.name)}</strong><span class="pc-meta">${svg('time')}${esc(d.time)}${svg('group')}${esc(FD.ageT(d))}</span>
-          ${d.care?'<span class="pc-care">'+svg('care')+'<span>'+esc(d.care)+'</span></span>':''}
+          ${notices(it.open,d.care,'pc-care')}
         </span>
         <span class="pc-arrow">${svg('next')}</span>
       </button>
@@ -83,6 +129,7 @@ window.createFeelDesk = function({box,context,topics,inp,go,logEl,lim,soon,seaso
       ? '<div class="pc-origin">'+svg('book')+'작품 노트에서 찾은 내용</div>' : '';
     const fold=(label,body)=>'<details class="pc-more"><summary>'+esc(label)+'</summary>'+esc(body)+'</details>';
     const parts=rows.map(([key,text],i)=>{
+      if(key==='조심할 점' && subject?.facts.care===text)return notices(subject.key,text);
       const label=art && key==='사진 설명'?'그림 설명':key;
       let short=text,more='';
       if(label==='이야기' && i>0) return fold('이야기 읽기',text);
@@ -198,7 +245,7 @@ window.createFeelDesk = function({box,context,topics,inp,go,logEl,lim,soon,seaso
       <h3>${esc(c.name)}</h3>
       <p class="pc-deck">${esc(text||'')}${art?.where?'<span class="pc-museum">'+esc(art.where)+'</span>':''}</p>
       ${d?'<div class="pc-facts">'+details.map((v,i)=>v?'<span>'+svg(['soon','time','group'][i])+esc(v)+'</span>':'').join('')+'</div>':''}
-      ${f.care?'<div class="pc-warning">'+svg('care')+'<span>'+esc(f.care)+'</span></div>':''}`;
+      ${notices(c.key,f.care)}`;
   }
   function sync(force=false) {
     if(firstShow)return;
@@ -278,6 +325,7 @@ window.createFeelDesk = function({box,context,topics,inp,go,logEl,lim,soon,seaso
       });
       go.innerHTML='보내기'+svg('send');
       home();
+      labelCards(front);
       const observer=new MutationObserver(()=>sync());
       observer.observe(topics,{attributes:true,attributeFilter:['data-item']});
       observer.observe(row.querySelector('img'),{attributes:true,attributeFilter:['src']});
@@ -340,6 +388,11 @@ window.createFeelDesk = function({box,context,topics,inp,go,logEl,lim,soon,seaso
     if(firstShow || chat)return;
     chat=true;layout();
   }
+  new MutationObserver(changes=>{
+    for(const change of changes)for(const node of change.addedNodes){
+      if(node.nodeType===1)labelCards(node);
+    }
+  }).observe(logEl,{childList:true,subtree:true});
   bindControls();
   return {intro,beforeBubble,factsHtml,showChat};
 };
