@@ -1,5 +1,5 @@
 /* 절기와 그림 도우미 · 행사 노트
- * 메모리에만 체크 상태를 둔다. 원문 항목과 동일한 답만 노트로 보여 주며
+ * 준비물 체크만 행사별로 브라우저에 저장한다. 원문 항목과 동일한 답만 노트로 보여 주며
  * 검색, 일반 대화, 경고와 보호 안내는 기존 도우미의 대화창을 사용한다.
  */
 'use strict';
@@ -20,7 +20,8 @@ window.createFeelMobile = function({box,context,topics,inp,logEl,lim,FULL,en,L,r
     if(text!=null)el.textContent=text;
     return el;
   };
-  const checks=new Map(),answered=new Set(), anchors=[];
+  const unsaved=new Map(),answered=new Set(), anchors=[];
+  let needIds=[],koNeeds;
   let ready=false,active=false,pc=false,chat=false,preferChat=false,half=false,large=false;
   let current=null,event=null,stamp='',historyKey='',showAll=true,pictures=[],viewIndex=0;
   const full=()=>FULL.matches || !!document.querySelector('meta[name="qp-mobile"]');
@@ -176,6 +177,7 @@ window.createFeelMobile = function({box,context,topics,inp,logEl,lim,FULL,en,L,r
        <div id="time">${icon('timeIcon')}<span>${L('활동 시간','Activity time')}</span><strong></strong></div>
       </div>
       <ul id="items"></ul>
+      <p id="saveWarning" role="status" hidden>${L('이 브라우저에 저장할 수 없어 지금 열린 페이지에서만 체크가 유지돼요.','This browser could not save your checklist. Changes last only while this page is open.')}</p>
      </div>
     </div>
     <div id="second">
@@ -203,6 +205,7 @@ window.createFeelMobile = function({box,context,topics,inp,logEl,lim,FULL,en,L,r
  <button class="line" id="new">${L('새 대화','New chat')}</button>
  <button class="line" id="detach">${L('전체 자료로','All materials')}</button>
  <button class="line" id="half">${L('창 줄여서 자료 보기','View material in split view')}</button>
+ <p id="saveInfo">${L('준비물 체크는 이 브라우저에 저장돼요. 새 대화를 시작해도 남아 있어요.','Your checklist stays in this browser, even when you start a new chat.')}</p>
  <p>${L('고르는 일만 AI가 하고, 안내는 이 방에 적힌 그대로예요.','AI only does the picking. The details come from this room.')}</p>
 </dialog>
 <dialog id="gallery" aria-labelledby="photoTitle">
@@ -272,8 +275,43 @@ window.createFeelMobile = function({box,context,topics,inp,logEl,lim,FULL,en,L,r
     host.classList.toggle('fm-large',large);
     $('#font').textContent=large?L('글자 기본 크기로 보기','Standard text'):L('글자 크게 보기','Larger text');
   }
-  function count(){
-    const n=checks.get(event.id)?.size||0,total=event.need.length;
+  // 순번을 저장하면 준비물이 추가되거나 순서가 바뀔 때 다른 항목에 체크가 붙는다.
+  // 양쪽 목록의 길이가 같을 때는 한국어 원문의 항목 이름을 한영 공통 키로 쓴다.
+  function materialIds(m){
+    if(en && !koNeeds)koNeeds=new Map(window.FEEL_DATA(null).MAKE.map(x=>[x.id,x.need]));
+    const original=en?koNeeds.get(m.id):m.need;
+    const names=original?.length===m.need.length?original:m.need.map(t=>'en:'+t);
+    const seen=new Map();
+    return names.map(t=>{
+      const name=t.trim().normalize('NFC'),n=seen.get(name)||0;
+      seen.set(name,n+1);
+      return n?name+'\n'+n:name;
+    });
+  }
+  const storageKey=()=> 'feel-materials:v1:'+event.id;
+  function readChecks(){
+    const key=storageKey();
+    if(unsaved.has(key))return unsaved.get(key);
+    try{
+      const saved=JSON.parse(localStorage.getItem(key));
+      return new Set(Array.isArray(saved)?saved.filter(id=>needIds.includes(id)):[]);
+    }catch{return new Set()}
+  }
+  function updateCheck(id,checked){
+    const key=storageKey(),set=readChecks();
+    if(checked)set.add(id);else set.delete(id);
+    try{
+      if(set.size)localStorage.setItem(key,JSON.stringify([...set]));
+      else localStorage.removeItem(key);
+      unsaved.delete(key);
+    }catch{unsaved.set(key,set)}
+    restoreChecks(set);
+  }
+  function restoreChecks(set=readChecks()){
+    $('#items').querySelectorAll('input').forEach((el,i)=>{el.checked=set.has(needIds[i])});
+    $('#saveWarning').hidden=!unsaved.has(storageKey());
+    $('#saveInfo').hidden=unsaved.has(storageKey());
+    const n=set.size,total=event.need.length;
     $('#progress').textContent=n+' / '+total;
     $('#progress').setAttribute('aria-label',en?n+' of '+total+' ready':total+'개 중 '+n+'개 준비');
   }
@@ -293,19 +331,18 @@ window.createFeelMobile = function({box,context,topics,inp,logEl,lim,FULL,en,L,r
     return 'case';
   }
   function lists(){
-    const set=checks.get(event.id)||new Set();
-    checks.set(event.id,set);
+    needIds=materialIds(event);
     const items=event.need.map((t,i)=>{
       const li=node('li'),label=node('label','check'),input=node('input'),holder=node('span','box');
-      input.type='checkbox';input.checked=set.has(i);
-      input.onchange=()=>{if(input.checked)set.add(i);else set.delete(i);count()};
+      input.type='checkbox';input.autocomplete='off';
+      input.onchange=()=>updateCheck(needIds[i],input.checked);
       holder.innerHTML=icon('check');
       label.append(input,holder,node('span','item',t));
       const id=art(t);
       if(id)label.insertAdjacentHTML('beforeend',icon(id,'art'));
       li.append(label);return li;
     });
-    $('#items').replaceChildren(...items);count();
+    $('#items').replaceChildren(...items);restoreChecks();
     $('#steps ol').replaceChildren(...event.steps.map((text,i)=>{
       const li=node('li'),number=node('span','dot',i+1);
       number.setAttribute('aria-hidden','true');
@@ -436,7 +473,7 @@ window.createFeelMobile = function({box,context,topics,inp,logEl,lim,FULL,en,L,r
       $('.music').toggleAttribute('hidden',!/노래|찬양|새벽송|노랫|carol|singing/i.test(m.name+' '+m.title));
       $('.holly').toggleAttribute('hidden',!m.seasons?.some(k=>['advent','christmas'].includes(k)));
       lists();
-    }
+    }else if(opening)restoreChecks();
     photo();refreshNote();updateSize();
     $('nav').replaceChildren(...context.chips(c).map(([k,label])=>{
       const b=node('button','',label);b.type='button';b.dataset.key=k;
@@ -449,10 +486,14 @@ window.createFeelMobile = function({box,context,topics,inp,logEl,lim,FULL,en,L,r
     }
   }
   function reset(){
-    checks.clear();showAll=true;answered.clear();preferChat=false;historyKey='';current=null;half=false;sync();
+    showAll=true;answered.clear();preferChat=false;historyKey='';current=null;half=false;sync();
   }
   function bind(){
     const options=$('#options'),gallery=$('#gallery');
+    window.addEventListener('storage',e=>{
+      if(active && (e.key===null||e.key===storageKey()))restoreChecks();
+    });
+    window.addEventListener('pageshow',()=>{if(active)restoreChecks()});
     inp.addEventListener('focus',()=>$('#app').classList.add('typing'));
     inp.addEventListener('blur',()=>$('#app').classList.remove('typing'));
     $('#mode').onclick=()=>{preferChat=!chat;mode(preferChat)};
