@@ -154,13 +154,13 @@ html.big #sheet .qa-box,html.big #sheet .qa-fab{zoom:calc(1 / 1.14)}
   const topics = $q("#qaSubjectQuick");
   const same = el => { if (typeof keepSize === "function") keepSize(el); el.__mfs = 1; };   /* 휴대폰판이 글씨를 제각각 키우지 않게 */
   same(box); same(fab); same($q("#qaTip"));
-  const add = (who, html) => { const el = document.createElement("div"); el.className = "qa-b " + who + (who !== "me" && html.includes('class="qa-say"') ? " say" : ""); el.innerHTML = html; logEl.appendChild(el); if (typeof guardImgs === "function") guardImgs(el); same(el);
+  const add = (who, html) => { const el = document.createElement("div"); el.className = "qa-b " + who + (who !== "me" && html.includes('class="qa-say"') ? " say" : ""); el.innerHTML = html; pcDesk?.beforeBubble(who); logEl.appendChild(el); if (typeof guardImgs === "function") guardImgs(el); same(el);
     let top = el; for (let p = el.previousElementSibling; p; p = p.previousElementSibling) if (p.classList.contains("me")) { top = p; break; }
     logEl.scrollTop = who === "bot" ? Math.max(0, top.offsetTop - 10) : who === "bot hi" ? 0 : logEl.scrollHeight; return el; };
   const say = s => `<p class="qa-say">${esc(s)}</p>`;
   const cards = M.cards;
   const subjectText = (s, q) => (s ? "<small>"+esc(s.label)+"</small>" : "") + esc(q);
-  const factsHtml = rows => '<div class="qa-say">'+rows.map(([label,text]) =>
+  const factsHtml = (rows, subject, q) => pcDesk ? pcDesk.factsHtml(rows,subject,q) : '<div class="qa-say">'+rows.map(([label,text]) =>
     '<span class="qa-fact">'+(label ? '<b>'+esc(label)+'</b>' : '')+esc(text)+'</span>').join("")+'</div>';
   const share = picks => [L("함께 살펴볼 곳과 행사예요", "Places and events to look at together"), M.share(picks), "", L("그림과 질문 노트 '절기와 그림'의 AI 도우미가 골랐어요.", "Picked by the AI helper of 'Seasons & Art'.")].join("\n");
   /* 자료 길잡이 도우미로 이어 주기 */
@@ -185,7 +185,9 @@ html.big #sheet .qa-box,html.big #sheet .qa-fab{zoom:calc(1 / 1.14)}
   }
   const EX = en ? [["A day trip in Jeonju with children", "Where could we go for a day in Jeonju with elementary school children?"], ["Something for the Sunday before Christmas", "Is there an event we could do on the Sunday before Christmas?"], ["Where can we go on a Sunday afternoon?", "Where in Seoul can we go on a Sunday afternoon after church?"]]
     : [["초등부와 전주 하루 나들이", "초등부 아이들과 전주에 하루 나들이 가려는데 어디가 좋을까요?"], ["성탄 전 주일에 할 행사", "성탄 전 주일에 아이들과 할 만한 행사가 있나요?"], ["주일 오후, 서울에서 갈 곳", "주일 예배 마치고 오후에 서울에서 중고등부와 갈 만한 곳이 있나요?"]];
-  function intro() { const s = soon(9).slice(0, 2);
+  function intro() {
+    if (pcDesk) return pcDesk.intro();
+    const s = soon(9).slice(0, 2);
     const hi=add("bot context-hi",say(L("보고 계신 자료에서 무엇이 궁금하세요?", "What would you like to know about this item?")));
     hi.append(topics);
     topics.style.marginLeft="41px";
@@ -222,13 +224,13 @@ html.big #sheet .qa-box,html.big #sheet .qa-fab{zoom:calc(1 / 1.14)}
     const subject = fields ? attached : null;
     if (fields?.length) {
       if (!topic) { inp.value=""; size(); context.sent(); }
-      add("me",subjectText(subject,q)); add("bot",factsHtml(fields));
+      add("me",subjectText(subject,q)); add("bot",factsHtml(fields,subject,q));
       last=null;
       return;
     }
     if (aiOff()) { keep(); barOff(); return; }
     if (!c.ok) { if (count(false)) barRest(); else bar(L("어디로, 누구와 가시는지 한 문장만 적어 주세요.", "Please write one sentence about where and with whom.")); return; }
-    const key = (subject?.stamp || (nearby ? attached.key : ""))+"|"+keyOf(q); if (last && last.key === key && last.el.isConnected) { if (count(false)) { barRest(); return; } inp.value = ""; size(); logEl.scrollTop = Math.max(0, (last.el.previousElementSibling || last.el).offsetTop - 10); bar(L("조금 전에 답해 드린 물음이에요. 그 답을 다시 보여 드려요.", "You just asked this. Here is that answer again.")); return; }
+    const key = (subject?.stamp || (nearby ? attached.key : ""))+"|"+keyOf(q); if (last && last.key === key && last.el.isConnected) { if (count(false)) { barRest(); return; } inp.value = ""; size(); pcDesk?.showChat(); logEl.scrollTop = Math.max(0, (last.el.previousElementSibling || last.el).offsetTop - 10); bar(L("조금 전에 답해 드린 물음이에요. 그 답을 다시 보여 드려요.", "You just asked this. Here is that answer again.")); return; }
     const no = count(true); if (no) { keep(); if (no === "day") bar(L("오늘은 AI가 답할 수 있는 만큼 다 답해 드렸어요. 위의 단추로는 계속 보실 수 있어요.", "That's all the AI can answer today. The buttons above still work."), true); else barRest(); return; }
     busy = true; barHide(); inp.value = ""; size(); go.disabled = true; const m = hide(q);
     context.sent(); add("me", subjectText(subject || (nearby ? attached : null),q)); if (rs.length) add("bot", riskHtml(rs));
@@ -267,7 +269,7 @@ html.big #sheet .qa-box,html.big #sheet .qa-fab{zoom:calc(1 / 1.14)}
         if (!selected && sort.kinds.length && sort.care !== "now" && !(sort.ask && BOOKS.test(q))) ans = await M.answer({ q:nearby ? askText : q, text:askText, sort, past:nearby ? [] : log.slice(-3), post, sig: ct.signal, onPart: sort.care ? null : onPart }).catch(e => { if (e.d) { bad(e.d); return []; } throw e; }); } }
     catch (e) { err = ct.why === "stop" ? L("멈췄어요.", "Stopped.") : ct.why ? L("답이 너무 늦어져서 멈췄어요.", "It took too long, so I stopped.") : navigator.onLine === false ? L("인터넷이 끊겨 있어요.", "You are offline.") : L("AI가 지금 답하지 못했어요.", "The AI could not answer just now."); }
     clearTimeout(late); if (ct.why === "new") return; wait.remove(); busy = false; ctl = null; go.disabled = false; if (sec && why !== "total" && !off()) { rest(sec, why); barRest(); }
-    if (selected && !err) { const el=add("bot",factsHtml(selected));last={key,el};return; }
+    if (selected && !err) { const el=add("bot",factsHtml(selected,subject,q));last={key,el};return; }
     if (parts.length && ct.why) { add("bot",say(err || L("나머지 조회를 멈췄어요.","Stopped the remaining search."))); return; }
     if (err) { add("bot", say(`${err} ${L("위의 '지역으로 찾기'나 '다가오는 행사'로 보셔도 돼요.", "You can also use the buttons above.")}`) + (why === "total" ? "" : `<div class="qa-more"><button type="button" data-retry data-ask="${esc(q)}">${L("다시 물어보기", "Ask again")}</button></div>`)); return; }
     /* 낱말로는 못 잡았지만 지금 도움이 급한 아이 이야기면: 나들이나 그림 대신 도움 받을 곳부터 */
@@ -305,7 +307,14 @@ html.big #sheet .qa-box,html.big #sheet .qa-fab{zoom:calc(1 / 1.14)}
   };
   const place = (x, y, w, h) => { w = Math.max(320, Math.min(w, innerWidth - 16)); h = Math.max(360, Math.min(h, innerHeight - 16)); const vh = box.classList.contains("min") ? box.offsetHeight : h; x = Math.max(8, Math.min(x, innerWidth - w - 8)); y = Math.max(8, Math.min(y, innerHeight - vh - 8)); Object.assign(box.style, { left: x + "px", top: y + "px", right: "auto", bottom: "auto", width: w + "px", height: box.classList.contains("min") ? "" : h + "px" }); box.dataset.h = h; alignArrows(); };
   const keepWin = () => { if (!FULL.matches && !box.hidden && !box.classList.contains("max")) save(WK, { x: num(box.style.left), y: num(box.style.top), w: num(box.style.width), h: num(box.dataset.h) }); };
-  const start = () => { if (FULL.matches) { box.classList.remove("min", "max"); box.removeAttribute("style"); return; } const s = load(WK, null), w = s && s.w ? s.w : $q('#sheet').open ? Math.max(320,Math.min(420,(innerWidth-$q('#sheet').offsetWidth)/2-28)) : 420, h = s && s.h ? s.h : Math.min(700, innerHeight - 48); place(s && s.w ? s.x : innerWidth - w - 24, s && s.w ? s.y : innerHeight - h - 24, w, h); };
+  const start = () => {
+    if (FULL.matches) { box.classList.remove("min", "max"); box.removeAttribute("style"); return; }
+    const s = load(WK,null), sheet=$q('#sheet');
+    const normal=pcDesk ? 520 : 420;
+    const w=s?.w || (sheet.open ? (pcDesk ? 496 : Math.max(320,Math.min(420,(innerWidth-sheet.offsetWidth)/2-28))) : normal);
+    const h=s?.h || Math.min(pcDesk ? 810 : 700,innerHeight-48);
+    place(s?.w ? s.x : innerWidth-w-24, s?.w ? s.y : innerHeight-h-24, w, h);
+  };
   const drag = (el, cls, mv) => el.addEventListener("pointerdown", e => { if (FULL.matches || e.button !== 0 || e.target.closest("button") || box.classList.contains("max")) return; e.preventDefault(); const r = { x: num(box.style.left), y: num(box.style.top), w: num(box.style.width), h: num(box.dataset.h), a: e.clientX, b: e.clientY }; try { el.setPointerCapture(e.pointerId); } catch (x) {} document.documentElement.classList.add(cls);
     const on = v => mv(r, v.clientX - r.a, v.clientY - r.b), up = () => { el.removeEventListener("pointermove", on); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up); document.documentElement.classList.remove(cls); keepWin(); }; el.addEventListener("pointermove", on); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up); });
   drag(box.querySelector(".qa-top"), "qa-drag", (r, x, y) => place(r.x + x, r.y + y, r.w, r.h)); drag($q("#qaGrip"), "qa-size", (r, x, y) => place(r.x, r.y, r.w + x, r.h + y));
@@ -359,5 +368,8 @@ html.big #sheet .qa-box,html.big #sheet .qa-fab{zoom:calc(1 / 1.14)}
   /* 자료 길잡이 도우미에서 넘어온 물음(주소 끝 ?ask=1): 창을 열고 그 물음을 이어 받아요 */
   if (/[?&]ask=1(&|$)/.test(location.search)) setTimeout(() => { open(); let n = null; try { n = JSON.parse(sessionStorage.getItem("qp-ask-next") || "null"); sessionStorage.removeItem("qp-ask-next"); } catch (e) {} if (n && n.q && Date.now() - n.t < 120000) run(String(n.q),"",true); }, 0);
 
+  // 자료 길잡이 PC판과 같은 기준. m/에서 불러온 본문과 영어판은 원래 창을 유지한다.
+  const pcDesk = !en && !FULL.matches && !$q('meta[name="qp-mobile"]') && matchMedia("(any-hover:hover)").matches
+    ? window.createFeelDesk?.({box, context, topics, inp, go, logEl, lim, soon, seasonItems, cards, EX, MX, close, isBusy:()=>busy}) : null;
   window.FEEL_ASK = { M, post, open, close, run, hide, log };   /* 점검할 때 써요 */
 })();
