@@ -121,7 +121,7 @@ const make = (FD, en, opt) => {
   /* 하루가 아니라 한동안 하는 행사(크리스팅글 · 구유 · 사순절 상자)의 끝 날. 셈은 feel-data.js의 SPAN에 있어요(2026-12-15 옮김) */
   const till = m => FD.till ? FD.till(m, TODAY) : null;
   const when = m => till(m) || nextDate(m, TODAY);   /* 거를 때 쓰는 날 */
-  const whenTxt = m => { const e = till(m), d = nextDate(m, TODAY); return e ? L(`지금부터 ${dayLabel(e)}까지`, `From now until ${dayLabel(e)}`) : d ? day(d) : L("언제든", "Any time"); };
+  const whenTxt = m => { if(m.id==="kettle") return L("12월 · 해마다 달라요","December · dates vary"); const e = till(m), d = nextDate(m, TODAY); return e ? L(`지금부터 ${dayLabel(e)}까지`, `From now until ${dayLabel(e)}`) : d ? day(d) : L("언제든", "Any time"); };
 
   /* ---------- 이어지는 카드 (처음 만나는 기독교 문화) ---------- */
   const cardUrl = id => window.QPBridge && QPBridge.cardbookUrl ? QPBridge.cardbookUrl(id) : `https://christculture.net/#c-${id}`;
@@ -141,7 +141,7 @@ const make = (FD, en, opt) => {
       return { id, kind: "go", name: p.name, sub: [p.area, p.visit].filter(Boolean).join(" · "), care: p.care, img: g && thumb(g.src), pos: g && posOf(g), open: "go:" + x, card: placeCard(p), off: offOf(p), url: feelUrl("place-" + x) }; }
     if (k === "w-") { const w = WALKS.find(y => y.id === x); if (!w) return null; const c = ((w.before || {}).cards || []).find(y => CARDS[y]); return { id, kind: "go", name: w.name, sub: w.meta, care: `${w.best} ${w.why}`, whole: true, img: w.img, pos: w.pos, open: "walk:" + x, card: c ? cardUrl(c) : "", url: feelUrl("walk-" + x) }; }
     if (k === "m-") { const m = MAKE.find(y => y.id === x); if (!m) return null; const g = (m.gallery || [])[0], b = borrow(m);
-      return { id, kind: "make", name: m.name, sub: [whenTxt(m), m.time, ageT(m), b ? L(`우리 교회식 '${b}'`, `for our church: '${b}'`) : ""].filter(Boolean).join(" · "), need: (m.need || []).slice(0, 4).join(", "), care: m.care, img: g && thumb(g.src), pos: g && posOf(g), open: "make:" + x, card: bridgeCard("make", x), url: feelUrl("make-" + x) }; }
+      return { id, kind: "make", name: m.name, sub: [g?.credit?.[0]==="ai"?L("AI 그림","AI illustration"):"",whenTxt(m), m.time, ageT(m), b ? L(`우리 교회식 '${b}'`, `for our church: '${b}'`) : ""].filter(Boolean).join(" · "), need: (m.need || []).slice(0, 4).join(", "), care: m.care, img: g && thumb(g.src), pos: g && posOf(g), open: "make:" + x, card: bridgeCard("make", x), url: feelUrl("make-" + x) }; }
     if (k === "a-") { const a = ART.find(y => y.id === x); return a ? { id, kind: "art", name: a.title, sub: [a.artist, a.year].filter(Boolean).join(" · "), q: a.q, care: a.care, img: thumb(a.cover || a.img), pos: posOf(a), open: "art:" + x, card: bridgeCard("art", x), url: feelUrl("art-" + x) } : null; }
     if (k === "s-") { const s = SCENES.find(y => y.id === x); return s ? { id, kind: "art", name: s.x.t, sub: s.x.a.split(" · ")[0] + " · " + s.x.w.split(" · ")[0], q: s.x.q, care: s.x.c, img: s.img, pos: s.pos, href: at0(s.p) + (en ? "?lang=en" : "") + "#" + s.h, url: at0(s.p) + (en ? "?lang=en" : "") + "#" + s.h } : null; }
     if (k === "c-") { const c = COURSES[x]; return c ? { id, kind: "art", name: T(c.n), sub: T(c.s), img: c.img, pos: "50% 40%", href: at0(c.href) + (en ? "?lang=en" : ""), url: at0(c.href) + (en ? "?lang=en" : "") } : null; }
@@ -186,7 +186,7 @@ const make = (FD, en, opt) => {
   };
   const two = s => { const r = new Set(); String(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").split(" ").forEach(w => { for (let i = 0; i < w.length - 1; i++) r.add(w.slice(i, i + 2)); }); return r; };
   const shutOn = (p, d) => { const s = SHUT[p.id] || ""; return d === "일" ? p.sun === 0 || s.includes("일") : s.includes(d); };
-  const inFeast = (m, k) => k === "thanks" ? ["thanks", "sukkot"].includes(m.id) : (m.seasons || []).includes(k);
+  const inFeast = (m, k) => k === "thanks" ? m.id === "thanks" : (m.seasons || []).includes(k);
   const inMonths = (d, ms) => d && ms.includes(d.getMonth() + 1);
   const callName = m => [m.name, borrow(m)].filter(Boolean).map(x => x.replace(/\s+/g, "")).filter(x => x.length >= 3);
   const list = ks => ks.map(regName).join(L(" · ", " and "));
