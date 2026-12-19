@@ -10,12 +10,15 @@ for(const f of ['qp-guard','ask-thread','guide-lab/catalog','mere/book','guide-l
 const {docs}=g.GUIDE_CATALOG,record=id=>docs.find(d=>d.id===id)
 const {records}=g.GUIDE_LIBRARY
 const chosen=record('p1_0'),untimed=record('p43_9'),review=record('book-keller_1')
-const q='가족을 떠나보낸 후 아주 작은 일도 버거워요. 남들은 제가 일을 하니 괜찮은 줄 알아요. 이런 마음을 담은 책에서 위로받고 싶어요.'
+const checkStage=require('./review-fixture.cjs')
+const q='가족을 떠나보낸 후 아주 작은 일도 버거워요. 남들은 제가 일을 하니 괜찮은 줄 알아요. 이런 마음을 담은 책만 추천해 주세요.'
 const empty=[],base={goal:'support',who:'self',personal:true,aspect:'아주 작은 일도 버거워요',medium:'book',safety:'normal',terms:['슬픔','일상','작은 일','사별']}
 async function query({question=q,intent={},d=chosen,h=empty,alter={},audience,request,aspect,selectionAspect,check,none=false,hold=false}={}){
  let calls=0,second
  const result=await g.GUIDE_CHAT.respond(question,h,new AbortController().signal,()=>{},async (text,signal,deep)=>{
   assert(text.length<=15000)
+  const stage=checkStage(text,x=>!none&&x.자료===d.workName?'main':'skip')
+  if(stage)return stage
   if(++calls===1)return {...base,follow:!!h.length,evidence:question,...intent}
   assert(deep)
   const body=JSON.parse(text.split('\n').at(-1))
@@ -29,7 +32,8 @@ async function query({question=q,intent={},d=chosen,h=empty,alter={},audience,re
   }
   assert.equal(calls,3)
   assert(!text.includes('최초 선정 설명'))
-  const x=body.후보[0]
+  const x=body.후보.find(x=>x.대목ID===d.id)
+  assert(x)
   assert.equal(x.대목ID,d.id)
   check?.(x)
   if(hold)return {outcome:'hold',accepted:[]}
@@ -112,6 +116,8 @@ async function query({question=q,intent={},d=chosen,h=empty,alter={},audience,re
  assert(card.whole&&!card.label&&!card.url.includes('&t=')&&card.provenance.includes('영어판'))
  const follow=await g.MERE_READER.converse('그 자료의 뜻을 알려 주세요.',[{q:video.question,cards:[card],mode:'B',calls:3}],new AbortController().signal,()=>{},{model:async (s,signal,deep)=>{
   if(!deep)return {goal:'study',who:'study',medium:'video',subject:1,safety:'normal',follow:true,read:[]}
+  const stage=checkStage(s)
+  if(stage)return stage
   assert(s.includes(untimed.context.body))
   return {p:[{kind:'record',proof:untimed.context.body.slice(0,18),t:'이 대목은 탄식에 관한 내용이에요.',r:[card.noteId]}]}
  }})

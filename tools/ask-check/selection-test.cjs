@@ -8,12 +8,15 @@ for(const name of ['qp-guard','ask-thread','guide-lab/catalog','mere/book','guid
  vm.runInContext(fs.readFileSync(path.join(site,name+'.js'),'utf8'),g,{filename:name})
 }
 const {docs,base}=g.GUIDE_CATALOG
+const checkStage=require('./review-fixture.cjs')
 const target=docs.find(d=>d.id==='book-bonhoeffer_2')
 const q='함께 사는 공동체에서 어떻게 서로의 말을 듣는지 알려 주는 책을 찾습니다.'
 const first={goal:'study',who:'study',medium:'book',safety:'normal',evidence:q,terms:['경청','공동체']}
 async function check(mode,prev=[]){
  let calls=0
  const result=await g.GUIDE_CHAT.respond(q,prev,new AbortController().signal,()=>{},async(text,signal,deep)=>{
+  const stage=checkStage(text,x=>x.자료===target.workName?'main':'skip')
+  if(stage)return stage
   if(++calls===1)return prev.length?{...first,follow:true,who:'self',goal:'support'}:first
   assert(deep&&text.length<=14600)
   const input=JSON.parse(text.split('\n').at(-1))
@@ -45,6 +48,8 @@ async function recommendations(limit,invalid=false,audience=null){
  let calls=0
  const result=await g.GUIDE_CHAT.respond(question,[],new AbortController().signal,()=>{},async text=>{
   assert(text.length<=15000)
+  const stage=checkStage(text,x=>titles.includes(x.자료)?'main':'skip')
+  if(stage)return stage
   if(++calls===1)return {goal:'study',who:'study',medium:'any',safety:'normal',terms:['고통','상실','신앙','욥기']}
   const {후보:pool,사용자가고른대상}=JSON.parse(text.split('\n').at(-1))
   if(audience){
@@ -68,28 +73,34 @@ async function recommendations(limit,invalid=false,audience=null){
  assert.equal(calls,3)
  assert.deepEqual(Array.from(result.cards,d=>d.workName),titles.slice(0,limit).filter((_,k)=>!invalid||k!==1))
 }
-// 하나의 작품 안에서 첫 후보 밖의 대목까지 읽되, 각각 검증하고 같은 근거는 거듭 싣지 않는다.
-async function withinWork(one=false){
+// 1개 후보만 보낸 경우에는 검색 밖의 4장 메모도 검토한다. 여러 작품이 경쟁하면
+// 검토 분량에 따라 그 대신 같은 4장의 요약이 남을 수 있다. 1장과 4장의 근거를 각각 대조한다.
+async function withinWork(one,isolated){
  const q='공동체에 기대하는 것과 그 안에서 다른 사람의 말을 들을 때 주의할 점을 알려 주세요.'+(one?' 한 대목만 부탁해요.':'')
  const pair=['p8_1','p8_4'].map(id=>docs.find(d=>d.id===id))
  const original=g.LAB_FIND
  g.LAB_FIND=(...args)=>{
   const result=original(...args)
-  return {...result,pair:null,list:result.list.filter(item=>item.id!==pair[1].id)}
+  return {...result,pair:null,list:result.list.filter(item=>isolated?item.id===pair[0].id:item.id!==pair[1].id)}
  }
  let round=0
  try{
   const answer=await g.GUIDE_CHAT.respond(q,[],new AbortController().signal,()=>{},async s=>{
    assert(s.length<=15000)
+   const stage=checkStage(s,x=>x.자료===pair[0].workName?'main':'skip')
+   if(stage)return stage
    if(++round===1)return {...first,evidence:q,angles:['공동체에 거는 기대','귀 기울여 듣기']}
    const body=JSON.parse(s.split('\n').at(-1)),rows=body.후보
    if(round===2){
     const row=rows.find(x=>x.자료===pair[0].workName)
     assert(row&&!rows.some(x=>x.대목===pair[1].heading))
+    if(isolated)assert.equal(rows.length,1)
+    else assert(rows.some(x=>x.자료!==pair[0].workName))
     return {action:'show',picks:[{n:row.번호,part:true,why:'첫 선택이에요.'}]}
    }
    assert.equal(round,3)
    assert(rows.every(x=>x.제목===pair[0].workName))
+   if(!isolated&&!rows.some(x=>x.대목ID===pair[1].id))pair[1]=docs.find(d=>d.id==='book-bonhoeffer_2')
    assert(pair.every(d=>rows.some(x=>x.대목ID===d.id)))
    assert.equal(body.자료별공통.length,1)
    for(const row of rows){
@@ -99,7 +110,7 @@ async function withinWork(one=false){
    }
    const items=pair.map(d=>({id:d.id,relation:'direct',key:'part',why:'공동체를 다루는 대목이에요.',evidence:d.context.body.slice(0,17)}))
    return {outcome:'show',request:q,accepted:[{...items[0],evidence:'편집자가 붙인 설명'},...items,items[0]]}
-  })
+  },false,[],isolated?{label:'한 작품 안에서 비교',ids:new Set([pair[0].work])}:null)
   assert.deepEqual(Array.from(answer.cards,x=>x.id),pair.slice(0,one?1:2).map(x=>x.id))
   assert.equal(g.GUIDE_CHAT.groupCards(answer.cards).length,1)
  }finally{g.LAB_FIND=original}
@@ -108,13 +119,15 @@ async function audienceCheck(q,intent,h=[],audience=null){
  let pool=[]
  const out=await g.GUIDE_CHAT.respond(q,h,new AbortController().signal,()=>{},async (s,signal,deep)=>{
   if(!deep)return {...first,terms:['용서','경청','기도','하나님'],follow:!!h.length,evidence:q,...intent}
+  const stage=checkStage(s)
+  if(stage)return stage
   pool=JSON.parse(s.split('\n').at(-1)).후보
   return {action:'none',say:'확인된 자료가 없어요.'}
  },false,[],audience)
  return {out,pool}
 }
 ;(async()=>{
- for(const flag of [false,true])await withinWork(flag)
+ for(const isolated of [false,true])for(const one of [false,true])await withinWork(one,isolated)
  const allowed=new Set(['book-lewis-mere'])
  const adult=await audienceCheck('아이가 용서에 대해 물었어요. 부모인 제가 먼저 읽을 책을 원해요.',{who:'self',delivery:'adult'},[],{ids:allowed,label:'부모님께 전달'})
  assert(!adult.out.intent.child&&adult.out.intent.adultFirst&&adult.pool.some(x=>x.자료==='순전한 기독교'))

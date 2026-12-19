@@ -144,7 +144,7 @@ async function discuss(q,h,signal,progress,model=call,planned=null){
   const parts=checkParagraphs(v.p,opened);
   if(parts){
    const refs=unique(parts.flatMap(x=>x.r));
-   return {parts,refs,say:parts.map(x=>x.t).join('\n\n'),opened,reading:reading.map(a=>a.filter(id=>opened.includes(id))),carried:carried.filter(id=>opened.includes(id)),cards:[],calls:n}
+   return g.proofReading({parts,refs,say:parts.map(x=>x.t).join('\n\n'),opened,reading:reading.map(a=>a.filter(id=>opened.includes(id))),carried:carried.filter(id=>opened.includes(id)),cards:[],calls:n},q,byId,rec,signal,progress,model)
   }
   repair='직전 응답에 형식 또는 출처 오류가 있었다. 쪽수, 링크는 생략한다. 한계에 관한 설명에도 확인에 쓴 메모의 ID를 표시한다. kind와 r을 빠뜨리지 말고 record의 proof는 자료기록 요지에서 연속된 표현을 복사해라. 편집 의견은 reading으로 분리한다. JSON 하나로 다시 답한다.';
  }
