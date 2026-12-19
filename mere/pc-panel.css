@@ -1,0 +1,217 @@
+/* PC 도우미. 첫 질문을 고른 다음에는 기본 탐색 막대를 그대로 사용할 수 있다. */
+.askbox.reading {border:1px solid #1f443e2e;box-shadow:0 22px 65px #332b1b29,0 4px 14px #32301f12}
+html:has(.askbox.max:not([hidden])){overflow:hidden}
+.reading .ask-top {background:#276961}
+.askbox.reading.focus-work .ask-nav{left:var(--menu-x,56px);top:var(--menu-y,59px);right:auto;width:min(252px,calc(100% - 16px))}
+.askbox.reading.focus-work .ask-nav #askWorkMenu{max-width:100%}
+#askBox .ask-k{font-size:12.5px;color:#e1f1ea}
+.askbox.reading .ask-log{padding:19px max(19px,(100% - 780px)/2) 23px;scrollbar-width:thin;scrollbar-color:#cecbbf transparent}
+#askBox.reading .pcStart{color:#223e39;margin:auto 0}
+#askBox.reading .pcStart:before{display:none}
+#askBox.reading .pcStart>*{margin-left:0}
+#askBox.reading .pcStart>p:first-child{margin:0;padding:0;background:none;border:none;width:100%;max-width:none;display:grid;gap:4px}
+.pcStart>p:first-child strong{font-family:var(--serif);font-size:22px;line-height:1.4;letter-spacing:-.045em;color:#193f39}
+.pcStart>p:first-child span{font-size:14px;line-height:1.55;color:#615f57}
+#askBox.reading .pcStart .ask-lb{margin-top:17px;color:#495149;font-size:13px}
+#askBox .pcStart .ask-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 9px;margin-top:7px}
+#askBox .pcStart .ask-more button{display:flex;align-items:center;justify-content:flex-start;gap:8px;min-height:46px;padding:8px 11px;background:#fffefa;border:1px solid #cedbd4;border-radius:12px;color:#194e47;text-align:left;font:500 14px/1.38 var(--sans);word-break:keep-all;letter-spacing:-.04em;white-space:normal;transition:background .15s,border-color .15s}
+#askBox .pcStart .ask-more svg{width:18px;height:18px;flex:none;fill:none;stroke:#3b8075;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#askBox .pcStart .ask-more button:is(:hover,:focus-visible){background:#e5f2ed;border-color:#73a49a}
+#askBox.reading .pcStart .ask-week{margin-top:18px;border-radius:14px;padding:11px 12px;background:#fcf6e8;border:1px solid #eddfbd}
+.pcStart .ask-wk{font-size:14px;margin-bottom:9px}
+#askBox .pcStart .ask-fine{font-size:12.5px;margin:14px 0 0;color:#736d62}
+#askBox .ask-nav{box-shadow:0 9px 28px #26362d20;border-radius:14px}
+@container ask (min-width:500px){
+ #askBox .pcStart .ask-more button{font-size:14.25px}
+ #askBox .pcStart .ask-week{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:stretch;gap:0 10px}
+ .pcStart .ask-wk{grid-column:1/-1}
+ .pcStart .ask-its{grid-template-columns:minmax(0,1fr)}
+ .pcStart .ask-minis{margin-top:0;display:flex;flex-direction:column;justify-content:center;gap:4px}
+ .pcStart .ask-mini{flex-direction:row;align-items:center;gap:7px;padding:3px 7px 3px 4px;background:#fffefa;border-radius:8px;min-height:37px}
+ .pcStart .ask-mini .mt{flex:none;width:46px;height:27px;border-radius:4px}
+ .pcStart .ask-mini b,.pcStart .ask-mini small{margin:0}
+ .pcStart .ask-mini b{font:600 13px/1.3 var(--sans)}
+ .pcStart .ask-mini small{margin-left:auto;font-size:12px}
+ .pcStart .ask-it .ask-tx b{font:600 14px/1.35 var(--sans)}
+ .pcStart .ask-it .ask-tx small{font-size:12.5px}
+}
+@container ask (min-width:670px){
+ #askBox.reading .pcStart>p strong{font-size:28px}
+ #askBox .pcStart .ask-more button{padding:13px 16px;font-size:16px;gap:12px}
+ #askBox.reading .pcStart .ask-lb{font-size:14.5px;margin-top:24px}
+ #askBox.reading .pcStart .ask-week{margin-top:25px;padding:16px 18px}
+ .pcStart .ask-mini .mt{width:57px;height:32px}
+ .pcStart .ask-mini{gap:11px}
+ .pcStart .ask-mini b{font-size:14px}
+ .pcStart .ask-it .ask-tx b,.pcStart .ask-wk{font-size:16px}
+ .pcStart .ask-it .ask-tx small,.pcStart .ask-mini small{font-size:13px}
+ #askBox .pcStart p:first-child span{font-size:16px}
+}
+@container ask (max-width:438px){
+ #askBox .pcStart .ask-more{grid-template-columns:1fr}
+ #askBox .pcStart .ask-more button{min-height:39px}
+}
+@media(prefers-reduced-motion:reduce){#askBox .pcStart .ask-more button{transition:none}}
+
+/* 첫 화면에서는 입력칸과 자료를 하나의 문서로 스크롤한다. 대화는 기존의 독립 스크롤을 쓴다. */
+@font-face{font-family:GuideTitle;src:url("../lesson/gowun-700.woff2") format("woff2");font-weight:700;font-display:swap}
+#pcStage{display:contents}
+#askBox.askbox.max:not(.min){inset:0!important;width:100%!important;height:100dvh!important;border:0;border-radius:0;box-shadow:none}
+#askBox.pcWide.reading.reader-home{
+ --measure:clamp(1040px,80cqw,1450px);
+ --outer:max(5cqw,(100% - var(--measure))/2);
+ --pace:clamp(16px,calc(var(--pc-h)*6 - 26px),58px);
+ --gutter:clamp(12px,1.1cqw,22px);
+ --size:clamp(16px,1.17cqw,20px);
+ background:linear-gradient(148deg,#fcfbf7,#f9f7f0 54%,#f6f3ea);
+}
+#askBox.pcWide #askExplore.single-row #askChips{padding-inline:calc(var(--outer) - 16px);gap:clamp(6px,1.1cqw,22px)}
+#askBox.pcWide #askChips .browseKey{font-size:clamp(15px,1.04cqw,17px);gap:8px}
+#askBox.pcWide #askExplore.single-row .browseLayer:not([hidden]){left:max(10px,calc(var(--outer) - 12px))}
+#askBox.pcWide #askExplore.single-row #askUse:not([hidden]){left:calc(var(--outer) + 260px)}
+#askBox.pcWide.reading.reader-home:not(.min) #pcStage{
+ display:grid;flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;
+ grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:clamp(26px,3.2cqw,64px);
+ grid-template-areas:'welcome art' 'compose art' 'thisweek thisweek' 'title title' 'questions questions' 'notice notice';
+ grid-auto-rows:max-content;align-content:safe center;align-items:start;
+ padding:clamp(14px,calc(var(--pc-h)*7 - 49px),46px) var(--outer);
+ scrollbar-width:thin;scrollbar-color:#cbc8b9 transparent;overflow-anchor:none;
+}
+#askBox.pcWide #askLog,#askBox.pcWide .pcStart{display:contents}
+#askBox.pcWide.reading .pcStart>p:first-child{grid-area:welcome;align-self:end;gap:clamp(6px,.7cqw,14px);padding-bottom:clamp(14px,calc(var(--pc-h)*2.6),34px)}
+#askBox.pcWide.reading .pcStart>p:first-child strong{
+ font-family:GuideTitle,var(--serif);font-size:clamp(34px,min(3.47cqw,calc(var(--pc-h)*5.6)),61px);
+ font-weight:700;line-height:1.25;letter-spacing:-.047em;color:#173f38;text-wrap:balance;word-break:keep-all
+}
+#askBox.pcWide .pcStart>p:first-child span{color:#53625c;letter-spacing:-.03em;font-size:var(--size);word-break:keep-all;text-wrap:pretty}
+#askBox.pcWide .pcStart::after{
+ content:"";display:block;grid-area:art;align-self:stretch;
+ background:url("book-light.webp") center center / contain no-repeat;
+ min-height:clamp(212px,min(23.6cqw,calc(var(--pc-h)*31)),438px);pointer-events:none
+}
+#askBox.reading.pcWide.reader-home #askReader{
+ grid-area:compose;align-self:start;order:0;min-width:0;width:100%;height:var(--guide-input,158px);max-height:none;
+ background:transparent;isolation:isolate
+}
+#askBox.reading.pcWide.reader-home #askReader iframe{background:transparent;min-width:0}
+#askBox.pcWide .pcStart .ask-lb{
+ grid-area:title;margin:var(--pace) 0 clamp(10px,calc(var(--pc-h)*1.5),20px);
+ font:600 clamp(17px,1.32cqw,23px)/1.38 var(--sans);letter-spacing:-.035em;color:#243f38
+}
+#askBox.pcWide .pcStart .ask-more{grid-area:questions;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gutter);margin:0}
+#askBox.pcWide .pcStart .ask-more button{
+ --tint:#e8f4ee;--tone:#277266;display:flex;min-width:0;
+ padding:clamp(10px,calc(var(--pc-h)*2 - 4px),24px) clamp(13px,1.17cqw,23px);
+ min-height:clamp(66px,calc(var(--pc-h)*8.8),116px);gap:clamp(10px,1cqw,18px);
+ background:#fffefb;border:1px solid #d9dfd6;border-radius:clamp(13px,1.1cqw,19px);
+ box-shadow:0 3px 8px #3b4b3310;transition:background .16s,box-shadow .16s,border-color .16s,transform .16s;
+}
+#askBox.pcWide .pcStart .ask-more button:nth-child(2){--tone:#ab5b53;--tint:#faebe7}
+#askBox.pcWide .pcStart .ask-more button:nth-child(3){--tone:#996415;--tint:#fbf0d9}
+#askBox.pcWide .pcStart .ask-more button:nth-child(4){--tone:#5c6698;--tint:#edefFa}
+#askBox.pcWide .pcStart .ask-more button span{
+ color:#283e39;letter-spacing:-.035em;font:500 clamp(15px,1.09cqw,20px)/1.52 var(--sans);
+ text-align:left;word-break:keep-all;text-wrap:balance;white-space:normal;overflow-wrap:anywhere
+}
+#askBox.pcWide .pcStart .ask-more svg{
+ width:clamp(36px,3cqw,58px);height:auto;aspect-ratio:1;box-sizing:border-box;
+ padding:clamp(8px,.71cqw,14px);stroke:var(--tone);background:var(--tint);border-radius:50%
+}
+#askBox.pcWide .pcStart .ask-more button:is(:hover,:focus-visible){
+ border-color:var(--tone);box-shadow:0 6px 16px #29443312;background:white;transform:translateY(-2px)
+}
+/* 첫 영상과 이어 보는 세 편 */
+#askBox.pcWide .pcStart .ask-week{
+ grid-area:thisweek;grid-template-columns:minmax(0,.98fr) minmax(0,1.08fr);gap:0 var(--gutter);
+ margin:var(--pace) 0 0;padding:clamp(14px,calc(var(--pc-h)*2.4 - 3px),29px) clamp(16px,1.85cqw,34px);
+ border:1px solid #e7d7b5;border-radius:clamp(17px,1.5cqw,26px);background:linear-gradient(110deg,#fcf2dc,#fff9ed)
+}
+#askBox.pcWide .pcStart .ask-wk{
+ font:700 clamp(18px,1.5cqw,26px)/1.35 GuideTitle,var(--serif);color:#614216;
+ margin:0 0 clamp(10px,calc(var(--pc-h)*1.55),22px);letter-spacing:-.025em
+}
+#askBox.pcWide .pcStart .ask-wk .ask-cd{gap:3px}
+#askBox.pcWide .pcStart .ask-wk>span{font:inherit;color:inherit}
+#askBox.pcWide .pcStart .ask-wk .ask-cd svg{height:1.1em;width:.46em}
+#askBox.pcWide .pcStart .ask-its{align-content:stretch;grid-auto-rows:1fr}
+#askBox.pcWide .pcStart .ask-it{
+ --media:clamp(138px,min(17cqw,calc(var(--pc-h)*23)),306px);
+ display:grid;grid-template-columns:var(--media) 1fr;grid-template-rows:auto auto;
+ gap:8px clamp(14px,1.35cqw,25px);padding:clamp(10px,1.02cqw,20px);
+ background:#fffefa;border:1px solid #e9ddc5;border-radius:16px;align-content:center
+}
+#askBox.pcWide .pcStart .ask-card{display:contents}
+#askBox.pcWide .pcStart .ask-it:has(.ask-card:focus-visible){outline:3px solid #226c63;outline-offset:-3px}
+#askBox.pcWide .pcStart .ask-th{width:100%;grid-row:1/3;align-self:center;border-radius:10px}
+#askBox.pcWide .ask-th .play{width:clamp(28px,2.5cqw,44px);height:auto;aspect-ratio:1;bottom:9px;left:9px}
+#askBox.pcWide .ask-th .play svg{width:40%;height:40%}
+#askBox.pcWide .pcStart .ask-tx{display:block;grid-column:2;align-self:end}
+#askBox.pcWide .pcStart .ask-it .ask-tx b{display:block;font:600 clamp(16px,1.25cqw,23px)/1.4 var(--sans);color:#24423b;word-break:keep-all;letter-spacing:-.03em}
+#askBox.pcWide .pcStart .ask-tx small{display:block;font-size:clamp(12.5px,.925cqw,16px);word-break:keep-all;text-wrap:pretty}
+#askBox.pcWide .pcStart .ask-acts{align-self:start;padding:0;grid-column:2}
+#askBox.pcWide .ask-acts .ask-go{font-size:clamp(13px,.96cqw,17px);min-height:34px;padding:7px 13px;letter-spacing:-.02em;word-break:keep-all}
+#askBox.pcWide .pcStart .ask-minis{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--gutter)*.73);align-content:center
+}
+#askBox.pcWide .pcStart .ask-mini{
+ display:grid;grid-template-columns:auto auto;align-items:center;justify-items:start;gap:0 4px;
+ margin:0;padding:0;background:#fffefa;border:1px solid #e9ddc5;border-radius:13px;line-height:1.4
+}
+#askBox.pcWide .pcStart .ask-mini:hover{border-color:#62847d}
+#askBox.pcWide .pcStart .ask-mini .mt{grid-column:1/-1;border-radius:0;width:100%;height:auto;aspect-ratio:16/9}
+#askBox.pcWide .pcStart .ask-mini b{margin:clamp(8px,.85cqw,15px) 0 clamp(8px,.85cqw,15px) clamp(9px,.85cqw,16px);font-size:clamp(14px,1.04cqw,19px);color:#374339}
+#askBox.pcWide .pcStart .ask-mini small{margin-right:clamp(8px,.82cqw,14px);font-size:clamp(12px,.91cqw,16px);justify-self:end}
+#askBox.pcWide .pcStart .ask-fine{grid-area:notice;margin:clamp(12px,calc(var(--pc-h)*1.8),24px) 0 0;color:#706b61;font-size:clamp(13px,.94cqw,16px);text-align:center}
+@container ask (max-width:1120px){
+ #askBox.pcWide .pcStart .ask-more{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #askBox.pcWide .pcStart .ask-more button{padding:10px 14px;min-height:58px}
+ #askBox.pcWide .pcStart .ask-week{grid-template-columns:1.28fr 1fr}
+ #askBox.pcWide .pcStart .ask-mini{display:flex;flex-direction:column;align-self:center}
+ #askBox.pcWide .pcStart .ask-mini b{margin:6px 0 0}
+ #askBox.pcWide .pcStart .ask-mini small{margin:0 0 6px}
+ #askBox.pcWide .pcStart .ask-it{--media:14.5cqw;gap:7px 12px}
+}
+/* 높이가 낮으면 입력창과 영상 사이 간격을 줄이고, 공간이 남으면 그림과 제목을 함께 키운다. */
+#askBox.pcWide.pcLow.reading.reader-home{--measure:clamp(1040px,82cqw,1210px);--pace:clamp(14px,calc(var(--pc-h)*6 - 30px),21px);--size:16px}
+#askBox.pcLow.reading.reader-home:not(.min) #pcStage{padding-block:14px}
+#askBox.pcLow.reading .pcStart>p:first-child{padding-bottom:11px;gap:5px}
+#askBox.pcLow .pcStart::after{min-height:min(29cqw,calc(var(--pc-h)*29))}
+#askBox.pcLow .pcStart .ask-lb{font-size:17px;margin-bottom:9px}
+#askBox.pcLow .pcStart .ask-more button{min-height:58px;padding:8px 13px;gap:10px}
+#askBox.pcLow .pcStart .ask-more button span{font-size:15.5px}
+#askBox.pcLow .pcStart .ask-more svg{width:36px;padding:8px}
+#askBox.pcLow .pcStart .ask-week{padding:11px 16px}
+#askBox.pcLow .pcStart .ask-wk{font-size:18px;margin-bottom:8px}
+#askBox.pcLow .pcStart .ask-it{padding:9px;gap:6px 13px}
+#askBox.pcLow .pcStart .ask-it .ask-tx b{font-size:16px}
+#askBox.pcLow .pcStart .ask-it .ask-tx small{font-size:13px}
+#askBox.pcLow .pcStart .ask-mini b{font-size:15px;margin-block:7px}
+#askBox.pcLow .pcStart .ask-mini small{font-size:12.5px}
+#askBox.pcLow .pcStart .ask-fine{margin-top:10px;font-size:13px}
+@container ask (max-width:1120px){
+ #askBox.pcLow .pcStart .ask-more button{min-height:50px;padding:6px 12px}
+ #askBox.pcLow .pcStart .ask-mini b{margin:5px 0 0}
+}
+@container ask (max-width:920px){
+ #askBox.pcWide.reading.reader-home:not(.min) #pcStage{
+   grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);column-gap:18px;padding-inline:4cqw;
+ }
+ #askBox.pcWide .pcStart>p:first-child span{font-size:15px}
+ #askBox.pcWide .pcStart .ask-week{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);padding-inline:12px}
+ #askBox.pcWide .pcStart .ask-it{padding:8px;gap:5px 9px;--media:14cqw}
+ #askBox.pcWide .pcStart .ask-acts .ask-go{padding:6px 9px;gap:5px;font-size:12.5px}
+ #askBox.pcWide .pcStart .ask-it .ask-tx b{font-size:15.5px}
+ #askBox.pcWide .pcStart .ask-it .ask-tx small{font-size:12px}
+ #askBox.pcWide .pcStart .ask-mini{align-self:stretch;justify-content:center}
+ #askBox.pcWide .pcStart .ask-mini .mt{flex:auto;min-height:0}
+}
+@container ask (max-width:739px){
+ #askBox .pcStart>p:first-child strong{font-family:GuideTitle,var(--serif);font-size:clamp(22px,4.3cqw,29px)}
+ #askBox .pcStart .ask-more button span{font-size:14px;color:#28463f;text-wrap:balance}
+ #askBox .pcStart .ask-more button:nth-child(2) svg{stroke:#ab5b53}
+ #askBox .pcStart .ask-more button:nth-child(3) svg{stroke:#996415}
+ #askBox .pcStart .ask-more button:nth-child(4) svg{stroke:#5c6698}
+}
+@media(prefers-reduced-motion:reduce){
+ #askBox.pcWide .pcStart .ask-more button:is(:hover,:focus-visible){transform:none;transition:none}
+}
