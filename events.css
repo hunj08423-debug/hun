@@ -167,3 +167,12 @@ body[data-view="events"] #page>#events{margin:0!important;padding:0!important;bo
 @media(prefers-reduced-motion:reduce){#page #events .ev-pic img,#page #events .ev-m{transition:none;transform:none}}
 }
 
+
+/* 원본을 통째로 보여 주는 서울시 사진. 설명과 조작부는 이미지 바깥에 둔다. */
+#sheet .reel.original-photos{background:var(--deep);padding-bottom:52px}
+#sheet .reel.original-photos::before{display:none}
+#sheet .reel.original-photos figure{aspect-ratio:auto;display:flex;flex-direction:column;align-items:center}
+#sheet .reel.original-photos figure img{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;transform:none}
+#sheet .reel.original-photos figcaption{position:static;background:none;padding:15px 22px 6px;width:100%;box-sizing:border-box;color:#fbf6ec;word-break:keep-all}
+#sheet .reel.original-photos .bars{top:auto;bottom:25px;left:76px;right:76px}
+#sheet .reel.original-photos .nav{top:auto;bottom:6px;min-width:40px;min-height:40px;width:40px;height:40px}
