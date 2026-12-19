@@ -396,7 +396,7 @@ html[lang=en] .hero .lesson-link { display:none; }
 .ask-top button:hover { background: rgba(255, 255, 255, .16); }
 .ask-top button:focus-visible { background: rgba(255, 255, 255, .16); outline-color: #fff; outline-offset: -2px; }
 .askbox.min .ask-top { border-radius: 17px; }
-.askbox.reading > :not(.ask-top,.ask-grip,.ask-nav,.ask-reader,.ask-chips,.ask-tags,#askUse,#askLog) { display:none!important; }
+.askbox.reading > :not(.ask-top,.ask-grip,.ask-nav,.ask-reader,.ask-chips,.ask-tags,#askUse,#askLog,#askExplore) { display:none!important; }
 .askbox.reading:not(.reader-home) #askLog,.askbox.reading.reader-layer :is(.ask-chips,.ask-tags,#askUse){display:none!important}
 .askbox.reading .ask-reader{order:1}
 .askbox.reading.reader-home .ask-reader{flex:0 0 var(--guide-input,128px);max-height:61%}
@@ -1249,7 +1249,10 @@ details.sx[open] > summary .sx-tog::after { content: "접기 ▴"; }
 @media(max-width:540px){#libUse label{width:100%}#libUse select{padding:8px 5px;flex:1;min-width:0}.cc-use{column-gap:7px}}
 .cc-why{color:#5c5949;font-size:.9rem;margin:7px 0}
 #ccClear{font:inherit;font-weight:600;border:0;padding:6px 2px;text-decoration:underline;color:inherit;cursor:pointer;background:none}
-</style></head>
+</style>
+<!-- 2026-12-19 지훈님 요청. 탐색을 한 줄에 모으고 대화를 읽을 때 접는다. -->
+<link rel="stylesheet" href="mere/panel.css?v=17">
+</head>
 <body>
 <header class="top">
   <div class="wrap top-in">
@@ -1346,7 +1349,9 @@ details.sx[open] > summary .sx-tog::after { content: "접기 ▴"; }
 <div class="askbox" id="askBox" role="dialog" aria-modal="false" aria-labelledby="askTitle" hidden>
   <div class="ask-top">
     <span class="ask-ava" aria-hidden="true"></span><!-- 2026-12-15 지훈님 요청(12:42 '자료 도우미 디자인은 좀 어떤가요? 그 외에 또 다른 면들은요? 개선해야 할 부분들이 있어보이나요?'): 길잡이 '등불' 얼굴 -->
-    <div><h2 class="ask-h" id="askTitle">자료 길잡이 도우미</h2><p class="ask-k">시험판 · 엄선한 자료 안에서만</p></div>
+    <div><h2 class="ask-h" id="askTitle"><span id="askSiteName">자료 길잡이 도우미</span><button type="button" hidden id="askCurrent" aria-expanded="false" aria-controls="askNav"><span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button></h2><p class="ask-k">시험판 · 엄선한 자료 안에서만</p></div>
+    <button id="askFold" type="button" hidden aria-controls="askExplore" aria-expanded="false">탐색<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button>
+    <button id="askAll" type="button" hidden><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>전체 자료로</button>
     <button type="button" id="askNew" title="새 대화">새 대화</button>
     <button type="button" class="ask-ic" id="askMore" aria-expanded="false" aria-controls="askNav" aria-label="더보기" title="더보기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="3" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="21" cy="12" r="2"/></svg></button>
     <button type="button" class="ask-ic ask-mn" id="askMin" aria-label="창 접기" title="접기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
@@ -1354,7 +1359,12 @@ details.sx[open] > summary .sx-tog::after { content: "접기 ▴"; }
     <button type="button" class="ask-ic" id="askX" aria-label="도우미 닫기" title="닫기"><svg viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
   </div>
   <div class="ask-nav" id="askNav" hidden>
-    <button type="button" id="askBrowse">절기·상황별 보기 →</button>
+    <strong id="askWorkMenu" hidden></strong>
+    <button type="button" id="askWorkInfo" hidden>이 자료의 선정 근거</button>
+    <button type="button" id="askSearchOther" hidden>다른 자료 검색</button>
+    <button type="button" id="askView" hidden>길게 보기</button>
+    <button type="button" id="askAgain" hidden>새 대화</button>
+    <button type="button" id="askBrowse">자료 둘러보기</button>
     <button type="button" id="askCompare" aria-haspopup="dialog" hidden>길잡이 이용 방법</button>
     <button type="button" id="askStandards" aria-haspopup="dialog" hidden>자료 선정 기준 보기</button>
     <a href="guide-lab.html" id="askStandalone" target="_blank" rel="noopener">새 창에서 열기 ↗</a>
@@ -1362,6 +1372,7 @@ details.sx[open] > summary .sx-tog::after { content: "접기 ▴"; }
     <button type="button" class="reader-action" id="readerMin">창 접기</button>
   </div>
   <div class="ask-reader" id="askReader" hidden></div>
+  <div id="askExplore">
   <div class="ask-chips" id="askChips" role="group" aria-label="바로 보기"></div>
   <div class="ask-tags" id="askSits" role="group" aria-label="상황별로 바로 보기" hidden></div><!-- 2026-12-15 지훈님 요청(10:23 '이거 굳이 필요할까요? 자료 길잡이 도우미가 카톡창 기능으로 존재하는데요. 괜히 보기에만 더 복잡해질 것 같은데요. 누구나 왔을 때, 직관적으로 쉽게 쓸 수 있다면 좋겠는데'): 페이지의 '지금 어떤 상황인가요?' 칸을 빼고, 같은 상황들을 여기 접어 둬요 -->
   <div class="ask-tags" id="askTags" role="group" aria-label="갈래별로 바로 보기" hidden></div><!-- 2026-12-14 지훈님 요청(15:53 '주제별 버튼이 과하게 많은 점'): 갈래 단추는 여기에 접어 둬요 -->
@@ -1369,7 +1380,9 @@ details.sx[open] > summary .sx-tog::after { content: "접기 ▴"; }
 <label for="askWho">누구와 볼까요?</label>
 <select id="askWho" aria-label="자료 대상"></select>
 <select hidden id="askLevel" aria-label="학년"></select>
-<small id="askNote" aria-live="polite" hidden></small></div><div class="ask-log" id="askLog" role="log" aria-live="polite"></div>
+<small id="askNote" aria-live="polite" hidden></small></div>
+  </div>
+  <div class="ask-log" id="askLog" role="log" aria-live="polite"></div>
   <section id="askModel" class="ask-model" aria-label="검색 방식" hidden>
   <div class="am-head">
     <button id="amToggle" type="button" aria-controls="amPanel" aria-expanded="false">
@@ -5910,7 +5923,7 @@ async function askRun(raw) {
     return;
   }
   const no = agTry(true);
-  if (no) { if (!warn()) keep(); if (no === "day") askBar("오늘은 AI가 답할 수 있는 만큼 다 답해 드렸어요. 내일 다시 물어봐 주세요. '상황별로 보기' · '갈래별로 보기'는 그대로 쓸 수 있어요.", true); else askBarRest(); return; }
+  if (no) { if (!warn()) keep(); if (no === "day") askBar("오늘은 AI가 답할 수 있는 만큼 다 답해 드렸어요. 내일 다시 물어봐 주세요. '상황' · '주제'는 그대로 쓸 수 있어요.", true); else askBarRest(); return; }
   askBusy = true; askBarHide(); $("askQ").value = ""; askSize(); $("askEx").hidden = true; $("askGo").disabled = true;
   askMe(purpose?ccWhoText(purpose)+" · "+q:q);
   const riskEl = risk ? askAdd("bot", risk) : null; /* 2026-12-15 지훈님 요청(10:06): 보호 안내는 AI를 기다리지 않고 먼저 */
@@ -6116,7 +6129,7 @@ async function askRun(raw) {
   if (!err && !retryable) askRemember({ q:mk.t, state:turn?.state, outcome, ids:picks.map(p => p.id), scene:scn?.id, ...extraLog }); /* 2026-12-15: 답하지 못한 물음은 '앞선 대화'로 넘기지 않아요(다음 물음에서 AI가 '고른 자료 없음'으로 잘못 알아들어서) */
   const spec = (retryable || (turn?.noAlternatives && !turn.danger && !picks.length)) ? "" : askSpecHTML(q, picks.map(p => p.id)); /* 2026-12-15 지훈님 요청(10:06): 생각이 갈리는 주제면 스펙트럼 칸으로 */
   if (err) { /* 2026-12-15 지훈님 요청(11:09 '특정 단어나 키워드를 보고서, 선정해주는 방식이군요. 괜찮을까요?' · '질문의 맥락과 의미, 각 자료들의 내용과 의미까지 꿰뚫고서 제대로 안내를 해줘야'): AI가 못 답할 때 물음의 낱말로 가까운 자료를 세 개까지 대신 띄우던 것(10:2x)을 뺌 — 낱말만 보고 고르면 '친하게 지내도'에 '명절 차례 지내는 방법' 기사가 뜨는 일이 생겨서. 대신 위 '상황별로 보기' · '갈래별로 보기'와 아래 '자료 찾기'로 직접 찾게 안내 */
-    askAdd("bot", `<p>${esc(err)} ${nf ? ASK_NOFIT_SAY : "위 '상황별로 보기' · '갈래별로 보기'나 아래 '자료 찾기' 칸으로 찾아보셔도 돼요."}</p>${about ? askAboutHTML(about) : ""}${askSceneHTML(urgent ? null : nf)}${spec}${nrH}${why === "total" ? "" : `<div class="ask-more"><button type="button" data-ask="${esc(q)}">다시 물어보기</button></div>`}`); return; } /* 2026-12-15 점검에서 찾음: 못 답하면 적은 물음이 사라져서 처음부터 다시 써야 했어요 → '다시 물어보기' 단추 */
+    askAdd("bot", `<p>${esc(err)} ${nf ? ASK_NOFIT_SAY : "위 '상황' · '주제'나 아래 '자료 찾기' 칸으로 찾아보셔도 돼요."}</p>${about ? askAboutHTML(about) : ""}${askSceneHTML(urgent ? null : nf)}${spec}${nrH}${why === "total" ? "" : `<div class="ask-more"><button type="button" data-ask="${esc(q)}">다시 물어보기</button></div>`}`); return; } /* 2026-12-15 점검에서 찾음: 못 답하면 적은 물음이 사라져서 처음부터 다시 써야 했어요 → '다시 물어보기' 단추 */
   if (extra && extra.list && typeof ASK_M !== "undefined" && ASK_M && ASK_M.mine && j) ["say", "none"].forEach(k => { if (typeof j[k] === "string") j[k] = ASK_M.mine(j[k]); }); /* 2026-12-15 실제 AI 점검(지훈님 요청 16:27)에서 찾음: 가 볼 곳 · 행사도 함께 찾은 물음에 AI가 '장소 추천은 범위가 아니에요'라고 해서 바로 아래 칸의 답과 어긋남 → 그런 문장은 뺌(ask-more.js의 mine) */
   const say = nfDrop ? ASK_NOFIT_SAY : String((j && (j.say || j.none)) || (picks.length ? "" : "아직 이 고민에 맞는 자료가 없어요.")).replace(/[a-z]+(?:-[a-z0-9]+)+/g, x => RES[x] ? `「${RES[x].title}」` : LB_EN ? x : "").replace(/「([^」]+)」\(\1\)/g, "「$1」").replace(/['‘’"“”]「([^」]+)」['‘’"”]/g, "「$1」").replace(/「([^」]+)」(을|를|이|가|은|는|과|와)(?![가-힣])/g, (m0, t, jo) => { const c = t.charCodeAt(t.length - 1); if (c < 0xAC00 || c > 0xD7A3) return m0; const bat = (c - 0xAC00) % 28 !== 0, two = { "을": "을를", "를": "을를", "이": "이가", "가": "이가", "은": "은는", "는": "은는", "과": "과와", "와": "과와" }[jo]; return `「${t}」${two[bat ? 0 : 1]}`; }).slice(0, LB_EN ? 420 : 220); /* 2026-12-15 지훈님 요청(10:32 '네, 한번 진행해주세요' — 실제 사이트에서 AI로 물음 30개를 돌려 본 결과): AI가 id로 적은 자료를 제목으로 바꿀 때 '「안식일」를'처럼 조사가 어긋나고, ''「…」''처럼 따옴표가 겹침 */
   const ans = askAdd("bot", `${say ? `<p>${esc(say)}</p>` : ""}${about ? askAboutHTML(about) : ""}${picks.length ? `<div class="ask-its">${picks.map(p => askItem(p.id, String(p.why || "").slice(0, LB_EN ? 240 : 140),undefined,turn?.state.full || (turn?.state.duration && !turn.state.clip),turn?.pool?.passages?.get(p.id))).join("")}</div><button class="ask-copy" type="button" data-copy>단톡방에 보낼 글로 복사</button>` : turn?.noAlternatives ? "" : `<p class="ask-fine">찾는 자료가 아직 없으면 아래 목록에서 직접 찾아보시거나, '의견 보내기'로 알려 주세요. 판정을 거쳐 더할게요.</p>` /* 2026-12-15 지훈님 요청(10:06): 맞는 자료가 없을 때 — 빈자리를 알려 주시면 다음 판정 후보로 */}${cutL.length ? `<p class="ask-fine ask-cut">이 물음에는 맞지 않아 뺀 자료 · ${cutL.map(([id, t]) => `「${esc(RES[id].title)}」(${esc(askCutTxt(t))})`).join(" · ")}</p>` : "" /* 2026-12-15 지훈님 요청(13:58 ''쓰지 말 때' 규칙을 AI에게 맡기지 않고 사이트가 지키게 하기'에 '좋습니다'): 뺀 자료 알림 */}${askSceneHTML(urgent ? null : nf || scn)}${spec}${nrH}${more.length ? `<div class="ask-more">${more.map(x => `<button type="button" data-ask="${esc(x)}">${esc(x)}</button>`).join("")}</div>` : ""}`);
@@ -6171,21 +6184,182 @@ if (ASK_ON) {
   const useReader = !LB_EN && !ASK_TWO && /^https?:$/.test(location.protocol);
   const reader = $("askReader"), browse = $("askBrowse"), compare = $("askCompare"), standalone = $("askStandalone");
   let reading = useReader, frame = null, loaded = false;
-  const more = $("askMore"), nav = $("askNav"), oldTitle = $("askTitle").textContent;
+  const more = $("askMore"), nav = $("askNav");
   function moreMenu(open) {
     nav.classList.toggle("expanded", open);
     more.setAttribute("aria-expanded", String(open));
+    current.setAttribute("aria-expanded",String(open));
     if (open) $("readerMax").textContent = box.classList.contains("max") ? "원래 크기로" : "창 크게";
   }
   more.addEventListener("click", () => { moreMenu(!nav.classList.contains("expanded")); if (nav.classList.contains("expanded")) browse.focus(); });
   nav.addEventListener("click", () => moreMenu(false));
   $("readerMin").addEventListener("click", () => { setMin(true); $("askMin").focus(); });
-  $("readerMax").addEventListener("click", () => { setMax(!box.classList.contains("max")); more.focus(); });
-  document.addEventListener("pointerdown", e => { if (nav.classList.contains("expanded") && !nav.contains(e.target) && !more.contains(e.target)) moreMenu(false); });
+  $("readerMax").addEventListener("click", () => { setMax(!box.classList.contains("max")); (box.classList.contains("focus-work")?current:more).focus(); });
+  document.addEventListener("pointerdown", e => { if (nav.classList.contains("expanded") && !nav.contains(e.target) && !more.contains(e.target) && !current.contains(e.target)) moreMenu(false); });
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && nav.classList.contains("expanded")) { e.stopImmediatePropagation(); moreMenu(false); more.focus(); }
+    if (e.key === "Escape" && nav.classList.contains("expanded")) { e.stopImmediatePropagation(); moreMenu(false); (box.classList.contains("focus-work")?current:more).focus(); }
   });
   const inside = id => frame?.contentDocument?.getElementById(id);
+  /* 2026-12-19 지훈님 요청. PC와 모바일의 질문·추천·주의사항은 그대로 유지한다. */
+  const explore=$('askExplore'),fold=$('askFold'),allWorks=$('askAll'),current=$('askCurrent');
+  const sub=box.querySelector('.ask-k'),subDefault=sub.textContent;
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)');
+  let slideMode=true;
+  $('askView').onclick=()=>{slideMode=!slideMode;updatePanel()};
+  function foldExplore(open,restore=false){
+   const changed=open!==box.classList.contains('exploring');
+   box.classList.toggle('exploring',open);
+   fold.setAttribute('aria-expanded',String(open));
+   if(open){
+     moreMenu(false);
+     box.style.setProperty('--explore-top',box.querySelector('.ask-top').offsetHeight+'px');
+     if(changed&&!reduce.matches&&explore.animate)explore.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:170,easing:'ease-out'});
+   }else if(changed){
+     hideBrowse();
+     if(restore)fold.focus({preventScroll:true});
+   }
+  }
+  function updatePanel(){
+   const selected=reading&&loaded&&!inside('target').hidden;
+   const talk=reading&&loaded&&inside('hello').hidden;
+   const small=FULL.matches&&talk;
+   const slides=small&&slideMode;
+   $('askView').hidden=!small||!frame?.contentWindow?.mobileReading;
+   $('askView').textContent=slides?'길게 보기':'넘겨 보기';
+   $('askAgain').hidden=!small&&!selected;
+   for(const el of [current,allWorks,$('askWorkInfo'),$('askSearchOther'),$('askWorkMenu')])el.hidden=!selected;
+   fold.hidden=!small||selected;
+   const switching=small&&!box.classList.contains('foldable')&&box.classList.contains('reader-home')&&!selected;
+   const prior=switching?$('askChips').offsetHeight:0;
+   if(!small||selected||box.classList.contains('reader-layer'))foldExplore(false);
+   box.classList.toggle('focus-work',selected);
+   box.classList.toggle('foldable',small);
+   if(loaded&&reading)frame.contentDocument.body.classList.toggle('compact-chat',small);
+   if(loaded&&reading)frame.contentWindow.mobileReading?.setMode(slides);
+   const name=selected?inside('title').textContent:'';
+   const author=selected?inside('author').textContent:'';
+   const label=ccWhoText(ccKey('ask'));
+   const caption=selected?[author,'이 자료로 대화 중'].filter(Boolean).join(' · '):small?'시험판 · '+label:subDefault;
+   if(!LB_EN&&sub.textContent!==caption)sub.textContent=caption;
+   if(selected){
+     if(current.firstElementChild.textContent!==name)current.firstElementChild.textContent=name;
+     current.setAttribute('aria-label',name+' · 자료 선택 및 선정 근거');
+     current.title=name;
+     $('askWorkMenu').textContent=[name,author].filter(Boolean).join(' · ');
+     allWorks.disabled=inside('choose').disabled;
+     $('askSearchOther').disabled=allWorks.disabled;
+   }
+   current.setAttribute('aria-expanded',String(nav.classList.contains('expanded')));
+   fold.setAttribute('aria-label','탐색 · 절기, 상황, 주제, '+label);
+   if(!small&&loaded)inside('compactTools')?.setAttribute('aria-expanded','false');
+   if(switching&&!reduce.matches&&prior&&explore.animate){
+     explore.classList.add('folding');
+     const motion=explore.animate([{height:prior+'px',opacity:1},{height:'0px',opacity:0}],{duration:210,easing:'cubic-bezier(.2,.7,.25,1)'});
+     motion.onfinish=motion.oncancel=()=>explore.classList.remove('folding');
+   }
+  }
+  fold.addEventListener('click',()=>foldExplore(!box.classList.contains('exploring')));
+  allWorks.addEventListener('click',()=>inside('choose').click());
+  current.addEventListener('click',()=>{
+   moreMenu(!nav.classList.contains('expanded'));
+   if(nav.classList.contains('expanded'))$('askWorkInfo').focus({preventScroll:true});
+  });
+  $('askWorkInfo').addEventListener('click',()=>inside('initialReview').click());
+  $('askSearchOther').addEventListener('click',()=>inside('scope').click());
+  $('askAgain').addEventListener('click',()=>$('askNew').click());
+  $('askUse').addEventListener('change',updatePanel);
+  $('askNew').addEventListener('click',()=>foldExplore(false));
+  more.addEventListener('click',()=>foldExplore(false));
+  document.addEventListener('pointerdown',e=>{
+   if(!explore.contains(e.target)&&!fold.contains(e.target))foldExplore(false);
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&box.classList.contains('exploring')){
+    e.stopImmediatePropagation();if(!hideBrowse(true))foldExplore(false,true);
+   }
+  },true);
+  box.addEventListener('click',e=>{
+   if(e.target.closest('[data-chip],[data-sitgo]'))foldExplore(false);
+  });
+  FULL.addEventListener('change',()=>{if(loaded)updatePanel()});
+  // 기존 절기·상황·갈래와 대상 선택을 같은 줄에서 열고, 목록은 답변 위에 띄운다.
+  const browseButtons=new Map();
+  function hideBrowse(restore=false){
+   let trigger;
+   for(const [btn,layer] of browseButtons){
+     if(!layer.hidden)trigger=btn;
+     layer.hidden=true;
+     btn.setAttribute('aria-expanded','false');
+   }
+   if(restore&&trigger)trigger.focus({preventScroll:true});
+   return !!trigger;
+  }
+  function initBrowse(){
+   explore.classList.add('single-row');
+   const bar=$('askChips'), seasons=document.createElement('div');
+   seasons.id='browseSeasons';seasons.setAttribute('role','group');seasons.setAttribute('aria-label',AL('이번 절기','Current seasons'));
+   const seasonItems=Array.from(bar.querySelectorAll('[data-chip]'));
+   seasons.append(...seasonItems);bar.after(seasons);
+   const sit=$('askSitT'),tag=$('askTagT');
+   bar.replaceChildren();$('askTags').setAttribute('aria-label',AL('주제별로 보기','Browse by topic'));
+   const symbols={
+    season:'M9 20V10h6v10M7 20h10M12 7c-3 0-3-3 0-6 3 3 3 6 0 6Z',
+    sit:'M21 11a8 8 0 0 1-8 8H9l-6 3 1.6-5.8A8 8 0 0 1 11 3h2a8 8 0 0 1 8 8ZM8 11h.2m3.6 0h.2m3.6 0h.2',
+    tag:'M4 4h6v6H4ZM14 4h6v6h-6ZM4 14h6v6H4ZM14 14h6v6h-6Z',
+    who:'M15.5 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM5 20a7 6 0 0 1 14 0'
+   };
+   const make=(btn,layer,kind,name)=>{
+     btn=btn||document.createElement('button');btn.type='button';btn.className='browseKey '+kind;
+     btn.setAttribute('aria-controls',layer.id);btn.setAttribute('aria-expanded','false');
+     btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+symbols[kind]+'"/></svg><b></b>';
+     btn.querySelector('b').textContent=name;
+     layer.hidden=true;layer.classList.add('browseLayer');
+     bar.append(btn);browseButtons.set(btn,layer);
+     btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      const on=layer.hidden;
+      hideBrowse();
+      if(!on)return;
+      moreMenu(false);
+      layer.hidden=false;layer.scrollTop=0;
+      btn.setAttribute('aria-expanded','true');
+      if(!reduce.matches&&layer.animate)layer.animate([{opacity:0,transform:'translateY(-5px)'},{opacity:1,transform:'none'}],{duration:155,easing:'ease-out'});
+     });
+     btn.addEventListener('keydown',e=>{
+       if(e.key==='ArrowDown'||(e.key==='Tab'&&!e.shiftKey&&!layer.hidden)){
+         e.preventDefault();if(layer.hidden)btn.click();
+         layer.querySelector('button,select')?.focus({preventScroll:true});
+       }
+     });
+     return btn;
+   };
+   if(seasonItems.length)make(null,seasons,'season',AL('절기','Season'));
+   make(sit,$('askSits'),'sit',AL('상황','Situation'));
+   make(tag,$('askTags'),'tag',AL('주제','Topic'));
+   if(!LB_EN){
+     const person=make(null,$('askUse'),'who','모든 대상');
+     function updatePerson(){
+       const key=ccKey('ask'),name=ccWhoText(key);
+       person.querySelector('b').textContent=({staff:'선생님',family:'부모님',team:'교사 모임',kids:'아이와'})[key]||name;
+       person.title=name;person.setAttribute('aria-label','대상 선택 · '+name);
+       person.classList.toggle('chosen',!!key);
+     }
+     updatePerson();$('askUse').addEventListener('change',e=>{
+       updatePerson();
+       if(e.target.id!=='askWho'||e.target.value!=='kids')hideBrowse(true);
+     });
+   }
+   const room=()=>box.style.setProperty('--browse-height',Math.max(80,box.clientHeight-box.querySelector('.ask-top').offsetHeight-68)+'px');
+   new ResizeObserver(room).observe(box);room();
+   const dismiss=()=>hideBrowse();
+   document.addEventListener('pointerdown',e=>{if(!explore.contains(e.target))dismiss()},true);
+   document.addEventListener('focusin',e=>{if(!explore.contains(e.target))dismiss()});
+   document.addEventListener('keydown',e=>{
+     if(e.key==='Escape'&&hideBrowse(true)){e.preventDefault();e.stopImmediatePropagation()}
+   },true);
+   explore.addEventListener('click',e=>{if(e.target.closest('[data-chip],[data-sitgo]'))dismiss()});
+   fold.addEventListener('click',dismiss);$('askNew').addEventListener('click',dismiss);
+  }
   function audience(){
     const key=ccKey("ask");
     if (!key || !loaded) return null;
@@ -6208,6 +6382,7 @@ if (ASK_ON) {
       readerReturn={y:frame.contentWindow.scrollY,turn:inside("thread").lastElementChild,target:inside("target").hidden};
     }
     box.classList.toggle("reader-layer",layer);
+    updatePanel();
     box.classList.toggle("reader-home",home);
     const height=frame.contentDocument.querySelector("footer").offsetHeight;
     if(height)reader.style.setProperty("--guide-input",Math.ceil(height)+2+"px");
@@ -6241,10 +6416,10 @@ if (ASK_ON) {
     if (reading) { readerLayout(); audienceCount(); }
     else if(ccKey("ask"))$("askNote").textContent="검색 후보 "+LIST.filter(id=>ccRole(id,ccKey("ask"))).length+"개";
     moreMenu(false);
-    $("askTitle").textContent = reading ? "자료 길잡이 도우미" : oldTitle;
+    if(!reading) updatePanel();
     $("askNav").hidden = !useReader;
     reader.hidden = !reading;
-    browse.textContent = reading ? "절기·상황별 보기" : "← 대화로 돌아가기";
+    browse.textContent = reading ? "자료 둘러보기" : "← 대화로 돌아가기";
     compare.hidden = !reading || !loaded;
     standalone.hidden = !reading || loaded;
     if (!reading) {
@@ -6265,21 +6440,32 @@ if (ASK_ON) {
       if (!loaded) return;
       $("askStandards").hidden=!reading;
       frame.contentWindow.guideAudience=audience;
+      frame.contentDocument.body.classList.add("panel-heading");
       inside("chat").addEventListener("submit",()=>{
-        $("askTags").hidden=$("askSits").hidden=true;
-        for (const id of ["askTagT","askSitT"])$(id).setAttribute("aria-expanded","false");
+        hideBrowse();
+        if(!inside("draft").value&&inside("hello").hidden){
+          foldExplore(false); moreMenu(false);
+          if(FULL.matches&&matchMedia("(pointer:coarse)").matches)inside("draft").blur();
+        }
       });
       const layoutObserver=new MutationObserver(readerLayout);
+      layoutObserver.observe(inside("title"),{childList:true});
+      layoutObserver.observe(inside("choose"),{attributes:true,attributeFilter:["disabled"]});
       for(const id of ["hello","target","library","meaning","info"])layoutObserver.observe(inside(id),{attributes:true,attributeFilter:["hidden","open"]});
       new ResizeObserver(readerLayout).observe(frame.contentDocument.querySelector("footer"));
       readerLayout();audienceCount();
-      frame.contentDocument.addEventListener("pointerdown", () => moreMenu(false));
+      frame.contentDocument.addEventListener("pointerdown", () => {hideBrowse();foldExplore(false);moreMenu(false)});
+      frame.contentDocument.addEventListener("keydown", e => {
+        if(e.key!=="Escape"||e.isComposing||inside("library")?.open)return;
+        if(hideBrowse(true)){e.stopImmediatePropagation();return}
+        if(box.classList.contains("exploring")){e.stopImmediatePropagation();foldExplore(false,true)}
+      },true);
       frame.contentDocument.addEventListener("keydown", e => {
         if (e.key === "Escape" && !inside("library")?.open && !e.isComposing) close();
       });
       if (reading && document.activeElement === document.body) focusDraft();
     });
-    frame.src = "guide-lab.html?v=16";
+    frame.src = "guide-lab.html?v=17";
     reader.append(frame);
   }
   browse.addEventListener("click", () => {
@@ -6294,7 +6480,7 @@ if (ASK_ON) {
     if (!reading) { askSize(); if (askAiOff()) askBarOff(); else if (agLeft()) askBarRest(); } /* 2026-12-15: AI를 꺼 둔 기기 · 쉬는 시간이면 열 때 바로 알려요 */
     if (FULL.matches) { try { history.pushState({ askPanel: 1 }, ""); pushed = true; } catch (e) { pushed = false; } } else focusDraft();
     fit(); };
-  const close = fromPop => { if (box.hidden) return; saveWin(); box.hidden = true; frame?.contentWindow?.GUIDE_CHAT?.engine?.releaseLater(); askModelUI?.collapse(); askHybrid?.releaseLater(); fab.hidden = false; fab.setAttribute("aria-expanded", "false"); document.documentElement.classList.remove("ask-open"); fit();
+  const close = fromPop => { if (box.hidden) return; saveWin(); hideBrowse(); foldExplore(false); moreMenu(false); box.hidden = true; frame?.contentWindow?.GUIDE_CHAT?.engine?.releaseLater(); askModelUI?.collapse(); askHybrid?.releaseLater(); fab.hidden = false; fab.setAttribute("aria-expanded", "false"); document.documentElement.classList.remove("ask-open"); fit();
     if (pushed) { pushed = false; if (!fromPop) history.back(); }
     fab.focus({ preventScroll: true }); };
   window.addEventListener("popstate", e => { if (!pushed || (e.state && e.state.askPanel)) return;
@@ -6307,6 +6493,7 @@ if (ASK_ON) {
   $("askChips").innerHTML = seriesNow().filter(inSeason).map(x => `<button type="button" class="now" data-chip="s:${x.id}" aria-label="이번 절기 · ${esc(sName(x))}">${askCandle(true)}${esc(sName(x))}</button>`).join("") + `<button type="button" class="ask-tt" id="askSitT" aria-expanded="false" aria-controls="askSits">상황별로 보기 <span aria-hidden="true">▾</span></button>` + `<button type="button" class="ask-tt" id="askTagT" aria-expanded="false" aria-controls="askTags">갈래별로 보기 <span aria-hidden="true">▾</span></button>`;
   $("askTags").innerHTML = tags.map(t => `<button type="button" data-chip="t:${esc(t)}">${esc(t)}</button>`).join("");
   $("askSits").innerHTML = SITS.map(x => `<button type="button" data-sitgo="${esc(x.id)}"${x.protect ? ' class="pr"' : ""}>${esc(x.name)}</button>`).join(""); /* 2026-12-15 지훈님 요청(10:23 '이거 굳이 필요할까요? 자료 길잡이 도우미가 카톡창 기능으로 존재하는데요. 괜히 보기에만 더 복잡해질 것 같은데요. 누구나 왔을 때, 직관적으로 쉽게 쓸 수 있다면 좋겠는데'): 누르면 예전 칸처럼 '상황별 안내' 창(오늘 해 볼 일 하나 · 맞는 자료 · 보호 안내)이 열려요 — 글을 쓰지 않아도, AI 없이도 돼요 */
+  initBrowse();
   const s0 = seriesNow().find(inSeason);
   /* 2026-12-15 지훈님 요청(12:42 '자료 도우미 디자인은 좀 어떤가요? 그 외에 또 다른 면들은요? 개선해야 할 부분들이 있어보이나요?'): 첫 화면 순서를 인사 → 이번 절기 → 물음 예시로, 한눈에 들어오게 */
   const ASK_PLACE_EX=[AL("주일 오후, 아이들과 갈 만한 곳", "Somewhere to go on a Sunday afternoon"), AL("주일 예배 마치고 오후에 아이들과 갈 만한 곳이 있나요?", "Is there somewhere we could go with the children on a Sunday afternoon after church?")];
@@ -6364,7 +6551,7 @@ if (ASK_ON) {
      도우미(카톡창)와 같은 일을 하는 '지금 어떤 상황인가요?' 칸을 페이지에서 빼요. 여덟 상황은 도우미 맨 위 '상황별로 보기'에 그대로 있어요.
      첫 화면 '내 상황에서 찾기'와 다른 페이지에서 오는 '…#sit' 주소는 도우미를 열고 상황들을 펼쳐 보여 줘요. 머리줄의 '상황별로 찾기'는 숨겨요.
      '?sit=…' 주소는 예전처럼 그 상황의 안내 창을 바로 열어요. 영어판은 도우미가 없어서 예전 칸 그대로예요. */
-  const sitsOpen = () => { if (box.hidden) { reading = false; open(); } else showReader(false); $("askSits").hidden = false; $("askSitT").setAttribute("aria-expanded", "true"); $("askTags").hidden = true; $("askTagT").setAttribute("aria-expanded", "false"); };
+  const sitsOpen = () => { hideBrowse(); if (box.hidden) { reading = false; open(); } else showReader(false); $("askSits").hidden = false; $("askSitT").setAttribute("aria-expanded", "true"); $("askTags").hidden = true; $("askTagT").setAttribute("aria-expanded", "false"); };
   $("sit").style.display = "none";
   document.querySelectorAll('a[href="#sit"]').forEach(a => { if (a.closest(".top nav")) a.style.display = "none"; else a.addEventListener("click", e => { e.preventDefault(); sitsOpen(); }); });
   if (location.hash === "#sit") setTimeout(sitsOpen, 0);

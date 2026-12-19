@@ -257,7 +257,8 @@ function select(key){
  $('hello').querySelector('h1').textContent=rec?'어떤 점이 궁금하세요?':'어떤 자료를 찾으세요?';
  $('hello').querySelector('.lead').textContent=rec?(rec.deep?'C. S. 루이스 · 홍성사 · 4부 33장':rec.scope):'선정 기준을 통과한 책과 영상에서 찾아드려요.';
  $('examples').replaceChildren(...examples(rec).slice(0,2).map(s=>button(s,()=>edit(s))));
- draft.placeholder=rec?'이 '+rec.kind+'에 대해 이어서 물어보세요':matchMedia('(max-width:360px)').matches?'궁금한 점을 적어 주세요':'궁금한 점이나 고민을 적어 주세요';
+ // 2026-12-19 지훈님 요청. 내장 대화의 좁은 입력창에서도 안내 문구가 한 줄에 들어가도록 한다.
+ draft.placeholder=panel?(rec?'이 '+rec.kind+'에 대해 물어보세요':'궁금한 점을 적어 주세요'):rec?'이 '+rec.kind+'에 대해 이어서 물어보세요':matchMedia('(max-width:360px)').matches?'궁금한 점을 적어 주세요':'궁금한 점이나 고민을 적어 주세요';
  if(!active)error();
 }
 function card(group,number){
@@ -313,7 +314,7 @@ function focusChat(key){
 
  select(key);
  sync();
- draft.focus({preventScroll:true});
+ if(!panel||!matchMedia("(pointer:coarse)").matches)draft.focus({preventScroll:true});
 }
 function compareTable(){
  const table=$('comparison').content.firstElementChild.cloneNode(true);
@@ -365,7 +366,10 @@ function render(turn){
   nav.append(button('관련 자료 찾기',()=>focusChat(null),'go'),link(rec.kind==='책'?'책 정보':'전체 영상',rec.url));
   extra.append(reviewLink(rec),nav);article.append(extra);
  }
- log.append(box);return box;
+ log.append(box);
+ // 2026-12-19 지훈님 요청. 검토된 답변을 그대로 두고 모바일에서만 같은 요소를 나누어 보여 준다.
+ if(panel)window.mobileReading?.add(box,turn);
+ return box;
 }
 function asksHelp(q){
  const t=q.replace(/\s/g,'');
