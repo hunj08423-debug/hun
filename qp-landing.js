@@ -621,7 +621,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
         <p class="nw-story">그때 선생님이 듣고 싶었던 한마디를<br>이번에는 아이에게 건네 보세요.</p>
         <div class="nw-begin"><a class="btn" href="next-week.html?start=1">다음 주일 대화 준비하기 →</a><small>약 5분</small></div>
       </div>
-      <figure><img width="1254" height="1254" loading="lazy" src="img/sunday-steps.webp" alt="마을 교회 계단에 나란히 앉아 이야기를 나누는 아이와 선생님"><figcaption>AI 삽화</figcaption></figure>
+      <figure><img width="1254" height="1254" loading="lazy" src="img/sunday-steps.webp" alt="마을 교회 계단에 나란히 앉아 이야기를 나누는 아이와 선생님"><figcaption>AI 그림</figcaption></figure>
     </section>` : `<section class="nw-memory" aria-labelledby="nwMemT">
       <p class="nw-label" id="nwMemT">선생님의 기억 하나</p>
       <p class="nw-memq">“어렵게 꺼낸 질문에 돌아온 한마디, 기억나세요?”</p>

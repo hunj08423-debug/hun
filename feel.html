@@ -696,6 +696,7 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 @media (min-width:700px){.wk-pic{aspect-ratio:21/9}}
 @media (prefers-reduced-motion:reduce){.gm-walk img,.gm-map path[data-go-land]{transition:none}}
 </style>
+<link rel="stylesheet" href="events.css?v=20261219.3">
 </head>
 <body data-page="seasons">
 
@@ -786,11 +787,11 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 <script src="site-config.js"></script>
 <!-- 2026-12-15 22:5x 지훈님 요청(19:38 '이미지도 필요하시면 … 프로그램 만들어주시면 제가 다운 받으면 되니까요')으로 행사 그림 34장과 가 볼 곳 사진 35장을 더해, 아래 네 파일의 판 번호를 .7로 맞춤(자료 길잡이의 도우미와 같은 번호) -->
 <script src="feel-en.js?v=20261216.5"></script>
-<script src="qp-bridge.js?v=20261215.2"></script>
+<script src="qp-bridge.js?v=20261219.3"></script>
 <!-- 함께 가 볼 곳의 지도·장소·하루 길 자료 (2026-12-15 지훈님 요청 — 곳을 더할 때 이 파일만 고치면 되게 따로 둠) -->
 <script src="feel-places.js?v=20261216.5"></script>
 <!-- 그림 · 행사 · 장소 · 절기의 글과 날짜 (2026-12-15 feel.html에서 옮김 — 자료 길잡이 도우미와 함께 읽는 파일) -->
-<script src="feel-data.js?v=20261219.2"></script>
+<script src="feel-data.js?v=20261219.3"></script>
 <script>
 const PRACTICE_URL = "./";
 /* 영어판: feel-en.html이 feel-en.js(FEEL_EN)를 먼저 불러오면 화면 글과 내용이 영어로 바뀝니다. */
@@ -893,7 +894,7 @@ function syncReel(track){
 function reelGo(track, i){const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;track.scrollTo({left:i*track.clientWidth,behavior:rm?"auto":"smooth"});}
 function sceneCard(id, kind){
   const m=findMake(id), [title,feel]=FEEL[id]||[m.title,m.story[0]];
-  const body=`<span class="kind">${kind}</span><h3>${esc(title)}</h3><span class="feel">${esc(feel)}</span><span class="go">${t("선생님 준비 노트 보기")} ›</span>`;
+  const body=`<span class="kind">${kind}</span><h3>${esc(title)}</h3><span class="feel">${esc(feel)}</span><span class="go">${EN ? "Story & notes" : "이야기와 준비 노트"} <span aria-hidden="true">→</span></span>`;
   const g=galleryOf("make:"+id, m.gallery);
   return g.length
     ? `<article class="scene">${reel(g,m.emb)}<button class="bd" type="button" data-open="make:${id}">${body}</button></article>`
@@ -1062,25 +1063,21 @@ const PLAN_SETS = {basic:["dawn","livenativity","eggs","sunrise","thanks"]};
 const savedPlan = store.get("feel-plan", []);
 const savedIds = Array.isArray(savedPlan) ? savedPlan.filter(id=>typeof id==="string") : [];
 const priorIds = savedIds.filter(id=>!findMake(id));
-let tasteSel = "", plan = savedIds.filter(findMake);
-const earlier = FD.RETIRED || [];
-const jewish = m=>["honey","questions"].includes(m.id);
-const groupName = j=> j ? (EN?"Jewish traditions":"유대 전통") : (EN?"Classroom ideas":"교회학교 응용 예시");
-const groupNote = j=> j ? (EN?"Learn about the Jewish communities that keep these traditions. They are listed separately from the church calendar.":"이 전통을 지키는 유대 공동체의 이야기를 읽어 보세요. 교회 행사 달력과 따로 모았어요.") : (EN?"These are teaching ideas developed for this site. Their titles are classroom prompts.":"성경과 역사 이야기에서 출발해 이곳에서 만든 수업 예시예요. 제목은 수업을 위해 붙였어요.");
+let tasteSel = "", plan = savedIds.filter(findMake), eventList = [];
+// 한 해 달력과 별도로 남기는 두 전통만 표시합니다. 기존 개인 기록은 건드리지 않습니다.
+const jewishTraditions = (FD.RETIRED || []).filter(m=>["honey","questions"].includes(m.id));
+const archiveName = EN?"Jewish traditions":"유대 전통";
+const archiveNote = EN?"Learn about the Jewish communities that keep these traditions. They are listed separately from the church calendar.":"이 전통을 지키는 유대 공동체의 이야기를 읽어 보세요. 교회 행사 달력과 따로 모았어요.";
 function archiveGroups(){
-  return [false,true].map(j=>{
-    const rows=earlier.filter(m=>jewish(m)===j);
-    return `<details class="fold ev-archive"><summary>${groupName(j)} · ${rows.length}</summary><div class="fold-in"><p>${groupNote(j)}</p><div class="btns">${rows.map(m=>`<button class="btn line" type="button" data-archive="${m.id}">${esc(m.name)}${priorIds.includes(m.id)?(EN?" · saved":" · 이전에 저장"):""}</button>`).join("")}</div></div></details>`;
-  }).join("");
+  if (!jewishTraditions.length) return "";
+  return `<details class="fold ev-archive"><summary>${archiveName} · ${jewishTraditions.length}</summary><div class="fold-in"><p>${archiveNote}</p><div class="btns">${jewishTraditions.map(m=>`<button class="btn line" type="button" data-archive="${m.id}">${esc(m.name)}${priorIds.includes(m.id)?(EN?" · saved":" · 이전에 저장"):""}</button>`).join("")}</div></div></details>`;
 }
 function openArchive(id){
-  const m=earlier.find(x=>x.id===id);
+  const m=jewishTraditions.find(x=>x.id===id);
   if(!m)return;
   SHEET={k:"archive",id};
-  const j=jewish(m);
-  const brief=({seal:EN?"Draw a small picture for an envelope and add a wish for someone’s recovery.":"봉투에 붙일 작은 그림을 그리고 누군가의 회복을 비는 말을 한 줄 써요.",meskel:EN?"Write an apology on a note before putting a flower in a vase. This is our classroom idea.":"꽃병에 노란 꽃을 꽂기 전에 먼저 사과의 쪽지를 써 봐요. 이 활동은 우리 반에서 만든 예시예요."})[id] || (FEEL[id]||[])[1] || m.title;
   const own=OWN.get("make:"+id)||[];
-  openSheet(m.name,`<div class="root"><b>${groupName(j)}</b><p>${groupNote(j)}</p></div>${j?`<p>${esc(m.origin)}</p>`+makeMedia(m):""}<p>${esc(j?m.story.join(" "):brief)}</p>${own.length?ownBlock("make:"+m.id):""}${srcs(m.src)}`);
+  openSheet(m.name,`<div class="root"><b>${archiveName}</b><p>${archiveNote}</p></div><p>${esc(m.origin)}</p>${makeMedia(m)}<p>${esc(m.story.join(" "))}</p>${own.length?ownBlock("make:"+m.id):""}${srcs(m.src)}`);
 }
 const inPlan = id => plan.includes(id);
 function planDate(m,d){
@@ -1106,11 +1103,12 @@ function renderPlan(){
     html += `<div class="prow"><button class="row" type="button" data-open="make:${m.id}">${g.length?`<img class="th" src="${thumb(g[0].src)}" style="object-position:${posOf(g[0])}" alt="" loading="lazy">`:`<span class="tile">${use(m.emb)}</span>`}<span class="tx"><span class="n">${esc(m.name)}</span><span class="s">${esc(sub)}</span></span></button><button class="pick" type="button" data-plan-toggle="${m.id}" aria-pressed="${on}" aria-label="${esc(on?t("{name} 계획표에서 빼기",{name:m.name}):t("{name} 계획표에 넣기",{name:m.name}))}">${on?t("✓ 넣음"):t("＋ 계획")}</button></div>`;
   }
   $("#planList").innerHTML = html;
-  renderMonth(); if (EVPAGE) renderEvents(list);
+  renderMonth(); if (EVPAGE) { eventList = list; renderEvents(eventList); }
   renderPlanBox();
 }
 function renderPlanBox(){
   const items = planItems(plan);
+  if (EVPAGE && $("#evPlanN")) $("#evPlanN").textContent = t("{n}개",{n:items.length});
   $("#planBox").innerHTML = `<div class="ph"><h3>${t("우리 교회 한 해 계획표")}</h3><span class="eyebrow">${t("{n}개",{n:items.length})}</span></div>` + (items.length
     ? `<ol class="plist">${items.map(({m,d})=>`<li><span class="d">${esc(planDate(m,d))}</span><span class="w">${esc(planName(m))}<small>${esc([planFrom(m), who(m.id), whenNote(m), m.time].filter(Boolean).join(" · "))}</small></span><button class="mini" type="button" data-plan-toggle="${m.id}" aria-label="${esc(t("{name} 계획표에서 빼기",{name:m.name}))}">${t("빼기")}</button></li>`).join("")}</ol>
        <p class="small muted">${t("고른 행사는 이 기기에만 저장돼요. 계획표를 복사해 교사 회의 자료나 단톡방에 붙여 넣으세요.")}</p>
@@ -1165,7 +1163,7 @@ let MO_I = null;
 const moCap = (i, p) => p && p.cap ? `<span>${String(i+1).padStart(2, "0")}</span> ${esc(p.cap)}` : "";
 function moCard({m, d}){
   const p = evPics(m)[evStart(m)], bw = evBorrow(m);
-  return `<article class="mo-card"><button class="mo-cpic" type="button" data-open="make:${m.id}" aria-label="${esc(m.name)}">${evImg(p, m)}</button><div class="mo-ctx"><p class="mo-meta">${esc([planDate(m,d), evSeason(d), m.time].filter(Boolean).join(" · "))}</p><h3 class="mo-title"><button type="button" data-open="make:${m.id}">${esc(m.name)}</button></h3><p class="mo-sub">${esc(m.title || "")}</p>${bw ? `<p class="mo-borrow">${esc(bw)}</p>` : ""}<p class="mo-desc">${esc(evDesc(m))}</p><div class="mo-act">${pickBtn(m)}<button class="mo-go" type="button" data-open="make:${m.id}">${t("선생님 준비 노트 보기")} ›</button></div></div></article>`;
+  return `<article class="mo-card"><button class="mo-cpic" type="button" data-open="make:${m.id}" aria-label="${esc(m.name)}">${evImg(p, m)}</button><div class="mo-ctx"><p class="mo-meta">${esc([planDate(m,d), evSeason(d), m.time].filter(Boolean).join(" · "))}</p><h3 class="mo-title"><button type="button" data-open="make:${m.id}">${esc(m.name)}</button></h3><p class="mo-sub">${esc(m.title || "")}</p>${bw ? `<p class="mo-borrow">${esc(bw)}</p>` : ""}<p class="mo-desc">${esc(evDesc(m))}</p><div class="mo-act">${pickBtn(m)}<button class="mo-go" type="button" data-open="make:${m.id}">${EN ? "Story & notes" : "이야기와 준비 노트"} <span aria-hidden="true">→</span></button></div></div></article>`;
 }
 function renderMonth(){
   const box = $("#month"); if (!box || EVPAGE) return;
@@ -1194,11 +1192,21 @@ function renderMonth(){
 }
 function evCard({m, d, past}){
   const p = evPics(m)[0], bw = evBorrow(m);
-  return `<article class="ev-card${past ? " is-past" : ""}"><button class="ev-pic" type="button" data-open="make:${m.id}" aria-label="${esc(m.name)}">${evImg(p, m)}</button><div class="ev-tx"><p class="ev-when">${esc([m.id==="kettle"?(EN?"December · dates vary":"12월 · 일정은 해마다 달라요"):d ? dayLabel(d) : t("언제든"), m.id==="kettle"?"":FD.till(m,TODAY)?(EN?"Under way":"진행 중"):past ? t("지난 행사") : who(m.id)].filter(Boolean).join(" · "))}</p><h3><button type="button" data-open="make:${m.id}">${esc(m.name)}</button></h3><p class="ev-origin">${esc(m.origin)}</p><p class="ev-sub">${esc(m.title || "")}</p>${bw ? `<p class="ev-borrow">${esc(bw)}</p>` : ""}<p class="ev-desc">${esc(evDesc(m))}</p><p class="ev-meta">${esc([(TASTE[m.id] || []).map(tasteName).join(", "), m.time].filter(Boolean).join(" · "))}</p><div class="ev-act">${pickBtn(m)}<button class="ev-go" type="button" data-open="make:${m.id}">${t("선생님 준비 노트 보기")} ›</button></div></div></article>`;
+  return `<article class="ev-card${past ? " is-past" : ""}"><button class="ev-pic" type="button" data-open="make:${m.id}" aria-label="${esc(m.name)}">${evImg(p, m)}</button><div class="ev-tx"><p class="ev-when">${esc([m.id==="kettle"?(EN?"December · dates vary":"12월 · 일정은 해마다 달라요"):d ? dayLabel(d) : t("언제든"), m.id==="kettle"?"":FD.till(m,TODAY)?(EN?"Under way":"진행 중"):past ? t("지난 행사") : who(m.id)].filter(Boolean).join(" · "))}</p><h3><button type="button" data-open="make:${m.id}">${esc(m.name)}</button></h3><p class="ev-origin">${esc(m.origin)}</p><p class="ev-sub">${esc(m.title || evDesc(m))}</p>${bw ? `<p class="ev-borrow">${esc(bw)}</p>` : ""}<p class="ev-meta">${esc([(TASTE[m.id] || []).map(tasteName).join(", "), m.time].filter(Boolean).join(" · "))}</p><div class="ev-act">${pickBtn(m)}<button class="ev-go" type="button" data-open="make:${m.id}">${EN ? "Story & notes" : "이야기와 준비 노트"} <span aria-hidden="true">→</span></button></div></div></article>`;
 }
 function renderEvents(list){
   const box = $("#evList"); if (!box) return;
-  /* 이번 달 1일부터 열두 달을 차례로 보여 줘요. 이번 달에 이미 지난 행사는 그 자리에 흐리게 두고 '지난 행사'라고 적어요 */
+  const query = ($("#evQuery")?.value || "").trim().toLowerCase().normalize();
+  if (query) {
+    const words = query.split(/\s+/);
+    list = list.filter(({m}) => {
+      const text = [m.name, m.title, m.origin, m.branch, m.when, planName(m), evDesc(m), ...(TASTE[m.id] || []).map(tasteName)].join(" ").toLowerCase().normalize();
+      return words.every(word => text.includes(word));
+    });
+  }
+  $("#evCount").textContent = cnt(list.length);
+  $("#evReset").hidden = !query && !tasteSel;
+  /* 이번 달 1일부터 열두 달을 차례로 보여 줘요. 이번 달에 이미 지난 행사는 같은 자리에 두고 '지난 행사'라고 적어요 */
   const y0 = TODAY.getFullYear(), m0 = TODAY.getMonth(), ws = at(y0, m0, 1), we = at(y0, m0 + 12, 1);
   const inWin = m => [dateIn(m, y0 - 1), dateIn(m, y0), dateIn(m, y0 + 1)].find(d => d && d >= ws && d < we) || null;
   const L = list.map(({m}) => { const d = inWin(m); return {m, d, past: !!d && d < TODAY && !FD.till(m,TODAY) && m.id!=="kettle"}; }).sort((a, b) => (a.d ? +a.d : Infinity) - (b.d ? +b.d : Infinity));
@@ -1212,13 +1220,14 @@ function renderEvents(list){
     return `<button type="button" class="ev-m s-${seasonOf(g.items[0].d).key}" data-ev-jump="${i}" aria-label="${esc(`${monthName(dt)} ${dt.getFullYear()} · ${cnt(g.items.length)}`)}"><b>${esc(lab)}</b><span>${num(g.items.length)}</span></button>`;
   }).join("");
   const ai = gi("any");
-  const nav = `<div class="ev-nav-hd"><p class="ev-nav-h">${t("달 바로 가기")}</p><span>${esc(t("{month}부터", {month: EN ? `${MONTH_EN[m0]} ${y0}` : `${y0}년 ${m0+1}월`}))}</span></div><div class="ev-cal">${cells}</div>${ai >= 0 ? `<button type="button" class="ev-m ev-any" data-ev-jump="${ai}"><b>${t("언제든")}</b><span>${num(groups[ai].items.length)}</span></button>` : ""}`;
+  const nav = `<div class="ev-nav-hd"><p class="ev-nav-h"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 11h18m-14 4h2m3 0h2"/></svg>${t("달 바로 가기")}</p><span>${esc(t("{month}부터", {month: EN ? `${MONTH_EN[m0]} ${y0}` : `${y0}년 ${m0+1}월`}))}</span></div><div class="ev-cal">${cells}</div>${ai >= 0 ? `<button type="button" class="ev-m ev-any" data-ev-jump="${ai}"><b>${t("언제든")}</b><span>${num(groups[ai].items.length)}</span></button>` : ""}`;
   document.querySelectorAll("#events .ev-nav").forEach(n => { n.innerHTML = nav; });
   box.innerHTML = groups.map(({d, items}) => {
     const keys = [...new Set(items.filter(x => x.d).map(x => seasonOf(x.d).key))];
     const sub = [d ? (EN ? String(d.getFullYear()) : `${d.getFullYear()}년`) : "", ...keys.map(k => SEASONS[k].name)].filter(Boolean).join(" · ");
     return `<section class="ev-month${keys[0] ? " s-" + keys[0] : ""}"><div class="ev-mh"><b>${esc(d ? monthName(d) : t("언제든"))}</b>${sub ? `<span>${esc(sub)}</span>` : ""}<em>${esc(cnt(items.length))}</em></div><div class="ev-grid">${items.map(evCard).join("")}</div></section>`;
   }).join("");
+  if (!groups.length) box.innerHTML = `<div class="ev-none"><h3>${EN ? "No matching traditions" : "조건에 맞는 행사가 없어요"}</h3><button type="button" class="btn line" data-ev-reset>${EN ? "Show all traditions" : "전체 행사 보기"}</button></div>`;
   guardImgs(box); evMark();
 }
 /* 내려가며 보는 달을 '달 바로 가기'에 짙게 표시해요 */
@@ -1232,15 +1241,44 @@ if (EVPAGE) addEventListener("scroll", () => { if (!EV_RAF) EV_RAF = requestAnim
 function initEvents(){
   document.body.dataset.view = "events";
   const sec = $("#events"); sec.hidden = false;
-  sec.innerHTML = `<a class="ev-back" href="${esc(feelHref())}">‹ ${t("절기와 그림으로")}</a>
-    <div class="ev-hero"><p class="ev-eyebrow">${t("한 해 교회 행사 · {n}가지", {n: MAKE.length})}</p><h1 class="ev-h1" id="evTitle">${t("한 해, 교회에서 함께할 일")}</h1><p class="ev-lead">${EN?"Follow the church year from one community to another. Open a story for its sources and a classroom idea. Add a tradition to your plan with ＋.":"어느 마을에서 누가 어떻게 이날을 지켜 왔을까요? 전통을 고르면 현지 이야기와 출처, 우리 반에서 해 볼 활동을 볼 수 있어요. ＋ 계획을 누르면 날짜순으로 모여요."}</p><div class="ev-note"></div></div>
-    <div class="ev-chips"></div>
-    <div class="ev-body"><nav class="ev-nav ev-nav-top" aria-label="${esc(t("달 바로 가기"))}"></nav><div class="ev-list" id="evList"></div><aside class="ev-side" aria-label="${esc(t("우리 교회 한 해 계획표"))}"><nav class="ev-nav ev-nav-side" aria-label="${esc(t("달 바로 가기"))}"></nav></aside></div>
+  const label = EN ? "Search by name, country or tradition" : "행사 이름, 나라, 전통 검색";
+  sec.innerHTML = `<div class="ev-hero">
+    <a class="ev-back" href="${esc(feelHref())}"><span aria-hidden="true">←</span> ${t("절기와 그림으로")}</a>
+    <h1 class="ev-h1" id="evTitle">${t("한 해, 교회에서 함께할 일")}</h1>
+    <p class="ev-lead">${EN ? "Explore " + MAKE.length + " traditions around the world. Add your favorites to your church calendar." : "세계 곳곳의 교회 전통 " + MAKE.length + "가지를 만나 보세요. 마음에 드는 행사는 ‘＋ 계획’으로 모아 두세요."}</p>
+    </div>
+    <div class="ev-tools">
+      <div class="ev-chips"></div>
+      <label class="ev-search"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="evQuery" type="search" aria-label="${label}" placeholder="${label}" autocomplete="off" maxlength="90"></label>
+    </div>
+    <div class="ev-body">
+      <div class="ev-list"><div class="ev-results"><span id="evCount" role="status"></span><button id="evReset" type="button" data-ev-reset hidden>${EN?"Clear filters":"선택 초기화"}</button></div><div id="evList"></div></div>
+      <aside class="ev-side" aria-label="${esc(t("우리 교회 한 해 계획표"))}">
+        <nav class="ev-nav ev-nav-side" aria-label="${esc(t("달 바로 가기"))}"></nav>
+        <button class="ev-plan-open" type="button" aria-controls="planBox" aria-expanded="false">${t("우리 교회 한 해 계획표")} <span id="evPlanN"></span><span aria-hidden="true">⌄</span></button>
+      </aside>
+    </div>
     ${archiveGroups()}`;
-  const fin = $("#planFold .fold-in"), note = sec.querySelector(".ev-note");
-  if(fin) note.textContent=EN?"Times on the cards refer to the classroom activity. Service times vary by church.":"카드의 소요 시간은 우리 반 활동 기준이에요. 실제 예배나 행사 시간은 현지 교회 안내를 확인하세요.";
+  const search = $("#evQuery");
+  search.addEventListener("input", () => renderEvents(eventList));
+  sec.addEventListener("click", e => {
+    if (e.target.closest("[data-ev-reset]")) {
+      search.value = ""; tasteSel = ""; renderPlan(); search.focus();
+    }
+    const trigger = e.target.closest(".ev-plan-open");
+    if (trigger) trigger.setAttribute("aria-expanded", String(trigger.getAttribute("aria-expanded") !== "true"));
+  });
   sec.querySelector(".ev-chips").appendChild($("#tasteChips"));
   sec.querySelector(".ev-side").appendChild($("#planBox"));
+  const lesson = document.querySelector("#page > .lesson-entry");
+  if (lesson) {
+    lesson.title = lesson.textContent.trim(); lesson.setAttribute("aria-label", lesson.title);
+    $(".top .tools").prepend(lesson);
+  }
+  const note = document.createElement("p");
+  note.className = "ev-guide";
+  note.textContent = EN ? "Times refer to classroom activities. Check service times with each church." : "표시된 시간은 우리 반 활동 기준이에요. 예배 시간은 현지 교회에 확인하세요.";
+  sec.querySelector(".ev-side").appendChild(note);
   document.title = t("한 해 교회 행사 · 그림과 질문 노트");
   const cur = $(".rooms a[aria-current]"); if (cur) cur.setAttribute("href", feelHref());
 }
@@ -1333,7 +1371,7 @@ function placeMedia(p){
     if(!p.photoLinks)return lb(p.emb||"hanok","full");
     const art=p.illustration;
     const links=p.photoLinks.map(([label,url])=>'<a class="btn line" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>').join("");
-    return '<div class="btns">'+links+'</div>'+(art?'<figure style="margin:16px 0"><img src="'+esc(art.src)+'" alt="'+esc(art.cap)+'" style="display:block;width:100%;border-radius:12px" loading="lazy"><figcaption class="small muted"><b>'+(EN?"AI illustration · no site photograph":"AI 삽화 · 현장 사진 아님")+'</b> · '+esc(art.credit[1])+'<br>'+esc(art.cap)+'</figcaption></figure>':"");
+    return '<div class="btns">'+links+'</div>'+(art?'<figure class="ev-place-art"><span class="ai-badge">'+t("AI 그림")+'</span><img src="'+esc(art.src)+'" alt="'+esc(art.cap)+'" style="display:block;width:100%;border-radius:12px" loading="lazy"><figcaption class="small muted">'+esc(art.cap)+'<br><small>'+esc(art.credit[1])+'</small>'+'</figcaption></figure>':"");
   }
   if(g.length===1&&!own.length) return `<img class="full go-one" src="${g[0].src}" alt="${esc(p.name)}" data-emb="${p.emb||"hanok"}">${g[0].cap?`<p class="small muted">${esc(g[0].cap)}</p>`:""}`;
   return reel(g,p.emb||"hanok","full big"+(p.gallery&&(p.photoSrc==="kto"||p.whole)?" whole":""));
@@ -1369,7 +1407,6 @@ const bibleOf = m => m.bible || (window.QPBridge && QPBridge.feelPassage ? QPBri
 function makeHtml(m){
   const d=nextDate(m,TODAY), until=FD.till?FD.till(m,TODAY):null, [title,feel]=FEEL[m.id]||[m.title,""];   /* until: 한동안 하는 행사의 끝 날(2026-12-15 — 성탄 전야 전인데 '다음은 내년'으로 나오던 것 고침) */
   return `${makeMedia(m)}
-   ${ownBlock("make:"+m.id)}
    <div><p class="small muted">${esc(m.origin)}</p><p class="serif" style="font-size:21px;font-weight:700;line-height:1.4;margin-top:4px">${esc(title)}</p></div>
    ${feel?`<p class="sh-feel">${esc(feel)}</p>`:""}
    ${(m.documented||m.story.length>1)?m.story.map(line=>`<p>${esc(line)}</p>`).join(""):`<p>${m.story.map(esc).join(" ")}</p>`}
@@ -1383,7 +1420,8 @@ function makeHtml(m){
      ${blk(t("준비물"),ul(m.need))}${blk(t("이렇게 해요"),ol(m.steps))}${blk(t("우리 교회에서 할 때"),`<p>${esc(m.church)}</p>`)}${m.home?blk(t("집에서 이어 가기"),`<p>${esc(m.home)}</p>`):""}
      ${m.care?blk(t("조심할 점"),`<div class="care">${esc(m.care)}</div>`):""}
      <div class="btns"><button class="btn" type="button" data-copy="make:${m.id}">${t("준비물과 순서 복사")}</button><button class="btn line" type="button" data-plan-toggle="${m.id}" aria-pressed="${inPlan(m.id)}">${inPlan(m.id)?t("계획표에 넣었어요 · 빼기"):t("＋ 한 해 계획표에 넣기")}</button>${MAIN.has(m.id)?`<button class="btn line" type="button" data-stamp-open="m-${m.id}">${stamps["m-"+m.id]?t("도장 찍었어요"):t("해 봤어요 · 도장 찍기")}</button>`:""}</div>
-   </div>`;
+   </div>
+   ${ownBlock("make:"+m.id)}`;
 }
 function goText(p){return [t("[교회학교 나들이 안내]"),`${t("어디로")}: ${p.name}${p.addr?` (${p.addr})`:""}`,t("언제:   월   일(   )   시 교회 출발 ·   시 도착 예정"),`${t("무엇을")}: ${p.feel}`,t("준비물: 편한 신발, 물, 간식"),p.how?`${t("관람 정보")}: ${p.how}`:"",cardsOf(p)[0]?`${t("가기 전에 볼 카드")}: ${CARDS[cardsOf(p)[0]].t} ${cardUrl(cardsOf(p)[0])}`:"","",t("보호자 연락처를 꼭 알려 주세요."),t("사진은 보호자께서 동의하신 아이만 찍어 나눕니다."),t("문의: 담당 선생님 (                )")].filter(Boolean).join("\n");}
 /* 휠체어 · 유모차 (2026-12-15 — 도우미가 휠체어 물음에 '아직 확인하지 못했어요'라고만 답하던 것을 고치며. 글은 feel-places.js의 step, 한국관광공사 '열린관광'에 적힌 것만) */
@@ -1588,7 +1626,7 @@ loadOwn().then(()=>{if(OWN.size){if(!EVPAGE){renderAll();renderGo();}renderPlan(
 </script>
 <!-- 2026-12-15 지훈님 요청(16:13 '자료 도우미는 우리 절기와 그림쪽에선 없나요? 버튼이 있을 줄 알았는데'): 자료 길잡이와 같은 얼굴의 도우미를 이 방에도. 가 볼 곳 · 행사 · 코스 · 그림 안에서만 골라요 (설명은 feel-ask.js 맨 위) -->
 <script src="feel-art.js?v=20261215.1" defer></script>
-<script src="ask-more.js?v=20261219.2" defer></script>
+<script src="ask-more.js?v=20261219.3" defer></script>
 <script src="qp-guard.js?v=20261215.1" defer></script>
 <script src="feel-context.js?v=20261217.8" defer></script>
 <script src="feel-ask.js?v=20261217.8" defer></script>

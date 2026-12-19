@@ -486,7 +486,7 @@ details.guide .g-h { font-weight: 700; font-size: 0.85rem; color: var(--muted); 
   .hm-shelf-w .hm-shelf a.hb:nth-child(3){height:8.65rem!important;min-height:126px}
   .hm-shelf-w .hm-shelf::after{height:7px;bottom:-6px}
   .hm-shelf-w .hbi{justify-content:center;align-items:center;padding:7px 0 7px 8%}
-  .hm-shelf-w .hba,.hm-shelf-w .hbp,.hm-shelf-w .cover-note{display:none}
+  .hm-shelf-w .hba,.hm-shelf-w .hbp{display:none}
   .hm-shelf-w .hbn{writing-mode:vertical-rl;font-size:1rem;letter-spacing:.015em;white-space:nowrap;margin:0;text-orientation:upright}
   .hm-shelf-w .browse-tip{order:1;margin:14px 0 0;font-size:.83rem}
 }
@@ -500,6 +500,29 @@ html[lang=en] .hm-shelf-w .browse-tip{white-space:normal}
 html[lang=en] .hm-shelf-w .hbi{justify-content:center}
 html[lang=en] .hm-shelf-w .hba,html[lang=en] .hm-shelf-w .hbp{display:none}
 @media(max-width:620px){html[lang=en] .hm-shelf-w .hbn{text-orientation:mixed;font-size:.86rem;white-space:normal;line-height:1.22}}
+.hm-shelf-w .hm-shelf a.hb.hb-photo{height:auto!important;min-height:0;border-radius:0}
+.hm-shelf-w .hm-shelf a.hb.hb-photo::before,.hm-shelf-w .hb-photo .hbi{display:none}
+.hm-shelf-w .hb-photo img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+/* 다섯째 책은 허락 전까지 제목과 저자를 글자로 조판해요. */
+.hm-shelf-w .hm-shelf a.hb:nth-child(5){height:auto!important;min-height:0;aspect-ratio:400/586}
+.hm-shelf-w .hb:nth-child(5) .hbi{padding:14% 7% 12% 16%;gap:5%;justify-content:center}
+.hm-shelf-w .hb:nth-child(5) .hbn{font-size:clamp(12px,17cqi,18px);line-height:1.32;letter-spacing:-.04em}
+.hm-shelf-w .hb:nth-child(5) .hba{font-size:clamp(10px,12cqi,12px)}
+.hm-shelf-w .hb:nth-child(5) .hbp{display:none}
+html[lang=en] .hm-shelf-w .hb:nth-child(5) .hbn{font-size:clamp(10px,13cqi,15px);word-break:normal;overflow-wrap:anywhere}
+.hm-shelf-w .cover-note span{display:inline-block}
+.hm-shelf-w .cover-note span+span::before{content:" · ";white-space:pre}
+@container shelf (max-width:365px){.hm-shelf-w .cover-note .hp-4{display:none}}
+@container shelf (max-width:249px){
+  .hm-shelf-w .cover-note .hp-1{display:none}
+  .hm-shelf-w .cover-note .hp-2::before{content:none}
+}
+@media(max-width:620px){
+  .hm-more{grid-template-columns:minmax(0,1fr)}
+  .hm-more .hm-shelf-w{grid-area:2/1/3/-1;justify-self:stretch}
+  .hm-shelf-w .cover-note{font-size:.8rem;margin-top:16px}
+  .hm-shelf-w .hm-shelf a.hb.hb-photo:nth-child(3){height:auto!important;min-height:0}
+}
 @media(prefers-reduced-motion:reduce){.hm-shelf-w .hm-shelf a.hb{transition:none!important}}
 </style></head>
 <body data-page="dialogue">
@@ -521,8 +544,8 @@ html[lang=en] .hm-shelf-w .hba,html[lang=en] .hm-shelf-w .hbp{display:none}
 <style>@font-face{font-family:Gowun;font-weight:700;font-display:swap;src:url("lesson/gowun-700.woff2") format("woff2")}</style>
 <script defer src="qp-dialogue-data.js?v=20261217.1"></script>
 <script defer src="qp-dialogue.js?v=20261217.1"></script>
-<script src="qp-landing.js?v=20261217.6"></script><!-- 2026-12-16 15:22 · 15:51 지훈님 요청: 처음 온 분의 첫 장면(qp-first.js)을 열고, 끝나면 원래 연습 창으로 이음 · '첫 장면 다시 보기' 단추 — 판 번호 올림 --><!-- 2026-12-15 10:02 지훈님 물음('자료 길잡이에 많은 것들이 추가됐어요, 더 알리거나 할 것?'): 오늘의 질문 결과 '이어서'에 생각의 스펙트럼 한 줄(채원·서연·태윤 장면) — 판 번호 올림 --><!-- 2026-12-14 10:17 지훈님 요청: 창조 장면 아이 이름(채원) · 처음 온 분의 첫 연습에만 아이 목소리, 그다음엔 '듣기' 단추 — 판 번호 올림 --><!-- 2026-12-14 05:03 지훈님 요청: 되돌아보기 제목 오른쪽에 네 잎(누르면 처음 → 지금, 달라진 점) — 판 번호 올림 --><!-- 2026-12-12 지훈님 요청: '다음엔, 이것 하나만'을 돌아보기 AI가 고른 하나로 — 판 번호 올림 · 같은 날 낮: 귀띔·돌아보기 예시를 '아까 하신 말 → 이번엔 이렇게' 한 줄씩으로 — 판 번호 올림 · 같은 날 오후(13:13·13:37): 오늘의 질문 연습을 이 기기에만 남기는 '지난 연습'(질문별 정리, 변화 보기) — 판 번호 올림  · 2026-12-13 지훈님 요청: 지난 연습을 점 지도 대신 '되돌아보기'로 — 판 번호 올림 · 2026-12-13 11:34 지훈님 요청(가독성): 지난 연습 화면에서 필요한 것만 먼저 보이고 나머지는 접어 둠 — 판 번호 올림-->
-<script src="qp-bridge.js?v=20261209.1"></script><!-- 2026-12-09 지훈 님 요청: 성경 본문 칸 단추를 성서공회 본문으로 바꿔서 새로 받게 버전 올림 -->
+<script src="qp-landing.js?v=20261219.3"></script><!-- 2026-12-16 15:22 · 15:51 지훈님 요청: 처음 온 분의 첫 장면(qp-first.js)을 열고, 끝나면 원래 연습 창으로 이음 · '첫 장면 다시 보기' 단추 — 판 번호 올림 --><!-- 2026-12-15 10:02 지훈님 물음('자료 길잡이에 많은 것들이 추가됐어요, 더 알리거나 할 것?'): 오늘의 질문 결과 '이어서'에 생각의 스펙트럼 한 줄(채원·서연·태윤 장면) — 판 번호 올림 --><!-- 2026-12-14 10:17 지훈님 요청: 창조 장면 아이 이름(채원) · 처음 온 분의 첫 연습에만 아이 목소리, 그다음엔 '듣기' 단추 — 판 번호 올림 --><!-- 2026-12-14 05:03 지훈님 요청: 되돌아보기 제목 오른쪽에 네 잎(누르면 처음 → 지금, 달라진 점) — 판 번호 올림 --><!-- 2026-12-12 지훈님 요청: '다음엔, 이것 하나만'을 돌아보기 AI가 고른 하나로 — 판 번호 올림 · 같은 날 낮: 귀띔·돌아보기 예시를 '아까 하신 말 → 이번엔 이렇게' 한 줄씩으로 — 판 번호 올림 · 같은 날 오후(13:13·13:37): 오늘의 질문 연습을 이 기기에만 남기는 '지난 연습'(질문별 정리, 변화 보기) — 판 번호 올림  · 2026-12-13 지훈님 요청: 지난 연습을 점 지도 대신 '되돌아보기'로 — 판 번호 올림 · 2026-12-13 11:34 지훈님 요청(가독성): 지난 연습 화면에서 필요한 것만 먼저 보이고 나머지는 접어 둠 — 판 번호 올림-->
+<script src="qp-bridge.js?v=20261219.3"></script><!-- 2026-12-09 지훈 님 요청: 성경 본문 칸 단추를 성서공회 본문으로 바꿔서 새로 받게 버전 올림 -->
 <script>
 
 /* ===================== 상태와 도우미 ===================== */
@@ -932,7 +955,35 @@ function reviewerDetails() {
    영어 화면(?lang=en)도 이 첫 화면을 쓰고, 글은 qp-landing-en.js의 사전이 영어로 바꿔요(2026-12-04). 위의 viewHome은 qp-landing.js가 없을 때만 써요. */
 const HOME_QS = ["creation", "pet", "prayer", "hypo", "interfaith", "parent"];
 const HOME_SITS = ["doubt", "atheist", "lesson", "church"];
-/* 첫 화면 책장: 자료 길잡이처럼 글자로 만든 표지(실제 표지 아님). [자료, 바탕색, 글자색, 높이] */
+/* 자료 길잡이에서 허락을 확인한 네 권은 원래 비율로 표시. 그 밖의 책과 이미지 오류 시에는 글자 표지. */
+const HOME_COVERS = {
+  "book-keller": {
+    "src": "img/library/book-keller.jpg",
+    "h": 560,
+    "pub": "두란노"
+  },
+  "book-barton-history": {
+    "src": "img/library/book-barton-history.jpg",
+    "h": 598,
+    "pub": "비아토르"
+  },
+  "book-lewis-mere": {
+    "src": "img/library/book-lewis-mere.jpg",
+    "h": 603,
+    "pub": "홍성사"
+  },
+  "book-drama": {
+    "src": "img/library/book-drama.jpg",
+    "h": 586,
+    "pub": "IVP"
+  }
+};
+document.addEventListener("error", function(e) {
+  const img = e.target;
+  if (!img.matches || !img.matches(".hm-shelf .hb-photo img")) return;
+  img.parentElement.classList.remove("hb-photo");
+  img.remove();
+}, true);
 /* 2026-12-14 지훈님 요청(12:37 '판정에 걸릴 것 같다 싶은 것들은 가차없이 다시 보류로 바꾸고 내려버리세요. 정말 대다수가 동의할만한 검증된, 수준 높은 도서들만'): 판정 보류로 내린 책 3권(무신론 기자…·아 내 안에 하나님이 없다·철학자의 신학 수업) 자리에 입문서 기준을 통과한 새 책을 꽂음 */
 const HOME_BOOKS = [["book-keller", "#1B1A17", "#F6F3EC", "8.4rem"], ["book-barton-history", "#2F6F6A", "#FFFFFF", "8.9rem"], ["book-lewis-mere", "#D4A03A", "#1B1A17", "8rem"], ["book-drama", "#1F4C48", "#F6F3EC", "8.7rem"], ["book-cline-arch", "#8F6838", "#FBF9F5", "8.2rem"]];
 function qCard(s) {
@@ -956,7 +1007,9 @@ function homeMoreHtml() {
   const book = ([id, bc, bt, h]) => {
     const r = RES[id]; if (!r || (META[id]||{}).fail) return "";
     const p = String(r.by || "").split(" · ");
-    return `<a class="hb" aria-label="${esc(en && window.QP_T ? window.QP_T(r.title) : r.title)}${en ? "" : " 상세 보기"}" href="library.html?res=${encodeURIComponent(id)}" style="height:calc(${h} + 3.75rem);background:${bc};color:${bt}"><span class="hbi"><span class="hba">${esc(id==="book-drama"?(en?"Goheen & Bartholomew":"고힌 · 바르톨로뮤"):p[0] || "")}</span><span class="hbn">${esc(r.title.split(" (")[0])}</span><span class="hbp">${esc(p.length > 1 ? p[p.length - 1].replace(/\s*\(\d{4}\)\s*$/, "") : "")}</span></span></a>`;
+    const cover = HOME_COVERS[id];
+    const picture = cover ? `<img alt="" width="400" height="${cover.h}" src="${esc(cover.src)}" loading="lazy" decoding="async">` : "";
+    return `<a class="hb${cover ? " hb-photo" : ""}" aria-label="${esc(en && window.QP_T ? window.QP_T(r.title) : r.title)}${en ? "" : " 상세 보기"}" href="library.html?res=${encodeURIComponent(id)}" style="height:calc(${h} + 3.75rem);background:${bc};color:${bt}">${picture}<span class="hbi"><span class="hba">${esc(id==="book-drama"?(en?"Goheen & Bartholomew":"고힌 · 바르톨로뮤"):p[0] || "")}</span><span class="hbn">${esc(r.title.split(" (")[0])}</span><span class="hbp">${esc(p.length > 1 ? p[p.length - 1].replace(/\s*\(\d{4}\)\s*$/, "") : "")}</span></span></a>`;
   };
   return `<section class="hm-more" aria-labelledby="hmMoreT">
       <div class="hm-more-t">
@@ -968,7 +1021,7 @@ function homeMoreHtml() {
           ${sits.map(x => `<li><a class="hm-sit" href="library.html?sit=${encodeURIComponent(x.id)}">${esc(x.name)}<b aria-hidden="true">›</b></a></li>`).join("")}</ul>
         <div class="hm-more-act"><a class="btn" href="library.html#all">자료 길잡이 열기</a><a href="library.html#sit">상황 ${SITS.length}가지 모두 보기</a></div>
       </div>
-      <div class="hm-shelf-w"><p class="browse-tip">${en ? "Pick a book" : "책을 눌러 보세요"}<span>${en ? " to see the review." : ". 소개와 추천 이유를 볼 수 있어요."}</span></p><div class="hm-shelf">${HOME_BOOKS.map(book).join("")}</div><p class="cover-note">${en ? "Covers recreated with text." : "글자로 꾸민 표지입니다."}</p></div>
+      <div class="hm-shelf-w"><p class="browse-tip">${en ? "Pick a book" : "책을 눌러 보세요"}<span>${en ? " to see the review." : ". 소개와 추천 이유를 볼 수 있어요."}</span></p><div class="hm-shelf">${HOME_BOOKS.map(book).join("")}</div><p class="cover-note">${en ? "Covers courtesy of " : "표지 제공: "}${HOME_BOOKS.map(([id], i) => HOME_COVERS[id] && RES[id] && !(META[id] || {}).fail ? `<span class="hp-${i+1}">${esc(HOME_COVERS[id].pub)}</span>` : "").join("")}</p></div>
     </section>`;
 }
 function viewHomeKo() {

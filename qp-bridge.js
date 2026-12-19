@@ -567,14 +567,14 @@
     },
     "after-epiphany.html": {
       scene1: { cb: ["epi-timkat", "kp-ganghwa"], vcs: [], bj: ["MAT.3.13-17", "마태복음 3:13~17", "Matthew 3:13–17"], prac: { qKo: "예수님은 왜 세례를 받으셨어요?", qEn: "Why was Jesus baptized?" } },
-      scene2: { cb: ["gr-babette", "jf-chosen"], vcs: [], bj: ["JHN.2.1-11", "요한복음 2:1~11", "John 2:1–11"], prac: { scene: "loaves", qKo: "물이 정말 포도주가 됐어요?", qEn: "Did the water really turn into wine?" } },
+      scene2: { painting: "cana", cb: ["art-cuzco"], vcs: [], bj: ["JHN.2.1-11", "요한복음 2:1~11", "John 2:1–11"], prac: { scene: "loaves", qKo: "물이 정말 포도주가 됐어요?", qEn: "Did the water really turn into wine?" } },
       scene3: { cb: ["ren-maesta", "hand-matthew"], vcs: [], bj: ["MAT.4.18-22", "마태복음 4:18~22", "Matthew 4:18–22"], prac: { qKo: "베드로는 왜 그물을 버려두고 따라갔어요?", qEn: "Why did Peter leave his nets and follow Jesus?" } },
       scene4: { cb: ["rus-theophanes", "il-kells"], vcs: [], bj: ["MAT.17.1-9", "마태복음 17:1~9", "Matthew 17:1–9"], prac: { qKo: "예수님 옷이 왜 하얗게 빛났어요?", qEn: "Why did Jesus’ clothes shine so white?" } }
     },
     "lent.html": {
       scene1: { cb: ["ren-maesta", "sh-pretzel"], vcs: [], bj: ["MAT.4.1-11", "마태복음 4:1~11", "Matthew 4:1–11"], prac: { qKo: "예수님도 시험을 보셨어요?", qEn: "Was Jesus tempted too?" } },
       scene2: { cb: ["hand-prodigal", "sh-forgive"], vcs: [], bj: ["LUK.15.11-32", "누가복음 15:11~32", "Luke 15:11–32"], prac: { scene: "parent", qKo: "아빠는 왜 혼내지 않았어요?", qEn: "Why didn’t the father scold him?" } },
-      scene3: { cb: ["kor-kwon", "sb-anne"], vcs: [], bj: ["MRK.10.13-16", "마가복음 10:13~16", "Mark 10:13–16"], prac: { qKo: "예수님도 아기를 안아 주셨어요?", qEn: "Did Jesus hold babies too?" } },
+      scene3: { cb: ["kor-kwon", "hymn-jesusloves"], vcs: [], bj: ["MRK.10.13-16", "마가복음 10:13~16", "Mark 10:13–16"], prac: { qKo: "예수님도 아기를 안아 주셨어요?", qEn: "Did Jesus hold babies too?" } },
       scene4: { cb: ["hand-matthew", "kch-geumsan"], vcs: [], bj: ["LUK.19.1-10", "누가복음 19:1~10", "Luke 19:1–10"], prac: { qKo: "삭개오는 왜 나무에 올라갔어요?", qEn: "Why did Zacchaeus climb a tree?" } },
       scene5: { cb: ["ath-chora", "ren-isenheim"], vcs: [], bj: ["JHN.11.1-44", "요한복음 11:1~44", "John 11:1–44"], prac: { scene: "suffer", qKo: "예수님도 우셨어요?", qEn: "Did Jesus cry too?" } },
       scene6: { cb: ["hw-palm", "ren-maesta"], vcs: [], bj: ["MAT.21.1-11", "마태복음 21:1~11", "Matthew 21:1–11"], prac: { qKo: "왕이 왜 나귀를 타요?", qEn: "Why would a king ride a donkey?" } }
@@ -582,16 +582,16 @@
     "easter.html": {
       scene1: { cb: ["ev-candle", "eg-redeggs", "adv-annunciation"], vcs: ["comp"], bj: ["JHN.20.1-18", "요한복음 20:1~18", "John 20:1–18"], prac: { scene: "women", qKo: "마리아는 왜 예수님을 못 알아봤어요?", qEn: "Why didn’t Mary recognize Jesus?" } },
       scene2: { cb: ["bq-thomas", "dis-pilgrim"], vcs: [], bj: ["JHN.20.19-29", "요한복음 20:19~29", "John 20:19–29"], prac: { scene: "fade", qKo: "도마는 왜 만져 봐야 믿는다고 했어요?", qEn: "Why did Thomas want to touch before he believed?" } },
-      scene3: { cb: ["gr-babette", "pas-supper"], vcs: [], bj: ["LUK.24.13-35", "누가복음 24:13~35", "Luke 24:13–35"], prac: { scene: "canaan", qKo: "엠마오로 가던 제자들은 언제 예수님을 알아봤어요?", qEn: "When did the disciples on the road to Emmaus recognize Jesus?" } },
-      scene4: { cb: ["jf-chosen", "sh-forgive"], vcs: [], bj: ["JHN.21.1-14", "요한복음 21:1~14", "John 21:1–14"], prac: { qKo: "예수님이 제자들한테 아침밥을 차려 주셨어요?", qEn: "Did Jesus make breakfast for his disciples?" } },
+      scene3: { cb: ["hymn-abide", "pas-supper"], vcs: [], bj: ["LUK.24.13-35", "누가복음 24:13~35", "Luke 24:13–35"], prac: { scene: "canaan", qKo: "엠마오로 가던 제자들은 언제 예수님을 알아봤어요?", qEn: "When did the disciples on the road to Emmaus recognize Jesus?" } },
+      scene4: { cb: ["sh-forgive", "art-ichthys"], vcs: [], bj: ["JHN.21.1-14", "요한복음 21:1~14", "John 21:1–14"], prac: { qKo: "예수님이 제자들한테 아침밥을 차려 주셨어요?", qEn: "Did Jesus make breakfast for his disciples?" } },
       scene5: { cb: ["bet-giotto", "ath-chora"], vcs: [], bj: ["ACT.1.1-11", "사도행전 1:1~11", "Acts 1:1–11"], prac: { qKo: "예수님은 하늘 어디로 가셨어요?", qEn: "Where in heaven did Jesus go?" } },
       scene6: { cb: ["bq-elgreco", "pil-taize"], vcs: [], bj: ["ACT.2.1-13", "사도행전 2:1~13", "Acts 2:1–13"], prac: { scene: "tongues", qKo: "머리 위의 불꽃은 뜨겁지 않았어요?", qEn: "Weren’t the flames on their heads hot?" } }
     },
     "after-pentecost.html": {
       scene1: { cb: ["orth-trinity", "pil-taize"], vcs: [], bj: ["GEN.18.1-8", "창세기 18:1~8", "Genesis 18:1–8"], prac: { qKo: "하나님이 세 분이에요?", qEn: "Is God three people?" } },
-      scene2: { cb: ["hymn-well", "care-vangogh"], vcs: [], bj: ["MRK.4.35-41", "마가복음 4:35~41", "Mark 4:35–41"], prac: { scene: "prayer", qKo: "폭풍이 치는데 예수님은 어떻게 주무실 수 있었어요?", qEn: "How could Jesus sleep in a storm?" } },
-      scene3: { cb: ["care-vangogh", "cl-gods", "bal-decani"], vcs: [], bj: ["LUK.10.25-37", "누가복음 10:25~37", "Luke 10:25–37"], prac: { scene: "interfaith", qKo: "내 이웃은 누구예요?", qEn: "Who is my neighbor?" } },
-      scene4: { cb: ["gr-babette", "jf-chosen"], vcs: [], bj: ["JHN.6.1-14", "요한복음 6:1~14", "John 6:1–14"], prac: { scene: "loaves", qKo: "보리떡 다섯 개로 정말 오천 명이 먹었어요?", qEn: "Did five thousand people really eat from five loaves?" } },
+      scene2: { cb: ["hymn-well", "hand-durer"], vcs: [], bj: ["MRK.4.35-41", "마가복음 4:35~41", "Mark 4:35–41"], prac: { scene: "prayer", qKo: "폭풍이 치는데 예수님은 어떻게 주무실 수 있었어요?", qEn: "How could Jesus sleep in a storm?" } },
+      scene3: { cb: ["bal-decani", "sci-hoteldieu"], vcs: [], bj: ["LUK.10.25-37", "누가복음 10:25~37", "Luke 10:25–37"], prac: { scene: "interfaith", qKo: "내 이웃은 누구예요?", qEn: "Who is my neighbor?" } },
+      scene4: { painting: "loaves", cb: ["art-ichthys"], vcs: [], bj: ["JHN.6.1-14", "요한복음 6:1~14", "John 6:1–14"], prac: { scene: "loaves", qKo: "보리떡 다섯 개로 정말 오천 명이 먹었어요?", qEn: "Did five thousand people really eat from five loaves?" } },
       scene5: { cb: ["kor-sorokdo", "kl-sonyangwon"], vcs: [], bj: ["LUK.17.11-19", "누가복음 17:11~19", "Luke 17:11–19"], prac: { qKo: "왜 한 사람만 돌아와서 고맙다고 했어요?", qEn: "Why did only one man come back to say thank you?" } },
       scene6: { cb: ["read-martin", "kl-seoseopyeong", "kor-kwon"], vcs: [], bj: ["MAT.25.31-46", "마태복음 25:31~46", "Matthew 25:31–46"], prac: { scene: "hypo", qKo: "예수님을 어디서 만날 수 있어요?", qEn: "Where can we meet Jesus?" } }
     }
@@ -607,30 +607,39 @@
     "art:elgreco":  { cb: ["bq-elgreco", "pil-taize"], vcs: [], bj: ["ACT.2.1-13", "사도행전 2:1~13", "Acts 2:1–13"] },
     "art:millet":   { cb: ["bq-angelus", "hand-durer"], vcs: [], bj: ["PSA.141.2", "시편 141:2 · 저녁 기도", "Psalm 141:2 · Evening Prayer"] },
 
+    "make:kettle": { cb: ["adv-nicholas", "kl-seal"] },
+    "make:posadas": { cb: ["bet-door", "cus-greccio"] },
+    "make:simbang": { cb: ["lig-parol", "ksg-saebyeok"] },
+    "make:szopka": { cb: ["cus-greccio", "eve-oplatek"] },
+    "make:lotu": { cb: ["hymn-jesusloves", "kor-kwon"] },
+    "make:watchnight": { cb: ["spir-swinglow", "hand-durer"] },
+    "make:timkat": { cb: ["epi-timkat", "eth-meskel"] },
+    "make:demera": { cb: ["eth-meskel", "epi-timkat"] },
+    "make:alfombras": { cb: ["hw-palm", "ren-maesta"] },
     "make:wreath":       { cb: ["lig-wreath", "adv-calendar"], bj: ["ISA.9.2", "이사야 9:2 · 어둠 속 큰 빛", "Isaiah 9:2"] },
-    "make:christingle":  { cb: ["mor-christingle", "nat-latour"], bj: ["JHN.1.4-5", "요한복음 1:4~5", "John 1:4–5"] },
-    "make:star":         { cb: ["mor-star", "lig-parol"], bj: ["MAT.2.1-12", "마태복음 2:1~12", "Matthew 2:1–12"] },
+    "make:christingle":  { cb: ["nat-latour", "lig-wreath"], bj: ["JHN.1.4-5", "요한복음 1:4~5", "John 1:4–5"] },
+    "make:star":         { cb: ["lig-parol", "bet-giotto"], bj: ["MAT.2.1-12", "마태복음 2:1~12", "Matthew 2:1–12"] },
     "make:manger":       { cb: ["cus-greccio", "hl-olivewood"], bj: ["LUK.2.1-7", "누가복음 2:1~7", "Luke 2:1–7"] },
     "make:livenativity": { cb: ["cus-greccio", "nat-honthorst"], bj: ["LUK.2.8-20", "누가복음 2:8~20", "Luke 2:8–20"] },
-    "make:nicholas":     { cb: ["adv-nicholas"], bj: ["MAT.6.3-4", "마태복음 6:3~4 · 은밀한 나눔", "Matthew 6:3–4"] },
-    "make:lucia":        { cb: ["lig-lucia"], bj: ["JHN.1.5", "요한복음 1:5", "John 1:5"] },
+    "make:nicholas":     { cb: ["adv-nicholas", "adv-calendar"], bj: ["MAT.6.3-4", "마태복음 6:3~4 · 은밀한 나눔", "Matthew 6:3–4"] },
+    "make:lucia":        { cb: ["lig-lucia", "lig-wreath"], bj: ["JHN.1.5", "요한복음 1:5", "John 1:5"] },
     "make:dawn":         { cb: ["ksg-saebyeok", "sil-truce"], bj: ["LUK.2.10-14", "누가복음 2:10~14", "Luke 2:10–14"] },
-    "make:vasilopita":   { cb: ["tb-vasilopita"], bj: ["ACT.2.46", "사도행전 2:46 · 떡을 떼며 나눔", "Acts 2:46"] },
+    "make:vasilopita":   { cb: ["tb-vasilopita", "eve-oplatek"], bj: ["ACT.2.46", "사도행전 2:46 · 떡을 떼며 나눔", "Acts 2:46"] },
     "make:starsingers":  { cb: ["epi-chalk", "bet-giotto"], bj: ["MAT.2.1-12", "마태복음 2:1~12", "Matthew 2:1–12"] },
     "make:questions":    { cb: ["pas-supper"], bj: ["EXO.12.26", "출애굽기 12:26 · 아이들의 질문", "Exodus 12:26"] },
     "make:eggs":         { cb: ["eg-redeggs", "ev-candle"], bj: ["LUK.24.1-8", "누가복음 24:1~8", "Luke 24:1–8"] },
     "make:honey":        { cb: ["il-kells", "km-bskorea"], bj: ["PSA.119.103", "시편 119:103", "Psalm 119:103"] },
     "make:animals":      { cb: ["sai-assisi", "kor-kwon"], bj: ["GEN.1.24-25", "창세기 1:24~25", "Genesis 1:24–25"] },
-    "make:martin":       { cb: ["read-martin"], bj: ["MAT.25.35-40", "마태복음 25:35~40", "Matthew 25:35–40"] },
-    "make:thanks":       { cb: ["kc-jeondong"], bj: ["PSA.100.1-5", "시편 100편", "Psalm 100"] },
+    "make:martin":       { painting: "martin", cb: ["adv-nicholas"], bj: ["MAT.25.35-40", "마태복음 25:35~40", "Matthew 25:35–40"] },
+    "make:thanks":       { cb: ["bq-angelus", "kor-mcglinchey"], bj: ["PSA.100.1-5", "시편 100편", "Psalm 100"] },
     "make:lentbox":      { cb: ["sh-forgive", "read-martin"], bj: ["ISA.58.6-7", "이사야 58:6~7", "Isaiah 58:6–7"] },
     "make:pretzel":      { cb: ["sh-pretzel", "hand-durer"], bj: ["PSA.141.2", "시편 141:2", "Psalm 141:2"] },
-    "make:palm":         { cb: ["hw-palm"], bj: ["MAT.21.1-11", "마태복음 21:1~11", "Matthew 21:1–11"] },
-    "make:handwash":     { cb: ["pas-supper"], bj: ["JHN.13.1-15", "요한복음 13:1~15", "John 13:1–15"] },
-    "make:alleluia":     { cb: ["ev-candle"], bj: ["PSA.150.1-6", "시편 150편", "Psalm 150"] },
+    "make:palm":         { cb: ["hw-palm", "ren-maesta"], bj: ["MAT.21.1-11", "마태복음 21:1~11", "Matthew 21:1–11"] },
+    "make:handwash":     { cb: ["pas-supper", "art-cuzco"], bj: ["JHN.13.1-15", "요한복음 13:1~15", "John 13:1–15"] },
+    "make:alleluia":     { cb: ["ev-candle", "ath-chora"], bj: ["PSA.150.1-6", "시편 150편", "Psalm 150"] },
     "make:garden":       { cb: ["ev-candle", "eg-redeggs"], bj: ["JHN.20.1-18", "요한복음 20:1~18", "John 20:1–18"] },
-    "make:sunrise":      { cb: ["ev-candle", "mor-star"], bj: ["MRK.16.1-8", "마가복음 16:1~8", "Mark 16:1–8"] },
-    "make:birthday":     { cb: ["bq-elgreco"], bj: ["ACT.2.1-13", "사도행전 2:1~13", "Acts 2:1–13"] },
+    "make:sunrise":      { cb: ["mor-herrnhut", "ev-candle"], bj: ["MRK.16.1-8", "마가복음 16:1~8", "Mark 16:1–8"] },
+    "make:birthday":     { cb: ["bq-elgreco", "pil-taize"], bj: ["ACT.2.1-13", "사도행전 2:1~13", "Acts 2:1–13"] },
     "make:pinwheel":     { cb: ["bq-elgreco"], bj: ["JHN.3.8", "요한복음 3:8", "John 3:8"] },
     "make:tongues":      { cb: ["bq-elgreco", "hl-nazareth"], bj: ["ACT.2.4-11", "사도행전 2:4~11", "Acts 2:4–11"] },
     "make:illum":        { cb: ["il-kells", "book-sinaiticus"], bj: ["PSA.119.105", "시편 119:105", "Psalm 119:105"] },
@@ -638,16 +647,16 @@
     "make:treasure":     { cb: ["km-bskorea", "kp-jeongdong"], bj: ["LUK.22.19-20", "누가복음 22:19~20", "Luke 22:19–20"] },
     "make:sukkot":       { cb: ["bet-star"], bj: ["LEV.23.40-43", "레위기 23:40~43", "Leviticus 23:40–43"] },
     /* 2026-12-15 더한 행사 열세 가지 */
-    "make:emmaus":       { cb: ["hymn-abide"], bj: ["LUK.24.13-35", "누가복음 24:13~35", "Luke 24:13–35"] },
+    "make:emmaus":       { cb: ["hymn-abide", "pas-supper"], bj: ["LUK.24.13-35", "누가복음 24:13~35", "Luke 24:13–35"] },
     "make:galilee":      { cb: ["art-ichthys"], bj: ["JHN.21.1-17", "요한복음 21:1~17", "John 21:1–17"] },
     "make:ruth":         { cb: ["bq-angelus"], bj: ["RUT.2.1-23", "룻기 2장", "Ruth 2"] },
     "make:john":         { cb: [], bj: ["LUK.1.57-66", "누가복음 1:57~66", "Luke 1:57–66"] },
-    "make:elders":       { cb: ["epi2-candlemas"], bj: ["2TI.1.5", "디모데후서 1:5", "2 Timothy 1:5"] },
+    "make:elders":       { cb: ["epi2-candlemas", "mad-vladimir"], bj: ["2TI.1.5", "디모데후서 1:5", "2 Timothy 1:5"] },
     "make:potato":       { cb: ["kor-mcglinchey"], bj: ["1CO.3.6-9", "고린도전서 3:6~9", "1 Corinthians 3:6–9"] },
     "make:vbs100":       { cb: ["hymn-jesusloves", "kp-jeongdong"], bj: ["MRK.10.13-16", "마가복음 10:13~16", "Mark 10:13–16"] },
-    "make:lammas":       { cb: ["eve-oplatek"], bj: ["LEV.23.9-14", "레위기 23:9~14", "Leviticus 23:9–14"] },
-    "make:grape":        { cb: ["rus-theophanes"], bj: ["MRK.9.2-8", "마가복음 9:2~8", "Mark 9:2–8"] },
-    "make:lovefeast":    { cb: ["mor-herrnhut"], bj: ["ACT.2.46-47", "사도행전 2:46~47", "Acts 2:46–47"] },
+    "make:lammas":       { cb: ["eve-oplatek", "bq-angelus"], bj: ["LEV.23.9-14", "레위기 23:9~14", "Leviticus 23:9–14"] },
+    "make:grape":        { cb: ["rus-theophanes", "bq-angelus"], bj: ["MRK.9.2-8", "마가복음 9:2~8", "Mark 9:2–8"] },
+    "make:lovefeast":    { cb: ["mor-herrnhut", "eve-oplatek"], bj: ["ACT.2.46-47", "사도행전 2:46~47", "Acts 2:46–47"] },
     "make:worldbread":   { cb: ["art-cuzco", "tb-vasilopita"], bj: ["1CO.10.16-17", "고린도전서 10:16~17", "1 Corinthians 10:16–17"] },
     "make:stones":       { cb: ["km-history"], bj: ["JOS.4.1-9", "여호수아 4:1~9", "Joshua 4:1–9"] },
     "make:samaritan":    { cb: ["sci-hoteldieu"], bj: ["LUK.10.25-37", "누가복음 10:25~37", "Luke 10:25–37"] },
@@ -658,7 +667,7 @@
     "make:camera":       { cb: [], bj: ["PRO.31.8-9", "잠언 31:8~9", "Proverbs 31:8–9"] },
     "make:bell":         { cb: ["kor-kwon"], bj: ["1CO.12.21-22", "고린도전서 12:21~22", "1 Corinthians 12:21–22"] },
     "make:hankie":       { cb: ["kl-seoseopyeong"], bj: ["MRK.10.45", "마가복음 10:45", "Mark 10:45"] },
-    "make:wheels":       { cb: ["spir-swinglow"], bj: ["2KI.2.1-12", "열왕기하 2:1~12", "2 Kings 2:1–12"] },
+    "make:wheels":       { cb: ["spir-swinglow", "ic-pilgrim"], bj: ["2KI.2.1-12", "열왕기하 2:1~12", "2 Kings 2:1–12"] },
     "make:samuel":       { cb: [], bj: ["1SA.3.1-20", "사무엘상 3:1~20", "1 Samuel 3:1–20"] },
     "make:meskel":       { cb: ["eth-meskel", "sh-forgive"], bj: ["MAT.5.23-24", "마태복음 5:23~24", "Matthew 5:23–24"] },
     "make:translate":    { cb: ["ob-vulgate", "kb-ross"], bj: ["NEH.8.8", "느헤미야 8:8", "Nehemiah 8:8"] },
@@ -1299,6 +1308,54 @@
   }
 
   /* ---------- 10. 절기와 그림(feel.html) & 6개 절기 코스용 연동 블록 ---------- */
+  // 장면에 맞는 공개 영역 작품. 원본·소장처·권리 표시는 작품별 출처에서 확인할 수 있어요.
+  var SCENE_PAINTINGS = {
+    "cana": {
+      "ko": [
+        "가나의 혼인잔치",
+        "조토 · 스크로베니 예배당",
+        "탁자 양쪽으로 사람들이 둘러앉았어요. 오른쪽 아래에는 커다란 항아리들이 줄지어 있네요.",
+        "잔칫상보다 항아리에 가까이 있는 사람들은 무엇을 보고 있을까요?"
+      ],
+      "en": [
+        "The Wedding at Cana",
+        "Giotto · Scrovegni Chapel",
+        "Guests sit at the table. Large jars stand in a row at the lower right.",
+        "What can the people nearest the jars see from where they stand?"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Giotto_-_Scrovegni_-_-24-_-_Marriage_at_Cana.jpg"
+    },
+    "loaves": {
+      "ko": [
+        "빵과 물고기의 기적",
+        "제임스 티소 · 브루클린 미술관",
+        "언덕을 따라 긴 줄이 몇 겹이나 굽이쳐요. 가까이 있는 사람부터 저 멀리 작은 점처럼 보이는 사람까지 따라가 봐요.",
+        "맨 끝에 앉은 사람에게 빵이 가려면 누구의 손을 거칠까요?"
+      ],
+      "en": [
+        "The Miracle of the Loaves and Fishes",
+        "James Tissot · Brooklyn Museum",
+        "Trace the rows of people along the hillside, from the nearest figures to the tiny ones in the distance.",
+        "Whose hands might the bread pass through to reach the last person in line?"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_The_Miracle_of_the_Loaves_and_Fishes_(La_multiplication_des_pains)_by_James_Tissot.jpg"
+    },
+    "martin": {
+      "ko": [
+        "성 마르틴과 거지",
+        "엘 그레코 · 미국 국립미술관",
+        "말 위의 마르틴은 초록 망토를 가르고 있어요. 길에 선 사람의 손과 마르틴의 손 사이에 천이 길게 이어져요.",
+        "두 사람의 눈높이는 얼마나 다른가요? 서로를 보려면 어떻게 해야 할까요?"
+      ],
+      "en": [
+        "Saint Martin and the Beggar",
+        "El Greco · National Gallery of Art, Washington",
+        "Martin divides his green cloak. Follow the cloth from his hand to the hand of the man on the road.",
+        "How far apart are their eyes? What does each man do to see the other?"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:El_Greco_(Domenikos_Theotokopoulos),_Saint_Martin_and_the_Beggar,_1597-1599,_NGA_1164.jpg"
+    }
+  };
   function sisterCardsBlockHtml(spec, en, headingKo, headingEn) {
     if (!spec) return "";
     injectStyles();
@@ -1306,7 +1363,16 @@
     var idxRows = [];
 
     // 2026-12-12 지훈 님 요청 — 예전엔 앞의 두 장을 먼저 자른 뒤 확인해서, 내린 카드가 끼면 빈자리가 됐어요. 이제 살아 있는 카드만 골라 두 장을 채워요
-    (spec.cb || []).filter(cbLive).slice(0, 2).forEach(function (id) {
+    var work = SCENE_PAINTINGS[spec.painting];
+    if (work) {
+      var text = en ? work.en : work.ko;
+      artPlates.push(artPlateHtml({
+        title: text[0], badge: text[1], desc: text[2], question: text[3],
+        wideUrl: "img/paired-" + spec.painting + ".jpg",
+        primaryUrl: work.url, primaryLabel: en ? "Artwork & source" : "작품과 출처 보기"
+      }, { en: en }));
+    }
+    (spec.cb || []).filter(cbLive).slice(0, 2 - artPlates.length).forEach(function (id) {
       var item = resolveToken("cb:" + id, en);
       if (item) artPlates.push(artPlateHtml(item, { en: en, showTip: false }));
     });
