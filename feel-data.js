@@ -904,7 +904,7 @@ const traditionDetails = {
   elders: {"intro":["가톨릭교회는 2021년부터 7월 넷째 주일을 세계 조부모와 노인의 날로 기념해요.","Since 2021 the Catholic Church has observed the World Day for Grandparents and the Elderly on the fourth Sunday in July."]},
   lammas: {"name":["라마스 · 첫 곡식으로 구운 빵","Lammas · bread from the first grain"],"title":["첫 수확으로 굽는 빵","A loaf from the first harvest"],"when":["8월 1일","August 1"]},
   grape: {"name":["주님 변모 축일의 포도 축복","Blessing grapes at the Transfiguration"],"title":["첫 열매를 들고 교회로","Bringing the first fruits to church"],"when":["8월 6일 · 교회력에 따라 달라요","August 6 in the church calendar, which varies by community"],"story":[["정교회에서는 예수님의 모습이 빛나게 바뀐 일을 기리는 변모 축일에 포도와 여러 열매를 교회로 가져와 축복해요.","무엇이 먼저 익는지에 따라 지역마다 바치는 열매가 달라요."],["On the feast of the Transfiguration, Orthodox Christians bring grapes and other produce to church for a blessing.","The fruits people bring vary with the local harvest."]]},
-  lovefeast: {"name":["모라비아 교회의 애찬","Moravian lovefeast"],"title":["노래하며 빵과 음료를 나누는 예배","Sharing bread and a drink with hymns"],"when":["8월 13일은 첫 애찬 기념일 · 다른 때에도 열려요","August 13 marks the first Moravian lovefeast. Other dates are also common."],"story":[["1727년 8월 13일 독일 헤른후트에서 함께 예배한 사람들이 음식을 나눈 일을 모라비아 교회는 첫 애찬으로 기억해요.","오늘날에도 함께 노래하며 빵과 커피 같은 음료를 나누어요. 성탄절을 비롯해 여러 때에 여는 친교의 예배예요."],["Moravians trace their first lovefeast to the food shared after worship in Herrnhut, Germany, on August 13, 1727.","People sing and share buns and a drink such as coffee. Lovefeasts are held on many occasions, including Christmas."]]},
+  lovefeast: {"name":["모라비아 교회의 애찬","Moravian lovefeast"],"title":["노래하며 빵과 음료를 나누는 예배","Sharing bread and a drink with hymns"],"when":["8월 13일은 첫 애찬 기념일 · 다른 때에도 열려요","August 13 marks the first Moravian lovefeast. Other dates are also common."],"story":[["1727년 8월 13일, 독일 헤른후트 사람들이 이웃 마을 베르텔스도르프에서 예배를 드렸어요. 모라비아 교회는 그날 음식을 나눈 일을 첫 애찬으로 기억해요.","오늘날에도 함께 노래하며 빵과 커피 같은 음료를 나누어요. 성탄절을 비롯해 여러 때에 여는 친교의 예배예요."],["On August 13, 1727, people from Herrnhut, Germany, worshipped in the nearby village of Berthelsdorf. Moravians remember the food they shared that day as their first lovefeast.","People sing and share buns and a drink such as coffee. Lovefeasts are held on many occasions, including Christmas."]]},
   wheels: {"when":["7월 20일 엘리야 축일이나 그 무렵 주일","July 20 or a nearby Sunday"],"origin":["일부 정교회와 동방 가톨릭 공동체 · 엘리야 축일","Some Orthodox and Eastern Catholic parishes · Feast of Elijah"],"intro":["미국 델라웨어의 성 미카엘 정교회처럼, 엘리야 축일 무렵 자동차를 축복하고 여행자의 안전을 위해 기도하는 교회가 있어요.","Some parishes, including St Michael’s in Delaware, bless vehicles and pray for travelers around the feast of Elijah."]},
   handwash: {"intro":["성목요일의 세족 예식에서는 예수님이 하신 일을 기억하며 서로의 발을 씻어 줘요. 아래 활동에서는 손을 씻어 주는 방식으로 바꾸었어요.","The Maundy Thursday rite recalls Jesus washing his disciples’ feet. The activity below adapts it by washing hands."],"story":[["요한복음 13장에는 예수님이 저녁을 드시다가 허리에 수건을 두르고 제자들의 발을 씻어 주시는 장면이 나와요."],["John 13 describes Jesus rising from supper, tying a towel around his waist and washing the disciples’ feet."]]},
   livenativity: {"story":[["1223년 성탄 무렵 프란치스코는 이탈리아 그레초에 여물통과 건초를 준비하고 소와 나귀를 데려왔어요.","오늘날에는 사람들이 직접 목자나 마리아와 요셉의 역할을 맡고, 동물도 함께하는 성탄 재현 행사가 있어요."],["In Greccio in 1223, Francis prepared a manger with hay and brought an ox and a donkey.","Today some communities stage a Nativity with people playing the shepherds, Mary and Joseph. Some include live animals."]]}
@@ -1177,6 +1177,368 @@ for(const p of PLACES) if(placeArt[p.id]){
   p.photoLinks=museumLinks[p.id].map(([ko,en,url])=>[EN?en:ko,url]);
 }
 
+/* 사진 보강. 숫자는 기존 사진의 순번(0부터), 새 사진은 한영 설명과 출처를 함께 둡니다. */
+const extraScenes = {
+  starsingers:[
+    {"src":"img/gallery-starsingers-1.jpg","cap":["독일 펠헨호펜의 주현절이에요. 눈길을 나서는 아이들 손에 커다란 별이 들려 있어요.","On Epiphany in Pelchenhofen, Germany, the children carry a bright star through the snow."],"credit":["https://commons.wikimedia.org/wiki/File:St._%C3%84gidius_-_Pelchenhofen_-_182.jpg",["별 노래 아이들","Star singers"],"DALIBRI","CC BY-SA 4.0"],"pos":"50% 50%"},
+    {"src":"img/gallery-starsingers-2.jpg","cap":["독일 이트슈타인의 성 마르틴 성당이에요. 왕관을 쓴 아이들 사이로 노란 별이 솟아 있어요.","At St Martin’s in Idstein, Germany, a yellow star rises above the children’s crowns."],"credit":["https://commons.wikimedia.org/wiki/File:St._Martin,_Idstein,_star_singers.jpg",["이트슈타인의 주현절","Epiphany in Idstein"],"Gerda Arendt","CC BY-SA 4.0"],"pos":"50% 50%"},
+    0,
+    1,
+    2
+  ],
+  martin:[
+    0,
+    1,
+    2,
+    3,
+    {"src":"img/gallery-martin-1.jpg","cap":["오래된 흑백사진 속 등불에 눈과 코가 달렸어요. 종이로 만든 얼굴마다 표정이 달라요.","Look at the lanterns in this old photograph of a St Martin’s procession. Each paper face has a different expression."],"credit":["https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_194-0273-37,_Sankt_Martinszug.jpg",["마르티노 등불 행렬","St Martin’s procession"],"Bundesarchiv, Bild 194-0273-37 / Lachmann, Hans / CC-BY-SA 3.0","CC BY-SA 3.0 de"],"pos":"50% 50%"}
+  ],
+  handwash:[
+    {"src":"img/gallery-handwash-1.jpg","cap":["웨일스 렉섬의 세족목요일이에요. 맨발로 교회까지 걸어온 엘리너의 발을 주교가 씻겨 줘요.","In Wrexham, Wales, the bishop washes Eleanor’s feet after she walks barefoot to church on Maundy Thursday."],"credit":["https://commons.wikimedia.org/wiki/File:Maundy_Thursday_07_washing_feet_diocese_St_Asaph.jpg",["세족목요일의 렉섬","Maundy Thursday in Wrexham"],"Peter Mackriell","CC BY 2.0"],"pos":"fit"},
+    {"src":"img/gallery-handwash-2.jpg","cap":["바닥에 놓인 물주전자와 대야예요. 옆에 수건 한 장을 펼치면 발을 씻길 준비가 돼요.","A pitcher and basin sit on the floor. What else would you need to dry someone’s feet?"],"credit":["https://commons.wikimedia.org/wiki/File:Holy_Land_2016_P0735_Cenacle_Maundy_Thursday_ceremony.jpg",["물주전자와 대야","Pitcher and basin"],"Fallaner","CC BY-SA 4.0"],"pos":"fit"},
+    0,
+    1,
+    2,
+    3
+  ],
+  alleluia:[
+    0,
+    1,
+    {"src":"img/gallery-alleluia-1.jpg","cap":["‘할렐루야’를 노래하던 옛 악보예요. 글자 위에 그려진 작은 표시들을 찾아보세요.","A medieval page of Alleluia chants. Can you spot the little marks above the words?"],"credit":["https://commons.wikimedia.org/wiki/File:Winchester_troper,_alleluia_tropes.jpg",["윈체스터 성가 필사본","Winchester Troper"],"Cambridge, Corpus Christi College, MS 473, fo 3v, ca. 1025-1075","PD"],"pos":"fit"},
+    2,
+    {"src":"img/gallery-alleluia-2.jpg","cap":["화가 고치가 그린 「할렐루야」예요. 다시 이 노래를 부르는 부활절 아침에는 누구 목소리가 먼저 들릴까요?","Thomas Cooper Gotch called this painting Alleluia. Whose voice will you hear first when the song returns on Easter morning?"],"credit":["https://commons.wikimedia.org/wiki/File:Thomas_Cooper_Gotch_-_Alleluia_-_Google_Art_Project.jpg",["토머스 쿠퍼 고치의 할렐루야","Alleluia by Thomas Cooper Gotch"],"Thomas Cooper Gotch","PD"],"pos":"fit"}
+  ],
+  livenativity:[
+    {"src":"img/gallery-livenativity-1.jpg","cap":["이탈리아 페레토에서는 돌집 사이 좁은 골목도 성탄극 무대가 돼요.","In Pereto, Italy, even a narrow lane between stone houses becomes part of the Christmas play."],"credit":["https://commons.wikimedia.org/wiki/File:Il_presepe_vivente_di_Pereto.jpg",["페레토의 구유극","Living Nativity in Pereto"],"Marica Massaro","CC BY-SA 4.0"],"pos":"50% 50%"},
+    {"src":"img/gallery-livenativity-2.jpg","cap":["이탈리아 이올로의 구유극에는 수놓는 사람도 나와요. 베들레헴 마을 사람들의 하루를 보여 줘요.","In Iolo, Italy, an embroiderer plays a part in the living Nativity. What work would you show in a scene of Bethlehem?"],"credit":["https://commons.wikimedia.org/wiki/File:Presepe_vivente_di_iolo-ricamatrice.jpg",["이올로의 수놓는 사람","Embroiderer in Iolo"],"Tuscanycalling","CC BY-SA 3.0"],"pos":"50% 50%"},
+    0,
+    1,
+    2
+  ],
+  emmaus:[
+    0,
+    {"src":"img/gallery-emmaus-1.jpg","cap":["나무 그늘 아래 길을 걷는 사람들을 찾아보세요. 두 제자는 곁에 온 이가 누구인지 아직 몰라요.","Look for the walkers under the trees. The two disciples do not yet know who has joined them."],"credit":["https://commons.wikimedia.org/wiki/File:The_Walk_to_Emmaus_(SM_1284).png",["엠마오로 가는 길","The Walk to Emmaus"],"Unidentified painter","PD"],"pos":"50% 50%"},
+    {"src":"img/gallery-emmaus-2.jpg","cap":["집 외벽에도 엠마오 이야기가 남아 있어요. 세 사람은 걸으면서 누구 쪽을 바라보나요?","The Emmaus story appears on a house in Gmünd. Which way are the three travellers looking?"],"credit":["https://commons.wikimedia.org/wiki/File:Gm%C3%BCnd_-_Heiss-Haus_-_Emmausgang.JPG",["그뮌트의 엠마오 벽화","Emmaus mural in Gmünd"],"Neithan90","PD"],"pos":"50% 50%"},
+    1,
+    2
+  ],
+  elders:[
+    {"src":"img/gallery-elders-1.jpg","cap":["2021년 7월 25일, 첫 세계 조부모와 노인의 날이에요. 성 베드로 대성당 통로 양쪽에 여러 세대가 함께 서 있어요.","People of different generations stand along the aisle at St Peter’s Basilica on the first observance, July 25, 2021."],"credit":["https://commons.wikimedia.org/wiki/File:Giornata_Mondiale_dei_Nonni_e_degli_Anziani_2021.jpg",["첫 세계 조부모와 노인의 날","First World Day for Grandparents and the Elderly"],"Vittorio75","CC BY-SA 4.0"],"pos":"50% 50%"},
+    {"src":"img/gallery-elders-2.jpg","cap":["성당 색유리창 속 안나와 요아킴이 어린 마리아에게 글을 가르쳐요. 내게 처음 책을 읽어 준 분은 누구였나요?","In this stained glass, Anne and Joachim teach young Mary to read. Who first read to you?"],"credit":["https://commons.wikimedia.org/wiki/File:St_Anne_and_St_Joachim_teaching_the_Virgin_Mary_to_read,_Stoke_St_Mary_church_-_geograph.org.uk_-_6014025.jpg",["어린 마리아와 부모","Mary and her parents"],"St Anne and St Joachim teaching the Virgin Mary to read, Stoke St Mary church by David Smith","CC BY-SA 2.0"],"pos":"fit"},
+    2,
+    0,
+    1
+  ],
+  lammas:[
+    {"src":"img/gallery-lammas-1.jpg","cap":["라마스에 구운 빵이에요. 두 눈과 부리, 겹겹이 붙인 깃털을 찾으면 올빼미 한 마리가 보여요.","A Lammas loaf shaped like an owl. Find its eyes, beak and layers of feathers."],"credit":["https://commons.wikimedia.org/wiki/File:Lammas_loaf_Owl_with_salt_eyes.png",["올빼미 모양 라마스 빵","Owl-shaped Lammas loaf"],"Synthiaks","CC BY-SA 4.0"],"pos":"fit"},
+    2,
+    0,
+    3,
+    1
+  ],
+  grape:[
+    0,
+    1,
+    {"src":"img/gallery-grape-1.jpg","cap":["일본의 한 정교회에서 변모 축일에 가져온 첫 열매예요. 포도 곁에 어떤 열매가 더 있나요?","First fruits at an Orthodox church in Japan on the Feast of the Transfiguration. What else can you see beside the grapes?"],"credit":["https://commons.wikimedia.org/wiki/File:Fruits_Transfiguration_jp.jpg",["일본 정교회의 변모 축일","Transfiguration in Japan"],"Kliment A. K. S.","CC BY-SA 3.0"],"pos":"50% 50%"},
+    2,
+    {"src":"img/gallery-grape-2.jpg","cap":["이란 테헤란의 아르메니아 교회에서도 포도를 축복해요. 이 교회는 성모 안식 축일에 이 전통을 지켜요.","At an Armenian church in Tehran, Iran, grapes are blessed for the Feast of the Assumption of Mary."],"credit":["https://commons.wikimedia.org/wiki/File:The_Blessing_of_Grapes_Festival_in_Iran_02.jpg",["테헤란의 포도 축복","Grape blessing in Tehran"],"Gania, Jooana Abadian","CC BY 4.0"],"pos":"50% 50%"}
+  ],
+  lovefeast:[
+    0,
+    {"src":"img/gallery-lovefeast-1.jpg","cap":["빵이 든 쟁반이 다가오자 한 사람이 손을 뻗어요. 옆에 앉은 아이는 어디를 보고 있나요?","Someone reaches out as the tray comes by. Where is the child looking?"],"credit":["https://commons.wikimedia.org/wiki/File:Lovefeast_at_Bethania_Moravian_Church.jpg",["베서니아에서 빵을 나누는 손길","Sharing buns in Bethania"],"Will and Deni McIntyre","CC BY-SA 4.0"],"pos":"50% 50%"},
+    {"src":"img/gallery-lovefeast-2.jpg","cap":["쟁반 위에 잔 다섯 개가 꼭 맞게 놓였어요. 헤른후트 공동체가 애찬 때 쓰던 19세기 그릇이에요.","Five cups fit neatly on one tray. This nineteenth-century porcelain set was used for Moravian lovefeasts."],"credit":["https://commons.wikimedia.org/wiki/File:Liebesmahl-Geschirr.jpg",["19세기 애찬 찻잔","Nineteenth-century lovefeast cups"],"Derbrauni","CC BY 4.0"],"pos":"50% 50%"},
+    1,
+    {"src":"img/gallery-lovefeast-3.jpg","cap":["헤른후트 이웃 마을 베르텔스도르프예요. 1727년 8월 13일, 사람들이 이곳 교회에 모여 예배했어요.","In Berthelsdorf, just outside Herrnhut, the congregation gathered for worship on August 13, 1727."],"credit":["https://commons.wikimedia.org/wiki/File:Berthelsdorf-Kirche-1.jpg",["베르텔스도르프 마을 교회","Berthelsdorf village church"],"SchiDD","CC BY-SA 4.0"],"pos":"50% 50%"},
+    {"src":"img/gallery-lovefeast-4.jpg","cap":["헤른후트 예배당 안에 대림절 별이 걸렸어요. 긴 의자 사이로 빵과 음료를 나르는 길이 보이나요?","An Advent star hangs in the Herrnhut church. Which aisle would you take to bring everyone bread and a drink?"],"credit":["https://commons.wikimedia.org/wiki/File:Interior_of_the_Kirchsaal_Herrnhut_10.jpg",["대림절의 헤른후트 예배당","Advent in the Herrnhut church"],"Derbrauni","CC BY 4.0"],"pos":"50% 50%"}
+  ],
+  worldbread:[
+    {"src":"img/gallery-worldbread-1.jpg","cap":["예배당 바닥에 세계성찬주일을 기념하는 둥근 장식이 있어요. 가운데에서 뻗어 나간 빛을 따라가 보세요.","A round medallion in the church floor marks World Communion Sunday. Follow the rays out from its centre."],"credit":["https://commons.wikimedia.org/wiki/File:Chancel_Floor_Medallion.jpg",["세계성찬주일 기념 장식","World Communion Sunday medallion"],"Elapl","CC BY-SA 4.0"],"pos":"fit"},
+    0,
+    1,
+    2,
+    3
+  ],
+  wheels:[
+    {"src":"img/gallery-wheels-1.jpg","cap":["차 앞에 서서 길을 떠날 사람들을 위해 기도해요. 유리창에 작은 물방울이 튀어요.","A prayer for the people who will travel in this car. Drops of holy water land on the windscreen."],"credit":["ai","OpenAI · ChatGPT Images"],"pos":"50% 50%"},
+    2,
+    {"src":"img/gallery-wheels-2.jpg","cap":["옛 사진 속 사제가 구급차를 축복해요. 아픈 사람을 데리러 가는 길에 누가 함께 탈까요?","In this historical photograph a priest blesses an ambulance. Who will ride along to care for the sick?"],"credit":["https://commons.wikimedia.org/wiki/File:Rev._L._Turkevitch_blessing_ambulance_LCCN2014701380.jpg",["구급차를 위한 축복","An ambulance blessing"],"Bain News Service, publisher","PD"],"pos":"50% 50%"},
+    0,
+    1
+  ],
+  lotu:[
+    0,
+    {"src":"img/gallery-lotu-1.jpg","cap":["짧은 성경극에서 한 아이가 다친 나그네 역을 맡았어요. 곁에 앉아 팔을 감싸 주는 친구는 누구일까요?","In a Bible play one child acts the part of a wounded traveller. Who has stopped to bandage his arm?"],"credit":["ai","OpenAI · ChatGPT Images"],"pos":"50% 50%"},
+    {"src":"img/gallery-lotu-2.jpg","cap":["펼친 책에서 눈을 들고 어른들을 바라봐요. 오늘은 큰 아이가 설교를 맡았어요.","She looks up from the open book. Today one of the older children is giving the sermon."],"credit":["ai","OpenAI · ChatGPT Images"],"pos":"50% 50%"},
+    1,
+    {"src":"img/gallery-lotu-3.jpg","cap":["예배를 마치고 집에 돌아오면 온 가족이 함께 밥을 먹어요. 어떤 장면이 가장 기억에 남았을까요?","Back home after the service, the family shares a meal. Which scene will they remember most?"],"credit":["ai","OpenAI · ChatGPT Images"],"pos":"50% 50%"}
+  ],
+  posadas:[
+    0,
+    1,
+    2,
+    3,
+    {"src":"img/gallery-posadas-1.jpg","cap":["포사다스에 모인 사람들이 고개를 들어요. 머리 위에 매단 피냐타가 어느 쪽으로 흔들릴까요?","At a Mexican posada the guests look up. Which way will the hanging piñata swing?"],"credit":["https://commons.wikimedia.org/wiki/File:Posadas_Mexicanas_II.jpg",["포사다스의 피냐타 놀이","Piñata at a posada"],"Christian Enrique Ayala Nava","CC BY-SA 4.0"],"pos":"fit"}
+  ],
+  szopka:[
+    0,
+    1,
+    2,
+    {"src":"img/gallery-szopka-1.jpg","cap":["만든 이가 쇼프카를 두 손으로 받쳐 들었어요. 손가락 하나와 탑 하나의 너비를 견줘 보세요.","The maker holds his szopka in both hands. Compare the width of one tower with one finger."],"credit":["https://commons.wikimedia.org/wiki/File:Barczewski_Wieslaw_z_szopka_krakowska_01.12.2022.jpg",["제작자와 쇼프카","A maker with his szopka"],"JagaKRA","CC BY-SA 4.0"],"pos":"fit"},
+    {"src":"img/gallery-szopka-2.jpg","cap":["길레르트의 쇼프카예요. 아치 아래에서 탑 꼭대기까지 층마다 다른 색이 보여요.","In Tadeusz Gillert’s szopka, follow the colours from the tiny figures beneath the arches up the towers."],"credit":["https://commons.wikimedia.org/wiki/File:Szopka_krakowska_Gillert_Tadeusz_2019.jpg",["타데우시 길레르트의 쇼프카","Szopka by Tadeusz Gillert"],"JagaKRA","CC BY-SA 4.0"],"pos":"fit"}
+  ],
+  watchnight:[
+    0,
+    1,
+    2,
+    {"src":"img/gallery-watchnight-1.jpg","cap":["사람들이 밤새 소식을 기다린 노예해방선언의 첫 장이에요. 1863년 1월 1일에 효력이 생겼어요.","The first page of the Emancipation Proclamation people waited up to hear about. It took effect on January 1, 1863."],"credit":["https://commons.wikimedia.org/wiki/File:Emancipation_Proclamation,_01-01-1863_(Page_1_of_5)_(3695343876).jpg",["노예해방선언 첫 장","Emancipation Proclamation, page 1"],"The U.S. National Archives","PD"],"pos":"fit"},
+    {"src":"img/gallery-watchnight-2.jpg","cap":["다섯 장에 걸친 선언문의 맨 끝이에요. 아래쪽에 링컨 대통령의 서명이 남아 있어요.","This is the last of the five pages. Look near the bottom for President Lincoln’s signature."],"credit":["https://commons.wikimedia.org/wiki/File:Emancipation_Proclamation,_01-01-1863_(Page_5_of_5)_(3695345254).jpg",["노예해방선언의 서명","Emancipation Proclamation, signatures"],"The U.S. National Archives","PD"],"pos":"fit"}
+  ],
+  questions:[
+    {"src":"img/gallery-questions-1.jpg","cap":["사라예보 하가다에 적힌 옛 질문이에요. ‘오늘 밤은 다른 모든 밤과 무엇이 다를까요?’","The Sarajevo Haggadah asks an old question. What makes this night different from all other nights?"],"credit":["https://commons.wikimedia.org/wiki/File:Sarajevo_Haggadah_Ma_Nishtana.jpg",["사라예보 하가다의 네 가지 질문","The Four Questions in the Sarajevo Haggadah"],["작자 미상","Unknown"],"PD"],"pos":"fit"},
+    {"src":"img/gallery-questions-2.jpg","cap":["유월절 식탁의 둥근 접시예요. 한 칸씩 살펴보며 어떤 음식에 대해 먼저 묻고 싶은지 골라 보세요.","Look at the different foods on this Seder plate. Which one would you ask about first?"],"credit":["https://commons.wikimedia.org/wiki/File:Passover_Seder_plate,_original.jpg",["유월절 식탁의 접시","Passover Seder plate"],"Edsel Little","CC BY-SA 2.0"],"pos":"fit"},
+    0,
+    1,
+    2
+  ],
+  kwon:[
+    0,
+    1,
+    2,
+    3,
+    {"src":"img/gallery-kwon-1.jpg","cap":["시흥 길가의 민들레예요. 『강아지똥』을 읽고 나면 이렇게 작은 씨앗에도 한 번 더 눈길이 가요.","A roadside dandelion in Siheung. After reading Doggy Poo, take a second look at its tiny seeds."],"credit":["https://commons.wikimedia.org/wiki/File:Dandelion_beside_drainage.jpg",["민들레 홀씨","Dandelion seeds"],"호로조","CC BY-SA 3.0"],"pos":"fit"}
+  ],
+  history:[
+    {"src":"img/gallery-history-1.jpg","cap":["1887년에 한글로 펴낸 『예수성교전서』예요. 맨 오른쪽 줄에서 읽을 수 있는 글자를 하나 찾아보세요.","A Korean New Testament published in 1887. Can you pick out a letter you recognise in the rightmost column?"],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4411106690000&pageNo=1_1_1_1&sngl=Y",["예수성교전서","The Korean New Testament"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"fit"},
+    {"src":"img/gallery-history-2.jpg","cap":["한국 이름이 ‘원두우’였던 언더우드 선교사예요. 뒤에 나올 타자기에도 이 집안 이름이 새겨져 있어요.","Missionary Horace Underwood was known in Korea as Won Du-u. His family name also appears on the typewriter in this gallery."],"credit":["https://commons.wikimedia.org/wiki/File:Horace_Grant_Underwood.jpg",["호러스 언더우드","Horace Underwood"],["작자 미상","Unknown"],"PD"],"pos":"fit"},
+    0,
+    {"src":"img/gallery-history-3.jpg","cap":["책을 들고 나란히 선 세 여성이에요. 옛 기록에는 성경 이야기를 이웃에게 전한 이들을 ‘전도부인’이라고 불렀어요.","Three women pose with books. Known as Bible women, they shared Bible stories with their neighbours."],"credit":["https://commons.wikimedia.org/wiki/File:Village_life_in_Korea_-_Bible_Women.jpg",["성경을 전한 여성들","Bible women"],"J. Robert Moose","PD"],"pos":"fit"},
+    {"src":"img/gallery-history-4.jpg","cap":["선종완 신부와 문익환 목사가 한 책상에 앉았어요. 가톨릭과 개신교가 함께 성경을 우리말로 옮기던 때예요.","Father Sun Jong-wan and Pastor Moon Ik-hwan at work on a Korean Bible translation shared by Catholics and Protestants."],"credit":["https://commons.wikimedia.org/wiki/File:%EA%B3%B5%EB%8F%99%EB%B2%88%EC%97%AD%EC%84%B1%EC%84%9C%EB%A5%BC_%EC%A7%91%ED%95%84%EC%A4%91%EC%9D%B8_%EC%84%A0%EC%A2%85%EC%99%84_%EC%8B%A0%EB%B6%80%EC%99%80_%EB%AC%B8%EC%9D%B5%ED%99%98_%EB%AA%A9%EC%82%AC.jpg",["공동번역 작업","Working on the Common Translation"],["작자 미상","Unknown"],"PD"],"pos":"fit"}
+  ],
+  soongsil:[
+    0,
+    {"src":"img/gallery-soongsil-1.jpg","cap":["숭실대에도 있는 『천로역정』이에요. 사진은 연세대가 소장한 두 판본으로, 책 크기가 서로 달라요.","Soongsil holds The Pilgrim’s Progress too. These two editions are in Yonsei’s collection. Compare their sizes."],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4411106850000&pageNo=1_1_1_1&sngl=Y",["천로역정 두 판본","Two editions of The Pilgrim’s Progress"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"fit"},
+    {"src":"img/gallery-soongsil-2.jpg","cap":["연세대 소장본의 첫머리예요. 두 책에서 제목의 글자 모양이 어떻게 다른가요?","Look at the title pages in the Yonsei copies. How does the lettering differ?"],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4411106850000&pageNo=1_1_1_1&sngl=Y",["천로역정의 표제지","Title pages"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"fit"},
+    {"src":"img/gallery-soongsil-3.jpg","cap":["나무판에 새겨 찍은 책과 활자를 놓아 찍은 책이에요. 한 줄의 길이와 글자 간격을 견줘 보세요.","One edition was printed from woodblocks, the other with movable type. Compare line length and spacing in these Yonsei copies."],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4411106850000&pageNo=1_1_1_1&sngl=Y",["천로역정의 본문","Inside the two editions"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"fit"},
+    {"src":"img/gallery-soongsil-4.jpg","cap":["이번에는 초기에 우리말로 옮긴 마가복음 표지예요. 『천로역정』과 나란히 놓으면 어떤 글자가 눈에 들어오나요?","Compare the cover of this early Korean Gospel of Mark with The Pilgrim’s Progress. Which characters stand out?"],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4411106700000&pageNo=1_1_1_1&sngl=Y",["마가복음 언해","A Korean translation of Mark"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"fit"}
+  ],
+  bskorea:[
+    {"src":"img/gallery-bskorea-1.jpg","cap":["사해 사본에 남은 시편 118편의 일부예요. 전시실에서 복제본을 만날 때 글자가 어느 쪽에서 시작하는지 살펴보세요.","Part of Psalm 118 from the Dead Sea Scrolls. When you see a replica, look for the beginning of each line."],"credit":["https://commons.wikimedia.org/wiki/File:Psalm_118_11Q5.jpg",["사해 사본의 시편","Psalms from the Dead Sea Scrolls"],"Dead Sea Scrolls","PD"],"pos":"fit"},
+    {"src":"img/gallery-bskorea-2.jpg","cap":["1882년 우리말로 나온 『예수성교 누가복음전서』예요. 낡은 표지에 세로로 붙인 제목이 보여요.","This Korean Gospel of Luke appeared in 1882. Its title runs down a strip of paper on the worn cover."],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4411106680000&pageNo=1_1_1_1&sngl=Y",["누가복음전서의 표지","Cover of Luke"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"fit"},
+    {"src":"img/gallery-bskorea-3.jpg","cap":["표지를 넘기면 한글이 줄지어 보여요. 오늘 쓰는 글자와 모양이 다른 것을 찾아보세요.","Inside the book, lines of Korean fill the page. Which letters look different from those in use today?"],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4411106680000&pageNo=1_1_1_1&sngl=Y",["누가복음전서의 본문","Inside Luke"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"fit"},
+    0,
+    {"src":"img/gallery-bskorea-4.jpg","cap":["지금은 성경 한 면을 두 단으로 나눠 찍기도 해요. 옛 성경과 달리 장과 절은 어디에 표시했을까요?","This Korean Bible has two columns on each page. Where are the chapters and verses marked?"],"credit":["https://commons.wikimedia.org/wiki/File:Korean_Bible_(11206927015).jpg",["한글 성경의 지면","A Korean Bible"],"George Bannister from Woodville, MS, USA","CC BY 2.0"],"pos":"fit"}
+  ],
+  underwood:[
+    {"src":"img/gallery-underwood-1.jpg","cap":["나무 그늘 아래 돌집이 가족이 살던 집이에요. 창문 가장자리를 따라 돌을 어떻게 쌓았나요?","This stone house was the family home. Follow the stonework around its windows."],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4411108070000&pageNo=1_1_1_1&sngl=Y",["언더우드 가옥 앞면","Front of the Underwood house"],["국가유산청","Korea Heritage Service"],"공공누리 제2유형"],"pos":"fit"},
+    {"src":"img/gallery-underwood-3.jpg","cap":["나무 탁자 위의 등과 벽에 걸린 사진들이 보여요. 어느 자리에 앉아 책을 읽고 싶나요?","Notice the lamp and the photographs on the wall. Where would you sit to read?"],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4411108070000&pageNo=1_1_1_1&sngl=Y",["언더우드 가옥 안","Inside the house"],["국가유산청","Korea Heritage Service"],"공공누리 제2유형"],"pos":"fit"},
+    {"src":"img/gallery-underwood-2.jpg","cap":["집 뒤편으로 가면 벽을 타고 오른 잎 사이로 작은 창이 보여요.","Behind the house, a small window peeks through the leaves climbing the wall."],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4411108070000&pageNo=1_1_1_1&sngl=Y",["언더우드 가옥 뒷면","Back of the house"],["국가유산청","Korea Heritage Service"],"공공누리 제2유형"],"pos":"fit"},
+    {"src":"img/gallery-underwood-4.jpg","cap":["언더우드 선교사와 의사였던 아내 릴리어스예요. 이 집을 지은 사람은 두 사람의 아들이에요.","Horace Underwood and his wife Lillias, a physician. It was their son who built this house."],"credit":["https://commons.wikimedia.org/wiki/File:Horace_G._Underwood_with_his_wife.jpg",["언더우드 부부","The Underwoods"],["작자 미상","Unknown"],"PD"],"pos":"fit"},
+    0
+  ],
+  gongseri:[
+    0,
+    1,
+    2,
+    3,
+    {"src":"img/gallery-gongseri-1.jpg","cap":["둥근 아치가 제대까지 이어져요. 뒤에서 앞까지 몇 겹으로 보이나요?","One arch frames the next all the way to the altar. How many can you count?"],"credit":["https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=1653041&ccbaKdcd=23&ccbaAsno=0001440000000&ccbaCtcd=34",["공세리성당 내부","Inside Gongseri Church"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"50% 50%"}
+  ],
+  chimyeong:[
+    0,
+    {"src":"img/gallery-chimyeong-1.jpg","cap":["길가에 선 돌에 ‘치명자산’이라는 이름이 세로로 새겨져 있어요.","The name Chimyeongjasan runs down this stone marker."],"credit":["https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=1653559&ccbaKdcd=23&ccbaAsno=0000680000000&ccbaCtcd=35",["치명자산 표석","Chimyeongjasan marker"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"50% 50%"},
+    {"src":"img/gallery-chimyeong-2.jpg","cap":["바위 곁 십자가를 아래에서 올려다봤어요. 그 사이로 하늘이 좁게 보여요.","Look up through the gap between the rock and the cross. A sliver of sky shows through."],"credit":["https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=1653553&ccbaKdcd=23&ccbaAsno=0000680000000&ccbaCtcd=35",["바위 곁 십자가","Cross by the rock"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"50% 50%"},
+    {"src":"img/gallery-chimyeong-3.jpg","cap":["옆에서 본 가족 무덤이에요. 일곱 사람이 한 봉분 아래 함께 잠들어 있어요.","A side view of the grave. Seven members of the same family lie beneath one mound."],"credit":["https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=1653556&ccbaKdcd=23&ccbaAsno=0000680000000&ccbaCtcd=35",["천주교 순교자 묘","The family grave"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"50% 50%"},
+    {"src":"img/gallery-chimyeong-4.jpg","cap":["산에서 내려와 전동성당으로 가요. 이곳은 산에 묻힌 유항검이 1801년 목숨을 잃은 자리예요.","Down in Jeonju, Jeondong Cathedral marks the place where Yu Hang-geom, buried on the mountain, was executed in 1801."],"credit":["https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=1626854&ccbaKdcd=13&ccbaAsno=0002880000000&ccbaCtcd=35",["전주 전동성당","Jeondong Cathedral"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"fit"}
+  ],
+  dudong:[
+    0,
+    {"src":"img/gallery-dudong-1.jpg","cap":["마당에서 보면 두 지붕이 모퉁이에서 만나요. ‘ㄱ’ 자 모양이 보이나요?","From the yard you can see the two wings meeting at a right angle, like the Korean letter ㄱ."],"credit":["https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=1661860&ccbaKdcd=31&ccbaAsno=0001790000000&ccbaCtcd=35",["두동교회 마당","Dudong courtyard"],["국가유산청","Korea Heritage Service"],"공공누리 제4유형"],"pos":"fit"},
+    {"src":"img/gallery-dudong-2.jpg","cap":["마룻바닥 한가운데 기둥들이 줄지어 섰어요. 양쪽에 앉으면 서로 어디까지 보일까요?","Posts stand in a row on the wooden floor. How much could you see from either side?"],"credit":["https://commons.wikimedia.org/wiki/File:Iksan_City_19_(17023444797).jpg",["옛 예배당 실내","Inside the old church"],"Republic of Korea from Seoul, Republic of Korea","CC BY-SA 2.0"],"pos":"50% 50%"},
+    {"src":"img/gallery-dudong-3.jpg","cap":["창 아래 낮은 나무 칸막이가 있어요. 마루에 앉으면 창밖 풍경이 어떻게 보일까요?","A low wooden partition sits below the window. Imagine the view from the floor."],"credit":["https://commons.wikimedia.org/wiki/File:Iksan_City_20_(16610663163).jpg",["창가의 자리","By the window"],"Republic of Korea from Seoul, Republic of Korea","CC BY-SA 2.0"],"pos":"50% 50%"},
+    {"src":"img/gallery-dudong-4.jpg","cap":["붉은 벽돌 건물과 낮은 기와집 사이에 마당이 있어요. 먼저 둘러본 예배당을 찾아보세요.","A yard separates the brick church and the low tiled building. Can you find the one we just visited?"],"credit":["https://commons.wikimedia.org/wiki/File:Iksan_City_22_(17044689749).jpg",["옛 예배당과 새 예배당","Two church buildings"],"Republic of Korea from Seoul, Republic of Korea","CC BY-SA 2.0"],"pos":"50% 50%"}
+  ],
+  sorokdo:[
+    0,
+    1,
+    2,
+    {"src":"img/gallery-sorokdo-1.jpg","cap":["소록도에 남은 옛 성실중고등성경학교예요. 나무 벽을 따라 교실 창문이 길게 이어져요.","Windows run along the old Seongsil Bible school building on Sorokdo."],"credit":["https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=1668890&ccbaKdcd=79&ccbaAsno=0000740000000&ccbaCtcd=36",["소록도 옛 성경학교","Former Bible school on Sorokdo"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"50% 50%"},
+    {"src":"img/gallery-sorokdo-2.jpg","cap":["소록도에서 살던 분들이 쓰던 물건이에요. 작은 그릇에 달린 손잡이는 어떤 모양인가요?","An object used by people who lived on Sorokdo. Look closely at the handle on this little vessel."],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4413606630000&pageNo=1_1_1_1&sngl=Y",["소록도 생활 유품","Everyday life on Sorokdo"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"50% 50%"}
+  ],
+  gongsaeng:[
+    0,
+    {"src":"img/gallery-gongsaeng-1.jpg","cap":["공생원을 세운 윤치호 전도사가 일했던 목포 양동교회예요. 돌로 쌓은 종탑이 골목에서 높이 보여요.","The stone tower of Yangdong Church in Mokpo, where Gongsaengwon’s founder Yun Chi-ho served as an evangelist."],"credit":["https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=1668895&ccbaKdcd=79&ccbaAsno=0001140000000&ccbaCtcd=36",["목포 양동교회","Yangdong Church in Mokpo"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"fit"},
+    {"src":"img/gallery-gongsaeng-2.jpg","cap":["양동교회 옆길이에요. 모양이 제각각인 돌 사이로 길쭉한 아치 창이 이어져요.","Along the side of Yangdong Church, tall arched windows punctuate the uneven stones."],"credit":["https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=1668897&ccbaKdcd=79&ccbaAsno=0001140000000&ccbaCtcd=36",["양동교회의 돌벽","The side of Yangdong Church"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"50% 50%"},
+    {"src":"img/gallery-gongsaeng-3.jpg","cap":["윤학자는 아이들이 입을 옷을 손수 지었어요. 깃을 한 번 꿰매려면 바늘이 몇 번이나 오갈까요?","Yun Hak-ja made clothes for the children. How many stitches might it take to finish one little collar?"],"credit":["ai","OpenAI · ChatGPT Images"],"pos":"50% 50%"},
+    {"src":"img/gallery-gongsaeng-4.jpg","cap":["공생원 아이들이 교복을 입고 학교에 다닐 수 있도록 윤학자가 뒷바라지했어요.","Yun Hak-ja helped children at Gongsaengwon go to school in uniforms of their own."],"credit":["ai","OpenAI · ChatGPT Images"],"pos":"50% 50%"}
+  ],
+  isidore:[
+    0,
+    1,
+    2,
+    {"src":"img/gallery-isidore-1.jpg","cap":["이시돌목장의 작은 집이에요. 지붕과 벽 사이에 모서리가 있을까요? 옆면의 곡선을 따라가 보세요.","Follow the curve of this Ctesiphon house at the ranch. Where does the wall become the roof?"],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4415008120000&pageNo=1_1_1_1&sngl=Y",["이시돌목장 테시폰식 주택","Ctesiphon house at the ranch"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"50% 50%"},
+    {"src":"img/gallery-isidore-2.jpg","cap":["맥그린치 신부는 마을 사람들이 돼지를 길러 살림을 꾸릴 수 있도록 도왔어요.","Father McGlinchey helped local families make a living by raising pigs."],"credit":["ai","OpenAI · ChatGPT Images"],"pos":"50% 50%"}
+  ],
+  tapdong:[
+    0,
+    1,
+    2,
+    3,
+    {"src":"img/gallery-tapdong-1.jpg","cap":["위에서 보니 길과 건물 사이로 여러 동의 양관이 보여요. 기와지붕부터 찾아볼까요?","From above, the mission houses sit among the city streets. Can you spot the tiled roofs?"],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2113301330000&pageNo=1_1_1_1&sngl=Y",["탑동 양관을 위에서 본 모습","Tapdong from above"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"50% 50%"}
+  ],
+  baeron:[
+    0,
+    1,
+    2,
+    {"src":"img/gallery-baeron-1.jpg","cap":["단풍나무 사이 기와 대문이에요. 담장을 따라가면 길이 어디로 이어질까요?","A tiled gateway stands between maples at Baeron. Follow the wall with your eyes."],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2333301180000&pageNo=1_1_1_1&sngl=Y",["배론성지의 대문","Gateway at Baeron"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"50% 50%"},
+    {"src":"img/gallery-baeron-2.jpg","cap":["정면에서 보면 높은 십자가 양옆으로 지붕이 갈라져요. 옆에서 본 모습과 어떻게 다른가요?","From the front, the roof slopes away on either side of the cross. How does it compare with the side view?"],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2333301180000&pageNo=1_1_1_1&sngl=Y",["배론성지 성당 정면","Church at Baeron"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"50% 50%"}
+  ],
+  ojeong:[
+    0,
+    1,
+    {"src":"img/gallery-ojeong-1.jpg","cap":["마당 양쪽으로 붉은 벽돌집이 마주 보고 있어요. 두 집 사이에 어떤 나무가 자라나요?","Two brick houses face each other across the yard. What grows between them?"],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=3412500440000&pageNo=1_1_1_1&sngl=Y",["오정동 마당","Ojeong courtyard"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"50% 50%"},
+    {"src":"img/gallery-ojeong-2.jpg","cap":["기와지붕 끝이 살짝 올라갔어요. 굴뚝은 지붕 어디를 뚫고 나왔나요?","The tiled roof curves up at the ends. Can you find the chimney?"],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=3412500440000&pageNo=1_1_1_1&sngl=Y",["오정동 지붕","Ojeong roofline"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"50% 50%"},
+    {"src":"img/gallery-ojeong-3.jpg","cap":["숲 가장자리에 있는 작은 한옥이에요. 붉은 벽돌집과 닮은 곳을 찾아보세요.","A small traditional Korean house stands among the trees. What does it share with the brick houses?"],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=3412500440000&pageNo=1_1_1_1&sngl=Y",["오정동의 작은 한옥","A small hanok in Ojeong"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"50% 50%"}
+  ],
+  daegujeil:[
+    0,
+    1,
+    {"src":"img/gallery-daegujeil-1.jpg","cap":["탑 가까이 다가가면 큰 지붕 둘레로 작은 뾰족탑들이 보여요.","Look up close at the little spires around the roof of the bell tower."],"credit":["https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=1636894&ccbaKdcd=21&ccbaAsno=0000300000000&ccbaCtcd=22",["대구제일교회 종탑","Daegu Jeil bell tower"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"50% 50%"},
+    {"src":"img/gallery-daegujeil-2.jpg","cap":["높은 곳에서 본 옛 예배당이에요. 긴 지붕이 뒤쪽에서 꺾이는 자리를 찾아보세요.","From above, follow the long roof to the point where it changes direction."],"credit":["https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=1636893&ccbaKdcd=21&ccbaAsno=0000300000000&ccbaCtcd=22",["옛 제일교회 지붕","Roof of the old church"],["국가유산청","Korea Heritage Service"],"공공누리 제4유형"],"pos":"fit"},
+    {"src":"img/gallery-daegujeil-3.jpg","cap":["옆에서 보니 종탑 아래층에도 기다란 창이 있어요. 둥근 창은 어느 벽에 있나요?","The tower has tall narrow windows near its base. Which wall has a round window?"],"credit":["https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=1636895&ccbaKdcd=21&ccbaAsno=0000300000000&ccbaCtcd=22",["예배당과 종탑","Nave and tower"],["국가유산청","Korea Heritage Service"],"공공누리 제4유형"],"pos":"fit"}
+  ],
+  bangju:[
+    0,
+    1,
+    {"src":"img/gallery-bangju-1.jpg","cap":["교회 뒤편에서 보면 뾰족한 지붕이 물 위에 한 번 더 나타나요.","Behind the church the pointed roof appears a second time in the water."],"credit":["https://commons.wikimedia.org/wiki/File:Bangju_Church_(back)_and_water.png",["물에 비친 방주교회","Bangju Church reflected"],"Thomas Housieaux","CC BY-SA 4.0"],"pos":"fit"},
+    {"src":"img/gallery-bangju-2.jpg","cap":["옆길로 돌아가면 창 바로 아래로 좁은 물길이 이어져요.","Walk around the side and a narrow strip of water runs just below the windows."],"credit":["https://commons.wikimedia.org/wiki/File:Bangju_Church_(side)_(3).png",["방주교회 옆길","Along the side of Bangju Church"],"Thomas Housieaux","CC BY-SA 4.0"],"pos":"50% 50%"},
+    {"src":"img/gallery-bangju-3.jpg","cap":["방주교회 곁 정원이에요. 잔디 위에 낮은 돌 둘이 나란히 서 있어요.","The garden beside the church. Two low stones stand side by side in the grass."],"credit":["https://commons.wikimedia.org/wiki/File:Bangju_Church_(garden).png",["방주교회 정원","Bangju garden"],"Thomas Housieaux","CC BY-SA 4.0"],"pos":"50% 50%"}
+  ],
+  songam:[
+    0,
+    {"src":"img/gallery-songam-1.jpg","cap":["한글 점자 ‘훈맹정음’을 설명하는 원고예요. 표지 가운데 제목을 세로로 적었어요.","A manuscript explaining Korean Braille. Its title runs down the centre of the cover."],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4411108000200&pageNo=1_1_1_1&sngl=Y",["훈맹정음 해설 원고","Notes on Hunmaengjeongeum"],["국가유산청","Korea Heritage Service"],"공공누리 제4유형"],"pos":"fit"},
+    {"src":"img/gallery-songam-2.jpg","cap":["박두성 선생이 한글 점자 쓰는 법을 설명한 원고예요. 줄 사이의 작은 표시가 보이나요?","These notes explain how Korean Braille works. Can you find the small marks between the lines?"],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4411108000200&pageNo=1_1_1_1&sngl=Y",["훈맹정음 원고 안쪽","Inside the manuscript"],["국가유산청","Korea Heritage Service"],"공공누리 제4유형"],"pos":"fit"},
+    {"src":"img/gallery-songam-3.jpg","cap":["박두성 선생이 정리한 한글 점자표예요. 네모 칸을 따라가며 점이 놓인 자리를 살펴보세요.","A chart of Korean Braille by Park Du-seong. Follow the squares and look at where the dots are placed."],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4411108000200&pageNo=1_1_1_1&sngl=Y",["한글 점자표","Korean Braille chart"],["국가유산청","Korea Heritage Service"],"공공누리 제4유형"],"pos":"fit"},
+    {"src":"img/gallery-songam-4.jpg","cap":["점자책을 만드는 데 쓰인 기구예요. 위아래로 맞물린 둥근 통을 찾아보세요.","Equipment used to produce Braille books. Look for the two rollers, one above the other."],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4412308000100&pageNo=1_1_1_1&sngl=Y",["점자 보급에 쓰인 기구","Equipment for producing Braille"],["국가유산청","Korea Heritage Service"],"공공누리 제4유형"],"pos":"fit"}
+  ],
+  ganghwamuseum:[
+    0,
+    1,
+    {"src":"img/gallery-ganghwamuseum-1.jpg","cap":["강화의 교회 앞에 마을 사람들이 모였어요. 흑백사진 속 지붕에서 종이 달린 자리를 찾아보세요.","Neighbours gathered outside a church on Ganghwa. Can you find the bell tower in this old photograph?"],"credit":["https://commons.wikimedia.org/wiki/File:Kangwha_church,_(s.d.)_(Taylor_box21num69).jpg",["강화의 옛 교회","An early church on Ganghwa"],"Methodist Episcopal Church","PD"],"pos":"50% 50%"},
+    {"src":"img/gallery-ganghwamuseum-2.jpg","cap":["강화의 섬마을에 있는 서도 중앙교회예요. 기와지붕 아래 벽을 무슨 재료로 세웠을까요?","Seodo Jungang Church on one of Ganghwa’s islands. What supports the tiled roof?"],"credit":["https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=1659556&ccbaKdcd=31&ccbaAsno=0000140000000&ccbaCtcd=23",["강화 서도 중앙교회","Seodo Jungang Church"],["국가유산청","Korea Heritage Service"],"공공누리 제4유형"],"pos":"fit"},
+    {"src":"img/gallery-ganghwamuseum-3.jpg","cap":["강화읍에는 성공회가 지은 한옥 성당도 있어요. 처마의 색과 지붕 위 십자가를 살펴보세요.","In Ganghwa town, look for painted eaves and a cross on the roof of the Anglican church."],"credit":["https://commons.wikimedia.org/wiki/File:Ganghwa_Anglican_Cathedral_03_20170916.jpg",["성공회 강화성당","Ganghwa Anglican Church"],"Motoko C. K.","CC BY 4.0"],"pos":"50% 50%"}
+  ],
+  onsuri:[
+    0,
+    1,
+    {"src":"img/gallery-onsuri-1.jpg","cap":["돌담을 따라 걸으면 성당 옆벽과 줄지어 선 기둥이 보여요.","Along the stone wall you can see the row of posts holding up the eaves."],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2112300520000&pageNo=1_1_1_1&sngl=Y",["온수리성당 돌담","Stone wall at Onsuri"],["국가유산청","Korea Heritage Service"],"공공누리 제4유형"],"pos":"fit"},
+    {"src":"img/gallery-onsuri-2.jpg","cap":["위에서 내려다본 온수리성당이에요. 지붕 맨 위에서 양옆으로 내려오는 기왓골을 따라가 보세요.","Follow the rows of tiles down from the ridge of Onsuri Church."],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2112300520000&pageNo=1_1_1_1&sngl=Y",["온수리성당 지붕","The roof at Onsuri"],["국가유산청","Korea Heritage Service"],"공공누리 제4유형"],"pos":"fit"},
+    {"src":"img/gallery-onsuri-3.jpg","cap":["마을 위에서 보니 성당과 종을 단 문, 마당이 한눈에 들어와요. 어디에서 들어왔는지 짚어 볼까요?","From above you can see the church, gate and courtyard together. Can you trace your way in?"],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2112300520000&pageNo=1_1_1_1&sngl=Y",["온수리성당 마당","Onsuri churchyard"],["국가유산청","Korea Heritage Service"],"공공누리 제4유형"],"pos":"fit"}
+  ],
+  naeri:[
+    0,
+    1,
+    {"src":"img/gallery-naeri-1.jpg","cap":["내리교회 곁에 세운 돌기둥이에요. 새긴 글자를 위에서부터 천천히 읽어 보세요.","A stone monument beside Naeri Church. Follow the carved letters down from the top."],"credit":["https://commons.wikimedia.org/wiki/File:Naeri_Methodist_church_4.JPG",["내리교회 기념비","Monument at Naeri Church"],"Dalgial","CC BY-SA 3.0"],"pos":"fit"},
+    {"src":"img/gallery-naeri-2.jpg","cap":["옆에서 올려다보면 벽돌 기둥 사이로 가늘고 긴 창이 보여요.","Look up between the brick piers at the tall narrow windows."],"credit":["https://commons.wikimedia.org/wiki/File:Naeri_Methodist_church.JPG",["내리교회 옆벽","Naeri Church from the side"],"Dalgial","CC BY-SA 4.0"],"pos":"fit"},
+    {"src":"img/gallery-naeri-3.jpg","cap":["길 건너에서 본 백주년기념예배당이에요. 모퉁이를 돌아 두 길이 만나요(2012년).","Two streets meet at the corner by the centennial sanctuary, seen here in 2012."],"credit":["https://commons.wikimedia.org/wiki/File:2012.10.02,%ED%98%84%EC%9E%AC,100%EC%A3%BC%EB%85%84%EA%B8%B0%EB%85%90%EC%98%88%EB%B0%B0%EB%8B%B9(1985%EB%85%84).JPG",["내리교회 백주년기념예배당","Centennial sanctuary"],"이길극","CC BY-SA 2.5"],"pos":"fit"}
+  ],
+  mirinae:[
+    0,
+    1,
+    2,
+    {"src":"img/gallery-mirinae-1.jpg","cap":["김대건 신부 기념성당 안이에요. 벽과 천장을 따라 이어진 짙은 선을 찾아보세요.","Inside the chapel commemorating Father Andrew Kim, dark lines curve from the walls across the ceiling."],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4413108440000&pageNo=1_1_1_1&sngl=Y",["미리내 기념성당 내부","Inside the memorial chapel"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"fit"},
+    {"src":"img/gallery-mirinae-2.jpg","cap":["작은 기념성당 앞에 놓인 돌을 지나면 아치 모양 입구가 보여요.","Beyond the stone in front of the little chapel, an arch frames the doorway."],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4413108440000&pageNo=1_1_1_1&sngl=Y",["미리내 기념성당 입구","Entrance to the chapel"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"fit"}
+  ],
+  hwajinpo:[
+    0,
+    1,
+    2,
+    {"src":"img/gallery-hwajinpo-1.jpg","cap":["화진포 호수에 산 그림자가 내려앉았어요. 사진 가운데서 물과 땅이 만나는 선을 찾아보세요.","Hills are reflected in Hwajinpo. Can you find the line where the shore meets the water?"],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2555100010000&pageNo=1_1_1_1&sngl=Y",["화진포의 산 그림자","Hills reflected in Hwajinpo"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"fit"},
+    {"src":"img/gallery-hwajinpo-2.jpg","cap":["풀숲 가까이에서 건너편을 바라봤어요. 나무들이 물가를 따라 어디까지 이어지나요?","From the grass at the water’s edge, trace the line of trees on the opposite bank."],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2555100010000&pageNo=1_1_1_1&sngl=Y",["화진포의 물가","Shore of Hwajinpo"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"fit"}
+  ],
+  yongsomak:[
+    0,
+    1,
+    {"src":"img/gallery-yongsomak-1.jpg","cap":["성당 옆문에는 작은 지붕을 따로 얹었어요. 현관을 받치는 기둥은 몇 개일까요?","A small roof stands over the side door. How many posts support it?"],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2113201060000&pageNo=1_1_1_1&sngl=Y",["용소막성당 옆문","Side door at Yongsomak"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"50% 50%"},
+    {"src":"img/gallery-yongsomak-2.jpg","cap":["벽돌 사이로 나란히 낸 창문이에요. 창틀 위에도 아치가 하나씩 보여요.","Two windows sit side by side in the brick wall. Each has its own arch."],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2113201060000&pageNo=1_1_1_1&sngl=Y",["용소막성당 창문","Yongsomak windows"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"50% 50%"},
+    {"src":"img/gallery-yongsomak-3.jpg","cap":["성당 안으로 들어서면 둥근 천장 아래 긴 의자들이 두 줄로 이어져요.","Two rows of pews lead down the church beneath a curved ceiling."],"credit":["https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=1638132&ccbaKdcd=21&ccbaAsno=0001060000000&ccbaCtcd=32",["용소막성당 내부","Inside Yongsomak"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"50% 50%"}
+  ],
+  yugwansun:[
+    0,
+    1,
+    2,
+    {"src":"img/gallery-yugwansun-1.jpg","cap":["일제가 남긴 기록에 유관순의 옆모습과 앞모습이 나란히 있어요.","These photographs of Yu Gwan-sun, in profile and facing the camera, survive in a colonial prison record."],"credit":["https://commons.wikimedia.org/wiki/File:%EC%9C%A0%EA%B4%80%EC%88%9C_%EC%9D%BC%EC%A0%9C%EA%B0%90%EC%8B%9C%EB%8C%80%EC%83%81%EC%9D%B8%EB%AC%BC%EC%B9%B4%EB%93%9C.jpg",["유관순 수형 기록","Prison record of Yu Gwan-sun"],"조선총독부 경기도경찰부 고등과","PD"],"pos":"fit"},
+    {"src":"img/gallery-yugwansun-2.jpg","cap":["어두운 나무들 사이로 봉화탑이 보여요. 소식을 멀리 알릴 때 왜 높은 곳에 불을 밝혔을까요?","A beacon monument rises among the trees. Why would people choose a high place to send a signal?"],"credit":["https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=1626578&ccbaKdcd=13&ccbaAsno=0002300000000&ccbaCtcd=34",["유관순 열사 유적 봉화탑","Beacon monument"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"fit"}
+  ],
+  gongju:[
+    0,
+    1,
+    {"src":"img/gallery-gongju-1.jpg","cap":["공주 시내 한가운데 자리한 교회예요. 주변 건물 사이에서 옛 예배당 지붕을 찾아보세요.","Find the roof of the old church among the buildings in central Gongju."],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4413404720000&pageNo=1_1_1_1&sngl=Y",["공주 제일교회 전경","Gongju Jeil Church from above"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"50% 50%"},
+    {"src":"img/gallery-gongju-2.jpg","cap":["탑 아래 붉은 벽돌과 밝은 돌이 번갈아 놓여 있어요. 창문 위에도 같은 무늬가 보이나요?","Light stone and red brick alternate on the tower. Can you find the pattern above the windows too?"],"credit":["https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=1668648&ccbaKdcd=79&ccbaAsno=0004720000000&ccbaCtcd=34",["공주 제일교회 첨탑","Tower of Gongju Jeil Church"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"fit"},
+    {"src":"img/gallery-gongju-3.jpg","cap":["지하 예배실의 옛 모습이에요. 위층의 색유리 창 대신 어떤 빛이 실내를 밝히나요?","An earlier view of the basement worship space. How was it lit, compared with the room upstairs?"],"credit":["https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=1668650&ccbaKdcd=79&ccbaAsno=0004720000000&ccbaCtcd=34",["옛 지하 예배실","Basement worship space"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"50% 50%"}
+  ],
+  guam:[
+    0,
+    1,
+    2,
+    {"src":"img/gallery-guam-1.jpg","cap":["군산의 학생들도 몰래 준비했던 독립선언서예요. 국가유산으로 등록된 한 판본에서 맨 아래 이름들을 찾아보세요.","Students in Gunsan prepared copies of the declaration in secret. Look for the names on this preserved edition."],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4411106640100&pageNo=1_1_1_1&sngl=Y",["3·1 독립선언서","Declaration of Independence"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"fit"},
+    {"src":"img/gallery-guam-2.jpg","cap":["태극기를 여러 장 찍어 내던 목판이에요. 구암동 이야기 속 학생들처럼 깃발을 준비한다면 어느 부분에 먹을 묻힐까요?","A woodblock for printing Korean flags. If you were preparing flags like the students in Guam-dong, where would you put the ink?"],"credit":["https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=1668609&ccbaKdcd=79&ccbaAsno=0003850000000&ccbaCtcd=34",["태극기 목판","Woodblock for printing flags"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"fit"}
+  ]
+};
+const localized = value => Array.isArray(value) ? value[EN?1:0] : value;
+for(const item of [...active, ...RETIRED, ...PLACES]){
+  const scenes=extraScenes[item.id];
+  if(!scenes) continue;
+  const old=item.gallery || [];
+  const gallery=scenes.map(s=>typeof s==="number" ? old[s] : {
+    ...s, cap:localized(s.cap), credit:s.credit.map(localized)
+  }).filter(Boolean);
+  for(const photo of old) if(!gallery.includes(photo)) gallery.push(photo);
+  item.gallery=gallery;
+  if(PLACES.includes(item)){
+    item.img=gallery[0].src;
+    item.whole=true;
+    if(item.photoSrc==="kto1") item.photoSrc="commons";
+  }
+  if(item.id==="lovefeast"){
+    old[1].cap=EN ? "A clock tower rises from the red roof of the Moravian church in Herrnhut, Germany." : "독일 헤른후트의 예배당이에요. 붉은 지붕 한가운데 시계탑이 솟아 있어요.";
+    item.src.push([EN?"The Moravian Church on the events of 1727":"모라비아 교회가 전하는 1727년 이야기","https://www.moravian.org/2019/08/ponderings-summer-a-season-for-moravian-history/"]);
+  }
+}
+
+/* 기념관 사진을 기다리는 두 곳. 다른 지역 자료는 현장 사진과 지도 썸네일에 넣지 않습니다. */
+const companionScenes = {
+  haman:{
+    title:["함안에 가기 전, 여수에서 만나는 손양원 목사","Before visiting Haman · Pastor Son in Yeosu"],
+    art:["한 그릇을 건네는 두 손이에요. 손양원 목사는 여수에서 누구와 함께 지냈을까요?","Two hands offer a bowl. Who shared Pastor Son’s life in Yeosu?"],
+    scenes:[
+      ["aeyang","go-aeyang-5","여수 애양원의 돌 예배당이에요. 탑 꼭대기에 십자가가 보이나요?","A stone church at Aeyangwon in Yeosu. Can you see the cross on the tower?"],
+      ["aeyang","go-aeyang-7","여수에 남은 책상 위에 타자기가 놓여 있어요. 벽에 걸린 사진도 함께 보세요.","A typewriter sits on a desk in Yeosu. Look at the photographs on the wall, too."],
+      ["aeyang","go-aeyang-8","여수에서 만난 오래된 풍금이에요. 의자에 나란히 앉아 어떤 노래를 불렀을까요?","An old reed organ in Yeosu. What might people have sung sitting side by side?"],
+      ["aeyang","go-aeyang-3","여수 손양원목사순교기념관의 조각이에요. 서로를 꼭 안은 두 사람의 손을 살펴보세요.","A sculpture at the Son Yang-won Memorial in Yeosu. Look at the hands of the two people embracing."]
+    ]
+  },
+  martyrs:{
+    title:["용인에 가기 전, 여수와 신안에서 만나는 두 사람","Before visiting Yongin · Two lives remembered in Yeosu and Sinan"],
+    art:["숲길에 놓인 책 위로 흰 국화 한 송이가 보여요. 이름이 전해지지 않은 이들도 함께 기억해요.","A white chrysanthemum rests on a book by a woodland path. We remember those whose names were lost, too."],
+    scenes:[
+      ["aeyang","go-aeyang-2","여수 손양원목사순교기념관이에요. 높은 지붕 위로 커다란 십자가가 보여요.","A large cross rises above the roof of the Son Yang-won Memorial in Yeosu."],
+      ["aeyang","go-aeyang-4","여수 기념관 안으로 들어오면 둥근 천장 아래에 전시실이 이어져요.","Inside the memorial in Yeosu, exhibits circle the room beneath a domed ceiling."],
+      ["munjunkyung","go-munjunkyung-3","신안 증도에 있는 문준경 전도사 순교기념관이에요. 전도사의 손에 무엇이 들려 있나요?","A statue of evangelist Moon Jun-gyeong at her memorial on Jeungdo in Sinan. What is she holding?"],
+      ["munjunkyung","go-munjunkyung-2","신안 증도의 바닷가예요. 문준경 전도사가 목숨을 잃은 자리에 십자가를 새긴 비가 서 있어요.","On the shore of Jeungdo in Sinan, a stone bearing a cross marks the spot where Moon Jun-gyeong died."]
+    ]
+  }
+};
+for(const p of PLACES){
+  const material=companionScenes[p.id];
+  if(!material || p.img || p.gallery?.length || !p.illustration) continue;
+  p.relatedTitle=localized(material.title);
+  p.relatedGallery=[{...p.illustration,cap:localized(material.art)}];
+  for(const [id,file,ko,en] of material.scenes){
+    const source=PLACES.find(place=>place.id===id)?.gallery?.find(g=>g.src==="img/"+file+".jpg");
+    if(source) p.relatedGallery.push({...source,cap:EN?en:ko});
+  }
+}
+
+
 const MAIN = new Set(Object.values(SEASONS).flatMap(s => [s.hand, s.together]));
 const FRONT_PLACES = ["ganghwa","yanghwajin","cheongna","kwon"];
 
@@ -1240,7 +1602,7 @@ const COURSES={
 
 /* 큰 사진(가로 1600px 안팎)은 목록·카드에서 작은 판(-s, 640px)을 씁니다. 장면 창과 크게 보기에서는 큰 판 */
 const BIGPIC = new Set("alleluia-1 alleluia-2 alleluia-3 angelico animals-1 animals-2 animals-5 animals-6 animals-7 birthday-1 birthday-2 birthday-5 birthday-6 carol-1 carol-5 carol-6 carol-7 christingle-1 christingle-4 christingle-5 christingle-6 christingle-7 colmar-1 colmar-2 colmar-3 colmar-5 creation-1 creation-5 creation-6 creation-7 eggs-1 eggs-2 eggs-3 eggs-5 eggs-6 eggs-8 elgreco garden-1 garden-3 garden-4 garden-5 garden-6 handwash-1 handwash-2 handwash-3 handwash-4 honey-1 honey-3 honey-4 honey-5 illum-1 illum-2 illum-3 illum-5 isenheim-rise lantern-1 lantern-2 lantern-4 latour lentbox-3 lentbox-4 lentbox-5 lentbox-6 lucia-1 lucia-2 lucia-3 lucia-4 lucia-5 macau-1 macau-2 macau-3 macau-4 manger-1 manger-2 manger-3 manger-4 manger-5 manger-6 manger-7 millet nativity-1 nativity-2 nativity-3 nicholas-1 nicholas-3 nicholas-5 palm-1 palm-2 palm-3 palm-5 palm-6 pinwheel-1 potsdam-1 potsdam-2 potsdam-3 potsdam-4 potsdam-5 pretzel-2 pretzel-3 pretzel-4 pretzel-5 pretzel-6 prodigal questions-1 questions-2 sagrada-1 sagrada-2 sagrada-3 sagrada-4 sagrada-5 star-1 star-2 star-4 star-5 star-6 star-7 starsingers-1 starsingers-3 stnicholas-1 sukkot-4 sukkot-5 sukkot-6 sukkot-7 sunrise-1 sunrise-2 sunrise-3 sunrise-4 sunrise-5 sunrise-6 thanks-1 thanks-2 thanks-3 thanks-4 thanks-5 thanks-6 thanks-7 thomas tongues-1 tongues-2 tongues-4 tongues-5 treasure-6 treasure-7 vasilopita-4 wreath-1 wreath-2 wreath-3 wreath-4 wreath-5 wreath-6 animals-4 treasure-1 sukkot-2 sukkot-3 nicholas-4 questions-3 carol-3 christingle-2 lantern-3 birthday-3 birthday-4 treasure-4 carol-2 cheongna-1 cheongna-2 cheongna-3 cheongna-4 cheongna-5 jeongdong-1 jeongdong-2 jeongdong-3 yangnim-1 yangnim-4 yangnim-6 lentbox-1 lentbox-2 eggs-4 eggs-7 sukkot-1 pretzel-1 animals-3 vasilopita-5 vasilopita-6 vasilopita-7 vasilopita-8 vasilopita-9 vasilopita-10 palm-4 treasure-2 treasure-3 treasure-5 tongues-3 creation-3 creation-4 illum-4 honey-2".split(" "));
-FP.add.concat({gallery:[FP.bethel]}).forEach(p=>(p.gallery||[]).forEach(g=>{const f=Array.isArray(g)?g[0]:g&&g.src&&g.src.slice(4,-4);if(f)BIGPIC.add(f);}));   /* 새로 더한 곳의 사진도 목록에서는 작은 판 (2026-12-15) */
+FP.add.concat({gallery:[FP.bethel]}).forEach(p=>(p.gallery||[]).forEach(g=>{const f=Array.isArray(g)?g[0]:g&&g.src&&g.src.slice(4,-4);if(f && !f.startsWith("gallery-")) BIGPIC.add(f);}));   /* 새로 더한 곳의 사진도 목록에서는 작은 판 (2026-12-15) */
 /* 절기 코스의 명화는 그 코스에서 쓰는 작은 판(-t, 560×420)을 함께 써요. 같은 그림을 하나 더 만들지 않으려고요 (2026-12-15) */
 "emmaus-1 emmaus-2 galilee-1 ruth-1 ruth-2 ruth-3 john-1 john-2 john-3 elders-1 potato-1 potato-2 potato-3 potato-4 vbs100-1 vbs100-2 vbs100-3 lammas-1 lammas-2 lammas-3 lammas-4 grape-1 grape-2 lovefeast-1 lovefeast-2 worldbread-1 worldbread-2 worldbread-3 stones-1 stones-2 stones-3 samaritan-1 samaritan-2 samaritan-3".split(" ").forEach(f => BIGPIC.add(f));   /* 2026-12-15 지훈님이 받아 주신 행사 그림 — 큰 판과 작은 판(-s) */
 "water-1 dongju-1 dongju-2 dongju-3 dongju-4 jemulpo-1 jemulpo-2 camera-1 bell-1 hankie-1 wheels-1 wheels-2 wheels-3 samuel-1 samuel-2 samuel-3 meskel-1 meskel-2 meskel-3 translate-1 translate-2 type-1 type-2 type-3 braille-1 braille-2 seal-1 seal-2 seal-3 pinwheel-2 galilee-2 ruth-4 elders-2".split(" ").forEach(f => BIGPIC.add(f));   /* 2026-12-15 밤에 더한 행사 그림 — 큰 판과 작은 판(-s) */
@@ -1248,6 +1610,7 @@ Object.values(fields).flat().forEach(p=>{if(p.src.endsWith(".jpg"))BIGPIC.add(p.
 const COURSEPIC = new Set("ep1-piero east3-caravaggio east4-witz advent2-visitation xmas2-rembrandt ep4-bellini pt4-tintoretto pt3-vangogh".split(" "));
 // 2026-12-19 장소 사진 중 작은 파일이 따로 없는 27장은 원본 경로를 유지한다.
 "go-myeongdong-2 go-myeongdong-3 go-myeongdong-4 go-anglican-2 go-anglican-3 go-jeoldusan-2 go-jeoldusan-3 go-gongseri-2 go-gongseri-3 go-gongseri-4 go-solmoe-2 go-solmoe-3 go-solmoe-4 go-haemi-2 go-haemi-3 go-jeondong-2 go-jeondong-3 go-sorokdo-2 go-sorokdo-3 go-gyesan-2 go-gyesan-3 go-isidore-2 go-isidore-3 go-baeron-2 go-baeron-3 go-daegujeil-2 go-bangju-2".split(" ").forEach(f=>BIGPIC.delete(f));
+["gallery-starsingers-1","gallery-handwash-1","gallery-livenativity-1","gallery-elders-1","gallery-lammas-1","gallery-worldbread-1","gallery-wheels-1","gallery-questions-1","gallery-history-1","gallery-bskorea-1","gallery-underwood-1"].forEach(f=>BIGPIC.add(f));
 function thumb(s){const m=/^img\/([^/]+)\.jpg$/.exec(s||"");return m&&BIGPIC.has(m[1])?`img/${m[1]}-s.jpg`:m&&COURSEPIC.has(m[1])?`img/${m[1]}-t.jpg`:s;}
 /* 사진에서 보일 곳. "fit"(여백 두고 통째로)과 "tall"(흐린 배경 위에 통째로)은 자르지 않습니다 */
 /* 공공누리 제3유형 사진은 고치면 안 돼서, 목록의 작은 사진에서도 자르지 않고 통째로 보여요 (2026-12-15 가 볼 곳 사진을 더하며) */
