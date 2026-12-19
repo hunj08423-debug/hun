@@ -1,8 +1,11 @@
 // PC 첫 화면. 창을 줄일 때 원래 탐색 화면과 같은 대화 iframe을 그대로 쓴다.
-window.createGuidePanel=function(box,reader,isReading,refresh){
+window.createGuidePanel=function(box,reader,isReading,refresh,full){
 'use strict';
 const $=id=>document.getElementById(id);
-const media=matchMedia($('pcPanelStyle').media);
+const style=$('pcPanelStyle'),query=style.media,desktop=matchMedia(query);
+const media={get matches(){return desktop.matches&&!full.matches}};
+function setStyle(){style.media=full.matches?'not all':query}
+setStyle();
 const current=$('askCurrent'),nav=$('askNav'),homeLog=$('askLog');
 const stage=document.createElement('div');
 stage.id='pcStage';
@@ -61,7 +64,7 @@ function layout(){
  }
  if(main)box.style.setProperty('--pc-h',height/100+'px');
 }
-media.addEventListener('change',()=>{refresh();layout();alignMenu()});
+for(const rule of [desktop,full])rule.addEventListener('change',()=>{setStyle();refresh();layout();alignMenu()});
 new ResizeObserver(alignMenu).observe(box.querySelector('.ask-top'));
 let inWideLayout=false;
 new ResizeObserver(()=>{
