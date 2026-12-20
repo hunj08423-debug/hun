@@ -293,6 +293,8 @@ function card(group,number){
  image.append(thumbnail(rec,true));
  mobileDesk?.addLink(meta,rec,group);
  top.append(image,meta);box.append(top);
+ if(d.catalogue)box.append(el('p','sub','자료 정보 · '+d.catalogue));
+ if(d.exceptions)box.append(el('p','warn',d.exceptions));
  group.forEach((item,index)=>passage(box,rec,item,index,group.length));
  const items=[...new Set(group.flatMap(item=>(item.bound||'').split(' · ').filter(Boolean)))];
  if(items.length){
@@ -367,6 +369,13 @@ function render(turn){
    groups.forEach((group,i)=>collection.append(card(group,groups.length>1?i+1:0)));
    article.append(collection);
   }
+   if(turn.browse){
+    const {tag,conditions}=turn.browse;
+    if(conditions)article.append(el('p','sub','확인한 조건 · '+conditions));
+    const p=el('p','sub','추천 조건과 다른 자료도 포함돼요. ');
+    p.append(link(tag?'‘'+tag+'’ 목록 보기':'전체 자료 둘러보기','/library.html'+(tag?'?tag='+encodeURIComponent(tag):'')+'#all'));
+    article.append(p);
+   }
    if(turn.semantic!==undefined)article.append(el('p','sub',turn.semantic==='passages'?'작품과 대목을 뜻으로도 찾았어요.':turn.semantic==='works'?'작품을 뜻으로도 찾았어요.':'이번에는 기본 검색을 사용했어요.'));
  }else{
   const rec=records.get(turn.work),r=window.MERE_READER.reader(turn.work);
