@@ -1376,6 +1376,7 @@ details.sx[open] > summary .sx-tog::after { content: "접기 ▴"; }
     <button type="button" id="askCompare" aria-haspopup="dialog" hidden>길잡이 이용 방법</button>
     <button type="button" id="askStandards" aria-haspopup="dialog" hidden>자료 선정 기준 보기</button>
     <a href="guide-lab.html" id="askStandalone" target="_blank" rel="noopener">새 창에서 열기 ↗</a>
+    <a href="guide-lab.html#install" id="askInstall" target="_blank" rel="noopener">홈 화면에 추가 ↗</a>
     <button type="button" class="reader-action" id="readerMax">창 크게</button>
     <button type="button" class="reader-action" id="readerMin">창 접기</button>
   </div>
@@ -6588,7 +6589,7 @@ if (ASK_ON) {
     // 대화창의 책도 책장과 동일한 표지 허가 목록을 사용한다.
     frame.libraryCoverFor = id => Object.hasOwn(REAL_COVER, id)
       ? {src: REAL_COVER[id].src, credit: creditOf(id)} : null;
-    frame.src = "guide-lab.html?v=27a";
+    frame.src = "guide-lab.html?v=28a";
     reader.append(frame);
   }
   browse.addEventListener("click", () => {

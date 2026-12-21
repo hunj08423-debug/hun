@@ -158,7 +158,7 @@ function showWait(task){
   const label=el('label','recovery-option'),input=el('input');
   input.type='checkbox';input.checked=!!until;input.onchange=toggleRecovery;
   input.setAttribute('aria-describedby','recoveryHelp');
-  label.append(input,'이 탭에서 30분간 대화 복구');
+  label.append(input,'이 탭에서 30분간 질문과 답변 이어받기');
   box.append(label);
  }
  log.append(box);
@@ -211,6 +211,10 @@ const rows=[];
 let until=0,interrupted='';
 function updateRecovery(value){
  until=value?.until||0;
+ if(active&&active.until!==until){
+  active.until=until;
+  active.hold?.();
+ }
  for(const input of document.querySelectorAll('.recovery-option input'))input.checked=!!until;
  $('recoverySummary').textContent=until?'30분 복구 켜짐':'대화 복구 설정';
 }
@@ -224,7 +228,7 @@ function checkpoint(renew=false){
  if(!recovery||!until)return;
  if(until<=Date.now()){forget();return}
  if(renew)until=Date.now()+recovery.ttl;
- if(!recovery.save({rows,work,all,until,pending:active?.q||interrupted})){
+ if(!recovery.save({rows,work,all,until,pending:active?.q||interrupted,ticket:active?.ticket||undefined})){
   updateRecovery(null);
   error('이 탭에 대화를 저장할 수 없어 복구를 껐어요. 새로고침하지 말고 이 창을 열어 두세요.');
   return;
@@ -266,6 +270,7 @@ function loadRows(data,fromShelf=false){
  select(data.work);sync();
  if(rows.length||interrupted){
   const message=fromShelf?'보관함에서 지난 답변을 열었어요. 여기서 이어서 질문하셔도 좋아요.':
+   interrupted&&jobs?.valid(data.ticket)&&!g.off()?'이 탭에서 진행하던 질문의 답변을 확인하고 있어요.':
    interrupted?'이전 검색이 중단됐어요. 입력창의 질문을 확인한 뒤 보내기를 눌러 주세요.':'이 탭에서 나눈 대화를 불러왔어요.';
   const note=el('p','restored',message);
   if(fromShelf)log.prepend(note);else log.append(note);
@@ -291,6 +296,10 @@ function restore(){
  if(!data)return;
  try{
   loadRows(data);check();
+  if(interrupted&&jobs?.valid(data.ticket)&&!g.off()){
+   // A restored task keeps the same ticket, audience, history and quota entry.
+   sendQuestion(data.ticket);
+  }
  }catch{
   window.GUIDE_THREAD?.clear();
   h=[];all=false;rows.length=0;log.replaceChildren();draft.value=interrupted='';
@@ -601,8 +610,10 @@ function asksHelp(q){
  return /(?:B(?:와|랑|하고|\/|,)?C|C와B|두방식|두모드|자료찾기와깊이이야기|깊이이야기하기와자료찾기|[BC](?:방식|모드)|길잡이(?:는|를|의)?(?:어떻게|사용법|기능)|이기능|^사용법|답변방식)/i.test(t)&&
  /차이|비교|다르|달라|어떻게|무엇|뭐|뭔|기능|설명|사용법|알려|궁금|구분/.test(t);
 }
-$('chat').onsubmit=async e=>{
- e.preventDefault();if(active)return;
+const jobs=window.GUIDE_JOBS;
+$('chat').onsubmit=e=>{e.preventDefault();sendQuestion()};
+async function sendQuestion(resume){
+ if(active)return;
  const thread=window.GUIDE_THREAD,localInput=thread?.mask(draft.value);
  const input=g.safe(localInput?.q??draft.value).slice(0,420);
  if(!/[a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ]/i.test(input)){error('질문을 글로 적어 주세요.');return}
@@ -625,18 +636,25 @@ $('chat').onsubmit=async e=>{
   return;
  }
  const help=!local&&asksHelp(q);
- const audience=restart||(panel?window.guideAudience?.():null);
- const task={q,work:fresh?null:work,all,audience,bubble:el('div','question',audience?audience.label+' · '+q:q)};
- if(!local&&!help&&!begin(task))return;
- if(local||help){task.ctrl=new AbortController();active=task;error()}
+ const audience=resume?resume.audience:restart||(panel?window.guideAudience?.():null);
+ const task={q,work:fresh?null:work,all,audience,bubble:el('div','question',audience?audience.label+' · '+q:q),until,resuming:!!resume};
+ if(!local&&!help&&!resume&&!begin(task))return;
+ if(local||help||resume){task.ctrl=new AbortController();active=task;error()}
+ if(!help&&!local&&jobs)task.ticket=resume||jobs.create(task);
+ task.noWorker=()=>{
+  if(active!==task)return;
+  task.ticket=null;checkpoint();
+  if(until)error('이 기기에서는 질문만 복구할 수 있어요. 답변이 올 때까지 이 화면을 열어 두세요.');
+ };
  $('meaning').open=false;$('hello').hidden=true;draft.value='';log.append(task.bubble);sync();
- interrupted='';checkpoint(true);
+ interrupted='';checkpoint(!resume);
  const progress=local||help?null:showWait(task);
  if(pcDesk?.enabled||mobileDesk?.enabled)log.parentElement.scrollTop=log.parentElement.scrollHeight;
  else window.scrollTo(0,document.documentElement.scrollHeight);
  try{
+  const foreground=()=>r.converse(q,prev,task.ctrl.signal,progress,task);
   const a=help?{help:true}:local?{...local,calls:0}:
-   await r.converse(q,prev,task.ctrl.signal,progress,task);
+   task.ticket?await jobs.run(task,prev,progress,foreground):await foreground();
   if(active!==task)return;
   const first=a.cards?.[0];
   const turn={q,mode:a.talkWork?'C':'B',work:a.talkWork||(first&&a.cards.every(d=>d.work===first.work)?first.work:undefined),...a};
@@ -661,14 +679,14 @@ $('chat').onsubmit=async e=>{
 
    if(turn.talkWork||first||turn.semantic!==undefined||fresh)select(turn.talkWork||null);
   }
-  sync();checkpoint(true);
+  sync();checkpoint(true);task.release?.();
   const header=document.querySelector('header');
   const inset=getComputedStyle(header).position==='sticky'?header.offsetHeight:0;
   const anchor=task.bubble.offsetHeight<innerHeight*.24?task.bubble:box;
   (pcDesk?.enabled||mobileDesk?.enabled?log.parentElement:window).scrollBy(0,anchor.getBoundingClientRect().top-inset-16);
   if(visiblePanel()&&!mobileDesk?.enabled&&!matchMedia('(pointer:coarse)').matches)draft.focus({preventScroll:true});
- }catch(err){report(task,err)}
-};
+ }catch(err){task.release?.();report(task,err)}
+}
 // A manual change starts a new context window, so removed facts cannot leak back
 // through the last four questions. The visible transcript is left intact.
 function memoryDialog(){
@@ -724,6 +742,23 @@ function memoryDialog(){
  openDialog('기억한 조건');
 }
 if($('chatMemory')&&window.GUIDE_THREAD)$('chatMemory').onclick=memoryDialog;
+const install=$('guideInstall');
+if(install&&!panel&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone){
+ let prompt;
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e});
+ window.addEventListener('appinstalled',()=>{install.hidden=true;prompt=null});
+ install.hidden=false;
+ install.onclick=async()=>{
+  if(prompt){const next=prompt;prompt=null;await next.prompt();return}
+  shelf.replaceChildren(
+   el('p','guide-install-copy','아이폰이나 아이패드는 Safari에서 공유 버튼을 누르고 ‘홈 화면에 추가’를 선택해 주세요.'),
+   el('p','guide-install-copy','안드로이드는 Chrome 메뉴에서 ‘홈 화면에 추가’ 또는 ‘앱 설치’를 선택해 주세요.'),
+   el('p','sub','설치 후에는 홈 화면의 자료 길잡이에서 새로 시작해요. 현재 대화가 자동으로 옮겨지지는 않아요. 자료를 검색할 때는 인터넷 연결이 필요해요.')
+  );
+  openDialog('홈 화면에 추가');
+ };
+ if(location.hash==='#install')install.click();
+}
 dialog.addEventListener('close',()=>{if(!dialog.open&&$('localAlias'))shelf.replaceChildren()});
 $('clear').onclick=()=>{
  window.GUIDE_THREAD?.clear();

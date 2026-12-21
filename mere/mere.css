@@ -368,4 +368,6 @@ body.in-guide #chatTools button.otherBook::before{display:none}
 #pages #localAlias{flex:1 1 140px;min-width:0;min-height:44px;padding:8px 10px;font:inherit;border:1px solid #849b94;border-radius:10px}
 #pages .alias-editor .sub{margin:0}
 #chatSaves #chatMemory{margin-right:auto}
+#guideInstall{color:#16584e;background:#e7f3ee;min-height:46px;border-radius:12px;font-weight:650;padding:10px 18px}
+.guide-install-copy{line-height:1.65}
 .notebook .saved-copy p{white-space:pre-wrap}

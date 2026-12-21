@@ -1,0 +1,17 @@
+{
+  "id": "/guide-lab.html",
+  "name": "자료 길잡이",
+  "short_name": "자료 길잡이",
+  "description": "선정한 책과 영상에서 대화에 필요한 자료를 찾아보세요.",
+  "lang": "ko",
+  "start_url": "/guide-lab.html",
+  "scope": "/guide-lab.html",
+  "display": "standalone",
+  "background_color": "#f6f3ec",
+  "theme_color": "#21665c",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
+    {"src": "mere/lantern.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}

@@ -62,9 +62,9 @@ function unpack(data){
 function snapshot(rows,work,all){
  return {rows:rows.map(({turn,label,fresh,hint})=>({turn:pack(turn),label,fresh,hint})),work,all};
 }
-function save({rows,work,all,pending,until}){
+function save({rows,work,all,pending,ticket,until}){
  try{
-  sessionStorage.setItem(key,JSON.stringify({until,pending,...snapshot(rows,work,all)}));
+  sessionStorage.setItem(key,JSON.stringify({until,pending,ticket,...snapshot(rows,work,all)}));
   return true;
  }catch{erase();return false}
 }
