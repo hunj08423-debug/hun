@@ -1878,6 +1878,7 @@ const BOOK_COLOR = { "book-barclay-grace": ["#D4A03A", "#1B1A17"], "book-dunn-nt
 /* 실제 표지에 pub를 적으면 그 출판사 이름으로 '표지 제공'을 붙여요(없으면 새물결플러스) */
 const creditOf = id => `표지 제공: ${(REAL_COVER[id] && REAL_COVER[id].pub) || "새물결플러스"}`;
 const REAL_COVER = {
+  "book-quad-wesley": { src: "https://christculture.net/_read/n/img/library/book-quad-wesley.jpg", h: 602, pub: "웨슬리르네상스", link: "https://www.yes24.com/product/goods/125346254", linkLabel: "예스24 책 정보 ↗" },
   "book-fischer-ot": {"src": "https://christculture.net/_read/n/img/library/book-fischer-ot.jpg", "h": 584, "pub": "대한성서공회", "link": "https://www.bskorea.or.kr/prog/catalogue_detail.php?device=pc&sn=164", "linkLabel": globalThis.CC_read_library[557]},
   "book-poiema-atlas": {"src": "https://christculture.net/_read/n/img/library/book-poiema-atlas.jpg", "h": 525, "pub": globalThis.CC_read_library[558], "link": "https://gimmyoung.com/book/books/view/book/2114", "linkLabel": globalThis.CC_read_library[559]},
   /* 삼인 허락(2026-12-21). 예스24에 공개된 앞표지 두 점, 원본 270 × 400. */
@@ -6587,7 +6588,7 @@ if (ASK_ON) {
     // 대화창의 책도 책장과 동일한 표지 허가 목록을 사용한다.
     frame.libraryCoverFor = id => Object.hasOwn(REAL_COVER, id)
       ? {src: REAL_COVER[id].src, credit: creditOf(id)} : null;
-    frame.src = "guide-lab.html?v=25b-covers1";
+    frame.src = "guide-lab.html?v=26a";
     reader.append(frame);
   }
   browse.addEventListener("click", () => {

@@ -47,8 +47,11 @@ function job(op,payload={},signal,progress){
   watch();worker.postMessage({op,...payload});
  });
 }
+// Cache only exact input pairs in this tab. Never persist questions in the model cache.
+const pairs=new Map();
 async function manage(op){
  if(busy)return;
+ pairs.clear();
  if(!ready()){paint('이 환경에서는 원본을 저장하거나 실행할 수 없어요.');return}
  busy=op;meter.value=0;
  paint(op==='install'?'설치하는 동안 페이지를 열어 두세요.':'저장 파일을 삭제하고 있어요.');
@@ -71,15 +74,27 @@ $('bgeClose').onclick=()=>panel.close();
 toggle.onclick=()=>{
  if(busy==='install'){stop?.();return}
  if(busy)return;
+ pairs.clear();
  if(mode==='on'||mode==='off'){set(mode==='on'?'off':'on');paint();return}
  manage('install');
 };
 remove.onclick=()=>manage('clear');
-window.GUIDE_RERANK={enabled,async rank(q,docs,signal,progress){
+window.GUIDE_RERANK={enabled,reset:()=>pairs.clear(),async rank(q,docs,signal,progress){
  if(!enabled())return null;
  busy='rank';paint('기기에서 후보를 비교하고 있어요.');
  let message;
- try{return await job('rank',{q,docs},signal,progress)}
+ try{
+  signal?.throwIfAborted();
+  const key=text=>JSON.stringify([q,text]);
+  const missing=[...new Set(docs.filter(text=>!pairs.has(key(text))))];
+  const values=missing.length?await job('rank',{q,docs:missing},signal,progress):[];
+  signal?.throwIfAborted();
+  if(values?.length!==missing.length||!values.every(Number.isFinite))return null;
+  missing.forEach((text,n)=>pairs.set(key(text),values[n]));
+  const scores=docs.map(text=>pairs.get(key(text)));
+  while(pairs.size>150)pairs.delete(pairs.keys().next().value);
+  return scores;
+ }
  catch(e){
   if(!signal?.aborted){
    set(e.message==='missing'?'part':'off');

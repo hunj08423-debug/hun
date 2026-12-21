@@ -243,12 +243,14 @@ function loadRows(data,fromShelf=false){
    log.append(el('div','question',row.label));
    const box=render(row.turn);
    if(row.fresh&&!row.turn.help)next.length=0;
-   if(!row.turn.help)next.push(row.turn);
+   if(row.turn.contextBreak&&window.GUIDE_THREAD)next.splice(0,next.length,{memory:row.turn.memory,cards:[],calls:0,q:''});
+   else if(!row.turn.help)next.push(row.turn);
    if(row.hint)box.querySelector('.response')?.append(hintBox(row.hint));
   }
  }catch(e){log.replaceChildren(...previous);throw e}
  previous.forEach(node=>node.remove());
  rows.length=0;rows.push(...saved);
+ window.GUIDE_THREAD?.clear();
  h=next.slice(-4);
  all=!!data.all;
  interrupted=typeof data.pending==='string'?data.pending.slice(0,420):'';
@@ -287,6 +289,7 @@ function restore(){
  try{
   loadRows(data);check();
  }catch{
+  window.GUIDE_THREAD?.clear();
   h=[];all=false;rows.length=0;log.replaceChildren();draft.value=interrupted='';
   $('hello').hidden=false;forget();select(start);sync();
   error('저장한 대화를 불러오지 못했어요. 새 대화를 시작해 주세요.');
@@ -577,13 +580,14 @@ function render(turn){
     basis.append(b);
    }
    article.append(basis);
-  }else article.append(el('p','sub','이 답변에 연결된 자료 대목은 없어요.'));
+  }else if(turn.decision!=='목록 정보 확인')article.append(el('p','sub','이 답변에 연결된 자료 대목은 없어요.'));
   const extra=disclosure('extra',rec.name+' · 출처와 선정 근거'),nav=el('div','refs');
   extra.append(el('p','sub',rec.scope));
   if(turn.carried.length)extra.append(el('p','sub','앞서 본 메모 · '+turn.carried.map(id=>short(r.byId.get(id))).join(', ')));
   nav.append(button('관련 자료 찾기',()=>focusChat(null),'go'),link(rec.kind==='책'?'책 정보':'전체 영상',rec.url));
   extra.append(reviewLink(rec),nav);article.append(extra);
  }
+ if(turn.localNotice)article.prepend(el('p','',turn.localNotice));
  log.append(box);
  // 2026-12-19 지훈님 요청. 검토된 답변을 그대로 두고 모바일에서만 같은 요소를 나누어 보여 준다.
  if(panel)window.mobileReading?.add(box,turn);
@@ -596,9 +600,10 @@ function asksHelp(q){
 }
 $('chat').onsubmit=async e=>{
  e.preventDefault();if(active)return;
- const q=g.safe(draft.value).slice(0,420);
+ const thread=window.GUIDE_THREAD,localInput=thread?.mask(draft.value);
+ const q=g.safe(localInput?.q??draft.value).slice(0,420);
  if(!/[a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ]/i.test(q)){error('질문을 글로 적어 주세요.');return}
- const fresh=window.ASK_THREAD.fresh(q),prev=fresh?[]:h;
+ const fresh=(thread||window.ASK_THREAD).fresh(q),prev=fresh?[]:h;
  const local=g.localProtection(q,prev);
  const help=!local&&asksHelp(q);
  const audience=restart||(panel?window.guideAudience?.():null);
@@ -618,6 +623,10 @@ $('chat').onsubmit=async e=>{
   const turn={q,mode:a.talkWork?'C':'B',work:a.talkWork||(first&&a.cards.every(d=>d.work===first.work)?first.work:undefined),...a};
   if(first&&turn.work)turn.refs=a.cards.map(d=>d.whole&&!d.heading?'about':d.noteId).filter(id=>records.get(first.work).notes.some(n=>n.id===id));
   task.wait?.remove();
+  if(thread&&!help){
+   thread.commit(localInput,fresh);
+   turn.localNotice=thread.notice(q,turn.memory);
+  }
   const box=render(turn);
   const row={turn,label:task.bubble.textContent,fresh};
   if(recovery)rows.push(row);
@@ -640,7 +649,45 @@ $('chat').onsubmit=async e=>{
   if(visiblePanel()&&!mobileDesk?.enabled&&!matchMedia('(pointer:coarse)').matches)draft.focus({preventScroll:true});
  }catch(err){report(task,err)}
 };
+// A manual change starts a new context window, so removed facts cannot leak back
+// through the last four questions. The visible transcript is left intact.
+function memoryDialog(){
+ const last=rows.slice().reverse().find(r=>!r.turn.help)?.turn,m=last?.memory||{},thread=window.GUIDE_THREAD;
+ shelf.replaceChildren(el('p','sub','조건을 지우면 최근 문답도 다음 질문에 쓰지 않아요. 화면의 대화와 보관함 사본은 그대로 남아요.'));
+ const entries=[];
+ const item=(label,value,remove)=>{
+  if(value)entries.push([label+' · '+value,remove]);
+ };
+ const view=thread.summary(m);
+ item('모임 이름 (이 화면에서만)',thread.local(),thread.forgetName);
+ item('요일',m.day,()=>delete m.day);
+ item('처음 목적',m.purpose,()=>delete m.purpose);
+ item('독자',m.reader,()=>delete m.reader);
+ item('자료 종류',({book:'책',video:'영상'})[m.medium],()=>delete m.medium);
+ item('영상 조건',view.영상조건,()=>delete m.video);
+ (m.authors||[]).forEach((a,k)=>item('제외한 저자',view.추천제외저자[k],()=>{m.authors=m.authors.filter(x=>x!==a)}));
+ (m.works||[]).forEach(id=>item('제외한 작품',records.get(id)?.name,()=>{m.works=m.works.filter(x=>x!==id)}));
+ item('처음과 최근 자료',[...new Set([view.처음자료,...(view.앞서본자료||[])])].filter(Boolean).join(', '),()=>{delete m.first;delete m.recent});
+ if(!entries.length)shelf.append(el('p','','기억해 둔 조건이 아직 없어요.'));
+ for(const [label,remove] of entries){
+  const line=el('div','memory-row'),del=button('지우기',()=>{
+   if(active)return;
+   remove();
+   if(last&&!last.safety){
+    last.memory=m;last.contextBreak=true;
+    h=[{memory:m,cards:[],calls:0,q:''}];
+   }
+   window.GUIDE_RERANK?.reset?.();
+   checkpoint(true);dialog.close();
+  },'link');
+  del.setAttribute('aria-label',label+' 지우기');
+  line.append(el('p','',label),del);shelf.append(line);
+ }
+ openDialog('기억한 조건');
+}
+if($('chatMemory')&&window.GUIDE_THREAD)$('chatMemory').onclick=memoryDialog;
 $('clear').onclick=()=>{
+ window.GUIDE_THREAD?.clear();
  rows.length=0;interrupted='';forget();
  cancel(false);window.guideWaitState?.('idle');if(dialog.open)dialog.close();h=[];all=false;select(start);
  log.replaceChildren();$('hello').hidden=false;$('info').open=$('meaning').open=false;error();

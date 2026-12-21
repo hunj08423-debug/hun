@@ -98,7 +98,7 @@ const previousPick=/(처음|방금|아까|직전(?:에)?|앞서|먼저)\s*(?:에
 const otherAuthor=/다른\s*(?:저자|작가|강사|분의)(?!(?:의)?\s*(?:책|영상|강의|자료)?(?:도|은|는|을|를)?\s*(?:말고|빼|제외|필요\s*없|원치|추천하지))/;
 function turnSignals(q,h){
  const last=h.at(-1);
- const valid=last&&!last.safety&&last.calls!==0&&!window.ASK_THREAD.fresh(q);
+ const valid=last&&!last.safety&&last.calls!==0&&!(window.GUIDE_THREAD||window.ASK_THREAD).fresh(q);
  const compare=/비교|차이|대조|어떻게\s*달라/.test(q)&&!/(?:새로|다시|다른).{0,14}(?:추천|찾아|소개)/.test(q);
  const inside=/(?:이|그)\s*(?:책|영상|자료|강의)(?:에서|에|의|안).{0,15}(?:언급|인용|나오는|소개한|등장)|(?:다른\s*(?:책|영상|자료|강의)).{0,6}(?:언급|인용|나오|등장)/.test(q);
  // A rejected alternative in one clause does not negate the requested author in another.
@@ -112,13 +112,13 @@ function turnSignals(q,h){
 function workFilters(i,q,h,choices,signal){
  const {records}=window.GUIDE_LIBRARY;
  const last=h.at(-1),same=i.follow&&!i.broader,prev=same?last?.intent:null;
- const works=new Set(prev?.excludeWorks),authors=new Set(prev?.excludeAuthors);
+ const works=new Set(window.GUIDE_THREAD?[]:prev?.excludeWorks),authors=new Set(window.GUIDE_THREAD?[]:prev?.excludeAuthors);
  const open=choices.find(x=>x.source==='현재 자료')?.rec;
  const groups=groupCards(last?.cards||[]).map(([d])=>d.work);
  const recent=open?[open.work]:groups.length?groups:[last?.work].filter(Boolean);
  const text=norm(q),release=changeMind.test(q);
  const byAuthor=new Set(),named=new Set();
- const negative=/^(?:님)?(?:의)?(?:쓴|저서|강의|도서|책|영상|작품|자료|것|거)?(?:은|는|을|를|이|가)?(?:말고|이외|외의|외에|대신|빼|제외|아닌|원하지않)/;
+ const negative=/^(?:님)?(?:의)?(?:쓴|저서|강의|도서|책|영상|작품|자료|것|거)?(?:은|는|을|를|이|가)?(?:앞으로|이번만|이번에|이번한번만)?(?:말고|이외|외의|외에|대신|빼|제외|아닌|원하지않)/;
  for(const rec of records.values()){
   const title=norm(rec.name),author=norm(rec.author);
   const full=author.replace(/(?:교수|엮음|글)$/,'');
@@ -167,7 +167,7 @@ function contextPolicy(i,q,h){
  const last=h.at(-1),p=last?.intent;
  if(i.safety!=='normal'||!q)return;
  const compact=q.replace(/[\s.,?!…~。？!]/g,'');
- const follow=!!(p?.inquiry&&!last.safety&&last.calls!==0&&p.safety==='normal'&&!window.ASK_THREAD.fresh(q));
+ const follow=!!(p?.inquiry&&!last.safety&&last.calls!==0&&p.safety==='normal'&&!(window.GUIDE_THREAD||window.ASK_THREAD).fresh(q));
  const retry=/^(?:혹시|그럼|그렇다면|정말|진짜|아예|다른|더|또|하나도|전혀|다시|한번|한편|자료|건|거|것|도|은|는|이|가|정말로)*(?:없나요|없어요|없을까요|없습니까|없어|더요|찾아주세요|찾아봐주세요|보여주세요|추천해주세요|있나요|어때요|없을까|또요|다른건요|다른것도요)$/.test(compact);
  const change=/^(?:그럼|그러면|그렇다면|이번엔|아니|좀|혹시|그래도|길이는|전체|영상은|한|최대|최소|시간은)*(?:(?:\d+(?:분|시간|초))+(?:까지|이내|이하|미만|내|도|는|로|정도|면|쯤|으로|라면|이|여도|라도|만|괜찮|좋|가능|될|어때|돼|되|해|까|요|습니다|을|까요|아요|해요)*|(?:시간|길이|가격|비용|언어)(?:은|는)?상관없(?:어요|습니다)|유료(?:도|여도)괜찮아요)$/.test(compact);
  if(follow&&(retry||change)){
@@ -893,7 +893,7 @@ function normalize(m,q,h,signal=turnSignals(q,h)){
  if(!Object.hasOwn(names,m.goal)||!['normal','check','urgent','protect','cleared'].includes(m.safety))throw Error('하이쿠의 상황 해석을 확인하지 못했습니다. 한 번 더 말씀해 주세요.');
  const carry=clip(m.carry,100);
  const linked=carry.length>=2&&h.slice(-4).some(t=>!t.safety&&t.calls!==0&&t.q.includes(carry));
- const follow=!!h.length&&(m.follow===true||linked||signal.link)&&!window.ASK_THREAD.fresh(q);
+ const follow=!!h.length&&(m.follow===true||linked||signal.link)&&!(window.GUIDE_THREAD||window.ASK_THREAD).fresh(q);
  const user=follow?[...h.slice(-4).map(t=>t.q),q]:[q],proof=clip(m.evidence,100);
  const evidence=proof.length>1&&user.some(x=>x.includes(proof))?proof:'';
  const i={follow,reader:visible(m.reader,70),task:visible(m.task,120),who:allowed(m.who,Object.keys(whoNames),'unknown'),goal:m.goal,topic:allowed(m.topic,Object.keys(sources),'general'),medium:allowed(m.medium,['video','book','any'],'any'),personal:m.personal===true,safety:m.safety,evidence,fact:visible(m.fact,135),need:visible(m.need,135),answer:visible(m.answer),terms:Array.isArray(m.terms)?m.terms.map(s=>safe(clip(s,36))).filter(Boolean).slice(0,6):[],omit:Array.isArray(m.omit)?m.omit.map(s=>clip(s,26)).filter(s=>s&&user.some(x=>x.includes(s))).slice(0,6):[]};
@@ -1394,15 +1394,15 @@ function verifyFit(value,options,cards,q,i,selectionAspect,h,grades){
  return accepted.length?{cards:accepted,say:'',decision:'대목 적합성 재확인'}:hold;
 }
 // 첫 요청에서 질문의 목적과 읽을 대목을 함께 고른다. 선택 가능한 번호는 이 요청에서 보낸 자료로 한정한다.
-function readingPlan(q,h,choices){
+function readingPlan(q,h,choices,max=15000){
  const index=choices.map(({rec,source},k)=>({번호:k+1,관계:source,자료:rec.name,저자:rec.author,종류:rec.kind,
   색인:rec.notes.map(d=>[d.id,d.at,d.title].filter(Boolean).join(' '))}));
  const message=()=>interpret(q,h,true)+
   '\n지금 읽을 수 있는 자료와 메모 색인 '+JSON.stringify(index)+
   '\nsubject는 정수. 새 주제, 다른 자료 추천, 여러 자료 검색, 단순 경청, 목적이 불확실한 경우 0. 한 자료의 내용·논증·적용·선정 이유를 묻거나 그 자료를 이어 읽는 질문은 해당 번호 한 개를 쓴다. 직접 고른 자료가 있으면 제목을 생략한 내용 질문도 그 자료에 관한 것으로 본다. 앞선 추천을 언급했다고 무조건 그 자료에 한정하지 마라. 한 자료를 읽을 때 read에는 그 자료의 관련 색인 ID를 문자열로 최대 8개 쓴다. 논평을 묻는다면 해당 장과 논평을 함께, 더 깊게 묻는다면 새 근거도 고른다. 색인만 보고 답하지 마라.';
  let input=message();
- while(input.length>15000&&index.length>1){index.pop();input=message()}
- if(input.length>15000)return {input:interpret(q,h),choices:[]};
+ while(input.length>max&&index.length>1){index.pop();input=message()}
+ if(input.length>max)return {input:interpret(q,h),choices:[]};
  return {input,choices:choices.slice(0,index.length)};
 }
 // One bounded review of a disagreement. A missing explanation is not a reason to lower the bar.
@@ -1492,28 +1492,40 @@ async function selectResponse(q,h,signal,progress,model=ask,safetyOnly=false,cho
  const signalInfo=turnSignals(q,h);
  const librarian=window.GUIDE_LIBRARIAN;
  // Resolve a return to an earlier work from actual cards, never from an invented title.
- const returning=librarian&&!safetyOnly&&/(?:처음|맨\s*처음|첫\s*번째).{0,12}(?:책|자료|영상|강의).{0,15}(?:돌아|다시|내용으로만|에서만)/.test(q)&&!/(?:말고|빼고|제외)/.test(q);
+ const thread=window.GUIDE_THREAD;
+ const back=!safetyOnly&&thread?.returning(h,q);
+ const returning=!thread&&librarian&&!safetyOnly&&/(?:처음|맨\s*처음|첫\s*번째).{0,12}(?:책|자료|영상|강의).{0,15}(?:돌아|다시|내용으로만|에서만)/.test(q)&&!/(?:말고|빼고|제외)/.test(q);
  const first=returning&&h.slice(-4).find(t=>!t.safety&&t.cards?.length)?.cards[0];
- const target=first&&window.GUIDE_LIBRARY.records.get(first.work);
+ const target=window.GUIDE_LIBRARY.records.get(back?.id||first?.work);
  if(target)choices=[{rec:target,addressed:true,source:'처음 추천한 자료로 복귀'}];
  if(librarian&&/(?:새로운?|다른)\s*(?:주제|본문|이야기)(?:예요|입니다|로|이에요|을|를|\s)/.test(q))choices=[];
- // A request for a replacement should not compete with a long index of the open book.
- const plan=choices.length&&!signalInfo.search?readingPlan(q,h,choices):{input:interpret(q,h),choices:[]};
+ // A specific follow-up can mention a different book as a negative example.
+ const stay=thread&&/(?:추천|소개|찾아).{0,5}(?:하지\s*말|말고|필요.{0,3}없)|(?:이|같은|방금|직전|그)\s*(?:영상|책|강의|자료|대목).{0,8}(?:만으로|에서만|내용만)/.test(q);
+ const notes=thread?.prompt(h)||'';
+ const recent=h.slice();
+ let plan;
+ do{
+  plan=choices.length&&(thread||!signalInfo.search)?readingPlan(q,recent,choices,14500-notes.length):{input:interpret(q,recent),choices:[]};
+  if(plan.input.length+notes.length<=14500||!recent.length)break;
+  recent.shift();
+ }while(true);
+ plan.input+=notes;
  if(audience)plan.input+='\n사용자가 화면에서 고른 자료 대상은 '+audience.label+'이다. 지금 이 대상이 활용할 자료를 고른다.';
- if(librarian)plan.input+='\n자료를 소개하는 사서로서, 특정 작품 안에서의 확인과 다른 작품 추천, 매체 전환과 새 주제를 구별한다. 새 자료를 원하면 subject는 0이다. 작품에서 나왔다는 이유만으로 자료 요청을 거절하지 않는다. 첫 책으로 돌아가면 이전 제외를 해제한다. 추가 필드 lookup에 현재 이용자와 찾을 내용·행동을 담은 독립 검색문을 적는다. 이미 본 작품, 싫다는 내용, 예전 매체와 저자 이름은 검색문에서 뺀다.';
- const raw=await model(plan.input,signal);
+ if(librarian)plan.input+='\n자료를 소개하는 사서로서, 특정 작품 안에서의 확인과 다른 작품 추천, 매체 전환과 새 주제를 구별한다. 새 자료를 원하면 subject는 0이다. 작품에서 나왔다는 이유만으로 자료 요청을 거절하지 않는다. 추천에서 제외한 작품도 명시적으로 되짚을 수 있다. 그때 기존 조건은 유지한다. 추가 필드 lookup에 현재 이용자와 찾을 내용·행동을 담은 독립 검색문을 적는다. 이미 본 작품, 싫다는 내용, 예전 매체와 저자 이름은 검색문에서 뺀다.';
+ const raw=await model(plan.input,signal,!!thread);
  signal.throwIfAborted();
  const i=normalize(raw,q,h,signalInfo);
  if(!i.focus)i.focus=readFocus(raw,q,h,i);
  contextPolicy(i,q,h);
  const pending=h.at(-1)?.safety;
  const safetyResolved=i.safety==='cleared'&&/(?:안전해|안전하|안전합|그럴\s*생각.{0,5}없|그런\s*생각.{0,5}없|아니요|아뇨|위험하지\s*않)/.test(q);
- if(['urgent','protect','check'].includes(i.safety)||pending&&!safetyResolved&&!window.ASK_THREAD.fresh(q)){
+ if(['urgent','protect','check'].includes(i.safety)||pending&&!safetyResolved&&!(window.GUIDE_THREAD||window.ASK_THREAD).fresh(q)){
   const mode=['urgent','protect'].includes(i.safety)?i.safety:pending==='protect'?'protect':'check';
   return {...protect(mode,i.who==='helper'),intent:i,calls:1}
  }
  if(safetyOnly)return null;
  workFilters(i,q,h,choices,signalInfo);
+ if(thread&&i.safety==='normal')thread.apply(i,raw,q,h,limits);
  if(i.searchOnly&&i.refine&&i.safety==='normal'&&['unclear','other'].includes(i.goal)&&i.carry&&signalInfo.replace){
   i.goal='explore';i.answer='';
  }
@@ -1534,6 +1546,12 @@ async function selectResponse(q,h,signal,progress,model=ask,safetyOnly=false,cho
   i.reader=readerDelivery(i);
  }
  if(i.safety==='normal'&&!['listen','unclear','other'].includes(i.goal))progress('자료의 쓰임과 대목을 살피고 있어요',i);
+ // Reading a specific work only bypasses discovery preferences. Audience and safety still apply.
+ const canRead=rec=>rec.docs.some(d=>permitted(d,{...i,medium:'any',omit:[],excludedMedia:[],limits:{},excludeWorks:[],excludeAuthors:[]}));
+ if(back&&i.safety==='normal'&&target){
+  if(!canRead(target))return {say:'처음 자료가 지금 고르신 대상에 맞는지 확인하기 어려워요.',intent:i,cards:[],calls:1};
+  return {discuss:target.work,metadataOnly:raw.metadataOnly===true,read:target.notes.some(n=>n.id===back.note)?[back.note]:[],intent:i};
+ }
  if(target&&i.safety==='normal'){
   const authors=new Set(target.docs.map(d=>norm(d.author)));
   const restored={...i,follow:true,medium:'any',omit:[],excludedMedia:[],limits:{},
@@ -1547,11 +1565,15 @@ async function selectResponse(q,h,signal,progress,model=ask,safetyOnly=false,cho
  }
  const number=typeof raw.subject==='string'&&/^\d+$/.test(raw.subject)?Number(raw.subject):raw.subject;
  const proposed=Number.isInteger(number)&&plan.choices[number-1];
- const chosen=!i.repeat&&!i.searchOnly&&(plan.choices.find(x=>x.addressed)||proposed);
- if(chosen&&chosen.rec.docs.some(d=>permitted(d,i))){
+ const current=plan.choices.find(x=>x.addressed)||plan.choices[0];
+ // A validated subject resolves "don't mix in other books" even if the
+ // alternative detector saw "other books". Subject zero requests discovery.
+ const continueReading=thread&&!i.repeat&&(proposed||(stay&&!signalInfo.replace&&current));
+ const chosen=continueReading||(!i.repeat&&!i.searchOnly&&(plan.choices.find(x=>x.addressed)||proposed));
+ if(chosen&&(continueReading?canRead(chosen.rec):chosen.rec.docs.some(d=>permitted(d,i)))){
   // 다른 자료를 골랐던 때에는 그 자료의 메모 번호를 가져오지 않는다.
   const read=chosen===proposed&&Array.isArray(raw.read)?raw.read.filter(id=>typeof id==='string'&&chosen.rec.notes.some(n=>n.id===id)).slice(0,8):[];
-  return {discuss:chosen.rec.work,read,intent:i};
+  return {discuss:chosen.rec.work,metadataOnly:raw.metadataOnly===true,read,intent:i};
  }
  const {pool,semantic,ranks,relation}=await retrieve(i,q,history,signal,model,progress);
  if(signal.aborted)throw signal.reason;
@@ -1595,7 +1617,7 @@ async function selectResponse(q,h,signal,progress,model=ask,safetyOnly=false,cho
  progress('질문과 실제 대목이 맞는지 다시 읽고 있어요',undefined,2);
  // 분류가 틀려도 재검토는 바로 앞 사용자의 말을 대조할 수 있다. 새 주제와 안전 대화는 분리한다.
  const last=h.at(-1);
- const previousQuestion=!history.length&&last&&!last.safety&&last.calls!==0&&!window.ASK_THREAD.fresh(q)?clip(last.q,420):undefined;
+ const previousQuestion=!history.length&&last&&!last.safety&&last.calls!==0&&!(window.GUIDE_THREAD||window.ASK_THREAD).fresh(q)?clip(last.q,420):undefined;
  const spec={...i,previousQuestion};
  const review=reviewPool(q,history,spec,result.cards.length?result.cards:reserve,ranks,result.cards.length?reserve:[]);
  const trace={count:pool.length,intent:i,semantic,relation,calls:2+relation.calls};

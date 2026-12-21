@@ -27,7 +27,7 @@ function watch(callback){
 function pick(source,keys){
  return Object.fromEntries(keys.filter(k=>Object.hasOwn(source,k)).map(k=>[k,source[k]]));
 }
-const fields=['q','mode','work','help','safety','say','semantic','reranker','intent','browse',
+const fields=['q','contextBreak','memory','mode','work','help','safety','say','semantic','reranker','intent','browse',
  'decision','parts','refs','carried','notesOnly','talkWork','calls'];
 const cardFields=['id','work','why','role','application','interpretation','matched','matchedFrom',
  'relation','whole','readerLabel','adultFirst','catalogue','exceptions','label','shownSource','provenance','bound'];

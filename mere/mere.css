@@ -359,4 +359,8 @@ body.in-guide #chatTools button.otherBook::before{display:none}
 .notebook .delete-saved,.notebook .book-actions button.delete-saved{color:#864621;border-color:#e1c4ae;flex:none}
 .notebook .book-status:not(:empty){padding:12px;border-radius:12px;background:#e7f3ee;color:#124f48;font-weight:600}
 .notebook .book-actions{margin-top:16px}
+#pages .memory-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #e7e1d6}
+#pages .memory-row p{margin:0;min-width:0;overflow-wrap:anywhere;line-height:1.6}
+#pages .memory-row button{flex:none;min-height:44px;padding:6px 12px;color:#16584e;background:#e7f3ee;border-radius:10px;font-weight:650}
+#chatSaves #chatMemory{margin-right:auto}
 .notebook .saved-copy p{white-space:pre-wrap}

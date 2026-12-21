@@ -119,7 +119,7 @@ async function discuss(q,h,signal,progress,model=call,planned=null){
   }
   progress(n===1?'하이쿠가 질문을 읽고 있어요':repair?'답변과 근거를 대조하고 있어요':'선택한 대목을 읽고 있어요');
   const tools=n===2?'추가 근거가 더 필요할 때만 {"read":[]}에 아직 열지 않은 색인의 ID를 문자열로 최대 8개 지정해라. 이미 열람한 메모가 충분하면 답하라.\n아직 열지 않은 색인\n'+index(opened):'지금 제공된 자료 범위에서 답한다. 추가 열람은 끝났다.';
-  const makeRequest=()=>{const context=JSON.stringify({이전대화:prev,지금질문:q});return n===1?plan+'이미 열리는 ID '+opened.join(', ')+'\n선택 가능한 추가 자료\n'+index(opened)+'\n'+context:rules+tools+'\n열어 본 독서 메모. 답변에 사용 가능한 ID는 '+opened.join(', ')+'이다.\n'+bundle(opened)+'\n'+repair+'\n'+context};
+  const makeRequest=()=>{const context=JSON.stringify({기기안내:window.GUIDE_THREAD?.asksName(q)?'모임명과 요일은 기기에서 이미 안내했다. 이름이나 일정의 유무에 관한 추측도 하지 말고 나머지 질문에만 답한다.':undefined,대화조건:window.GUIDE_THREAD?.summary(h.at(-1)?.memory),이전대화:prev,지금질문:q});return n===1?plan+'이미 열리는 ID '+opened.join(', ')+'\n선택 가능한 추가 자료\n'+index(opened)+'\n'+context:rules+tools+'\n열어 본 독서 메모. 답변에 사용 가능한 ID는 '+opened.join(', ')+'이다.\n'+bundle(opened)+'\n'+repair+'\n'+context};
   let request=makeRequest();
   while(request.length>15300&&prev.length>1){prev.shift();request=makeRequest()}
   while(request.length>15300&&opened.length>startIds.length+1){
@@ -188,9 +188,10 @@ async function converse(q,h,signal,progress,{work,all=false,model,audience}={}){
   }
  }
  const plan=await g.respond(q,h,signal,progress,model,false,choices,audience);
- if(!plan.discuss)return plan;
- const result=await reader(plan.discuss).discuss(q,h,signal,progress,model,plan.read);
- return {...result,talkWork:plan.discuss,intent:plan.intent};
+ const done=answer=>window.GUIDE_THREAD?.finish(q,h,answer)||answer;
+ if(!plan.discuss)return done(plan);
+ const result=window.GUIDE_THREAD?.details(q,plan)||await reader(plan.discuss).discuss(q,h,signal,progress,model,plan.read);
+ return done({...result,talkWork:plan.discuss,intent:plan.intent});
 }
 window.MERE_READER={reader,converse};
 })();
