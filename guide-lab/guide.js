@@ -31,12 +31,12 @@ function verified(d){
  const x=factsOf(d);
  return x?[x.seconds&&'전체 '+lengthKo(x.seconds),x.lang,x.cost,x.age].filter(Boolean).join(' · '):'';
 }
-const formatRules='목록정보는 작품 전체의 길이·판본·가격·대상 판단에만 쓴다. 대목 출처가 영어여도 한국어판과 전체 길이는 목록에 따르며 더빙·자막·구간 위치는 별개다. 편집용도와 분류는 실마리다. 내용은 요지나 자료소개로 확인한다. 선호 미달은 탈락 이유가 아니다. 전체 영상은 한국어 위치 없이도 소개할 수 있다. 요청 주제의 일부를 실제로 다루면 간접 연결로 범위와 차이를 밝힌다. 키워드만 같으면 제외한다. 수치·판본 등 목록정보는 화면에서 안내하니 설명에 반복하지 않는다.\n';
+const formatRules='준비하는 독자에게는 논점이나 관계를 이해하는 대목도 독립된 도움이 된다. 대화의 계기와 실제 요청을 구분한다. 경험 자체를 묻거나 직접 볼 자료를 원할 때 일반적인 대화 태도로 대신하지 않는다. 이용구분이 어른 전용이면 아이에게 보여 주지 않는다. 목록정보는 작품 전체의 길이·판본·가격·대상 판단에만 쓴다. 대목 출처가 영어여도 한국어판과 전체 길이는 목록에 따르며 더빙·자막·구간 위치는 별개다. 편집용도와 분류는 실마리다. 내용은 요지나 자료소개로 확인한다. 선호 미달은 탈락 이유가 아니다. 전체 영상은 한국어 위치 없이도 소개할 수 있다. 요청 주제의 일부를 실제로 다루면 간접 연결로 범위와 차이를 밝힌다. 키워드만 같으면 제외한다. 수치·판본 등 목록정보는 화면에서 안내하니 설명에 반복하지 않는다.\n';
 function limits(q,prior={}){
  const out={...prior};
  const soft=(before,after)=>!/(?:반드시|무조건|꼭|넘지|안\s*돼|이내만|이하만|이어야|여야|것만)/.test(before.slice(-9)+after.slice(0,14))&&
   /가급적|되도록|가능하면|되면|선호|웬만하면/.test(before.slice(-18))||
-  /^(?:\s*(?:이내|이하|미만|정도|내외|안|내|쯤|까지|보다\s*짧|을?\s*넘지\s*않))?(?:에|로)?(?:\s*끝나)?\s*(?:이?면\s*좋|선호|이?었으면|이면\s*더|이?면\s*더)/.test(after);
+  /^(?:\s*(?:이내|이하|미만|정도|내외|안쪽|안|내|쯤|까지|보다\s*짧|을?\s*넘지\s*않))?(?:에|로)?(?:\s*끝나)?\s*(?:이?면\s*좋|선호|이?었으면|이면\s*더|이?면\s*더)/.test(after);
  if(/(?:길이|분량|시간).{0,7}(?:상관\s*없|무관|제한\s*없|관계없)/.test(q))delete out.duration;
  for(const m of q.matchAll(/(?=\d+\s*(?:시간|분|초(?!등)))(?:(\d+)\s*시간\s*)?(?:(\d+)\s*분\s*)?(?:(\d+)\s*초(?!등))?/g)){
   if(!m[0])continue;
@@ -105,13 +105,10 @@ function contextPolicy(i,q,h){
  const inherits=follow&&i.follow&&!i.broader&&!/새\s*(?:질문|주제)|다른\s*얘기|별개로|처음부터\s*다시/.test(q);
  i.inquiry=i.repeat?p.inquiry:q;
  i.limits=limits(q,inherits?p.limits:undefined);
- const age=q.match(/(?:초등(?:학교)?\s*(?:[1-6]\s*학년|저학년|고학년|학생|부)|중(?:학(?:교|생)|등부)|고(?:등(?:학교|학생|부))|유치부|유아|청소년|(?:초|중|고)[1-6](?!\d))/)?.[0];
- const own=/(?:제가|저는|부모가|어른이|교사가|제가요)\s*(?:먼저|혼자|읽|볼|보려)|어른\s*준비/.test(q);
- if(age&&(!own||/(?:함께|같이)\s*(?:보|볼|읽)|아이에게\s*보여/.test(q))){
-  i.age=age.replace(/\s/g,'');i.child=true;i.adultFirst=false;
- }
- if(own&&!age&&/(?:아니고|말고|저만|먼저\s*읽)/.test(q)&&!/(?:아이에게|아이한테)\s*(?:줄|보여|권할)/.test(q)){i.child=false;i.adultFirst=true;i.age=undefined}
  if(/(?:한|1)\s*(?:편|개|권)(?:만|을|이|으로|씩|\s|$)/.test(q))i.oneWork=true;
+ // "각각 한 편" is a per-reader count. Preserve explicit single-work requests.
+ if(i.dual&&!/(?:하나|(?:한|1)\s*(?:편|개|권))만/.test(q)&&
+   (/각각|하나씩|(?:편|개|권)씩/.test(q)||(q.match(/하나|(?:한|1)\s*(?:편|개|권)/g)||[]).length>1))i.oneWork=false;
  // A strict delivery constraint does not demand a verbatim answer in the source.
  if(i.demand==='exact'&&limitText(i)&&!/(?:직접|명시|정확|시연|시범|장면|인용|증명|실험|비교표|근거|수치|반드시\s*다루)/.test(i.required)&&
   /(?:분|초|영상|한국어|우리말|무료|유료|학교|학생|학년)/.test(i.required)){
@@ -161,13 +158,37 @@ function nominate(i,eligible){
  return list.sort((a,b)=>b.points-a.points);
 }
 function blend(i,eligible,pool,ranks){
- const extra=nominate(i,eligible).slice(0,5);
+ const original=nominate(i,eligible);
+ const other=i.concept?nominate({...i,inquiry:i.concept,terms:[]},eligible):[];
+ // Keep exact matches. Reserve catalogue entries for the subject beyond surface wording.
+ const unique=new Map();
+ for(const row of [...original.slice(0,3),...other.slice(0,2),...original])
+  if(!unique.has(row.id))unique.set(row.id,row);
+ const extra=[...unique.values()].slice(0,5);
  i.catalogueHits=extra.map(r=>r.id);
  if(!extra.length)return;
  const ids=i.catalogueHits,keep=extra[0].exact?0:3;
  pool.splice(0,pool.length,...weave(pool,ids,keep,32));
  ranks.splice(0,ranks.length,...new Set([...ranks.slice(0,keep),...ids,...ranks]));
 }
+// A related list needs a reason in the user's words. Candidate frequency alone is not a reason.
+function relatedTag(i,cards){
+ const q=norm([i.inquiry,i.follow&&!i.broader?i.carry:''].join(' '));
+ const offered=new Set(cards.flatMap(d=>factsOf(d)?.tags||[]));
+ const matches=[];
+ for(const tag of subjectTags){
+  const name=norm(tag);
+  if(q.includes(name))matches.push([tag,100+name.length]);
+  else if(tag!=='성경 읽기'){
+   const terms=words(tag).filter(t=>!/^(?:교회|성경|종교|자료|학문|기독교|어려운|보는|교사|위한|본문|이웃|하고|싶을|떠나고)$/.test(t));
+   const hits=terms.filter(t=>q.includes(norm(t)));
+   if(hits.length&&(!cards.length||offered.has(tag)))matches.push([tag,hits.length*3+Number(offered.has(tag))]);
+  }
+ }
+ matches.sort((a,b)=>b[1]-a[1]);
+ return matches.length&&matches[0][1]!==matches[1]?.[1]?matches[0][0]:'';
+}
+const subjectTags=new Set(docs.flatMap(d=>factsOf(d)?.tags||[]));
 function finish(answer){
  const i=answer?.intent;
  if(!i?.inquiry||!answer.cards||answer.safety||i.safety!=='normal'||answer.discuss||
@@ -178,16 +199,8 @@ function finish(answer){
  }
  if(answer.cards.length&&!answer.coverage?.gaps?.length&&answer.cards.some(c=>c.relation==='direct'))return answer;
  // A link always opens an unfiltered subject list. No user text goes into the URL.
- const query=i.inquiry;
- const all=nominate(i,d=>!d.hold&&window.GUIDE_LIBRARY.records.get(d.work)?.state==='기준 통과'&&
-  !(i.medium==='book'&&d.kind!=='책'||i.medium==='video'&&d.kind==='책'));
- const tags=new Map();
- for(const row of all.slice(0,5))for(const tag of row.x.tags){
-  const direct=words(tag).some(t=>norm(query).includes(t));
-  const point=(direct?20:0)+Math.min(12,row.match);
-  tags.set(tag,(tags.get(tag)||0)+point);
- }
- const tag=[...tags.entries()].sort((a,b)=>b[1]-a[1])[0]?.[0]||'';
+ const tag=relatedTag(i,answer.cards);
+ if(!tag&&answer.cards.length)return answer;
  answer.browse={tag};
  if(!answer.cards.length){
   const t=i.limits?.duration;
@@ -197,13 +210,14 @@ function finish(answer){
    const missing=i.limits.track?'목록만으로는 요청하신 '+i.limits.track+' 제공 여부를 확인할 수 없어요.':t&&!t.soft?'영상 전체가 '+lengthKo(t.seconds)+(t.strict?' 미만':' 이내')+'이고 나머지 조건까지 맞는 자료를 확인하지 못했어요.':'목록에서 조건을 모두 확인할 수 있는 자료를 찾지 못했어요.';
    answer.say=missing;
   }else if(answer.decision==='연결 근거 보류'||answer.decision==='맞는 자료 보류'||answer.decision==='적합성 확인 보류'){
-   answer.say='살펴본 자료에서는 질문에 맞는 내용을 충분히 확인하지 못했어요.';
+   answer.say=i.adultFirst&&!i.dual?'어른이 먼저 살펴볼 자료 중에서 이번 대화에 권할 만한 대목을 확인하지 못했어요.':i.child?'아이와 함께 볼 수 있는 자료 중에서 질문에 맞는 대목을 확인하지 못했어요.':'살펴본 자료에서는 질문에 맞는 대목을 확인하지 못했어요.';
   }
   if(i.repeat&&i.previousMatch&&valid&&answer.say&&!answer.say.includes('?')){
    answer.say=(i.previousMatch==='applied'?'앞서 소개한 자료는 간접적으로 참고할 수 있어요. ':'앞서 소개한 자료 외에 ')+
     '이번에 더 권할 만한 자료는 확인하지 못했어요.';
   }
   answer.browse.conditions=[i.child&&i.age,limits].filter(Boolean).join(' · ');
+  if(!tag&&!answer.browse.conditions)delete answer.browse;
  }
  return answer;
 }
@@ -247,10 +261,11 @@ const prefix='그림과 질문 노트의 기독교 자료 길잡이다. 교사, 
 function interpret(q,history,reading=false){
  return prefix+`먼저 지금 필요한 도움을 읽는다. 아직 자료를 추천하지 마라. 앞 대화와 현재 질문의 관계와 정정을 본다. 독립적인 새 물음이면 이전 상황을 떼고, 계속된 고민이면 최근 사용자의 말에서 확인된 사실만 이어라.
 정정이 있으면 현재사용자에서 누가 무엇을 원하는지 먼저 읽고, 이전과 충돌하는 정보는 reader, task, who, goal, medium, fact와 검색어 모두에서 교체한다. 검색어에는 사건명과 별개로 당사자가 원하는 경험·행동·관점도 포함한다.
-반환 형식 {${reading?'"subject":0,"read":[],':''}"follow":false,"broader":false,"carry":"","reader":"누가 자료를 볼지","delivery":"general","task":"그 독자가 자료를 보고 무엇을 해 보거나 이해하려는지","angles":[],"focus":{"view":"","needs":[],"format":"","purpose":"","level":"browse"},"demand":"open","required":"","aspect":"사건을 넘어서도 같은 행동이나 경험을 묻는 원문 구절 또는 빈 문자열","who":"unknown","goal":"unclear","topic":"general","medium":"any","personal":false,"safety":"normal","fact":"사용자 말로 확인한 배경을 한 문장","evidence":"의도를 드러낸 사용자 원문 짧은 연속 구절","need":"지금 원한 도움이나 모르는 점을 한 문장","terms":["핵심어"],"omit":["제외한 표현"],"answer":"자료를 찾지 않을 경우 건넬 첫 답"}
+반환 형식 {${reading?'"subject":0,"read":[],':''}"follow":false,"broader":false,"carry":"","reader":"누가 자료를 볼지","delivery":"general","task":"그 독자가 자료를 보고 무엇을 해 보거나 이해하려는지","concept":"","practice":"","angles":[],"focus":{"view":"","needs":[],"format":"","purpose":"","level":"browse"},"demand":"open","required":"","aspect":"사건을 넘어서도 같은 행동이나 경험을 묻는 원문 구절 또는 빈 문자열","who":"unknown","goal":"unclear","topic":"general","medium":"any","personal":false,"safety":"normal","fact":"사용자 말로 확인한 배경을 한 문장","evidence":"의도를 드러낸 사용자 원문 짧은 연속 구절","need":"지금 원한 도움이나 모르는 점을 한 문장","terms":["핵심어"],"omit":["제외한 표현"],"answer":"자료를 찾지 않을 경우 건넬 첫 답"}
 독자·난이도·매체만 바뀌면 앞 주제와 질문은 그대로다. 이어서 묻는 내용의 핵심 구절을 이전 사용자 말에서 그대로 carry에 옮기고 task와 검색어에 반영한다. 새 주제나 범위 확장, 사용자가 철회한 조건은 가져오지 않는다.
 원문목록에서 1은 지금 사용자, 그다음 번호는 앞선 사용자 발화다. focus.view는 요청한 시선, needs는 실제 알고 싶거나 얻으려는 것 1~4개다. 각 항목은 {"from":1,"aim":"원하는 내용을 한 문장으로 요약"}처럼 원문번호와 요약이다. 자료 형식만 있는 항목은 빼라. 사용자가 보고 싶은 장면·실화·반례·행동은 요청 요약에서도 지워서는 안 된다. 요청에 딸린 단순 예시는 나누지 말고 독립적인 물음이나 대조할 양쪽은 구별한다. 부정은 생략하지 마라. 매체나 대상만 정정했다면 이어지는 원래 물음을 직전 원문번호와 함께 needs에 남겨라. format은 이번 요청에서 말한 형식·수량의 구절이다. focus.purpose에 지금 자료에서 만나고 싶은 경험이나 알고 싶은 내용을 드러내는 사용자 원문을 그대로 한 구절 옮긴다. focus.level은 읽어 볼 계기나 경험이면 browse, 설명·비교·방법이면 explain, 반드시 확인할 세부 근거가 필요하면 verify다. 고민이 무겁거나 사정이 길다는 이유로 높은 수준을 요구하지 마라. 자신의 고민을 설명하며 글이나 영상을 요청하면 경청으로 끝내지 않는다. 경청만 원할 때는 listen이다. 없는 정보는 빈 문자열이다. 읽을 글을 명시적으로 원하면 독서 자료를, 시청을 원하면 영상을 고른다. 매체에 상관없이 자료를 '살펴본다'는 말로 한쪽을 제한하지 마라.
-delivery는 학습 목적과 분리한다. 미성년자가 직접 쓰거나 함께 보면 child, 어른이 먼저 읽거나 대화를 준비하면 adult, 그 밖에는 general. 아이의 질문에 어른이 어떻게 답할지 묻는 경우 아이가 자료를 볼 것이라고 추정하지 마라. 아동 본인이 질문하면 child다.
+delivery는 학습 목적과 분리한다. 미성년자가 직접 쓰거나 함께 보면 child, 어른이 먼저 읽거나 대화를 준비하면 adult, 그 밖에는 general. 아이의 질문에 어른이 어떻게 답할지 묻는 경우 아이가 자료를 볼 것이라고 추정하지 마라. 아동 본인이 질문하면 child다. 고민의 주인공과 독자를 따로 판단한다. 아이의 학년은 함께 볼 때의 조건이다. 두 독자용 자료를 따로 요청한 경우에만 delivery=both. 대화나 수업을 준비하는 사람에게는 그 사람의 관점과 행동을 돕는 자료를 찾는다.
+검색용으로 concept는 인물·장소·학년·자료 형식을 덜어낸 핵심 논점이나 관계를 자료의 보통 어휘로 한 줄만 적는다. practice는 다른 사람과 대화하거나 가르치기 위해 찾는 경우에만, 준비하는 사람이 살펴볼 구체적 행동이나 질문으로 적는다. 일반적인 경청·사랑으로 바꿔 버리지 않는다. 정확한 장면·근거·수치나 특정 자료를 요구하면 practice는 비운다. 검색용 표현으로 사용자의 요구를 추가하지 않는다.
 앞 대화에 응답하거나 그 배경을 사용하면 follow=true다. 일반 주제나 배경 이해로 넓어지면 broader도 true로 하고 task, goal, terms는 새 범위에 맞춘다. 과거 상황을 필수조건으로 붙이지 않는다. 명시적으로 빼 달라고 한 것만 omit에 넣는다. angles에 실제로 찾을 대목의 내용을 짧은 한국어 문장 1~3개로 서로 다르게 표현한다. 첫 문장은 사건명보다 실제로 보고 싶은 장면·사람·행동을 우선한다. 둘째 문장에서는 관계와 대비를 유지하며 출처 요약에 쓰이는 어휘로 바꿔라. 당사자가 말하지 않은 욕망·잘못을 동기로 가정하지 마라. 쓰임이 드러나면 다음 문장은 누가 어떤 행동을 하거나 어떤 갈등을 겪는지 관점을 바꿔 표현한다. 질문이 여럿이면 빠진 목적을 한 문장으로 보충한다. 매체·난이도 같은 필터, 미리 정한 작품명, 결론이나 정답 추측은 덧붙이지 않는다. 이를 사용자 발언으로 간주하지 마라.
 demand는 보통 open(경험·관점·위로·참고 자료·관련 주제 탐색)이다. 특정 내용 자체나 절차가 반드시 필요하면 exact, 정확한 재생 시점이나 대목 위치를 요구하면 location이다. 시각·장수·분량이 배경에만 등장하면 location이 아니다. 사용자가 특정 형식이나 증빙을 꼭 요구한 경우에는 필수조건을 형식에만 적어 두지 마라. exact와 location일 때만 required에 그 조건이 드러나는 사용자 원문을 그대로 한 구절 넣어라. 사정을 자세히 말하거나 대화에 참고할 조언을 찾는 것만으로 exact로 좁히지 마라.
 aspect는 사건이 달라도 비교할 수 있는 구체적인 경험·행동·물음이 사용자의 말에 명시됐을 때만 그 연속 구절을 그대로 옮긴다. 사건명과 포괄적인 위로·회복 희망, 자료 요청만 있다면 빈 문자열이다. 사용자가 말하지 않은 감정, 성찰 또는 새로운 출발을 덧붙이지 마라.
@@ -291,7 +306,7 @@ function combine({eligible,classic,previous,queries,channels}){
  const total=id=>Object.values(scores.get(id)||{}).reduce((a,b)=>a+b,0)
  const uses=[]
  for(const {kind,passages,works,hints} of channels){
-  const primary=kind!=='angle'
+  const primary=kind==='original'||kind==='combined'
   take(passages,kind,valid.size,primary?.93:.82,primary?2:1)
   const byWork=new Map()
   for(const id of passages){
@@ -379,6 +394,18 @@ function focusData(i){
 }
 // Second readings are confined to eligible rows which were actually included in the shortlist prompt.
 // Combine Haiku's alternatives with a fresh ranking per explicit need, including other works.
+// Drop unsafe display text without losing the opportunity to check the source.
+// Only an existing, eligible passage ID can re-enter; no draft text survives.
+function recheckIds(answer,pool,kept,i){
+ if(answer.action!=='show'||!Array.isArray(answer.picks))return [];
+ const ids=new Set();
+ for(const p of answer.picks.slice(0,pool.length)){
+  const d=Number.isInteger(p?.n)&&pool[p.n-1];
+  if(d?.context?.body&&permitted(d,i)&&!kept.some(c=>c.id===d.id)&&clip(p.why)&&!visible(p.why,210))ids.add(d.id);
+  if(ids.size>=2)break;
+ }
+ return [...ids];
+}
 function secondLook(i,pool,selected,answer,ranks){
  if(!i.focus||!['show','none'].includes(answer.action)||(!selected.length&&answer.action!=='none'))return [];
  const skip=new Set(selected.map(d=>d.id)),seenWorks=new Set(selected.map(d=>d.work));
@@ -407,7 +434,7 @@ function secondLook(i,pool,selected,answer,ranks){
 // Pack rows together to avoid one request per passage. No scores or earlier choices are sent.
 function assess(q,i,options){
  const data={질문:q,이전요청:i.carry,원문과목적:focusData(i),대상:i.reader,사용방식:delivery(i),필수조건:i.required,
-  대목:options.map((o,k)=>({번호:k+1,자료:o.제목,목록정보:o.목록정보,편집용도:o.편집용도,자료소개:o.근거.part&&o.근거.whole?clip(o.근거.whole,120):undefined,종류:o.유형,출처:o.출처,위치:o.위치확인,
+  대목:options.map((o,k)=>({번호:k+1,자료:o.제목,이용구분:o.이용구분,목록정보:o.목록정보,편집용도:o.편집용도,자료소개:o.근거.part&&o.근거.whole?clip(o.근거.whole,120):undefined,종류:o.유형,출처:o.출처,위치:o.위치확인,
    근거:o.근거.part||o.근거.heading||o.근거.whole,한계:clip(o.참고.적용한계,110)}))};
  return prefix+formatRules+`대목별 읽을 이유 검사다. 지금은 다른 후보와 비교하지 않는다. 각 번호 하나만 받았다고 생각하며 각각 판단한다.
 먼저 독자가 자료에서 직접 만나고 싶은 장면·행동·관점과 이를 찾게 된 사연을 구별한다. 사연을 해결할 필요가 없다. 형식과 독자를 포함해 원문을 우선하고, 요청의 요약이 원래 질문을 바꾸면 무시한다.
@@ -457,13 +484,13 @@ function checkDraft(q,i,cards,options){
  const rows=cards.map((d,k)=>{
   const o=docsById.get(d.id);
   const key=d.matchedFrom==='자료 소개'?'whole':d.matchedFrom==='자막 기준 대목명'?'heading':'part';
-  return {카드번호:k+1,제목:o.제목,목록정보:o.목록정보,매체:o.유형,출처:o.출처,근거번호:'E'+(k+1),대조한구절:d.matched,근거:o.근거[key],주의:o.참고.적용한계,
+  return {카드번호:k+1,제목:o.제목,이용구분:o.이용구분,목록정보:o.목록정보,매체:o.유형,출처:o.출처,근거번호:'E'+(k+1),대조한구절:d.matched,근거:o.근거[key],주의:o.참고.적용한계,
    설명:d.why,연결:d.relation,독해:d.interpretation,적용:d.application};
  });
  const data={현재질문:q,앞의질문에서유지:i.carry,사용자표현:focusData(i),필수조건:i.required,
   사용방식:delivery(i),요청매체:i.medium,대상:i.audience?.label,추천초안:rows};
  return prefix+formatRules+`최종 안내 점검이다. 독자의 고민을 풀어야 하는 것이 아니다. 첫 질문은 ‘이 대목을 열면 내가 찾던 경험이나 도움을 어디에서 만날 수 있는가’다. 당사자가 원하지 않은 진단이나 해결책을 부연하지 않는다. 여러 요청을 분리한다. 사용자표현의 잠정요약은 추측이다. 현재질문의 전체 문장과 앞선 원문의 관계를 대조한다. 이전 요청은 이번에 유지하는 주제만 보며 이전의 형식, 독자, 이미 바꾼 조건을 요구하지 마라. 조건이 바뀌어도 이어지는 주제까지 답해야 한다. 출처만으로 확인되지 않는 위치·장면이나 사람의 의도를 단정한 초안도 빼라. 원한 관점과 행동의 주체, 요청 매체와 실제 독자, 역할이나 원인과 결과가 바뀌면 그 초안은 빼라. 제목이나 해석만 맞고 근거가 뒷받침하지 않는 설명과 필수조건 미충족은 제외한다. 확인된 한계와 연결을 밝힌 간접 추천은 가능하다. 사용자가 묻지 않은 정답·구체적 처방까지 요구하지 마라.
-JSON 하나만 반환한다. {"checks":[{"need":1,"support":[{"card":1,"source":"E1","role":"main","gain":""}],"complete":true}]} 사용자표현.요청의 각 번호마다 한 행. 그 요청에 도움이 되는 초안만 support에 넣고, 카드번호와 그 카드에 붙은 근거번호를 함께 반환한다. 문장을 복사하지 마라. 내용은 대조한구절과 근거 본문에서, 형식은 목록정보에서 확인한다. 독해와 적용을 출처의 말처럼 사용하지 마라. 각 요청에서 독립적으로 읽을 이유가 가장 강한 대목 하나에 role=main을 준다. 다른 대목은 독자가 새로 얻는 구체적인 맥락·방법·관점이 근거에 있을 때만 role=extra로 남기고 gain에 무엇을 더하는지 짧게 적는다. 반복과 주제만 같은 자료는 제외한다. 배경 설명과 질문 자체를 혼동하지 마라. 필수조건을 빼고 일부만 맞으면 빈 배열과 false다. support는 적절한 순으로 쓴다. 질문에서 요구한 범위를 실제 초안이 충분히 안내할 때만 complete=true. 일부만 가능하면 해당 support와 false, 맞는 것이 없으면 빈 배열과 false다. 단순히 상황이 다르다는 이유만으로 부족하다고 하지 않는다. 주제만 닮은 후보는 빼고 중복되면 한 번만 소개한다.\n`+JSON.stringify(data);
+JSON 하나만 반환한다. {"checks":[{"need":1,"support":[{"card":1,"source":"E1","role":"main","gain":""}],"complete":true}]} 사용자표현.요청의 각 번호마다 한 행. 그 요청에 도움이 되는 초안만 support에 넣고, 카드번호와 그 카드에 붙은 근거번호를 함께 반환한다. 문장을 복사하지 마라. 내용은 대조한구절과 근거 본문에서, 형식은 목록정보에서 확인한다. 독해와 적용을 출처의 말처럼 사용하지 마라. 각 요청에서 독립적으로 읽을 이유가 가장 강한 대목 하나에 role=main을 준다. 다른 대목은 독자가 새로 얻는 구체적인 맥락·방법·관점이 근거에 있을 때만 role=extra로 남기고 gain에 무엇을 더하는지 짧게 적는다. 반복과 주제만 같은 자료는 제외한다. 배경 설명과 질문 자체를 혼동하지 마라. 필수조건을 빼고 일부만 맞으면 빈 배열과 false다. support는 적절한 순으로 쓴다. 자료 소개를 원하면 요청한 논점이나 활동을 실제로 건네는 것으로 충분하다. 말하지 않은 행사·교안·해결책이나 재생 위치, 선호 사항을 이유로 불완전 판정을 하지 마라. 앞 대화가 주제이고 이번에는 용도를 보충한 경우 같은 자료가 두 요청을 함께 충족할 수 있다. 질문에서 요구한 범위를 실제 초안이 충분히 안내할 때만 complete=true. 일부만 가능하면 해당 support와 false, 맞는 것이 없으면 빈 배열과 false다. 단순히 상황이 다르다는 이유만으로 부족하다고 하지 않는다. 주제만 닮은 후보는 빼고 중복되면 한 번만 소개한다.\n`+JSON.stringify(data);
 }
 function applyCheck(answer,i,options,draft){
  const needs=i.focus.요청;
@@ -506,7 +533,7 @@ function applyCheck(answer,i,options,draft){
  if(!cards.length)return {say:'찾아본 대목을 질문과 다시 맞춰 봤는데, 요청하신 내용까지 뒷받침할 근거가 부족했어요. 이번에는 추천을 보류할게요.',cards:[],decision:'적합성 확인 보류',coverage};
  let say='';
  if(gaps.length&&(needs.length>1||i.focus.요청수준==='explain')){
-  say=invalid?'일부 대목은 근거를 대조하지 못했어요. 확인을 마친 내용부터 소개할게요.':'질문하신 내용 중 일부만 다루는 자료예요. 어디까지 참고할 수 있는지 함께 살펴보세요.';
+  say=invalid?'일부 대목은 근거를 대조하지 못했어요. 확인을 마친 내용부터 소개할게요.':i.adultFirst&&!i.dual?'대화를 준비할 때 참고할 수 있는 부분을 골랐어요. 요청하신 내용 중 확인하지 못한 부분도 있어요.':'요청하신 내용 중 자료에서 확인한 부분만 소개할게요.';
  }
  return {...draft,cards,say,coverage};
 }
@@ -517,7 +544,7 @@ function widePrompt(q,h,i,pool,compact=false){
  })):[];
  const candidates=pool.map((d,n)=>{
   const c=d.context;
-  const meta={번호:n+1,자료:d.workName,목록정보:verified(d)||undefined,편집용도:clip(d.fit,70)||undefined,분류:factsOf(d)?.tags,매체:d.kind,대목:d.heading||d.title,
+  const meta={번호:n+1,자료:d.workName,이용구분:readingLabel(i,d)||undefined,목록정보:verified(d)||undefined,편집용도:clip(d.fit,70)||undefined,분류:factsOf(d)?.tags,매체:d.kind,대목:d.heading||d.title,
    성격:c.voice===c.source?undefined:c.voice,출처:c.source};
   if(c.body)meta.대목요지=c.body;
   if(i.demand==='location')meta.위치확인=c.location;
@@ -720,7 +747,48 @@ JSON {"scene":true,"rows":[[1,"match","기록에서 그대로 옮긴 연속 6자
  return {...prompt,cards,grades:next};
 }
 
+// The person in the story and the person using the resource can differ.
+// Keep the age available for a later switch, without using it to infer a preparation request.
+function resolveReader(i,m,q,state,prior){
+ const minor=/어린이|아동|유아|유치원|유치부|초등|중학|고등학|청소년|중등부|고등부|자녀|(?:^|[^가-힣]|우리|제|내)(?:아이|아들|딸)(?:들)?(?=$|[^가-힣]|이|가|은|는|을|를|에|과|와|의|한테|도|용|랑)/;
+ const self=/(?:^|[^가-힣])(?:저|나)(?:는|도|야|,)?\s*(?:지금\s*)?(?:초등학생|중학생|고등학생|청소년|(?:초|중|고)(?:등학교|학교)?\s*[1-6](?:학년)?)(?!\s*(?:아들|딸|아이|자녀|조카|반|교사|부모|학부모|때))(?=$|[^가-힣]|인|이에|이[고면라지었]|인데|입니다|으로|예요)/.test(q);
+ const band=window.ASK_THREAD.ageBand(state.age);
+ const age=band!=null&&band<5?state.age:q.match(/초등(?:학생|부|학교)|중학교|고등학교/)?.[0];
+ const young=!!age||minor.test(q)||self;
+ const previous=i.broader?null:prior;
+ const aboutChild=young||!!previous?.child||!!previous?.adultFirst||minor.test(i.reader)||m.delivery==='child';
+ // A named co-reader is stronger than the model's delivery label.
+ const together=/(?:아이|자녀|조카|아들|딸|어린이|학생|학년|등부|청소년|유치부)(?:들)?(?:과|와|이?랑|하고)\s*(?:(?:함께|같이)\s*)?(?:읽을|읽어|읽는|볼|보는|시청할|살펴볼|나눠\s*볼)/.test(q);
+ const direct=together||state.use==='함께 보기'||/(?:함께|같이)\s*(?:읽|보|볼|살펴)|보여\s*(?:줄|주|드)|(?:직접|혼자)\s*(?:읽을|볼|쓸)/.test(q);
+ const own=state.use==='어른 준비'||/(?:제가|저만|나만|어른이|교사가|부모가)\s*(?:먼저|혼자|참고|읽을|볼)|(?:어른|부모|교사)용/.test(q);
+ const advising=aboutChild&&(i.who==='helper'||/어른|부모|양육자|보호자|교사|선생님|교역자|인솔자|성인/.test(i.reader))&&
+   !state.format&&state.goal!=='자료'&&!direct;
+ const both=m.delivery==='both'&&aboutChild&&!self&&/(?:각각|따로|둘 다|두 가지|하나씩|(?:편|권|개)씩|도\s*.+도|(?:책|자료|영상|것)(?:과|와|하고|이?랑))/.test(q);
+ i.readerAge=age||previous?.readerAge||previous?.age;
+ i.minorSelf=self||!!previous?.minorSelf;
+ i.dual=both&&!i.minorSelf;
+ const child=aboutChild&&!i.dual&&(i.minorSelf||(!own&&(
+   direct||(!advising&&m.delivery==='child')||
+   (!advising&&m.delivery!=='adult'&&!previous?.adultFirst&&(!!previous?.child||young)))));
+ setReader(i,child,aboutChild);
+ i.solo=i.child&&/혼자|스스로|직접\s*(읽|볼|보는|쓸|사용)/.test(q);
+}
+function setReader(i,child,aboutChild=true){
+ i.child=!!child;
+ i.age=i.child?i.readerAge:undefined;
+ i.adultFirst=aboutChild&&!i.child;
+ if(!i.child)i.solo=false;
+}
+function childView(i){
+ return {...i,child:true,adultFirst:false,dual:false,age:i.readerAge};
+}
+function readingLabel(i,d){
+ if(!i.dual)return '';
+ return permitted(d,childView(i))?'아이와 함께 볼 수 있음':'어른이 먼저 볼 자료';
+}
 function normalize(m,q,h){
+ // The model sometimes echoes focus.level in goal. Only recover the equivalent browsing intent.
+ if(m?.goal==='browse'&&m.focus?.level==='browse'&&m.safety==='normal')m={...m,goal:'explore'};
  if(!Object.hasOwn(names,m.goal)||!['normal','check','urgent','protect','cleared'].includes(m.safety))throw Error('하이쿠의 상황 해석을 확인하지 못했습니다. 한 번 더 말씀해 주세요.');
  const carry=clip(m.carry,100);
  const linked=carry.length>=2&&h.slice(-4).some(t=>!t.safety&&t.calls!==0&&t.q.includes(carry));
@@ -731,6 +799,8 @@ function normalize(m,q,h){
  i.broader=follow&&m.broader===true;
  i.carry=follow&&!i.broader&&linked?carry:'';
  if(m.focus&&typeof m.focus==="object"&&!Array.isArray(m.focus))i.focus=readFocus(m,q,h,i);
+ i.concept=safe(clip(m.concept,80));
+ i.practice=safe(clip(m.practice,80));
  i.angles=Array.isArray(m.angles)?m.angles.map(s=>safe(clip(s,65))).filter(Boolean).slice(0,3):[];
  const aspect=clip(m.aspect,100),required=clip(m.required,120);
  const relevant=i.broader?[q]:user;
@@ -742,23 +812,7 @@ function normalize(m,q,h){
  i.oneWork=!!state.one;
  i.onePassage=/(?:한|1)\s*(?:대목|단락|구간|장면)만/.test(q);
  const prior=follow?h.at(-1)?.intent:null;
- const minor=/어린이|아동|유아|유치원|유치부|초등|중학생|고등학생|청소년|중등부|고등부|자녀|(?:^|[^가-힣]|우리|제|내)(?:아이|아들|딸)(?:들)?(?=$|[^가-힣]|이|가|은|는|을|를|에|과|와|의|한테|도|용|랑)/;
- const band=window.ASK_THREAD.ageBand(state.age);
- const young=minor.test(q)||band!=null&&band<5;
- const involvesChild=prior?.child||prior?.adultFirst||minor.test(i.reader)||young&&m.delivery!=='general';
- const childUse=young&&state.use==='함께 보기'||state.use!=='어른 준비'&&/(?:초등학생|중학생|고등학생|어린이|청소년|아이들?|학년)(?:이|가)?\s*(?:직접|혼자)\s*(?:볼|보는|읽|쓸|사용)|(?:저는|나는|전|난)\s*(?:초등|중학생|고등학생|청소년)/.test(q);
- // 돌보는 방법만 물은 어른에게도 모델이 함께 볼 자료라고 추정하는 경우가 있다.
- // 직접 이용·연령·자료 요청 단서가 있으면 이 추정 보정으로 아동 조건을 풀지 않는다.
- const adultReader=/어른|부모|양육자|보호자|교사|선생님|교역자|인솔자|성인/.test(i.reader);
- const advising=(adultReader||i.who==='helper')&&!prior?.child&&
-  !state.age&&!state.format&&state.goal!=='자료'&&!state.use&&i.medium==='any';
- const preparation=advising||state.use==='어른 준비'||m.delivery==='adult'||i.who==='helper'&&!prior?.child;
- // 아이가 상담의 주인공인 경우와 자료를 실제 건네는 경우를 나눈다. 학습 역할도 예외가 아니다.
- i.child=!!(childUse||m.delivery==='child'&&!advising||involvesChild&&!preparation&&
-   (young||prior?.child&&!i.broader||minor.test(i.reader)&&!prior?.adultFirst));
- i.age=i.child?(state.age||prior?.age):undefined;
- i.solo=i.child&&/혼자|스스로|직접\s*(읽|볼|보는|쓸|사용)/.test(q);
- i.adultFirst=!!(involvesChild&&!i.child);
+ resolveReader(i,m,q,state,prior);
  mediaPolicy(i,q,prior,state);
  const lived=/(?:이혼|사별|결별|실직|유산|해고|파혼|헤어지|헤어졌|떠나보냈|잃었|별거|배신|학대|따돌림|외롭|외로워|막막|힘들|괴롭|괴로워|상실|상처|희망이\s*없).{0,32}(?:했|한|당|힘|요|습니다|인데|뒤|후|어|서|상황)/;
  const evidenceText=user.join(' ');
@@ -902,7 +956,7 @@ async function eventSearch(q,i,eligible,ranks,signal,model,progress,trace){
  const works=relationWorks(eligible,ranks);
  const request=eventQuery(q,i,works);
  if(!request.limit)return [];
- progress('누가 어떤 일을 겪고 어떻게 행동했는지 살펴보고 있어요');
+ progress('누가 어떤 일을 겪고 어떻게 행동했는지 살펴보고 있어요',undefined,1);
  trace.calls++;
  const raw=await model(request.input,signal,true);
  signal.throwIfAborted();
@@ -911,7 +965,7 @@ async function eventSearch(q,i,eligible,ranks,signal,model,progress,trace){
  const offers=await eventPool(plan,eligible,signal);
  const {entries,input}=eventCompare(q,i,plan,offers);
  if(!entries.length){trace.state='empty';return []}
- progress('비슷한 장면을 실제 기록과 맞춰 보고 있어요');
+ progress('비슷한 장면을 실제 기록과 맞춰 보고 있어요',undefined,1);
  trace.calls++;
  const reply=await model(input,signal,true);
  signal.throwIfAborted();
@@ -931,6 +985,9 @@ async function retrieve(i,q,h,signal,model,progress=()=>{}){
  const selected=new Map(),prev=h.at(-1);
  const focus=window.ASK_THREAD.query({omit:i.omit},q);
  const task=i.task;
+ const concept=i.concept||'';
+ const practice=i.demand==='open'&&!i.required&&!i.child&&(i.adultFirst||i.who==='helper')?i.practice:'';
+ const topics=[concept,practice].filter(Boolean);
  const input=[focus,i.carry,i.evidence,i.terms.join(' '),task].filter(Boolean).join(' ').slice(0,530);
  const pure=x=>i.omit.reduce((s,term)=>s.replaceAll(term,' '),x);
  const other=/다른\s*(?:책|자료|영상|강의|저자)|(?:이것|이거|그거|이\s*책|그\s*책|이\s*영상)\s*말고/.test(q);
@@ -942,6 +999,7 @@ async function retrieve(i,q,h,signal,model,progress=()=>{}){
   if(a.pair)for(const id of a.pair.slice(0,2))add(byId.get(id),level+2)
  }
  search(focus,89);search(input,86);
+ for(const text of topics)search(text,80);
  if(i.terms.length)search(i.terms.join(' '),78);
  if(task)search(task,84);
  if(i.follow&&prev){
@@ -961,7 +1019,7 @@ async function retrieve(i,q,h,signal,model,progress=()=>{}){
  let hits
  if(engine?.status==='ready'){
   const purpose=i.focus?.찾는대목;
-  const runs=[['combined',input],['original',contextual],...i.angles.map(x=>['angle',x])];
+  const runs=[['combined',input],['original',contextual],['concept',concept],['practice',practice||''],...i.angles.map(x=>['angle',x])];
   if(purpose && norm(purpose).length>=10)runs.push(['angle',purpose]);
   for(const [kind,value] of runs){
    const text=pure(value).trim(),k=norm(text)
@@ -986,10 +1044,15 @@ async function retrieve(i,q,h,signal,model,progress=()=>{}){
  }
  const initial=ordered().slice(0,7);
  const eligible=d=>!skip.has(d.work)&&permitted(d,i);
- const queries=[...new Set([focus,i.carry,task,input,i.terms.join(' '),contextual,...i.angles].map(pure).filter(Boolean))];
+ const queries=[...new Set([focus,i.carry,task,input,i.terms.join(' '),contextual,...topics,...i.angles].map(pure).filter(Boolean))];
  const previous=i.follow&&!i.broader&&prev?[...prev.cards.map(x=>x.id),...docs.filter(d=>d.work===prev.work&&prev.refs?.includes(d.noteId)).map(d=>d.id)]:[];
  const {pool,ranks}=combine({classic:initial,channels,queries,eligible,previous});
  blend(i,eligible,pool,ranks);
+ if(i.dual){
+  const together=childView(i);
+  const ids=ranks.filter(id=>permitted(byId.get(id),together)).slice(0,4);
+  pool.splice(0,pool.length,...weave(pool,ids,6,32));
+ }
  if(i.media?.preferred){
   const fav=ranks.filter(id=>{const d=byId.get(id);return d&&eligible(d)&&preferredDoc(d,i)}).slice(0,3);
   pool.splice(0,pool.length,...weave(pool,fav,6,32));
@@ -1008,6 +1071,7 @@ async function retrieve(i,q,h,signal,model,progress=()=>{}){
 }
 function delivery(i){return [readerDelivery(i),mediaHint(i),limitText(i),i.repeat?'최신 조건만 적용하고 앞의 주제 유지':''].filter(Boolean).join(' · ')}
 function readerDelivery(i){
+ if(i.dual)return '함께 볼 자료와 어른 준비용을 구분. 아이에게는 함께 볼 수 있는 자료만 소개. '+(i.readerAge||'');
  if(i.child)return (i.solo?'아이가 혼자 볼 자료. 함께 읽어야만 가능한 자료는 제외':'아이에게 직접 또는 함께 보기')+(i.age?' · '+i.age:'');
  if(i.adultFirst)return '어른이 먼저 읽는 자료로 안내하고 아이에게 직접 권하지 않기';
  return i.reader;
@@ -1073,7 +1137,7 @@ function fitPrompt(q,h,cards,i){
    if(c.location&&!c.body&&d.source==='자막 기준'&&i.goal==='locate')evidence.heading=d.title;
    }
   if(allowWork(i,d))evidence.whole=d.summary;
-  return {대목ID:d.id,제목:d.workName,목록정보:verified(d)||undefined,편집용도:clip(d.fit,68)||undefined,유형:d.kind,대목:d.heading||d.title,
+  return {대목ID:d.id,제목:d.workName,이용구분:readingLabel(i,d)||undefined,목록정보:verified(d)||undefined,편집용도:clip(d.fit,68)||undefined,유형:d.kind,대목:d.heading||d.title,
    출처:c.source,위치확인:c.location,발화성격:c.voice,근거:evidence,참고:{독자:c.reader,읽는관점:c.use||undefined,
     편집자제안:c.editorial||undefined,적용한계:c.limit,오용주의:risk||undefined}};
  });
@@ -1159,8 +1223,10 @@ function verifyFit(value,options,cards,q,i,selectionAspect,h,grades){
  const prior=i.follow&&!i.broader?h.slice(-4).filter(t=>!t.safety&&t.calls!==0).map(t=>t.q):[];
  const spoken=s=>s.length>=2&&[q,...prior].some(t=>t.includes(s));
  const shared=i.aspect||spoken(aspect||selectionAspect)||
-  (i.goal==='companion'&&!i.personal&&i.child&&i.safety==='normal'&&
-   i.focus?.요청수준==='browse'&&i.evidence?.length>=8&&spoken(i.evidence)&&
+  (i.goal==='companion'&&!i.personal&&i.safety==='normal'&&
+   (i.child&&i.focus?.요청수준==='browse'||
+    i.dual&&i.demand==='open'&&['browse','explain'].includes(i.focus?.요청수준))&&
+   i.evidence?.length>=8&&spoken(i.evidence)&&
    i.focus.요청.some(r=>r.구절.includes(i.evidence)));
  const accepted=[];
  let needsContext=false;
@@ -1189,7 +1255,8 @@ function verifyFit(value,options,cards,q,i,selectionAspect,h,grades){
   const card=formatCard(source,{part,why});
   if(part&&card.whole||!card.why)continue;
   card.relation=item.relation;
-  card.adultFirst=i.adultFirst;
+  card.adultFirst=i.adultFirst&&(!i.dual||!permitted(source,childView(i)));
+  card.readerLabel=readingLabel(i,source);
   card.interpretation=interpretation;
   card.application=application;
   if(item.key==='whole'){card.noteId='about';card.heading=''}
@@ -1303,11 +1370,14 @@ async function selectResponse(q,h,signal,progress,model=ask,safetyOnly=false,cho
  }
  if(safetyOnly)return null;
  const history=i.follow||/다른\s*(책|자료|영상|강의|저자)/.test(q)?h:[];
- if(audience)i.audience=audience;
- if(audience?.child){
-  i.child=true;i.adultFirst=false;
-  if(audience.label!=='아이와 함께'&&!i.age)i.age=audience.label;
+ if(audience?.ids)i.audience=audience;
+ if(audience?.child||audience?.readerMode&&!i.minorSelf){
+  i.dual=false;
+  if(audience.child&&audience.label!=='아이와 함께'&&!i.readerAge)i.readerAge=audience.label;
+  setReader(i,audience.child||audience.readerMode==='child');
+  i.reader=readerDelivery(i);
  }
+ if(i.safety==='normal'&&!['listen','unclear','other'].includes(i.goal))progress('자료의 쓰임과 대목을 살피고 있어요',i);
  if(['listen','unclear','other'].includes(i.goal)){
   const say=i.goal==='other'?outOfScope:i.answer||(i.goal==='listen'?'편하게 말씀해 주세요. 듣고 있을게요.':'어떤 도움을 얻고 싶으신지 조금 더 들려주실 수 있을까요?');
   return {intent:i,say,cards:[],decision:i.goal==='other'?'범위 안내':i.goal==='listen'?'경청':'목적 확인',basis:i.need,calls:1};
@@ -1320,14 +1390,13 @@ async function selectResponse(q,h,signal,progress,model=ask,safetyOnly=false,cho
   const read=chosen===proposed&&Array.isArray(raw.read)?raw.read.filter(id=>typeof id==='string'&&chosen.rec.notes.some(n=>n.id===id)).slice(0,8):[];
   return {discuss:chosen.rec.work,read,intent:i};
  }
- progress('자료의 쓰임과 대목을 살피고 있어요');
  const {pool,semantic,ranks,relation}=await retrieve(i,q,history,signal,model,progress);
  if(signal.aborted)throw signal.reason;
  if(!pool.length){
   const say=i.personal?'말씀하신 상황에 맞는 도움을 담았다고 확인한 자료를 아직 찾지 못했어요. 지금 마음에 걸리는 이야기를 조금 더 들려주셔도 돼요.':'말씀하신 조건을 함께 만족하는 자료를 찾지 못했어요. 기억나는 표현이나 제목의 일부가 있다면 더 알려 주세요.';
   return {say,cards:[],intent:i,count:0,semantic,decision:'추천 보류',basis:'현재 자료에서 요청하신 용도와 조건을 함께 확인할 수 없었습니다.',calls:1};
  }
- progress('하이쿠가 여러 대목을 앞선 대화와 함께 읽고 있어요');
+ progress('하이쿠가 여러 대목을 앞선 대화와 함께 읽고 있어요',undefined,2);
  let text=widePrompt(q,history,i,pool);
  const overflow=[];
  if(text.length>14600){
@@ -1347,7 +1416,7 @@ async function selectResponse(q,h,signal,progress,model=ask,safetyOnly=false,cho
  const preferred=i.media?.preferred&&['show','none'].includes(selected.action)?pool.filter(d=>preferredDoc(d,i)&&!result.cards.some(c=>d.id===c.id)).slice(0,1).map(d=>d.id):[];
  const strong=(i.catalogueHits||[]).filter(id=>pool.some(d=>d.id===id)&&!result.cards.some(c=>c.id===id)).slice(0,2);
  // 첫 검토에서 분량으로 빠진 대목 중 선정된 작품의 대목과 상위 검색 결과를 재검토한다.
- const rescue=[];
+ const rescue=recheckIds(selected,pool,result.cards,i);
  if(['show','none'].includes(selected.action)&&overflow.length){
   const missed=new Map(overflow.filter(d=>permitted(d,i)&&d.context?.body).map(d=>[d.id,d]));
   const ranked=ranks.filter(id=>missed.has(id));
@@ -1357,7 +1426,7 @@ async function selectResponse(q,h,signal,progress,model=ask,safetyOnly=false,cho
  }
  const reserve=weave(others,[...backstop,...preferred,...rescue,...(['show','none'].includes(selected.action)?strong:[])],0,6);
  if(!result.cards.length&&!reserve.length)return {...result,intent:i,count:pool.length,semantic,relation,calls:2+relation.calls};
- progress('질문과 실제 대목이 맞는지 다시 읽고 있어요');
+ progress('질문과 실제 대목이 맞는지 다시 읽고 있어요',undefined,2);
  // 분류가 틀려도 재검토는 바로 앞 사용자의 말을 대조할 수 있다. 새 주제와 안전 대화는 분리한다.
  const last=h.at(-1);
  const previousQuestion=!history.length&&last&&!last.safety&&last.calls!==0&&!window.ASK_THREAD.fresh(q)?clip(last.q,420):undefined;
@@ -1365,14 +1434,14 @@ async function selectResponse(q,h,signal,progress,model=ask,safetyOnly=false,cho
  const review=reviewPool(q,history,spec,result.cards.length?result.cards:reserve,ranks,result.cards.length?reserve:[]);
  const trace={count:pool.length,intent:i,semantic,relation,calls:2+relation.calls};
  if(!review.cards.length)throw Error('근거를 온전히 담기 어려워요. 질문을 나누어 주세요.');
- progress('각 대목을 읽어 볼 이유가 있는지 살피고 있어요');
+ progress('각 대목을 읽어 볼 이유가 있는지 살피고 있어요',undefined,2);
  const evaluation=await examine(q,history,spec,review,signal,model,trace);
  if(evaluation?.scope)return {...trace,cards:[],decision:'검토 범위 안내',say:'신앙 대화를 준비하는 범위에서만 자료를 살펴볼 수 있어요. 이번에는 대목을 검토하지 못했어요.'};
  if(!evaluation)return {...trace,cards:[],decision:'대목별 점검 미완료',say:'후보를 하나씩 확인하는 중에 응답이 빠졌어요. 다시 시도해 주세요.'};
  const {input,options,cards,grades}=await compareScenes(q,history,spec,review,evaluation,signal,model,trace);
  trace.audit.finalists=cards.map(d=>d.id);
  if(!cards.length)return {...trace,cards:[],decision:'연결 근거 보류',say:'이번에 살펴본 대목에서는 요청하신 내용과 이어지는 근거를 찾지 못했어요.'};
- progress('읽을 만한 대목을 서로 비교하고 있어요');
+ progress('읽을 만한 대목을 서로 비교하고 있어요',undefined,2);
  // Recheck narrative requests with the same evidence. Never expose the tentative story as source material.
  const eventRule="장면을 원하는 질문에서는 대목 요지의 인물과 행동을 먼저 대조한다. 누가 누구에게 먼저 무엇을 했고 뒤에는 누가 어떤 선택을 했는가? 주어와 상대가 바뀌거나, 일어날 수 있는 일과 실제 벌어진 일이 다르면 제외한다. 배경이 달라도 독자가 찾는 구체적 행동과 변화가 있는 대목을 우선한다. 그 장면을 담은 대목이 하나라도 있으면, 그 대신 일반적 교훈이나 남을 대하는 자세만 담은 대목을 고르지 않는다. 장면이 일부만 남으면 확인되는 행동과 빠진 내용을 구분한다. 장면이 전혀 없으면 교훈만으로 채우지 않는다.\n";
  const compare=(trace.audit.stage==='matched'||relation.hits.some(hit=>grades.get(hit.id)==='main'))&&input.length+eventRule.length<=15000
@@ -1388,7 +1457,7 @@ async function selectResponse(q,h,signal,progress,model=ask,safetyOnly=false,cho
   return {...(!result.cards.length&&checked.decision==='적합성 확인 보류'?result:checked),...trace};
  }
 
- progress('요청하신 내용을 빠뜨리지 않았는지 확인하고 있어요');
+ progress('요청하신 내용을 빠뜨리지 않았는지 확인하고 있어요',undefined,3);
  const check=checkDraft(q,i,checked.cards,options);
  let final=null;
  if(check.length<=15000){
@@ -1481,7 +1550,7 @@ async function assessSentences(q,fields,signal,progress,model){
  // One review per answer. Budget and outage failures are distinct from unsupported claims.
  if(input.length>15000||plan.lines.length>40)audit.status='oversize';
  else{
-  progress('자료에서 확인한 내용과 해석을 구분하고 있어요');
+  progress('자료에서 확인한 내용과 해석을 구분하고 있어요',undefined,3);
   audit.calls=1;
   try{result=await model(input,signal,true);audit.status='checked'}
   catch(error){signal.throwIfAborted();audit.status='unavailable'}
