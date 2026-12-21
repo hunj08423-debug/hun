@@ -92,7 +92,8 @@ async function withinWork(one,isolated){
    if(++round===1)return {...first,evidence:q,angles:['공동체에 거는 기대','귀 기울여 듣기']}
    const body=JSON.parse(s.split('\n').at(-1)),rows=body.후보
    if(round===2){
-    const row=rows.find(x=>x.자료===pair[0].workName)
+    // Select the requested first passage even when a chapter overview ranks above it.
+    const row=rows.find(x=>x.자료===pair[0].workName&&x.대목===pair[0].heading)
     assert(row&&!rows.some(x=>x.대목===pair[1].heading))
     if(isolated)assert.equal(rows.length,1)
     else assert(rows.some(x=>x.자료!==pair[0].workName))

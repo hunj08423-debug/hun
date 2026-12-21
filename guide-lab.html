@@ -7,14 +7,14 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f6f3ec">
 <title>자료 길잡이 · 책과 영상 찾기</title>
-<link rel="stylesheet" href="mere/mere.css?v=23r1">
+<link rel="stylesheet" href="mere/mere.css?v=24b">
 <!-- 2026-12-19 지훈님 요청. 내장 대화에서만 모바일 카드와 접이식 질문 도구를 켠다. -->
 <link rel="stylesheet" href="mere/reading-view.css?v=17">
 <link rel="stylesheet" href="mere/mobile-desk.css?v=19">
 <link id="pcDeskStyle" rel="stylesheet" href="mere/pc-desk.css?v=18" media="not all">
 <script defer src="site-config.js"></script>
 <script defer src="qp-guard.js"></script>
-<script defer src="ask-thread.js"></script>
+<script defer src="ask-thread.js?v=24b"></script>
 <script defer src="ask-hybrid.js?v=20261221k1"></script>
 <script defer src="guide-lab/catalog.js?v=1"></script>
 <script defer src="mere/book.js?v=2"></script>
@@ -25,12 +25,14 @@
 <script defer src="guide-lab/uses.js?v=1"></script>
 <script defer src="guide-lab/contexts.js?v=1"></script>
 <script defer src="guide-lab/finder.js?v=3"></script>
-<script defer src="guide-lab/guide.js?v=23r1"></script>
+<script defer src="guide-lab/bge.js?v=24b"></script>
+<script defer src="guide-lab/librarian.js?v=24b"></script>
+<script defer src="guide-lab/guide.js?v=24b"></script>
 <script defer src="mere/reader.js?v=21"></script>
 <script defer src="mere/reading-view.js?v=19"></script>
 <script defer src="mere/pc-desk.js?v=18"></script>
 <script defer src="mere/mobile-desk.js?v=19"></script>
-<script defer src="mere/app.js?v=23r1"></script>
+<script defer src="mere/app.js?v=24b"></script>
 </head>
 <body data-start="B">
 <header>
@@ -77,7 +79,8 @@
 <details id="meaning" hidden>
 <summary><svg viewBox="0 0 24 24"><path d="m3 12 6 6L21 5"/></svg>뜻으로 찾기<span id="meaningState">꺼짐</span></summary>
 <div class="popover"><p class="tiny">KURE-v2로 질문과 뜻이 가까운 자료와 대목을 찾아요. 처음 켤 때 이 브라우저에 모델과 색인을 약 401MB 받아요. 저장된 파일은 다시 사용해요.</p>
-<button id="meaningToggle" type="button">켜기</button></div>
+<button id="meaningToggle" type="button">켜기</button>
+<button id="bgeOpen" type="button" aria-haspopup="dialog">BGE 원본으로 다시 정렬하기 · 선택</button></div>
 </details>
 <button type="button" id="shelf" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5z"/></svg>근거 메모</button>
 <span id="aiNotice"><span>AI의 추천과 해석은 틀릴 수 있어요.</span><span>AI도 실수할 수 있어요.</span></span>
@@ -97,10 +100,19 @@
 </div>
 <details id="info"><summary>질문과 최근 대화 일부를 AI에 보내요. 실명과 연락처는 빼 주세요.</summary>
 <p>현재 질문과 최근 대화 최대 네 차례, 관련 자료 메모를 사이트 중계 서버를 통해 Anthropic에 보냅니다. 개인정보를 일부 가리지만 모두 걸러지지는 않아요. 이 페이지는 대화를 브라우저 저장소에 기록하지 않아요. 새 대화나 새로고침으로 지워집니다.</p>
-<p>질문당 최대 세 번 하이쿠에 요청해요. 추천할 때는 질문과 대목을 다시 대조해요. 선정 판정은 자료에 관한 기록이에요. AI 설명과 예시는 틀릴 수 있어서 연결한 근거와 함께 읽어 주세요.</p>
+<p>질문을 이해하고 후보를 검토하고 근거를 확인하는 과정에서 하이쿠에 여러 번 요청해요. AI 설명과 예시는 틀릴 수 있어서 연결한 근거와 함께 읽어 주세요.</p>
 <button type="button" id="disable">사이트 AI 끄기</button> <a href="library.html" target="_blank" rel="noopener noreferrer">자료실 ↗</a>
 </details>
 </footer>
+<dialog id="bgePanel" aria-labelledby="bgeTitle">
+<div class="flex"><h2 id="bgeTitle">BGE로 후보 다시 정렬하기</h2><button id="bgeClose" type="button">닫기</button></div>
+<p>질문과 자료 후보를 이 기기에서 한 쌍씩 비교해요. 설치하지 않아도 자료를 찾을 수 있어요.</p>
+<p><strong>원본 약 2.29GB · PC와 Wi-Fi 권장</strong><br>휴대폰에서는 저장 공간이나 메모리가 부족해 멈출 수 있어요. 답변이 늦어지거나 비교에 실패하면 기존 검색 결과로 계속해요.</p>
+<p class="tiny">설치를 누르면 Hugging Face에서 <a href="https://huggingface.co/dragonkue/bge-reranker-v2-m3-ko" target="_blank" rel="noreferrer noopener">한국어 BGE 원본</a>을 받아 이 브라우저에 저장해요. 다운로드할 때 해당 사이트에 IP 주소가 전달돼요. 질문은 그곳에 보내지 않아요. 브라우저가 저장한 파일을 지우면 재설치가 필요해요.</p>
+<progress id="bgeMeter" hidden max="100" value="0" aria-label="원본 설치 진행률"></progress>
+<p id="bgeStatus" role="status"></p>
+<div class="bgeActions"><button type="button" id="bgeToggle">원본 설치</button><button type="button" id="bgeDelete" hidden>저장 파일 삭제</button></div>
+</dialog>
 <dialog id="library" aria-labelledby="libraryTitle">
 <div class="flex"><h2 id="libraryTitle">독서 메모</h2><button type="button" id="close">닫기</button></div>
 <div id="pages"></div>

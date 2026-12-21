@@ -443,6 +443,8 @@ function render(turn){
     }
    }
    if(turn.semantic!==undefined)article.append(el('p','sub',turn.semantic==='passages'?'작품과 대목을 뜻으로도 찾았어요.':turn.semantic==='works'?'작품을 뜻으로도 찾았어요.':'이번에는 기본 검색을 사용했어요.'));
+   if(turn.reranker==='bge')article.append(el('p','sub','이 기기에서 BGE 원본으로 후보 순서를 다시 정했어요.'));
+   if(turn.reranker==='fallback')article.append(el('p','sub','BGE 비교를 완료하지 못해 기존 후보 순서로 검토했어요.'));
  }else{
   const rec=records.get(turn.work),r=window.MERE_READER.reader(turn.work);
   head.textContent=rec.name;head.dataset.work=rec.work;

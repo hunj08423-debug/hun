@@ -136,10 +136,13 @@ async function run(){
   const reply=(ctx,q)=>JSON.stringify(a.answer(ctx,q));
   const ids=(q)=>narrow(q).ids;
   const byId=id=>m.MAKE.find(x=>"m-"+x.id===id);
-  check("10분에는 빈 목록",!ids("10분 안에 할 수 있는 행사").length);
+  // 현재 행사 목록으로 경계값을 계산한다. 목록에서 빠진 행사 번호를 기대하지 않는다.
+  const timedIds=n=>m.MAKE.filter(x=>m.duration(x)>0&&m.duration(x)<=n).map(x=>"m-"+x.id).sort();
+  const timeMatches=(q,n)=>JSON.stringify([...ids(q)].sort())===JSON.stringify(timedIds(n));
+  check("10분 경계 포함",timedIds(10).length>timedIds(9).length&&timeMatches("9분 이내",9)&&timeMatches("10분 안에 할 수 있는 행사",10));
   check("짧게 부탁하면 제목을 지목해도 제한 적용",!ids("새벽송을 10분 안에 할 수 있나요?").includes("m-dawn"));
-  check("60분에는 90분짜리 3개 제외",ids("한 시간 이내").length>0 && ids("60분").every(i=>m.duration(byId(i))>0&&m.duration(byId(i))<=60) && !ids("한 시간 이내").some(i=>["m-emmaus","m-ruth","m-stones"].includes(i)));
-  check("90분에는 다시 포함",["m-emmaus","m-ruth","m-stones"].every(i=>ids("1시간 반 이내").includes(i)));
+  check("60분에는 90분짜리 제외",timeMatches("한 시간 이내",60)&&timeMatches("60분",60)&&!ids("한 시간 이내").includes("m-emmaus"));
+  check("90분에는 다시 포함",timeMatches("1시간 반 이내",90)&&ids("1시간 반 이내").includes("m-emmaus"));
   check("20분씩 두 번은 총 40분",!ids("30분").includes("m-alleluia")&&ids("40분").includes("m-alleluia"));
   check("한영 활동 시간 일치",m.MAKE.every(x=>m.duration(x)===en.m.duration(en.m.MAKE.find(y=>x.id===y.id))));
   check("혼자일 때 필요한 어른이 2명인 활동 제외",ids("교사 한 명").length>0 && !ids("교사 한 명").some(i=>["m-dawn","m-starsingers","m-emmaus","m-samuel"].includes(i)));
