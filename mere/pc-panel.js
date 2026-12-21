@@ -48,6 +48,12 @@ const alignMenu=()=>{
  nav.style.setProperty('--menu-y',box.querySelector('.ask-top').offsetHeight+'px');
 };
 
+// --guide-input은 footer 높이만 담는다. 첫 화면에서 그 위의 보관함 줄과 여백도 포함한다.
+let homeControls=null;
+function measureControls(){
+ if(homeControls)reader.style.setProperty('--pc-controls',homeControls.offsetHeight+'px');
+}
+const controlsObserver=new ResizeObserver(measureControls);
 function layout(){
  const start=homeLog.querySelector(':scope>.hi'),active=media.matches&&isReading();
  arrange(start,active);
@@ -63,6 +69,16 @@ function layout(){
    body.classList.toggle('lowWindow',main&&height<855);
  }
  if(main)box.style.setProperty('--pc-h',height/100+'px');
+ const controls=active&&box.classList.contains('reader-home')?body?.querySelector('main'):null;
+ if(controls!==homeControls){
+   controlsObserver.disconnect();
+   homeControls=controls;
+   if(controls){
+     measureControls();
+     controlsObserver.observe(controls);
+   }
+   else reader.style.removeProperty('--pc-controls');
+ }
 }
 for(const rule of [desktop,full])rule.addEventListener('change',()=>{setStyle();refresh();layout();alignMenu()});
 new ResizeObserver(alignMenu).observe(box.querySelector('.ask-top'));
