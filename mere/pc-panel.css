@@ -55,6 +55,8 @@ html:has(.askbox.max:not([hidden])){overflow:hidden}
 
 /* 첫 화면에서는 입력칸과 자료를 하나의 문서로 스크롤한다. 대화는 기존의 독립 스크롤을 쓴다. */
 @font-face{font-family:GuideTitle;src:url("../lesson/gowun-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:PCTitleUI;src:url("pc-ui-batang-700.woff2") format("woff2");font-weight:700;unicode-range:U+AC00-D7A3;font-display:swap}
+@font-face{font-family:PCTitleExtra;src:url("pc-extra-batang-700.woff2") format("woff2");font-weight:700;unicode-range:U+AC00-D7A3;font-display:swap}
 #pcStage{display:contents}
 #askBox.askbox.max:not(.min){inset:0!important;width:100%!important;height:100dvh!important;border:0;border-radius:0;box-shadow:none}
 #askBox.pcWide.reading.reader-home{
@@ -80,7 +82,7 @@ html:has(.askbox.max:not([hidden])){overflow:hidden}
 #askBox.pcWide #askLog,#askBox.pcWide .pcStart{display:contents}
 #askBox.pcWide.reading .pcStart>p:first-child{grid-area:welcome;align-self:end;gap:clamp(6px,.7cqw,14px);padding-bottom:clamp(14px,calc(var(--pc-h)*2.6),34px)}
 #askBox.pcWide.reading .pcStart>p:first-child strong{
- font-family:GuideTitle,var(--serif);font-size:clamp(34px,min(3.47cqw,calc(var(--pc-h)*5.6)),61px);
+ font-family:GuideTitle,PCTitleUI,PCTitleExtra,var(--serif);font-size:clamp(34px,min(3.47cqw,calc(var(--pc-h)*5.6)),61px);
  font-weight:700;line-height:1.25;letter-spacing:-.047em;color:#173f38;text-wrap:balance;word-break:keep-all
 }
 #askBox.pcWide .pcStart>p:first-child span{color:#53625c;letter-spacing:-.03em;font-size:var(--size);word-break:keep-all;text-wrap:pretty}
@@ -127,7 +129,7 @@ html:has(.askbox.max:not([hidden])){overflow:hidden}
  border:1px solid #e7d7b5;border-radius:clamp(17px,1.5cqw,26px);background:linear-gradient(110deg,#fcf2dc,#fff9ed)
 }
 #askBox.pcWide .pcStart .ask-wk{
- font:700 clamp(18px,1.5cqw,26px)/1.35 GuideTitle,var(--serif);color:#614216;
+ font:700 clamp(18px,1.5cqw,26px)/1.35 GuideTitle,PCTitleUI,PCTitleExtra,var(--serif);color:#614216;
  margin:0 0 clamp(10px,calc(var(--pc-h)*1.55),22px);letter-spacing:-.025em
 }
 #askBox.pcWide .pcStart .ask-wk .ask-cd{gap:3px}
@@ -206,7 +208,7 @@ html:has(.askbox.max:not([hidden])){overflow:hidden}
  #askBox.pcWide .pcStart .ask-mini .mt{flex:auto;min-height:0}
 }
 @container ask (max-width:739px){
- #askBox .pcStart>p:first-child strong{font-family:GuideTitle,var(--serif);font-size:clamp(22px,4.3cqw,29px)}
+ #askBox .pcStart>p:first-child strong{font-family:GuideTitle,PCTitleUI,PCTitleExtra,var(--serif);font-size:clamp(22px,4.3cqw,29px)}
  #askBox .pcStart .ask-more button span{font-size:14px;color:#28463f;text-wrap:balance}
  #askBox .pcStart .ask-more button:nth-child(2) svg{stroke:#ab5b53}
  #askBox .pcStart .ask-more button:nth-child(3) svg{stroke:#996415}

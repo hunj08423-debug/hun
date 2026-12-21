@@ -1,5 +1,12 @@
 @font-face{font-family:GuideSans;src:url("../lesson/ibm-400.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:GuideSans;src:url("../lesson/ibm-500.woff2") format("woff2");font-weight:500;font-display:swap}
+/* PC에서 기본 글꼴에 없는 한글만 화면용, 나머지 순서로 불러온다. IBM Plex Sans KR 1.001, OFL은 ../lesson/licenses.txt. */
+@font-face{font-family:PCTextUI;src:url("pc-ui-sans-400.woff2") format("woff2");font-weight:400;unicode-range:U+AC00-D7A3;font-display:swap}
+@font-face{font-family:PCTextExtra;src:url("pc-extra-sans-400.woff2") format("woff2");font-weight:400;unicode-range:U+AC00-D7A3;font-display:swap}
+@font-face{font-family:PCTextUI;src:url("pc-ui-sans-500.woff2") format("woff2");font-weight:500;unicode-range:U+AC00-D7A3;font-display:swap}
+@font-face{font-family:PCTextExtra;src:url("pc-extra-sans-500.woff2") format("woff2");font-weight:500;unicode-range:U+AC00-D7A3;font-display:swap}
+:root{--pc-text:"IBM Plex Sans KR","Apple SD Gothic Neo",GuideSans,PCTextUI,PCTextExtra,"Malgun Gothic",sans-serif}
+@media(min-width:720px) and (any-hover:hover){body:not(.in-guide){font-family:var(--pc-text)}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 :root{

@@ -2,9 +2,16 @@
 @font-face{font-family:PCSerif;src:url('lesson/gowun-700.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:PCSans;src:url('lesson/ibm-400.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:PCSans;src:url('lesson/ibm-500.woff2') format('woff2');font-weight:500 700;font-display:swap}
+/* 기존 PC 글꼴에 없는 한글만 필요할 때 받는다. 글꼴 사용 조건은 lesson/licenses.txt 참고. */
+@font-face{font-family:PCTextUI;src:url("mere/pc-ui-sans-400.woff2") format("woff2");font-weight:400;unicode-range:U+AC00-D7A3;font-display:swap}
+@font-face{font-family:PCTextExtra;src:url("mere/pc-extra-sans-400.woff2") format("woff2");font-weight:400;unicode-range:U+AC00-D7A3;font-display:swap}
+@font-face{font-family:PCTextUI;src:url("mere/pc-ui-sans-500.woff2") format("woff2");font-weight:500 700;unicode-range:U+AC00-D7A3;font-display:swap}
+@font-face{font-family:PCTextExtra;src:url("mere/pc-extra-sans-500.woff2") format("woff2");font-weight:500 700;unicode-range:U+AC00-D7A3;font-display:swap}
+@font-face{font-family:PCTitleUI;src:url("mere/pc-ui-batang-700.woff2") format("woff2");font-weight:700;unicode-range:U+AC00-D7A3;font-display:swap}
+@font-face{font-family:PCTitleExtra;src:url("mere/pc-extra-batang-700.woff2") format("woff2");font-weight:700;unicode-range:U+AC00-D7A3;font-display:swap}
 html:has(#qaBox.pc-guide.max:not([hidden])){overflow:hidden}
 #qaBox.pc-guide{
-  --sans:PCSans,'Malgun Gothic',sans-serif;--serif:PCSerif,serif;
+  --sans:PCSans,PCTextUI,PCTextExtra,'Malgun Gothic',sans-serif;--serif:PCSerif,PCTitleUI,PCTitleExtra,serif;
   --paper:#f8f6ef;--ink:#183e38;--soft:#615f57;--line:#dfded3;--leaf:#26675f;--sub:#865921;
   --qp:var(--paper);--qc:#fff;--qi:#242f2b;--qm:#68675f;--qti:#194f46;--qs:#fffefa;--ql:#dfded3;--ql2:#babfb5;--qtt:#edf5f0;
   background:var(--paper);font:400 16px/1.5 var(--sans);color:var(--ink);letter-spacing:-.025em;

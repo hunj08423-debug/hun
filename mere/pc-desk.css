@@ -4,7 +4,7 @@
 /* 편안한 한 줄 길이를 유지하고, 실제 대목이 두 개일 때만 카드 안에서 나란히 놓는다. */
 :root{--pane:clamp(342px,31vw,418px);--page:836px;--space:max(0px,(100vw - var(--page) - var(--pane) - 16px)/2);--pad:clamp(13px,3.35vw,24px);--gap:15px;font-size:16px}
 html{scrollbar-color:#c9c7ba transparent;scrollbar-width:thin}
-body.in-guide{max-width:var(--page)}
+body.in-guide{max-width:var(--page);font-family:var(--pc-text)}
 body.withDesk{width:calc(100% - var(--pane) - 2 * var(--space));margin:0 0 0 var(--space)}
 .in-guide .question{font-size:15.25px;line-height:1.57;padding:.61em 1em;margin-bottom:13px;max-width:91%;background:#316f68;color:white}
 .in-guide .turn:has(.collection):before{display:none}
