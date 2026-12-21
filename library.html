@@ -1248,6 +1248,17 @@ details.sx[open] > summary .sx-tog::after { content: "접기 ▴"; }
 #askUse label,#askUse select,#askUse small{font-size:.86rem}
 #askUse select{min-height:37px;padding:4px 5px;max-width:100%}
 #askUse small{flex-basis:auto}
+#askExplore .cc-switch{position:sticky;top:-3px;padding:10px 0 8px;display:flex;gap:6px;background:#fffefa;z-index:1}
+#askExplore.single-row .browseLayer .cc-switch button{flex:1;justify-content:center;border:1px solid #d8e4df;color:#20584f;min-height:44px;border-radius:9px;padding:7px}
+#askExplore.single-row .browseLayer .cc-switch button[aria-pressed=true]{background:#21685e;border-color:#21685e;color:white}
+#askExplore.single-row .browseLayer .cc-switch button:after{display:none}
+#askExplore .cc-options[hidden]{display:none!important}
+#askExplore .cc-options button{width:100%}
+#askExplore .cc-count{margin-inline-start:auto;white-space:nowrap;color:#536b64;font-size:.91em}
+#askExplore.single-row .browseLayer button:has(.cc-count):after{margin-left:0}
+#askExplore.single-row .browseLayer .cc-options button{white-space:normal;scroll-margin-top:68px;overflow-wrap:anywhere}
+#askExplore.single-row .browseLayer{grid-auto-rows:max-content}
+@media(max-width:380px){#askExplore.single-row #askChips .browseKey{padding-inline:4px;gap:3px;font-size:13px}#askExplore.single-row #askChips .who svg{display:none}}
 #askUse:has(#askLevel:not([hidden])) label{position:absolute;clip-path:inset(50%);width:1px}
 @media(max-width:540px){#libUse label{width:100%}#libUse select{padding:8px 5px;flex:1;min-width:0}.cc-use{column-gap:7px}}
 .cc-why{color:#5c5949;font-size:.9rem;margin:7px 0}
@@ -1461,6 +1472,7 @@ details.sx[open] > summary .sx-tog::after { content: "접기 ▴"; }
 <script src="qp-en.js?v=rd1-20261221.1610"></script><!-- 2026-12-14 지훈님 요청(12:37 '판정에 걸릴 것 같다 싶은 것들은 가차없이 다시 보류로 바꾸고 내려버리세요. 정말 대다수가 동의할만한 검증된, 수준 높은 도서들만'): 영어 내용(qp-content-en.js)에서 내린 책 13권을 막음 — 판 번호 올림 --><!-- 2026-12-14 지훈님 요청(04:13): 대영박물관·사해 사본 도서관 수록 — 판 번호 올림 --><!-- 2026-12-09 지훈님 요청(13:25): 김학철 대표 강의 ③ — 판 번호 올림 --><!-- 2026-12-09 지훈님 요청(13:25): 바이블프로젝트 '기준 통과' — 판 번호 올림 · 2026-12-09 지훈님 요청: 창조과학회 판정 까닭을 '입장 차이 / 사실 오류'로 나눠 설명 — 영어 자료 판 번호 올림 --><!-- 2026-12-09 지훈님 요청(18:01): 입문서 기준(초안)으로 쉬운 책 2권 정식 판정 — 『바울과 은혜의 능력』은 입문서 책장에 두고 '심화 · 교사·성경공부 인도자'로 표시 — 판 번호 올림 --><!-- 2026-12-09 지훈님 요청(18:23): 지저스월드 수록 — 판 번호 올림 -->
 <script>if (window.QP_LANG === "en") document.write('<script crossorigin="anonymous" src="https://christculture.net/_read/n/data/library_en.js?v=1"><\/script><script src="library-en.js?v=rd1-20261221.1610"><\/script>');</script><!-- 2026-12-15 지훈님 요청(12:32): 책과함께·부흥과개혁사·좋은씨앗·성서침례대학원대학교출판부 표지 — 영어판 '표지 제공' 출처 이름을 영어 사전에 더함, 판 번호 올림 --><!-- 2026-12-15 지훈님 요청(09:26): 비아 표지 — 영어판 '표지 제공' 출처 이름(Via)을 영어 사전에 더함, 판 번호 올림 --><!-- 2026-12-15 지훈님 요청(00:00): 죠이북스 표지 — 영어판 '표지 제공' 출처 이름(Joy Books)을 영어 사전에 더함, 판 번호 올림 --><!-- 2026-12-14 지훈님 요청(12:34): 두란노 표지 — 영어판 '표지 제공' 출처 이름(Duranno)을 영어 사전에 더함, 판 번호 올림 · 2026-12-09 지훈님 요청(15:14): ③을 김학철과 같은 두괄식 틀로(결론 → 핵심 주장 → 곁가지), 근거도 묶음으로 — 영어 사전 판 번호 올림 · 2026-12-09 지훈님 요청(15:05): ③을 두괄식으로(결론 → 핵심 주장 → 곁가지), 근거도 나눠 보여 줌 — 영어 사전 판 번호 올림 · 2026-12-09 지훈님 요청(13:25): 김학철 대표 강의 ③ — 영어 사전 판 번호 올림 · 2026-12-09 지훈님 요청(14:15): 비아토르 표지 — 영어 사전 판 번호 올림 · 2026-12-09 지훈님 요청: 창조과학회 판정 까닭을 '입장 차이 / 사실 오류'로 나눠 설명 — 영어 사전 판 번호 올림 --><!-- 2026-12-09 지훈님 요청(18:01): 입문서 기준(초안)으로 쉬운 책 2권 정식 판정 — 『바울과 은혜의 능력』은 입문서 책장에 두고 '심화 · 교사·성경공부 인도자'로 표시 — 판 번호 올림 --><!-- 2026-12-09 지훈님 요청(18:23): 지저스월드 수록 — 판 번호 올림 --><!-- 2026-12-14 지훈님 요청(04:13): 대영박물관·사해 사본 도서관 수록 — 판 번호 올림 --><!-- 2026-12-15 지훈님 요청(17:57 '출판사분께 또 메일이 왔을거예요. 표지 사용 허가 나왔으니 확인 부탁드려요' · 18:00 표지 파일 받기 '네 받으셔도 됩니다'): 표지 제공 복있는사람 — 영어판 판 번호 올림 -->
 <script crossorigin="anonymous" src="https://christculture.net/_read/n/data/library.js?v=1"></script>
+<script crossorigin="anonymous" src="https://christculture.net/_read/n/guide-lab/filters-af94783a2b24.js"></script>
 <script>
 {
 /* 영어판(?lang=en): 화면 글은 library-en.js와 qp-content-en.js가 영어로 바꿔요. 찾기 · 복사처럼 화면 밖에서 쓰는 글만 TR로 바꾸고,
@@ -3045,7 +3057,7 @@ renderGrid();
 const groupOf = id => { if (kindOf(RES[id].kind) === "org") return "help"; const a = agesOf(id); return a.has("kid") || a.has("teen") ? "with" : "first"; };
 const GROUPS = [["with", "아이와 함께 볼 자료"], ["first", "선생님이 먼저 볼 자료"], ["help", "도움 받을 곳"]];
 const row = id => `<button class="row" type="button" data-res="${id}"><span class="no">${NO(id)}</span><span><b>${esc(RES[id].title)}</b><small>${esc(Q(id))}</small></span><span class="go" aria-hidden="true">→</span></button>`;
-let lastSit = null; const ccPositions=new Map();
+let lastSit = null, lastSitPurpose = ''; const ccPositions=new Map();
 /* 노트(index.html) 안의 기능으로 가는 주소 */
 const toolUrl = g => g.startsWith("scene:") ? `index.html?scene=${encodeURIComponent(g.slice(6))}`
   : ["qlist", "prep", "state", "translate", "heart", "course", "pickScene", "pickChat"].includes(g) ? `index.html?view=${g}` : "index.html";
@@ -3087,11 +3099,15 @@ function pickHTML(id, i, n, protect) {
       <p class="pk-f"><b>누구에게</b>${esc(m.f || "-")}</p>${m.c ? `<p class="pk-warn">조심 · ${esc(m.c)}</p>` : ""}</div></div>
     <div class="pk-acts">${HOT[id] ? `<a class="btn" href="tel:${HOT[id][0]}">${HOT[id][0]} 전화 걸기</a>` : ""}<button class="btn${HOT[id] ? " line" : ""}" type="button" data-res="${id}">자세히 보기</button>${n > 1 ? `<button class="btn line" type="button" data-pk="next">다른 걸로 바꾸기</button>` : ""}</div>`;
 }
-function openSit(id) {
-  const s = SITS.find(x => x.id === id); if (!s) return; lastSit = id;
+const ccChildRole=key=>['kids','pre','lower','upper','middle','high'].includes(key);
+function openSit(id,purpose='') {
+  const s = SITS.find(x => x.id === id); if (!s) return; lastSit = id; lastSitPurpose = purpose;
   const order = s.protect ? ["help", "with", "first"] : ["with", "first", "help"];
-  const list = order.flatMap(g => s.res.filter(x => LIST.includes(x) && groupOf(x) === g));
+  const list = order.flatMap(g => s.res.filter(x => LIST.includes(x) && groupOf(x) === g && (s.protect || ccRole(x,purpose))));
+  const extra = !list.length && !s.protect && ccChildRole(purpose) ? s.res.filter(x=>LIST.includes(x)&&ccRole(x,'staff')) : [];
   openSheet("상황별 안내", `<h3 id="shT">${esc(s.name)}</h3><p class="who">이런 분께 · ${esc(s.who)}</p>
+    ${purpose ? `<p class="who">${s.protect?'보호 안내와 도움을 받을 곳은 선택한 대상과 관계없이 보여 드려요.':esc(ccWhoText(purpose))+' · '+(list.length?list.length+'개':'조건에 맞는 자료가 아직 없어요.')}</p>` : ''}
+    ${extra.length?`<button type="button" class="btn line" id="ccSitStaff">선생님이 먼저 볼 자료 ${extra.length}개 보기</button>`:''}
     ${(s.protect || []).map(k => `<div class="protect"><b>보호가 먼저예요</b>${esc(RK(k))}</div>`).join("")}
     <div class="shs"><h4>오늘 해 볼 일 하나</h4><p class="first">${esc(s.first)}</p></div>
     ${list.length ? `<section class="pk" id="sitPick" aria-live="polite" aria-label="맞는 자료 하나씩 보기"></section>` : ""}
@@ -3101,6 +3117,7 @@ function openSit(id) {
     <div class="sh-btns"><button class="btn line" type="button" id="shCopy">교사 단톡방에 보낼 글 복사</button></div><p class="who" id="shMsg" aria-live="polite"></p>
     ${s.protect ? "" : `<p class="fair">${esc(FAIR)}</p>`}`);
   const box = $("sitPick"), tiles = $("shBody").querySelectorAll("[data-pi]");
+  if(extra.length)$("ccSitStaff").onclick=()=>openSit(id,'staff');
   let at = 0;
   const show = (j, fromTile) => {
     at = (j + list.length) % list.length; ccPositions.set(id,list[at]);
@@ -3113,7 +3130,7 @@ function openSit(id) {
   if (box) show(Math.max(0,list.indexOf(ccPositions.get(id))));
   $("shCopy").onclick = () => {
     const ok = () => { $("shMsg").textContent = "복사했어요. 단톡방에 붙여 넣어 보내 주세요."; };
-    try { navigator.clipboard.writeText(TR(sitText(s))).then(ok, () => { $("shMsg").textContent = "자동 복사가 안 됐어요. 잠깐 뒤에 다시 눌러 주세요."; }); }
+    try { navigator.clipboard.writeText(TR(sitText({...s,res:list}))).then(ok, () => { $("shMsg").textContent = "자동 복사가 안 됐어요. 잠깐 뒤에 다시 눌러 주세요."; }); }
     catch (e) { $("shMsg").textContent = "이 브라우저에서는 자동 복사가 안 돼요."; }
   };
 }
@@ -5293,7 +5310,7 @@ document.addEventListener("click", e => {
   if (pv && LOCAL) { window.open(`https://www.youtube.com/watch?v=${ytOf(pv)}`, "_blank", "noopener"); return; }
   if (t.dataset.play) { showPick(true); $("pmedia").scrollIntoView({ block: "center" }); }
   else if (t.dataset.dplay) { const bx = t.parentElement, id = t.dataset.dplay; bx.innerHTML = embed(ytOf(id)); trackPlayer(bx, id); } /* 2026-12-15 지훈님 요청(06:31 '이 서비스를 많이 쓰면 쓸수록 그 상황에 어느정도 맞춰들어가는 서비스도 있으면 좋겠어요. 예를들어, 지난주와 같은 영상을 이번주나 다음주에도 추천하면 곤란하잖아요. 개인 브라우저나 따로 그 안에서 저장하게 하면 되겠죠 … 맞춤 설정으로 하게되면 알고리즘을 정교화하지 않는다면 오히려 답변품질이 더 떨어질 것 같긴 한데' · 06:38 '재생만 몇번 눌러보고 안봤다가 다시 진지하게 보려는 경우도 있을텐데요'): 재생 위치를 지켜봐요 */
-  else if (t.dataset.sit) openSit(t.dataset.sit);
+  else if (t.dataset.sit) openSit(t.dataset.sit,t.classList.contains('back')?lastSitPurpose:'');
   else if (t.dataset.res) { openRes(t.dataset.res, !!t.closest("dialog")); if (t.hasAttribute("data-why")) { const vx = $("vdx"); if (vx) { vx.open = true; requestAnimationFrame(() => vx.scrollIntoView({ block: "start" })); } /* 2026-12-15 같은 요청: 까닭 보기는 판정표 칸을 열어서 */ const p = $("vd"), b = $("sheet").querySelector("[data-verdict]"); if (p) { p.hidden = false; if (b) b.setAttribute("aria-expanded", "true"); } }
     if (t.hasAttribute("data-vo")) { const v = $("shBody").querySelector(".vo"); if (v) v.scrollIntoView({ block: "start" }); }
     if (t.hasAttribute("data-rs") && !LOCAL) { const dp = $("shBody").querySelector(".dplayer"), id = t.dataset.res; if (dp) { dp.innerHTML = embed(ytOf(id), posOf(id)); trackPlayer(dp, id); } } /* 2026-12-15 지훈님 요청(06:31 '이 서비스를 많이 쓰면 쓸수록 그 상황에 어느정도 맞춰들어가는 서비스도 있으면 좋겠어요. 예를들어, 지난주와 같은 영상을 이번주나 다음주에도 추천하면 곤란하잖아요. 개인 브라우저나 따로 그 안에서 저장하게 하면 되겠죠 … 맞춤 설정으로 하게되면 알고리즘을 정교화하지 않는다면 오히려 답변품질이 더 떨어질 것 같긴 한데' · 06:38 '재생만 몇번 눌러보고 안봤다가 다시 진지하게 보려는 경우도 있을텐데요'): '보다 만 영상' — 본 곳부터 바로 이어 재생 */ /* 2026-12-15 지훈님 요청(05:28 '일단 올리고 나서 기억해두도록 하죠. 빈칸으로 놓아도 되니까 … 눈에 띄어야 나중에 또 생각나서 만들죠' · '새 자료들도 추가하죠' · '네 시험판 괜찮네요. 카톡창 기능도 추가해주시고요'): 카톡창의 '생각이 갈리는 대목' 단추 */ }
@@ -5410,17 +5427,110 @@ const askCandle = on => `<svg viewBox="0 0 10 24" aria-hidden="true"><rect x="2.
 const askSeason = x => { const ids = x.ids.filter(id => LIST.includes(id)), [wk, sun] = x.id === "advent" ? adventWeek(new Date()) : [-1, null], now = wk >= 0 && LIST.includes(x.ids[wk]) ? x.ids[wk] : ids[0], rest = ids.filter(id => id !== now).slice(0, 6);
   const head = wk >= 0 ? `<span class="ask-cd" aria-hidden="true">${[0, 1, 2, 3].map(i => askCandle(i <= wk)).join("")}</span><span>${sun.getMonth() + 1}월 ${sun.getDate()}일은 대림절 ${["첫째", "둘째", "셋째", "넷째"][wk]} 주일이에요.</span>` : `<span class="ask-cd" aria-hidden="true">${askCandle(true)}</span><span>이번 절기 · ${esc(sName(x))}</span>`;
   return `<section class="ask-week"><p class="ask-wk">${head}</p><div class="ask-its">${askItem(now, "")}</div>${rest.length ? `<div class="ask-minis">${rest.map(id => { const t = RES[id].title, n = /['‘]([^'’]+)['’]/.exec(t), v = VID[id]; return `<button class="ask-mini" type="button" data-res="${id}" aria-label="${esc(t)}"><span class="mt">${thumbImg(id)}</span><b>${esc(n ? n[1] : t)}</b><small>${isSeen(id) ? "✓ 봤어요" : v ? lenKo(v[0]) : ""}</small></button>`; }).join("")}</div>` : ""}</section>`; };
-function askChip(key) {
-  const last = $("askLog").querySelector(".ask-b.me:nth-last-child(2)"); if (last && last.dataset.k === key) { askShow(last.nextElementSibling); return; } /* 같은 단추를 잇달아 누르면 새로 쌓지 않고 그 답을 다시 보여 줘요 */
-  if (key.startsWith("s:")) {
-    const x = SERIES.find(y => y.id === key.slice(2)); if (!x) return;
-    askMe(`${sName(x)} 자료 보여 주세요`).dataset.k = key;
-    askAdd("bot", `<p>${esc(x.note || "")}</p>${askSeason(x)}`);
-  } else {
-    const t = key.slice(2), ids = LIST.filter(id => (RES[id].tags || []).includes(t));
-    askMe(`'${t}' 자료 보여 주세요`).dataset.k = key;
-    askAdd("bot", `<p>‘${esc(t)}’ 갈래에 엄선한 자료 ${ids.length}개예요.${ids.length > 6 ? " 먼저 6개를 놓았어요." : ""}</p><div class="ask-its">${ids.slice(0, 6).map(id => askItem(id, "")).join("")}</div>${ids.length > 6 ? `<button class="btn line" type="button" data-more="${esc(t)}">${ids.length}개 모두 아래 목록에서 보기</button>` : ""}`);
+// The display file adds classifications only. Membership, suitability and cautions come from the live catalogue.
+const ccFilters = !LB_EN && window.CC_GUIDE_FILTERS?.version===1 ? window.CC_GUIDE_FILTERS : null;
+const ccChoices = new Map();
+const ccAll = new Set(LIST);
+function ccChoice(key,name,ids){
+  const row={key,name,ids:[...new Set(ids)].filter(id=>ccAll.has(id))};
+  ccChoices.set(key,row);
+  return row;
+}
+for(const tag of tags)ccChoice('t:'+tag,tag,LIST.filter(id=>RES[id].tags?.includes(tag)));
+for(const s of SERIES.filter(x=>x.season))ccChoice('s:'+s.id,sName(s),s.ids);
+function ccBrowseMenus(seasons){
+  if(!ccFilters)return;
+  const groups=ccFilters.groups;
+  const byName=(a,b)=>a.name.localeCompare(b.name,'ko');
+  const panels=[];
+  function section(layer,first,second,rows){
+    const bar=document.createElement('div'),original=document.createElement('div'),more=document.createElement('div');
+    bar.className='cc-switch';original.className=more.className='cc-options';
+    original.append(...layer.children);
+    for(const row of rows){
+      if(!row.ids.length)continue;
+      const b=document.createElement('button');b.type='button';b.dataset.chip=row.key;b.textContent=row.name;more.append(b);
+    }
+    if(!more.childElementCount){layer.append(...original.children);return}
+    const tabs=[original,more].map((tab,i)=>{
+      const b=document.createElement('button');b.type='button';b.textContent=i?second:first;
+      b.addEventListener('click',()=>select(i));bar.append(b);return b;
+    });
+    function select(i){
+      original.hidden=!!i;more.hidden=!i;
+      tabs.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
+      layer.scrollTop=0;
+    }
+    select(0);layer.append(bar,original,more);panels.push(layer);
   }
+  section($('askTags'),'주제별','세부 주제',groups.map((g,i)=>ccChoice('g:'+i,g.name,g.ids)).sort(byName));
+  section($('askSits'),'주요 상황','활용 상황',groups.map((g,i)=>ccChoice('u:'+i,g.when,g.ids)).sort(byName));
+  const cal=new Map();
+  for(const s of SERIES.filter(x=>x.season)){
+    const name=({advent:'대림절',christmas:'성탄절'})[s.id]||sName(s);
+    cal.set(name,s.ids);
+  }
+  for(const [name,ids] of Object.entries(ccFilters.seasons))cal.set(name,[...(cal.get(name)||[]),...ids]);
+  const active=seasons.querySelectorAll('button').length;
+  const order=['대림절','성탄절','사순절','고난주간','성금요일','부활절','성령강림절'];
+  const all=[...cal].sort(([a],[b])=>order.indexOf(a)-order.indexOf(b)).map(([name,ids])=>ccChoice('y:'+name,name,ids));
+  if(active)section(seasons,'이번 절기','모든 절기',all);
+  else{
+    for(const row of all){
+      if(!row.ids.length)continue;
+      const b=document.createElement('button');b.type='button';b.dataset.chip=row.key;b.textContent=row.name;seasons.append(b);
+    }
+    panels.push(seasons);
+  }
+  function counts(){
+    const purpose=ccKey('ask');
+    for(const layer of panels)for(const btn of layer.querySelectorAll('[data-chip],[data-sitgo]')){
+      const sit=btn.dataset.sitgo&&SITS.find(x=>x.id===btn.dataset.sitgo);
+      const ids=sit?sit.res:ccChoices.get(btn.dataset.chip)?.ids;
+      if(!ids)continue;
+      let badge=btn.querySelector('.cc-count');
+      if(!badge){badge=document.createElement('small');badge.className='cc-count';btn.append(badge)}
+      badge.textContent=sit?.protect?'보호 안내':ids.filter(id=>ccAll.has(id)&&ccRole(id,purpose)).length+'개';
+    }
+  }
+  counts();$('askUse').addEventListener('change',counts);
+}
+function askChip(key) {
+  const row=ccChoices.get(key);if(!row)return;
+  const purpose=ccKey('ask'),cacheKey=JSON.stringify([key,purpose]);
+  const last=$('askLog').querySelector('.ask-b.me:nth-last-child(2)');
+  if(last?.dataset.k===cacheKey){askShow(last.nextElementSibling);return}
+  const label=purpose?ccWhoText(purpose):'';
+  askMe('‘'+row.name+'’ '+(label?label+' ':'')+'자료 보여 주세요').dataset.k=cacheKey;
+  if(key.startsWith('s:')&&!purpose){
+    const season=SERIES.find(x=>x.id===key.slice(2));
+    if(season){askAdd('bot','<p>'+esc(season.note||'')+'</p>'+askSeason(season));return}
+  }
+  const ids=row.ids.filter(id=>ccRole(id,purpose));
+  const title='‘'+esc(row.name)+'’'+(label?' · '+esc(label):'');
+  const answer=askAdd('bot','<p>'+title+(ids.length?' 자료 '+ids.length+'개예요.':' 조건에 맞는 자료가 아직 없어요.')+'</p>');
+  const grid=document.createElement('div'),actions=document.createElement('div');
+  grid.className='ask-its';actions.className='ask-more';answer.append(grid,actions);
+  function button(text,fn){
+    const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;actions.append(b);
+  }
+  function cards(list,start=0){
+    actions.replaceChildren();
+    const next=start+6;
+    grid.insertAdjacentHTML('beforeend',list.slice(start,next).map(id=>askItem(id,ccFilters?.subject[id]||'')).join(''));
+    if(start)grid.children[start]?.querySelector('button')?.focus({preventScroll:true});
+    if(list.length>next)button('다음 '+Math.min(6,list.length-next)+'개 보기 · '+next+' / '+list.length,()=>cards(list,next));
+  }
+  if(ids.length){cards(ids);askShow(answer);return}
+  const staff=ccChildRole(purpose)?row.ids.filter(id=>ccRole(id,'staff')):[];
+  if(staff.length){
+    button('선생님이 먼저 볼 자료 '+staff.length+'개 보기',()=>{
+      const note=document.createElement('p');note.textContent='선생님이 대화를 준비할 때 참고할 자료예요. 아이와 함께 볼 수 있는지는 권장 대상과 주의사항을 확인해 주세요.';
+      grid.before(note);cards(staff);askShow(answer);grid.querySelector('button')?.focus({preventScroll:true});
+    });
+  }
+  button('다른 주제 살펴보기',()=>{const b=$('askTagT');if($('askTags').hidden)b.click();b.focus({preventScroll:true})});
+  askShow(answer);
 }
 /* 2026-12-15 지훈님 요청(12:29 '효과가 있는건지는 잘 모르겠군요'): 카드를 켠 것과 끈 것을 같은 물음으로 견줘 보려고 — 주소 끝에 ?nocards=1을 붙인 창에서만 카드를 빼고 예전처럼(소개 · 조심) 보내요. 보통 화면은 그대로 */
 const ASK_NOCARD = /[?&]nocards=1/.test(location.search);
@@ -6448,7 +6558,8 @@ if (ASK_ON) {
      });
      return btn;
    };
-   if(seasonItems.length)make(null,seasons,'season',AL('절기','Season'));
+   ccBrowseMenus(seasons);
+   if(seasons.querySelector('[data-chip]'))make(null,seasons,'season',AL('절기','Season'));
    make(sit,$('askSits'),'sit',AL('상황','Situation'));
    make(tag,$('askTags'),'tag',AL('주제','Topic'));
    if(!LB_EN){
@@ -6483,7 +6594,7 @@ if (ASK_ON) {
   }
   function audienceCount(){
     const selected=reading && audience();
-    if (selected) $("askNote").textContent="검색 후보 "+selected.ids.size+"개";
+    if (selected) $("askNote").textContent="분류에서 "+LIST.filter(id=>ccRole(id,ccKey("ask"))).length+"개 · 대화 검색 "+selected.ids.size+"개";
   }
   $("askUse").addEventListener("change",audienceCount);
   let readerReturn=null;
@@ -6634,6 +6745,21 @@ if (ASK_ON) {
     const hi=greeting();
     mobile?.addQuestions(hi,s0?sName(s0):"",askCandle(true));
   };
+  // Keep the introductory season card consistent with the audience, without rewriting past answers.
+  if(s0)$('askUse').addEventListener('change',()=>{
+    const week=$('askLog').querySelector('.hi .ask-week');
+    if(!week)return;
+    const key=ccKey('ask');
+    const ids=s0.ids.filter(id=>ccAll.has(id)&&ccRole(id,key));
+    if(!key){
+      const tpl=document.createElement('template');tpl.innerHTML=askSeason(s0);
+      week.replaceChildren(...tpl.content.firstElementChild.childNodes);
+    }else{
+      week.innerHTML='<p class="ask-wk">'+esc(sName(s0))+' · '+esc(ccWhoText(key))+'</p>'+
+        (ids.length?'<div class="ask-its">'+askItem(ids[0],'')+'</div>':'<p>선택한 대상에 맞는 이번 절기 자료가 아직 없어요.</p>')+
+        '<div><button type="button" class="btn line" data-chip="s:'+esc(s0.id)+'">절기 자료 확인하기</button></div>';
+    }
+  });
   intro();pc?.layout();
   if (s0) { $("askFabNow").textContent = sName(s0); $("askFabNow").hidden = false; }
   fab.hidden = false;
@@ -6652,7 +6778,7 @@ if (ASK_ON) {
   $("askX").addEventListener("click", () => close());
   $("askNew").addEventListener("click", () => {
     if (reading) inside("clear")?.click();
-    $("askWho").value=""; $("askWho").dispatchEvent(new Event("change"));
+    $("askWho").value=""; $("askWho").dispatchEvent(new Event("change",{bubbles:true}));
     $("askTags").hidden=$("askSits").hidden=true;
     for(const id of ["askTagT","askSitT"])$(id).setAttribute("aria-expanded","false");
     if (askCtl) askCtl.end("new");
@@ -6668,7 +6794,7 @@ if (ASK_ON) {
   $("askQ").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229 /* 사파리에서 한글 마지막 글자를 고르는 엔터 */) { e.preventDefault(); askRun($("askQ").value); } });
   box.addEventListener("click", e => {
     const sg = e.target.closest("#askSitT"); if (sg) { const on = $("askSits").hidden; $("askSits").hidden = !on; sg.setAttribute("aria-expanded", String(on)); if (on) { $("askTags").hidden = true; $("askTagT").setAttribute("aria-expanded", "false"); } return; } /* 2026-12-15 지훈님 요청(10:23 '이거 굳이 필요할까요? 자료 길잡이 도우미가 카톡창 기능으로 존재하는데요. 괜히 보기에만 더 복잡해질 것 같은데요. 누구나 왔을 때, 직관적으로 쉽게 쓸 수 있다면 좋겠는데') */
-    const sgo = e.target.closest("[data-sitgo]"); if (sgo) { openSit(sgo.dataset.sitgo); return; }
+    const sgo = e.target.closest("[data-sitgo]"); if (sgo) { openSit(sgo.dataset.sitgo,ccKey("ask")); return; }
     const tt = e.target.closest("#askTagT"); if (tt) { const on = $("askTags").hidden; $("askTags").hidden = !on; tt.setAttribute("aria-expanded", String(on)); if (on) { $("askSits").hidden = true; $("askSitT").setAttribute("aria-expanded", "false"); } return; }
     const c = e.target.closest("[data-chip]"); if (c) { if (c.closest("#askTags")) { $("askTags").hidden = true; $("askTagT").setAttribute("aria-expanded", "false"); } if(reading&&!box.classList.contains("reader-home"))showReader(false); askChip(c.dataset.chip); return; }
     const reply=e.target.closest("[data-reply]");
