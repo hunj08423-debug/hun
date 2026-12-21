@@ -1,4 +1,5 @@
 // Shortlist records before asking for a grounded reading. The order is a hint, never evidence.
+function createGuideLibrarian(window){
 window.GUIDE_LIBRARIAN=async function({q,h,i,pool,ranks,semantic,relation,model,signal,progress,byId,permitted,allowWork,verified,verifyFit,retrieve,visible,readingLabel}){
  const recent=h.slice(-4).filter(t=>!t.safety&&t.calls!==0).map(t=>({
   질문:t.q.slice(0,420),자료:[...new Set(t.cards.map(d=>d.workName))].slice(0,3),목적:t.intent?.task
@@ -91,3 +92,5 @@ window.GUIDE_LIBRARIAN=async function({q,h,i,pool,ranks,semantic,relation,model,
  if(!chosen.length)return none();
  return answer(chosen,'','사서 자료 안내');
 };
+}
+if(typeof ServiceWorkerGlobalScope==='undefined')createGuideLibrarian(window);

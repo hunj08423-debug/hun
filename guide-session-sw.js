@@ -1,0 +1,186 @@
+// Dedicated to the guide. No fetch handler, page cache or server-side transcript.
+// Each request has isolated search state. The catalogue comes from the open guide.
+'use strict';
+self.window=self;
+importScripts('qp-guard.js','ask-thread.js','guide-lab/finder.js','guide-lab/thread.js',
+ 'guide-lab/librarian.js','guide-lab/guide.js','mere/reader.js','mere/continuity.js');
+const tasks=new Map(),ttl=30*60*1000,encoder=new TextEncoder();
+const endpoint='https://ap-ai.hunji08423.workers.dev';
+const fromHex=value=>Uint8Array.from(value.match(/../g),s=>parseInt(s,16));
+async function digest(text){
+ const bytes=await crypto.subtle.digest('SHA-256',encoder.encode(text));
+ return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+}
+// Only the opting-in tab holds the random key. Store no prompts, keys or catalogue
+// snapshots in IndexedDB. Expired ciphertext is rejected and swept on next access.
+function database(action){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('qp-guide-inflight',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('jobs').createIndex('until','until');
+  req.onerror=req.onblocked=()=>reject(Error('storage'));
+  req.onsuccess=()=>{
+   const db=req.result,tx=db.transaction('jobs','readwrite'),store=tx.objectStore('jobs');
+   const expired=store.index('until').openCursor(IDBKeyRange.upperBound(Date.now()));
+   expired.onsuccess=()=>{const row=expired.result;if(row){row.delete();row.continue()}};
+   const result=action(store);
+   tx.oncomplete=()=>resolve(result?.result);
+   tx.onabort=()=>reject(Error('storage'));
+   db.close();
+  };
+ });
+}
+async function save(job){
+ const until=job.until;
+ if(!until||until<=Date.now()||job.ctrl.signal.aborted)return;
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const bytes=encoder.encode(JSON.stringify(job.state));
+ const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},job.key,bytes);
+ if(job.until===until&&!job.ctrl.signal.aborted)await database(store=>store.put({until,data,iv},job.id));
+}
+async function load(job){
+ const row=await database(store=>store.get(job.id));
+ if(!row||row.until<=Date.now())throw Error('expired');
+ const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:row.iv},job.key,row.data);
+ return JSON.parse(new TextDecoder().decode(bytes));
+}
+function send(job,value){
+ try{job.port?.postMessage(value)}catch{} // The page may already have been discarded.
+}
+function checkpoint(job){
+ job.writes=job.writes.then(()=>save(job)).catch(()=>{
+  job.until=0;
+  send(job,{type:'storage'});
+ });
+ return job.writes;
+}
+async function remove(job){
+ job.until=0;
+ await job.writes;
+ if(job.id)await database(store=>store.delete(job.id)).catch(()=>{});
+}
+function attach(job,port){
+ job.port?.close();
+ job.port=port;
+ port.onmessage=({data})=>{
+  if(data.type==='ranked'&&job.waiting?.seq===data.seq)job.waiting.resolve(data.value);
+  if(data.type==='hold'){
+   job.until=Math.min(Number(data.until)||0,Date.now()+ttl);
+   if(job.until)checkpoint(job);
+   else remove(job);
+  }
+ };
+ send(job,{type:'attached'});
+ if(job.last)send(job,job.last);
+ if(job.waiting)send(job,job.waiting.request);
+ if(job.final)send(job,job.final);
+}
+// CPU-heavy KURE and BGE keep using the existing device workers. When the
+// page is reclaimed, a new connection can service the same unfinished rank.
+async function rank(job,kind,args){
+ const signal=job.ctrl.signal;
+ signal.throwIfAborted();
+ const key=await digest(JSON.stringify([kind,args]));
+ if(Object.hasOwn(job.state.ranks,key))return job.state.ranks[key];
+ const seq=++job.seq,request={type:'rank',kind,args,seq};
+ const value=await new Promise((resolve,reject)=>{
+  const abort=()=>reject(signal.reason);
+  signal.addEventListener('abort',abort,{once:true});
+  job.waiting={seq,request,resolve:value=>{signal.removeEventListener('abort',abort);resolve(value)}};
+  send(job,request);
+ });
+ job.waiting=null;
+ job.state.ranks[key]=value;
+ await checkpoint(job);
+ return value;
+}
+async function post(job,url,options){
+ if(url!==endpoint||options.method!=='POST')throw Error('endpoint');
+ const key=await digest(options.body);
+ const previous=job.state.responses[key];
+ if(previous)return Response.json(previous);
+ job.ctrl.signal.throwIfAborted();
+ if(job.replaying&&job.state.inflight&&job.state.inflight!==key)throw Error('changed');
+ job.state.inflight=key;
+ await checkpoint(job);
+ const response=await fetch(url,options);
+ if(!response.ok)return response;
+ const data=await response.json();
+ job.state.responses[key]=data;
+ delete job.state.inflight;
+ await checkpoint(job);
+ return Response.json(data);
+}
+function runtime(job,data){
+ const {catalog,records,ticket}=data;
+ const scope={GUIDE_CATALOG:catalog,GUIDE_LIBRARY:{records},ASK_THREAD:self.ASK_THREAD,
+  QP_SITE:{aiEndpoint:endpoint},guideFetch:(url,opts)=>post(job,url,opts),
+  ASK_HYBRID:{createForIds:()=>({status:ticket.kure?'ready':'idle',rank:text=>rank(job,'kure',[text])})},
+  GUIDE_RERANK:{enabled:()=>ticket.bge,rank:(text,docs)=>rank(job,'bge',[text,docs])}};
+ createGuideFinder(scope);
+ createGuideThread(scope);
+ createGuideLibrarian(scope);
+ createGuideSearch(scope);
+ createGuideReader(scope);
+ return scope.MERE_READER;
+}
+async function run(job,data){
+ const {ticket,q,history,resume}=data;
+ const {signal}=job.ctrl;
+ try{
+  job.key=await crypto.subtle.importKey('raw',fromHex(ticket.token),'AES-GCM',false,['encrypt','decrypt']);
+  job.id=await digest(ticket.token);
+  const fingerprint=await digest(JSON.stringify([q,ticket.work,ticket.all,ticket.audience,ticket.kure,ticket.bge]));
+  if(resume){
+   job.state=await load(job);
+   if(job.state.fingerprint!==fingerprint)throw Error('changed');
+   job.replaying=true;
+  }else{
+   job.state={fingerprint,responses:{},ranks:{}};
+   await checkpoint(job);
+  }
+  signal.throwIfAborted();
+  if(!job.state.result&&!job.state.error){
+   const reader=runtime(job,data);
+   const progress=(text,intent,step)=>send(job,job.last={type:'progress',text,intent,step});
+   const audience=ticket.audience?.ids?{...ticket.audience,ids:new Set(ticket.audience.ids)}:ticket.audience;
+   const answer=await reader.converse(q,history,signal,progress,{work:ticket.work,all:ticket.all,audience});
+   signal.throwIfAborted();
+   const result=GUIDE_RECOVERY.snapshot([{turn:{q,...answer},label:q}],null,false);
+   job.state={fingerprint,result};
+   await checkpoint(job);
+  }
+  job.final=job.state.result?{type:'result',result:job.state.result}:{type:'error',message:job.state.error};
+ }catch(e){
+  if(signal.aborted)return;
+  const message=/[가-힣]/.test(e.message)?e.message:'진행하던 검색을 이어오지 못했어요. 질문을 확인한 뒤 다시 보내 주세요.';
+  if(job.state?.fingerprint){
+   job.state={fingerprint:job.state.fingerprint,error:message};
+   await checkpoint(job);
+  }
+  job.final={type:'error',message};
+ }
+ send(job,job.final);
+}
+self.addEventListener('message',event=>{
+ const {data,source}=event,token=data?.ticket?.token;
+ if(!source?.url||new URL(source.url).origin!==location.origin||new URL(source.url).pathname!=='/guide-lab.html'||!/^[a-f0-9]{64}$/.test(token))return;
+ const existing=tasks.get(token);
+ if(data.type==='discard'){
+  if(existing){
+   existing.ctrl.abort();clearTimeout(existing.timer);tasks.delete(token);
+   event.waitUntil(remove(existing));
+  }else if(data.until)event.waitUntil(digest(token).then(id=>database(store=>store.delete(id))).catch(()=>{}));
+  return;
+ }
+ const port=event.ports[0];
+ if(!port||data.type!=='connect')return;
+ if(existing){attach(existing,port);event.waitUntil(existing.done);return}
+ if(data.probe){port.postMessage({type:'missing'});return}
+ if(data.resume&&!(data.until>Date.now())){port.postMessage({type:'error'});return}
+ const job={ctrl:new AbortController(),writes:Promise.resolve(),seq:0,until:Math.min(Number(data.until)||0,Date.now()+ttl)};
+ tasks.set(token,job);
+ job.timer=setTimeout(()=>{job.ctrl.abort();tasks.delete(token);remove(job)},ttl);
+ attach(job,port);
+ job.done=run(job,data);
+ event.waitUntil(job.done);
+});

@@ -64,7 +64,7 @@ function readingPart(title,text,cls=''){
  return part;
 }
 function error(msg=''){$('error').textContent=msg;$('error').hidden=!msg}
-if(!g?.ready||!r||!window.GUIDE_LIBRARY?.records.has(window.GUIDE_LIBRARY.mere)||!window.ASK_THREAD||!window.LAB_FIND||typeof maskPII!=='function'||typeof riskOf!=='function'){
+if(!g?.ready||!r||!window.GUIDE_LIBRARY?.records.has(window.GUIDE_LIBRARY.mere)||!window.ASK_THREAD||!window.LAB_FIND||typeof maskPII!=='function'||typeof riskOf!=='function'||($('chatMemory')&&!window.GUIDE_THREAD?.separateName)){
  error('독서 자료를 모두 불러오지 못했어요. 새로고침해 주세요.');return
 }
 function limit(){
@@ -97,7 +97,10 @@ function sync(){
  mobileDesk?.setBusy(!!active);
  for(const k of ['scope','choose'])$(k).disabled=!!active;
  $('chat').classList.toggle('pending',!!active);
- if(recovery&&window.createGuideNotebook)$('chatSaves').hidden=!!active||!rows.length;
+ if(recovery&&window.createGuideNotebook){
+  $('chatSaves').hidden=!!active;
+  $('saveChat').hidden=!rows.length;
+ }
  $('counter').classList.toggle('counting',draft.value.length>320);
  if($('meaningToggle'))$('meaningToggle').disabled=!!active;
 
@@ -533,7 +536,7 @@ function compareTable(){
  table.append(button('자료 선정 기준 보기',standards,'link'),el('h3','','질문 예시'),bar);
  return table;
 }
-function render(turn){
+function render(turn,localNotice=''){
  const box=el('div','turn'),article=el('article','response'),head=el('div','book');
  box.append(article);article.append(head);
  if(turn.help){head.textContent='길잡이 사용법';article.append(compareTable())}
@@ -587,7 +590,7 @@ function render(turn){
   nav.append(button('관련 자료 찾기',()=>focusChat(null),'go'),link(rec.kind==='책'?'책 정보':'전체 영상',rec.url));
   extra.append(reviewLink(rec),nav);article.append(extra);
  }
- if(turn.localNotice)article.prepend(el('p','',turn.localNotice));
+ if(localNotice)article.prepend(el('p','',localNotice));
  log.append(box);
  // 2026-12-19 지훈님 요청. 검토된 답변을 그대로 두고 모바일에서만 같은 요소를 나누어 보여 준다.
  if(panel)window.mobileReading?.add(box,turn);
@@ -601,10 +604,26 @@ function asksHelp(q){
 $('chat').onsubmit=async e=>{
  e.preventDefault();if(active)return;
  const thread=window.GUIDE_THREAD,localInput=thread?.mask(draft.value);
- const q=g.safe(localInput?.q??draft.value).slice(0,420);
- if(!/[a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ]/i.test(q)){error('질문을 글로 적어 주세요.');return}
- const fresh=(thread||window.ASK_THREAD).fresh(q),prev=fresh?[]:h;
- const local=g.localProtection(q,prev);
+ const input=g.safe(localInput?.q??draft.value).slice(0,420);
+ if(!/[a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ]/i.test(input)){error('질문을 글로 적어 주세요.');return}
+ const fresh=(thread||window.ASK_THREAD).fresh(input),prev=fresh?[]:h;
+ const local=g.localProtection(input,prev)||(thread&&g.localProtection(draft.value,prev));
+ if(!local&&localInput?.uncertain){
+  error('모임 이름을 정확히 가리기 어려워 전송하지 않았어요. ‘기억한 조건’에 별칭을 등록하고, 질문에서는 이름을 빼 주세요.');
+  return;
+ }
+ const q=localInput?.uncertain?'[개인정보 가림]':input;
+ // A reminder is display-only. It must not displace the last recommendation
+ // in context, become a pending draft, consume quota or enter either save.
+ if(thread&&!local&&!prev.at(-1)?.safety&&(localInput.registerOnly||!thread.separateName(q))){
+  if(localInput.registerOnly)thread.commit(localInput,fresh);
+  const notice=localInput.registerOnly?'이 화면에서만 모임을 ‘'+thread.local()+'’로 기억할게요.':thread.notice(q,thread.prior(prev));
+  log.append(el('div','question',q.includes('[이름]')?'모임 이름'+(/요일/.test(q)?'과 요일':'')+'을 알려 주세요.':q));
+  const box=render({mode:'B',cards:[]},notice);
+  draft.value='';interrupted='';$('hello').hidden=true;
+  error();sync();checkpoint(true);box.scrollIntoView({block:'nearest'});
+  return;
+ }
  const help=!local&&asksHelp(q);
  const audience=restart||(panel?window.guideAudience?.():null);
  const task={q,work:fresh?null:work,all,audience,bubble:el('div','question',audience?audience.label+' · '+q:q)};
@@ -623,11 +642,12 @@ $('chat').onsubmit=async e=>{
   const turn={q,mode:a.talkWork?'C':'B',work:a.talkWork||(first&&a.cards.every(d=>d.work===first.work)?first.work:undefined),...a};
   if(first&&turn.work)turn.refs=a.cards.map(d=>d.whole&&!d.heading?'about':d.noteId).filter(id=>records.get(first.work).notes.some(n=>n.id===id));
   task.wait?.remove();
-  if(thread&&!help){
+  let notice='';
+  if(thread&&!help&&!turn.safety){
    thread.commit(localInput,fresh);
-   turn.localNotice=thread.notice(q,turn.memory);
+   notice=thread.notice(q,turn.memory);
   }
-  const box=render(turn);
+  const box=render(turn,notice);
   const row={turn,label:task.bubble.textContent,fresh};
   if(recovery)rows.push(row);
   if(task.hint&&!turn.cards?.length&&!turn.safety&&!turn.talkWork&&turn.intent?.safety==='normal'&&
@@ -654,6 +674,24 @@ $('chat').onsubmit=async e=>{
 function memoryDialog(){
  const last=rows.slice().reverse().find(r=>!r.turn.help)?.turn,m=last?.memory||{},thread=window.GUIDE_THREAD;
  shelf.replaceChildren(el('p','sub','조건을 지우면 최근 문답도 다음 질문에 쓰지 않아요. 화면의 대화와 보관함 사본은 그대로 남아요.'));
+ const editor=el('div','alias-editor'),field=el('input'),label=el('label','','모임 별칭');
+ label.htmlFor=field.id='localAlias';
+ field.autocomplete='off';field.spellcheck=false;field.maxLength=32;
+ field.placeholder='예시 · 푸른 나무';
+ field.setAttribute('aria-describedby','aliasHelp');
+ const help=el('p','sub','이 화면에서만 기억해요. AI에 보내거나 대화에 저장하지 않아요. 실명과 연락처는 입력하지 마세요.');
+ help.id='aliasHelp';
+ const apply=button(thread.local()?'별칭 바꾸기':'별칭 등록',()=>{
+  if(active)return;
+  const name=thread.alias(field.value);
+  if(!name){field.setCustomValidity('한글이나 영문을 포함한 별칭을 2~32자로 적어 주세요. 연락처는 빼 주세요.');field.reportValidity();return}
+  thread.commit({name});memoryDialog();
+  $('localAlias').focus();
+ },'link');
+ field.oninput=()=>field.setCustomValidity('');
+ field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();apply.click()}};
+ const controls=el('div','memory-row');
+ controls.append(field,apply);editor.append(label,controls,help);shelf.append(editor);
  const entries=[];
  const item=(label,value,remove)=>{
   if(value)entries.push([label+' · '+value,remove]);
@@ -686,6 +724,7 @@ function memoryDialog(){
  openDialog('기억한 조건');
 }
 if($('chatMemory')&&window.GUIDE_THREAD)$('chatMemory').onclick=memoryDialog;
+dialog.addEventListener('close',()=>{if(!dialog.open&&$('localAlias'))shelf.replaceChildren()});
 $('clear').onclick=()=>{
  window.GUIDE_THREAD?.clear();
  rows.length=0;interrupted='';forget();

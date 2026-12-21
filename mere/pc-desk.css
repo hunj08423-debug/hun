@@ -1,3 +1,6 @@
+/* 기존 GuideSans에 빠진 ‘탭’만 같은 IBM Plex Sans KR 1.001로 보완한다. OFL은 ../lesson/licenses.txt 참고. */
+@font-face{font-family:GuideSans;src:url("guide-tab-400.woff2") format("woff2");font-weight:400;unicode-range:U+D0ED;font-display:swap}
+@font-face{font-family:GuideSans;src:url("guide-tab-500.woff2") format("woff2");font-weight:500;unicode-range:U+D0ED;font-display:swap}
 /* 편안한 한 줄 길이를 유지하고, 실제 대목이 두 개일 때만 카드 안에서 나란히 놓는다. */
 :root{--pane:clamp(342px,31vw,418px);--page:836px;--space:max(0px,(100vw - var(--page) - var(--pane) - 16px)/2);--pad:clamp(13px,3.35vw,24px);--gap:15px;font-size:16px}
 html{scrollbar-color:#c9c7ba transparent;scrollbar-width:thin}

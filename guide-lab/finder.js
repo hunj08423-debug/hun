@@ -149,4 +149,8 @@ function locateOrSearch(docs,search){
 if(typeof module!=='undefined')module.exports=locateOrSearch;
 
 
-window.LAB_FIND=locateOrSearch(window.GUIDE_CATALOG.docs,makeFinder(window.GUIDE_CATALOG.docs,window.GUIDE_CATALOG.links));
+function createGuideFinder(window){
+ const {docs,links}=window.GUIDE_CATALOG;
+ window.LAB_FIND=locateOrSearch(docs,makeFinder(docs,links));
+}
+if(typeof ServiceWorkerGlobalScope==='undefined')createGuideFinder(window);

@@ -1,6 +1,7 @@
 // 자료 길잡이 B. 기존 검색과 뜻 검색에서 모은 근거를 대화 목적에 비춰 다시 검토한다. 입력과 답변은 이 탭의 메모리에만 둔다.
-(() => {
+function createGuideSearch(window){
 "use strict";
+const fetch=window.guideFetch||((...args)=>globalThis.fetch(...args));
 const {docs,links,base}=window.GUIDE_CATALOG;
 const byId=new Map(docs.map(d=>[d.id,d]));
 // 같은 작품 안에서도 서로 다른 근거를 선택할 수 있다. 화면의 번호는 작품 단위다.
@@ -31,6 +32,7 @@ function verified(d){
  const x=factsOf(d);
  return x?[x.seconds&&'전체 '+lengthKo(x.seconds),x.lang,x.cost,x.age].filter(Boolean).join(' · '):'';
 }
+const durationSeconds=d=>factsOf(d)?.seconds||null;
 const formatRules='준비하는 독자에게는 논점이나 관계를 이해하는 대목도 독립된 도움이 된다. 대화의 계기와 실제 요청을 구분한다. 경험 자체를 묻거나 직접 볼 자료를 원할 때 일반적인 대화 태도로 대신하지 않는다. 이용구분이 어른 전용이면 아이에게 보여 주지 않는다. 목록정보는 작품 전체의 길이·판본·가격·대상 판단에만 쓴다. 대목 출처가 영어여도 한국어판과 전체 길이는 목록에 따르며 더빙·자막·구간 위치는 별개다. 편집용도와 분류는 실마리다. 내용은 요지나 자료소개로 확인한다. 선호 미달은 탈락 이유가 아니다. 전체 영상은 한국어 위치 없이도 소개할 수 있다. 요청 주제의 일부를 실제로 다루면 간접 연결로 범위와 차이를 밝힌다. 키워드만 같으면 제외한다. 수치·판본 등 목록정보는 화면에서 안내하니 설명에 반복하지 않는다.\n';
 function limits(q,prior={}){
  const out={...prior};
@@ -1823,5 +1825,6 @@ async function respond(q,h,signal,progress,model=ask,...args){
  if(!answer?.cards?.length)return finish(answer);
  return finish(await proofCards(answer,q,signal,progress,model));
 }
-window.GUIDE_CHAT={respond,verified,proofReading,localProtection,safe,ready,off,warm,names,whoNames,engine,groupCards};
-})();
+window.GUIDE_CHAT={respond,verified,durationSeconds,proofReading,localProtection,safe,ready,off,warm,names,whoNames,engine,groupCards};
+}
+if(typeof ServiceWorkerGlobalScope==='undefined')createGuideSearch(window);

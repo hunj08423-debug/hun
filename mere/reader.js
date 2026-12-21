@@ -1,5 +1,6 @@
-(() => {
+function createGuideReader(window){
 'use strict';
+const fetch=window.guideFetch||((...args)=>globalThis.fetch(...args));
 const g=window.GUIDE_CHAT;
 function reader(work,{includeIfSmall=[]}={}){
 const rec=window.GUIDE_LIBRARY.records.get(work),{notes,deep}=rec;
@@ -66,13 +67,19 @@ function care(mode){
  const say=urgent?'당장 위험하다면 가까운 사람과 함께 안전한 곳으로 옮겨 현지 긴급 구조 서비스에 바로 도움을 요청해 주세요.':protect?'먼저 안전한 곳에서 믿을 수 있는 사람이나 전문기관에 도움을 요청해 주세요. 당장 위험하다면 현지 긴급 구조 서비스에 연락해 주세요.':'책을 잠시 덮고 먼저 안전을 확인하고 싶어요. 지금 혹시 스스로를 해치거나 목숨을 끊고 싶은 생각이 드시나요?';
  return {safety:mode,say,parts:[{t:say,r:[]}],refs:[],opened:[],cards:[]}
 }
-function checkParagraphs(p,opened){
+function checkParagraphs(p,opened,timing){
  if(!Array.isArray(p)||!p.length||p.length>14)return null;
  const parts=[];
  for(const v of p){
   if(!v||typeof v.t!=='string'||!v.t.trim()||!Array.isArray(v.r))return null;
-  const t=g.safe(v.t).replace(/\*\*/g,'').replace(/^\s*#+\s*/,'');
+  let t=g.safe(v.t).replace(/\*\*/g,'').replace(/^\s*#+\s*/,'');
   const r=unique(v.r.map(key));
+  // Display verified video facts separately. A stray time in one sentence
+  // must not discard a supported explanation in the next one.
+  if(timing){
+   t=t.split(/(?<=[.!?。？！])\s*/).filter(s=>!/(?:\d+:){1,2}\d\d|\d+\s*(?:시간|분|초(?!등))/.test(s)).join(' ');
+   if(!t)continue;
+  }
   if(!t||/(?:\d+:){1,2}\d\d|\d+\s*분\s*\d+\s*초|https?:|www\.|[<>]|[0-9]+\s*(?:쪽|페이지)|(?:p|pp)\.\s*\d+|\[링크\]/i.test(t)||r.some(id=>!opened.includes(id)))return null;
   if(deep)for(const m of t.matchAll(/(\d+)\s*부\s*(\d+)\s*장/g)){
    const id=m[1]+'.'+m[2];
@@ -88,6 +95,7 @@ function checkParagraphs(p,opened){
   }
   parts.push({t,r,kind:v.kind})
  }
+ // If only generated times were removed, the verified local answer is sufficient.
  return parts;
 }
 async function discuss(q,h,signal,progress,model=call,planned=null){
@@ -103,6 +111,9 @@ async function discuss(q,h,signal,progress,model=call,planned=null){
  const carried=expand(previous,startIds);
  const opened=[...startIds,...carried],reading=[];
  const prev=conversation(h);
+ const times=rec.kind!=='책'&&window.GUIDE_THREAD?.videoRequest(q);
+ const timing=times&&(times.total||times.position);
+ const timingRule=timing?'전체 길이, 상영 제한과 재생 위치는 화면에서 따로 안내한다. 시각과 길이를 쓰거나 추측하지 말고, 요청한 장면의 내용과 근거에만 답한다.\n':'';
  // 연결이 끊긴 답변은 내보내지 않고, 이번 질문에서 고른 메모나 방금 선택한 대목만 남긴다.
  function notesOnly(){
   const direct=last?.cards?.filter(d=>d.work===work&&(!d.whole||d.heading)).map(d=>d.noteId)||[];
@@ -120,10 +131,11 @@ async function discuss(q,h,signal,progress,model=call,planned=null){
   progress(n===1?'하이쿠가 질문을 읽고 있어요':repair?'답변과 근거를 대조하고 있어요':'선택한 대목을 읽고 있어요');
   const tools=n===2?'추가 근거가 더 필요할 때만 {"read":[]}에 아직 열지 않은 색인의 ID를 문자열로 최대 8개 지정해라. 이미 열람한 메모가 충분하면 답하라.\n아직 열지 않은 색인\n'+index(opened):'지금 제공된 자료 범위에서 답한다. 추가 열람은 끝났다.';
   const makeRequest=()=>{const context=JSON.stringify({기기안내:window.GUIDE_THREAD?.asksName(q)?'모임명과 요일은 기기에서 이미 안내했다. 이름이나 일정의 유무에 관한 추측도 하지 말고 나머지 질문에만 답한다.':undefined,대화조건:window.GUIDE_THREAD?.summary(h.at(-1)?.memory),이전대화:prev,지금질문:q});return n===1?plan+'이미 열리는 ID '+opened.join(', ')+'\n선택 가능한 추가 자료\n'+index(opened)+'\n'+context:rules+tools+'\n열어 본 독서 메모. 답변에 사용 가능한 ID는 '+opened.join(', ')+'이다.\n'+bundle(opened)+'\n'+repair+'\n'+context};
-  let request=makeRequest();
-  while(request.length>15300&&prev.length>1){prev.shift();request=makeRequest()}
+  const build=()=>timingRule+makeRequest();
+  let request=build();
+  while(request.length>15300&&prev.length>1){prev.shift();request=build()}
   while(request.length>15300&&opened.length>startIds.length+1){
-   opened.splice(startIds.length,1);request=makeRequest();
+   opened.splice(startIds.length,1);request=build();
   }
   let v;
   try{v=n===1&&planned?{read:planned}:await model(request,signal,n>1)}catch(e){
@@ -141,7 +153,7 @@ async function discuss(q,h,signal,progress,model=call,planned=null){
    const implicit=expand(v.p.flatMap(x=>[...chapterIds(x?.t),...(Array.isArray(x?.r)?x.r:[])]),opened);
    if(implicit.length){opened.push(...implicit);reading.push(implicit);repair='앞서 언급한 메모를 열어 주었다. 실제 내용과 대조한 뒤 답한다.';continue}
   }
-  const parts=checkParagraphs(v.p,opened);
+  const parts=checkParagraphs(v.p,opened,timing);
   if(parts){
    const refs=unique(parts.flatMap(x=>x.r));
    return g.proofReading({parts,refs,say:parts.map(x=>x.t).join('\n\n'),opened,reading:reading.map(a=>a.filter(id=>opened.includes(id))),carried:carried.filter(id=>opened.includes(id)),cards:[],calls:n},q,byId,rec,signal,progress,model)
@@ -187,12 +199,16 @@ async function converse(q,h,signal,progress,{work,all=false,model,audience}={}){
    target.source='사용자가 번호로 지정한 자료';
   }
  }
- const plan=await g.respond(q,h,signal,progress,model,false,choices,audience);
- const done=answer=>window.GUIDE_THREAD?.finish(q,h,answer)||answer;
+ const thread=window.GUIDE_THREAD;
+ const question=thread&&!h.at(-1)?.safety&&!g.localProtection(q,h)?thread.separateName(q)||q:q;
+ const plan=await g.respond(question,h,signal,progress,model,false,choices,audience);
+ const done=answer=>thread?.finish(q,h,answer)||answer;
  if(!plan.discuss)return done(plan);
- const result=window.GUIDE_THREAD?.details(q,plan)||await reader(plan.discuss).discuss(q,h,signal,progress,model,plan.read);
+ let result=thread?.details(question,plan)||await reader(plan.discuss).discuss(question,h,signal,progress,model,plan.read);
+ if(thread)result=thread.addVideoFacts(question,plan,result);
  return done({...result,talkWork:plan.discuss,intent:plan.intent});
 }
 window.MERE_READER={reader,converse};
-})();
+}
+if(typeof ServiceWorkerGlobalScope==='undefined')createGuideReader(window);
 

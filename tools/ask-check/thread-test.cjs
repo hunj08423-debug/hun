@@ -97,6 +97,23 @@ assert(!t.details('이 영상은 어떤 내용인가요?',{discuss:doc('p35_2').
 assert.equal(t.mask('모임명이 “푸른 나무”입니다.').name,'푸른 나무')
 assert(!t.mask('모임 이름이 무엇이었죠?').name)
 assert.equal(t.mask('모임 이름이 여러 가지예요.').q,'모임 이름이 여러 가지예요.')
+const intro=t.mask('저희 둥근돌 모임에서 지난번에 이야기했던 책이 무엇이었죠?')
+assert.equal(intro.name,'둥근돌')
+assert(!intro.registerOnly)
+assert(t.mask('모임 이름은 둥근돌입니다.').registerOnly)
+assert(!t.mask('모임 이름은 둥근돌입니다. 다른 책을 추천해 주세요.').registerOnly)
+assert(!intro.q.includes(intro.name))
+assert.equal(t.mask('저희 청년부 모임에서 읽어요.').name,undefined)
+assert(t.mask('모임 이름은 푸른 나무입니다.').uncertain)
+assert(!t.alias('test@example.org')&&!t.alias('010-0000-0000'))
+t.commit({name:t.alias('푸른 나무')})
+assert.equal(t.mask('푸른나무와 푸 른 나 무').q,'[모임명]와 [모임명]')
+assert.equal(t.separateName(c.safe('모임 이름이 뭐였죠?')),'')
+assert.equal(t.separateName('처음에 말씀드린 모임 이름과 모이는 요일을 다시 알려 주시겠어요?'),'')
+assert.equal(t.separateName('모임 이름을 알려 주시고 이 책도 설명해 주세요.'),'이 책도 설명해 주세요.')
+assert.equal(t.separateName('모임 이름과 요일을 먼저 확인해 주세요. 이 책이 궁금해요.'),'이 책이 궁금해요.')
+t.forgetName()
+assert(!t.notice('모임 이름은요?',{}).includes('푸른 나무'))
 const seen=[]
 const worker={
  console,URL,AbortController,clearTimeout,setTimeout,localStorage:{getItem:()=>'on'},
@@ -108,6 +125,44 @@ worker.window=worker
 vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../guide-lab/bge.js'),'utf8'),worker)
 ;(async()=>{
  const api=worker.GUIDE_RERANK,signal=new AbortController().signal
+ const video=doc('p35_2').work
+ const mixed='모임 이름과 요일을 알려 주세요. 이 영상의 전체 길이와 대목이 몇 분부터 나오는지 알려 주세요.'
+ const prior=[{q:'영상은 10분 이내로 정했어요.',calls:1,cards:[],memory:{day:'금요일',video:{duration:{seconds:600}}}}]
+ const selected={safety:'normal',goal:'study',medium:'video',subject:1,follow:true,metadataOnly:true,read:[]}
+ const inputs=[]
+ const model=async input=>{
+  inputs.push(input)
+  if(inputs.length===1)return selected
+  return {p:[{kind:'talk',t:'모임 이름은 몰라요. 4분 13초부터 보세요. 함께 살펴봐요.',r:[]}]}
+ }
+ t.commit({name:t.alias('소나무숲')})
+ const result=await g.MERE_READER.converse(mixed,prior,signal,()=>{},{work:video,model})
+ assert.equal(inputs.length,2)
+ assert(!inputs.some(input=>input.includes('소나무숲')||input.includes('모임 이름과 요일을 알려 주세요')))
+ assert(t.notice(mixed,result.memory).includes('소나무숲'))
+ assert(!JSON.stringify(result).includes('소나무숲'))
+ assert.match(result.say,/전체 7분 22초/)
+ assert.match(result.say,/10분 이내 조건에 맞아요/)
+ assert.match(result.say,/재생 위치는 확인하지 못했어요/)
+ assert.match(result.say,/함께 살펴봐요/)
+ assert.doesNotMatch(result.say,/몰라요|4분|1:20/)
+ const snap=g.GUIDE_RECOVERY.snapshot([{turn:{...result,q:mixed,localNotice:t.notice(mixed,result.memory)},label:mixed}],video,false)
+ assert(!JSON.stringify(snap).includes('소나무숲'))
+ assert(!g.GUIDE_RECOVERY.unpack(snap)[0].turn.localNotice)
+ t.clear()
+ const timed=g.GUIDE_CATALOG.docs.find(d=>d.source==='자막 기준'&&d.noteId!=='about'&&d.at)
+ const pos='이 장면은 몇 분부터 나오나요?'
+ const located=t.addVideoFacts(pos,{discuss:timed.work},{parts:[],refs:[timed.noteId]})
+ assert(located.say.includes(timed.at)&&located.say.includes('자막'))
+ assert(!t.addVideoFacts(pos,{discuss:timed.work},{parts:[],refs:['about']}).say.includes(timed.at))
+ assert(!t.details(pos,{discuss:video,metadataOnly:true}))
+ for(const strict of [true,false]){
+  const prev=[{...prior[0],memory:{video:{duration:{seconds:442,strict}}}}]
+  const answer=await g.MERE_READER.converse('이 영상 전체 길이가 7분 22초 맞나요?',prev,signal,()=>{},{work:video,model:async()=>selected})
+  assert.equal(answer.memory.video.duration.strict,strict)
+  assert(answer.say.includes(strict?'미만 조건에 맞지 않아요':'이내 조건에 맞아요'))
+ }
+ console.log('PASS local names, split requests, stored copies, duration limits and caption positions')
  const current=doc('p2_2')
  const previous=[{q:'고통에 관해 읽고 싶어요.',calls:2,intent:b.intent,memory:b.memory,cards:[current],work:current.work}]
  const choices=[{rec:g.GUIDE_LIBRARY.records.get(current.work),source:'현재 자료'}]
