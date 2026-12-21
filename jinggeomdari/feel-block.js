@@ -47,7 +47,10 @@
   var issueUrl = new URL(ISSUE.folder, base).href;
   function storyUrl(n) { return new URL(ISSUE.folder + n + '.html', base).href; }
   function teacherUrl(n) { return new URL(ISSUE.folder + n + '-teacher.html', base).href; }
-  function thumbUrl(n) { return new URL(ISSUE.folder + 'thumb/' + n + '.jpg', base).href; }
+  // 글과 교사용 자료는 노트에, 목차 그림은 비공개 자료실에 있어요.
+  function thumbUrl(n) {
+    return new URL(ISSUE.folder + 'thumb/' + n + '.jpg', 'https://christculture.net/_read/n/jinggeomdari/').href;
+  }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   function today() {
@@ -63,7 +66,7 @@
       ? '<a class="jgb-link" href="' + teacherUrl(s.n) + '">교사용 한 장</a>'
       : '<span class="jgb-soon">교사용 한 장 · 준비 중</span>';
     return '<div class="jgb-row' + (big ? ' big' : '') + '">' +
-      '<img class="jgb-thumb" src="' + thumbUrl(s.n) + '" alt="" loading="lazy" decoding="async">' +
+      '<img class="jgb-thumb" crossorigin="anonymous" src="' + thumbUrl(s.n) + '" alt="" loading="lazy" decoding="async">' +
       '<div class="jgb-rtxt"><span class="jgb-num">' + esc(s.label || ('이야기 ' + s.n)) + '</span>' +
       '<a class="jgb-rtitle" href="' + storyUrl(s.n) + '">' + esc(s.title) + '</a>' +
       '<span class="jgb-kit">' + esc(s.kit) + '</span>' +
@@ -128,6 +131,10 @@
   var wk = week ? story(week.n) : null;
   var NOTE = '카톡으로 보내면 아이와 가족이 휴대폰에서 바로 열어 봐요.';
   sec.setAttribute('data-mgroup', 'season');
+  // 그림을 받지 못해도 제목과 두 링크는 그대로 보여 줘요.
+  sec.addEventListener('error', function (e) {
+    if (e.target.matches('img.jgb-thumb')) e.target.remove();
+  }, true);
   sec.innerHTML =
     '<div class="jgb">' +
       '<div class="jgb-head">' +

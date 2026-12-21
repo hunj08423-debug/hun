@@ -1256,7 +1256,7 @@ details.sx[open] > summary .sx-tog::after { content: "접기 ▴"; }
 <!-- 2026-12-19 지훈님 요청. 탐색을 한 줄에 모으고 대화를 읽을 때 접는다. -->
 <link rel="stylesheet" href="mere/panel.css?v=rd1-25a">
 <link rel="stylesheet" href="mere/mobile-panel.css?v=rd1-19">
-<link id="pcPanelStyle" rel="stylesheet" href="mere/pc-panel.css?v=rd1-18" media="(min-width:720px) and (any-hover:hover)">
+<link id="pcPanelStyle" rel="stylesheet" href="mere/pc-panel.css?v=rd1-19" media="(min-width:720px) and (any-hover:hover)">
 </head>
 <body>
 <header class="top">
@@ -1279,8 +1279,7 @@ details.sx[open] > summary .sx-tog::after { content: "접기 ▴"; }
       <a class="tlink lesson-link" href="lesson.html?from=library">공과책 한 쪽 · 사진이나 장절로 장면 카드와 그림 찾기 →</a>
       <p class="trust"><span data-flag></span><span>출처는 하나하나 직접 확인했어요 · <a href="#check">어떻게 골랐는지 보기</a></span></p>
     </div>
-    <figure class="art hero-art">
-      <img src="img/library/hero.jpg" alt="저녁 교회 교육관에서 교사와 학생이 책을 펴 놓고 마주 앉아 이야기하는 그림" decoding="async">
+    <figure class="art hero-art" data-draft-src="img/library/hero.jpg" data-draft-alt="저녁 교회 교육관에서 교사와 학생이 책을 펴 놓고 마주 앉아 이야기하는 그림">
       <span class="ph"><b>①</b>첫 화면 그림<br>Google Flow로 만들 자리 · 가로 4:3</span>
       <figcaption class="ai">AI 그림</figcaption>
     </figure>
@@ -1850,7 +1849,8 @@ const RK = k => (RISK.find(r => r.k === k) || {}).text || "";
 
 /* 내 컴퓨터에서 파일로 열 때(또는 주소 끝에 ?draft)만 그림 자리를 보여 줍니다. 실제 사이트에서는 그림이 없으면 자리를 접습니다 */
 const LOCAL = location.protocol === "file:";
-if (!(LOCAL || /[?&]draft\b/.test(location.search))) document.documentElement.classList.add("live");
+const draftArt = LOCAL || /[?&]draft\b/.test(location.search);
+if (!draftArt) document.documentElement.classList.add("live");
 
 /* 유튜브 표지: 유튜브가 보여 주는 그림을 그대로 씁니다(내려받아 올리지 않음) */
 const THUMB = window.__THUMB || (yt => `https://i.ytimg.com/vi/${yt}/maxresdefault.jpg`);
@@ -1974,9 +1974,17 @@ document.querySelectorAll("[data-flag]").forEach(el => el.innerHTML = FLAG());
 /* 2 상황 여덟 가지 (그림 번호 ②~⑨는 Flow 그림 주문서 번호와 같습니다) */
 const SIT_NO = ["②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨"];
 $("sits").innerHTML = SITS.map((s, i) => `<button class="sit" type="button" data-sit="${s.id}">
-  <span class="art"><img src="img/library/sit-${s.id}.jpg" alt="" decoding="async"><span class="ph"><b>${SIT_NO[i] || ""}</b></span><span class="ai">AI 그림</span></span>
+  <span class="art" data-draft-src="img/library/sit-${s.id}.jpg"><span class="ph"><b>${SIT_NO[i] || ""}</b></span><span class="ai">AI 그림</span></span>
   <span><b>${esc(s.name)}</b><small>${esc(s.who)} · ${s.protect ? "<em>보호 안내부터 보여 드려요</em>" : `자료 ${s.res.length}개`}</small></span>
   <span class="arr" aria-hidden="true">→</span></button>`).join("");
+// 미등록 시안은 공개 화면에서 요청하지 않아요.
+if (draftArt) document.querySelectorAll(".art[data-draft-src]").forEach(slot => {
+  const im = new Image();
+  im.alt = slot.dataset.draftAlt || "";
+  im.decoding = "async";
+  im.src = slot.dataset.draftSrc;
+  slot.prepend(im);
+});
 document.querySelectorAll(".art img").forEach(artState);
 
 /* 2026-12-15 지훈님 요청(06:31 '이 서비스를 많이 쓰면 쓸수록 그 상황에 어느정도 맞춰들어가는 서비스도 있으면 좋겠어요. 예를들어, 지난주와 같은 영상을 이번주나 다음주에도 추천하면 곤란하잖아요. 개인 브라우저나 따로 그 안에서 저장하게 하면 되겠죠 … 맞춤 설정으로 하게되면 알고리즘을 정교화하지 않는다면 오히려 답변품질이 더 떨어질 것 같긴 한데' · 06:38 '재생만 몇번 눌러보고 안봤다가 다시 진지하게 보려는 경우도 있을텐데요'):

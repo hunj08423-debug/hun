@@ -88,7 +88,7 @@ html:has(.askbox.max:not([hidden])){overflow:hidden}
 #askBox.pcWide .pcStart>p:first-child span{color:#53625c;letter-spacing:-.03em;font-size:var(--size);word-break:keep-all;text-wrap:pretty}
 #askBox.pcWide .pcStart::after{
  content:"";display:block;grid-area:art;align-self:stretch;
- background:url("book-light.webp") center center / contain no-repeat;
+ background:url("https://christculture.net/_read/n/mere/book-light.webp") center center / contain no-repeat;
  min-height:clamp(212px,min(23.6cqw,calc(var(--pc-h)*31)),438px);pointer-events:none
 }
 #askBox.reading.pcWide.reader-home #askReader{
