@@ -25,10 +25,10 @@
     .then(function (html) {
       /* base: PC판이 쓰는 그림·스크립트 주소(img/…, qp-content.js 등)가 그대로 맞게 해요 */
       var head = '<base href="../"><meta name="qp-mobile" content="1"><meta name="robots" content="noindex">' +
-        '<link rel="stylesheet" href="m/m.css?v=' + V + '">';
+        '<link rel="stylesheet" href="m/m.css?v=rd1-' + V + '">';
       if (/<head[^>]*>/i.test(html)) html = html.replace(/<head([^>]*)>/i, "<head$1>" + head);
       else html = head + html;
-      var tail = '<script src="m/m.js?v=' + V + '"><\/script>';
+      var tail = '<script src="m/m.js?v=rd1-' + V + '"><\/script>';
       var at = html.toLowerCase().lastIndexOf("</body>");
       html = at >= 0 ? html.slice(0, at) + tail + html.slice(at) : html + tail;
       document.open();

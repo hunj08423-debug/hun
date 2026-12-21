@@ -32,7 +32,7 @@
     {
       id: "thinker-augustine",
       slug: "augustine",
-      thumb: "img/thinkers/augustine-botticelli.jpg",
+      thumb: "https://christculture.net/_read/n/img/thinkers/augustine-botticelli.jpg",
       pos: "50% 22%",
       topics: ["creation", "inerrancy"],
       ko: {
@@ -49,7 +49,7 @@
     {
       id: "thinker-pascal",
       slug: "pascal",
-      thumb: "img/thinkers/pascal-portrait.jpg",
+      thumb: "https://christculture.net/_read/n/img/thinkers/pascal-portrait.jpg",
       pos: "50% 24%",
       topics: ["loaves", "fade", "prayer"],
       ko: {
@@ -66,7 +66,7 @@
     {
       id: "thinker-maxwell",
       slug: "maxwell",
-      thumb: "img/thinkers/maxwell-portrait.jpg",
+      thumb: "https://christculture.net/_read/n/img/thinkers/maxwell-portrait.jpg",
       pos: "50% 22%",
       topics: ["creation", "loaves"],
       ko: {
@@ -83,7 +83,7 @@
     {
       id: "thinker-lemaitre",
       slug: "lemaitre",
-      thumb: "img/thinkers/lemaitre-einstein-1933.jpg",
+      thumb: "https://christculture.net/_read/n/img/thinkers/lemaitre-einstein-1933.jpg",
       pos: "46% 24%",
       topics: ["creation", "inerrancy"],
       ko: {
@@ -100,7 +100,7 @@
     {
       id: "thinker-dostoevsky-weil",
       slug: "dostoevsky-weil",
-      thumb: "img/thinkers/dostoevsky-perov-1872.jpg",
+      thumb: "https://christculture.net/_read/n/img/thinkers/dostoevsky-perov-1872.jpg",
       pos: "50% 20%",
       topics: ["suffer", "fade", "prayer"],
       ko: {

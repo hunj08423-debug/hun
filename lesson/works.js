@@ -1,152 +1,152 @@
 // 절기 본문에 실린 큰 그림, 대체 설명, 사진 출처. 질문과 본문은 feel-art.js에서 읽습니다.
 window.LESSON_WORKS = {
   "advent-week1": {
-    "image": "img/advent1-martini.jpg",
+    "image": "https://christculture.net/_read/n/img/advent1-martini.jpg",
     "alt": "시모네 마르티니와 리포 멤미의 그림. 금빛 바탕 왼쪽에서 올리브 가지를 든 천사가 무릎을 꿇고, 오른쪽에서 파란 옷의 마리아가 옷깃을 여미며 몸을 뒤로 뺀다. 가운데 꽃병에 흰 백합이 꽂혀 있고, 맨 위에 천사들에 둘러싸인 비둘기가 있다.",
     "credit": "위키미디어 공용(Google Art Project, 저작권 만료)."
   },
   "advent-week2": {
-    "image": "img/advent2-visitation.jpg",
+    "image": "https://christculture.net/_read/n/img/advent2-visitation.jpg",
     "alt": "나무 조각. 금빛 옷을 입은 두 여인이 마주 서서 손을 맞잡고 있고, 두 사람의 배에 타원형 수정이 박혀 반짝인다.",
     "credit": "메트로폴리탄 미술관 공개 이미지(CC0), 위키미디어 공용."
   },
   "advent-week3": {
-    "image": "img/advent3-rublev.jpg",
+    "image": "https://christculture.net/_read/n/img/advent3-rublev.jpg",
     "alt": "러시아 이콘. 가운데 빨간 자리에 마리아가 누워 있고, 그 뒤 검은 동굴의 구유에 하얗게 싸인 아기가 있으며 소와 나귀가 아기를 들여다본다. 위쪽에는 말 탄 동방박사와 천사들, 아래쪽에는 생각에 잠긴 요셉과 아기를 씻기는 두 여인이 있다.",
     "credit": "위키미디어 공용(저작권 만료)."
   },
   "advent-week4": {
-    "image": "img/advent4-jacopo.jpg",
+    "image": "https://christculture.net/_read/n/img/advent4-jacopo.jpg",
     "alt": "세로로 긴 제단화. 위쪽 금빛 하늘에 천사가 나타나고, 언덕 위 목자 두 사람이 빛을 가리며 양 떼와 함께 있다. 아래쪽 나무 지붕 밑에서 파란 옷의 마리아가 빨간 천에 덮인 아기에게 손을 모으고, 소와 나귀, 악기를 켜는 천사들, 바위 뒤의 목자들, 앉아 있는 요셉이 보인다.",
     "credit": "위키미디어 공용(저작권 만료)."
   },
   "christmas-scene1": {
-    "image": "img/xmas1-geertgen.jpg",
+    "image": "https://christculture.net/_read/n/img/xmas1-geertgen.jpg",
     "alt": "헤르트헨 토트 신트 얀스의 그림. 캄캄한 마구간 한가운데 구유에 누운 아기가 환하게 빛나고, 마리아가 두 손을 모은 채 아기를 내려다본다. 왼쪽에서는 작은 천사들이 손을 모으고, 구유 뒤 어둠 속에 소가 보인다. 오른쪽 위 어둠 속에는 요셉이 서 있다. 멀리 언덕에는 목자들이 피운 불이 있고, 그 위 하늘에 빛나는 천사가 있다.",
     "credit": "위키미디어 공용(저작권 만료)."
   },
   "christmas-scene2": {
-    "image": "img/xmas2-rembrandt.jpg",
+    "image": "https://christculture.net/_read/n/img/xmas2-rembrandt.jpg",
     "alt": "렘브란트의 그림. 높고 어두운 성전 안, 한 줄기 빛이 무릎 꿇고 아기를 안은 채 위를 올려다보는 노인 시므온을 비춘다. 그 곁에 하늘색 옷의 마리아가 무릎을 꿇고 있고, 왼쪽에는 요셉이 앉아 있다. 맨 왼쪽에는 긴 머릿수건에 자줏빛 겉옷을 입은 사람이 손을 들고 서 있고, 오른쪽 계단과 어둠 속에 사람들이 모여 있다.",
     "credit": "위키미디어 공용(저작권 만료)."
   },
   "christmas-scene3": {
-    "image": "img/xmas3-giotto.jpg",
+    "image": "https://christculture.net/_read/n/img/xmas3-giotto.jpg",
     "alt": "조토의 벽화. 짙은 파란 하늘에 꼬리가 긴 혜성이 날고, 그 아래 나무 지붕 밑에 마리아가 아기를 안고 앉아 있다. 머리가 벗어진 박사가 무릎을 꿇고 아기를 받쳐 들었고, 그의 금관은 바닥에 놓여 있다. 뒤로 선물을 든 두 박사와 낙타 곁에 선 젊은이가 있고, 오른쪽에는 선물을 받아 든 천사가 서 있다.",
     "credit": "위키미디어 공용(Web Gallery of Art, 저작권 만료)."
   },
   "christmas-scene4": {
-    "image": "img/xmas4-caravaggio.jpg",
+    "image": "https://christculture.net/_read/n/img/xmas4-caravaggio.jpg",
     "alt": "카라바조의 그림. 가운데 흰 천을 두른 천사가 등을 보이고 서서 바이올린을 켜고, 왼쪽에 앉은 늙은 요셉이 천사 앞에 악보를 펼쳐 들어 준다. 요셉 뒤 어둠 속에서 나귀가 큰 눈으로 내다본다. 오른쪽에는 붉은 옷의 마리아가 아기를 품에 안고 고개를 숙인 채 잠들어 있고, 뒤로 물가와 들판이 보인다.",
     "credit": "위키미디어 공용(저작권 만료)."
   },
   "epiphany-scene1": {
-    "image": "img/ep1-piero.jpg",
+    "image": "https://christculture.net/_read/n/img/ep1-piero.jpg",
     "alt": "피에로 델라 프란체스카의 그림. 맑은 하늘 아래 얕은 냇물에 선 예수가 두 손을 모으고 있고, 오른쪽의 세례 요한이 작은 그릇으로 예수의 머리에 물을 붓는다. 예수 머리 위에는 흰 비둘기가 날개를 펴고 떠 있다. 왼쪽에는 하얀 줄기의 큰 나무 곁에 천사 셋이 서 있고, 요한 뒤쪽에서는 한 사람이 옷을 머리 위로 벗고 있다. 멀리 언덕과 마을이 보인다.",
     "credit": "위키미디어 공용(저작권 만료)."
   },
   "epiphany-scene2": {
-    "image": "img/ep2-veronese.jpg",
+    "image": "https://christculture.net/_read/n/img/ep2-veronese.jpg",
     "alt": "파올로 베로네세의 아주 큰 그림. 기둥과 난간이 둘러선 웅장한 건물 마당에서 혼인 잔치가 열렸다. 긴 식탁에 화려한 옷을 입은 사람들이 빽빽이 앉아 있고, 한가운데에 예수와 마리아가 앉아 있다. 앞쪽 가운데에서는 악사들이 악기를 연주하고, 오른쪽 아래에서는 하인들이 커다란 항아리의 포도주를 다른 그릇에 따른다. 위쪽 난간에도 사람들이 모여 있고 파란 하늘이 보인다.",
     "credit": "위키미디어 공용(저작권 만료)."
   },
   "epiphany-scene3": {
-    "image": "img/ep3-duccio.jpg",
+    "image": "https://christculture.net/_read/n/img/ep3-duccio.jpg",
     "alt": "두초의 작은 판 그림. 하늘이 온통 금빛이다. 왼쪽 물가 바위에 선 예수가 손을 들어 배에 탄 두 사람을 부른다. 배 위의 베드로는 한 손을 들어 예수를 바라보고, 안드레와 함께 물에 드리운 그물을 붙잡고 있다. 초록빛 물속 그물에 물고기들이 걸려 있다.",
     "credit": "내셔널 갤러리 오브 아트 공개 이미지(CC0), 위키미디어 공용."
   },
   "epiphany-scene4": {
-    "image": "img/ep4-bellini.jpg",
+    "image": "https://christculture.net/_read/n/img/ep4-bellini.jpg",
     "alt": "조반니 벨리니의 그림. 낮은 바위 언덕 위에 흰옷을 입은 예수가 서 있고, 양옆에 모세와 엘리야가 서 있다. 그 아래 땅바닥에는 세 제자가 놀라서 엎드리거나 몸을 돌리고 있다. 뒤로는 나무와 집이 있는 시골 들판과 마을, 구름 낀 하늘이 펼쳐지고, 왼쪽 들판에서는 한 사람이 소를 몰고 간다.",
     "credit": "위키미디어 공용(저작권 만료)."
   },
   "lent-scene1": {
-    "image": "img/lent1-duccio.jpg",
+    "image": "https://christculture.net/_read/n/img/lent1-duccio.jpg",
     "alt": "두초의 그림. 금빛 하늘 아래 높은 바위산 꼭대기에서 예수가 오른팔을 뻗어 앞에 선 검은 마귀를 물리친다. 마귀는 커다란 검은 날개를 달았다. 예수 뒤에는 천사 둘이 서 있고, 산 아래에는 탑과 성벽을 두른 작은 성들이 여럿 펼쳐져 있다.",
     "credit": "위키미디어 공용(저작권 만료)."
   },
   "lent-scene2": {
-    "image": "img/lent2-murillo.jpg",
+    "image": "https://christculture.net/_read/n/img/lent2-murillo.jpg",
     "alt": "무리요의 그림. 누더기를 걸친 아들이 맨발로 무릎을 꿇고, 분홍빛 겉옷에 검은 모자를 쓴 늙은 아버지가 몸을 숙여 두 팔로 아들을 감싸 안는다. 작은 흰 개가 아들의 발치에서 뛰어오르고, 옆에서는 하인들이 새 옷과 반지를 들고 다가온다. 왼쪽에서는 소년이 송아지를 끌고 오고, 도끼를 멘 남자가 뒤따른다.",
     "credit": "내셔널 갤러리 공개 이미지(CC0), 위키미디어 공용."
   },
   "lent-scene3": {
-    "image": "img/lent3-cranach.jpg",
+    "image": "https://christculture.net/_read/n/img/lent3-cranach.jpg",
     "alt": "크라나흐 공방의 그림. 어두운 배경 앞에서 예수가 아기를 품에 안고 다른 아기에게 손을 얹어 축복한다. 둘레에는 아기를 안은 엄마들이 빽빽이 모여 있고, 아래쪽에서는 작은 아이들이 예수에게 손을 뻗는다. 오른쪽에서 수염 난 제자들이 지켜본다. 그림 맨 위에는 독일어로 마가복음 10장의 말씀이 적혀 있다.",
     "credit": "메트로폴리탄 미술관 공개 이미지(CC0), 위키미디어 공용."
   },
   "lent-scene4": {
-    "image": "img/lent4-tissot.jpg",
+    "image": "https://christculture.net/_read/n/img/lent4-tissot.jpg",
     "alt": "티소의 수채화. 커다란 돌무화과나무의 굵은 가지에 노란 줄무늬 옷을 입고 터번을 쓴 남자가 올라타, 위쪽 가지를 붙잡고 왼쪽 길을 바라본다. 길에는 흰옷을 입은 예수가 제자들과 함께 걸어오고, 그 뒤로 사람들이 길게 따라온다. 오른쪽 나무 위에도 구경하려고 올라간 사람들이 있고, 아래 돌무더기에는 사람들이 앉아 있다.",
     "credit": "위키미디어 공용(저작권 만료)."
   },
   "lent-scene5": {
-    "image": "img/lent5-giotto.jpg",
+    "image": "https://christculture.net/_read/n/img/lent5-giotto.jpg",
     "alt": "조토의 벽화. 왼쪽에서 예수가 손을 들어 부르고, 그 발 앞에 두 여인이 엎드려 있다. 오른쪽 바위 무덤 앞에는 흰 천으로 꽁꽁 싸맨 나사로가 서 있고, 둘레 사람들 가운데 몇은 옷자락으로 코를 가린다. 앞쪽에서는 두 젊은이가 무덤을 막았던 돌판을 옮긴다.",
     "credit": "위키미디어 공용(저작권 만료)."
   },
   "lent-scene6": {
-    "image": "img/lent6-duccio.jpg",
+    "image": "https://christculture.net/_read/n/img/lent6-duccio.jpg",
     "alt": "두초의 그림. 금빛 하늘 아래, 붉은 옷에 푸른 겉옷을 두른 예수가 나귀를 타고 제자들과 함께 돌길을 올라 성문으로 향하고, 그 뒤를 새끼 나귀가 따른다. 길 위에는 사람들이 겉옷을 깔고, 나무 위에서는 사람들이 가지를 꺾는다. 성문 앞에 사람들이 모여 있고, 성벽 너머로 하얀 여러모 건물과 탑들이 솟아 있다.",
     "credit": "위키미디어 공용(저작권 만료)."
   },
   "easter-scene1": {
-    "image": "img/east1-angelico.jpg",
+    "image": "https://christculture.net/_read/n/img/east1-angelico.jpg",
     "alt": "프라 안젤리코의 벽화. 꽃이 핀 동산에서 흰 옷을 입은 예수가 어깨에 괭이를 메고 한 걸음 물러서며 손을 내민다. 붉은 옷의 마리아가 무릎을 꿇고 그에게 손을 뻗는다. 마리아 뒤로 바위를 판 무덤 입구가 보이고, 동산 가운데에 종려나무가 서 있다.",
     "credit": "위키미디어 공용(저작권 만료)."
   },
   "easter-scene2": {
-    "image": "img/east2-cima.jpg",
+    "image": "https://christculture.net/_read/n/img/east2-cima.jpg",
     "alt": "치마 다 코넬리아노의 그림. 아치 천장이 있는 방 한가운데 예수가 옷을 젖혀 옆구리 상처를 보이고, 몸을 숙인 도마가 손가락을 그 상처에 댄다. 둘레에 제자들이 빙 둘러서서 지켜보고, 뒤쪽 벽의 아치 창 두 개 너머로 먼 풍경이 보인다.",
     "credit": "위키미디어 공용(저작권 만료)."
   },
   "easter-scene3": {
-    "image": "img/east3-caravaggio.jpg",
+    "image": "https://christculture.net/_read/n/img/east3-caravaggio.jpg",
     "alt": "카라바조의 그림. 어두운 배경 앞 식탁에 수염 없는 젊은 예수가 앉아 빵 위로 손을 들어 축복한다. 왼쪽 제자는 의자에서 벌떡 일어나려 하고, 오른쪽 제자는 두 팔을 활짝 벌린다. 모자를 쓴 여관 주인이 서서 내려다본다. 식탁 위에는 빵과 구운 닭이 있고, 식탁 끝에 과일 바구니가 아슬아슬하게 걸쳐 있다.",
     "credit": "위키미디어 공용(저작권 만료)."
   },
   "easter-scene4": {
-    "image": "img/east4-witz.jpg",
+    "image": "https://christculture.net/_read/n/img/east4-witz.jpg",
     "alt": "콘라트 비츠의 그림. 맑은 호수 위 작은 배에서 제자들이 물고기가 가득한 그물을 끌어 올리고, 베드로는 물속에 들어가 물가에 선 예수에게 다가간다. 붉은 옷을 입은 예수가 물가에 서 있다. 물에는 배와 사람들의 그림자가 비치고, 호수 건너편에는 마을과 들판, 그 뒤로 산들이 이어지며 멀리 희미하게 하얀 봉우리들이 보인다.",
     "credit": "위키미디어 공용(저작권 만료)."
   },
   "easter-scene5": {
-    "image": "img/east5-giotto.jpg",
+    "image": "https://christculture.net/_read/n/img/east5-giotto.jpg",
     "alt": "조토의 벽화. 위쪽 한가운데에서 예수가 옆모습으로 구름을 타고 하늘로 올라가고, 양쪽에 천사들이 줄지어 따른다. 아래쪽 가운데 흰 옷 입은 두 천사가 위를 가리키고, 그 양옆에 무릎 꿇은 제자들과 푸른 옷의 마리아가 하늘을 올려다본다.",
     "credit": "위키미디어 공용(저작권 만료)."
   },
   "easter-scene6": {
-    "image": "img/east6-maino.jpg",
+    "image": "https://christculture.net/_read/n/img/east6-maino.jpg",
     "alt": "마이노의 그림. 위쪽에서 날개를 활짝 편 흰 비둘기로부터 노랗고 주황빛 빛이 쏟아진다. 아래에는 사도들과 마리아, 막달라 마리아가 모여 있고 빛 속에서 작은 불꽃들이 사람들 머리 위로 내려온다. 앞쪽에는 베드로와, 무언가를 쓰고 있는 누가가 크게 그려져 있고, 베드로의 발치에는 열쇠 하나가 놓여 있다.",
     "credit": "위키미디어 공용(저작권 만료)."
   },
   "pentecost-scene1": {
-    "image": "img/pt1-rublev.jpg",
+    "image": "https://christculture.net/_read/n/img/pt1-rublev.jpg",
     "alt": "안드레이 루블료프의 이콘. 금빛 바탕 앞에 날개 달린 천사 셋이 식탁을 둘러 둥글게 앉아 있다. 왼쪽 천사 뒤에는 집이, 가운데 천사 뒤에는 나무가, 오른쪽 천사 뒤에는 산이 있다. 세 천사는 고개를 서로 기울이고, 하얀 식탁 가운데에 잔 하나가 놓여 있다. 식탁 앞쪽 자리는 비어 있다.",
     "credit": "구글 아트 앤 컬처, 위키미디어 공용(저작권 만료)."
   },
   "pentecost-scene2": {
-    "image": "img/pt2-rembrandt.jpg",
+    "image": "https://christculture.net/_read/n/img/pt2-rembrandt.jpg",
     "alt": "렘브란트의 그림. 거센 파도에 작은 돛배가 크게 기울어 있다. 뱃머리 쪽은 높이 솟은 파도와 밝은 빛을 받고, 사람들이 찢어진 돛과 밧줄을 붙잡고 있다. 어두운 배 뒤쪽에는 예수가 앉아 있고 제자들이 그를 깨우며 매달린다. 한 사람은 뱃전 너머로 몸을 숙이고, 한 사람은 모자를 쥔 채 이쪽을 바라본다.",
     "credit": "위키미디어 공용(저작권 만료)."
   },
   "pentecost-scene3": {
-    "image": "img/pt3-vangogh.jpg",
+    "image": "https://christculture.net/_read/n/img/pt3-vangogh.jpg",
     "alt": "빈센트 반 고흐의 그림. 굽이진 산길에서 한 남자가 다친 사람을 온 힘을 다해 말 위로 들어 올린다. 다친 사람은 축 늘어져 남자에게 기대어 있다. 앞쪽 땅바닥에는 열린 빈 상자가 놓여 있고, 멀리 길 위로 사람이 등을 돌린 채 걸어간다. 굵고 힘찬 붓질로 노랑, 파랑, 초록이 어우러져 있다.",
     "credit": "구글 아트 앤 컬처, 위키미디어 공용(저작권 만료)."
   },
   "pentecost-scene4": {
-    "image": "img/pt4-tintoretto.jpg",
+    "image": "https://christculture.net/_read/n/img/pt4-tintoretto.jpg",
     "alt": "틴토레토의 가로로 긴 그림. 가운데에서 예수가 왼쪽의 제자에게 빵을 건네고, 오른쪽에서는 한 젊은이가 빵이 담긴 접시를 들고 있다. 예수의 발치에는 물고기가 담긴 그릇이 놓여 있다. 뒤로 물가와 언덕에 수많은 사람들이 무리 지어 앉거나 기대어 있고, 앞쪽 양옆에는 화려한 옷을 입은 여인들이 앉아 있다.",
     "credit": "메트로폴리탄 미술관 공개 이미지(CC0), 위키미디어 공용."
   },
   "pentecost-scene5": {
-    "image": "img/pt5-echternach.jpg",
+    "image": "https://christculture.net/_read/n/img/pt5-echternach.jpg",
     "alt": "금빛과 여러 색으로 꾸민 옛 복음서 책의 그림. 가로로 긴 칸에 두 장면이 이어진다. 왼쪽에서는 예수가 손을 들어, 몸에 붉은 점이 돋은 사람 열 명에게 말한다. 예수 뒤에는 열쇠를 든 베드로가 서 있다. 가운데에는 성문과 탑이 있는 성이 있고, 오른쪽에서는 한 사람이 예수 발 앞에 엎드려 있다. 위쪽 금빛 띠에 라틴어 글귀가 적혀 있다.",
     "credit": "위키미디어 공용(저작권 만료)."
   },
   "pentecost-scene6": {
-    "image": "img/pt6-alkmaar.jpg",
+    "image": "https://christculture.net/_read/n/img/pt6-alkmaar.jpg",
     "alt": "알크마르의 화가가 그린 일곱 폭 그림을 두 줄로 나누어 보여 준다. 1500년 무렵 네덜란드의 거리와 집에서 사람들이 배고픈 이에게 빵을 나누고, 목마른 이에게 마실 것을 주고, 헐벗은 이에게 옷을 입히고, 죽은 이를 묻고, 나그네를 맞아들이고, 병든 이를 찾아가고, 갇힌 이를 찾아간다. 거의 모든 장면에 예수가 구경꾼들 사이에 서 있고, 가운데 넷째 장면의 하늘에는 심판하러 오신 그리스도가 앉아 있다.",
     "credit": "레이크스 미술관 공개 이미지, 위키미디어 공용(저작권 만료)."
   }

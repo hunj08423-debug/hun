@@ -16,7 +16,7 @@
     label: '2026년 12월호',
     title: '불을 켜고 기다리는 달',
     dek: '그림 한 점, 노래 한 곡, 빵 한 조각. 성탄을 기다려 온 사람들의 이야기 여섯 편을 한 장씩 넘겨 봐요.',
-    cover: 'img/latour.jpg',
+    cover: 'https://christculture.net/_read/n/img/latour.jpg',
     coverAlt: '조르주 드 라 투르의 그림. 어두운 방에서 붉은 옷의 여인이 갓난아기를 안고 있고, 옆의 여인이 손으로 촛불을 가리고 있다.',
     coverCredit: '표지 그림: 라 투르, 「갓난아기」(저작권 만료)',
     publicUrl: 'https://note.christculture.net/jinggeomdari/2026-12/',

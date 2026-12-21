@@ -300,9 +300,9 @@ function thumbnail(rec,preview=false){
  box.setAttribute('aria-hidden','true');
  const lookup=window.frameElement?.libraryCoverFor;
  const book=rec.kind==='책'&&(lookup?lookup(rec.id):
-  standaloneBooks.has(rec.id)?{src:'img/library/'+rec.id+'.jpg'}:null);
+  standaloneBooks.has(rec.id)?{src:'https://christculture.net/_read/n/img/library/'+rec.id+'.jpg'}:null);
  if(book||preview&&rec.kind!=='책'&&/^[\w-]{11}$/.test(rec.work)){
-  const img=el('img');img.alt='';img.decoding='async';img.referrerPolicy='no-referrer';
+  const img=el('img');img.alt='';img.decoding='async';img.referrerPolicy=book?'origin':'no-referrer';if(book)img.crossOrigin='anonymous';
   img.onerror=()=>img.remove();
   if(book){
    if(book.credit)box.dataset.credit=book.credit;

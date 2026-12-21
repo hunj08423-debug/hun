@@ -117,7 +117,7 @@ window.QPDialogues = [
         "check": "콩이를 잘 돌봤다는 말과 함께 그리운 마음도 알아줬나요?"
       }
     ],
-    "photo": "img/nextweek-steps.jpg"
+    "photo": "https://christculture.net/_read/n/img/nextweek-steps.jpg"
   },
   {
     "id": "hypo",
@@ -248,7 +248,7 @@ window.QPDialogues = [
         "check": "현우는 선생님이 왜 여전히 예수님을 따르는지도 들었나요?"
       }
     ],
-    "photo": "img/nextweek-store.jpg"
+    "photo": "https://christculture.net/_read/n/img/nextweek-store.jpg"
   },
   {
     "id": "creation",
@@ -379,7 +379,7 @@ window.QPDialogues = [
         "check": "세상을 돌보는 일과 세상을 지으신 분을 어떻게 연결했나요?"
       }
     ],
-    "photo": "img/nextweek-cafe.jpg"
+    "photo": "https://christculture.net/_read/n/img/nextweek-cafe.jpg"
   },
   {
     "id": "war",
@@ -510,7 +510,7 @@ window.QPDialogues = [
         "check": "서연이가 예수님의 원수 사랑을 떠올릴 수 있었나요?"
       }
     ],
-    "photo": "img/today-war.jpg"
+    "photo": "https://christculture.net/_read/n/img/today-war.jpg"
   },
   {
     "id": "inerrancy",
@@ -641,7 +641,7 @@ window.QPDialogues = [
         "check": "삶이 달라진 이야기와 함께 성경을 하나님 말씀으로 믿는 이유도 말했나요?"
       }
     ],
-    "photo": "img/today-inerrancy.jpg"
+    "photo": "https://christculture.net/_read/n/img/today-inerrancy.jpg"
   },
   {
     "id": "loaves",
@@ -773,7 +773,7 @@ window.QPDialogues = [
         "check": "나누자는 말과 함께 예수님이 어떤 분이신지도 전했나요?"
       }
     ],
-    "photo": "img/today-loaves.jpg"
+    "photo": "https://christculture.net/_read/n/img/today-loaves.jpg"
   },
   {
     "id": "suffer",
@@ -892,7 +892,7 @@ window.QPDialogues = [
         "check": "도울 일을 찾으면서도 태윤이가 처음 던진 질문을 기억했나요?"
       }
     ],
-    "photo": "img/today-suffer.jpg"
+    "photo": "https://christculture.net/_read/n/img/today-suffer.jpg"
   },
   {
     "id": "jesa",
@@ -1023,7 +1023,7 @@ window.QPDialogues = [
         "check": "할아버지를 기억하는 방법과 함께 절에 대한 질문도 다뤘나요?"
       }
     ],
-    "photo": "img/today-jesa.jpg"
+    "photo": "https://christculture.net/_read/n/img/today-jesa.jpg"
   },
   {
     "id": "tongues",
@@ -1154,7 +1154,7 @@ window.QPDialogues = [
         "check": "섬김을 말하면서 은서가 기대했던 경험도 물어봤나요?"
       }
     ],
-    "photo": "img/today-tongues.jpg"
+    "photo": "https://christculture.net/_read/n/img/today-tongues.jpg"
   },
   {
     "id": "catholic",
@@ -1285,7 +1285,7 @@ window.QPDialogues = [
         "check": "함께할 일을 찾은 다음 예린이가 처음 물었던 걱정으로 돌아왔나요?"
       }
     ],
-    "photo": "img/today-catholic.jpg"
+    "photo": "https://christculture.net/_read/n/img/today-catholic.jpg"
   },
   {
     "id": "interfaith",
@@ -1416,6 +1416,6 @@ window.QPDialogues = [
         "check": "수아도 친구에게 자기 믿음 이야기를 꺼낼 수 있을까요?"
       }
     ],
-    "photo": "img/today-interfaith.jpg"
+    "photo": "https://christculture.net/_read/n/img/today-interfaith.jpg"
   }
 ];

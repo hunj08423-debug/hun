@@ -66,7 +66,7 @@
   }
 
   function vcsThumbUrl(rel) {
-    return sisterBases().vcsKo + String(rel || "img/annunciation/simone-1400.jpg").replace(/^\//, "");
+    return "https://christculture.net/_read/v/" + String(rel || "img/annunciation/simone-1400.jpg").replace(/^\//, "");
   }
 
   function bibleJourneyUrl(passage) {
@@ -109,28 +109,28 @@
 
   /* ---------- 로컬 명화 도판 오프라인 폴백 매핑 (가짜 선 아이콘 완전 배제) ---------- */
   var LOCAL_CB_FALLBACK = {
-    "adv-annunciation": "img/angelico.jpg", "ren-annunciation": "img/angelico.jpg", "hl-nazareth": "img/era1-nazareth-spring.jpg",
-    "adv-calendar": "img/wreath-2.jpg", "adv-nicholas": "img/nicholas-1.jpg", "lig-wreath": "img/wreath-1.jpg",
-    "lig-lucia": "img/lucia-1.jpg", "lig-parol": "img/lantern-1.jpg", "mor-christingle": "img/christingle-1.jpg",
-    "mor-star": "img/star-1.jpg", "cus-greccio": "img/manger-1.jpg", "hl-olivewood": "img/manger-3.jpg",
-    "sil-truce": "img/carol-1.jpg", "ksg-saebyeok": "img/carol-2.jpg", "tb-vasilopita": "img/vasilopita-7.jpg",
-    "bet-door": "img/xcolor1-nativity-church.jpg", "bet-star": "img/xera1-church-light.jpg", "bet-giotto": "img/xmas3-giotto.jpg",
-    "mad-vladimir": "img/advent3-rublev.jpg", "nat-latour": "img/latour.jpg", "nat-honthorst": "img/xmas1-geertgen.jpg",
-    "orth-nativity": "img/nativity-1.jpg", "orth-trinity": "img/pt1-rublev.jpg", "bq-thomas": "img/thomas.jpg",
-    "hand-prodigal": "img/prodigal.jpg", "ren-isenheim": "img/isenheim-rise.jpg", "bq-elgreco": "img/elgreco.jpg",
-    "bq-angelus": "img/millet.jpg", "care-vangogh": "img/pt3-vangogh.jpg", "il-moralisee": "img/illum-2.jpg",
-    "il-kells": "img/illum-1.jpg", "book-sinaiticus": "img/illum-4.jpg", "ob-qumran": "img/illum-3.jpg",
-    "bb-ehrman": "img/illum-4.jpg", "bb-barton": "img/illum-5.jpg", "or-creation": "img/creation-1.jpg",
-    "sai-assisi": "img/animals-1.jpg", "sai-hildegard": "img/creation-5.jpg", "sf-sagrada": "img/sagrada-1.jpg",
-    "kp-ganghwa": "img/ganghwa-1.jpg", "kp-jeongdong": "img/jeongdong-1.jpg", "kc-jeondong": "img/thanks-1.jpg",
-    "kor-hulbert": "img/yanghwajin-1.jpg", "km-bskorea": "img/treasure-1.jpg", "kl-seoseopyeong": "img/yangnim-1.jpg",
-    "kch-cheongna": "img/cheongna-1.jpg", "kch-geumsan": "img/geumsan-1.jpg", "kor-kwon": "img/kwon-1.jpg",
-    "ms-macau": "img/macau-1.jpg", "hw-palm": "img/palm-1.jpg", "sh-pretzel": "img/pretzel-2.jpg",
-    "eg-redeggs": "img/eggs-1.jpg", "ev-candle": "img/sunrise-3.jpg", "read-martin": "img/lentbox-3.jpg"
+    "adv-annunciation": "https://christculture.net/_read/n/img/angelico.jpg", "ren-annunciation": "https://christculture.net/_read/n/img/angelico.jpg", "hl-nazareth": "https://christculture.net/_read/n/img/era1-nazareth-spring.jpg",
+    "adv-calendar": "https://christculture.net/_read/n/img/wreath-2.jpg", "adv-nicholas": "https://christculture.net/_read/n/img/nicholas-1.jpg", "lig-wreath": "https://christculture.net/_read/n/img/wreath-1.jpg",
+    "lig-lucia": "https://christculture.net/_read/n/img/lucia-1.jpg", "lig-parol": "https://christculture.net/_read/n/img/lantern-1.jpg", "mor-christingle": "https://christculture.net/_read/n/img/christingle-1.jpg",
+    "mor-star": "https://christculture.net/_read/n/img/star-1.jpg", "cus-greccio": "https://christculture.net/_read/n/img/manger-1.jpg", "hl-olivewood": "https://christculture.net/_read/n/img/manger-3.jpg",
+    "sil-truce": "https://christculture.net/_read/n/img/carol-1.jpg", "ksg-saebyeok": "https://christculture.net/_read/n/img/carol-2.jpg", "tb-vasilopita": "https://christculture.net/_read/n/img/vasilopita-7.jpg",
+    "bet-door": "https://christculture.net/_read/n/img/xcolor1-nativity-church.jpg", "bet-star": "https://christculture.net/_read/n/img/xera1-church-light.jpg", "bet-giotto": "https://christculture.net/_read/n/img/xmas3-giotto.jpg",
+    "mad-vladimir": "https://christculture.net/_read/n/img/advent3-rublev.jpg", "nat-latour": "https://christculture.net/_read/n/img/latour.jpg", "nat-honthorst": "https://christculture.net/_read/n/img/xmas1-geertgen.jpg",
+    "orth-nativity": "https://christculture.net/_read/n/img/nativity-1.jpg", "orth-trinity": "https://christculture.net/_read/n/img/pt1-rublev.jpg", "bq-thomas": "https://christculture.net/_read/n/img/thomas.jpg",
+    "hand-prodigal": "https://christculture.net/_read/n/img/prodigal.jpg", "ren-isenheim": "https://christculture.net/_read/n/img/isenheim-rise.jpg", "bq-elgreco": "https://christculture.net/_read/n/img/elgreco.jpg",
+    "bq-angelus": "https://christculture.net/_read/n/img/millet.jpg", "care-vangogh": "https://christculture.net/_read/n/img/pt3-vangogh.jpg", "il-moralisee": "https://christculture.net/_read/n/img/illum-2.jpg",
+    "il-kells": "https://christculture.net/_read/n/img/illum-1.jpg", "book-sinaiticus": "https://christculture.net/_read/n/img/illum-4.jpg", "ob-qumran": "https://christculture.net/_read/n/img/illum-3.jpg",
+    "bb-ehrman": "https://christculture.net/_read/n/img/illum-4.jpg", "bb-barton": "https://christculture.net/_read/n/img/illum-5.jpg", "or-creation": "https://christculture.net/_read/n/img/creation-1.jpg",
+    "sai-assisi": "https://christculture.net/_read/n/img/animals-1.jpg", "sai-hildegard": "https://christculture.net/_read/n/img/creation-5.jpg", "sf-sagrada": "https://christculture.net/_read/n/img/sagrada-1.jpg",
+    "kp-ganghwa": "https://christculture.net/_read/n/img/ganghwa-1.jpg", "kp-jeongdong": "https://christculture.net/_read/n/img/jeongdong-1.jpg", "kc-jeondong": "https://christculture.net/_read/n/img/thanks-1.jpg",
+    "kor-hulbert": "https://christculture.net/_read/n/img/yanghwajin-1.jpg", "km-bskorea": "https://christculture.net/_read/n/img/treasure-1.jpg", "kl-seoseopyeong": "https://christculture.net/_read/n/img/yangnim-1.jpg",
+    "kch-cheongna": "https://christculture.net/_read/n/img/cheongna-1.jpg", "kch-geumsan": "https://christculture.net/_read/n/img/geumsan-1.jpg", "kor-kwon": "https://christculture.net/_read/n/img/kwon-1.jpg",
+    "ms-macau": "https://christculture.net/_read/n/img/macau-1.jpg", "hw-palm": "https://christculture.net/_read/n/img/palm-1.jpg", "sh-pretzel": "https://christculture.net/_read/n/img/pretzel-2.jpg",
+    "eg-redeggs": "https://christculture.net/_read/n/img/eggs-1.jpg", "ev-candle": "https://christculture.net/_read/n/img/sunrise-3.jpg", "read-martin": "https://christculture.net/_read/n/img/lentbox-3.jpg"
   };
 
   function plateMediaHtml(item) {
-    var imgSrc = item.wideUrl || item.thumbUrl || item.fallbackUrl || "img/illum-2.jpg";
+    var imgSrc = item.wideUrl || item.thumbUrl || item.fallbackUrl || "https://christculture.net/_read/n/img/illum-2.jpg";
     var fbAttr = (item.fallbackUrl && item.fallbackUrl !== imgSrc) ? ' data-fallback="' + esc(item.fallbackUrl) + '"' : "";
     return '<a class="qpb-plate-media" href="' + esc(item.primaryUrl) + '" target="_blank" rel="noopener noreferrer">' +
       '<img class="qpb-img" decoding="async" src="' + esc(imgSrc) + '"' + fbAttr + ' alt="' + esc(item.title) + '">' +
@@ -272,7 +272,7 @@
      '산 마르코 수도원의 「수태고지」'의 [쉽게 읽기]·[깊이 읽기]를 누르면 빈 화면·404가 떴어요.
      까닭: 카드 사이트(christculture.net)에서 2026-11-30 카드 정리 때 내린 카드를 여기서 계속 이어 주고 있었어요.
      내린 카드는 앞면 사진·깊이 읽기도 공개 주소에 올리지 않아서(cardbook/site/.assetsignore), 사진이 안 열리면
-     위 LOCAL_CB_FALLBACK의 대신 그림(산 마르코 자리에 프라도 수태고지 img/angelico.jpg)이 나와 같은 그림이 둘로 보였어요.
+     위 LOCAL_CB_FALLBACK의 대신 그림(산 마르코 자리에 프라도 수태고지 https://christculture.net/_read/n/img/angelico.jpg)이 나와 같은 그림이 둘로 보였어요.
      이제 내린 카드 11장은 어느 화면에서도 보여 주지 않고, 그 자리는 목록의 다음 카드가 채워요.
      카드가 카드 사이트에 다시 올라오면 이 목록에서 그 줄만 지우면 돼요. */
   var CB_RETIRED = {
@@ -841,7 +841,7 @@
     if (kind === "cb" && cbLive(id)) { // 2026-12-12 지훈 님 요청 — 카드 사이트에서 내린 카드는 건너뛰어요(위 CB_RETIRED 설명)
       var c = CB[id], tx = en ? c.en : c.ko;
       var tip = CB_TIP[id] ? (en ? CB_TIP[id][1] : CB_TIP[id][0]) : "";
-      var fb = LOCAL_CB_FALLBACK[id] || "img/illum-2.jpg";
+      var fb = LOCAL_CB_FALLBACK[id] || "https://christculture.net/_read/n/img/illum-2.jpg";
       return {
         token: tok, kind: "cb", id: id,
         thumbUrl: cardbookThumbUrl(id),
@@ -863,7 +863,7 @@
       return {
         token: tok, kind: "vcs", id: id,
         thumbUrl: vcsThumbUrl(v.img),
-        fallbackUrl: "img/advent1-martini.jpg",
+        fallbackUrl: "https://christculture.net/_read/n/img/advent1-martini.jpg",
         wideUrl: vcsThumbUrl(v.img),
         badge: en ? "Biblical Art Guide" : "성경 미술 해설",
         title: vt[0], desc: vt[1],
@@ -1368,7 +1368,7 @@
       var text = en ? work.en : work.ko;
       artPlates.push(artPlateHtml({
         title: text[0], badge: text[1], desc: text[2], question: text[3],
-        wideUrl: "img/paired-" + spec.painting + ".jpg",
+        wideUrl: "https://christculture.net/_read/n/img/paired-" + spec.painting + ".jpg",
         primaryUrl: work.url, primaryLabel: en ? "Artwork & source" : "작품과 출처 보기"
       }, { en: en }));
     }

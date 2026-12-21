@@ -1,7 +1,7 @@
 /* 그림과 질문 노트 · 첫 화면 위쪽 (의심하는 도마)
    index.html 첫 화면 맨 위와 next-week.html(다음 주에 다시 꺼내기)이 함께 씁니다.
    답을 주지 않습니다. 그림과 본문, 질문만 놓고, 무엇을 볼지는 보는 사람에게 맡깁니다.
-   - 그림: 카라바조 「의심하는 도마」(img/thomas.jpg, 위키미디어 공용, 저작권 만료). '절기와 그림'과 같은 파일과 설명.
+   - 그림: 카라바조 「의심하는 도마」(https://christculture.net/_read/n/img/thomas.jpg, 위키미디어 공용, 저작권 만료). '절기와 그림'과 같은 파일과 설명.
    - 성경: 개역한글판. 수치: 풀러 청소년 연구소(본 화면 '선생님의 마음'과 같은 출처).
    - 아래 사진 열한 장(img/nextweek-*.jpg 세 장, img/today-*.jpg 여덟 장)은 Google Flow로 만든 AI 그림입니다. 출처는 img/CREDITS.md.
    - 영어판(?lang=en)도 이 화면을 써요. 화면 글은 qp-landing-en.js의 사전이 영어로 바꿔요. 여기 글을 고치면 그 사전도 함께 고쳐 주세요.
@@ -569,7 +569,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     o = o || {};
     ensureCss();
     const sub = o.heading === "h2" ? "h3" : "h2";
-    const pic = (src, sizes) => `srcset="img/${src}-s.jpg 640w, img/${src}.jpg 1600w" sizes="${sizes}" src="img/${src}.jpg" width="1600" height="1195"`;
+    const pic = (src, sizes) => `srcset="https://christculture.net/_read/n/img/${src}-s.jpg 640w, https://christculture.net/_read/n/img/${src}.jpg 1600w" sizes="${sizes}" src="https://christculture.net/_read/n/img/${src}.jpg" width="1600" height="1195"`;
     /* 첫 화면은 '오늘의 질문'부터: 누르면 아이가 말을 걸고 3초를 세요(아래 openTry). */
     const H = o.heading === "h2" ? "h2" : "h1", H2 = o.heading === "h2" ? "h3" : "h2";
     const live = todayScene() ? `<div class="nw-live">
@@ -596,7 +596,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     </section>`;
     const sheet = `<section class="nw-sheet" aria-labelledby="nwAskT"><div class="nw-sheet-in">
       <figure class="nw-art">
-        <img srcset="img/thomas-s.jpg 640w, img/thomas.jpg 2000w" sizes="(min-width: 1000px) 620px, 92vw" src="img/thomas.jpg" width="2000" height="1485" alt="${esc(THOMAS.alt)}" decoding="async">
+        <img srcset="https://christculture.net/_read/n/img/thomas-s.jpg 640w, https://christculture.net/_read/n/img/thomas.jpg 2000w" sizes="(min-width: 1000px) 620px, 92vw" src="https://christculture.net/_read/n/img/thomas.jpg" width="2000" height="1485" alt="${esc(THOMAS.alt)}" decoding="async">
         <figcaption><b>카라바조, 「의심하는 도마」</b><span>1601~1602년 · 독일 포츠담, 상수시 궁전 회화관</span></figcaption>
       </figure>
       <div class="nw-ask">
@@ -621,7 +621,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
         <p class="nw-story">그때 선생님이 듣고 싶었던 한마디를<br>이번에는 아이에게 건네 보세요.</p>
         <div class="nw-begin"><a class="btn" href="next-week.html?start=1">다음 주일 대화 준비하기 →</a><small>약 5분</small></div>
       </div>
-      <figure><img width="1254" height="1254" loading="lazy" src="img/sunday-steps.webp" alt="마을 교회 계단에 나란히 앉아 이야기를 나누는 아이와 선생님"><figcaption>AI 그림</figcaption></figure>
+      <figure><img width="1254" height="1254" loading="lazy" src="https://christculture.net/_read/n/img/sunday-steps.webp" alt="마을 교회 계단에 나란히 앉아 이야기를 나누는 아이와 선생님"><figcaption>AI 그림</figcaption></figure>
     </section>` : `<section class="nw-memory" aria-labelledby="nwMemT">
       <p class="nw-label" id="nwMemT">선생님의 기억 하나</p>
       <p class="nw-memq">“어렵게 꺼낸 질문에 돌아온 한마디, 기억나세요?”</p>
@@ -1148,7 +1148,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     if (said) T.ai = !!(Q && said.ai);
     else if (Q) Q.ready().then(ok => { T.ai = !!ok; }).catch(() => { T.ai = false; }); else T.ai = false;
     const d = dialogEl(), top = d.querySelector(".nw-try-top"), img = top.querySelector("img");
-    if (ph) { img.srcset = `img/${ph.src}-s.jpg 640w, img/${ph.src}.jpg 1600w`; img.sizes = "(min-width: 760px) 700px, 100vw"; img.src = `img/${ph.src}.jpg`; img.alt = ph.alt; }
+    if (ph) { img.srcset = `https://christculture.net/_read/n/img/${ph.src}-s.jpg 640w, https://christculture.net/_read/n/img/${ph.src}.jpg 1600w`; img.sizes = "(min-width: 760px) 700px, 100vw"; img.src = `https://christculture.net/_read/n/img/${ph.src}.jpg`; img.alt = ph.alt; }
     else { img.removeAttribute("srcset"); img.removeAttribute("src"); img.alt = ""; }
     d.setAttribute("data-photo", ph ? "1" : "0");
     top.querySelector(".nw-try-kicker").textContent = `오늘의 질문 · ${todayLabel()}`;
@@ -2340,7 +2340,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   function playFirst(again, back) {
     if (!window.QPFirst || EN()) return;
     const Q = AI(), ai = Q ? Promise.race([Q.ready().catch(() => false), new Promise(r => setTimeout(() => r(false), 3000))]) : Promise.resolve(false);
-    const ph = EVERY.find(e => e.scene === "pet"); if (ph) { const i = new Image(); i.sizes = "(min-width: 760px) 700px, 100vw"; i.srcset = `img/${ph.src}-s.jpg 640w, img/${ph.src}.jpg 1600w`; } /* 이어질 창의 사진을 미리 받아 둬요 */
+    const ph = EVERY.find(e => e.scene === "pet"); if (ph) { const i = new Image(); i.sizes = "(min-width: 760px) 700px, 100vw"; i.srcset = `https://christculture.net/_read/n/img/${ph.src}-s.jpg 640w, https://christculture.net/_read/n/img/${ph.src}.jpg 1600w`; } /* 이어질 창의 사진을 미리 받아 둬요 */
     QPFirst.open({ again, done: x => x.finished ? ai.then(ok => openTry(scenOf("pet"), back || document.querySelector("[data-nw-live]"), 0, { ai: ok })) : null });
   }
   /* 사이트에 들어온 순간 첫 화면일 때만 index.html 맨 끝에서 한 번 불러요. 카톡에서 기본 브라우저로 넘기는 중이거나 검색 로봇이면 열지 않아요 */
