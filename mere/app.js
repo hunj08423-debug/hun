@@ -97,6 +97,7 @@ function sync(){
  mobileDesk?.setBusy(!!active);
  for(const k of ['scope','choose'])$(k).disabled=!!active;
  $('chat').classList.toggle('pending',!!active);
+ if(recovery&&window.createGuideNotebook)$('chatSaves').hidden=!!active||!rows.length;
  $('counter').classList.toggle('counting',draft.value.length>320);
  if($('meaningToggle'))$('meaningToggle').disabled=!!active;
 
@@ -109,7 +110,7 @@ function begin(task){
 }
 function cancel(restore=true){
  const task=active;if(!task)return;
- active=null;task.ctrl.abort();task.wait?.remove();task.bubble?.remove();window.guideWaitState?.('idle');
+ active=null;checkpoint();task.ctrl.abort();task.wait?.remove();task.bubble?.remove();window.guideWaitState?.('idle');
  if(restore&&task.q)draft.value=task.q;
  $('hello').hidden=!!log.children.length;sync();
 }
@@ -145,7 +146,18 @@ function showWait(task){
  if(panel&&window.foldGuide)top.append(button('접어 두기',()=>window.foldGuide(),'wait-fold'));
  const scope=el('div','wait-scope'),extra=el('div');
  box.append(top,scope,extra);
- if(panel&&window.foldGuide)box.append(el('div','wait-foot','창을 접어 두셔도 답변이 오면 알려 드려요.'));
+ if(panel&&window.foldGuide){
+  const foot=el('div','wait-foot','이 탭을 열어 두시면 다른 메뉴를 둘러보는 동안에도 계속 찾아볼게요. ');
+  foot.append(link('절기와 그림 새 탭에서 보기','feel.html'));
+  box.append(foot);
+ }
+ if(recovery){
+  const label=el('label','recovery-option'),input=el('input');
+  input.type='checkbox';input.checked=!!until;input.onchange=toggleRecovery;
+  input.setAttribute('aria-describedby','recoveryHelp');
+  label.append(input,'이 탭에서 30분간 대화 복구');
+  box.append(label);
+ }
  log.append(box);
  window.guideWaitState?.('pending');
  let phase=0;
@@ -157,7 +169,7 @@ function showWait(task){
   if(!i||task.work)return;
   const who=i.dual?'아이와 함께 볼 자료와 어른이 먼저 볼 자료':i.minorSelf?'내가 볼 자료':
    i.child?(i.age?i.age+' · ':'')+(i.solo?'혼자 볼 자료':'아이와 함께 볼 자료'):
-   i.adultFirst?'어른이 먼저 읽고 대화를 준비할 자료':i.who==='helper'?'대화를 준비할 때 참고할 자료':'';
+   i.adultFirst?'어른이 먼저 살펴볼 자료':i.who==='helper'?'대화를 준비할 때 참고할 자료':'';
   if(who){
    scope.replaceChildren(el('span','','이렇게 찾고 있어요'),el('strong','',who));
    if(!i.minorSelf&&!task.audience?.ids&&(i.child||i.adultFirst)){
@@ -188,6 +200,98 @@ function short(d){return [d.at,d.title].filter(Boolean).join(' · ')}
 const {records,mere,stamp,status}=window.GUIDE_LIBRARY;
 const start=document.body.dataset.start==='C'?mere:null;
 let work=start,all=false;
+
+// Leave unsent edits in memory. Only submitted questions can become a pending draft.
+const recovery=$('recoverChat')&&window.GUIDE_RECOVERY;
+const rows=[];
+let until=0,interrupted='';
+function updateRecovery(value){
+ until=value?.until||0;
+ for(const input of document.querySelectorAll('.recovery-option input'))input.checked=!!until;
+ $('recoverySummary').textContent=until?'30분 복구 켜짐':'대화 복구 설정';
+}
+function forget(){
+ if(!recovery)return;
+ const removed=recovery.erase();
+ updateRecovery(null);
+ if(!removed)error('이 탭의 저장 공간을 확인할 수 없어요. 공용 기기라면 탭을 닫아 주세요.');
+}
+function checkpoint(renew=false){
+ if(!recovery||!until)return;
+ if(until<=Date.now()){forget();return}
+ if(renew)until=Date.now()+recovery.ttl;
+ if(!recovery.save({rows,work,all,until,pending:active?.q||interrupted})){
+  updateRecovery(null);
+  error('이 탭에 대화를 저장할 수 없어 복구를 껐어요. 새로고침하지 말고 이 창을 열어 두세요.');
+  return;
+ }
+ recovery.watch(updateRecovery);
+}
+function toggleRecovery(e){
+ if(!e.target.checked){forget();return}
+ until=Date.now()+recovery.ttl;
+ checkpoint();
+}
+function loadRows(data,fromShelf=false){
+ const saved=recovery.unpack(data);
+ // Render completely before replacing an open conversation.
+ const previous=[...log.childNodes];
+ const next=[];
+ try{
+  for(const row of saved){
+   log.append(el('div','question',row.label));
+   const box=render(row.turn);
+   if(row.fresh&&!row.turn.help)next.length=0;
+   if(!row.turn.help)next.push(row.turn);
+   if(row.hint)box.querySelector('.response')?.append(hintBox(row.hint));
+  }
+ }catch(e){log.replaceChildren(...previous);throw e}
+ previous.forEach(node=>node.remove());
+ rows.length=0;rows.push(...saved);
+ h=next.slice(-4);
+ all=!!data.all;
+ interrupted=typeof data.pending==='string'?data.pending.slice(0,420):'';
+ draft.value=interrupted;
+ $('hello').hidden=!!(rows.length||interrupted);
+ if(fromShelf){
+  mobileDesk?.reset();select(null);
+  $('info').open=$('meaning').open=false;
+ }
+ select(data.work);sync();
+ if(rows.length||interrupted){
+  const message=fromShelf?'보관함에서 지난 답변을 열었어요. 여기서 이어서 질문하셔도 좋아요.':
+   interrupted?'이전 검색이 중단됐어요. 입력창의 질문을 확인한 뒤 보내기를 눌러 주세요.':'이 탭에서 나눈 대화를 불러왔어요.';
+  const note=el('p','restored',message);
+  if(fromShelf)log.prepend(note);else log.append(note);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>note.scrollIntoView({block:fromShelf?'start':'end'})));
+ }
+}
+function restore(){
+ if(!recovery)return;
+ if(window.createGuideNotebook){
+  const book=window.createGuideNotebook({el,button,dialog,shelf,openDialog,
+   snapshot:()=>recovery.snapshot(rows,work,all),
+   busy:()=>!!active,occupied:()=>!!(rows.length||draft.value),
+   replace:data=>{loadRows(data,true);checkpoint()}
+  });
+  $('saveChat').onclick=book.save;
+  $('savedChats').onclick=$('viewSaved').onclick=book.list;
+ }
+ $('recoverChat').onchange=toggleRecovery;
+ const check=()=>recovery.watch(updateRecovery);
+ window.addEventListener('pageshow',check);
+ document.addEventListener('visibilitychange',check);
+ const data=recovery.read();
+ if(!data)return;
+ try{
+  loadRows(data);check();
+ }catch{
+  h=[];all=false;rows.length=0;log.replaceChildren();draft.value=interrupted='';
+  $('hello').hidden=false;forget();select(start);sync();
+  error('저장한 대화를 불러오지 못했어요. 새 대화를 시작해 주세요.');
+ }
+}
+
 const books=new Set(['book-keller','book-lewis-grief','book-lewis-pain','book-keller2','book-lewis-mere','book-yancey','book-bonhoeffer','book-dunn-nt','book-barclay-gift','book-dunn-jr','book-lexham-gospels','book-barton-history','book-pelikan-bible','book-drama','book-gordon-bible','book-noll-turning']);
 function thumbnail(rec,preview=false){
  const box=el('span',rec.kind==='책'?'cover':'cover video');
@@ -406,7 +510,7 @@ function focusChat(key){
 
  const prior=work;
  select(key);
- sync();
+ sync();checkpoint();
  pcDesk?.transitionLine(prior);
  mobileDesk?.transitionLine(prior);
  if(!panel||(!mobileDesk?.enabled&&!matchMedia("(pointer:coarse)").matches))draft.focus({preventScroll:true});
@@ -494,6 +598,7 @@ $('chat').onsubmit=async e=>{
  if(!local&&!help&&!begin(task))return;
  if(local||help){task.ctrl=new AbortController();active=task;error()}
  $('meaning').open=false;$('hello').hidden=true;draft.value='';log.append(task.bubble);sync();
+ interrupted='';checkpoint(true);
  const progress=local||help?null:showWait(task);
  if(pcDesk?.enabled||mobileDesk?.enabled)log.parentElement.scrollTop=log.parentElement.scrollHeight;
  else window.scrollTo(0,document.documentElement.scrollHeight);
@@ -506,9 +611,11 @@ $('chat').onsubmit=async e=>{
   if(first&&turn.work)turn.refs=a.cards.map(d=>d.whole&&!d.heading?'about':d.noteId).filter(id=>records.get(first.work).notes.some(n=>n.id===id));
   task.wait?.remove();
   const box=render(turn);
+  const row={turn,label:task.bubble.textContent,fresh};
+  if(recovery)rows.push(row);
   if(task.hint&&!turn.cards?.length&&!turn.safety&&!turn.talkWork&&turn.intent?.safety==='normal'&&
     ['연결 근거 보류','적합성 확인 보류','맞는 자료 보류','추천 보류'].includes(turn.decision))
-   box.querySelector('.response')?.append(hintBox(task.hint));
+   box.querySelector('.response')?.append(hintBox(row.hint=task.hint));
   window.guideWaitState?.('ready');
   if(!help)h=[...prev,turn].slice(-4);
   active=null;
@@ -517,7 +624,7 @@ $('chat').onsubmit=async e=>{
 
    if(turn.talkWork||first||turn.semantic!==undefined||fresh)select(turn.talkWork||null);
   }
-  sync();
+  sync();checkpoint(true);
   const header=document.querySelector('header');
   const inset=getComputedStyle(header).position==='sticky'?header.offsetHeight:0;
   const anchor=task.bubble.offsetHeight<innerHeight*.24?task.bubble:box;
@@ -526,6 +633,7 @@ $('chat').onsubmit=async e=>{
  }catch(err){report(task,err)}
 };
 $('clear').onclick=()=>{
+ rows.length=0;interrupted='';forget();
  cancel(false);window.guideWaitState?.('idle');if(dialog.open)dialog.close();h=[];all=false;select(start);
  log.replaceChildren();$('hello').hidden=false;$('info').open=$('meaning').open=false;error();
  mobileDesk?.reset();
@@ -549,7 +657,10 @@ function switchAI(off){
 }
 $('enable').onclick=()=>switchAI(false);$('disable').onclick=()=>switchAI(true);
 window.addEventListener('storage',e=>{if(e.key==='qp-ai-off'||e.key===null){if(g.off())cancel();sync()}});
-draft.addEventListener('input',sync);
+draft.addEventListener('input',()=>{
+ if(interrupted){interrupted='';checkpoint()}
+ sync();
+});
 draft.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229&&(!matchMedia('(pointer:coarse)').matches||e.ctrlKey||e.metaKey)){e.preventDefault();if(!active)$('chat').requestSubmit()}});
 if($('meaning')&&g.engine&&window.GUIDE_SEMANTIC){
  const e=g.engine,box=$('meaning'),toggle=$('meaningToggle'),state=$('meaningState');
@@ -578,5 +689,5 @@ const pcDesk=panel?window.createGuideDesk?.({$,el,link,button,mark,thumbnail,sho
 if(pcDesk)window.pcDesk=pcDesk;
 const mobileDesk=panel?window.createMobileDesk?.({$,el,button,mark,show,review,edit,focusChat,log,draft,dialog,records}):null;
 if(mobileDesk)window.mobileDesk=mobileDesk;
-select(start);sync();
+select(start);sync();restore();
 })();

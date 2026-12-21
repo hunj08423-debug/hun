@@ -110,3 +110,17 @@
 @container ask (max-width:316px){
  #askChips .browseKey svg{display:none}
 }
+
+/* Keep the return action separate from window and source controls. */
+#askBox.reading.focus-work .ask-top #askAll{
+ min-height:48px;padding:6px 18px;gap:8px;margin-right:7px;
+ font-size:17px;line-height:1.35;font-weight:750;background:#fff3d6;color:#164e48;
+ border:1px solid #fff3d6;border-radius:14px
+}
+#askBox.reading.focus-work .ask-top #askAll svg{display:block;width:22px;height:22px;flex:none}
+#askBox.reading.focus-work .ask-top #askAll:hover{background:white}
+#askBox.reading.focus-work .ask-top #askAll:focus-visible{outline:3px solid #f6cb69;outline-offset:2px}
+@media(max-width:560px){
+ #askBox.reading.focus-work .ask-top{flex-wrap:wrap;row-gap:6px!important}
+ #askBox.reading.focus-work .ask-top #askAll{order:10;flex:1 0 100%;margin:0}
+}

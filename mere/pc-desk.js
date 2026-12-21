@@ -1,7 +1,7 @@
 // 대화 내용과 메모는 앱이 렌더링한다. PC에서는 같은 요소의 배치만 바꾼다.
 window.createGuideDesk=function(components){
 'use strict';
-const {$,el,link,button,mark,thumbnail,show,review,choose,log,records}=components;
+const {$,el,link,button,mark,thumbnail,show,review,log,records}=components;
 let enabled=false,work=null;
 const cards=new WeakMap();
 const wide=matchMedia('(min-width: 960px)');
@@ -17,7 +17,7 @@ const notesTab=button('독서 메모',()=>openDesk('notes')),criteriaTab=button(
 deskTabs.setAttribute('aria-label','자료 내용');deskTabs.append(notesTab,criteriaTab);
 desk.append(paneLabel,profile,deskTabs,deskPages);
 let parked=false,deskWork,deskMode='notes',preferredNotes=[];
-const changeBook=button('다른 자료 검색',choose,'otherBook');changeBook.hidden=true;
+const changeBook=button('← 전체 자료로 돌아가기',()=>$('choose').click(),'otherBook');changeBook.hidden=true;
 function layoutDesk(){
  if(!enabled)return;
  const on=!!(wide.matches&&work&&!parked);
@@ -81,7 +81,7 @@ function transitionLine(before){
  if(log.lastElementChild?.classList.contains('changeLine'))log.lastElementChild.remove();
  const last=rec?.name.trim().slice(-1)||'';
  const next=/[가-힣]/.test(last)?((last.charCodeAt(0)-44032)%28?'을':'를')+' 중심으로':'에 관해';
- const line=el('div','changeLine'),copy=el('span','',rec?'이제부터 『'+rec.name+'』'+next+' 대화합니다.':'다시 전체 자료에서 찾습니다.');
+ const line=el('div','changeLine'),copy=el('span','',rec?'이제부터 『'+rec.name+'』'+next+' 대화해요.':'다시 전체 자료에서 찾아볼게요.');
  copy.prepend(mark(rec?'bookmark':'search'));line.append(copy);log.append(line);
  requestAnimationFrame(()=>{if(log.lastElementChild===line)log.parentElement.scrollTo(0,log.parentElement.scrollHeight)});
 }
