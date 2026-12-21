@@ -1,0 +1,8 @@
+KURE-v2
+https://huggingface.co/nlpai-lab/KURE-v2
+https://github.com/nlpai-lab/KURE
+Base encoder: skt/A.X-Encoder-base
+
+The model is distributed under the Apache License, Version 2.0 (LICENSE.txt).
+This adaptation splits the original BF16 encoder weights into static pieces, combines residual projections in float32, converts the tokenizer vocabulary, implements 64-token query inference using ONNX graphs, and pairs the model with a separate index of this site's published summaries. The site's index and editorial content are not part of the original model.
+ONNX Runtime Web notices are in the parent directory.

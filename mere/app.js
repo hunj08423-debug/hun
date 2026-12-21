@@ -482,7 +482,7 @@ if($('meaning')&&g.engine&&window.GUIDE_SEMANTIC){
  function refresh(){
   const pending=e.status==='loading',on=e.status==='ready';
   box.hidden=!!work||g.off()||!e.supported;box.classList.toggle('on',on);box.classList.toggle('loading',pending);
-  state.textContent=on?'작품과 대목 켜짐':pending?'준비 중 '+e.progress+'%':e.status==='fallback'?'준비 실패 · 기본 검색 중':'꺼짐';
+  state.textContent=on?'KURE-v2 켜짐':pending?'준비 중 '+e.progress+'%':e.status==='fallback'?'준비 실패 · 기본 검색 중':'꺼짐';
   toggle.textContent=pending?'준비 중단':on?'끄기':e.status==='fallback'?'다시 준비':'켜기';
   if(on)box.open=false;
  }

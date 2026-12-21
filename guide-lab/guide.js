@@ -231,7 +231,7 @@ function passageViews(docs){
 }
 const view=passageViews(docs);
 if(window.GUIDE_SEMANTIC)window.GUIDE_SEMANTIC={entries:()=>view.rows,catalog:"259f781f637e92d5c4186666ed274546a56e6b914b41a43fc4ba005659291e72",sha256:"ee94fca0c5c2f7f41cedf8f1651bf73dd31c6ddb8173ee63cf6de4d8e2009afe"};
-const engine=window.ASK_HYBRID?.createForIds(()=>base,window.GUIDE_SEMANTIC);
+const engine=window.ASK_HYBRID?.createForIds(()=>base,window.GUIDE_SEMANTIC,'KURE-v2');
 function warm(){
  if(engine?.preference==='on'&&!off()&&engine.status!=='fallback')return engine.warm();
 }
@@ -511,7 +511,7 @@ function applyCheck(answer,i,options,draft){
  return {...draft,cards,say,coverage};
 }
 
-function widePrompt(q,h,i,pool){
+function widePrompt(q,h,i,pool,compact=false){
  const prior=i.follow?recent(h).slice(-4).map(row=>({
    사용자:clip(row.사용자,360),안내한자료:row.소개한자료?.map(x=>clip(x,70)),확인질문:clip(row.안내,145)
  })):[];
@@ -526,6 +526,11 @@ function widePrompt(q,h,i,pool){
   if(c.use)meta.활용예=clip(c.use,75);
   if(c.limit)meta.한계=clip(c.limit,100);
   if(c.risk)meta.주의=clip(c.risk,80);
+  // 분량 초과 때만 보조 설명을 줄인다. 본문, 이용 조건, 한계와 주의는 보존한다.
+  if(compact){
+   delete meta.분류;
+   if(meta.편집용도)delete meta.활용예;
+  }
   return meta;
  });
  const request={이전:prior,질문:q,사용자표현:focusData(i),이어묻는내용:i.carry,필수조건:i.required,다른맥락과연결할표현:i.aspect,사용자가고른대상:i.audience?.label,사용방식:delivery(i),범위확장:i.broader,잠정해석:{독자:i.reader,독자가원한것:i.task,배경:i.fact,원하는도움:i.need,대상:whoNames[i.who],쓰임:names[i.goal],요청매체:i.medium,제외:i.omit},후보:candidates};
@@ -1091,36 +1096,53 @@ request는 이번 사용자 말에서만 4~100자를 그대로 복사한다. 짧
 // 남은 분량을 작품별로 돌아가며 쓴다. 대목 본문과 출처는 중간에서 자르지 않는다.
 function reviewPool(q,h,i,selected,ranks,reserve=[]){
  const works=new Set(selected.map(d=>d.work)),seen=new Set(selected.map(d=>d.id));
+ for(const d of reserve)works.add(d.work);
  const eligible=d=>works.has(d.work)&&!seen.has(d.id)&&!!d.context?.body&&permitted(d,i);
  const query=[i.carry,q,i.task,...i.angles].join(' ');
- const order=window.LAB_FIND(query,ranks,eligible,docs.length).list;
- // Keep purely semantic candidates in the expansion, even without a literal keyword hit.
- const priority=new Map()
- function score(id,bonus){priority.set(id,(priority.get(id)||0)-bonus)}
- order.forEach(({id},idx)=>score(id,1/(10+idx)))
- let pos=0
- for(const id of ranks)if(byId.has(id)&&eligible(byId.get(id)))score(id,1/(10+pos++))
- // Expand by work in round-robin order. Strong alternatives get their own neighbouring evidence.
- for(const d of reserve)works.add(d.work);
+ // 주후보와 예비 후보 모두 작품 안에서 순위를 계산한다. 다른 작품의 길이에 영향받지 않는다.
+ const priority=new Map();
+ function vote(ids,weight){
+  const positions=new Map();
+  for(const id of ids){
+   const d=byId.get(id);if(!d||!eligible(d))continue;
+   const place=positions.get(d.work)||0;
+   positions.set(d.work,place+1);
+   priority.set(id,(priority.get(id)||0)+weight/(4+place));
+  }
+ }
+ vote(ranks,1);
+ vote(window.LAB_FIND(query,ranks,eligible,docs.length).list.map(d=>d.id),1);
+ const requests=i.focus?.요청||[];
+ for(const r of requests){
+  const text=[r.구절,r.잠정요약].filter(Boolean).join(' ');
+  if(text)vote(window.LAB_FIND(text,[],eligible,docs.length).list.map(d=>d.id),.65/requests.length);
+ }
  const groups=[...works].map(work=>window.GUIDE_LIBRARY.records.get(work).docs.filter(eligible)
-  .sort((a,b)=>(priority.get(a.id)??Infinity)-(priority.get(b.id)??Infinity)));
- const cards=[],counts=new Map();
+  .sort((a,b)=>(priority.get(b.id)||0)-(priority.get(a.id)||0)||a.id.localeCompare(b.id)));
+ const cards=[],counts=new Map(),checked=new Set();
  let prompt=fitPrompt(q,h,cards,i);
  function append(d){
+  if(checked.has(d.id))return false;
+  checked.add(d.id);
   const next=fitPrompt(q,h,[...cards,d],i);
   if(next.input.length>15000)return false;
   prompt=next;cards.push(d);counts.set(d.work,(counts.get(d.work)||0)+1);return true;
  }
  for(const d of selected)append(d);
  // Reserve room for in-work context, then add other works directly for comparison.
- for(const d of reserve.slice(0,3))if(append(d))seen.add(d.id);
- const again=reserve.slice(3);
- for(let k=0;groups.some(group=>k<group.length);k++){
-  let added=false;
-  for(const group of groups)if(group[k]&&!seen.has(group[k].id)&&(works.size===1||counts.get(group[k].work)<5||!counts.has(group[k].work))&&append(group[k])){seen.add(group[k].id);added=true}
-  if(k===0)for(const d of again)if(!seen.has(d.id)&&append(d)){seen.add(d.id);added=true}
-  if(!added)break;
- }
+ for(const d of reserve.slice(0,3))append(d);
+ // 중복이거나 분량이 넘쳐도 다음 대목을 검토한다.
+ let first=true;
+ do{
+  for(const group of groups){
+   while(group.length&&checked.has(group[0].id))group.shift();
+   if(!group.length)continue;
+   if(works.size>1&&counts.get(group[0].work)>=5){group.length=0;continue}
+   append(group.shift());
+  }
+  if(first)for(const d of reserve.slice(3))append(d);
+  first=false;
+ }while(groups.some(group=>group.length));
  return {...prompt,cards};
 }
 function verifyFit(value,options,cards,q,i,selectionAspect,h,grades){
@@ -1306,8 +1328,16 @@ async function selectResponse(q,h,signal,progress,model=ask,safetyOnly=false,cho
   return {say,cards:[],intent:i,count:0,semantic,decision:'추천 보류',basis:'현재 자료에서 요청하신 용도와 조건을 함께 확인할 수 없었습니다.',calls:1};
  }
  progress('하이쿠가 여러 대목을 앞선 대화와 함께 읽고 있어요');
- const prepare=()=>widePrompt(q,history,i,pool);
- let text=prepare();while(text.length>14600&&pool.length){pool.pop();text=prepare()}
+ let text=widePrompt(q,history,i,pool);
+ const overflow=[];
+ if(text.length>14600){
+  const offered=pool.splice(0);
+  for(const d of offered){
+   const next=widePrompt(q,history,i,[...pool,d],true);
+   if(next.length>14600){overflow.push(d);continue}
+   pool.push(d);text=next;
+  }
+ }
  if(!pool.length)throw Error('질문을 요약해 다시 보내 주세요.');
  const selected=await model(text,signal,true);
  const result=decideResult(selected,pool,i,q);
@@ -1316,7 +1346,16 @@ async function selectResponse(q,h,signal,progress,model=ask,safetyOnly=false,cho
   pool.some(d=>d.id===id)&&!result.cards.some(d=>d.id===id)).slice(0,2):[];
  const preferred=i.media?.preferred&&['show','none'].includes(selected.action)?pool.filter(d=>preferredDoc(d,i)&&!result.cards.some(c=>d.id===c.id)).slice(0,1).map(d=>d.id):[];
  const strong=(i.catalogueHits||[]).filter(id=>pool.some(d=>d.id===id)&&!result.cards.some(c=>c.id===id)).slice(0,2);
- const reserve=weave(others,[...backstop,...preferred,...(['show','none'].includes(selected.action)?strong:[])],0,6);
+ // 첫 검토에서 분량으로 빠진 대목 중 선정된 작품의 대목과 상위 검색 결과를 재검토한다.
+ const rescue=[];
+ if(['show','none'].includes(selected.action)&&overflow.length){
+  const missed=new Map(overflow.filter(d=>permitted(d,i)&&d.context?.body).map(d=>[d.id,d]));
+  const ranked=ranks.filter(id=>missed.has(id));
+  const sibling=ranked.find(id=>result.cards.some(c=>c.work===missed.get(id).work));
+  if(sibling)rescue.push(sibling);
+  if(ranked.length&&ranks.indexOf(ranked[0])<pool.length)rescue.push(ranked[0]);
+ }
+ const reserve=weave(others,[...backstop,...preferred,...rescue,...(['show','none'].includes(selected.action)?strong:[])],0,6);
  if(!result.cards.length&&!reserve.length)return {...result,intent:i,count:pool.length,semantic,relation,calls:2+relation.calls};
  progress('질문과 실제 대목이 맞는지 다시 읽고 있어요');
  // 분류가 틀려도 재검토는 바로 앞 사용자의 말을 대조할 수 있다. 새 주제와 안전 대화는 분리한다.

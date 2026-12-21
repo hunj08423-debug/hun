@@ -24,8 +24,11 @@
 
   // 이 모델 버전을 받기로 한 브라우저에서만 캐시를 읽는다.
   // 주소의 옵션, 채팅창 열기, 질문 전송만으로는 대용량 파일을 받지 않는다.
-  const preferenceKey="qp-guide-e5-q8-v1", cacheName="cc-guide-e5-q8-v1";
-  function create(documents, useIndex=false, passages=null) {
+  const preferenceKey="qp-guide-e5-q8-v1";
+  function create(documents, useIndex=false, passages=null, model='E5') {
+    const kure=model==='KURE-v2'&&!!passages;
+    const preferenceKey=kure?'qp-guide-kure-v2-1':'qp-guide-e5-q8-v1';
+    const cacheName=kure?'cc-guide-kure-v2-1':'cc-guide-e5-q8-v1';
     const mode=new URLSearchParams(location.search).get("hybrid");
     const supported=mode!=="0" && !!global.Worker && !!global.crypto?.subtle &&
       /^https?:$/.test(location.protocol==="about:" && location.href==="about:srcdoc" ? new URL(document.baseURI).protocol : location.protocol) && (mode==="1" || !(navigator.deviceMemory<=2));
@@ -87,9 +90,9 @@
         const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(rows)));
         if(run!==generation)return;
         if(Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join("")!==passages.catalog)return fail("catalog");
-        unit={ids:rows.map(row=>row[0]),sha256:passages.sha256};
+        unit={ids:rows.map(row=>row[0]),sha256:passages.sha256,catalog:passages.catalog};
       }
-      worker=new Worker(new URL("guide-model/rank-worker.mjs?v=20261218.1",document.baseURI),{type:"module"});
+      worker=new Worker(new URL(kure?"guide-model/kure-v2-1/worker.mjs":"guide-model/rank-worker.mjs?v=20261218.1",document.baseURI),{type:"module"});
       worker.onerror=()=>fail("worker");
       worker.onmessageerror=()=>fail("message");
       worker.onmessage=({data})=>{
@@ -140,7 +143,7 @@
       return new Promise(resolve=>{
         const id=++seq;
         const abort=()=>finish(null);
-        const timeout=setTimeout(abort,passages?10000:1500);
+        const timeout=setTimeout(abort,kure?30000:passages?10000:1500);
         const finish=ids=>{
           if(!pending.delete(id))return;
           clearTimeout(timeout);
@@ -172,7 +175,7 @@
       warm:()=>prepare(false),download:()=>prepare(true),pause,remove,subscribe,
       later:()=>{if(!preference)remember("later")},
       sync(value){preference=value||"";if(preference!=="on")stop("idle")},
-      rank,releaseLater,supported,preferenceKey,
+      rank,releaseLater,supported,preferenceKey,model,
       disable(){stop("idle");remember("later");emit()},
       get status(){return status},get reason(){return reason},get preference(){return preference},
       get progress(){return progress},get downloading(){return saving},get completed(){return completed}
@@ -284,6 +287,6 @@
     });
     return {open,collapse:()=>expand(false)};
   }
-  const createForIds=(ids,passages)=>create(()=>ids().map(id=>({id})),true,passages);
+  const createForIds=(ids,passages,model)=>create(()=>ids().map(id=>({id})),true,passages,model);
   global.ASK_HYBRID={create,createForIds,fuse,bind};
 })(window);
