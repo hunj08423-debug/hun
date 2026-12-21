@@ -1030,6 +1030,8 @@ dialog#sheet::backdrop { background: rgba(27, 26, 23, .5); }
 .sp-row { display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center; width: 100%; padding: 12px 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; cursor: pointer; }
 .sp-row:hover b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .sp-mini { display: block; width: 44px; }
+.sp-linked .sp-detail { grid-column: 2 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 0; border: 0; background: none; text-align: left; color: inherit; font: inherit; cursor: pointer; }
+.sp-linked .sp-mini img { object-fit: contain; }
 .sp-mini .bk, .sp-mini .sp-web { width: 44px; height: auto; aspect-ratio: 2 / 3; }
 .sp-mini .bk.real { height: auto; }
 .sp-rt b { display: block; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
@@ -1897,6 +1899,7 @@ const REAL_COVER = {
   /* 삼인 허락(2026-12-21). 예스24에 공개된 앞표지 두 점, 원본 270 × 400. */
   "book-dever-lives": { src: "https://christculture.net/_read/n/img/library/book-dever-lives.jpg", h: 593, pub: "삼인", link: "https://www.yes24.com/product/goods/114297446", linkLabel: globalThis.CC_read_library[560] },
   "book-dever-origins": { src: "https://christculture.net/_read/n/img/library/book-dever-origins.jpg", h: 593, pub: "삼인", link: "https://www.yes24.com/product/goods/91775522", linkLabel: globalThis.CC_read_library[560] },
+  "book-mcguckin-orth": { src: "https://christculture.net/_read/n/img/library/book-mcguckin-orth.jpg", h: 575, pub: "Wiley-Blackwell", link: "https://www.wiley.com/en-us/shop/general-introductory-religion-theology/the-orthodox-church-an-introduction-to-its-history-doctrine-and-spiritual-culture-p-9781444337310", linkLabel: "Wiley ↗", linkCover: true },
   "book-theodicy": { src: "https://christculture.net/_read/n/img/library/book-theodicy.jpg", item: "242427147" },
   "book-women": { src: "https://christculture.net/_read/n/img/library/book-women.jpg", item: "127690239" },
   "book-spectrum": { src: "https://christculture.net/_read/n/img/library/book-spectrum.jpg", series: "78431", alt: globalThis.CC_read_library[561], note: globalThis.CC_read_library[562] },
@@ -1941,7 +1944,7 @@ const REAL_COVER = {
   "book-wright-revolution": { src: "https://christculture.net/_read/n/img/library/book-wright-revolution.jpg", item: "191928504", h: 638, pub: "비아토르" },
   /* 2026-12-15 지훈님 요청(09:26 'Via 출판사에서 표지 이미지 허가 나왔네요. 앞으로도 같은 방식으로 써도 된다고 하십니다'): 비아 민경찬 편집장이 메일(12-15 08:55)로 '온라인 서점에 공개된 표지를 받아쓰시면 될 것 같습니다. 앞으로도 같은 방식으로 하셔도 됩니다'라고 허락함 → 알라딘 표지(cover500)를 자르지 않고 400px로만 줄여 씀. 앞으로 소개할 비아 책도 다시 묻지 않고 같은 방식으로 씀 */
   "book-pelikan-bible": { src: "https://christculture.net/_read/n/img/library/book-pelikan-bible.jpg", item: "338765505", h: 571, pub: "비아" },
-  /* 2026-12-15 지훈님 요청(12:32 '메일이 왔네요. 확인 부탁드려요' · 12:33 '죠이북스는 동의하신 것 같아서, 넣도록 하죠. 내려달라고 하면 그때 내리고요'): 표지 허락 메일 — 책과함께(09:44, 앞표지 파일을 보내 줌) · 부흥과개혁사(09:47 '온라인 서점에 등록된 이미지 사용하시고 말씀해 주신 방법에 맞춰서 사용하시면 문제 없겠습니다') · 도서출판 좋은씨앗(10:06 — 출처는 '표지 제공: 도서출판 좋은씨앗', 링크는 좋은씨앗 도서 안내 페이지 litt.ly/goodseed_book, 앞으로 다른 책도 같은 조건이면 되지만 실을 때마다 책 제목을 메일로 알리기) · 성서침례대학원대학교출판부(10:41 '온라인 서점에 등록된 이미지 … 향후 저희 책 소개를 하여 주실 때에도 동일한 방식으로') · 죠이북스(10:53 '네 형제님 귀한 일 하십니다' — 두 번째 책을 여쭌 메일의 답으로 보고 싣기로 함, 내려 달라고 하면 내림) → 책과함께는 보내 준 앞표지 파일을, 나머지는 알라딘 표지(cover500)를 자르지 않고 400px로만 줄여 씀 · 『천년왕국이란 무엇인가』는 알라딘 표지가 가로 200px뿐이라 교보문고 표지(458px)를 씀 */
+  /* 2026-12-15 지훈님 요청(12:32 '메일이 왔네요. 확인 부탁드려요' · 12:33 '죠이북스는 동의하신 것 같아서, 넣도록 하죠. 내려달라고 하면 그때 내리고요'): 표지 허락 메일 — 책과함께(09:44, 앞표지 파일을 보내 줌) · 부흥과개혁사(09:47 '온라인 서점에 등록된 이미지 사용하시고 말씀해 주신 방법에 맞춰서 사용하시면 문제 없겠습니다') · 도서출판 좋은씨앗(10:06 — 출처는 '표지 제공: 도서출판 좋은씨앗', 링크는 좋은씨앗 도서 안내 페이지 litt.ly/goodseed_book, 앞으로 다른 책도 같은 조건이면 되지만 실을 때마다 책 제목을 메일로 알리기) · 성서침례대학원대학교출판부(10:41 '온라인 서점에 등록된 이미지 … 향후 저희 책 소개를 하여 주실 때에도 동일한 방식으로') → 책과함께는 보내 준 앞표지 파일을, 나머지는 알라딘 표지(cover500)를 자르지 않고 400px로만 줄여 씀 · 『천년왕국이란 무엇인가』는 알라딘 표지가 가로 200px뿐이라 교보문고 표지(458px)를 씀 */
   "book-gordon-bible": { src: "https://christculture.net/_read/n/img/library/book-gordon-bible.jpg", item: "397703980", h: 592, pub: "책과함께" },
   "book-mill3": { src: "https://christculture.net/_read/n/img/library/book-mill3.jpg", item: "11236245", h: 594, pub: "부흥과개혁사" },
   "book-soul": { src: "https://christculture.net/_read/n/img/library/book-soul.jpg", item: "11150620", h: 590, pub: "부흥과개혁사" },
@@ -1951,7 +1954,6 @@ const REAL_COVER = {
   "book-heiser-super": { src: "https://christculture.net/_read/n/img/library/book-heiser-super.jpg", h: 646, pub: globalThis.CC_read_library[565], link: "https://litt.ly/goodseed_book", linkLabel: globalThis.CC_read_library[566] },
   "book-heiser-unseen": { src: "https://christculture.net/_read/n/img/library/book-heiser-unseen.jpg", h: 616, pub: globalThis.CC_read_library[565], link: "https://litt.ly/goodseed_book", linkLabel: globalThis.CC_read_library[566] },
   "book-rapture3": { src: "https://christculture.net/_read/n/img/library/book-rapture3.jpg", item: "215312358", h: 588, pub: globalThis.CC_read_library[567] },
-  "book-baker-green": { src: "https://christculture.net/_read/n/img/library/book-baker-green.jpg", item: "37554169", h: 592, pub: "죠이북스" },
   /* 2026-12-15 지훈님 요청(17:57 '출판사분께 또 메일이 왔을거예요. 표지 사용 허가 나왔으니 확인 부탁드려요' · 18:00 표지 파일 받기 '네 받으셔도 됩니다'): 복있는사람이 메일(12-15 16:40)로 '표지 이미지는 사용하셔도 좋습니다' — 12-15 09:36에 여쭌 두 권(『성도의 공동생활』 · 『기독교 역사의 결정적 순간들』). 알라딘 cover500(k082839920_2.jpg 500×725 · k962131736_1.jpg 500×750)을 자르지 않고 400px로만 줄였어요. '앞으로도 같은 방식'이라는 말은 없어서 복있는사람 책을 새로 실을 때는 다시 여쭤요 */
   "book-bonhoeffer": { src: "https://christculture.net/_read/n/img/library/book-bonhoeffer.jpg", item: "302962678", h: 580, pub: "복있는사람" },
   "book-noll-turning": { src: "https://christculture.net/_read/n/img/library/book-noll-turning.jpg", item: "405967502", h: 600, pub: "복있는사람" },
@@ -2788,13 +2790,23 @@ function spItem(it) {
   if (ch) return `<span class="sp-it"><span class="sp-ch" style="--bc:${b.band};--bd:${b.ink}"><span class="cb"><span class="ck">${esc(b.title)}</span><span class="cn">${ch}<small>장</small></span><span class="cw">${esc(name)}</span></span></span></span>`;
   if (id === "web-coresci") return `<span class="sp-it" style="--ar:.74">${spWeb(id)}</span>`;
   const rc = REAL_COVER[id];
+  // The decorative, non-linkable scale uses a text spine when publisher links are required.
+  if (rc?.linkCover) return `<span class="sp-it" style="--ar:.667">${spCover(b)}</span>`;
   return `<span class="sp-it" style="--ar:${rc ? (400 / (rc.h || 592)).toFixed(3) : ".667"}">${rc || (RES[id] && BOOKS.includes(id)) ? cover(id) : spCover(b)}</span>`;
 }
 function spRow(it) {
   const [id, ch, name] = it;
   if (!ch && RES[id]) { const r = RES[id]; return `<button class="sp-row" type="button" data-res="${id}"><span class="sp-mini">${spMini(id)}</span><span class="sp-rt"><b>${esc(r.title)}</b><small>${esc(r.by)}</small><span class="sp-tag rec">추천 자료</span></span><span class="go" aria-hidden="true">→</span></button>`; }
   const b = SPEC_BOOKS[id];
-  return `<button class="sp-row" type="button" data-spb="${id}"${ch ? ` data-spch="${ch}"` : ""}><span class="sp-mini">${spMini(id)}</span><span class="sp-rt"><b>${esc(ch ? name : b.title)}</b><small>${ch ? `『${esc(b.title)}』 ${ch}장 · ${esc(b.pub)}` : esc(b.by)}</small><span class="sp-tag">둘러보기용</span></span><span class="go" aria-hidden="true">→</span></button>`;
+  const rc = REAL_COVER[id];
+  const details = `<span class="sp-rt"><b>${esc(ch ? name : b.title)}</b><small>${ch ? `『${esc(b.title)}』 ${ch}장 · ${esc(b.pub)}` : esc(b.by)}</small><span class="sp-tag">둘러보기용</span></span><span class="go" aria-hidden="true">→</span>`;
+  if (rc?.linkCover && rc.link && !ch) {
+    return `<div class="sp-row sp-linked">
+      <a class="sp-mini" href="${esc(rc.link)}" aria-label="${esc(rc.linkLabel)}" title="${esc(rc.linkLabel)}" target="_blank" rel="noopener noreferrer">${spMini(id)}</a>
+      <button type="button" class="sp-detail" data-spb="${id}">${details}</button>
+    </div>`;
+  }
+  return `<button class="sp-row" type="button" data-spb="${id}"${ch ? ` data-spch="${ch}"` : ""}><span class="sp-mini">${spMini(id)}</span>${details}</button>`;
 }
 function spPanel(c, t) {
   const src = [...(c.src || []), ...(t.src || [])];
@@ -2889,10 +2901,11 @@ function spOpenBook(id, ch) {
   const b = SPEC_BOOKS[id]; if (!b) return; const rc = REAL_COVER[id], t = SPEC[SP_T];
   const c = ch ? [...t.cols, ...(t.off ? [t.off] : [])].find(x => x.items.some(it => it[0] === id && it[1] === +ch)) : null;
   const it = c ? c.items.find(x => x[0] === id && x[1] === +ch) : null;
+  const front = rc ? `<img src="${rc.src}" alt="『${esc(b.title)}』 표지" width="400" height="${rc.h || 592}" loading="lazy" decoding="async">` : "";
   openSheet("생각의 스펙트럼", `<p class="kick">둘러보기용 책 · 추천 책장에는 없어요</p>
     ${it ? `<p class="rq">${esc(it[2])} — ${ch}장 · ${esc(c.n)}</p>` : ""}
     <h3 id="shT">${esc(b.title)}</h3><p class="who">${esc(b.by)}</p>
-    ${rc ? `<figure class="rcover"><img src="${rc.src}" alt="『${esc(b.title)}』 표지" width="400" height="${rc.h || 592}" loading="lazy" decoding="async"><figcaption>${esc(creditOf(id))}</figcaption></figure>` : ""}
+    ${rc ? `<figure class="rcover">${rc.linkCover && rc.link ? `<a href="${esc(rc.link)}" target="_blank" rel="noopener noreferrer">${front}</a>` : front}<figcaption>${esc(creditOf(id))}</figcaption></figure>` : ""}
     <div class="shs"><h4>이런 책이에요</h4><p style="margin:0">${esc(b.note)}</p></div>
     <p class="protect"><b>${b.nos ? "추천 책장에는 넣지 않았어요" : "추천 책장에서는 내렸어요"}</b>${esc(b.why)} 여러 생각을 둘러보는 이 자리에만 놓았어요.</p>
     <div class="shs"><dl class="info"><div><dt>어떤 입장</dt><dd>${esc(b.v)}</dd></div><div><dt>조심할 점</dt><dd>${esc(b.care)}</dd></div></dl></div>
