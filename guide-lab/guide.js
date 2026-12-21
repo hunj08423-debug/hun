@@ -94,12 +94,16 @@ function limitText(i){
 const bookOrVideo=s=>/책|도서|단행본|입문서|전문서|학술서|읽는 자료|읽을 글/.test(s)?'book':/영상|강의|유튜브/.test(s)?'video':null;
 const alternative=/다른\s*(?:저자|작가|강사|분의|도서|책|자료|영상|동영상|강의|작품|걸(?:로)?|것|거|건(?=\s|요|도|$)|하나)|(?:그|이|앞|첫|두|세|저|아까|방금|번째|번)\s*(?:자료|작품|책|영상|강의|거|것)(?:은|는|을|를)?\s*(?:빼|제외|말고|대신)|(?:한\s*(?:권|편|개)|하나)\s*더\s*(?:추천|소개|골라|찾|있)/;
 const changeMind=/(?:다시|이제|이번엔|그냥|역시).{0,18}(?:포함|넣어|괜찮|상관없)|(?:제외|제한).{0,5}(?:취소|해제|풀어)|(?:도|라도)\s*(?:괜찮|포함|넣어)/;
+const previousPick=/(처음|방금|아까|직전(?:에)?|앞서|먼저)\s*(?:에\s*)?(?:추천|소개|골라|알려|보여)(?:해)?\s*(?:주신|준|한|하신|줬던|했던|드린|준\s*그)\s*(?:편|권|영상|작품|강의|자료|책|것|거)(?:은|는|을|를)?\s*(?:말고|빼|대신|제외)/;
+const otherAuthor=/다른\s*(?:저자|작가|강사|분의)(?!(?:의)?\s*(?:책|영상|강의|자료)?(?:도|은|는|을|를)?\s*(?:말고|빼|제외|필요\s*없|원치|추천하지))/;
 function turnSignals(q,h){
  const last=h.at(-1);
  const valid=last&&!last.safety&&last.calls!==0&&!window.ASK_THREAD.fresh(q);
  const compare=/비교|차이|대조|어떻게\s*달라/.test(q)&&!/(?:새로|다시|다른).{0,14}(?:추천|찾아|소개)/.test(q);
  const inside=/(?:이|그)\s*(?:책|영상|자료|강의)(?:에서|에|의|안).{0,15}(?:언급|인용|나오는|소개한|등장)|(?:다른\s*(?:책|영상|자료|강의)).{0,6}(?:언급|인용|나오|등장)/.test(q);
- const replace=!inside&&!compare&&alternative.test(q)&&!/(?:다른\s*(?:책|자료|영상|강의)).{0,6}(?:말고|필요\s*없|원치|추천하지)/.test(q);
+ // A rejected alternative in one clause does not negate the requested author in another.
+ const replace=!inside&&!compare&&(previousPick.test(q)||otherAuthor.test(q)||
+  alternative.test(q)&&!/(?:다른\s*(?:저자|작가|강사|책|자료|영상|강의)).{0,6}(?:말고|필요\s*없|원치|추천하지)/.test(q));
  const correction=/정정|잘못\s*(?:알|이해|짚|찾)|(?:여쭤|물어|문의|부탁|요청|얘기|말씀).{0,14}(?:는데|잖|했지)|(?:왜|무슨).{0,10}(?:나오|이야기|상관|관련)|(?:앞|아까|이미|벌써).{0,15}(?:잖아요|봤|읽었|했어)|(?:아닌데|아니고요|아니라|말한\s*건|묻는\s*건)/.test(q);
  const switchType=/(?:책|도서|영상|강의)(?:은|는)?\s*(?:말고|대신|빼고).{0,32}(?:책|도서|영상|강의)/.test(q);
  const retry=valid&&(replace||correction||switchType||changeMind.test(q)||/같은\s*(?:고민|주제|조건|내용)|그\s*(?:부분|점|조건|주제|문제)(?:에|을|이|만|도)|^그럼.{0,9}(?:책|영상|강의)(?:은|으로|로|도)/.test(q));
@@ -133,7 +137,7 @@ function workFilters(i,q,h,choices,signal){
  }
  if(release&&/(?:모두|전부|다시\s*다|제외\s*(?:조건)?\s*(?:취소|해제))/.test(q)){works.clear();authors.clear()}
  if(release&&/(?:그|이|앞|첫|아까)\s*(?:책|자료|영상|강의)/.test(q))for(const id of recent)works.delete(id);
- if(signal.replace&&/다른\s*(?:저자|작가|강사|분의)/.test(q)&&!byAuthor.size){
+ if(signal.replace&&otherAuthor.test(q)&&!byAuthor.size){
   for(const id of recent){const a=norm(records.get(id)?.author);if(a)byAuthor.add(a)}
  }
  for(const author of byAuthor)authors.add(author);
@@ -141,7 +145,9 @@ function workFilters(i,q,h,choices,signal){
  const index=q.match(/(첫|두|세|마지막|\d+)\s*(?:번\s*째|번|째)?\s*(?:책|영상|자료|강의|작품)(?:은|는|을|를)?\s*(?:말고|빼|대신|제외)/);
  if(signal.replace&&!named.size&&!byAuthor.size){
   const at=index&&(index[1]==='마지막'?groups.length:({첫:1,두:2,세:3})[index[1]]||Number(index[1]));
-  for(const id of at?[groups[at-1]]:recent)if(id)works.add(id);
+  const prior=previousPick.exec(q);
+  const first=prior?.[1]==='처음'&&h.slice(-4).find(t=>!t.safety&&t.cards?.length)?.cards[0]?.work;
+  for(const id of first?[first]:at?[groups[at-1]]:recent)if(id)works.add(id);
  }
  // An already read work is not a ban on every work by its author.
  i.omit=i.omit.filter(s=>{
