@@ -159,12 +159,13 @@ function showWait(task){
   box.append(label);
  }
  log.append(box);
+ pcDesk?.waitFor?.(box);
  window.guideWaitState?.('pending');
  let phase=0;
  return (message,i,step)=>{
   if(active!==task||task.ctrl.signal.aborted)return;
   phase=Math.max(phase,step??(i?1:0));
-  stage.textContent=message;
+  stage.textContent=pcDesk?.waitMessage?.(message,i)??message;
   Array.from(lights.children).forEach((light,n)=>light.className=n<phase?'done':n===phase?'current':'');
   if(!i||task.work)return;
   const who=i.dual?'아이와 함께 볼 자료와 어른이 먼저 볼 자료':i.minorSelf?'내가 볼 자료':

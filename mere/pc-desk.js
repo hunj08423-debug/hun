@@ -3,6 +3,32 @@ window.createGuideDesk=function(components){
 'use strict';
 const {$,el,link,button,mark,thumbnail,show,review,log,records}=components;
 let enabled=false,work=null;
+// 한 질문의 대기 카드가 살아 있는 동안에만 같은 영화를 유지한다.
+let films,loadingFilms,waiting,player;
+function syncFilm(){
+ if(!enabled||!waiting){
+  player?.dispose();
+  player=null;
+  if(!enabled)return;
+ }
+ if(!loadingFilms){
+  loadingFilms=import('./pc-wait.js?v=1').then(async module=>{
+   await module.stylesReady;
+   films=module.createWaitFilms({el,button});
+   syncFilm();
+  }).catch(()=>{loadingFilms=null});
+ }
+ if(films&&!player&&waiting?.isConnected){
+  try{player=films.mount(waiting)}catch{/* 그림을 못 그려도 원래 검색 화면은 유지한다. */}
+ }
+}
+function waitFor(box){
+ if(waiting===box)return;
+ player?.dispose();
+ player=null;
+ waiting=box;
+ if(enabled)syncFilm();
+}
 const cards=new WeakMap();
 const wide=matchMedia('(min-width: 960px)');
 const desk=el('aside','desk'), deskPages=el('div','deskPages'),deskTabs=el('nav','deskTabs');
@@ -142,6 +168,7 @@ function setEnabled(on){
  if(enabled===on)return;
  enabled=on;
  $('pcDeskStyle').media=on?'all':'not all';
+ syncFilm();
  changeBook.hidden=!on||!work;
  for(const box of log.querySelectorAll('.collection>.card'))arrange(box,on);
  for(const line of log.querySelectorAll('.changeLine'))line.hidden=!on;
@@ -163,7 +190,9 @@ wide.addEventListener('change',layoutDesk);
 return {
  get enabled(){return enabled},
  setEnabled,select,transitionLine,
- setBusy(busy){changeBook.disabled=busy},
+ waitFor,
+ waitMessage(message,intent){return player?.message(message,intent)??message},
+ setBusy(busy){changeBook.disabled=busy;if(!busy)waitFor(null)},
  register(box,key){cards.set(box,{key});if(enabled)arrange(box,true)},
  openFor(rec,mode,id){
    if(!enabled||!wide.matches||work!==rec.work)return false;
