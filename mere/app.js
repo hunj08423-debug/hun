@@ -270,7 +270,7 @@ function loadRows(data,fromShelf=false){
  select(data.work);sync();
  if(rows.length||interrupted){
   const message=fromShelf?'보관함에서 지난 답변을 열었어요. 여기서 이어서 질문하셔도 좋아요.':
-   interrupted&&jobs?.valid(data.ticket)&&!g.off()?'이 탭에서 진행하던 질문의 답변을 확인하고 있어요.':
+   interrupted&&jobs?.valid(data.ticket)&&!g.off()?'이 탭에서 진행하던 질문을 불러왔어요.':
    interrupted?'이전 검색이 중단됐어요. 입력창의 질문을 확인한 뒤 보내기를 눌러 주세요.':'이 탭에서 나눈 대화를 불러왔어요.';
   const note=el('p','restored',message);
   if(fromShelf)log.prepend(note);else log.append(note);
@@ -641,6 +641,7 @@ async function sendQuestion(resume){
  if(!local&&!help&&!resume&&!begin(task))return;
  if(local||help||resume){task.ctrl=new AbortController();active=task;error()}
  if(!help&&!local&&jobs)task.ticket=resume||jobs.create(task);
+ task.confirm=()=>{if(active===task)checkpoint()};
  task.noWorker=()=>{
   if(active!==task)return;
   task.ticket=null;checkpoint();

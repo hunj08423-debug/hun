@@ -5,7 +5,7 @@
 const sw=navigator.serviceWorker;
 if(!sw||!window.isSecureContext||!window.crypto?.subtle||!window.indexedDB)return;
 const scope=new URL('guide-lab.html',document.baseURI).href;
-const registration=sw.register('guide-session-sw.js?v=28a',{scope,updateViaCache:'none'}).then(async reg=>{
+const registration=sw.register('guide-session-sw.js?v=28b',{scope,updateViaCache:'none'}).then(async reg=>{
  if(!reg.active)await sw.ready;
  return reg;
 }).catch(()=>null);
@@ -13,14 +13,14 @@ function create({work,all,audience}){
  const token=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
  const engine=window.GUIDE_CHAT.engine;
  const kure=engine?.preference==='on'&&engine.status!=='fallback';
- return {token,work,all,audience:audience?.ids?{...audience,ids:[...audience.ids]}:audience,
+ return {token,queued:true,work,all,audience:audience?.ids?{...audience,ids:[...audience.ids]}:audience,
   kure:!!kure,bge:!!window.GUIDE_RERANK?.enabled()};
 }
 const valid=ticket=>/^[a-f0-9]{64}$/.test(ticket?.token);
 const fallback='이 브라우저에서는 검색을 계속할 수 없었어요. 질문을 확인한 뒤 다시 보내 주세요.';
 async function run(task,history,progress,fallbackRun){
  const {q,ticket,resuming}=task,signal=task.ctrl.signal;
- const reg=await Promise.race([registration,new Promise(resolve=>setTimeout(resolve,2500))]);
+ const reg=await Promise.race([registration,new Promise(resolve=>setTimeout(resolve,task.until?10000:2500))]);
  signal.throwIfAborted();
  if(!reg?.active){
   if(resuming)throw Error(fallback);
@@ -69,6 +69,9 @@ async function run(task,history,progress,fallbackRun){
     watch();
     switch(data.type){
      case 'attached':started=true;break;
+     case 'stored':
+      if(ticket.queued){delete ticket.queued;task.confirm?.()}
+      break;
      case 'progress':progress(data.text,data.intent,data.step);break;
      case 'storage':task.noWorker();break;
      case 'missing':

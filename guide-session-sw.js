@@ -35,11 +35,17 @@ async function save(job){
  const iv=crypto.getRandomValues(new Uint8Array(12));
  const bytes=encoder.encode(JSON.stringify(job.state));
  const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},job.key,bytes);
- if(job.until===until&&!job.ctrl.signal.aborted)await database(store=>store.put({until,data,iv},job.id));
+ if(job.until!==until||job.ctrl.signal.aborted)return;
+ await database(store=>store.put({until,data,iv},job.id));
+ if(!job.saved&&job.until&&!job.ctrl.signal.aborted){
+  job.saved=true;
+  send(job,{type:'stored'});
+ }
 }
 async function load(job){
  const row=await database(store=>store.get(job.id));
- if(!row||row.until<=Date.now())throw Error('expired');
+ if(!row)return null;
+ if(row.until<=Date.now())throw Error('expired');
  const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:row.iv},job.key,row.data);
  return JSON.parse(new TextDecoder().decode(bytes));
 }
@@ -70,6 +76,7 @@ function attach(job,port){
   }
  };
  send(job,{type:'attached'});
+ if(job.saved)send(job,{type:'stored'});
  if(job.last)send(job,job.last);
  if(job.waiting)send(job,job.waiting.request);
  if(job.final)send(job,job.final);
@@ -130,11 +137,16 @@ async function run(job,data){
   job.key=await crypto.subtle.importKey('raw',fromHex(ticket.token),'AES-GCM',false,['encrypt','decrypt']);
   job.id=await digest(ticket.token);
   const fingerprint=await digest(JSON.stringify([q,ticket.work,ticket.all,ticket.audience,ticket.kure,ticket.bge]));
-  if(resume){
-   job.state=await load(job);
+  // A first visit can end before the worker finishes installing. Only an
+  // unacknowledged submission may start if no saved job exists.
+  if(resume)job.state=await load(job);
+  if(job.state){
    if(job.state.fingerprint!==fingerprint)throw Error('changed');
+   job.saved=true;
+   send(job,{type:'stored'});
    job.replaying=true;
   }else{
+   if(resume&&ticket.queued!==true)throw Error('missing');
    job.state={fingerprint,responses:{},ranks:{}};
    await checkpoint(job);
   }
