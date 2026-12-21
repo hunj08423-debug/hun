@@ -49,7 +49,9 @@ function makeFinder(docs,links){
    labels.push([work,k]);
   }
   const named=distinct(labels.filter(([,k])=>!labels.some(([,l])=>l!==k&&l.includes(k))).map(x=>x[0])).filter(x=>!removed.has(x));
-  const negated=/제외|빼\s*주|관심\s*없|원하지\s*않|아니[에예]요/.test(q);
+  // A question about exclusion from a canon is a topic, not an instruction to skip a work.
+  const polarity=q.replace(/정경에서\s*제외(?:하면|되면|된|했|되었)/g,'');
+  const negated=/제외|빼\s*주|관심\s*없|원하지\s*않|아니[에예]요/.test(polarity);
   const only=/(?:^|\s)한\s*(?:곳|군데|대목)|하나만|만\s*(?:알려|보여|듣고|찾아)/.test(q);
   const sequence=/각각|나란히|둘\s*다|두\s*(?:곳|가지|장면|대목)|이어\s*(?:서|보|읽|듣)|어떻게\s*(?:달라|바뀌|연결|넘어)|부터.{2,}까지|처음.{0,15}나중|뒤.{1,30}(?:바뀌|넘어)|(?:고|뒤)[, ]+.{2,35}(?:지도|도)\s*(?:알고|찾|듣|보)|(?:과|와)\s*.{1,22}(?:함께|같이)\s*(?:보|읽|듣)/.test(q);
   const two=!negated&&!only&&(sequence||/함께|같이|비교|(?:비유|예|사례)로\s*어떻게/.test(q));

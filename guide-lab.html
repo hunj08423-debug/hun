@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="자료 길잡이">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>자료 길잡이 · 책과 영상 찾기</title>
+<title>자료 길잡이 · 책과 영상, 웹 자료 찾기</title>
 <link rel="stylesheet" href="mere/mere.css?v=28a">
 <!-- 2026-12-19 지훈님 요청. 내장 대화에서만 모바일 카드와 접이식 질문 도구를 켠다. -->
 <link rel="stylesheet" href="mere/reading-view.css?v=rd1-17">
@@ -29,19 +29,21 @@
 <script defer crossorigin="anonymous" src="https://christculture.net/_read/n/guide-lab/uses.js?v=1"></script>
 <script defer crossorigin="anonymous" src="https://christculture.net/_read/n/data/context.js?v=1"></script>
 <script defer src="guide-lab/contexts.js?v=rd1-1"></script>
-<script defer src="guide-lab/finder.js?v=28a"></script>
-<script defer src="guide-lab/thread.js?v=28a"></script>
+<script defer crossorigin="anonymous" src="https://christculture.net/_read/n/guide-lab/edition-ebb73eb29ba8.js"></script>
+<script defer src="guide-lab/evidence.js?v=29e"></script>
+<script defer src="guide-lab/finder.js?v=29e"></script>
+<script defer src="guide-lab/thread.js?v=29e"></script>
 <script defer src="guide-lab/bge.js?v=26a"></script>
-<script defer src="guide-lab/librarian.js?v=28a"></script>
-<script defer src="guide-lab/guide.js?v=28a"></script>
-<script defer src="mere/reader.js?v=28a"></script>
+<script defer src="guide-lab/librarian.js?v=29e"></script>
+<script defer src="guide-lab/guide.js?v=29e"></script>
+<script defer src="mere/reader.js?v=29e"></script>
 <script defer src="mere/reading-view.js?v=rd1-19"></script>
 <script defer src="mere/pc-desk.js?v=rd1-25b-covers1"></script>
 <script defer src="mere/mobile-desk.js?v=rd1-19"></script>
 <script defer src="mere/continuity.js?v=28a"></script>
-<script defer src="mere/background.js?v=28b"></script>
+<script defer src="mere/background.js?v=29e"></script>
 <script defer src="mere/notebook.js?v=rd1-25a"></script>
-<script defer src="mere/app.js?v=28b"></script>
+<script defer src="mere/app.js?v=29e"></script>
 </head>
 <body data-start="B">
 <header>
@@ -61,7 +63,7 @@
 <section id="hello">
 <img src="mere/lantern.svg" width="76" height="76" alt="">
 <h1>어떤 자료를 찾으세요?</h1>
-<p class="lead">선정 기준을 통과한 책과 영상에서 찾아드려요.</p>
+<p class="lead">선정 기준을 통과한 책과 영상, 웹 자료에서 찾아드려요.</p>
 <button type="button" id="guideInstall" hidden>홈 화면에 추가</button>
 </section>
 <section id="thread" role="log" aria-label="자료 대화" aria-live="polite" aria-relevant="additions"></section>
@@ -90,7 +92,7 @@
 <div id="error" role="alert" hidden></div>
 <form id="chat">
 <div class="flex tools" id="chatTools">
-<button id="scope" type="button" aria-haspopup="dialog" title="책이나 영상을 제목이나 저자로 열기"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>제목 검색</button>
+<button id="scope" type="button" aria-haspopup="dialog" title="자료를 제목이나 저자, 기관 이름으로 열기"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>제목 검색</button>
 <details id="meaning" hidden>
 <summary><svg viewBox="0 0 24 24"><path d="m3 12 6 6L21 5"/></svg>뜻으로 찾기<span id="meaningState">꺼짐</span></summary>
 <div class="popover"><p class="tiny">KURE-v2로 질문과 뜻이 가까운 자료와 대목을 찾아요. 처음 켤 때 이 브라우저에 모델과 색인을 약 401MB 받아요. 저장된 파일은 다시 사용해요.</p>
@@ -141,7 +143,7 @@
 <thead><tr><th scope="col">📚 자료 찾기</th><th scope="col">💬 깊이 이야기하기</th></tr></thead>
 <tbody>
 <tr><td>지금 내게 필요한 자료를 찾아보고 싶어요.</td><td>궁금한 내용을 충분히 이해하고 싶어요.</td></tr>
-<tr><td>책과 영상 추천</td><td>자료에 관한 깊이 있는 대화</td></tr>
+<tr><td>책과 영상, 웹 자료 추천</td><td>자료에 관한 깊이 있는 대화</td></tr>
 <tr><td>읽을 곳과 재생 위치 안내</td><td>저자의 주장과 논리 탐구</td></tr>
 <tr><td>간결한 설명</td><td>반론과 다른 해석 검토</td></tr>
 

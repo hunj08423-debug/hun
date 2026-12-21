@@ -192,7 +192,7 @@ function catalogueText(rec,plan){
 function details(q,plan){
  const rec=records().get(plan.discuss);
  const {position,total}=videoRequest(q);
- if(!rec||rec.kind==='책'||position||!total&&!/(?:권장\s*(?:대상|연령)|언어|무료|비용)/.test(q))return;
+ if(!rec||rec.site||rec.kind==='책'||position||!total&&!/(?:권장\s*(?:대상|연령)|언어|무료|비용)/.test(q))return;
  if(/(?:내용|주제|장면|줄거리|의미|대목|이유|메시지|교훈|본문)(?:도|을|를|은|는|이|가)?\s*(?:함께|같이|간단히|자세히|어떻게|알려|설명|궁금|요약|무엇|뭐)/.test(q))return;
  if(!plan.metadataOnly&&!/(?:길이|분량|재생\s*시간)(?:와|과|랑)?\s*(?:대상|연령)?만/.test(q))return;
  const say=catalogueText(rec,plan);
@@ -200,7 +200,7 @@ function details(q,plan){
 }
 function addVideoFacts(q,plan,answer){
  const rec=records().get(plan.discuss);
- if(!rec||rec.kind==='책'||answer.safety||answer.decision==='목록 정보 확인')return answer;
+ if(!rec||rec.site||rec.kind==='책'||answer.safety||answer.decision==='목록 정보 확인')return answer;
  const {position,total}=videoRequest(q);
  if(!position&&!total)return answer;
  const parts=[...answer.parts];
@@ -239,7 +239,7 @@ function finish(q,h,answer){
   if(!records().has(c.work))continue;
   const ref={id:c.work,note:c.noteId};
   m.first.any??=ref;
-  m.first[c.kind==='책'?'book':'video']??=ref;
+  if(!c.site)m.first[c.kind==='책'?'book':'video']??=ref;
   recent.push(c.work);
  }
  if(answer.talkWork)recent.push(answer.talkWork);

@@ -56,7 +56,7 @@ window.GUIDE_LIBRARIAN=async function({q,h,i,pool,ranks,semantic,relation,model,
  for(const d of picks){
   const key=d.context.body?'part':'whole',s=body(d),text=s.slice(0,560);
   const note={번호:cards.length+1,작품:d.workName,저자:d.author,유형:d.kind,목록:verified(d),독자:readingLabel(i,d)||undefined,
-   대목:heading(d),기록:text,출처:key==='whole'?'작품 소개글만 확인':d.context.source,
+   대목:heading(d),기록:text,비교용:d.comparison||undefined,출처:key==='whole'?'작품 소개글만 확인':d.context.source,
    용도:d.fit?.slice(0,90),주의:[d.context.limit,d.bound].filter(Boolean).join(' · ').slice(0,145)};
   const length=JSON.stringify(note).length+1;
   if(length>space)continue;
@@ -64,7 +64,7 @@ window.GUIDE_LIBRARIAN=async function({q,h,i,pool,ranks,semantic,relation,model,
   if(cards.length===17)break;
  }
  if(!cards.length)return none();
- const prompt=prefix+'[자료 안내] 현재 질문과 처음 찾던 목적에 답한다. 정정한 조건 우선. 대화·수업의 실마리도 좋다. 비슷한 소재만으로 억지로 연결하지 않는다. 필수 형식, 구체적 행동·관계·장면은 확인되는 범위까지만 말한다. 자료 소개글도 주제를 소개할 수 있지만 어느 대목이나 시점이라고 단정하지 않는다. 검색문이나 질문을 자료의 근거로 삼지 않는다. 같은 자료를 제외하라는 요청과 저자를 제외하라는 요청을 구분한다. 핵심에 맞는 자료를 먼저, 추가 도움이 있을 때만 다른 대목을 고른다. 최대 작품 수를 지킨다. 없으면 picks를 비우고 missing에 확인하지 못한 조건만 짧게 적는다. 추천할 때 n은 번호, evidence는 해당 기록에서 연속 6~45자를 띄어쓰기까지 그대로 복사한다. why는 자료가 실제로 말하는 내용을 한 문장, application은 질문과의 연결과 확인 한계를 한두 문장으로 쓴다. why와 application은 곁에서 함께 책을 펼쳐 보는 사서처럼 다정하고 자연스러운 해요체로 쓴다. 어려운 말은 쉽게 풀고, “도움이 된다”, “쓰지 않는다” 같은 보고서 말투나 지시를 피한다. “이 대목을 함께 보셔도 좋아요”처럼 구체적으로 권하되 감정이나 처지를 단정하지 않는다. evidence의 원문은 바꾸지 않는다. 자료 전체 소개는 소개글임을 밝힌다. 번호·주소·시간·쪽수는 답변에 쓰지 않는다. relation은 직접 다루면 direct, 활용 제안이면 applied. aspect는 실제 사용자 질문에서 이어지는 구절을 복사한다. {"aspect":"","picks":[{"n":1,"relation":"direct","evidence":"","why":"","application":""}],"missing":""}\n'+base+'\n'+JSON.stringify(notes);
+ const prompt=prefix+'[자료 안내] 현재 질문과 처음 찾던 목적에 답한다. 웹·채널은 사이트 안내 범위로 한정한다. 별도 해설이나 비교용 기록은 저자의 본문·영상 내용으로 제시하지 않는다. 개별 발언이나 본문을 요구하면 직접 근거가 있는 항목만 고른다. 정정한 조건 우선. 대화·수업의 실마리도 좋다. 비슷한 소재만으로 억지로 연결하지 않는다. 필수 형식, 구체적 행동·관계·장면은 확인되는 범위까지만 말한다. 자료 소개글도 주제를 소개할 수 있지만 어느 대목이나 시점이라고 단정하지 않는다. 검색문이나 질문을 자료의 근거로 삼지 않는다. 같은 자료를 제외하라는 요청과 저자를 제외하라는 요청을 구분한다. 핵심에 맞는 자료를 먼저, 추가 도움이 있을 때만 다른 대목을 고른다. 최대 작품 수를 지킨다. 없으면 picks를 비우고 missing에 확인하지 못한 조건만 짧게 적는다. 추천할 때 n은 번호, evidence는 해당 기록에서 연속 6~45자를 띄어쓰기까지 그대로 복사한다. why는 자료가 실제로 말하는 내용을 한 문장, application은 질문과의 연결과 확인 한계를 한두 문장으로 쓴다. why와 application은 곁에서 함께 책을 펼쳐 보는 사서처럼 다정하고 자연스러운 해요체로 쓴다. 어려운 말은 쉽게 풀고, “도움이 된다”, “쓰지 않는다” 같은 보고서 말투나 지시를 피한다. “이 대목을 함께 보셔도 좋아요”처럼 구체적으로 권하되 감정이나 처지를 단정하지 않는다. evidence의 원문은 바꾸지 않는다. 자료 전체 소개는 소개글임을 밝힌다. 번호·주소·시간·쪽수는 답변에 쓰지 않는다. relation은 직접 다루면 direct, 활용 제안이면 applied. aspect는 실제 사용자 질문에서 이어지는 구절을 복사한다. {"aspect":"","picks":[{"n":1,"relation":"direct","evidence":"","why":"","application":""}],"missing":""}\n'+base+'\n'+JSON.stringify(notes);
  progress('선택한 자료의 근거와 활용 범위를 확인하고 있어요',undefined,2);
  function bind(raw){
   const accepted=[];

@@ -323,7 +323,8 @@ function passageViews(docs){
  }
  return {rows,refs}
 }
-const view=passageViews(docs);
+// Keep the installed vector model keyed to its original rows. Additions use lexical retrieval.
+const view=passageViews(docs.filter(d=>!d.edition));
 if(window.GUIDE_SEMANTIC)window.GUIDE_SEMANTIC={entries:()=>view.rows,catalog:"259f781f637e92d5c4186666ed274546a56e6b914b41a43fc4ba005659291e72",sha256:"ee94fca0c5c2f7f41cedf8f1651bf73dd31c6ddb8173ee63cf6de4d8e2009afe"};
 const engine=window.ASK_HYBRID?.createForIds(()=>base,window.GUIDE_SEMANTIC,'KURE-v2');
 function warm(){
@@ -786,7 +787,7 @@ function mediaPolicy(i,q,prior,state){
  }
 }
 function preferredDoc(d,i){
- return !!i.media?.preferred&&i.media.preferred===((byId.get(d.id)||d).kind==='책'?'book':'video');
+ return !d.site&&!!i.media?.preferred&&i.media.preferred===((byId.get(d.id)||d).kind==='책'?'book':'video');
 }
 function mediaHint(i){
  return i.media?.preferred?(i.media.preferred==='book'?'책':'영상')+' 선호. 내용이 비슷하게 맞으면 선호 매체를 먼저 고른다. 맞는 것이 없으면 다른 형식도 가능하다.':'';
@@ -955,8 +956,9 @@ function permitted(d,i){
   if(window.ASK_THREAD.reject({use:'함께 보기',age:i.age},{age,kind:d.kind}))return false;
   if(d.avoidFor?.length)return false;
  }
- if(i.excludedMedia.includes(d.kind==='책'?'book':'video'))return false;
- if((i.medium==='book'&&d.kind!=='책')||(i.medium==='video'&&d.kind==='책'))return false;
+ const medium=d.site?'web':d.kind==='책'?'book':'video';
+ if(i.excludedMedia.includes(medium)||(['book','video','web'].includes(i.medium)&&i.medium!==medium))return false;
+ if(d.site&&(i.personal||needsCare(i)||i.demand==='location'))return false;
  return !i.omit.some(s=>norm(s).length>=2&&[d.workName,d.author,d.title,d.heading].some(t=>norm(t).includes(norm(s))));
 }
 // Optional recall channel. Intent, audience, exclusions and final evidence checks stay upstream/downstream.
@@ -1218,10 +1220,10 @@ function localProtection(q,h){
 function formatCard(d,item){
  const book=d.kind==='책',whole=d.profile?.link==='whole'||d.source==='기존 대표 위치'||item.part!==true;
  const title=d.workName;
- const label=whole?'':book?(d.heading?'독서 메모 · '+d.heading:d.title):d.at+' · '+d.title;
- const url=whole&&!book?d.url.split('&t=')[0]:d.url;
+ const label=d.site?d.heading:whole?'':book?(d.heading?'독서 메모 · '+d.heading:d.title):d.at+' · '+d.title;
+ const url=whole&&!book&&!d.site?d.url.split('&t=')[0]:d.url;
  const why=visible(item.why,250);
- return {...d,workName:title,label,url,why,whole,shownSource:whole?(book?'도서 정보':'전체 영상'):d.source};
+ return {...d,workName:title,label,url,why,whole,shownSource:d.site?'자료 열기':whole?(book?'도서 정보':'전체 영상'):d.source};
 }
 function decideResult(value,pool,i,q){
  if(value.action==='check')return checkSignal(q,value.riskEvidence)?protect('check',i.who==='helper'):{say:'어떤 도움을 기대하고 계신지 조금 더 들어도 될까요?',cards:[],decision:'목적 확인',basis:'지금 필요한 도움을 분명하게 확인하기 어려웠습니다.'};
@@ -1398,7 +1400,7 @@ function verifyFit(value,options,cards,q,i,selectionAspect,h,grades){
 // 첫 요청에서 질문의 목적과 읽을 대목을 함께 고른다. 선택 가능한 번호는 이 요청에서 보낸 자료로 한정한다.
 function readingPlan(q,h,choices,max=15000){
  const index=choices.map(({rec,source},k)=>({번호:k+1,관계:source,자료:rec.name,저자:rec.author,종류:rec.kind,
-  색인:rec.notes.map(d=>[d.id,d.at,d.title].filter(Boolean).join(' '))}));
+  색인:rec.notes.map(d=>[d.id,d.at,d.title,d.comparison?'(비교용)':''].filter(Boolean).join(' '))}));
  const message=()=>interpret(q,h,true)+
   '\n지금 읽을 수 있는 자료와 메모 색인 '+JSON.stringify(index)+
   '\nsubject는 정수. 새 주제, 다른 자료 추천, 여러 자료 검색, 단순 경청, 목적이 불확실한 경우 0. 한 자료의 내용·논증·적용·선정 이유를 묻거나 그 자료를 이어 읽는 질문은 해당 번호 한 개를 쓴다. 직접 고른 자료가 있으면 제목을 생략한 내용 질문도 그 자료에 관한 것으로 본다. 앞선 추천을 언급했다고 무조건 그 자료에 한정하지 마라. 한 자료를 읽을 때 read에는 그 자료의 관련 색인 ID를 문자열로 최대 8개 쓴다. 논평을 묻는다면 해당 장과 논평을 함께, 더 깊게 묻는다면 새 근거도 고른다. 색인만 보고 답하지 마라.';
@@ -1514,6 +1516,7 @@ async function selectResponse(q,h,signal,progress,model=ask,safetyOnly=false,cho
  plan.input+=notes;
  if(audience)plan.input+='\n사용자가 화면에서 고른 자료 대상은 '+audience.label+'이다. 지금 이 대상이 활용할 자료를 고른다.';
  if(librarian)plan.input+='\n자료를 소개하는 사서로서, 특정 작품 안에서의 확인과 다른 작품 추천, 매체 전환과 새 주제를 구별한다. 새 자료를 원하면 subject는 0이다. 작품에서 나왔다는 이유만으로 자료 요청을 거절하지 않는다. 추천에서 제외한 작품도 명시적으로 되짚을 수 있다. 그때 기존 조건은 유지한다. 추가 필드 lookup에 현재 이용자와 찾을 내용·행동을 담은 독립 검색문을 적는다. 이미 본 작품, 싫다는 내용, 예전 매체와 저자 이름은 검색문에서 뺀다.';
+ if(plan.input.length<14300)plan.input+='\n웹·기관·채널의 안내와 자료 검색은 medium=any로 분류한다. 웹 자료 자체에 대한 구체적 질문이면 해당 subject와 관련 색인 ID를 고른다. 매체를 책 또는 영상으로 제한한 요청은 그대로 지킨다.';
  const raw=await model(plan.input,signal,!!thread);
  signal.throwIfAborted();
  const i=normalize(raw,q,h,signalInfo);

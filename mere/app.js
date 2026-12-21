@@ -316,7 +316,7 @@ function thumbnail(rec,preview=false){
  const lookup=window.frameElement?.libraryCoverFor;
  const book=rec.kind==='책'&&(lookup?lookup(rec.id):
   standaloneBooks.has(rec.id)?{src:'https://christculture.net/_read/n/img/library/'+rec.id+'.jpg'}:null);
- if(book||preview&&rec.kind!=='책'&&/^[\w-]{11}$/.test(rec.work)){
+ if(book||preview&&!rec.site&&rec.kind!=='책'&&/^[\w-]{11}$/.test(rec.work)){
   const img=el('img');img.alt='';img.decoding='async';img.referrerPolicy=book?'origin':'no-referrer';if(book)img.crossOrigin='anonymous';
   img.onerror=()=>img.remove();
   if(book){
@@ -331,7 +331,7 @@ function thumbnail(rec,preview=false){
 }
 function standards(){
  const byStandard=new Map();
- for(const rec of records.values())if(!byStandard.has(rec.std))byStandard.set(rec.std,rec.rows);
+ for(const rec of records.values())if(!rec.site&&!byStandard.has(rec.std))byStandard.set(rec.std,rec.rows);
  shelf.replaceChildren(el('p','','이 대화에서는 자료실 판정표에서 기준을 통과하고, 소개할 대목과 출처를 연결한 자료를 다뤄요. 자료마다 어떤 근거로 판단했는지 ‘선정 근거’에서 확인할 수 있어요.'));
  for(const [name,rows] of byStandard){
   const section=el('section','standard');
@@ -387,6 +387,13 @@ function review(rec,pane){
  if(!pane&&mobileDesk?.enabled)return mobileDesk.open(rec,'',true);
  if(!pane&&pcDesk?.openFor(rec,'criteria'))return;
  const body=el('div','reviewBody');
+ if(rec.site){
+  body.append(el('h3','',rec.name),readingPart('자료 성격',rec.view),readingPart('대상',rec.forWhom),readingPart('확인한 범위',rec.scope));
+  if(rec.warning)body.append(readingPart('살펴볼 점',rec.warning,'risk'));
+  body.append(link('자료실에서 확인',rec.reviewURL));
+  if(pane)pane.replaceChildren(body);else{shelf.replaceChildren(body);openDialog('자료와 확인 범위')}
+  return;
+ }
  const intro=el('div','reviewIntro');
  const stampLine=el('div','stamp',stamp(rec));stampLine.prepend(mark('shield'));
  intro.append(stampLine,el('h3','',rec.title),el('span','edition',rec.std+' · '+rec.date));
@@ -443,7 +450,7 @@ function choose(){
   }
   const score=r=>norm(r.name)===query?0:norm(r.name).startsWith(query)?1:norm(r.name).includes(query)?2:3;
   const audience=panel?window.guideAudience?.():null;
-  const matches=Array.from(records.values()).filter(r=>(!audience||audience.ids.has(r.id))&&words.every(w=>norm(r.name+r.author).includes(w)));
+  const matches=Array.from(records.values()).filter(r=>(!audience||audience.ids.has(r.id))&&words.every(w=>norm(r.name+r.author+(r.aliases||[]).join(' ')).includes(w)));
   matches.sort((a,b)=>score(a)-score(b));
   for(const rec of matches.slice(0,3))list.append(row(rec));
   if(matches.length>3)list.append(el('p','sub','검색 결과가 더 있어요. 제목이나 저자 이름을 조금 더 적어 주세요.'));
@@ -469,7 +476,7 @@ function select(key){
   $('initialReview').onclick=()=>review(rec);
  }
  $('hello').querySelector('h1').textContent=rec?'어떤 점이 궁금하세요?':'어떤 자료를 찾으세요?';
- $('hello').querySelector('.lead').textContent=rec?(rec.deep?'C. S. 루이스 · 홍성사 · 4부 33장':rec.scope):'선정 기준을 통과한 책과 영상에서 찾아드려요.';
+ $('hello').querySelector('.lead').textContent=rec?(rec.deep?'C. S. 루이스 · 홍성사 · 4부 33장':rec.scope):'선정 기준을 통과한 책과 영상, 웹 자료에서 찾아드려요.';
  $('examples').replaceChildren(...examples(rec).slice(0,2).map(s=>button(s,()=>edit(s))));
  // 2026-12-19 지훈님 요청. 내장 대화의 좁은 입력창에서도 안내 문구가 한 줄에 들어가도록 한다.
  draft.placeholder=panel?(rec?'이 '+rec.kind+'에 대해 물어보세요':'궁금한 점을 적어 주세요'):rec?'이 '+rec.kind+'에 대해 이어서 물어보세요':matchMedia('(max-width:360px)').matches?'궁금한 점을 적어 주세요':'궁금한 점이나 고민을 적어 주세요';
@@ -510,13 +517,15 @@ function passage(box,rec,d,index,count){
  readingText(box,d.why);
  const b=el('div','refs');
  const watch=link(d.whole?d.shownSource:d.kind==='책'?'책 정보':'여기부터 재생',d.url);
- if(d.kind!=='책')watch.className='play';
- if(!index||d.kind!=='책')b.append(watch);
+ if(!d.site&&d.kind!=='책')watch.className='play';
+ if(rec.destinations){
+  if(!index)for(const [name,url] of rec.destinations)b.append(link(name,url));
+ }else if(!index||d.kind!=='책')b.append(watch);
  if((!d.whole||d.heading)&&d.noteId)b.append(button('대목 확인',()=>show(rec,[d.noteId])));
  if(index===count-1)b.append(button('이 자료로 대화',()=>focusChat(d.work),'go'));
  box.append(b);
  if(d.provenance||!d.whole)box.append(el('p','sub','확인한 출처 · '+(d.provenance||d.shownSource)));
- if(d.whole&&d.kind!=='책')box.append(el('p','sub','이 질문에 맞는 재생 위치를 특정하지 못해 전체 영상을 연결했어요.'));
+ if(d.whole&&!d.site&&d.kind!=='책')box.append(el('p','sub','이 질문에 맞는 재생 위치를 특정하지 못해 전체 영상을 연결했어요.'));
  if(d.matched||d.interpretation){
   const checked=disclosure('matched','추천 근거와 해석','search');
   if(d.matched)checked.append(readingPart(d.matchedFrom+'에서 확인한 표현',d.matched,'sourceText'));
@@ -596,7 +605,9 @@ function render(turn,localNotice=''){
   const extra=disclosure('extra',rec.name+' · 출처와 선정 근거'),nav=el('div','refs');
   extra.append(el('p','sub',rec.scope));
   if(turn.carried.length)extra.append(el('p','sub','앞서 본 메모 · '+turn.carried.map(id=>short(r.byId.get(id))).join(', ')));
-  nav.append(button('관련 자료 찾기',()=>focusChat(null),'go'),link(rec.kind==='책'?'책 정보':'전체 영상',rec.url));
+  nav.append(button('관련 자료 찾기',()=>focusChat(null),'go'));
+  if(rec.destinations)for(const [name,url] of rec.destinations)nav.append(link(name,url));
+  else nav.append(link(rec.kind==='책'?'책 정보':'전체 영상',rec.url));
   extra.append(reviewLink(rec),nav);article.append(extra);
  }
  if(localNotice)article.prepend(el('p','',localNotice));
