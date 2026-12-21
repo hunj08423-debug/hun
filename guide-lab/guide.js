@@ -881,7 +881,9 @@ function readingLabel(i,d){
 function normalize(m,q,h,signal=turnSignals(q,h)){
  // The model sometimes echoes focus.level in goal. Only recover the equivalent browsing intent.
  if(m?.goal==='browse'&&m.focus?.level==='browse'&&m.safety==='normal')m={...m,goal:'explore'};
- if(m?.goal==='explain'&&m.safety==='normal')m={...m,goal:'text'};
+ // Haiku may label a follow-up about a specific passage as 'verify'.
+ // Keep the validated subject, evidence and reader rules in the normal flow.
+ if(m?.safety==='normal'&&(m.goal==='explain'||(m.goal==='verify'&&Number(m.subject)>0&&Array.isArray(m.read))))m={...m,goal:'text'};
  if(!Object.hasOwn(names,m.goal)||!['normal','check','urgent','protect','cleared'].includes(m.safety))throw Error('하이쿠의 상황 해석을 확인하지 못했습니다. 한 번 더 말씀해 주세요.');
  const carry=clip(m.carry,100);
  const linked=carry.length>=2&&h.slice(-4).some(t=>!t.safety&&t.calls!==0&&t.q.includes(carry));
