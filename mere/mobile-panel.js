@@ -3,6 +3,40 @@ window.createMobilePanel=function(box,full,inside,esc){
 'use strict';
 const $=id=>document.getElementById(id),current=$('askCurrent'),bar=box.querySelector('.ask-top');
 const search=$('mobileSearch'),source=$('mobileSource'),brand=$('askSiteName'),title=brand.textContent;
+// 브라우저 전체 화면은 자료 창 확대와 별개이며, 사용자의 버튼 입력에서만 요청한다.
+if(document.fullscreenEnabled&&box.requestFullscreen&&document.exitFullscreen){
+ const screenButton=document.createElement('button'),menuItem=document.createElement('button');
+ screenButton.type=menuItem.type='button';
+ screenButton.id='guideFullscreen';screenButton.className='ask-ic';
+ menuItem.id='guideFullscreenMenu';
+ screenButton.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path/></svg>';
+ $('askMore').before(screenButton);
+ $('askAgain').before(menuItem);
+ function syncScreen(){
+  const on=document.fullscreenElement===box;
+  screenButton.title=menuItem.textContent=on?'전체 화면 종료':'전체 화면';
+  screenButton.setAttribute('aria-label',screenButton.title);
+  screenButton.querySelector('path').setAttribute('d',on?'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5':'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5');
+  if(on&&(box.hidden||!full.matches))document.exitFullscreen().catch(()=>{});
+ }
+ async function toggleScreen(){
+  if(!full.matches||box.hidden)return;
+  try{
+   if(document.fullscreenElement===box)await document.exitFullscreen();
+   else await box.requestFullscreen({navigationUI:'hide'});
+  }catch{
+   const msg=document.createElement('span');
+   msg.className='guideScreenNotice';msg.setAttribute('role','status');
+   msg.textContent='이 브라우저에서는 전체 화면으로 전환할 수 없어요.';
+   bar.append(msg);setTimeout(()=>msg.remove(),3200);
+  }
+ }
+ screenButton.onclick=menuItem.onclick=toggleScreen;
+ document.addEventListener('fullscreenchange',syncScreen);
+ full.addEventListener('change',syncScreen);
+ new MutationObserver(syncScreen).observe(box,{attributes:true,attributeFilter:['hidden']});
+ syncScreen();
+}
 const setReady=(node,ready)=>{
  for(const b of node.querySelectorAll('.mobilePrompts button'))if(b.disabled===ready)b.disabled=!ready;
 };

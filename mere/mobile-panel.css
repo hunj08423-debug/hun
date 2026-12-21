@@ -1,4 +1,16 @@
 .firstQuestions,#mobileSearch,#mobileSource{display:none}
+#guideFullscreen,#guideFullscreenMenu{display:none}
+.guide-phone .reading .ask-top #guideFullscreen{display:inline-flex;align-items:center;justify-content:center}
+.guide-phone .reading .ask-top #guideFullscreen svg{width:21px;height:21px}
+.guide-phone .reading .ask-nav #guideFullscreenMenu{display:block}
+.guide-phone .guideScreenNotice{position:absolute;top:100%;left:8px;right:8px;background:#183e39;color:white;padding:12px;border-radius:10px;font:500 14px/1.5 var(--sans);z-index:7}
+@media(max-width:368px){
+ .guide-phone .reading .ask-top:has(#guideFullscreen) .ask-ava{display:none}
+}
+@media(max-width:354px){
+ .guide-phone .reading:not(.foldable):not(.focus-work) .ask-top #guideFullscreen,
+ .guide-phone .reading.focus-work .ask-top #guideFullscreen{display:none}
+}
 .guide-phone .reading .ask-h{font-family:var(--sans)}
 html.guide-phone.ask-open,html.guide-phone.ask-open body{overflow:hidden}
 .guide-phone .askbox,.guide-phone .askbox.max{inset:var(--ask-top,0) 0 auto!important;width:auto!important;height:var(--ask-vh,100dvh)!important;border:0;border-radius:0;box-shadow:none}

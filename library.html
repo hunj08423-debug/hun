@@ -1266,7 +1266,7 @@ details.sx[open] > summary .sx-tog::after { content: "접기 ▴"; }
 </style>
 <!-- 2026-12-19 지훈님 요청. 탐색을 한 줄에 모으고 대화를 읽을 때 접는다. -->
 <link rel="stylesheet" href="mere/panel.css?v=rd1-25a">
-<link rel="stylesheet" href="mere/mobile-panel.css?v=rd1-19">
+<link rel="stylesheet" href="mere/mobile-panel.css?v=rd1-20261221-sheet1">
 <link id="pcPanelStyle" rel="stylesheet" href="mere/pc-panel.css?v=rd1-19" media="(min-width:720px) and (any-hover:hover)">
 </head>
 <body>
@@ -1463,7 +1463,7 @@ details.sx[open] > summary .sx-tog::after { content: "접기 ▴"; }
 <noscript><p style="padding:24px;text-align:center">자료 목록을 보려면 자바스크립트를 켜 주세요.</p></noscript>
 <script src="mere/continuity.js?v=rd1-25a"></script>
 <script src="mere/pc-panel.js?v=rd1-19"></script>
-<script src="mere/mobile-panel.js?v=rd1-19"></script>
+<script src="mere/mobile-panel.js?v=rd1-20261221-sheet1"></script>
 <script src="site-config.js?v=rd1-20261203.3"></script><!-- 2026-12-14 지훈님 요청(14:07 '이런 걸 원한거예요' · 14:24 '대림절을 원하면 추천 영상을 즉각 띄우고, 고민을 입력하면 맞는 영상을 추천 — 챗GPT처럼, 엄선한 자료 안에서'): 도우미가 AI 중계 서버 주소(aiEndpoint)를 읽어요 -->
 <script crossorigin="anonymous" src="https://christculture.net/_read/n/data/catalog.js?v=1"></script><script src="qp-content.js?v=rd1-20261221.1610"></script><script crossorigin="anonymous" src="https://christculture.net/_read/n/ask-cards.js?v=rd1-20261215.3"></script><script src="ask-more.js?v=rd1-20261219.3"></script><script src="ask-heart.js?v=rd1-20261216.1"></script><script crossorigin="anonymous" src="https://christculture.net/_read/n/ask-search-info.js?v=20261221.1610"></script>
 <script crossorigin="anonymous" src="https://christculture.net/_read/n/ask-book-data.js?v=20261221.1610"></script><script src="ask-book-rag.js?v=rd1-20261217.4"></script>
@@ -6708,7 +6708,7 @@ if (ASK_ON) {
     // 대화창의 책도 책장과 동일한 표지 허가 목록을 사용한다.
     frame.libraryCoverFor = id => Object.hasOwn(REAL_COVER, id)
       ? {src: REAL_COVER[id].src, credit: creditOf(id)} : null;
-    frame.src = "guide-lab.html?v=28a";
+    frame.src = "guide-lab.html?v=28a-sheet1";
     reader.append(frame);
   }
   browse.addEventListener("click", () => {
