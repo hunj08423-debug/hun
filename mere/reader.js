@@ -27,8 +27,33 @@ const startIds=deep?['purpose','origin','map']:['about'];
 const group=unique(includeIfSmall).filter(id=>byId.has(id));
 const compact=group.length&&bundle([...startIds,...group]).length<=5800?group:[];
 const chapterIds=t=>Array.from(String(t||'').matchAll(/(\d+)\s*부\s*(\d+)\s*장/g),m=>m[1]+'.'+m[2]).filter(id=>byId.has(id));
+// A shared URL can be a whole book. Require two distinctive shared terms in
+// the locator or summary, and abstain on ties. These are retrieval hints only.
+function closestPassage(note,related,question){
+ if(related.length<=1)return related[0];
+ const terms=n=>new Set(((n.title+' '+n.context.source+' '+content(n)).match(/[가-힣]{2,}|[A-Za-z0-9]{4,}/g)||[])
+  .map(w=>w.toLowerCase().replace(/^([가-힣]{2,}?)(?:에는|으로|에서|은|는|의|에|를|을|이|가|와|과|도)$/,'$1'))
+  .filter(w=>!/^(?:다음|문헌|약호|출처|대조|본문|도서|별도|자료|비교|관한|대한|같은|다른|위한|확인|소개|기록|가지|사람|the|this|that|from|with|book|page)$/.test(w)));
+ const query=terms(note);
+ const ranked=related.map(d=>({d,hits:[...terms(d)].filter(t=>query.has(t))}));
+ for(const row of ranked)row.score=row.hits.filter(t=>ranked.filter(r=>r.hits.includes(t)).length===1).length;
+ const candidates=ranked.filter(t=>t.score>=2);
+ if(rec.kind==='책'&&candidates.length>1){
+  const chapters=Array.from(question.matchAll(/(\d+)\s*장/g),m=>Number(m[1]));
+  if(chapters.length===1){
+   const n=chapters[0],roman=['','I','II','III','IV','V','VI','VII','VIII','IX','X'][n];
+   const byChapter=candidates.filter(({d})=>{
+    const loc=d.context.source;
+    return new RegExp('(?:^|\\D)'+n+'\\s*장').test(loc)||roman&&loc.split(/\s+/).includes(roman);
+   });
+   if(byChapter.length===1)return byChapter[0].d;
+  }
+ }
+ candidates.sort((a,b)=>b.score-a.score);
+ if(candidates.length&&(candidates.length===1||candidates[0].score>candidates[1].score))return candidates[0].d;
+}
 // 장을 명시한 메모와 비평에는 그 장의 요지까지 함께 제공한다.
-function expand(ids,opened){
+function expand(ids,opened,question=''){
  const selected=unique(ids.map(key)).filter(id=>byId.has(id));
  const picks=unique(selected.flatMap(id=>[id,...chapterIds(byId.get(id).title)])).filter(id=>!opened.includes(id));
  // Pair a comparison with the passage that cites the very same document, within this work.
@@ -36,7 +61,8 @@ function expand(ids,opened){
   if(!id.startsWith('lit')||picks.length>=8)continue;
   const urls=new Set(byId.get(id).links.map(row=>row[1]));
   const related=notes.filter(n=>/^p\d+_/.test(n.id)&&n.links.some(row=>urls.has(row[1])));
-  if(related.length===1&&!opened.includes(related[0].id)&&!picks.includes(related[0].id))picks.push(related[0].id);
+  const passage=closestPassage(byId.get(id),related,question);
+  if(passage&&!opened.includes(passage.id)&&!picks.includes(passage.id))picks.push(passage.id);
  }
  return picks.slice(0,8);
 }
@@ -194,7 +220,7 @@ async function discuss(q,h,signal,progress,model=call,planned=null){
   signal.throwIfAborted();
   if(['urgent','check','protect'].includes(v.care))return {...care(v.care),calls:n};
   if(n===1||n===2&&Array.isArray(v.read)){
-   const next=expand([...(n===1?[...chapterIds(q),...anchors]:[]),...(Array.isArray(v.read)?v.read:[])],opened);
+   const next=expand([...(n===1?[...chapterIds(q),...anchors]:[]),...(Array.isArray(v.read)?v.read:[])],opened,q);
    if(next.length){opened.push(...next);reading.push(next);repair='';continue}
    repair=n===1?'':'요청한 자료는 이미 열려 있다. 아래 메모 범위에서 답해라.';continue;
   }
