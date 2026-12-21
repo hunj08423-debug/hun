@@ -66,7 +66,21 @@ function openDesk(mode,id){
   const title=el('div','deskHeading');
   title.append(el('h2','',rec.name),el('p','',[rec.kind,rec.author].filter(Boolean).join(' · ')));
   if(rec.url)title.append(link(rec.kind==='책'?'책 정보':'자료 열기',rec.url));
-  profile.replaceChildren(thumbnail(rec,true),title);
+  const thumb=thumbnail(rec,true);
+  if(thumb.dataset.credit){
+   const coverLink=link('',rec.reviewURL);
+   coverLink.title='책 소개에서 표지 보기';
+   coverLink.setAttribute('aria-label',rec.name+' 표지와 책 소개 보기');
+   coverLink.style.flex='none';
+   coverLink.replaceChildren(thumb);
+   const credit=el('p','',thumb.dataset.credit);
+   title.append(credit);
+   thumb.querySelector('img').addEventListener('error',()=>{
+    credit.remove();
+    coverLink.replaceWith(thumb);
+   },{once:true});
+   profile.replaceChildren(coverLink,title);
+  }else profile.replaceChildren(thumb,title);
   if(!memos)review(rec,deskPages);
   else{
    show(rec,[],'',deskPages);

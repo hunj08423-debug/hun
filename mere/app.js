@@ -293,16 +293,23 @@ function restore(){
  }
 }
 
-const books=new Set(['book-keller','book-lewis-grief','book-lewis-pain','book-keller2','book-lewis-mere','book-yancey','book-bonhoeffer','book-dunn-nt','book-barclay-gift','book-dunn-jr','book-lexham-gospels','book-barton-history','book-pelikan-bible','book-drama','book-gordon-bible','book-noll-turning']);
+// 새 창으로 연 경우에만 독립 목록을 사용한다. 내장 화면에서 허가가 빠진 표지는 다시 불러오지 않는다.
+const standaloneBooks=new Set(['book-dever-lives','book-fischer-ot','book-keller','book-lewis-grief','book-lewis-pain','book-keller2','book-lewis-mere','book-yancey','book-bonhoeffer','book-dunn-nt','book-barclay-gift','book-dunn-jr','book-lexham-gospels','book-barton-history','book-pelikan-bible','book-drama','book-gordon-bible','book-noll-turning']);
 function thumbnail(rec,preview=false){
  const box=el('span',rec.kind==='책'?'cover':'cover video');
  box.setAttribute('aria-hidden','true');
- const book=books.has(rec.id);
+ const lookup=window.frameElement?.libraryCoverFor;
+ const book=rec.kind==='책'&&(lookup?lookup(rec.id):
+  standaloneBooks.has(rec.id)?{src:'img/library/'+rec.id+'.jpg'}:null);
  if(book||preview&&rec.kind!=='책'&&/^[\w-]{11}$/.test(rec.work)){
   const img=el('img');img.alt='';img.decoding='async';img.referrerPolicy='no-referrer';
   img.onerror=()=>img.remove();
-  if(!book)img.crossOrigin='anonymous';
-  img.src=book?'img/library/'+rec.id+'.jpg':'https://i.ytimg.com/vi/'+rec.work+'/mqdefault.jpg';
+  if(book){
+   if(book.credit)box.dataset.credit=book.credit;
+   img.style.objectFit='contain';
+   img.style.backgroundColor='#fff';
+  }else img.crossOrigin='anonymous';
+  img.src=book?book.src:'https://i.ytimg.com/vi/'+rec.work+'/mqdefault.jpg';
   box.append(img);
  }
  return box;
