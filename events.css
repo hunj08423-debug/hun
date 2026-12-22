@@ -368,7 +368,7 @@ body[data-view="events"] #page>#events{margin:0!important;padding:0!important;bo
 #sheet .nm .nm-scn :is(input[type="text"],textarea),#sheet .nm .nm-scn .nm-w{position:absolute;inset:auto;left:var(--x);top:var(--y);width:var(--w);height:var(--h);box-sizing:border-box;margin:0;padding:0 2px;border:0!important;background:transparent!important;color:var(--ink);font-size:max(12.5px,calc(var(--fs)*var(--k,1)*var(--u)));line-height:1.22;letter-spacing:0;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
 #sheet .nm .nm-scn :is(input[type="text"],textarea){font-size:max(16px,calc(var(--fs)*var(--k,1)*var(--u)))}
 #sheet .nm .nm-scn :is(input,textarea):focus{outline:2px solid var(--brass2)!important;outline-offset:1px;box-shadow:none!important;color:var(--ink)!important}
-#sheet .nm-scn :is(input,textarea)::placeholder{color:var(--ink);font-size:max(13.5px,calc(16*var(--u)));font-weight:600;opacity:.78}
+#sheet .nm .nm-scn :is(input,textarea)::placeholder{color:var(--ink);font-size:max(13.5px,calc(16*var(--u)));font-weight:600;opacity:.78}
 #sheet .nm .nm-scn [data-size="s"]{--k:.84}#sheet .nm .nm-scn [data-size="xs"]{--k:.68}
 #sheet .nm .nm-scn.long [data-size="s"]{--k:1}#sheet .nm .nm-scn.long [data-size="xs"]{--k:.98}#sheet .nm .nm-scn.long [data-size="xxs"]{--k:.92}
 #sheet .nm .nm-scn .on{opacity:0;transition:opacity .5s}
@@ -377,7 +377,9 @@ body[data-view="events"] #page>#events{margin:0!important;padding:0!important;bo
 #sheet .nm-pane button.nm-v{min-height:0;margin:0;padding:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #sheet .nm-pane button.nm-v:focus-visible{outline:3px solid var(--brass2);outline-offset:2px}
 #sheet .nm-pane [data-i]{cursor:pointer}
+#sheet :is(.nm-x-glass,.nm-x-rose,.nm-x-day) .nm-h{inset:auto auto 9px 50%;width:max-content;padding:2px 10px;border-radius:2px;background:#fffdf7;color:#4b3c22;font-size:14px;transform:translateX(-50%)}
 #sheet .nm-pane .dt{fill:#fffaf0;stroke:#bba877;stroke-width:1.4;transition:fill .15s}
+#sheet .nm-pane path[data-i]{fill:#eee5cf;stroke:#3a3128;stroke-width:2.2;stroke-linejoin:round;transition:fill .15s}
 #sheet .on-scn [data-ink] path{stroke:var(--ink);stroke-width:var(--iw)}
 #sheet .v-photo.flat{transform:none}
 #sheet .nm-q q:has(.lg){font-size:.86em;line-height:1.42}
