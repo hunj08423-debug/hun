@@ -390,6 +390,9 @@ body[data-view="events"] #page>#events{margin:0!important;padding:0!important;bo
 #sheet .nm-scn:focus-within .nm-r{opacity:0!important}
 #sheet .on-scn [data-ink] path{stroke:var(--ink);stroke-width:var(--iw)}
 #sheet .v-photo.flat{transform:none}
+#sheet .reel.walk .ai-badge{top:14px;right:auto;left:14px;background:rgba(17,14,21,.62);color:#fff}   /* 사진 고르기 단추가 'AI 그림' 표시를 가려서 왼쪽 위로 옮겼어요 (2026-12-22 지훈님 요청(19:27)) */
+#sheet .pl-alt{max-width:720px;margin:12px auto 0;padding:0 18px;font-size:14px;line-height:1.6;color:var(--dim)}
+#sheet .pl-alt a{color:var(--pen);text-underline-offset:3px}
 #sheet .nm-q q:has(.lg){font-size:.86em;line-height:1.42}
 #sheet .nm-q .lg{font-style:normal}
 #sheet button.nm-p{min-height:0;margin:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}

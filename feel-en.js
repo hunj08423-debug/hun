@@ -3039,3 +3039,4 @@ Object.assign(FEEL_EN.ui, {"30초 바라보기": "Look for 30 seconds", "그림�
 Object.assign(FEEL_EN.ui, {"카드에 실린 사진이에요. 저작자와 이용 조건은 카드에 적혀 있어요.": "The photo is from the card. The card lists its author and license."});
 Object.assign(FEEL_EN.ui, {"적어요": "Write"});
 Object.assign(FEEL_EN.ui, {"접었어요. 적은 글은 남지 않아요": "Folded. Your words are not kept"});
+Object.assign(FEEL_EN.ui, {"이곳의 사진은 여기에서 볼 수 있어요": "See photos of this place here"});
