@@ -716,7 +716,7 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 @media(max-width:560px){.manger-option>div{padding-left:0}}
 @media print{.manger-option{display:none}}
 </style>
-<link rel="stylesheet" href="events.css?v=rd6-20261222.1">
+<link rel="stylesheet" href="events.css?v=rd7-20261222.1">
 </head>
 <body data-page="seasons">
 
@@ -806,14 +806,14 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 
 <script src="site-config.js"></script>
 <!-- 2026-12-15 22:5x 지훈님 요청(19:38 '이미지도 필요하시면 … 프로그램 만들어주시면 제가 다운 받으면 되니까요')으로 행사 그림 34장과 가 볼 곳 사진 35장을 더해, 아래 네 파일의 판 번호를 .7로 맞춤(자료 길잡이의 도우미와 같은 번호) -->
-<script src="feel-en.js?v=rd6-20261222.1"></script>
+<script src="feel-en.js?v=rd7-20261222.1"></script>
 <script src="qp-bridge.js?v=rd1-20261219.3"></script>
 <!-- 함께 가 볼 곳의 지도·장소·하루 길 자료 (2026-12-15 지훈님 요청 — 곳을 더할 때 이 파일만 고치면 되게 따로 둠) -->
-<script src="feel-places.js?v=rd6-20261222.1"></script>
+<script src="feel-places.js?v=rd7-20261222.1"></script>
 <!-- 가 볼 곳 가운데 칸의 그림 (2026-12-22 지훈님 요청(19:27 '네, 배포 후 다른 것들도 이어서 만들어주세요')) -->
-<script src="feel-scene.js?v=rd6-20261222.1"></script>
+<script src="feel-scene.js?v=rd7-20261222.1"></script>
 <!-- 그림 · 행사 · 장소 · 절기의 글과 날짜 (2026-12-15 feel.html에서 옮김 — 자료 길잡이 도우미와 함께 읽는 파일) -->
-<script src="feel-data.js?v=rd6-20261222.1"></script>
+<script src="feel-data.js?v=rd7-20261222.1"></script>
 <script>
 const PRACTICE_URL = "./";
 /* 영어판: feel-en.html이 feel-en.js(FEEL_EN)를 먼저 불러오면 화면 글과 내용이 영어로 바뀝니다. */
@@ -1576,10 +1576,11 @@ function stepHtml(p){
    2026-12-22 지훈님 요청(16:57 '카드 내용도 너무 많아요. 정리가 필요해요. 한 대목에 하나씩'):
    가기 전 · 가서 · 다녀와서에 하나씩만 두고, 선생님이 찾아볼 것은 한 줄 답만 보이게 접어요. 눌러야 자세한 글이 나와요.
    feel-places.js의 그곳 자료에 sum을 적은 곳만 이 모양으로 나와요. 없으면 예전 모양이에요. */
+/* pic:"card" = 카드에 실린 그 사진을 그대로 써요. 이어진 카드가 없는 곳(제암리)은 open에 적은 행사를 열어요 (2026-12-22 지훈님 요청(19:27)) */
 /* 이름 하나가 따라가는 세 칸 (2026-12-22 지훈님 요청 17:09 '여기도 뭔가... 더 좋은 방법이 있을 것 같은데' · 17:11 '조사와 생각해보고서 적용해주세요').
    가운데 칸에 이름을 적으면 불이 켜지고, '다녀와서' 물음이 그 이름으로 바뀌어요. 이름은 이 기기에만 남아요 */
 const NAMES=store.get("feel-names",{})||{}, TODO=store.get("feel-todo",{})||{};
-const nameAsk=(s,n)=>n?esc(s.ask2||s.ask).replace(/\S*\{name\}\S*/,m=>{const x=m.replace("{name}",()=>esc(n)); return n.length>6?x:`<span>${x}</span>`;}):esc(s.ask);   /* 이름과 뒤에 붙는 말이 줄에서 떨어지지 않게 */
+const nameAsk=(s,n)=>n?esc(s.ask2||s.ask).replace(/\S*\{name\}\S*/,m=>{const x=m.replace("{name}",()=>esc(n)); return n.length>6?`<i class="lg">${x}</i>`:`<span>${x}</span>`;}):esc(s.ask);   /* 이름과 뒤에 붙는 말이 줄에서 떨어지지 않게 */
 const nameSize=n=>n.length>14?"xxs":n.length>6?"xs":n.length>3?"s":"";
 /* 가운데 칸은 곳마다 달라요 (2026-12-22 지훈님 요청(18:02 '다른 것들도 이렇게 만들어주실 수 있나요?')): 까닭은 어디나 같은 칸이면 찍어낸 느낌이 나고, 그곳에 가야만 할 수 있는 일이어야 해서요.
    kind 없음 = 한마디 적기 · draw = 찾은 십자가 그리기(정동길) · brick = 찾은 벽돌 색만큼 벽 쌓기(명동). 그린 것과 센 것도 이 기기에만 남아요 */
@@ -1602,7 +1603,7 @@ const SCENE={
 };
 /* 곳마다 다른 가운데 칸을 한 틀로 (2026-12-22 지훈님 요청(19:27 '네, 배포 후 다른 것들도 이어서 만들어주세요')): 그림은 feel-scene.js에 모으고, 여기서는 적기 · 그리기 · 조각 누르기(pane) · 하나씩 더하기(add) 네 가지로만 다뤄요 */
 const SCN=window.FEEL_SCENE||{}, scnStyle=x=>x?`${x.color?`background:${x.color};`:""}--ink:${x.ink||"#33260c"};--iw:${x.w||6};`:"";
-const hintAt=x=>x&&x.hy?` style="inset:${x.hy}% 0 auto"`:"";   /* 안내 글자가 그림을 가리지 않게 자리를 정해요 */
+const hintAt=x=>x&&(x.hy||x.hc)?` style="${x.hy?`inset:${x.hy}% 0 auto;`:""}${x.hc?`color:${x.hc}`:""}"`:"";   /* 안내 글자가 그림을 가리지 않게 자리를 정해요 */
 const paneSvg=(s,f)=>{const x=SCN[s.pane], a=Array.isArray(f)?f:[]; return (x.under||x.svg||"")+x.panes.map((d,i)=>{const c=x.colors[(a[i]||0)-1]; return Array.isArray(d)?`<g data-i="${i}"><circle cx="${d[0]}" cy="${d[1]}" r="12.5" fill="transparent"/><circle cx="${d[0]}" cy="${d[1]}" r="6.6" class="dt"${c?` style="fill:${c};stroke:none"`:""}/></g>`:`<path data-i="${i}" d="${d}"${c?` style="fill:${c}"`:""}/>`;}).join("")+(x.over||"");};
 const addSvg=(s,n)=>SCN[s.add].svg+SCN[s.add].items.slice(0,n).join("");
 const cntText=(s,n)=>n?s.cnt.replace("{n}",n):s.what;
@@ -1618,7 +1619,7 @@ function nameMid(p,s){
   if(s.kind==="brick"){const n=FINDS[p.id]||0; return `<div class="nm-p nm-me nm-brick"><b>${t("가서")}</b><button type="button" class="nm-v" data-brick="${p.id}" aria-label="${esc(s.lab)}"><svg viewBox="0 0 160 128" preserveAspectRatio="none" aria-hidden="true">${brickWall(n)}</svg><em class="nm-h" aria-hidden="true">${t("찾을 때마다 눌러요")}</em></button><strong aria-live="polite">${n?t("벽돌 색 {n}가지",{n}):esc(s.what)}</strong>${keep}</div>`;}
   /* 적는 칸의 바탕 (2026-12-22 지훈님 요청(18:22 '네, 앞으로 배포 후에 저한테 보고해주세요' — 양화진 · 서울주교좌성당 · 서소문)): line = 비석에서 찾은 한 줄을 돌에 새기듯 · plan = 절반만 그려진 성당이 적으면 완성돼요 · sky = 땅속에서 올려다본 하늘 */
   const n=String(NAMES[p.id]||""), long=s.kind==="line";
-  if(SCN[s.kind]){const x=SCN[s.kind], b=x.box, a=`data-name="${p.id}" data-size="${nameSize(n)}" placeholder="${esc(s.hint||t("여기에 적어요"))}" autocomplete="off" enterkeyhint="done" aria-label="${esc(s.lab)}"`;
+  if(SCN[s.kind]){const x=SCN[s.kind], b=x.box, a=`data-name="${p.id}" data-size="${nameSize(n)}" placeholder="${esc(s.hint||t(x.long?"여기에 적어요":"적어요"))}" autocomplete="off" enterkeyhint="done" aria-label="${esc(s.lab)}"`;
     return `<label class="nm-p nm-me nm-scn nm-x-${s.kind}${x.long?" long":""}"><b>${t("가서")}</b><span class="nm-v" style="${scnStyle(x)}"><span class="nm-in" style="--x:${b[0]/1.6}%;--y:${b[1]/1.28}%;--w:${b[2]/1.6}%;--h:${b[3]/1.28}%;--fs:${x.fs}">${x.svg}${x.long?`<textarea rows="3" maxlength="${x.long}" ${a}>${esc(n)}</textarea>`:`<input type="text"${x.num?` inputmode="numeric" maxlength="${x.num}"`:` maxlength="10"`} value="${esc(n)}" ${a}>`}<em class="nm-w" data-size="${nameSize(n)}" aria-hidden="true">${esc(n)}</em></span></span><strong>${esc(s.what)}</strong><small><i>${esc(s.go)}</i><i>${t("이 기기에만 남아요")}</i></small></label>`;}
   if(s.kind==="lights"){const k=parseInt(n,10)||0; return `<label class="nm-p nm-me nm-lights"><b>${t("가서")}</b><span class="nm-v">${lampSvg(k)}<input type="text" inputmode="numeric" maxlength="3" data-name="${p.id}" value="${esc(n)}" placeholder="${t("몇 개?")}" autocomplete="off" enterkeyhint="done" aria-label="${esc(s.lab)}"><em class="nm-w" aria-hidden="true">${esc(n)}</em></span><strong>${esc(s.what)}</strong><small><i>${esc(s.go)}</i><i data-say aria-live="polite">${lampSay(k)}</i></small></label>`;}
   /* 30초 바라보기: 누르면 창에 천천히 빛이 차오르고, 다 차면 적는 칸이 열려요. 기다리는 동안 다시 누르면 바로 적을 수 있어요 (2026-12-22 지훈님 요청(18:59 '네 좋습니다' — 역사문화관 · 숭실대 박물관 · 성서공회 · 성 니콜라스)) */
@@ -1629,7 +1630,7 @@ function nameMid(p,s){
 function nameCard(p){
   const s=p.sum.name, c=cardsOf(p)[0], tap=/^(draw|brick|pane|add)$/.test(s.kind), f=FINDS[p.id], n=tap?"":String(NAMES[p.id]||""), lit=tap?(Array.isArray(f)?f.some(x=>x):f):n;
   return `<section class="nm${lit?" lit":""}" data-nm="${p.id}" aria-label="${t("아이와 함께")}">
-     <a class="nm-p" href="${cardUrl(c)}" target="_blank" rel="noopener noreferrer"><b>${t("가기 전")}</b><span class="nm-v"><img src="${thumb(`https://christculture.net/_read/n/img/${s.pic}.jpg`)}" alt="${esc(s.alt)}" style="object-position:${s.pos}${s.zoom?`;transform:scale(${s.zoom[0]});transform-origin:${s.zoom[1]}`:""}"></span><strong>${esc(s.who)}</strong><small>${esc(s.before)}</small></a>
+     ${c?`<a class="nm-p" href="${cardUrl(c)}" target="_blank" rel="noopener noreferrer">`:`<button type="button" class="nm-p" data-open="${s.open}">`}<b>${t("가기 전")}</b><span class="nm-v"><img src="${s.pic==="card"?cardPic(c):thumb(`https://christculture.net/_read/n/img/${s.pic}.jpg`)}" alt="${esc(s.alt)}" style="object-position:${s.pos||CARDS[c].pos}${s.zoom?`;transform:scale(${s.zoom[0]});transform-origin:${s.zoom[1]}`:""}"></span><strong>${esc(s.who)}</strong><small>${esc(s.before)}</small>${c?"</a>":"</button>"}
      ${nameMid(p,s)}
      <div class="nm-p nm-q"><b>${t("다녀와서")}</b><span class="nm-v"><q aria-live="polite">${nameAsk(s,n)}</q></span><strong>${t("물음 하나")}</strong><small>${esc(s.after)}</small></div>
    </section>`;
@@ -1743,7 +1744,7 @@ function placeBrief(p){
      ${FRONT_PLACES.includes(p.id)?`<button class="btn line pl-stamp" type="button" data-stamp-open="p-${p.id}">${stamps["p-"+p.id]?t("도장 찍었어요"):t("다녀왔어요 · 도장 찍기")}</button>`:""}
      ${doLinks(p)?`<details class="pl-own"><summary>${t("이곳과 이어지는 활동")}</summary>${doLinks(p)}</details>`:""}
      <details class="pl-own"><summary>${t("우리 교회 사진 넣기")}</summary>${ownBlock("place:"+p.id)}</details>
-     <div class="pl-src">${placeCredit(p)}<p class="src">${t("‘가기 전’ 사진")}: ${esc(s.name.by)}</p>${s.noteBy?`<p class="src">${t("준비 노트 사진")}: ${esc(s.noteBy)}</p>`:""}${p.photoNote?`<p class="src">${esc(p.photoNote)}</p>`:""}<p class="src">${t("더 알아보기")}: ${s.links.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join(" · ")}</p></div>
+     <div class="pl-src">${placeCredit(p)}<p class="src">${t("‘가기 전’ 사진")}: ${s.name.by?esc(s.name.by):t("카드에 실린 사진이에요. 저작자와 이용 조건은 카드에 적혀 있어요.")}</p>${s.noteBy?`<p class="src">${t("준비 노트 사진")}: ${esc(s.noteBy)}</p>`:""}${p.photoNote?`<p class="src">${esc(p.photoNote)}</p>`:""}<p class="src">${t("더 알아보기")}: ${s.links.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join(" · ")}</p></div>
    </div>`;
 }
 function goHtml(p){

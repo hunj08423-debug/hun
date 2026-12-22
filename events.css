@@ -365,8 +365,8 @@ body[data-view="events"] #page>#events{margin:0!important;padding:0!important;bo
 #sheet .nm-scn .nm-v,#sheet .nm-pane .nm-v,#sheet .on-scn .nm-v,#sheet .nm.lit .on-scn .nm-v{border:0;box-shadow:inset 0 0 0 1px rgba(110,84,36,.24)}
 #sheet .nm-in{--u:calc(min(100cqw,125cqh)/160);position:relative;display:block;width:min(100cqw,125cqh);aspect-ratio:5/4}
 #sheet .nm-in>svg{position:absolute;inset:0;pointer-events:none}
-#sheet .nm .nm-scn :is(input[type="text"],textarea),#sheet .nm-scn .nm-w{--k:1;position:absolute;inset:auto;left:var(--x);top:var(--y);width:var(--w);height:var(--h);box-sizing:border-box;margin:0;padding:0 2px;border:0!important;background:transparent!important;color:var(--ink);font-size:calc(var(--fs)*var(--k)*var(--u));line-height:1.22;letter-spacing:0;text-align:center}
-#sheet .nm .nm-scn :is(input[type="text"],textarea){font-size:max(16px,calc(var(--fs)*var(--k)*var(--u)))}
+#sheet .nm .nm-scn :is(input[type="text"],textarea),#sheet .nm .nm-scn .nm-w{position:absolute;inset:auto;left:var(--x);top:var(--y);width:var(--w);height:var(--h);box-sizing:border-box;margin:0;padding:0 2px;border:0!important;background:transparent!important;color:var(--ink);font-size:max(12.5px,calc(var(--fs)*var(--k,1)*var(--u)));line-height:1.22;letter-spacing:0;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+#sheet .nm .nm-scn :is(input[type="text"],textarea){font-size:max(16px,calc(var(--fs)*var(--k,1)*var(--u)))}
 #sheet .nm .nm-scn :is(input,textarea):focus{outline:2px solid var(--brass2)!important;outline-offset:1px;box-shadow:none!important;color:var(--ink)!important}
 #sheet .nm-scn :is(input,textarea)::placeholder{color:var(--ink);font-size:max(13.5px,calc(16*var(--u)));font-weight:600;opacity:.78}
 #sheet .nm .nm-scn [data-size="s"]{--k:.84}#sheet .nm .nm-scn [data-size="xs"]{--k:.68}
@@ -380,6 +380,10 @@ body[data-view="events"] #page>#events{margin:0!important;padding:0!important;bo
 #sheet .nm-pane .dt{fill:#fffaf0;stroke:#bba877;stroke-width:1.4;transition:fill .15s}
 #sheet .on-scn [data-ink] path{stroke:var(--ink);stroke-width:var(--iw)}
 #sheet .v-photo.flat{transform:none}
+#sheet .nm-q q:has(.lg){font-size:.86em;line-height:1.42}
+#sheet .nm-q .lg{font-style:normal}
+#sheet button.nm-p{min-height:0;margin:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+#sheet button.nm-p small{color:var(--pen);text-decoration:underline;text-decoration-color:rgba(128,89,42,.5);text-underline-offset:4px}
 /* 타자기 · 선반 · 따라 쓰는 칸 · 30초 바라보기 (2026-12-22 지훈님 요청(18:59 '네 좋습니다' — 역사문화관 · 숭실대 박물관 · 성서공회 · 성 니콜라스)) */
 #sheet .nm-type .nm-v{background:linear-gradient(180deg,#e7dcc3,#d6c7a6)}
 #sheet .nm-type .nm-v::before,#sheet .nm-shelf .nm-v::before,#sheet .nm-gaze .nm-v::before,#sheet .on-grid .nm-v::before{display:none}
