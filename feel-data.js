@@ -1462,7 +1462,10 @@ const extraScenes = {
     1,
     2,
     {"src":"https://christculture.net/_read/n/img/gallery-mirinae-1.jpg","cap":["김대건 신부 기념성당 안이에요. 벽과 천장을 따라 이어진 짙은 선을 찾아보세요.","Inside the chapel commemorating Father Andrew Kim, dark lines curve from the walls across the ceiling."],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4413108440000&pageNo=1_1_1_1&sngl=Y",["미리내 기념성당 내부","Inside the memorial chapel"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"fit"},
-    {"src":"https://christculture.net/_read/n/img/gallery-mirinae-2.jpg","cap":["작은 기념성당 앞에 놓인 돌을 지나면 아치 모양 입구가 보여요.","Beyond the stone in front of the little chapel, an arch frames the doorway."],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4413108440000&pageNo=1_1_1_1&sngl=Y",["미리내 기념성당 입구","Entrance to the chapel"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"fit"}
+    {"src":"https://christculture.net/_read/n/img/gallery-mirinae-2.jpg","cap":["작은 기념성당 앞에 놓인 돌을 지나면 아치 모양 입구가 보여요.","Beyond the stone in front of the little chapel, an arch frames the doorway."],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4413108440000&pageNo=1_1_1_1&sngl=Y",["미리내 기념성당 입구","Entrance to the chapel"],["국가유산청","Korea Heritage Service"],"공공누리 제1유형"],"pos":"fit"},
+    /* 2026-12-22 지훈님 요청(21:13 '그럼 직접 Flow ai 사용해서 만들어보세요' · 21:28 '4K로 받죠, 1080p, 720p 전부 받아주세요. (각각 PC, 태블릿, 휴대폰)'): 숨어 살던 신자들의 불빛이 냇물에 비쳐 은하수처럼 보였다는 이야기는 이제 찍을 수 없는 장면이라 AI로 그렸어요. 실제 사진 뒤, 맨 끝에 둬요.
+       vids: 크기가 셋(-4k · -1080 · 그냥)이라 기기에 맞게 골라 받아요. once: 불이 다 켜진 장면에서 멈춰요(되풀이하면 불이 갑자기 꺼져 보여서) */
+    {"src":"https://christculture.net/_read/n/img/go-mirinae-night.jpg","vid":"https://christculture.net/_read/n/img/go-mirinae-night.mp4","vids":1,"once":1,"cap":["전해 오는 이야기를 그렸어요. 불빛이 하나씩 켜지면 냇물이 은하수처럼 보여요.","A picture of the story told here. As the lamps are lit one by one, the stream begins to look like the Milky Way."],"credit":["ai","Google Flow"],"pos":"50% 50%"}
   ],
   hwajinpo:[
     0,

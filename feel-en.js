@@ -2954,6 +2954,8 @@ Object.assign(FEEL_EN.ui, {
   "미국 의회도서관": "Library of Congress",
   "공공누리": "Korea Open Government License",
   "움직이는 장면": "See it move",
+  "AI 영상": "AI video",   /* 2026-12-22 미리내 영상 */
+  "AI로 만든 그림과 영상": "AI-generated images and video ",
   "멈추기": "Pause"
 });
 
