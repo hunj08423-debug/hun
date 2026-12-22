@@ -392,7 +392,7 @@ body[data-view="events"] #page>#events{margin:0!important;padding:0!important;bo
 #sheet .nm-torch .nm-v{background:#120d0a;touch-action:none;cursor:none}
 #sheet .nm-torch .nm-v::before{display:none}
 #sheet .nm-torch .nm-v:focus-visible{outline:3px solid var(--brass2);outline-offset:2px}
-#sheet .nm-torch img{pointer-events:none;object-position:25% 45%;filter:brightness(1.3);-webkit-user-select:none;user-select:none}
+#sheet .nm-torch img{pointer-events:none;object-position:25% 45%;filter:brightness(1.65);-webkit-user-select:none;user-select:none}
 #sheet .nm-torch .dk{position:absolute;inset:0;background:rgba(14,10,8,.93)}
 #sheet .nm-torch .go .dk{background:radial-gradient(circle at var(--tx) var(--ty),rgba(255,214,140,.06) 0,rgba(14,10,8,.12) 17%,rgba(14,10,8,.93) 33%)}
 #sheet .nm-torch .nm-h{color:#f1dfba}
