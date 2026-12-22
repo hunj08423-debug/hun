@@ -329,7 +329,7 @@ body[data-view="events"] #page>#events{margin:0!important;padding:0!important;bo
 #sheet .nm-sky .nm-w{padding:0 24px;color:#14303f}
 @media(prefers-reduced-motion:reduce){#sheet .nm.lit .nm-plan .half path{animation:none}}
 /* 강가 · 불빛 · 종 (2026-12-22 지훈님 요청(18:41 '네 이어서 할께요' — 절두산 · 새문안 · 구세군)) */
-#sheet .nm-v>.river{position:absolute;inset:0;pointer-events:none}
+#sheet .nm-v>.bgd{position:absolute;inset:0;pointer-events:none}
 #sheet .nm-draw .river path{stroke:#8fa9ad;stroke-width:1.4}
 #sheet .nm-draw .river .w{fill:#dbe6e4;stroke:none}
 #sheet .nm-draw.on-river .nm-h{bottom:22px}
@@ -359,6 +359,57 @@ body[data-view="events"] #page>#events{margin:0!important;padding:0!important;bo
 #sheet .nm-bell .nm-w{top:62%;padding:0 4px 3px;font-size:19px;line-height:1.2}
 #sheet .nm-bell .nm-w[data-size="xs"]{font-size:15px}
 @media(prefers-reduced-motion:reduce){#sheet .nm.lit .nm-bell .ring,#sheet .nm-lights circle.on{animation:none}}
+/* 타자기 · 선반 · 따라 쓰는 칸 · 30초 바라보기 (2026-12-22 지훈님 요청(18:59 '네 좋습니다' — 역사문화관 · 숭실대 박물관 · 성서공회 · 성 니콜라스)) */
+#sheet .nm-type .nm-v{background:linear-gradient(180deg,#e7dcc3,#d6c7a6)}
+#sheet .nm-type .nm-v::before,#sheet .nm-shelf .nm-v::before,#sheet .nm-gaze .nm-v::before,#sheet .on-grid .nm-v::before{display:none}
+#sheet .nm-type .nm-v>svg,#sheet .nm-shelf .nm-v>svg,#sheet .nm-gaze .nm-v>svg{position:absolute;inset:0;pointer-events:none}
+#sheet .nm-type .paper{fill:#fffef9;filter:drop-shadow(0 1px 2px rgba(60,44,16,.35))}
+#sheet .nm-type .body{fill:#2c2a2b}
+#sheet .nm-type .bar{fill:#1b1a1b}
+#sheet .nm-type .keys{stroke:#d9d2c2;stroke-width:7.5;stroke-linecap:round;fill:none}
+#sheet .nm-type .space{stroke:#d9d2c2;stroke-width:4;stroke-linecap:round}
+#sheet .nm .nm-type input[type="text"]{align-self:start;width:66%;height:52%;margin-top:7%;padding:0;border:0!important;font-size:19px}
+#sheet .nm .nm-type input[type="text"]:focus{border:2px solid var(--brass2)!important}
+#sheet .nm-type .nm-w{inset:8% 18% 36%;padding:0;color:#2a2523;font-family:"Courier New",var(--serif);font-size:20px;letter-spacing:.06em;line-height:1.3}
+#sheet .nm-type .nm-w[data-size="s"]{font-size:17px;letter-spacing:.03em}
+#sheet .nm-type .nm-w[data-size="xs"]{font-size:15.5px;letter-spacing:.02em}
+#sheet .nm.lit .nm-type input:not(:focus)+.nm-w{animation:type-in calc(var(--n,1)*.13s) steps(var(--n,1)) .25s backwards}
+@keyframes type-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+#sheet .nm-shelf .nm-v{background:#fbf5e6;box-shadow:inset 0 0 0 1px #d9ccac}
+#sheet .nm-shelf .wood{fill:none;stroke:#7b5527;stroke-width:3.4;stroke-linecap:square}
+#sheet .nm-shelf .it{fill:transparent;stroke:#c3b189;stroke-width:1;stroke-dasharray:2 2.6;transition:fill .3s}
+#sheet .nm.lit .nm-shelf .it{stroke:none;transform-box:fill-box;transform-origin:50% 100%;animation:shelf-in .34s cubic-bezier(.2,.8,.3,1.3) backwards;animation-delay:calc(var(--i)*55ms)}
+#sheet .nm.lit .nm-shelf .c0{fill:#8a4130}#sheet .nm.lit .nm-shelf .c1{fill:#c08a3e}#sheet .nm.lit .nm-shelf .c2{fill:#1e3830}#sheet .nm.lit .nm-shelf .c3{fill:#8f8468}#sheet .nm.lit .nm-shelf .c4{fill:#b9674a}#sheet .nm.lit .nm-shelf .c5{fill:#4f6a72}
+@keyframes shelf-in{from{transform:translateY(-14px) scaleY(.7);opacity:0}}
+#sheet .nm .nm-shelf input[type="text"]{align-self:end;height:34%;border:0!important;font-size:18px}
+#sheet .nm .nm-shelf input[type="text"]:focus{border:2px solid var(--brass2)!important}
+#sheet .nm-shelf .nm-w{top:65%;padding:0 4px 2px;font-size:18px;line-height:1.2}
+#sheet .nm-shelf .nm-w[data-size="s"]{font-size:16px}
+#sheet .nm-shelf .nm-w[data-size="xs"]{font-size:14px}
+#sheet .on-grid .nm-v{background:#fbf3df;border-color:transparent!important;box-shadow:inset 0 0 0 1px #dccfae}
+#sheet .nm-draw .bgd .g{fill:none;stroke:#cf9a86;stroke-width:1.4}
+#sheet .nm-draw .bgd .d{stroke-dasharray:3 4;opacity:.8}
+#sheet .nm-draw.on-grid [data-ink] path{stroke:#1f1b18;stroke-width:8.5}
+#sheet .on-grid .nm-h{color:#6d5a3c}
+#sheet .nm-gaze .nm-v{background:linear-gradient(180deg,#25364a,#1b2735)}
+#sheet .nm-gaze .win{fill:#f0c869;opacity:.16}
+#sheet .nm-gaze.write .win,#sheet .nm.lit .nm-gaze .win{fill:#f7dc98;opacity:1}
+#sheet .nm-gaze.going .win{opacity:1;transition:opacity 30s linear}
+#sheet .nm-gaze .ring{fill:none;stroke:#e6b955;stroke-width:3;stroke-dasharray:100;stroke-dashoffset:100}
+#sheet .nm-gaze.going .ring{stroke-dashoffset:0;transition:stroke-dashoffset 30s linear}
+#sheet .nm-gaze.write .ring,#sheet .nm.lit .nm-gaze .ring{stroke-dashoffset:0}
+#sheet .nm-gaze.write .win,#sheet .nm-gaze.write .ring{transition:none}   /* 30초 전에 건너뛰어도 창이 바로 밝아지게 */
+#sheet .nm-gaze [data-gaze]{position:absolute;inset:0;display:grid;place-items:center;min-height:0;margin:0;padding:14px 22px 0;border:0;border-radius:3px;background:none;color:#fdf3da;font:600 16px/1.45 var(--serif);word-break:keep-all;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#sheet .nm-gaze [data-gaze]:focus-visible{outline:3px solid #ffd98a;outline-offset:-4px}
+#sheet .nm-gaze [data-gaze] span+span{display:none}
+#sheet .nm-gaze.going [data-gaze] span:first-child{display:none}
+#sheet .nm-gaze.going [data-gaze] span+span{display:block;padding:4px 9px;border-radius:4px;background:rgba(27,39,53,.72)}
+#sheet .nm-gaze.write [data-gaze],#sheet .nm-gaze:not(.write) input,#sheet .nm-gaze:not(.write) .nm-w{display:none!important}
+#sheet .nm .nm-gaze input[type="text"]{border-color:transparent!important;padding:12px 24px 0;font-size:19px}
+#sheet .nm .nm-gaze input[type="text"]:focus{border:2px solid #ffd98a!important}
+#sheet .nm-gaze input::placeholder{color:#6b5320}
+#sheet .nm-gaze .nm-w{padding:12px 26px 0}
+@media(prefers-reduced-motion:reduce){#sheet .nm.lit .nm-type input:not(:focus)+.nm-w,#sheet .nm.lit .nm-shelf .it{animation:none}}
 #sheet .pl-stamp{align-self:flex-start}
 #sheet .v-week .call{color:var(--dim)}
 #sheet .v-week span.call{color:var(--dim)}
@@ -402,6 +453,16 @@ body[data-view="events"] #page>#events{margin:0!important;padding:0!important;bo
   #sheet .nm-sky .sky{inset:12px 8px 14px}
   #sheet .nm .nm-lights input[type="text"],#sheet .nm-lights .nm-w{font-size:21px}
   #sheet .nm-lights input::placeholder{font-size:13px}
+  #sheet .nm-type .nm-w,#sheet .nm-type .nm-w[data-size="s"]{font-size:15.5px;letter-spacing:0}
+  #sheet .nm-type .nm-w[data-size="xs"]{font-size:13px;letter-spacing:0}
+  #sheet .nm .nm-type input[type="text"]{font-size:16px}
+  #sheet .nm-type input::placeholder{font-size:12px}
+  #sheet .nm-shelf .nm-w,#sheet .nm-shelf .nm-w[data-size="s"]{font-size:14.5px}
+  #sheet .nm-shelf .nm-w[data-size="xs"]{font-size:12.5px;padding:0 1px 2px}
+  #sheet .nm-gaze [data-gaze]{padding:12px 14px 0;font-size:14px}
+  #sheet .nm .nm-gaze input[type="text"]{padding:10px 14px 0;font-size:16px}
+  #sheet .nm-gaze .nm-w{padding:10px 17px 0;font-size:16px}
+  #sheet .nm-gaze .nm-w[data-size="xs"]{font-size:14px}
   #sheet .nm-bell .nm-w{font-size:15.5px}
   #sheet .nm-bell .nm-w[data-size="xs"]{font-size:13px;padding:0 1px 2px}
   #sheet .nm .nm-sky input[type="text"]{padding:0 4px;font-size:16px}
