@@ -388,6 +388,20 @@ body[data-view="events"] #page>#events{margin:0!important;padding:0!important;bo
 #sheet .nm .nm-scn .nm-r{top:calc(var(--y) + var(--h) + 3%);transform:scaleY(-1);opacity:0;filter:blur(.5px)}
 #sheet .nm.lit .nm-scn .nm-r{opacity:.42}
 #sheet .nm-scn:focus-within .nm-r{opacity:0!important}
+#sheet .nm-torch{cursor:default}
+#sheet .nm-torch .nm-v{background:#120d0a;touch-action:none;cursor:none}
+#sheet .nm-torch .nm-v::before{display:none}
+#sheet .nm-torch .nm-v:focus-visible{outline:3px solid var(--brass2);outline-offset:2px}
+#sheet .nm-torch img{pointer-events:none;object-position:25% 45%;filter:brightness(1.3);-webkit-user-select:none;user-select:none}
+#sheet .nm-torch .dk{position:absolute;inset:0;background:rgba(14,10,8,.93)}
+#sheet .nm-torch .go .dk{background:radial-gradient(circle at var(--tx) var(--ty),rgba(255,214,140,.06) 0,rgba(14,10,8,.12) 17%,rgba(14,10,8,.93) 33%)}
+#sheet .nm-torch .nm-h{color:#f1dfba}
+#sheet .nm-torch .go .nm-h{display:none}
+#sheet .nm-x-wings .wl,#sheet .nm-x-wings .wr{transition:transform 1s cubic-bezier(.5,.1,.3,1)}
+#sheet .nm-x-wings .wl{transform-origin:36px 64px}#sheet .nm-x-wings .wr{transform-origin:124px 64px}
+#sheet .nm.lit .nm-x-wings .wl,#sheet .nm.lit .nm-x-wings .wr,#sheet .nm-x-wings:focus-within .wl,#sheet .nm-x-wings:focus-within .wr{transform:scaleX(-.76)}
+#sheet .nm:not(.lit) .nm-x-wings:not(:focus-within) input::placeholder{color:#f4e6c2;opacity:1}
+@media(prefers-reduced-motion:reduce){#sheet .nm-x-wings .wl,#sheet .nm-x-wings .wr{transition:none}}
 #sheet .on-scn [data-ink] path{stroke:var(--ink);stroke-width:var(--iw)}
 #sheet .v-photo.flat{transform:none}
 #sheet .reel.walk .ai-badge{top:14px;right:auto;left:14px;background:rgba(17,14,21,.62);color:#fff}   /* 사진 고르기 단추가 'AI 그림' 표시를 가려서 왼쪽 위로 옮겼어요 (2026-12-22 지훈님 요청(19:27)) */

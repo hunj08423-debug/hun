@@ -716,7 +716,7 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 @media(max-width:560px){.manger-option>div{padding-left:0}}
 @media print{.manger-option{display:none}}
 </style>
-<link rel="stylesheet" href="events.css?v=rd11-20261222.1">
+<link rel="stylesheet" href="events.css?v=rd12-20261222.1">
 </head>
 <body data-page="seasons">
 
@@ -806,14 +806,14 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 
 <script src="site-config.js"></script>
 <!-- 2026-12-15 22:5x 지훈님 요청(19:38 '이미지도 필요하시면 … 프로그램 만들어주시면 제가 다운 받으면 되니까요')으로 행사 그림 34장과 가 볼 곳 사진 35장을 더해, 아래 네 파일의 판 번호를 .7로 맞춤(자료 길잡이의 도우미와 같은 번호) -->
-<script src="feel-en.js?v=rd11-20261222.1"></script>
+<script src="feel-en.js?v=rd12-20261222.1"></script>
 <script src="qp-bridge.js?v=rd1-20261219.3"></script>
 <!-- 함께 가 볼 곳의 지도·장소·하루 길 자료 (2026-12-15 지훈님 요청 — 곳을 더할 때 이 파일만 고치면 되게 따로 둠) -->
-<script src="feel-places.js?v=rd11-20261222.1"></script>
+<script src="feel-places.js?v=rd12-20261222.1"></script>
 <!-- 가 볼 곳 가운데 칸의 그림 (2026-12-22 지훈님 요청(19:27 '네, 배포 후 다른 것들도 이어서 만들어주세요')) -->
-<script src="feel-scene.js?v=rd11-20261222.1"></script>
+<script src="feel-scene.js?v=rd12-20261222.1"></script>
 <!-- 그림 · 행사 · 장소 · 절기의 글과 날짜 (2026-12-15 feel.html에서 옮김 — 자료 길잡이 도우미와 함께 읽는 파일) -->
-<script src="feel-data.js?v=rd11-20261222.1"></script>
+<script src="feel-data.js?v=rd12-20261222.1"></script>
 <script>
 const PRACTICE_URL = "./";
 /* 영어판: feel-en.html이 feel-en.js(FEEL_EN)를 먼저 불러오면 화면 글과 내용이 영어로 바뀝니다. */
@@ -1616,6 +1616,8 @@ const lampSay=n=>n===39?t("구약 책의 수와 같아요"):n===27?t("신약 책
 function nameMid(p,s){
   const keep=`<small><i>${esc(s.go)}</i><i><button type="button" data-find-clear="${p.id}">${s.kind==="draw"?esc(s.again||t("다시 그리기")):t("처음부터")}</button></i></small>`;
   if(s.kind==="pane"){const x=SCN[s.pane]; return `<div class="nm-p nm-me nm-pane nm-x-${s.pane}"><b>${t("가서")}</b><button type="button" class="nm-v" data-pane="${p.id}" style="${scnStyle(x)}" aria-label="${esc(s.lab)}"><svg viewBox="0 0 160 128" aria-hidden="true">${paneSvg(s,FINDS[p.id])}</svg>${s.leg?`<em class="nm-leg" aria-hidden="true">${s.leg.map((n,i)=>`<i style="--c:${x.colors[i]}">${esc(n)}</i>`).join("")}</em>`:""}<em class="nm-h"${hintAt(x)} aria-hidden="true">${esc(s.hint)}</em></button><strong>${esc(s.what)}</strong>${keep}</div>`;}
+  /* 어두운 그림에 빛 비추기 (2026-12-22 지훈님 요청(20:52)): 카라바조가 그린 어둠과 빛을 손으로 더듬어 보게. 남기는 것은 없어요 */
+  if(s.kind==="torch") return `<div class="nm-p nm-me nm-torch"><b>${t("가서")}</b><div class="nm-v" data-torch tabindex="0" role="img" aria-label="${esc(s.lab)}"><img src="${thumb(`https://christculture.net/_read/n/img/${s.img}.jpg`)}" alt=""><i class="dk"></i><em class="nm-h" aria-hidden="true">${esc(s.hint)}</em></div><strong>${esc(s.what)}</strong><small><i>${esc(s.go)}</i></small></div>`;
   if(s.kind==="add"){const n=Number(FINDS[p.id])||0, x=SCN[s.add]; return `<div class="nm-p nm-me nm-pane nm-add"><b>${t("가서")}</b><button type="button" class="nm-v" data-add="${p.id}" style="${scnStyle(x)}" aria-label="${esc(s.lab)}"><svg viewBox="0 0 160 128" aria-hidden="true">${addSvg(s,n)}</svg><em class="nm-h"${hintAt(x)} aria-hidden="true">${esc(s.hint)}</em></button><strong aria-live="polite">${esc(cntText(s,n))}</strong>${keep}</div>`;}
   if(s.kind==="draw") return `<div class="nm-p nm-me nm-draw${s.bg?` on-${s.bg}`:""}${SCN[s.bg]?" on-scn":""}"><b>${t("가서")}</b><span class="nm-v"${SCN[s.bg]?` style="${scnStyle(SCN[s.bg])}"`:""}>${SCENE[s.bg]||(SCN[s.bg]||{}).svg||""}<svg data-ink="${p.id}" viewBox="0 0 160 128" role="img" aria-label="${esc(s.lab)}">${inkPath(FINDS[p.id]||[])}</svg><em class="nm-h"${hintAt(SCN[s.bg])} aria-hidden="true">${esc(s.hint||t("여기에 그려요"))}</em></span><strong>${esc(s.what)}</strong>${keep}</div>`;
   if(s.kind==="brick"){const n=FINDS[p.id]||0; return `<div class="nm-p nm-me nm-brick"><b>${t("가서")}</b><button type="button" class="nm-v" data-brick="${p.id}" aria-label="${esc(s.lab)}"><svg viewBox="0 0 160 128" preserveAspectRatio="none" aria-hidden="true">${brickWall(n)}</svg><em class="nm-h" aria-hidden="true">${t("찾을 때마다 눌러요")}</em></button><strong aria-live="polite">${n?t("벽돌 색 {n}가지",{n}):esc(s.what)}</strong>${keep}</div>`;}
@@ -1668,6 +1670,10 @@ function oneMore(b){
   const id=b.dataset.add, s=findPlace(id).sum.name, n=Math.min(SCN[s.add].items.length,(Number(FINDS[id])||0)+1); FINDS[id]=n; store.set("feel-finds",FINDS);
   b.querySelector("svg").innerHTML=addSvg(s,n); b.closest(".nm").classList.add("lit"); b.nextElementSibling.textContent=cntText(s,n);
 }
+/* 빛 비추기: 손가락이나 마우스가 있는 자리만 밝아져요. 자판은 화살표로 옮겨요 (2026-12-22 지훈님 요청(20:52)) */
+function torchTo(v,x,y){v.style.setProperty("--tx",Math.max(0,Math.min(100,x))+"%"); v.style.setProperty("--ty",Math.max(0,Math.min(100,y))+"%"); v.classList.add("go");}
+["pointerdown","pointermove"].forEach(n=>document.addEventListener(n,e=>{const v=e.target.closest&&e.target.closest("[data-torch]"); if(!v||(n==="pointermove"&&e.pointerType!=="mouse"&&!e.buttons)) return; const b=v.getBoundingClientRect(); torchTo(v,(e.clientX-b.left)/b.width*100,(e.clientY-b.top)/b.height*100);}));
+document.addEventListener("keydown",e=>{const v=e.target.closest&&e.target.closest("[data-torch]"), d={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key]; if(!v||!d) return; e.preventDefault(); const g=k=>parseFloat(v.style.getPropertyValue(k))||50; torchTo(v,g("--tx")+d[0],g("--ty")+d[1]);});
 function findClear(b){
   const id=b.dataset.findClear, p=findPlace(id), box=b.closest(".nm"); delete FINDS[id]; store.set("feel-finds",FINDS); box.classList.remove("lit");
   const v=box.querySelector(".nm-me svg:not(.bgd)"); v.innerHTML={brick:()=>brickWall(0), pane:()=>paneSvg(p.sum.name,[]), add:()=>addSvg(p.sum.name,0)}[p.sum.name.kind]?.()||""; box.querySelector(".nm-me strong").textContent=p.sum.name.what;
@@ -1692,7 +1698,7 @@ function prepNote(p){
   const see={
     week:([off,time,call=[],odd={}])=>{   /* odd = 하루만 시간이 다른 날 {6:"16시까지"} */
       const run=[]; WEEK.forEach((_,i)=>{const o=off.includes(i)?"off":call.includes(i)?"call":odd[i]||"", z=run[run.length-1]; if(z&&z.o===o) z.b=i+2; else run.push({o,a:i+1,b:i+2});});   /* 2026-12-22 지훈님 요청(18:02 '다른 것들도 이렇게 만들어주실 수 있나요?'): 월요일이나 주중에 쉬는 곳도 있어서 이어진 날끼리 묶어요 */
-      return `<div class="v-week" role="img" aria-label="${esc(WEEK.filter((_,i)=>!off.includes(i)&&!call.includes(i)).join(", "))} ${esc(time)}, ${call.length?`${esc(WEEK.filter((_,i)=>call.includes(i)).join(", "))} ${t("확인")}, `:""}${esc(WEEK.filter((_,i)=>off.includes(i)).join(", "))} ${t("쉼")}">${WEEK.map((d,i)=>`<i${off.includes(i)?' class="off"':call.includes(i)?' class="call"':""}>${d}</i>`).join("")}${run.map(r=>`<span${/^(off|call)$/.test(r.o)?` class="${r.o}"`:""} style="grid-column:${r.a}/${r.b}">${r.o==="off"?t("쉼"):r.o==="call"?t("확인"):esc(r.o||time)}</span>`).join("")}</div>`;},
+      return `<div class="v-week" role="img" aria-label="${esc(WEEK.filter((_,i)=>!off.includes(i)&&!call.includes(i)).join(", "))} ${esc(time)}, ${call.length?`${esc(WEEK.filter((_,i)=>call.includes(i)).join(", "))} ${t("확인")}, `:""}${esc(WEEK.filter((_,i)=>off.includes(i)).join(", "))} ${t("쉼")}">${WEEK.map((d,i)=>`<i${off.includes(i)?' class="off"':call.includes(i)?' class="call"':""}>${d}</i>`).join("")}${run.map(r=>`<span${/^(off|call)$/.test(r.o)?` class="${r.o}"`:""} style="grid-column:${r.a}/${r.b}">${r.o==="off"?t("쉼"):r.o==="call"?t("확인"):!r.o&&r.b-r.a===1&&run.some(q=>!q.o&&q.b-q.a>1)?"":esc(r.o||time)}</span>`).join("")}</div>`;},
     big:([l])=>`<div class="v-big">${l.map(([n,c])=>`<p><small>${esc(c)}</small><strong>${esc(n)}</strong></p>`).join("")}</div>`,
     form:([l,cap])=>`<div><p class="v-cap">${esc(cap)}</p><ul class="v-form">${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`,
     photo:([i])=>{const g=p.gallery&&p.gallery[i]; return g?`<img class="v-photo${asIs(g)||p.photoSrc==="kto"?" flat":""}" src="${thumb(g.src)}" alt="${esc(g.cap||"")}">`:"";},
