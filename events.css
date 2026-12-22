@@ -374,6 +374,8 @@ body[data-view="events"] #page>#events{margin:0!important;padding:0!important;bo
 #sheet .nm .nm-scn .on{opacity:0;transition:opacity .5s}
 #sheet .nm.lit .nm-scn .on{opacity:1}
 #sheet .nm.lit .nm-scn :is(input,textarea):not(:focus){color:transparent!important}
+#sheet .nm.lit .nm-scn :is(input,textarea):not(:focus)::placeholder{color:transparent}
+#sheet .nm.lit .nm-x-secret .nm-in:focus-within .on{opacity:0}
 #sheet .nm-pane button.nm-v{min-height:0;margin:0;padding:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #sheet .nm-pane button.nm-v:focus-visible{outline:3px solid var(--brass2);outline-offset:2px}
 #sheet .nm-pane [data-i]{cursor:pointer}
