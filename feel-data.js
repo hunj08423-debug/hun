@@ -1524,6 +1524,26 @@ for(const item of [...active, ...RETIRED, ...PLACES]){
   }
 }
 
+/* 2026-12-22 지훈님 요청(22:20 '행사들 대표사진들도 Flow AI를 이용해서 영상으로 만들면 어떨까요?' · 22:37 '넉넉하게, 만드셔도 됩니다' · 23:27 '프레첼이나 바실로피타는 차라리 구워지는 장면이 … 동전 들어있는 장면을') · 12-23 02:24 '네 받아주세요':
+   행사 아홉 가지에 짧은 AI 영상 열 편을 사진 맨 끝에 붙여요. 우리가 AI로 만든 그림만 움직였고, 실제 사람 사진은 움직이지 않아요.
+   줄마다 [행사, 파일 이름, 한국어 설명, 영어 설명, 크기]. 크기 1: 720p · 1080p · 4K 셋, "hd": 4K를 못 만들어(Flow가 거절했거나 크레딧이 떨어짐, 12-23) 720p · 1080p 둘(feel.html의 vidList가 봐요). 나중에 -4k 파일을 올리면 1로 바꾸면 돼요. 모두 끝 장면에서 멈춰요(once) */
+const EVENT_CLIPS=[
+  ["kettle","ev-kettle-bell","딸랑딸랑 종이 울리고, 동전 하나가 빨간 냄비 속으로 쏙 들어가요.","The bell rings, and a coin drops into the red kettle.","hd"],
+  ["lentbox","ev-lentbox-coin","동전 하나를 넣고 나면, 햇빛이 달력 위를 천천히 지나가요. 하루하루가 이렇게 모여요.","A coin goes in, and sunlight drifts across the calendar. One day at a time, it adds up.","hd"],
+  ["posadas","ev-posadas-door","닫혀 있던 문이 열리고 따뜻한 빛이 새어 나와요. 오늘 밤에는 묵을 곳이 있어요.","The closed door opens and warm light pours out. Tonight there is a place to stay.","hd"],   // 4K는 키우면서 마리아 인형의 얼굴이 찌푸린 듯 바뀌어 쓰지 않아요(12-23 비교)
+  ["wheels","ev-wheels-drops","맑은 물방울이 자전거 위에 톡톡 떨어져요. 오늘도 안전하게 다녀오기를 기도해요.","Drops of clear water land on the bicycle, with a prayer for a safe ride today.","hd"],
+  ["alleluia","ev-alleluia-lily","할렐루야 깃발이 상자 속에서 쉬는 동안, 곁에서는 백합이 피어나요. 그리고 부활절 아침이 와요.","While the Alleluia banner rests in its chest, the lilies beside it bloom. Then Easter morning comes.",1],
+  ["lotu","ev-lotu-book","아이들이 들어오기 전, 조용한 예배당이에요. 바닷바람이 책장을 살며시 넘겨요.","The church is quiet before the children come in. A sea breeze gently turns the pages.","hd"],
+  ["pretzel","ev-pretzel-bake","하얀 반죽이 노릇노릇 익어 가요. 팔을 가슴에 모은 모양은 그대로예요.","Pale dough slowly turns golden brown. It still looks like arms folded in prayer.",1],
+  ["vasilopita","ev-vasilopita-bake","새해 빵이 오븐 안에서 노릇노릇 익어 가요. 고소한 냄새가 나는 것 같지 않나요?","The New Year bread turns golden in the oven. Can you almost smell it?",1],
+  ["vasilopita","ev-vasilopita-coin","그리스에서는 동전을 넣어 구워요. 우리는 접시 밑에 별 스티커를 숨겨요.","In Greece, a coin is baked inside. We hide a star sticker under a plate instead.",1],
+  ["tongues","ev-tongues-breeze","바람이 불어와 커튼이 살랑여요. 성령께서 오시던 날에도 바람 같은 소리가 났어요.","A breeze stirs the curtain. On the day the Spirit came, there was a sound like the wind.","hd"]
+];
+for(const [id,f,ko,en,sizes] of EVENT_CLIPS){
+  const item=[...active, ...RETIRED].find(m=>m.id===id), u="https://christculture.net/_read/n/img/"+f;
+  if(item) item.gallery=[...(item.gallery||[]), {src:u+".jpg", vid:u+".mp4", vids:sizes, once:1, cap:EN?en:ko, credit:["ai","Google Flow"], pos:"50% 50%"}];
+}
+
 /* 기념관 사진을 기다리는 두 곳. 다른 지역 자료는 현장 사진과 지도 썸네일에 넣지 않습니다. */
 const companionScenes = {
   haman:{
