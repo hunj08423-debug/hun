@@ -202,6 +202,17 @@ body[data-view="events"] #page>#events{margin:0!important;padding:0!important;bo
 #sheet .reel.walk .pk-btn{position:absolute;top:12px;right:12px;z-index:4;display:inline-flex;align-items:center;gap:7px;min-height:30px;height:30px;padding:0 11px;border:0;border-radius:999px;background:rgba(17,14,21,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1;cursor:pointer}
 #sheet .reel.walk .pk-btn::before{content:"";position:absolute;inset:-9px}
 #sheet .reel.walk .pk-btn svg{opacity:.85}
+/* '변경 금지' 사진 (2026-12-22 지훈님 요청(18:41 '네 이어서 할께요' — 절두산 · 새문안 · 구세군)): 사진 위에 아무것도 겹치지 않고 글은 사진 아래에 */
+#sheet .reel.walk.as-is figure{aspect-ratio:5/4;display:flex;flex-direction:column}
+#sheet .reel.walk.as-is figure::before,#sheet .reel.walk.as-is figure::after{display:none}
+#sheet .reel.walk.as-is figure img{flex:1 1 0;min-height:0;height:0}
+#sheet .reel.walk.as-is figcaption{position:static;flex:none;padding:13px 24px 18px;text-shadow:none}
+#sheet .reel.walk.as-is .pk-btn{top:auto;bottom:14px}
+#sheet .reel.walk.as-is.pk-on figure.on figcaption{opacity:0;transform:none}
+#sheet .reel.walk.as-is.pk-on .pk-btn{opacity:0}
+#sheet .reel.walk.as-is .pk-row img{object-fit:contain;transform:none!important}
+#sheet .reel.walk.as-is .pk-in{background:#17141b}
+#sheet .reel.walk.as-is figcaption{padding-right:92px}
 /* 고르는 줄 (2026-12-22 지훈님 요청 16:49 '마우스를 그 근처에 가져다 놓으면 … 바가 올라오는 기능'). 올라오면 글이 그만큼 비켜 줘요 */
 #sheet .reel.walk .pk{position:absolute;inset:0;z-index:3;display:flex;align-items:flex-end;pointer-events:none;overflow:hidden}
 #sheet .reel.walk .pk-in{width:100%;padding:8px 22px 18px;box-sizing:border-box;opacity:0;transform:translateY(24px);transition:opacity .2s ease,transform .32s cubic-bezier(.2,.8,.25,1)}
@@ -218,6 +229,7 @@ body[data-view="events"] #page>#events{margin:0!important;padding:0!important;bo
 #sheet .reel.walk.pk-on figure.on figcaption{transform:translateY(calc(-1*var(--pk,62px)));transition:transform .32s cubic-bezier(.2,.8,.25,1)}
 @media(max-width:600px){
   #sheet .reel.walk figcaption{padding:0 16px 13px;font-size:14.5px;line-height:1.55}
+  #sheet .reel.walk.as-is figcaption{padding:11px 84px 14px 16px}
   #sheet .reel.walk .pk-in{padding:6px 14px 13px}
   #sheet .reel.walk .pk-row{gap:5px}
   #sheet .reel.walk .pk-row button{aspect-ratio:1/1}
@@ -311,6 +323,37 @@ body[data-view="events"] #page>#events{margin:0!important;padding:0!important;bo
 #sheet .nm-sky input::placeholder{color:#22282c;font-size:14px}
 #sheet .nm-sky .nm-w{padding:0 24px;color:#14303f}
 @media(prefers-reduced-motion:reduce){#sheet .nm.lit .nm-plan .half path{animation:none}}
+/* 강가 · 불빛 · 종 (2026-12-22 지훈님 요청(18:41 '네 이어서 할께요' — 절두산 · 새문안 · 구세군)) */
+#sheet .nm-v>.river{position:absolute;inset:0;pointer-events:none}
+#sheet .nm-draw .river path{stroke:#8fa9ad;stroke-width:1.4}
+#sheet .nm-draw .river .w{fill:#dbe6e4;stroke:none}
+#sheet .nm-draw.on-river .nm-h{bottom:22px}
+#sheet .nm-lights .nm-v{background:linear-gradient(180deg,#1f2d3a,#3a4650 74%,#2c302f 80%)}
+#sheet .nm-lights .nm-v::before{display:none}
+#sheet .nm-lights>.nm-v>svg{position:absolute;inset:0;pointer-events:none}
+#sheet .nm-lights .wall{fill:#4d5257}
+#sheet .nm-lights circle{fill:#7c8186}
+#sheet .nm-lights circle.on{fill:#ffdf8c;filter:drop-shadow(0 0 2.5px #ffc24a);animation:lamp-on .3s ease-out backwards;animation-delay:calc(var(--i)*22ms)}
+@keyframes lamp-on{from{fill:#7c8186;filter:none}}
+#sheet .nm .nm-lights input[type="text"]{align-self:start;justify-self:center;width:60%;height:50%;margin:6px 0 0 -4%;border-color:transparent!important;color:#fff3d2;font-size:25px}
+#sheet .nm .nm-lights input[type="text"]:focus{border:2px solid #ffd98a!important}
+#sheet .nm-lights input::placeholder{color:#e6dcc4;font-size:15px}
+#sheet .nm-lights .nm-w{inset:6px 24% auto 16%;height:50%;padding:0;color:#fff3d2;font-size:25px}
+#sheet .nm-bell .nm-v{background:#fbf5e6;box-shadow:inset 0 0 0 1px #d9ccac}
+#sheet .nm-bell .nm-v>svg{position:absolute;inset:0;pointer-events:none}
+#sheet .nm-bell .grip{fill:none;stroke:#5b3410;stroke-width:7;stroke-linecap:round}
+#sheet .nm-bell .body{fill:#c8953f;stroke:#7d5620;stroke-width:1.5;stroke-linejoin:round}
+#sheet .nm-bell .clap{fill:#7d5620}
+#sheet .nm-bell .hum{fill:none;stroke:#a8742a;stroke-width:1.8;stroke-linecap:round;opacity:0;transition:opacity .4s ease .1s}
+#sheet .nm.lit .nm-bell .hum{opacity:1}
+#sheet .nm-bell .ring{transform-origin:80px 12px}
+#sheet .nm.lit .nm-bell .ring{animation:bell-ring 1.5s ease-in-out}
+@keyframes bell-ring{0%,100%{transform:none}12%{transform:rotate(16deg)}28%{transform:rotate(-14deg)}44%{transform:rotate(10deg)}60%{transform:rotate(-7deg)}78%{transform:rotate(3deg)}}
+#sheet .nm .nm-bell input[type="text"]{align-self:end;height:38%;border:0!important;font-size:18px}
+#sheet .nm .nm-bell input[type="text"]:focus{border:2px solid var(--brass2)!important}
+#sheet .nm-bell .nm-w{top:62%;padding:0 4px 3px;font-size:19px;line-height:1.2}
+#sheet .nm-bell .nm-w[data-size="xs"]{font-size:15px}
+@media(prefers-reduced-motion:reduce){#sheet .nm.lit .nm-bell .ring,#sheet .nm-lights circle.on{animation:none}}
 #sheet .pl-stamp{align-self:flex-start}
 #sheet .v-week .call{color:var(--dim)}
 #sheet .v-week span.call{color:var(--dim)}
@@ -352,6 +395,10 @@ body[data-view="events"] #page>#events{margin:0!important;padding:0!important;bo
   #sheet .nm-plan .nm-w,#sheet .nm-plan .nm-w[data-size="s"]{font-size:14.5px}
   #sheet .nm-plan .nm-w[data-size="xs"]{font-size:12.5px;padding:0 1px 2px}
   #sheet .nm-sky .sky{inset:12px 8px 14px}
+  #sheet .nm .nm-lights input[type="text"],#sheet .nm-lights .nm-w{font-size:21px}
+  #sheet .nm-lights input::placeholder{font-size:13px}
+  #sheet .nm-bell .nm-w{font-size:15.5px}
+  #sheet .nm-bell .nm-w[data-size="xs"]{font-size:13px;padding:0 1px 2px}
   #sheet .nm .nm-sky input[type="text"]{padding:0 4px;font-size:16px}
   #sheet .nm-sky input::placeholder{font-size:12px}
   #sheet .nm-sky .nm-w{padding:0 11px;font-size:16px}

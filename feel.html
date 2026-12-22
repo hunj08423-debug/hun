@@ -716,7 +716,7 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 @media(max-width:560px){.manger-option>div{padding-left:0}}
 @media print{.manger-option{display:none}}
 </style>
-<link rel="stylesheet" href="events.css?v=rd3-20261222.1">
+<link rel="stylesheet" href="events.css?v=rd4-20261222.1">
 </head>
 <body data-page="seasons">
 
@@ -806,12 +806,12 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 
 <script src="site-config.js"></script>
 <!-- 2026-12-15 22:5x 지훈님 요청(19:38 '이미지도 필요하시면 … 프로그램 만들어주시면 제가 다운 받으면 되니까요')으로 행사 그림 34장과 가 볼 곳 사진 35장을 더해, 아래 네 파일의 판 번호를 .7로 맞춤(자료 길잡이의 도우미와 같은 번호) -->
-<script src="feel-en.js?v=rd3-20261222.1"></script>
+<script src="feel-en.js?v=rd4-20261222.1"></script>
 <script src="qp-bridge.js?v=rd1-20261219.3"></script>
 <!-- 함께 가 볼 곳의 지도·장소·하루 길 자료 (2026-12-15 지훈님 요청 — 곳을 더할 때 이 파일만 고치면 되게 따로 둠) -->
-<script src="feel-places.js?v=rd3-20261222.1"></script>
+<script src="feel-places.js?v=rd4-20261222.1"></script>
 <!-- 그림 · 행사 · 장소 · 절기의 글과 날짜 (2026-12-15 feel.html에서 옮김 — 자료 길잡이 도우미와 함께 읽는 파일) -->
-<script src="feel-data.js?v=rd3-20261222.1"></script>
+<script src="feel-data.js?v=rd4-20261222.1"></script>
 <script>
 const PRACTICE_URL = "./";
 /* 영어판: feel-en.html이 feel-en.js(FEEL_EN)를 먼저 불러오면 화면 글과 내용이 영어로 바뀝니다. */
@@ -969,10 +969,11 @@ const dragEnd=e=>{
   reelGo(tr,i); setTimeout(()=>tr.classList.remove("drag"),420);
 };
 document.addEventListener("pointerup",dragEnd); document.addEventListener("pointercancel",dragEnd);
+const asIs=p=>!p.own&&/제[34]유형|KOGL Type [34]/.test(p.credit?.[3]||"");   /* 2026-12-22 지훈님 요청(18:41 '네 이어서 할께요' — 절두산 · 새문안 · 구세군): '변경 금지' 조건의 사진은 흐린 바탕이나 글을 겹치지 않고, 작은 사진도 자르지 않아요 */
 function reel(g, emb, cls=""){
-  const pk=/\bhas-pk\b/.test(cls)&&g.length>4&&!g.some(p=>p.own);
+  const pk=/\bhas-pk\b/.test(cls)&&g.length>4&&!g.some(p=>p.own); if(pk&&g.some(asIs)) cls+=" as-is";
   const n=g.length, many=n>1, later=!/\bfull\b/.test(cls);
-  return `<div class="reel ${cls}">${many?`<div class="bars" aria-hidden="true">${g.map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div>`:""}<div class="track"${many?` tabindex="0" role="group" aria-label="${t("사진 {n}장. 옆으로 넘기거나 사진을 누르면 다음 사진이 나와요.",{n})}"`:""}>${g.map((p,i)=>`<figure class="${i===0?"on":""}${p.own?" own":""}${p.pos==="fit"?" fit":""}${p.pos==="tall"?" tall":""}"${p.pos==="tall"?` style="--tall:url('${p.src}')"`:pk?` style="--pic:url('${thumb(p.src)}')"`:""}><img ${i&&later&&p.pos!=="tall"?`data-lazy="${p.src}"`:`src="${p.src}"`} alt=""${i?' loading="lazy"':""} style="object-position:${posOf(p)}" data-emb="${emb}">${p.own?`<span class="own-badge">${t("우리 교회")}</span>`:""}${p.credit&&p.credit[0]==="ai"?`<span class="ai-badge">${t("AI 그림")}</span>`:""}${p.cap?`<figcaption>${esc(p.cap)}${p.by?`<small>${esc(Array.isArray(p.by)?p.by[EN?1:0]:p.by)}</small>`:""}</figcaption>`:""}${p.vid&&!later?`<button class="vplay" type="button" data-vid="${p.vid}" aria-pressed="false">${VP[0]}<span>${t("움직이는 장면")}</span></button>`:""}</figure>`).join("")}</div>${many?`<button class="nav prev" type="button" data-reel-step="-1" aria-label="${t("이전 사진")}" hidden>‹</button><button class="nav next" type="button" data-reel-step="1" aria-label="${t("다음 사진")}">›</button>`:""}${pk?peekHtml(g):""}</div>`;
+  return `<div class="reel ${cls}">${many?`<div class="bars" aria-hidden="true">${g.map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div>`:""}<div class="track"${many?` tabindex="0" role="group" aria-label="${t("사진 {n}장. 옆으로 넘기거나 사진을 누르면 다음 사진이 나와요.",{n})}"`:""}>${g.map((p,i)=>`<figure class="${i===0?"on":""}${p.own?" own":""}${p.pos==="fit"?" fit":""}${p.pos==="tall"?" tall":""}"${p.pos==="tall"?` style="--tall:url('${p.src}');--pic:url('${thumb(p.src)}')"`:pk?` style="--pic:url('${thumb(p.src)}')"`:""}><img ${i&&later&&p.pos!=="tall"?`data-lazy="${p.src}"`:`src="${p.src}"`} alt=""${i?' loading="lazy"':""} style="object-position:${posOf(p)}" data-emb="${emb}">${p.own?`<span class="own-badge">${t("우리 교회")}</span>`:""}${p.credit&&p.credit[0]==="ai"?`<span class="ai-badge">${t("AI 그림")}</span>`:""}${p.cap?`<figcaption>${esc(p.cap)}${p.by?`<small>${esc(Array.isArray(p.by)?p.by[EN?1:0]:p.by)}</small>`:""}</figcaption>`:""}${p.vid&&!later?`<button class="vplay" type="button" data-vid="${p.vid}" aria-pressed="false">${VP[0]}<span>${t("움직이는 장면")}</span></button>`:""}</figure>`).join("")}</div>${many?`<button class="nav prev" type="button" data-reel-step="-1" aria-label="${t("이전 사진")}" hidden>‹</button><button class="nav next" type="button" data-reel-step="1" aria-label="${t("다음 사진")}">›</button>`:""}${pk?peekHtml(g):""}</div>`;
 }
 /* 카드의 사진 띠는 화면 가까이 오면(또는 넘기기 시작하면) 나머지 사진을 받습니다 */
 function wakeReel(r){if(!r)return;r.querySelectorAll("img[data-lazy]").forEach(im=>{im.src=im.dataset.lazy;im.removeAttribute("data-lazy");});guardImgs(r);}
@@ -1586,14 +1587,22 @@ const brickWall=n=>BRICK.map((c,i)=>{const r=Math.floor(i/4), w=r%2?[20,40,40,60
 /* 성당 그림: 왼쪽 절반은 실선(1926년까지 지은 만큼), 오른쪽 절반은 점선이었다가 적으면 실선이 돼요 */
 const SCENE={
   plan:`<svg viewBox="0 0 160 128" aria-hidden="true"><g><path d="M80 14 50 34V78H80M50 40H36V78H50M33 40 43 29 53 40M36 78H22V50L36 46M58 78V60a8 8 0 0 1 16 0V78"/></g><g class="half"><path d="M80 14 110 34V78H80M110 40H124V78H110M107 40 117 29 127 40M124 78H138V50L124 46M86 78V60a8 8 0 0 1 16 0V78"/></g><circle cx="80" cy="38" r="6"/><path d="M16 78H144"/></svg>`,
-  sky:`<i class="sky" aria-hidden="true"></i>`
+  sky:`<i class="sky" aria-hidden="true"></i>`,
+  /* 2026-12-22 지훈님 요청(18:41 '네 이어서 할께요' — 절두산 · 새문안 · 구세군). river = 언덕 모양을 그릴 강가(절두산) · bell = 적으면 종이 흔들려요(구세군) · lights = 적은 수만큼 불이 켜져요(새문안) */
+  river:`<svg class="river" viewBox="0 0 160 128" preserveAspectRatio="none" aria-hidden="true"><path class="w" d="M0 102H160V128H0Z"/><path d="M8 110q8-4 16 0t16 0 16 0M70 117q8-4 16 0t16 0 16 0M112 109q7-4 14 0t14 0 14 0M18 122q7-3 14 0t14 0"/></svg>`,
+  bell:`<svg viewBox="0 0 160 128" aria-hidden="true"><g class="ring"><path class="grip" d="M80 10v22"/><path class="body" d="M80 28c-15 0-19 12-20 24-1 10-5 14-9 19h58c-4-5-8-9-9-19-1-12-5-24-20-24Z"/><circle class="clap" cx="80" cy="75" r="5"/></g><path class="hum" d="M38 46q-7 10 0 20M28 40q-11 16 0 32M122 46q7 10 0 20M132 40q11 16 0 32"/></svg>`
 };
+/* 불빛 66개: 벽에 39개, 앞마당에 27개. 적은 수만큼 벽부터 켜져요 */
+const LAMPS=[...Array(39)].map((_,i)=>[25+i%13*9.3,80+Math.floor(i/13)*7]).concat([...Array(27)].map((_,i)=>{const r=Math.floor(i/9);return [80+(i%9-4)*(12+r*2),107+r*7];}));
+const lampSvg=n=>`<svg viewBox="0 0 160 128" data-lights aria-hidden="true"><path class="wall" d="M16 100V14H40V68Q56 84 84 70Q112 54 126 22L146 30V100Z"/>${LAMPS.map(([x,y],i)=>`<circle cx="${x.toFixed(1)}" cy="${y}" r="1.9"${i<n?` class="on" style="--i:${i}"`:""}/>`).join("")}</svg>`;
+const lampSay=n=>n===39?t("구약 책의 수와 같아요"):n===27?t("신약 책의 수와 같아요"):n===66?t("성경 책의 수와 같아요"):t("이 기기에만 남아요");
 function nameMid(p,s){
   const keep=`<small><i>${esc(s.go)}</i><i><button type="button" data-find-clear="${p.id}">${s.kind==="draw"?t("다시 그리기"):t("처음부터")}</button></i></small>`;
-  if(s.kind==="draw") return `<div class="nm-p nm-me nm-draw"><b>${t("가서")}</b><span class="nm-v"><svg data-ink="${p.id}" viewBox="0 0 160 128" role="img" aria-label="${esc(s.lab)}">${inkPath(FINDS[p.id]||[])}</svg><em class="nm-h" aria-hidden="true">${t("여기에 그려요")}</em></span><strong>${esc(s.what)}</strong>${keep}</div>`;
+  if(s.kind==="draw") return `<div class="nm-p nm-me nm-draw${s.bg?` on-${s.bg}`:""}"><b>${t("가서")}</b><span class="nm-v">${SCENE[s.bg]||""}<svg data-ink="${p.id}" viewBox="0 0 160 128" role="img" aria-label="${esc(s.lab)}">${inkPath(FINDS[p.id]||[])}</svg><em class="nm-h" aria-hidden="true">${t("여기에 그려요")}</em></span><strong>${esc(s.what)}</strong>${keep}</div>`;
   if(s.kind==="brick"){const n=FINDS[p.id]||0; return `<div class="nm-p nm-me nm-brick"><b>${t("가서")}</b><button type="button" class="nm-v" data-brick="${p.id}" aria-label="${esc(s.lab)}"><svg viewBox="0 0 160 128" preserveAspectRatio="none" aria-hidden="true">${brickWall(n)}</svg><em class="nm-h" aria-hidden="true">${t("찾을 때마다 눌러요")}</em></button><strong aria-live="polite">${n?t("벽돌 색 {n}가지",{n}):esc(s.what)}</strong>${keep}</div>`;}
   /* 적는 칸의 바탕 (2026-12-22 지훈님 요청(18:22 '네, 앞으로 배포 후에 저한테 보고해주세요' — 양화진 · 서울주교좌성당 · 서소문)): line = 비석에서 찾은 한 줄을 돌에 새기듯 · plan = 절반만 그려진 성당이 적으면 완성돼요 · sky = 땅속에서 올려다본 하늘 */
   const n=String(NAMES[p.id]||""), long=s.kind==="line";
+  if(s.kind==="lights"){const k=parseInt(n,10)||0; return `<label class="nm-p nm-me nm-lights"><b>${t("가서")}</b><span class="nm-v">${lampSvg(k)}<input type="text" inputmode="numeric" maxlength="3" data-name="${p.id}" value="${esc(n)}" placeholder="${t("몇 개?")}" autocomplete="off" enterkeyhint="done" aria-label="${esc(s.lab)}"><em class="nm-w" aria-hidden="true">${esc(n)}</em></span><strong>${esc(s.what)}</strong><small><i>${esc(s.go)}</i><i data-say aria-live="polite">${lampSay(k)}</i></small></label>`;}
   if(long||SCENE[s.kind]) return `<label class="nm-p nm-me nm-${s.kind}"><b>${t("가서")}</b><span class="nm-v">${SCENE[s.kind]||""}${long?`<textarea rows="3" maxlength="28" `:`<input type="text" maxlength="10" `}data-name="${p.id}" data-size="${nameSize(n)}"${long?"":` value="${esc(n)}"`} placeholder="${t("여기에 적어요")}" autocomplete="off" enterkeyhint="done" aria-label="${esc(s.lab)}">${long?`${esc(n)}</textarea>`:""}<em class="nm-w" data-size="${nameSize(n)}" aria-hidden="true">${esc(n)}</em></span><strong>${esc(s.what)}</strong><small><i>${esc(s.go)}</i><i>${t("이 기기에만 남아요")}</i></small></label>`;
   return `<label class="nm-p nm-me"><b>${t("가서")}</b><span class="nm-v"><input type="text" maxlength="10" data-name="${p.id}" data-size="${nameSize(n)}" value="${esc(n)}" placeholder="${t("여기에 적어요")}" autocomplete="off" enterkeyhint="done" aria-label="${esc(s.lab||t("기억하고 싶은 이름"))}"><em class="nm-w" data-size="${nameSize(n)}" aria-hidden="true">${esc(n)}</em></span><strong>${esc(s.what||t("이름 하나"))}</strong><small><i>${esc(s.go)}</i><i>${t("이 기기에만 남아요")}</i></small></label>`;
 }
@@ -1624,10 +1633,14 @@ function brickAdd(b){
 }
 function findClear(b){
   const id=b.dataset.findClear, p=findPlace(id), box=b.closest(".nm"); delete FINDS[id]; store.set("feel-finds",FINDS); box.classList.remove("lit");
-  const v=box.querySelector(".nm-me svg"); v.innerHTML=p.sum.name.kind==="brick"?brickWall(0):""; box.querySelector(".nm-me strong").textContent=p.sum.name.what;
+  const v=box.querySelector(".nm-me svg:not(.river)"); v.innerHTML=p.sum.name.kind==="brick"?brickWall(0):""; box.querySelector(".nm-me strong").textContent=p.sum.name.what;
 }
 function nameSet(inp){
   const id=inp.dataset.name, p=findPlace(id), n=inp.value.replace(/\s+/g," ").trim(), box=inp.closest(".nm"); if(!p||!box) return;
+  if(p.sum.name.kind==="lights"){   /* 불빛 켜기 (2026-12-22 지훈님 요청(18:41 '네 이어서 할께요' — 절두산 · 새문안 · 구세군)) */
+    const d=inp.value.replace(/\D/g,""), k=parseInt(d,10)||0; if(inp.value!==d) inp.value=d; if(k) NAMES[id]=String(k); else delete NAMES[id]; store.set("feel-names",NAMES);
+    box.querySelector("[data-lights]").outerHTML=lampSvg(k); inp.nextElementSibling.textContent=k||""; box.classList.toggle("lit",!!k); box.querySelector("[data-say]").textContent=lampSay(k); return;
+  }
   if(n) NAMES[id]=n; else delete NAMES[id]; store.set("feel-names",NAMES);
   const w=inp.nextElementSibling; inp.dataset.size=w.dataset.size=nameSize(n); w.textContent=n; box.classList.toggle("lit",!!n); box.querySelector("q").innerHTML=nameAsk(p.sum.name,n);
 }
@@ -1636,11 +1649,13 @@ const WEEK=EN?["M","T","W","T","F","S","S"]:["월","화","수","목","금","토"
 function prepNote(p){
   const s=p.sum, done=new Set(TODO[p.id]||[]), ext=(u,n)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`; let k=0;
   const see={
-    week:([off,time,call=[]])=>{const run=[]; WEEK.forEach((_,i)=>{const o=off.includes(i)?"off":call.includes(i)?"call":"", z=run[run.length-1]; if(z&&z.o===o) z.b=i+2; else run.push({o,a:i+1,b:i+2});});   /* 2026-12-22 지훈님 요청(18:02 '다른 것들도 이렇게 만들어주실 수 있나요?'): 월요일이나 주중에 쉬는 곳도 있어서 이어진 날끼리 묶어요 */
-      return `<div class="v-week" role="img" aria-label="${esc(WEEK.filter((_,i)=>!off.includes(i)&&!call.includes(i)).join(", "))} ${esc(time)}, ${call.length?`${esc(WEEK.filter((_,i)=>call.includes(i)).join(", "))} ${t("확인")}, `:""}${esc(WEEK.filter((_,i)=>off.includes(i)).join(", "))} ${t("쉼")}">${WEEK.map((d,i)=>`<i${off.includes(i)?' class="off"':call.includes(i)?' class="call"':""}>${d}</i>`).join("")}${run.map(r=>`<span${r.o?` class="${r.o}"`:""} style="grid-column:${r.a}/${r.b}">${r.o==="off"?t("쉼"):r.o?t("확인"):esc(time)}</span>`).join("")}</div>`;},
+    week:([off,time,call=[],odd={}])=>{   /* odd = 하루만 시간이 다른 날 {6:"16시까지"} */
+      const run=[]; WEEK.forEach((_,i)=>{const o=off.includes(i)?"off":call.includes(i)?"call":odd[i]||"", z=run[run.length-1]; if(z&&z.o===o) z.b=i+2; else run.push({o,a:i+1,b:i+2});});   /* 2026-12-22 지훈님 요청(18:02 '다른 것들도 이렇게 만들어주실 수 있나요?'): 월요일이나 주중에 쉬는 곳도 있어서 이어진 날끼리 묶어요 */
+      return `<div class="v-week" role="img" aria-label="${esc(WEEK.filter((_,i)=>!off.includes(i)&&!call.includes(i)).join(", "))} ${esc(time)}, ${call.length?`${esc(WEEK.filter((_,i)=>call.includes(i)).join(", "))} ${t("확인")}, `:""}${esc(WEEK.filter((_,i)=>off.includes(i)).join(", "))} ${t("쉼")}">${WEEK.map((d,i)=>`<i${off.includes(i)?' class="off"':call.includes(i)?' class="call"':""}>${d}</i>`).join("")}${run.map(r=>`<span${/^(off|call)$/.test(r.o)?` class="${r.o}"`:""} style="grid-column:${r.a}/${r.b}">${r.o==="off"?t("쉼"):r.o==="call"?t("확인"):esc(r.o||time)}</span>`).join("")}</div>`;},
     big:([l])=>`<div class="v-big">${l.map(([n,c])=>`<p><small>${esc(c)}</small><strong>${esc(n)}</strong></p>`).join("")}</div>`,
     form:([l,cap])=>`<div><p class="v-cap">${esc(cap)}</p><ul class="v-form">${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`,
     photo:([i])=>{const g=p.gallery&&p.gallery[i]; return g?`<img class="v-photo" src="${thumb(g.src)}" alt="${esc(g.cap||"")}">`:"";},
+    pic:([f,alt])=>`<img class="v-photo" src="https://christculture.net/_read/n/img/${f}.jpg" alt="${esc(alt)}">`,   /* 사진 칸에 없는 사진 (2026-12-22 지훈님 요청(18:41 '네 이어서 할께요' — 절두산 · 새문안 · 구세군)) */
     say:([l])=>`<ul class="v-say">${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`
   };
   const act={
@@ -1693,7 +1708,7 @@ function placeBrief(p){
      ${FRONT_PLACES.includes(p.id)?`<button class="btn line pl-stamp" type="button" data-stamp-open="p-${p.id}">${stamps["p-"+p.id]?t("도장 찍었어요"):t("다녀왔어요 · 도장 찍기")}</button>`:""}
      ${doLinks(p)?`<details class="pl-own"><summary>${t("이곳과 이어지는 활동")}</summary>${doLinks(p)}</details>`:""}
      <details class="pl-own"><summary>${t("우리 교회 사진 넣기")}</summary>${ownBlock("place:"+p.id)}</details>
-     <div class="pl-src">${placeCredit(p)}<p class="src">${t("‘가기 전’ 사진")}: ${esc(s.name.by)}</p><p class="src">${t("더 알아보기")}: ${s.links.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join(" · ")}</p></div>
+     <div class="pl-src">${placeCredit(p)}<p class="src">${t("‘가기 전’ 사진")}: ${esc(s.name.by)}</p>${s.noteBy?`<p class="src">${t("준비 노트 사진")}: ${esc(s.noteBy)}</p>`:""}${p.photoNote?`<p class="src">${esc(p.photoNote)}</p>`:""}<p class="src">${t("더 알아보기")}: ${s.links.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join(" · ")}</p></div>
    </div>`;
 }
 function goHtml(p){
