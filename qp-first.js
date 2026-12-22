@@ -59,6 +59,12 @@
 .fs-b{min-height:52px;padding:0 26px;border-radius:8px;border:1.5px solid #111;background:#fff;color:#111;font-weight:700!important}
 .fs-b.k{background:#111;color:#fff}
 .fs-note{margin-top:22px!important;font-size:14px;color:#6B6B67;transition:opacity .25s}
+.fs-rights{color:#555551;line-height:1.6;text-wrap:balance}
+@media(max-height:440px){
+  .fs-s1{padding:56px 16px 10px;overflow:auto;justify-content:safe center}
+  .fs-s1>*{flex-shrink:0}
+  .fs-btns,.fs-s1 .fs-sub,.fs-s1 .fs-rights,.fs-each{margin-top:10px!important}
+}
 .fs-gone{opacity:0;pointer-events:none}
 .fs-turn{position:absolute;left:0;right:0;top:52%;text-align:center}
 .fs-gap{position:relative;height:min(12vw,15vh,104px);margin-top:min(5vh,34px)}
@@ -211,7 +217,14 @@
     const s1 = el("div", "fs-s1"), p = el("p", "fs-l", "아이가 질문을 하나 할 거예요.");
     const voiced = (location.origin === SCENE_HOST && !!Media && !!window.WebSocket) || !!window.QP_FIRST_PREVIEW;
     const b1 = el("button", "fs-b k", voiced ? "소리 켜고 듣기" : "시작하기"), b2 = el("button", "fs-b", "글로 보기"), bt = el("div", "fs-btns"); b1.type = b2.type = "button"; bt.append(b1); if (voiced) bt.append(b2);
-    s1.append(p, el("p", "fs-sub", voiced ? "소리를 켜면 목소리가 들려요. 17초쯤 걸려요." : "15초쯤 걸려요."), bt); if (o.again) { const l = el("label", "fs-each"), c = el("input"); c.type = "checkbox"; c.checked = get(KEY) === "always"; c.onchange = () => put(c.checked ? "always" : "seen"); l.append(c, "들어올 때마다 보기"); s1.append(l); }
+    s1.append(p, el("p", "fs-sub", voiced ? "소리를 켜면 목소리가 들려요. 17초쯤 걸려요." : "15초쯤 걸려요."), bt);
+    if (voiced) {
+      const notice = el("p", "fs-note fs-rights", "녹음된 음성의 별도 추출 및 재배포를 금지합니다.");
+      notice.id = "fs-rights-" + id;
+      b1.setAttribute("aria-describedby", notice.id);
+      s1.append(notice);
+    }
+    if (o.again) { const l = el("label", "fs-each"), c = el("input"); c.type = "checkbox"; c.checked = get(KEY) === "always"; c.onchange = () => put(c.checked ? "always" : "seen"); l.append(c, "들어올 때마다 보기"); s1.append(l); }
     if (o.note || window.QP_FIRST_NOTE) s1.append(el("p", "fs-note", o.note || window.QP_FIRST_NOTE)); B.append(s1);
     const start = sound => {
       if (b1.disabled) return;
