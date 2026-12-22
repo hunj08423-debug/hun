@@ -231,6 +231,10 @@ body[data-view="events"] #page>#events{margin:0!important;padding:0!important;bo
 #sheet .pl-key{margin:0;font-size:15px;font-weight:600;color:var(--brass,#80592a)}
 #sheet .pl-one{margin:4px 0 0;font-size:16.5px;line-height:1.7;color:var(--ink2)}
 
+/* 함께 볼 카드 한 줄 (2026-12-22 지훈님 말씀 18:10 '가기 전 카드가 이렇게 많은데') */
+#sheet .pl-more{display:flex;flex-wrap:wrap;gap:2px 16px;margin:18px 2px 0;font-size:14.5px;line-height:1.5}
+#sheet .pl-more b{padding:7px 0;font-weight:600;color:var(--brass2)}
+#sheet .pl-more a{padding:7px 0;color:var(--pen);text-decoration:underline;text-decoration-color:rgba(128,89,42,.5);text-underline-offset:4px;word-break:keep-all}
 /* 이름 하나가 따라가는 세 칸 (2026-12-22 지훈님 요청 17:09 '여기도 뭔가... 더 좋은 방법이 있을 것 같은데'). 세 번 접은 종이 한 장이에요 */
 #sheet .nm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:2px 0;filter:drop-shadow(0 14px 14px rgba(66,48,16,.13)) drop-shadow(0 1px 1.5px rgba(66,48,16,.26))}
 #sheet .nm-p{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;min-width:0;padding:15px 15px 19px;text-align:center;text-decoration:none;color:var(--pen)}
@@ -260,6 +264,26 @@ body[data-view="events"] #page>#events{margin:0!important;padding:0!important;bo
 #sheet .nm.lit .nm-me input[type="text"]:not(:focus){color:transparent}
 #sheet .nm-me small i{font-style:normal}
 #sheet .nm:not(.lit) .nm-me small i+i,#sheet .nm.lit .nm-me small i:first-child{display:none}
+/* 가운데 칸에서 그리기와 벽돌 쌓기 (2026-12-22 지훈님 요청(18:02 '다른 것들도 이렇게 만들어주실 수 있나요?')) */
+#sheet .nm-draw,#sheet .nm-brick{cursor:default}
+#sheet .nm-draw .nm-v,#sheet .nm-brick .nm-v{box-sizing:border-box;border:1.5px dashed #b09a6c;transition:border-color .5s}
+#sheet .nm-brick button.nm-v{min-height:0;margin:0;padding:0;background:transparent;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#sheet .nm-brick button.nm-v:focus-visible{outline:3px solid var(--brass2);outline-offset:2px}
+#sheet .nm.lit .nm-draw .nm-v,#sheet .nm.lit .nm-brick .nm-v{border-color:transparent}
+#sheet .nm.lit .nm-brick .nm-v::before{opacity:0}
+#sheet .nm-me svg{position:relative;display:block;width:100%;height:100%}
+#sheet .nm-draw svg{touch-action:none;cursor:crosshair}
+#sheet .nm-draw path{fill:none;stroke:#5b3410;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+#sheet .nm-brick rect{stroke:#cdbf9f;stroke-width:1;fill:transparent;vector-effect:non-scaling-stroke}
+#sheet .nm-brick rect.laid{stroke:none}
+#sheet .nm-brick rect.new{animation:brick-in .34s cubic-bezier(.2,.8,.3,1.1)}
+@keyframes brick-in{from{transform:translateY(-46px);opacity:0}}
+@media(prefers-reduced-motion:reduce){#sheet .nm-brick rect.new{animation:none}}
+#sheet .nm-h{position:absolute;inset:0;display:grid;place-items:center;padding:0 8px;font-family:var(--serif);font-size:16px;font-style:normal;font-weight:600;line-height:1.4;color:#75684c;text-align:center;word-break:keep-all;pointer-events:none}
+#sheet .nm-brick .nm-h{inset:50% auto auto 50%;width:max-content;max-width:88%;padding:5px 10px;background:#fffdf7;transform:translate(-50%,-50%)}
+#sheet .nm.lit .nm-h{display:none}
+#sheet .nm-me small button{position:relative;min-height:0;margin:0;padding:0;border:0;background:none;font:inherit;color:var(--pen);text-decoration:underline;text-decoration-color:rgba(128,89,42,.5);text-underline-offset:4px;cursor:pointer}
+#sheet .nm-me small button::before{content:"";position:absolute;inset:-12px -8px}
 #sheet .nm-q .nm-v{background:var(--wood);color:#f8f2e4}
 #sheet .nm-q q span{white-space:nowrap}
 #sheet .nm-q q{quotes:none;padding:0 12px;font-family:var(--serif);font-size:17px;font-weight:600;line-height:1.6;word-break:keep-all;text-wrap:balance}
@@ -281,7 +305,9 @@ body[data-view="events"] #page>#events{margin:0!important;padding:0!important;bo
   #sheet .nm-w{font-size:23px;padding:0 5px}
   #sheet .nm-w[data-size="s"]{font-size:18px}
   #sheet .nm-w[data-size="xs"]{font-size:17px}
-  #sheet .nm-me input::placeholder{font-size:14px}
+  #sheet .nm .nm-me input[type="text"]{padding:0 2px}
+  #sheet .nm-me input::placeholder{font-size:13px}
+  #sheet .nm-h{font-size:14px}
 }
 
 /* 선생님 준비 노트 (2026-12-22 지훈님 요청 17:09 '준비 노트라면 아예 노트 그림으로 만든다던지'). 펼친 노트 두 쪽: 왼쪽은 할 일, 오른쪽은 고른 할 일 하나 */
@@ -304,7 +330,8 @@ body[data-view="events"] #page>#events{margin:0!important;padding:0!important;bo
 #sheet .nt-d p,#sheet .nt-leaf p{margin:0;font-size:15px;line-height:1.65;color:var(--pen);word-break:keep-all;text-wrap:pretty}
 #sheet .nt .nt-s{flex:1 0 100%;font-size:14px;color:var(--dim)}
 #sheet .nt-a{display:flex;flex-wrap:wrap;gap:8px}
-#sheet .nt-a a,#sheet .nt-a button{display:inline-flex;align-items:center;justify-content:center;flex:1 1 84px;min-height:48px;padding:0 8px;border:1px solid rgba(47,44,37,.34);border-radius:5px;background:#fffefa;color:var(--pen);font:600 15px/1.3 var(--sans);text-decoration:none;cursor:pointer;font-variant-numeric:tabular-nums}
+#sheet .nt-d p{word-break:keep-all}
+#sheet .nt-a a,#sheet .nt-a button{text-align:center;word-break:keep-all;display:inline-flex;align-items:center;justify-content:center;flex:1 1 84px;min-height:48px;padding:0 8px;border:1px solid rgba(47,44,37,.34);border-radius:5px;background:#fffefa;color:var(--pen);font:600 15px/1.3 var(--sans);text-decoration:none;cursor:pointer;font-variant-numeric:tabular-nums}
 #sheet .nt-a a.tel{flex-basis:100%}
 #sheet .nt-a a.txt{flex:0 0 auto;min-height:44px;padding:0 2px;border:0;background:none;color:var(--dim);font-weight:500;text-decoration:underline;text-decoration-color:rgba(128,89,42,.5);text-underline-offset:4px}
 @media(hover:hover){#sheet .nt-a a:not(.txt):hover,#sheet .nt-a button:hover{border-color:var(--wood);background:#fff}#sheet .nt-row>button:hover b{color:var(--brass2)}}

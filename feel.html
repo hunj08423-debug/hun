@@ -716,7 +716,7 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 @media(max-width:560px){.manger-option>div{padding-left:0}}
 @media print{.manger-option{display:none}}
 </style>
-<link rel="stylesheet" href="events.css?v=rd1-20261222.1">
+<link rel="stylesheet" href="events.css?v=rd2-20261222.1">
 </head>
 <body data-page="seasons">
 
@@ -806,12 +806,12 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 
 <script src="site-config.js"></script>
 <!-- 2026-12-15 22:5x 지훈님 요청(19:38 '이미지도 필요하시면 … 프로그램 만들어주시면 제가 다운 받으면 되니까요')으로 행사 그림 34장과 가 볼 곳 사진 35장을 더해, 아래 네 파일의 판 번호를 .7로 맞춤(자료 길잡이의 도우미와 같은 번호) -->
-<script src="feel-en.js?v=rd1-20261222.1"></script>
+<script src="feel-en.js?v=rd2-20261222.1"></script>
 <script src="qp-bridge.js?v=rd1-20261219.3"></script>
 <!-- 함께 가 볼 곳의 지도·장소·하루 길 자료 (2026-12-15 지훈님 요청 — 곳을 더할 때 이 파일만 고치면 되게 따로 둠) -->
-<script src="feel-places.js?v=rd1-20261222.1"></script>
+<script src="feel-places.js?v=rd2-20261222.1"></script>
 <!-- 그림 · 행사 · 장소 · 절기의 글과 날짜 (2026-12-15 feel.html에서 옮김 — 자료 길잡이 도우미와 함께 읽는 파일) -->
-<script src="feel-data.js?v=rd1-20261222.1"></script>
+<script src="feel-data.js?v=rd2-20261222.1"></script>
 <script>
 const PRACTICE_URL = "./";
 /* 영어판: feel-en.html이 feel-en.js(FEEL_EN)를 먼저 불러오면 화면 글과 내용이 영어로 바뀝니다. */
@@ -899,7 +899,7 @@ const vidStop=root=>root.querySelectorAll("video").forEach(v=>v.pause());
    2026-12-22 지훈님 요청(16:49 '한눈에 고르기가 기능적으로는 좋은데, 약간 지저분 … 마우스를 그 근처에 가져다 놓으면 바가 올라오는 기능'):
    평소에는 숨겨 두고, 마우스가 사진 아래쪽에 오면 작은 사진 줄이 올라와요. 휴대폰은 막대 자리의 '한눈에 보기'를 눌러 열어요.
    먼저 순교자기념관 한 곳에서만 켜요. 다른 곳에도 켜려면 그곳 자료에 peek:true를 적으면 돼요. */
-const peekName=(g,i)=>(g[i].credit&&g[i].credit[1])||t("{n}번째 사진",{n:i+1});
+const peekName=(g,i)=>(g[i].credit&&g[i].credit[0]!=="kto"&&g[i].credit[1])||t("{n}번째 사진",{n:i+1});   /* 2026-12-22 지훈님 요청(18:02 '다른 것들도 이렇게 만들어주실 수 있나요?'): 관광공사 사진은 둘째 칸이 찍은 사람 이름이라 사진 이름으로 읽히지 않게 */
 function peekHtml(g){
   const n=g.length;
   return `<div class="pk"><div class="pk-in"><p class="pk-n" aria-hidden="true">${esc(peekName(g,0))}</p><div class="pk-row" role="group" aria-label="${EN?"Choose a photo":"사진 골라 보기"}">${g.map((p,i)=>`<button type="button" data-peek="${i}" data-n="${esc(peekName(g,i))}" style="--i:${i}" aria-current="${i===0}" tabindex="${i?-1:0}" aria-label="${esc(peekName(g,i))} ${i+1}/${n}"><img src="${thumb(p.src)}" alt="" style="object-position:${posOf(p)}${p.zoom?`;transform:scale(${p.zoom[0]});transform-origin:${p.zoom[1]}`:""}"></button>`).join("")}</div></div></div><button class="pk-btn" type="button" data-peek-open aria-expanded="false" aria-label="${EN?`See all ${n} photos`:`사진 ${n}장 한눈에 보기`}"><span class="pk-c">1 / ${n}</span><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M1.5 1.5h5v5h-5zM9.5 1.5h5v5h-5zM1.5 9.5h5v5h-5zM9.5 9.5h5v5h-5z" fill="currentColor"/></svg></button>`;
@@ -1576,13 +1576,48 @@ function stepHtml(p){
 const NAMES=store.get("feel-names",{})||{}, TODO=store.get("feel-todo",{})||{};
 const nameAsk=(s,n)=>n?esc(s.ask2).replace(/\S*\{name\}\S*/,m=>{const x=m.replace("{name}",()=>esc(n)); return n.length>6?x:`<span>${x}</span>`;}):esc(s.ask);   /* 이름과 뒤에 붙는 말이 줄에서 떨어지지 않게 */
 const nameSize=n=>n.length>6?"xs":n.length>3?"s":"";
+/* 가운데 칸은 곳마다 달라요 (2026-12-22 지훈님 요청(18:02 '다른 것들도 이렇게 만들어주실 수 있나요?')): 까닭은 어디나 같은 칸이면 찍어낸 느낌이 나고, 그곳에 가야만 할 수 있는 일이어야 해서요.
+   kind 없음 = 한마디 적기 · draw = 찾은 십자가 그리기(정동길) · brick = 찾은 벽돌 색만큼 벽 쌓기(명동). 그린 것과 센 것도 이 기기에만 남아요 */
+const FINDS=store.get("feel-finds",{})||{};
+const inkPath=l=>l.map(k=>`<path d="M${k.map(([x,y])=>x+" "+y).join("L")}${k.length<2?"h.1":""}"/>`).join("");
+/* 벽돌 스무 장: 다섯 줄에 네 장씩, 줄마다 어긋나게. 아래 왼쪽부터 쌓여요 */
+const BRICK=["#a4523c","#8c8a86","#b9674a","#93432f","#a8a39a","#c27d5c","#7d3a2b","#b35a41","#77757a","#ad6148","#9c4a36","#c98c6c","#8a4130","#99958d","#bb6f52","#a34a33","#6f6b69","#b06a50","#884636","#c4805f"];
+const brickWall=n=>BRICK.map((c,i)=>{const r=Math.floor(i/4), w=r%2?[20,40,40,60]:[40,40,40,40], k=i%4, x=w.slice(0,k).reduce((a,b)=>a+b,0); return `<rect x="${x+1.2}" y="${128-(r+1)*25.6+1.2}" width="${w[k]-2.4}" height="23.2" rx="1.5"${i<n?` class="laid" style="fill:${c}"`:""}/>`;}).join("");
+function nameMid(p,s){
+  const keep=`<small><i>${esc(s.go)}</i><i><button type="button" data-find-clear="${p.id}">${s.kind==="draw"?t("다시 그리기"):t("처음부터")}</button></i></small>`;
+  if(s.kind==="draw") return `<div class="nm-p nm-me nm-draw"><b>${t("가서")}</b><span class="nm-v"><svg data-ink="${p.id}" viewBox="0 0 160 128" role="img" aria-label="${esc(s.lab)}">${inkPath(FINDS[p.id]||[])}</svg><em class="nm-h" aria-hidden="true">${t("여기에 그려요")}</em></span><strong>${esc(s.what)}</strong>${keep}</div>`;
+  if(s.kind==="brick"){const n=FINDS[p.id]||0; return `<div class="nm-p nm-me nm-brick"><b>${t("가서")}</b><button type="button" class="nm-v" data-brick="${p.id}" aria-label="${esc(s.lab)}"><svg viewBox="0 0 160 128" preserveAspectRatio="none" aria-hidden="true">${brickWall(n)}</svg><em class="nm-h" aria-hidden="true">${t("찾을 때마다 눌러요")}</em></button><strong aria-live="polite">${n?t("벽돌 색 {n}가지",{n}):esc(s.what)}</strong>${keep}</div>`;}
+  const n=String(NAMES[p.id]||"");
+  return `<label class="nm-p nm-me"><b>${t("가서")}</b><span class="nm-v"><input type="text" maxlength="10" data-name="${p.id}" data-size="${nameSize(n)}" value="${esc(n)}" placeholder="${t("여기에 적어요")}" autocomplete="off" enterkeyhint="done" aria-label="${esc(s.lab||t("기억하고 싶은 이름"))}"><em class="nm-w" data-size="${nameSize(n)}" aria-hidden="true">${esc(n)}</em></span><strong>${esc(s.what||t("이름 하나"))}</strong><small><i>${esc(s.go)}</i><i>${t("이 기기에만 남아요")}</i></small></label>`;
+}
 function nameCard(p){
-  const s=p.sum.name, c=cardsOf(p)[0], n=String(NAMES[p.id]||"");
-  return `<section class="nm${n?" lit":""}" data-nm="${p.id}" aria-label="${t("아이와 함께")}">
-     <a class="nm-p" href="${cardUrl(c)}" target="_blank" rel="noopener noreferrer"><b>${t("가기 전")}</b><span class="nm-v"><img src="https://christculture.net/_read/n/img/${s.pic}-s.jpg" alt="${esc(s.alt)}" style="object-position:${s.pos}"></span><strong>${esc(s.who)}</strong><small>${esc(s.before)}</small></a>
-     <label class="nm-p nm-me"><b>${t("가서")}</b><span class="nm-v"><input type="text" maxlength="10" data-name="${p.id}" data-size="${nameSize(n)}" value="${esc(n)}" placeholder="${t("여기에 적어요")}" autocomplete="off" enterkeyhint="done" aria-label="${t("기억하고 싶은 이름")}"><em class="nm-w" data-size="${nameSize(n)}" aria-hidden="true">${esc(n)}</em></span><strong>${t("이름 하나")}</strong><small><i>${esc(s.go)}</i><i>${t("이 기기에만 남아요")}</i></small></label>
+  const s=p.sum.name, c=cardsOf(p)[0], f=FINDS[p.id], n=s.kind?"":String(NAMES[p.id]||""), lit=s.kind?(Array.isArray(f)?f.length:f):n;
+  return `<section class="nm${lit?" lit":""}" data-nm="${p.id}" aria-label="${t("아이와 함께")}">
+     <a class="nm-p" href="${cardUrl(c)}" target="_blank" rel="noopener noreferrer"><b>${t("가기 전")}</b><span class="nm-v"><img src="${thumb(`https://christculture.net/_read/n/img/${s.pic}.jpg`)}" alt="${esc(s.alt)}" style="object-position:${s.pos}${s.zoom?`;transform:scale(${s.zoom[0]});transform-origin:${s.zoom[1]}`:""}"></span><strong>${esc(s.who)}</strong><small>${esc(s.before)}</small></a>
+     ${nameMid(p,s)}
      <div class="nm-p nm-q"><b>${t("다녀와서")}</b><span class="nm-v"><q aria-live="polite">${nameAsk(s,n)}</q></span><strong>${t("물음 하나")}</strong><small>${esc(s.after)}</small></div>
    </section>`;
+}
+/* 십자가 그리기: 손가락이나 마우스로 그은 줄을 160×128 자리로 적어 둬요 */
+let INK=null;
+document.addEventListener("pointerdown",e=>{
+  const v=e.target.closest&&e.target.closest("[data-ink]"); if(!v||e.button) return; e.preventDefault();
+  const id=v.dataset.ink; if(!Array.isArray(FINDS[id])) FINDS[id]=[]; if(FINDS[id].length>39) return;
+  INK={v,id,k:[]}; FINDS[id].push(INK.k); try{v.setPointerCapture(e.pointerId);}catch(x){} v.closest(".nm").classList.add("lit"); inkAdd(e);
+});
+function inkAdd(e){
+  const m=INK.v.getScreenCTM(); if(!m) return; const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse()), x=Math.round(q.x*10)/10, y=Math.round(q.y*10)/10, z=INK.k[INK.k.length-1];
+  if(z&&Math.hypot(z[0]-x,z[1]-y)<1.2||INK.k.length>400) return; INK.k.push([x,y]); INK.v.innerHTML=inkPath(FINDS[INK.id]);
+}
+document.addEventListener("pointermove",e=>{if(INK) inkAdd(e);});
+["pointerup","pointercancel"].forEach(n=>document.addEventListener(n,()=>{if(INK){INK=null;store.set("feel-finds",FINDS);}}));
+function brickAdd(b){
+  const id=b.dataset.brick, n=Math.min(BRICK.length,(FINDS[id]||0)+1), box=b.closest(".nm"); FINDS[id]=n; store.set("feel-finds",FINDS);
+  b.querySelector("svg").innerHTML=brickWall(n); b.querySelectorAll(".laid")[n-1].classList.add("new"); box.classList.add("lit"); b.nextElementSibling.textContent=t("벽돌 색 {n}가지",{n});
+}
+function findClear(b){
+  const id=b.dataset.findClear, p=findPlace(id), box=b.closest(".nm"); delete FINDS[id]; store.set("feel-finds",FINDS); box.classList.remove("lit");
+  const v=box.querySelector(".nm-me svg"); v.innerHTML=p.sum.name.kind==="brick"?brickWall(0):""; box.querySelector(".nm-me strong").textContent=p.sum.name.what;
 }
 function nameSet(inp){
   const id=inp.dataset.name, p=findPlace(id), n=inp.value.trim(), box=inp.closest(".nm"); if(!p||!box) return;
@@ -1594,7 +1629,8 @@ const WEEK=EN?["M","T","W","T","F","S","S"]:["월","화","수","목","금","토"
 function prepNote(p){
   const s=p.sum, done=new Set(TODO[p.id]||[]), ext=(u,n)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`; let k=0;
   const see={
-    week:([off,time])=>`<div class="v-week" role="img" aria-label="${esc(WEEK.filter((_,i)=>!off.includes(i)).join(", "))} ${esc(time)}, ${esc(WEEK.filter((_,i)=>off.includes(i)).join(", "))} ${t("쉼")}">${WEEK.map((d,i)=>`<i${off.includes(i)?' class="off"':""}>${d}</i>`).join("")}<span style="grid-column:1/7">${esc(time)}</span><span class="off">${t("쉼")}</span></div>`,
+    week:([off,time])=>{const run=[]; WEEK.forEach((_,i)=>{const o=off.includes(i), z=run[run.length-1]; if(z&&z.o===o) z.b=i+2; else run.push({o,a:i+1,b:i+2});});   /* 2026-12-22 지훈님 요청(18:02 '다른 것들도 이렇게 만들어주실 수 있나요?'): 월요일이나 주중에 쉬는 곳도 있어서 이어진 날끼리 묶어요 */
+      return `<div class="v-week" role="img" aria-label="${esc(WEEK.filter((_,i)=>!off.includes(i)).join(", "))} ${esc(time)}, ${esc(WEEK.filter((_,i)=>off.includes(i)).join(", "))} ${t("쉼")}">${WEEK.map((d,i)=>`<i${off.includes(i)?' class="off"':""}>${d}</i>`).join("")}${run.map(r=>`<span${r.o?' class="off"':""} style="grid-column:${r.a}/${r.b}">${r.o?t("쉼"):esc(time)}</span>`).join("")}</div>`;},
     big:([l])=>`<div class="v-big">${l.map(([n,c])=>`<p><small>${esc(c)}</small><strong>${esc(n)}</strong></p>`).join("")}</div>`,
     form:([l,cap])=>`<div><p class="v-cap">${esc(cap)}</p><ul class="v-form">${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`,
     photo:([i])=>{const g=p.gallery&&p.gallery[i]; return g?`<img class="v-photo" src="${thumb(g.src)}" alt="${esc(g.cap||"")}">`:"";},
@@ -1606,7 +1642,9 @@ function prepNote(p){
     letter:()=>`<button type="button" data-copy="go:${p.id}">${t("보호자 안내문 복사")}</button>`,
     map:()=>{const e=encodeURIComponent(p.mapq||p.name); return EN?ext(`https://www.google.com/maps/search/?api=1&query=${e}`,"Google Maps"):ext(`https://map.kakao.com/link/search/${e}`,"카카오맵")+ext(`https://map.naver.com/p/search/${e}`,"네이버 지도");}
   };
-  const row=x=>{const i=k++, id=`nt-${p.id}-${x.id}`; return `<div class="nt-row${i?"":" on"}"><input type="checkbox" data-todo="${p.id}:${x.id}"${done.has(x.id)?" checked":""} aria-label="${esc(x.t)} · ${t("준비했어요")}"><button type="button" data-nt="${i}" aria-expanded="${!i}" aria-controls="${id}"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></button><div class="nt-d" id="${id}"><h5>${esc(x.t)}</h5>${see[x.v[0]](x.v.slice(1))}${x.p.map(y=>`<p>${esc(y)}</p>`).join("")}${x.x?`<div class="nt-a">${x.x.map(y=>act[y]()).join("")}</div>`:""}</div></div>`;};
+  /* 2026-12-22 지훈님 요청(18:02 '다른 것들도 이렇게 만들어주실 수 있나요?'): 곳마다 전화·예약·이어 볼 곳이 달라서, 이름 대신 [무엇, 어디로, 글자]로도 적을 수 있어요 */
+  const more={tel:([n])=>`<a class="tel" href="tel:${esc(n)}">${esc(n)}</a>`, link:([u,n])=>ext(u,esc(n)), open:([o,n])=>`<button type="button" data-open="${o}">${esc(n)}</button>`, ask:()=>`<a href="${practiceHref(p)}" target="_blank" rel="noopener noreferrer">${t("질문과 대화에서 보기")}</a>`};
+  const row=x=>{const i=k++, id=`nt-${p.id}-${x.id}`; return `<div class="nt-row${i?"":" on"}"><input type="checkbox" data-todo="${p.id}:${x.id}"${done.has(x.id)?" checked":""} aria-label="${esc(x.t)} · ${t("준비했어요")}"><button type="button" data-nt="${i}" aria-expanded="${!i}" aria-controls="${id}"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></button><div class="nt-d" id="${id}"><h5>${esc(x.t)}</h5>${see[x.v[0]](x.v.slice(1))}${x.p.map(y=>`<p>${esc(y)}</p>`).join("")}${x.x?`<div class="nt-a">${x.x.map(y=>Array.isArray(y)?more[y[0]](y.slice(1)):act[y]()).join("")}</div>`:""}</div></div>`;};
   const n=s.todo.reduce((m,g)=>m+g[1].length,0);
   return `<section class="nt${done.size===n?" done":""}" data-ntp="${p.id}" aria-label="${t("선생님 준비 노트")}"><h4>${t("선생님 준비 노트")}<span class="nt-n" aria-live="polite">${done.size===n?t("준비 끝"):`${done.size} / ${n}`}</span></h4>${s.todo.map(([g,l],i)=>`<p class="nt-g g${i+1}">${esc(g)}</p>${l.map(row).join("")}`).join("")}<i class="nt-leaf" aria-hidden="true"></i></section>`;
 }
@@ -1636,13 +1674,16 @@ function todoSet(inp){
   if(set.size) TODO[id]=[...set]; else delete TODO[id]; store.set("feel-todo",TODO);
   const nt=inp.closest(".nt"), n=nt&&nt.querySelector(".nt-n"); if(n){const a=nt.querySelectorAll("[data-todo]:checked").length, z=nt.querySelectorAll("[data-todo]").length; nt.classList.toggle("done",a===z); n.textContent=a===z?t("준비 끝"):`${a} / ${z}`;}
 }
+/* 대표 카드 한 장 말고 함께 이어지던 카드 (2026-12-22 지훈님 말씀 18:10 '가기 전 카드가 이렇게 많은데 어떻게 다 만들어요?'): feel-places.js의 meet에 이어 둔 카드가 저절로 한 줄로 나와요. 따로 적지 않아도 돼요 */
+function cardsMore(p){const l=cardsOf(p).slice(1); return l.length?`<p class="pl-more"><b>${t("함께 볼 카드")}</b>${l.map(id=>`<a href="${cardUrl(id)}" target="_blank" rel="noopener noreferrer">${esc(CARDS[id].t)}</a>`).join("")}</p>`:"";}
 function placeBrief(p){
   const s=p.sum;
   return `${placeMedia(p)}
    <div class="pl">
      <header><h3>${esc(p.line)}</h3><p class="pl-key">${esc(s.key)}</p><p class="pl-one">${esc(s.one)}</p></header>
-     ${nameCard(p)}
+     <div>${nameCard(p)}${cardsMore(p)}</div>
      ${prepNote(p)}
+     ${doLinks(p)?`<details class="pl-own"><summary>${t("이곳과 이어지는 활동")}</summary>${doLinks(p)}</details>`:""}
      <details class="pl-own"><summary>${t("우리 교회 사진 넣기")}</summary>${ownBlock("place:"+p.id)}</details>
      <div class="pl-src">${placeCredit(p)}<p class="src">${t("‘가기 전’ 사진")}: ${esc(s.name.by)}</p><p class="src">${t("더 알아보기")}: ${s.links.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join(" · ")}</p></div>
    </div>`;
@@ -1831,6 +1872,7 @@ document.addEventListener("click",e=>{
   if(ds.show){openShow(ds.show);return;}
   if(ds.swing){showState.open=ds.swing==="1";renderShow();return;}
   if(ds.step){const n=showState.a.look.length+1;showState.i=ds.step==="1"?(showState.i+1)%n:Math.max(0,showState.i-1);renderShow();return;}
+  if(ds.brick){brickAdd(el);return;} if(ds.findClear){findClear(el);return;}   /* 가운데 칸: 벽돌 쌓기와 다시 하기 (2026-12-22) */
   if(ds.nt){ntOpen(el);return;}   /* 준비 노트에서 할 일 고르기 (2026-12-22) */
   if(ds.copy){const [k,id]=ds.copy.split(":");copy(k==="make"?makeText(findMake(id)):k==="walk"?walkText(findWalk(id)):goText(findPlace(id)));return;}
   if(ds.stamp){if(stamps[ds.stamp])delete stamps[ds.stamp];else stamps[ds.stamp]=true;store.set("feel-stamps",stamps);renderStamps();return;}
