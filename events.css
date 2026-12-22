@@ -192,6 +192,11 @@ body[data-view="events"] #page>#events{margin:0!important;padding:0!important;bo
 #sheet .reel.walk figure.on figcaption{opacity:1;transform:none;transition:opacity .6s ease .18s,transform .6s cubic-bezier(.2,.8,.25,1) .18s}
 #sheet .reel.walk figure:has(figcaption small)::after{height:66%;background:linear-gradient(to top,rgba(13,10,16,.9),rgba(13,10,16,.66) 48%,rgba(13,10,16,0))}
 #sheet .reel.walk figcaption small{display:block;margin-top:3px;font-family:var(--sans);font-size:12.5px;font-weight:500;line-height:1.5;color:rgba(255,255,255,.88)}
+/* 크게 보기에서 창이 낮으면 사진 칸이 좁아져 양옆에 흰 틈이 생기던 것을 고침 (2026-12-22 지훈님 요청 18:41로 만든 곳을 확인하다가). 너비는 창에 꽉 차고 높이만 줄어요 */
+#sheet.wide .sh-body .reel.full.walk{width:100%;max-width:none!important}
+#sheet.wide .reel.walk figure{max-height:66dvh}
+#sheet.wide .reel.walk.as-is figure{max-height:70dvh}
+#sheet.wide .reel.walk.as-is figcaption{padding:16px 104px 22px 30px}
 #sheet.wide .reel.walk figcaption{padding:0 30px 24px;font-size:19px}
 #sheet.wide .reel.walk .pk-in{padding:8px 28px 24px}
 #sheet .reel.walk .nav{opacity:0;pointer-events:none}
