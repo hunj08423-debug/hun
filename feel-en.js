@@ -1227,7 +1227,20 @@ Object.assign(FEEL_EN.captions, {
   function set(id, o) { P[id] = Object.assign(P[id] || {}, o); }
   /* 원래 있던 여덟 곳 */
   set("ganghwa", { visit: "10:00–18:00 · check Mondays · free", asof: "December 2026", how: "10:00–18:00, free · The Korea Tourism Organization lists it as open every day, but Ganghwa County lists it as closed on Mondays. If you plan to go on a Monday, please call first · Phone 032-934-6171" });
-  set("yanghwajin", { visit: "Mon–Sat 10:00–17:00 · closed Sundays · free", asof: "December 2026", how: "Mon–Sat 10:00–17:00, closed Sundays, free · Guided tours on weekdays at 10:00, 11:30, and 14:00, and on Saturdays at 10:00, 11:30, 13:30, and 15:00 (book online by 9 p.m. the day before) · Phone 02-332-9174", with: "Jeoldusan Martyrs' Shrine is right next door. Walk both and you meet the first stories of Catholics and Protestants in Korea together." });
+  set("yanghwajin", { visit: "Mon–Sat 10:00–17:00 · closed Sundays · free", asof: "December 2026", how: "Mon–Sat 10:00–17:00, closed Sundays, free · Guided tours on weekdays at 10:00, 11:30, and 14:00, and on Saturdays at 10:00, 11:30, 13:30, and 15:00 (book online by 9 p.m. the day before) · Phone 02-332-9174", with: "Jeoldusan Martyrs' Shrine is right next door. Walk both and you meet the first stories of Catholics and Protestants in Korea together.",
+    sum: { key: "Mapo-gu, Seoul · Mon–Sat 10:00–17:00 · free", one: "Hulbert and the Underwood family rest here. There is also a stone for Appenzeller, who died at sea.",
+      name: { kind: "line", pic: "visit-yanghwajin-2-s", pos: "50% 12%", alt: "Hulbert's gravestone, carved in Korean and English", by: "Hulbert's gravestone, Lawinc82 (CC BY-SA 3.0), Wikimedia Commons",
+        who: "Homer Hulbert", before: "Meet him on a card first", what: "One line", lab: "One line you found on a gravestone", go: "Copy words that stay with you", ask: "Why were those words carved?", after: "Talk on the way home" },
+      tel: "02-332-9174", info: "https://yanghwajin.net/guide/guide.php", book: "https://yanghwajin.net/guide/guide.php",
+      todo: [["In advance", [
+        { id: "date", t: "Pick a date", s: "Closed Sundays", v: ["week", [6], "10:00–17:00"], p: ["It is open through Saturday. Entry is free."], x: ["call", "info"] },
+        { id: "guide", t: "Book a guide", s: "By 9 p.m. the day before", v: ["form", ["Weekdays 10:00 · 11:30 · 14:00", "Saturdays 10:00 · 11:30", "Saturdays 13:30 · 15:00"], "When the tours start"], p: ["Book on the website. Same-day booking is not possible."], x: ["book"] },
+        { id: "letter", t: "Send the note", s: "Collect consent forms too", v: ["form", ["Where", "When", "Contact", "Photos: yes or no"], "Four things for the consent form"], p: ["Two or more adults go along, and no adult is alone with a child."], x: ["letter"] }]],
+      ["On the day", [
+        { id: "way", t: "Find the way", s: "Some paths are unpaved", v: ["photo", 1], p: ["46 Yanghwajin-gil, Mapo-gu, Seoul", "The entrance has no step, but wheelchairs cannot reach some parts of the cemetery."], x: ["map"] },
+        { id: "talk", t: "Talk beforehand", s: "About death and memory", v: ["say", ["No running among the stones", "Do not lean on or climb them", "Speak softly"]], p: ["A child may think of someone in the family who has died, and ask about it."], x: [["ask"]] },
+        { id: "next", t: "Walk on", s: "Jeoldusan is next door", v: ["big", [["Jeoldusan", "Right next door"]]], p: ["Walk both and you meet the first stories of Catholics and Protestants in Korea together."], x: [["open", "go:jeoldusan", "See Jeoldusan"]] }]]],
+      links: [["Visitor guide (Korean)", "https://yanghwajin.net/guide/guide.php"], ["Korea Tourism Organization (Korean)", "https://www.ktriptips.com/kor/tourspot/126938"]] } });
   set("jeongdong", { name: "Chungdong First Methodist Church and Jeongdong-gil", addr: "46 Jeongdong-gil, Jung-gu, Seoul", visit: "The street is always open · free", asof: "December 2026", mapq: "Chungdong First Methodist Church Seoul",
     feel: "In 1885 the American missionary Appenzeller bought a small hanok and began a church here. In 1897 it consecrated this red-brick chapel, now a national Historic Site. The Pai Chai Hakdang History Museum and the Anglican Cathedral of Seoul stand on the same street.",
     how: "You can walk the street at any time. To see inside Bethel Chapel, please ask the church (02-753-0001~3). The church's history room is listed as open Tue–Fri 10:00–17:00 and Sat 10:00–14:00, by reservation only (Jung-gu Office, Seoul).",
@@ -1278,12 +1291,38 @@ Object.assign(FEEL_EN.captions, {
     feel: "Building began in 1922, but the money ran out, and in 1926 the work stopped with only about half finished. It waited almost 70 years and was completed in 1996. Korean roof tiles rest on a Western building with round arches.",
     kids: "Find the Korean roof tiles on top of the Western walls. Talk about how it would feel to wait 70 years.",
     how: "You can see inside on weekdays 11:00–16:00 (the Seoul Tourism Organization says from 10:00). Some sources say it is open on Saturdays and others say it is closed, so please call before you go. On Sundays it is open for worship only · Near City Hall Station, exit 3 · No parking · Phone 02-730-6611",
-    with: "Follow the stone wall of Deoksugung Palace and you reach Jeongdong-gil.", keep: "One thing you have not finished yet, written down", care: "Avoid worship times, and look around quietly inside." });
+    with: "Follow the stone wall of Deoksugung Palace and you reach Jeongdong-gil.", keep: "One thing you have not finished yet, written down", care: "Avoid worship times, and look around quietly inside.",
+    sum: { key: "Jung-gu, Seoul · weekdays 11:00–16:00", one: "In 1926 the work stopped with only about half built. After almost 70 years of waiting, it was finished in 1996.",
+      name: { kind: "plan", pic: "go-anglican-3", pos: "50% 55%", alt: "The golden mosaic at the front of the cathedral", by: "the cathedral mosaic, Kim Jiho, Korea Tourism Organization (KOGL Type 1)",
+        who: "The cathedral", before: "Meet it on a card first", what: "Not yet done", lab: "One thing you have not finished yet", go: "Write it, and the drawing is finished", ask: "How would it feel to wait 70 years?", ask2: "“{name}”: who would you finish it with?", after: "Talk on the way home" },
+      tel: "02-730-6611", info: "https://access.visitkorea.or.kr/ms/detail.do?cotId=918064da-0200-40fa-bd56-a0d0d24445a8",
+      todo: [["In advance", [
+        { id: "date", t: "Pick a date", s: "See inside on weekdays", v: ["week", [6], "11:00–16:00", [5]], p: ["Sundays are for worship only. Sources differ about Saturdays, so please call first."], x: ["call", "info"] },
+        { id: "letter", t: "Send the note", s: "Collect consent forms too", v: ["form", ["Where", "When", "Contact", "Photos: yes or no"], "Four things for the consent form"], p: ["Two or more adults go along, and no adult is alone with a child."], x: ["letter"] }]],
+      ["On the day", [
+        { id: "way", t: "Find the way", s: "Near City Hall Stn. exit 3", v: ["photo", 1], p: ["15 Sejong-daero 21-gil, Jung-gu, Seoul", "There is no parking."], x: ["map"] },
+        { id: "roof", t: "Find the roof tiles", s: "On top of Western walls", v: ["photo", 0], p: ["Korean roof tiles rest on a Western building with round arches."] },
+        { id: "talk", t: "Agree with the children", s: "Avoid worship times", v: ["say", ["Speak softly inside", "Walk slowly, no running", "Wait for people who are praying"]], p: ["People still worship in this cathedral."] },
+        { id: "next", t: "Walk on", s: "On to Jeongdong-gil", v: ["big", [["Jeongdong-gil", "An hour and a half on foot"]]], p: ["Follow the stone wall of Deoksugung Palace to Chungdong First Methodist Church."], x: [["open", "walk:jeongdong", "Walk map"]] }]]],
+      links: [["Seoul Tourism Organization (Korean)", "https://korean.visitseoul.net/attractions/%EB%8C%80%ED%95%9C%EC%84%B1%EA%B3%B5%ED%9A%8C%EC%84%9C%EC%9A%B8%EC%A3%BC%EA%B5%90%EC%A2%8C%EC%84%B1%EB%8B%B9%EC%84%9C%EC%9A%B8%EC%84%B1%EA%B3%B5%ED%9A%8C%EC%84%B1%EB%8B%B9/KOP002030"], ["Seoul Media Hub (Korean)", "https://mediahub.seoul.go.kr/archives/1502332"], ["Korea Tourism Organization (Korean)", "https://www.ktriptips.com/kor/tourspot/127015"]] } });
   set("seosomun", { name: "Seosomun Shrine History Museum", area: "Jung-gu, Seoul", line: "Looking up at the sky from under the ground", addr: "5 Chilpae-ro, Jung-gu, Seoul", visit: "9:30–17:30 · closed Mondays · free", asof: "December 2026",
     feel: "The crossroads outside Seosomun, the West Small Gate, was a busy market and also an execution ground of the Joseon dynasty. Many Catholics lost their lives here in the persecutions of 1801, 1839, and 1866. Today there is a museum under the park, and on its third basement level a plaza opens to the sky.",
     kids: "Look up at the sky from the sunken Sky Plaza, and say how it feels in one word.",
     how: "9:30–17:30 (last entry 17:00), closed Mondays, January 1, and the days of Seollal and Chuseok, free · Groups book ahead on the website · Phone 02-3147-2401",
-    with: "Jeongdong-gil and Myeongdong Cathedral are in the same district.", keep: "One word that came to you in the Sky Plaza", care: "This was an execution ground. With young children, please explain before you go." });
+    with: "Jeongdong-gil and Myeongdong Cathedral are in the same district.", keep: "One word that came to you in the Sky Plaza", care: "This was an execution ground. With young children, please explain before you go.",
+    sum: { key: "Jung-gu, Seoul · Tue–Sun 9:30–17:30 · free", one: "Many Catholics lost their lives here in the persecutions of 1801, 1839, and 1866. Today there is a museum under the park.",
+      name: { kind: "sky", pic: "go-seosomun", pos: "50% 40%", zoom: [1.7, "46% 42%"], alt: "The martyrs' memorial in Seosomun Historic Park", by: "the memorial in Seosomun Historic Park, 디와이 (CC BY-SA 4.0), Wikimedia Commons",
+        who: "Seosomun Park", before: "Meet it on a card first", what: "One word", lab: "One word that came to you in the Sky Plaza", go: "Look up from under the ground", ask: "Have you ever seen light in the dark?", ask2: "“{name}”: why did that word come to you?", after: "Talk on the way home" },
+      tel: "02-3147-2401", info: "https://www.seosomun.org/retrieveContents.do?mCode=31",
+      todo: [["In advance", [
+        { id: "date", t: "Pick a date", s: "Closed Mondays", v: ["week", [0], "9:30–17:30"], p: ["Last entry is at 17:00. Also closed January 1 and the days of Seollal and Chuseok."], x: ["call", "info"] },
+        { id: "book", t: "Book a visit", s: "Groups book on the website", v: ["photo", 1], p: ["Entry is free."], x: [["link", "https://www.seosomun.org/retrieveContents.do?mCode=31", "Website (Korean)"]] },
+        { id: "letter", t: "Send the note", s: "Collect consent forms too", v: ["form", ["Where", "When", "Contact", "Photos: yes or no"], "Four things for the consent form"], p: ["Two or more adults go along, and no adult is alone with a child."], x: ["letter"] }]],
+      ["On the day", [
+        { id: "way", t: "Find the way", s: "It is under the park", v: ["photo", 5], p: ["5 Chilpae-ro, Jung-gu, Seoul", "You can borrow wheelchairs and strollers, and there is an elevator."], x: ["map"] },
+        { id: "sky", t: "Find the Sky Plaza", s: "On basement level 3", v: ["big", [["Level B3", "A plaza open to the sky"]]], p: ["Look up at the sky from under the ground, and write the word that comes to you in the space above."] },
+        { id: "talk", t: "Talk beforehand", s: "It was an execution ground", v: ["say", ["Step outside to rest any time", "Look around quietly", "Look at exhibits, do not touch"]], p: ["With young children, please explain before you go."] }]]],
+      links: [["Seoul Media Hub (Korean)", "https://mediahub.seoul.go.kr/archives/2005414"], ["Korea Tourism Organization (Korean)", "https://www.ktriptips.com/kor/culture/2765202"]] } });
   set("jeoldusan", { name: "Jeoldusan Martyrs' Shrine", area: "Mapo-gu, Seoul", line: "A church on a rocky hill by the Han River", addr: "6 Tojeong-ro, Mapo-gu, Seoul", visit: "9:30–17:00 · closed Mondays · free", asof: "December 2026",
     feel: "This hill was once called Jamdubong, 'silkworm-head peak,' for its shape. Many Catholics lost their lives here in the persecution of 1866, and it came to be called Jeoldusan. A memorial church and a museum were built in 1966, one hundred years later.",
     kids: "Look together and see whether the hill really looks like a silkworm.",
@@ -2439,3 +2478,4 @@ Object.assign(FEEL_EN.ui, {"한국관광공사 정보(K-Trip Tips): 성김대건
 Object.assign(FEEL_EN.ui, {"가기 전": "Before", "여기에 적어요": "Write it here", "이름 하나": "One name", "물음 하나": "One question", "이 기기에만 남아요": "Kept only on this device", "기억하고 싶은 이름": "A name to remember", "아이와 함께": "With the children", "준비 끝": "All set", "준비했어요": "ready", "쉼": "closed", "공식 안내 보기": "Official guide", "예약하러 가기": "Book a visit", "떠나기 전에 전화로 한 번 더 물어보세요.": "Please call before you leave.", "‘가기 전’ 사진": "“Before” photo"});
 /* 가운데 칸 그리기·쌓기 (2026-12-22 지훈님 요청 18:02 '다른 것들도 이렇게 만들어주실 수 있나요?') */
 Object.assign(FEEL_EN.ui, {"여기에 그려요": "Draw here", "다시 그리기": "Draw again", "찾을 때마다 눌러요": "Tap for each one", "처음부터": "Start over", "함께 볼 카드": "More cards", "벽돌 색 {n}가지": "{n} brick colors", "이곳과 이어지는 활동": "Activities linked to this place", "질문과 대화에서 보기": "See it in Questions & Conversations"});
+Object.assign(FEEL_EN.ui, {"확인": "call"});
