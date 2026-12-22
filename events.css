@@ -633,3 +633,30 @@ body[data-view="events"] #page>#events{margin:0!important;padding:0!important;bo
 #sheet .reel.walk .vfull{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-height:0;padding:0;border:0;border-radius:50%;background:rgba(17,14,21,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;cursor:pointer}
 #sheet .reel.walk .vfull svg{width:20px;height:20px}
 #sheet .reel.walk figure video:fullscreen{pointer-events:auto;opacity:1;background:#000}
+/* 2026-12-22 지훈님 요청(22:18 '이쪽 교회 행사 항목에서도 수첩 형식을 만들어 줄 수 있을까요?'): 행사 수첩에만 있는 것 — 달력 한 장 · 준비물 · 번호 붙은 순서 · 쪽지 */
+#sheet .ev .ev-root{margin:6px 0 0;padding-left:14px;border-left:3px solid #d9c28e;font-family:var(--serif);font-size:16.5px;font-weight:600;line-height:1.6;color:var(--pen)}
+#sheet .v-date{align-self:flex-start;display:flex;flex-direction:column;align-items:center;min-width:138px;padding:0 18px 12px;border-radius:4px;background:#fffefa;box-shadow:0 1px 5px rgba(50,38,14,.32);transform:rotate(-1.1deg);text-align:center}
+#sheet .v-date small{order:4;margin-top:4px;font-size:13px;color:var(--dim)}
+#sheet .v-date span{align-self:stretch;margin:0 -18px 6px;padding:5px 10px;border-radius:4px 4px 0 0;background:var(--red);color:#fff;font-size:14px;font-weight:700;line-height:1.4}
+#sheet .v-date strong{font:700 50px/1.12 var(--serif);color:var(--pen)}
+#sheet .v-date i{font-size:14px;font-style:normal;font-weight:600;line-height:1.4;color:var(--dim)}
+#sheet .nt ol{margin:0;padding:0;list-style:none;counter-reset:st}
+#sheet .v-steps{display:flex;flex-direction:column;gap:10px}
+#sheet .v-steps li{counter-increment:st;position:relative;padding-left:31px;font-size:15px;line-height:1.6;word-break:keep-all;text-wrap:pretty}
+#sheet .v-steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:21px;height:21px;border:1.5px solid var(--red);border-radius:50%;color:var(--red);font:700 13px/21px var(--serif);text-align:center}
+#sheet .v-list li{position:relative;padding:6px 0 5px 17px;border-bottom:1.5px dotted #cfc3a6;font-size:15.5px;line-height:1.5;word-break:keep-all}
+#sheet .v-list li::before{content:"";position:absolute;left:3px;top:15px;width:5px;height:5px;border-radius:50%;background:var(--brass2)}
+#sheet .nt-d .v-memo,#sheet .nt-leaf .v-memo{padding:15px 16px 17px;background:linear-gradient(180deg,#fbeeb9,#f8e6a2);box-shadow:0 2px 6px rgba(80,62,16,.24);font-size:15.5px;line-height:1.7}
+#sheet .v-lend{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;margin:0;font-size:15px;line-height:1.55}
+#sheet .v-lend dt{font-weight:700;color:var(--brass2);white-space:nowrap}
+#sheet .v-lend dd{margin:0;word-break:keep-all}
+#sheet .ev-go{display:flex;flex-direction:column;gap:8px}
+#sheet .ev-art{border:1px solid var(--line);border-radius:14px;padding:0 18px}
+#sheet .ev-art>summary{display:flex;align-items:center;justify-content:space-between;min-height:54px;font-family:var(--serif);font-size:16.5px;font-weight:700;color:var(--ink);cursor:pointer;list-style:none}
+#sheet .ev-art>summary::-webkit-details-marker{display:none}
+#sheet .ev-art>summary::after{content:"";width:8px;height:8px;margin:-4px 4px 0 12px;border:solid var(--dim);border-width:0 1.8px 1.8px 0;transform:rotate(45deg);transition:transform .2s}
+#sheet .ev-art[open]>summary::after{margin-top:4px;transform:rotate(225deg)}
+#sheet .ev-art[open]{padding-bottom:16px}
+#sheet .v-home{padding-top:12px;border-top:1.5px dotted #cfc3a6}
+#sheet .nt .v-home .v-cap{margin-bottom:3px;font-size:14px;color:var(--dim)}
+#sheet .ev-art .qpb-sister{margin:0;padding:0;border:0}#sheet .ev-art .qpb-sister>h3{display:none}   /* 접은 줄에 같은 제목이 있어서 */

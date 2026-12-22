@@ -716,7 +716,7 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 @media(max-width:560px){.manger-option>div{padding-left:0}}
 @media print{.manger-option{display:none}}
 </style>
-<link rel="stylesheet" href="events.css?v=rd12-20261222.4">
+<link rel="stylesheet" href="events.css?v=rd12-20261222.5">
 </head>
 <body data-page="seasons">
 
@@ -806,14 +806,14 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 
 <script src="site-config.js"></script>
 <!-- 2026-12-15 22:5x 지훈님 요청(19:38 '이미지도 필요하시면 … 프로그램 만들어주시면 제가 다운 받으면 되니까요')으로 행사 그림 34장과 가 볼 곳 사진 35장을 더해, 아래 네 파일의 판 번호를 .7로 맞춤(자료 길잡이의 도우미와 같은 번호) -->
-<script src="feel-en.js?v=rd12-20261222.4"></script>
+<script src="feel-en.js?v=rd12-20261222.5"></script>
 <script src="qp-bridge.js?v=rd1-20261219.3"></script>
 <!-- 함께 가 볼 곳의 지도·장소·하루 길 자료 (2026-12-15 지훈님 요청 — 곳을 더할 때 이 파일만 고치면 되게 따로 둠) -->
-<script src="feel-places.js?v=rd12-20261222.4"></script>
+<script src="feel-places.js?v=rd12-20261222.5"></script>
 <!-- 가 볼 곳 가운데 칸의 그림 (2026-12-22 지훈님 요청(19:27 '네, 배포 후 다른 것들도 이어서 만들어주세요')) -->
-<script src="feel-scene.js?v=rd12-20261222.4"></script>
+<script src="feel-scene.js?v=rd12-20261222.5"></script>
 <!-- 그림 · 행사 · 장소 · 절기의 글과 날짜 (2026-12-15 feel.html에서 옮김 — 자료 길잡이 도우미와 함께 읽는 파일) -->
-<script src="feel-data.js?v=rd12-20261222.4"></script>
+<script src="feel-data.js?v=rd12-20261222.5"></script>
 <script>
 const PRACTICE_URL = "./";
 /* 영어판: feel-en.html이 feel-en.js(FEEL_EN)를 먼저 불러오면 화면 글과 내용이 영어로 바뀝니다. */
@@ -1492,14 +1492,9 @@ function realPics(m){
 function makeMedia(m){
   const tg="make:"+m.id, own=OWN.get(tg)||[], g=galleryOf(tg, m.gallery), showEx=!own.length||OWN_MIX[tg];
   if(!g.length) return lb(m.emb,"full");
-  const separate=showEx && m.gallery?.some(p=>p.pos==="fit" && p.src.startsWith("https://christculture.net/_read/n/img/gallery-")) && !g.some(p=>p.pos==="tall" || p.vid);
-  return reel(g,m.emb,separate?"full big whole original-photos":"full big") + (showEx&&m.gallery ? galleryCredit(m.gallery, (m.documented||m.id==="lovefeast")?false:m.course&&m.gallery.length===1?t("행사 사진이 아니라, 같은 성경 이야기를 그린 그림이에요."):BORROW[m.id]?t("분위기를 보여 주는 예시 사진이에요. 그대로 따라 하기보다 아래 '우리 교회식으로 빌려 오기'를 참고하세요."):"") : "") + (showEx ? realPics(m) : "");
+  return reel(g,m.emb,"full big whole walk has-pk");   /* 2026-12-22 지훈님 요청(22:18 '이쪽 교회 행사 항목에서도 수첩 형식을 만들어 줄 수 있을까요?'): 장소와 같은 사진 칸. 출처는 맨 아래 makeSrc로 옮겼어요 */
 }
 /* 우리 교회식으로 빌려 오기 */
-function borrowHtml(m){
-  const b=BORROW[m.id]; if(!b) return "";
-  return `<div class="borrow"><h5>${t("우리 교회식으로 빌려 오기")}</h5><p class="as">${esc(b[0])}</p><dl class="facts"><dt>${t("가져올 것")}</dt><dd>${esc(b[1])}</dd><dt>${t("덜어 낼 것")}</dt><dd>${esc(b[2])}</dd><dt>${t("이렇게")}</dt><dd>${esc(b[3])}</dd></dl></div>`;
-}
 /* 2026-12-15 (지훈님 '핵심이 눈에 잘 안 들어와요'): 사진 출처를 사진 바로 밑에서 준비 노트 맨 아래로 옮기고,
    한 장뿐인 사진에도 설명을 붙임(그곳 사진이 아니라 관련된 사진인 곳도 있어서). */
 function placeMedia(p){
@@ -1556,22 +1551,37 @@ function doLinks(p){
 }
 /* 2026-12-15 성경 장절(bible)과 해 온 곳(since)을 준비 노트 표에 더함 — 같은 요청 19:12 '성경 구절이나, 역사적인 의미가 있는 것들' */
 const bibleOf = m => m.bible || (window.QPBridge && QPBridge.feelPassage ? QPBridge.feelPassage("make", m.id, !!EN) : "");
+/* 행사의 준비 노트 (2026-12-22 지훈님 요청(22:18 '이쪽 교회 행사 항목에서도 수첩 형식을 만들어 줄 수 있을까요?')): 장소의 준비 노트와 같은 수첩이에요. 행사마다 따로 적지 않아도 feel-data.js의 언제 · 준비물 · 순서 · 조심할 점이 저절로 한 줄씩 들어가요. 체크는 이 기기에만 남아요 */
+function makeNote(m){
+  const d=nextDate(m,TODAY), until=FD.till?FD.till(m,TODAY):null, bible=bibleOf(m), b=BORROW[m.id], fund=m.id==="kettle";   /* until: 한동안 하는 행사의 끝 날. 자선냄비는 시종식 날짜가 해마다 달라서 날을 적지 않아요 */
+  const day=until&&!fund?{s:t("지금부터 {date}까지 할 수 있어요",{date:md(until)}),v:["date",until,t("이날까지")]}:d&&!fund?{s:ymd(d),v:["date",d,m.dateLabel||""]}:{s:t("날짜는 해마다 달라요"),v:["memo",m.when]};
+  const before=[
+    {id:"date",t:t("날짜 보기"),s:day.s,v:day.v,p:day.v[0]==="memo"||d&&!until&&m.when===md(d)?[]:[m.when],x:[["plan",m.id]]},
+    {id:"need",t:t("준비물 챙기기"),s:t("{n}가지",{n:m.need.length}),v:["list",m.need],p:[],x:[["copy","make:"+m.id,t("준비물과 순서 복사")]]},
+    bible&&{id:"bible",t:t("성경 펴 두기"),s:bible,v:["big",[[bible,t("함께 읽을 말씀")]]],p:[]},
+    m.care&&{id:"care",t:t("조심할 점 읽기"),s:t("시작하기 전에"),v:["memo",m.care],p:[]}
+  ].filter(Boolean);
+  const day2=[
+    {id:"steps",t:t("차례대로 하기"),s:[t("{n}단계",{n:m.steps.length}),m.time.length<13?m.time:""].filter(Boolean).join(" · "),v:["steps",m.steps],p:[]},
+    {id:"church",t:t("우리 교회에 맞추기"),s:b?b[0]:t("우리 교회에서 할 때"),v:b?["lend",b]:["memo",m.church],p:b?[m.church]:[]},
+    {id:"keep",t:t("손에 남기기"),s:m.keep,v:["keep",m.keep,m.home],p:[]}
+  ];
+  return prepNote({id:"m-"+m.id,sum:{todo:[[t("미리"),before],[t("우리 반에서 하는 날"),day2]]}});
+}
+/* 사진 출처와 더 알아보기는 장소처럼 맨 아래에 */
+function makeSrc(m){
+  const own=OWN.get("make:"+m.id)||[], showEx=!own.length||OWN_MIX["make:"+m.id];
+  const note=(m.documented||m.id==="lovefeast")?false:m.course&&m.gallery.length===1?t("행사 사진이 아니라, 같은 성경 이야기를 그린 그림이에요."):BORROW[m.id]?t("분위기를 보여 주는 예시 사진이에요. 그대로 따라 하기보다 준비 노트의 ‘우리 교회에 맞추기’를 참고하세요."):"";
+  return `<div class="pl-src">${showEx&&m.gallery?galleryCredit(m.gallery,note):""}${m.since?`<p class="src">${t("해 온 곳")}: ${esc(m.since)}</p>`:""}${srcs(m.src)}</div>`;
+}
 function makeHtml(m){
-  const d=nextDate(m,TODAY), until=FD.till?FD.till(m,TODAY):null, [title,feel]=FEEL[m.id]||[m.title,""];   /* until: 한동안 하는 행사의 끝 날(2026-12-15 — 성탄 전야 전인데 '다음은 내년'으로 나오던 것 고침) */
+  const [title,feel]=FEEL[m.id]||[m.title,""], art=window.QPBridge?QPBridge.feelLinksHtml("make",m.id,!!EN):"", say=(feel&&!m.story.includes(feel)?[feel]:[]).concat(m.documented||m.story.length>1&&m.story.some(x=>x.length>60)?m.story:[m.story.join(" ")]);
+  const own=OWN.get("make:"+m.id)||[], showEx=!own.length||OWN_MIX["make:"+m.id];
   return `${makeMedia(m)}
-   <div><p class="small muted">${esc(m.origin)}</p><p class="serif" style="font-size:21px;font-weight:700;line-height:1.4;margin-top:4px">${esc(title)}</p></div>
-   ${feel&&!m.story.includes(feel)?`<p class="sh-feel">${esc(feel)}</p>`:""}
-   ${(m.documented||m.story.length>1)?m.story.map(line=>`<p>${esc(line)}</p>`).join(""):`<p>${m.story.map(esc).join(" ")}</p>`}
-   <div class="root">${esc(m.root)}</div>
-   ${srcs(m.src)}
-   ${borrowHtml(m)}
-   ${m.scene?`<a class="btn prac" href="${practiceHref(m)}" target="_blank" rel="noopener noreferrer" style="justify-content:flex-start;border-radius:14px;min-height:52px;padding:10px 16px">${t("아이가 “{q}” 하고 물으면 · 질문과 대화에서 보기",{q:esc(m.q)})}</a>`:""}
-   ${window.QPBridge ? QPBridge.feelLinksHtml("make", m.id, !!EN) : ""}${m.course?sceneLink(m):""}${goLink(m)}
-   <div class="note"><h4>${EN?"Teacher’s notes · A classroom adaptation":"선생님 준비 노트 · 우리 반에서 응용하기"}</h4>
-     <dl class="facts"><dt>${t("언제")}</dt><dd>${esc(m.when)}${until&&m.id!=="kettle"?` · ${t("지금부터 {date}까지 할 수 있어요",{date:md(until)})}`:d&&m.id!=="kettle"?` · ${m.dateLabel?esc(m.dateLabel+" "+ymd(d)):t("다음은 {date}",{date:ymd(d)})}`:""}</dd><dt>${EN?"Class time":"활동 시간"}</dt><dd>${esc(m.time)}</dd>${FD.ageT(m) ? `<dt>${t("나이")}</dt><dd>${esc(FD.ageT(m))}</dd>` : ""}${bibleOf(m)?`<dt>${t("성경")}</dt><dd>${esc(bibleOf(m))}</dd>`:""}<dt>${t("손에 남는 것")}</dt><dd>${esc(m.keep)}</dd>${m.since?`<dt>${t("해 온 곳")}</dt><dd>${esc(m.since)}</dd>`:""}</dl>
-     ${blk(t("준비물"),ul(m.need))}${blk(t("이렇게 해요"),ol(m.steps))}${blk(t("우리 교회에서 할 때"),`<p>${esc(m.church)}</p>`)}${m.home?blk(t("집에서 이어 가기"),`<p>${esc(m.home)}</p>`):""}
-     ${m.care?blk(t("조심할 점"),`<div class="care">${esc(m.care)}</div>`):""}
-     <div class="btns"><button class="btn" type="button" data-copy="make:${m.id}">${t("준비물과 순서 복사")}</button><button class="btn line" type="button" data-plan-toggle="${m.id}" aria-pressed="${inPlan(m.id)}">${inPlan(m.id)?t("계획표에 넣었어요 · 빼기"):t("＋ 한 해 계획표에 넣기")}</button>${MAIN.has(m.id)?`<button class="btn line" type="button" data-stamp-open="m-${m.id}">${stamps["m-"+m.id]?t("도장 찍었어요"):t("해 봤어요 · 도장 찍기")}</button>`:""}</div>
+   <div class="pl ev">
+     <header><h3>${esc(title)}</h3><p class="pl-key">${esc([m.origin,FD.ageT(m),m.time].filter(Boolean).join(" · "))}</p>${say.map(x=>`<p class="pl-one">${glue(x)}</p>`).join("")}<p class="ev-root">${glue(m.root)}</p></header>
+     ${makeNote(m)}
+     ${MAIN.has(m.id)?`<button class="btn line pl-stamp" type="button" data-stamp-open="m-${m.id}">${stamps["m-"+m.id]?t("도장 찍었어요"):t("해 봤어요 · 도장 찍기")}</button>`:""}
      ${m.id==="manger" ? `<details class="manger-option">
        <summary><svg aria-hidden="true" viewBox="0 0 48 48" width="40" height="40" fill="none"><rect width="48" height="48" rx="13" fill="#eae5f2"/><path d="M10 25L24 14L38 25M14 24V37H34V24M19 28L27 36M29 28L21 36M19 28H29" stroke="#503970" stroke-linejoin="round" stroke-width="2"/><path d="M33 6L34.3 11.7L40 13L34.3 14.3L33 20L31.7 14.3L26 13L31.7 11.7Z" fill="#bf8520"/></svg><span><b>${EN?"Fill the manger scene with our drawings":"우리 그림으로 구유를 채워요"}</b><small>${EN?"Optional · For groups with a shared screen":"선택 활동　·　화면을 함께 볼 수 있을 때"}</small></span></summary>
        <div><p>${EN?"Watch the sheep and shepherds the children draw follow the star to the manger.":"아이들이 그린 양과 목자가 별을 따라 구유로 걸어가요. 성탄을 기다리며 우리 반이 그린 그림을 한자리에 모아 보세요."}</p>
@@ -1579,8 +1589,13 @@ function makeHtml(m){
        <a class="btn" href="drawing-manger.html${EN?'?lang=en':''}" target="_blank" rel="noopener noreferrer">${EN?"Open drawing activity ↗":"그림 구유 열기　↗"}</a>
        <small>${EN?"Drawings stay in the activity window and disappear when you refresh or close it.":"그림은 활동 창에서만 보여요. 새로고침하거나 활동 창을 닫으면 사라져요."}</small></div>
      </details>` : ""}
-   </div>
-   ${ownBlock("make:"+m.id)}`;
+     ${m.course||m.go?`<div class="ev-go">${m.course?sceneLink(m):""}${goLink(m)}</div>`:""}
+     ${m.scene?`<a class="btn prac" href="${practiceHref(m)}" target="_blank" rel="noopener noreferrer" style="justify-content:flex-start;border-radius:14px;min-height:52px;padding:10px 16px">${t("아이가 “{q}” 하고 물으면 · 질문과 대화에서 보기",{q:esc(m.q)})}</a>`:""}
+     ${art?`<details class="ev-art"><summary>${t("함께 펼쳐 볼 그림과 본문")}</summary>${art}</details>`:""}
+     ${showEx?realPics(m):""}
+     <details class="pl-own"${own.length?" open":""}><summary>${t("우리 교회 사진 넣기")}</summary>${ownBlock("make:"+m.id)}</details>
+     ${makeSrc(m)}
+   </div>`;
 }
 function goText(p){return [t("[교회학교 나들이 안내]"),`${t("어디로")}: ${p.name}${p.addr?` (${p.addr})`:""}`,t("언제:   월   일(   )   시 교회 출발 ·   시 도착 예정"),`${t("무엇을")}: ${p.feel}`,t("준비물: 편한 신발, 물, 간식"),p.how?`${t("관람 정보")}: ${p.how}`:"",cardsOf(p)[0]?`${t("가기 전에 볼 카드")}: ${CARDS[cardsOf(p)[0]].t} ${cardUrl(cardsOf(p)[0])}`:"","",t("보호자 연락처를 꼭 알려 주세요."),t("사진은 보호자께서 동의하신 아이만 찍어 나눕니다."),t("문의: 담당 선생님 (                )")].filter(Boolean).join("\n");}
 /* 따옴표와 뒤에 붙는 말이 줄에서 떨어지지 않게 (2026-12-22 지훈님 요청 18:59로 만들다가: '성 니콜라스’ / 라고'처럼 갈라졌어요) */
@@ -1719,7 +1734,14 @@ function prepNote(p){
     form:([l,cap])=>`<div><p class="v-cap">${esc(cap)}</p><ul class="v-form">${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`,
     photo:([i])=>{const g=p.gallery&&p.gallery[i]; return g?`<img class="v-photo${asIs(g)||p.photoSrc==="kto"?" flat":""}" src="${thumb(g.src)}" alt="${esc(g.cap||"")}">`:"";},
     pic:([f,alt])=>`<img class="v-photo" src="https://christculture.net/_read/n/img/${f}.jpg" alt="${esc(alt)}">`,   /* 사진 칸에 없는 사진 (2026-12-22 지훈님 요청(18:41 '네 이어서 할께요' — 절두산 · 새문안 · 구세군)) */
-    say:([l])=>`<ul class="v-say">${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`
+    say:([l])=>`<ul class="v-say">${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`,
+    /* 행사 수첩에서 쓰는 보기 (2026-12-22 지훈님 요청(22:18 '이쪽 교회 행사 항목에서도 수첩 형식을 만들어 줄 수 있을까요?')) */
+    date:([d,cap])=>`<div class="v-date">${cap?`<small>${esc(cap)}</small>`:""}<span>${esc(d.toLocaleDateString(EN?"en-US":"ko-KR",{year:"numeric",month:"long"}))}</span><strong>${d.getDate()}</strong><i>${esc(d.toLocaleDateString(EN?"en-US":"ko-KR",{weekday:"long"}))}</i></div>`,
+    steps:([l])=>`<ol class="v-steps">${l.map(x=>`<li>${glue(x)}</li>`).join("")}</ol>`,
+    list:([l])=>`<ul class="v-list">${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`,
+    keep:([k,h])=>`<div class="v-big"><p><small>${t("아이 손에 남는 것")}</small><strong>${esc(k)}</strong></p></div>${h?`<div class="v-home"><p class="v-cap">${t("집에서 이어 가기")}</p><p>${glue(h)}</p></div>`:""}`,
+    memo:([x])=>`<p class="v-memo">${glue(x)}</p>`,
+    lend:([b])=>`<dl class="v-lend"><dt>${t("가져올 것")}</dt><dd>${esc(b[1])}</dd><dt>${t("덜어 낼 것")}</dt><dd>${esc(b[2])}</dd><dt>${t("이렇게")}</dt><dd>${esc(b[3])}</dd></dl>`
   };
   const act={
     call:()=>`<p class="nt-s">${p.asof?t("{when}에 확인했어요.",{when:esc(p.asof)})+" ":""}${t("떠나기 전에 전화로 한 번 더 물어보세요.")}</p><a class="tel" href="tel:${esc(s.tel)}">${esc(s.tel)}</a>`,
@@ -1728,7 +1750,8 @@ function prepNote(p){
     map:()=>{const e=encodeURIComponent(p.mapq||p.name); return EN?ext(`https://www.google.com/maps/search/?api=1&query=${e}`,"Google Maps"):ext(`https://map.kakao.com/link/search/${e}`,"카카오맵")+ext(`https://map.naver.com/p/search/${e}`,"네이버 지도");}
   };
   /* 2026-12-22 지훈님 요청(18:02 '다른 것들도 이렇게 만들어주실 수 있나요?'): 곳마다 전화·예약·이어 볼 곳이 달라서, 이름 대신 [무엇, 어디로, 글자]로도 적을 수 있어요 */
-  const more={tel:([n])=>`<a class="tel" href="tel:${esc(n)}">${esc(n)}</a>`, link:([u,n])=>ext(u,esc(n)), open:([o,n])=>`<button type="button" data-open="${o}">${esc(n)}</button>`, ask:()=>`<a href="${practiceHref(p)}" target="_blank" rel="noopener noreferrer">${t("질문과 대화에서 보기")}</a>`};
+  const more={tel:([n])=>`<a class="tel" href="tel:${esc(n)}">${esc(n)}</a>`, link:([u,n])=>ext(u,esc(n)), open:([o,n])=>`<button type="button" data-open="${o}">${esc(n)}</button>`, ask:()=>`<a href="${practiceHref(p)}" target="_blank" rel="noopener noreferrer">${t("질문과 대화에서 보기")}</a>`,
+    copy:([o,n])=>`<button type="button" data-copy="${o}">${esc(n)}</button>`, plan:([id])=>`<button type="button" data-plan-toggle="${id}" aria-pressed="${inPlan(id)}">${inPlan(id)?t("계획표에 넣었어요 · 빼기"):t("＋ 한 해 계획표에 넣기")}</button>`};
   const row=x=>{const i=k++, id=`nt-${p.id}-${x.id}`; return `<div class="nt-row${i?"":" on"}"><input type="checkbox" data-todo="${p.id}:${x.id}"${done.has(x.id)?" checked":""} aria-label="${esc(x.t)} · ${t("준비했어요")}"><button type="button" data-nt="${i}" aria-expanded="${!i}" aria-controls="${id}"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></button><div class="nt-d" id="${id}"><h5>${esc(x.t)}</h5>${see[x.v[0]](x.v.slice(1))}${x.p.map(y=>`<p>${glue(y)}</p>`).join("")}${x.x?`<div class="nt-a">${x.x.map(y=>Array.isArray(y)?more[y[0]](y.slice(1)):act[y]()).join("")}</div>`:""}</div></div>`;};
   const n=s.todo.reduce((m,g)=>m+g[1].length,0);
   return `<section class="nt${done.size===n?" done":""}" data-ntp="${p.id}" aria-label="${t("선생님 준비 노트")}"><h4>${t("선생님 준비 노트")}<span class="nt-n" aria-live="polite">${done.size===n?t("준비 끝"):`${done.size} / ${n}`}</span></h4>${s.todo.map(([g,l],i)=>`<p class="nt-g g${i+1}">${esc(g)}</p>${l.map(row).join("")}`).join("")}<i class="nt-leaf" aria-hidden="true"></i></section>`;
