@@ -133,7 +133,7 @@
   }
 
   function upgradeVideo(video) {
-    if (!video || video._a4Upgraded) return;
+    if (!video || video._a4Upgraded || video.hasAttribute("data-qp-first")) return;
     video._a4Upgraded = true;
     video.classList.add("a4-video-managed");
 

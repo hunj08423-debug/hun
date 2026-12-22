@@ -10,21 +10,23 @@
      → 3초가 끝나면 흰 화면이 걷히고 원래 연습 창(사진과 말풍선)으로 이어져요. 여기 있던 흰 '적는 화면'은 뺐어요.
      → 첫 화면에는 '첫 장면 다시 보기' 하나만 두고, '들어올 때마다 보기'는 그 단추로 열었을 때만 보여요.
    2026-12-16 16:07 지훈님: "이대로 업로드 해보죠. 나중에 차차 수정하면 될테니까" → 실제 사이트에 올림
-     → 목소리 파일이 아직 없어서, 알림에는 '소리가 나와요' 대신 '15초쯤 걸려요'와 '시작하기' 단추 하나만 나와요. VOICE를 채우면 '소리 켜고 듣기 · 글로 보기'로 바뀌어요.
    여는 곳은 qp-landing.js(playFirst · firstTime), 부르는 곳은 index.html 맨 끝이에요. 영어판에는 아직 글이 없어 열지 않아요.
    window.QP_FIRST_PREVIEW · QP_FIRST_NOTE 는 시안에서만 켜는 값이라 사이트에서는 쓰지 않아요.
-   목소리: VOICE에 파일 이름을 적으면 그 소리가 끝날 때까지 기다려요. 비어 있으면 아래 시간표대로 자막만 흘러요. */
+   소리가 있는 첫 장면은 정식 홈페이지에서 누른 뒤에만 열고, 복사본과 미지원 기기에서는 글로 진행해요. */
 (function () {
   "use strict";
   const KEY = "qp-first-scene";                        /* 없음: 아직 · "seen": 봤음 · "always": 들어올 때마다 */
   const OLD = ["qp-practice-log", "qp-voice-heard"];   /* 이미 연습해 본 기기에서는 저절로 열지 않아요 */
-  const VOICE = { base: "audio/", files: {} };         /* 예: { talk: "n-talk.mp3", three: "n-three.mp3", kid1: "q-pet-1.mp3", kid2: "q-pet-2.mp3", now: "n-now.mp3" } */
   /* 질문은 qp-content.js 의 pet 장면 첫마디 그대로예요: 사실 한 문장 + 물음 한 문장 */
   const KID = { tag: "서아 · 초등학교 3학년", a: "선생님, 우리 콩이가 죽었어요.", b: "콩이도 천국에 갔어요?" };
 
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return undefined; } };
   const put = v => { try { localStorage.setItem(KEY, v); } catch (e) {} };
   const should = () => {
+    if (location.hash === "#first-scene") {
+      try { history.replaceState(history.state, "", location.pathname + location.search); } catch {}
+      return true;
+    }
     const m = get(KEY);
     if (m === undefined) return !!window.QP_FIRST_PREVIEW;   /* 저장이 막힌 창에서는 매번 뜨지 않게 */
     return m === "always" || (!m && !OLD.some(k => get(k)));
@@ -64,6 +66,8 @@
 .fs-cur.off{opacity:0}
 .fs-now{font-size:clamp(19px,2vw,28px);font-weight:700}
 .fs-n{position:absolute;left:calc(50% + .7em);top:50%;transform:translateY(-50%);font:700 clamp(24px,2.6vw,38px)/1 "Noto Serif KR",serif;color:#6B6B67;font-variant-numeric:tabular-nums}
+.fs-movie{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,116vh,1024px);max-width:none;height:auto;aspect-ratio:4/5;pointer-events:none}
+.fs-loading{position:absolute;left:0;right:0;top:47%;text-align:center;color:#555}
 .fs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .fs-each{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:14px;font-size:15px;color:#444441;cursor:pointer}
 .fs-each input{width:20px;height:20px;margin:0;accent-color:#111}
@@ -74,12 +78,86 @@
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const line = (c, rows) => { const p = el("p", "fs-l " + c); p.setAttribute("aria-hidden", "true"); rows.forEach(x => p.append(el("span", "fs-r fs-up" + (x[1] ? " " + x[1] : ""), x[0]))); return p; };
 
-  let run = 0, box = null, au = null, back = null;
-  /* 소리는 하나만 만들어 파일만 바꿔 끼워요. 아이폰 사파리는 누른 순간에 낸 소리만 나중에 다시 낼 수 있어요 */
-  const prime = () => { const f = Object.values(VOICE.files)[0]; if (!f) return; au = new Audio(VOICE.base + f); au.muted = true; const p = au.play(); if (p) p.then(() => { au.pause(); au.muted = false; }).catch(() => {}); };
-  const play = k => { const f = VOICE.files[k]; if (!au || !f) return null; au.muted = false; au.src = VOICE.base + f; return new Promise(r => { au.onended = au.onerror = r; const p = au.play(); if (p) p.catch(r); }); };
+  let run = 0, box = null, back = null, stopMovie = null;
+  const SCENE_HOST = "https://note.christculture.net";
+  const SCENE_SOCKET = "wss://note-first-scene.hunji08423.workers.dev/play";
+  const TYPE = 'video/mp4; codecs="avc1.4D4028, mp4a.40.2"';
+  const Media = [window.MediaSource, window.ManagedMediaSource].find(m => m && m.isTypeSupported(TYPE));
+
+  // 한 번의 선택으로 한 장면만 재생해요. 파일 주소, 별도 오디오, 저장 공간을 쓰지 않아요.
+  function playMovie(parent, say, finish, fallback) {
+    const v = el("video", "fs-movie"), state = el("p", "fs-loading", "장면을 준비하고 있어요.");
+    state.setAttribute("role", "status");
+    v.playsInline = true;
+    v.disableRemotePlayback = v.disablePictureInPicture = true;
+    v.setAttribute("data-qp-first", "");
+    v.setAttribute("controlslist", "nodownload noremoteplayback");
+    v.setAttribute("aria-label", "첫 장면. 아이가 지금 말을 걸어요. 3초 안에, 어떤 말이 나올까요? 서아, 초등학교 3학년. " + KID.a + " " + KID.b);
+    v.oncontextmenu = e => e.preventDefault();
+    let src, url, socket, buffer, timer, done = false, ended = false, invited = false;
+    const pending = [];
+    const dispose = () => {
+      if (done) return;
+      done = true;
+      stopMovie = null;
+      clearTimeout(timer);
+      if (socket) socket.close();
+      v.pause(); v.removeAttribute("src"); v.load(); v.remove(); state.remove();
+      if (url) URL.revokeObjectURL(url);
+      pending.length = 0;
+    };
+    stopMovie = dispose;
+    const fail = () => { if (!done) { dispose(); fallback(); } };
+    const watchdog = () => { clearTimeout(timer); timer = setTimeout(fail, 6500); };
+    const drain = () => {
+      if (done || !buffer || buffer.updating || src.readyState !== "open") return;
+      try {
+        if (pending.length) buffer.appendBuffer(pending.shift());
+        else if (ended) src.endOfStream();
+      } catch { fail(); }
+    };
+    v.onerror = fail;
+    v.onplaying = () => { state.remove(); };
+    v.ontimeupdate = () => {
+      if (done || v.paused) return;
+      watchdog();
+      if (!invited && v.currentTime >= 13) { invited = true; say("지금, 소리 내어 대답해 보세요."); }
+    };
+    v.onended = () => {
+      if (done) return;
+      if (v.currentTime < 16) return fail();
+      dispose(); finish();
+    };
+    parent.append(state, v);
+    try {
+      watchdog();
+      src = new Media();
+      src.addEventListener("sourceopen", () => {
+        if (done || buffer) return;
+        try {
+          buffer = src.addSourceBuffer(TYPE);
+          buffer.onupdateend = drain;
+          buffer.onerror = fail;
+          socket = new WebSocket(SCENE_SOCKET);
+          socket.binaryType = "arraybuffer";
+          socket.onmessage = e => {
+            if (done) return;
+            if (e.data === "end") ended = true;
+            else if (e.data instanceof ArrayBuffer && e.data.byteLength < 512000) pending.push(e.data);
+            else return fail();
+            drain();
+          };
+          socket.onerror = fail;
+          socket.onclose = () => { if (!ended) fail(); };
+        } catch { fail(); }
+      }, { once: true });
+      url = URL.createObjectURL(src);
+      v.src = url;
+      v.play().catch(fail);
+    } catch { fail(); }
+  }
   function close(o, res) {
-    run++; if (au) { au.onended = au.onerror = null; au.pause(); au = null; }
+    run++; if (stopMovie) stopMovie();
     const b = box; box = null; document.documentElement.style.overflow = "";
     removeEventListener("keydown", esc);
     if (!(res && res.finished) && back && back.focus && back.isConnected) back.focus({ preventScroll: true });
@@ -107,18 +185,16 @@
 
     const ok = () => { if (id !== run) throw STOP; }, wait = ms => new Promise(r => setTimeout(r, ms)).then(ok);
     const say = t => { live.textContent = t; };
-    /* 한 줄이 올라오고, 읽을 만큼 기다려요. 목소리 파일이 있으면 그 소리가 끝날 때까지 기다려요 */
-    async function rise(e, key, ms, tail) { e.classList.add("on"); const end = o.sound && key ? play(key) : null; if (end) { await end; ok(); await wait(tail || 500); } else await wait(ms); }
+    async function rise(e, ms) { e.classList.add("on"); await wait(ms); }
     const out = async p => { p.querySelectorAll(".fs-up").forEach(e => e.classList.add("out")); await wait(450); p.remove(); };
     const fonts = document.fonts && document.fonts.load ? document.fonts.load('700 40px "Noto Serif KR"', "아이가질문을하나할거예요지금말걸어3초안에,떤이나올까?.좋은마음면그순간" + KID.a + KID.b).catch(() => {}) : Promise.resolve(), ready = Promise.race([fonts, new Promise(r => setTimeout(r, 2500))]);
 
     async function child() {
       /* 아이의 말은 두 줄을 함께 둬요. 대답할 때 앞말까지 보이게. 둘째 줄이 올라오면 첫 줄은 옅어져요 */
       const q = line("fs-stage fs-kid", [[KID.tag, "fs-tag"], [KID.a], [KID.b]]), [g, a1, b1] = q.children; B.append(q); say(`${KID.tag}. ${KID.a} ${KID.b}`); q.offsetWidth;
-      await rise(g, null, 900); await rise(a1, "kid1", 2700, 700); a1.classList.add("dim"); await rise(b1, "kid2", 2500);
+      await rise(g, 900); await rise(a1, 2700); a1.classList.add("dim"); await rise(b1, 2500);
       /* 3초: 비어 있는 자리에서 커서가 세 번 깜빡여요 */
       const t = el("div", "fs-turn"), cur = el("i", "fs-cur"), now = el("p", "fs-now", "지금, 소리 내어 대답해 보세요."), n = el("b", "fs-n", "3"); n.setAttribute("aria-hidden", "true"); const gap = el("div", "fs-gap"); gap.append(cur, n); t.append(now, gap); t.classList.add("fs-up"); B.append(t); t.offsetWidth; t.classList.add("on"); say("지금, 소리 내어 대답해 보세요.");
-      if (o.sound) play("now");
       for (let k = 3; k > 0; k--) { n.textContent = k; cur.classList.remove("off"); await wait(600); cur.classList.add("off"); await wait(400); }
       /* 글자가 먼저 사라지고, 흰 바탕만 남은 다음에 원래 창으로 걷혀요(두 화면의 글자가 겹쳐 보이지 않게) */
       skip.classList.add("fs-gone"); t.classList.add("out"); await out(q);
@@ -128,16 +204,31 @@
     async function intro(s1) {
       s1.classList.add("fs-gone"); brand.style.opacity = 0; await ready; ok(); await wait(400);
       const p = line("fs-stage fs-mid", [["아이가 지금 말을 걸어요."], ["3초 안에, 어떤 말이 나올까요?"]]); B.append(p); p.offsetWidth; say("아이가 지금 말을 걸어요. 3초 안에, 어떤 말이 나올까요?");
-      await rise(p.children[0], "talk", 2000); await rise(p.children[1], "three", 2700, 900); await out(p); await wait(650);   /* 아이가 말하기 전, 아무것도 없는 흰 화면 */
+      await rise(p.children[0], 2000); await rise(p.children[1], 2700); await out(p); await wait(650);   /* 아이가 말하기 전, 아무것도 없는 흰 화면 */
     }
 
     const go = s1 => (async () => { await intro(s1); await child(); })().catch(e => { if (e !== STOP) { console.error(e); close(o, { error: true }); } });
     const s1 = el("div", "fs-s1"), p = el("p", "fs-l", "아이가 질문을 하나 할 거예요.");
-    const voiced = !!Object.keys(VOICE.files).length || !!window.QP_FIRST_PREVIEW;   /* 목소리 파일이 아직 없으면 '소리가 나와요'라고 하지 않아요 */
+    const voiced = (location.origin === SCENE_HOST && !!Media && !!window.WebSocket) || !!window.QP_FIRST_PREVIEW;
     const b1 = el("button", "fs-b k", voiced ? "소리 켜고 듣기" : "시작하기"), b2 = el("button", "fs-b", "글로 보기"), bt = el("div", "fs-btns"); b1.type = b2.type = "button"; bt.append(b1); if (voiced) bt.append(b2);
-    s1.append(p, el("p", "fs-sub", (voiced ? "소리가 나와요. " : "") + "15초쯤 걸려요."), bt); if (o.again) { const l = el("label", "fs-each"), c = el("input"); c.type = "checkbox"; c.checked = get(KEY) === "always"; c.onchange = () => put(c.checked ? "always" : "seen"); l.append(c, "들어올 때마다 보기"); s1.append(l); }
+    s1.append(p, el("p", "fs-sub", voiced ? "소리를 켜면 목소리가 들려요. 17초쯤 걸려요." : "15초쯤 걸려요."), bt); if (o.again) { const l = el("label", "fs-each"), c = el("input"); c.type = "checkbox"; c.checked = get(KEY) === "always"; c.onchange = () => put(c.checked ? "always" : "seen"); l.append(c, "들어올 때마다 보기"); s1.append(l); }
     if (o.note || window.QP_FIRST_NOTE) s1.append(el("p", "fs-note", o.note || window.QP_FIRST_NOTE)); B.append(s1);
-    const start = s => { if (b1.disabled) return; b1.disabled = b2.disabled = true; o.sound = s; if (s) prime(); B.focus({ preventScroll: true }); go(s1); };
+    const start = sound => {
+      if (b1.disabled) return;
+      b1.disabled = b2.disabled = true;
+      B.focus({ preventScroll: true });
+      if (!sound || location.origin !== SCENE_HOST || !Media) return go(s1);
+      s1.classList.add("fs-gone"); brand.style.opacity = 0;
+      playMovie(B, say, () => {
+        if (id !== run) return;
+        seen(); close(o, { finished: true });
+      }, () => {
+        if (id !== run) return;
+        const msg = el("p", "fs-loading", "소리를 재생하기 어려워 글로 이어갈게요.");
+        B.append(msg); say(msg.textContent);
+        wait(1500).then(() => { msg.remove(); go(s1); }).catch(() => {});
+      });
+    };
     b1.onclick = () => start(true); b2.onclick = () => start(false);
   }
 
