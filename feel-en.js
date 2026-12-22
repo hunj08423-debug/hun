@@ -2955,6 +2955,7 @@ Object.assign(FEEL_EN.ui, {
   "공공누리": "Korea Open Government License",
   "움직이는 장면": "See it move",
   "AI 영상": "AI video",   /* 2026-12-22 미리내 영상 */
+  "전체 화면으로 보기": "View full screen",
   "AI로 만든 그림과 영상": "AI-generated images and video ",
   "멈추기": "Pause"
 });

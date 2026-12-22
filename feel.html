@@ -716,7 +716,7 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 @media(max-width:560px){.manger-option>div{padding-left:0}}
 @media print{.manger-option{display:none}}
 </style>
-<link rel="stylesheet" href="events.css?v=rd12-20261222.3">
+<link rel="stylesheet" href="events.css?v=rd12-20261222.4">
 </head>
 <body data-page="seasons">
 
@@ -806,14 +806,14 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 
 <script src="site-config.js"></script>
 <!-- 2026-12-15 22:5x 지훈님 요청(19:38 '이미지도 필요하시면 … 프로그램 만들어주시면 제가 다운 받으면 되니까요')으로 행사 그림 34장과 가 볼 곳 사진 35장을 더해, 아래 네 파일의 판 번호를 .7로 맞춤(자료 길잡이의 도우미와 같은 번호) -->
-<script src="feel-en.js?v=rd12-20261222.3"></script>
+<script src="feel-en.js?v=rd12-20261222.4"></script>
 <script src="qp-bridge.js?v=rd1-20261219.3"></script>
 <!-- 함께 가 볼 곳의 지도·장소·하루 길 자료 (2026-12-15 지훈님 요청 — 곳을 더할 때 이 파일만 고치면 되게 따로 둠) -->
-<script src="feel-places.js?v=rd12-20261222.3"></script>
+<script src="feel-places.js?v=rd12-20261222.4"></script>
 <!-- 가 볼 곳 가운데 칸의 그림 (2026-12-22 지훈님 요청(19:27 '네, 배포 후 다른 것들도 이어서 만들어주세요')) -->
-<script src="feel-scene.js?v=rd12-20261222.3"></script>
+<script src="feel-scene.js?v=rd12-20261222.4"></script>
 <!-- 그림 · 행사 · 장소 · 절기의 글과 날짜 (2026-12-15 feel.html에서 옮김 — 자료 길잡이 도우미와 함께 읽는 파일) -->
-<script src="feel-data.js?v=rd12-20261222.3"></script>
+<script src="feel-data.js?v=rd12-20261222.4"></script>
 <script>
 const PRACTICE_URL = "./";
 /* 영어판: feel-en.html이 feel-en.js(FEEL_EN)를 먼저 불러오면 화면 글과 내용이 영어로 바뀝니다. */
@@ -890,17 +890,27 @@ function renderStage(){
    _a4Upgraded: 저절로 도는 영상을 돌보는 a4-motion-video-guard.js가 손대지 않게 하는 표시예요(그대로 두면 넘긴 뒤에도 다시 틀어요) */
 const VP = [`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"></path></svg>`, `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5h3.6v13H7zM13.4 5.5H17v13h-3.6z" fill="currentColor"></path></svg>`];
 function vidFace(b,on){b.setAttribute("aria-pressed",on);b.innerHTML=VP[on?1:0]+`<span>${on?t("멈추기"):t("움직이는 장면")}</span>`;}
-/* 2026-12-22 지훈님 요청(21:13 '그럼 직접 Flow ai 사용해서 만들어보세요' · 21:28 '4K로 받죠, 1080p, 720p 전부 받아주세요. (각각 PC, 태블릿, 휴대폰)'): 크기가 셋인 영상(data-vids)은 휴대폰이나 데이터 아끼기를 켠 기기에는 720p, 태블릿과 PC에는 1080p를 받아요. 4K는 PC에서 영상이 1080p보다 크게 보일 때만 받아요: 지금 사진 칸은 558px이라 4K를 넣으면 줄이면서 하늘과 가지가 거칠어졌어요(같은 날 비교). 큰 것을 못 틀면 한 단계 작은 것으로 넘어가요 */
-function vidList(b){
+/* 2026-12-22 지훈님 요청(21:13 '그럼 직접 Flow ai 사용해서 만들어보세요' · 21:28 '4K로 받죠, 1080p, 720p 전부 받아주세요. (각각 PC, 태블릿, 휴대폰)'): 크기가 셋인 영상(data-vids)은 휴대폰이나 데이터 아끼기를 켠 기기에는 720p, 태블릿과 PC에는 1080p를 받아요. 4K는 PC에서 영상이 1080p보다 크게 보일 때만(4K 모니터의 전체 화면처럼) 받아요: 작은 사진 칸(폭 558px)에 4K를 넣으면 줄이면서 하늘과 가지가 거칠어졌어요(같은 날 비교). 큰 것을 못 틀면 한 단계 작은 것으로 넘어가요 */
+function vidList(b,full){
   const u=b.dataset.vid; if(!("vids" in b.dataset)) return [u];
   const touch=matchMedia("(pointer:coarse)").matches, phone=touch&&Math.min(screen.width,screen.height)<600, save=!!(navigator.connection&&navigator.connection.saveData);
-  return [u.replace(/\.mp4$/,"-4k.mp4"),u.replace(/\.mp4$/,"-1080.mp4"),u].slice(save||phone?2:touch||b.closest("figure").clientWidth*devicePixelRatio<=1920?1:0);
+  return [u.replace(/\.mp4$/,"-4k.mp4"),u.replace(/\.mp4$/,"-1080.mp4"),u].slice(save||phone?2:touch||(full?screen.width:b.closest("figure").clientWidth)*devicePixelRatio<=1920?1:0);
 }
-function vidToggle(b){
+function vidToggle(b,full){
   const f=b.closest("figure"); let v=f.querySelector("video");
-  if(!v){const list=vidList(b);v=document.createElement("video");v._a4Upgraded=true;v.muted=true;v.loop=!("once" in b.dataset);v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.src=list.shift();v.setAttribute("aria-hidden","true");f.querySelector("img").after(v);
+  if(!v){const list=vidList(b,full);v=document.createElement("video");v._a4Upgraded=true;v.muted=true;v.loop=!("once" in b.dataset);v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.src=list.shift();v.setAttribute("aria-hidden","true");f.querySelector("img").after(v);
     v.addEventListener("playing",()=>{v.classList.add("on");vidFace(b,true);});v.addEventListener("pause",()=>vidFace(b,false));v.addEventListener("error",()=>{if(list.length){v.src=list.shift();v.play().catch(()=>{});return;}v.remove();b.hidden=true;});}
   if(v.paused){b.setAttribute("aria-pressed","true");const r=v.play();if(r&&r.catch)r.catch(()=>vidFace(b,false));}else v.pause();
+}
+/* 2026-12-22 지훈님 요청(22:04 '전체화면 기능 넣어주세요'): 영상을 화면 가득 봐요. 처음(불이 꺼진 밤)부터 틀고, 조작 막대는 전체 화면에서만 보여요. Esc로 나오면 영상을 치우고 불이 다 켜진 그림으로 돌아와요.
+   전체 화면을 지원하지 않는 기기(아이폰 등)에서는 단추를 만들지 않아요(reel) */
+const vidDrop=v=>{v.pause();v.remove();v.removeAttribute("src");v.load();};   /* 받던 것까지 멈춰 다음 영상이 바로 나오게 */
+function vidFull(b){
+  const f=b.closest("figure"), p=f.querySelector("[data-vid]"), old=f.querySelector("video"); if(old)vidDrop(old);
+  vidToggle(p,true); const v=f.querySelector("video"); if(!v||!v.requestFullscreen)return;
+  v.classList.add("on"); v.removeAttribute("aria-hidden"); v.setAttribute("aria-label",f.querySelector("figcaption")?.innerText||t("AI 영상")); v.disablePictureInPicture=true;
+  const out=()=>{if(document.fullscreenElement===v)return;document.removeEventListener("fullscreenchange",out);vidDrop(v);vidFace(p,false);b.focus({preventScroll:true});};
+  v.requestFullscreen().then(()=>{v.controls=true;document.addEventListener("fullscreenchange",out);}).catch(()=>{});
 }
 const vidStop=root=>root.querySelectorAll("video").forEach(v=>v.pause());
 /* ---------- 사진 고르는 줄 ----------
@@ -981,7 +991,7 @@ const asIs=p=>!p.own&&/제[34]유형|KOGL Type [34]/.test(p.credit?.[3]||"");   
 function reel(g, emb, cls=""){
   const pk=/\bhas-pk\b/.test(cls)&&g.length>4&&!g.some(p=>p.own); if(pk&&g.some(asIs)) cls+=" as-is";
   const n=g.length, many=n>1, later=!/\bfull\b/.test(cls);
-  return `<div class="reel ${cls}">${many?`<div class="bars" aria-hidden="true">${g.map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div>`:""}<div class="track"${many?` tabindex="0" role="group" aria-label="${t("사진 {n}장. 옆으로 넘기거나 사진을 누르면 다음 사진이 나와요.",{n})}"`:""}>${g.map((p,i)=>`<figure class="${i===0?"on":""}${p.own?" own":""}${p.pos==="fit"?" fit":""}${p.pos==="tall"?" tall":""}"${p.pos==="tall"?` style="--tall:url('${p.src}');--pic:url('${thumb(p.src)}')"`:pk?` style="--pic:url('${thumb(p.src)}')"`:""}><img ${i&&later&&p.pos!=="tall"?`data-lazy="${p.src}"`:`src="${p.src}"`} alt=""${i?' loading="lazy"':""} style="object-position:${posOf(p)}" data-emb="${emb}">${p.own?`<span class="own-badge">${t("우리 교회")}</span>`:""}${p.credit&&p.credit[0]==="ai"?`<span class="ai-badge">${p.vid&&!later?t("AI 영상"):t("AI 그림")}</span>`:""}${p.cap?`<figcaption>${glue(p.cap)}${p.by?`<small>${esc(Array.isArray(p.by)?p.by[EN?1:0]:p.by)}</small>`:""}</figcaption>`:""}${p.vid&&!later?`<button class="vplay" type="button" data-vid="${p.vid}"${p.vids?" data-vids":""}${p.once?" data-once":""} aria-pressed="false">${VP[0]}<span>${t("움직이는 장면")}</span></button>`:""}</figure>`).join("")}</div>${many?`<button class="nav prev" type="button" data-reel-step="-1" aria-label="${t("이전 사진")}" hidden>‹</button><button class="nav next" type="button" data-reel-step="1" aria-label="${t("다음 사진")}">›</button>`:""}${pk?peekHtml(g):""}</div>`;
+  return `<div class="reel ${cls}">${many?`<div class="bars" aria-hidden="true">${g.map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div>`:""}<div class="track"${many?` tabindex="0" role="group" aria-label="${t("사진 {n}장. 옆으로 넘기거나 사진을 누르면 다음 사진이 나와요.",{n})}"`:""}>${g.map((p,i)=>`<figure class="${i===0?"on":""}${p.own?" own":""}${p.pos==="fit"?" fit":""}${p.pos==="tall"?" tall":""}"${p.pos==="tall"?` style="--tall:url('${p.src}');--pic:url('${thumb(p.src)}')"`:pk?` style="--pic:url('${thumb(p.src)}')"`:""}><img ${i&&later&&p.pos!=="tall"?`data-lazy="${p.src}"`:`src="${p.src}"`} alt=""${i?' loading="lazy"':""} style="object-position:${posOf(p)}" data-emb="${emb}">${p.own?`<span class="own-badge">${t("우리 교회")}</span>`:""}${p.credit&&p.credit[0]==="ai"?`<span class="ai-badge">${p.vid&&!later?t("AI 영상"):t("AI 그림")}</span>`:""}${p.cap?`<figcaption>${glue(p.cap)}${p.by?`<small>${esc(Array.isArray(p.by)?p.by[EN?1:0]:p.by)}</small>`:""}</figcaption>`:""}${p.vid&&!later?`${p.vids?`<div class="vrow">`:""}<button class="vplay" type="button" data-vid="${p.vid}"${p.vids?" data-vids":""}${p.once?" data-once":""} aria-pressed="false">${VP[0]}<span>${t("움직이는 장면")}</span></button>${p.vids?`${document.fullscreenEnabled?`<button class="vfull" type="button" data-vfull aria-label="${t("전체 화면으로 보기")}" title="${t("전체 화면으로 보기")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5v4M15 5h4v4M9 19H5v-4M15 19h4v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>`:""}</div>`:""}`:""}</figure>`).join("")}</div>${many?`<button class="nav prev" type="button" data-reel-step="-1" aria-label="${t("이전 사진")}" hidden>‹</button><button class="nav next" type="button" data-reel-step="1" aria-label="${t("다음 사진")}">›</button>`:""}${pk?peekHtml(g):""}</div>`;
 }
 /* 카드의 사진 띠는 화면 가까이 오면(또는 넘기기 시작하면) 나머지 사진을 받습니다 */
 function wakeReel(r){if(!r)return;r.querySelectorAll("img[data-lazy]").forEach(im=>{im.src=im.dataset.lazy;im.removeAttribute("data-lazy");});guardImgs(r);}
@@ -1914,6 +1924,7 @@ document.addEventListener("click",e=>{
   const el=e.target.closest("button, a");if(!el)return;const ds=el.dataset;
   if(ds.ownAdd||ds.ownOk||"ownCancel" in ds||ds.ownSwap||ds.ownDel||ds.ownUp||"ownExport" in ds||"ownImport" in ds||"ownClear" in ds){ownClick(el,ds);return;}
   if(ds.vid){vidToggle(el);return;}
+  if("vfull" in ds){vidFull(el);return;}
   if(ds.peek){const r=el.closest(".reel");reelGo(r.querySelector(".track"),Number(ds.peek));if(e.detail&&peekBy==="touch")peekLater(r,false,750);return;}   /* 손가락으로 고르면 줄이 내려가고 사진이 온전히 보여요 */
   if("peekOpen" in ds){const r=el.closest(".reel");const on=!r.classList.contains("pk-on");if(on)r.dataset.hold="1";else delete r.dataset.hold;clearTimeout(peekWait.get(r));peekSet(r,on);return;}
   if(ds.reelStep){const tr=el.closest(".reel").querySelector(".track"),i=Math.round(tr.scrollLeft/(tr.clientWidth||1))+Number(ds.reelStep);reelGo(tr,Math.max(0,Math.min(tr.children.length-1,i)));return;}
