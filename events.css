@@ -176,3 +176,213 @@ body[data-view="events"] #page>#events{margin:0!important;padding:0!important;bo
 #sheet .reel.original-photos figcaption{position:static;background:none;padding:15px 22px 6px;width:100%;box-sizing:border-box;color:#fbf6ec;word-break:keep-all}
 #sheet .reel.original-photos .bars{top:auto;bottom:25px;left:76px;right:76px}
 #sheet .reel.original-photos .nav{top:auto;bottom:6px;min-width:40px;min-height:40px;width:40px;height:40px}
+
+/* 사진 속에 글이 떠오르는 사진 칸 (2026-12-22 지훈님 요청 16:57 '[<] [>] 버튼 … 보라색 창도 마음에 안 들어요 … 사진속에 자연스럽게 나타나도록').
+   비율이 다른 사진은 자르지 않고, 남는 자리를 그 사진을 흐리게 편 것으로 채워요. */
+#sheet .reel.walk{padding:0;background:#17141b;-webkit-user-select:none;user-select:none}
+#sheet .reel.walk::before,#sheet .reel.walk .bars{display:none}
+@keyframes walk-nudge{0%,100%{transform:none}38%{transform:translateX(-34px)}62%{transform:translateX(-34px)}}
+#sheet .reel.walk.nudge figure{animation:walk-nudge 1.25s cubic-bezier(.45,0,.2,1) .95s}
+#sheet .reel.walk .track.drag{scroll-snap-type:none;cursor:grabbing}
+#sheet .reel.walk figure{position:relative;aspect-ratio:3/2;overflow:hidden}
+#sheet .reel.walk figure::before{content:"";position:absolute;inset:-30px;background:var(--pic) center/cover no-repeat;filter:blur(22px) brightness(.6)}
+#sheet .reel.walk figure::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44%;background:linear-gradient(to top,rgba(13,10,16,.76),rgba(13,10,16,.4) 50%,rgba(13,10,16,0));transition:height .32s ease;pointer-events:none}
+#sheet .reel.walk figure img{position:relative;width:100%;height:100%;max-width:none!important;max-height:none!important;padding:0!important;object-fit:contain;transform:none!important;-webkit-user-drag:none}
+#sheet .reel.walk figcaption{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:0 24px 18px;background:none;color:#fff;font-size:16px;font-weight:600;line-height:1.6;letter-spacing:-.005em;text-shadow:0 1px 12px rgba(0,0,0,.55);word-break:keep-all;text-wrap:balance;opacity:0;transform:translateY(9px);transition:opacity .25s ease,transform .32s cubic-bezier(.2,.8,.25,1)}
+#sheet .reel.walk figure.on figcaption{opacity:1;transform:none;transition:opacity .6s ease .18s,transform .6s cubic-bezier(.2,.8,.25,1) .18s}
+#sheet .reel.walk figure:has(figcaption small)::after{height:66%;background:linear-gradient(to top,rgba(13,10,16,.9),rgba(13,10,16,.66) 48%,rgba(13,10,16,0))}
+#sheet .reel.walk figcaption small{display:block;margin-top:3px;font-family:var(--sans);font-size:12.5px;font-weight:500;line-height:1.5;color:rgba(255,255,255,.88)}
+#sheet.wide .reel.walk figcaption{padding:0 30px 24px;font-size:19px}
+#sheet.wide .reel.walk .pk-in{padding:8px 28px 24px}
+#sheet .reel.walk .nav{opacity:0;pointer-events:none}
+#sheet .reel.walk .nav:focus-visible{opacity:1;pointer-events:auto}
+#sheet .reel.walk.at-l .track{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 14 18 24l10 10' stroke='%23000' stroke-opacity='.38' stroke-width='6'/%3E%3Cpath d='M28 14 18 24l10 10' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E") 24 24,w-resize}
+#sheet .reel.walk.at-r .track{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14l10 10-10 10' stroke='%23000' stroke-opacity='.38' stroke-width='6'/%3E%3Cpath d='M20 14l10 10-10 10' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E") 24 24,e-resize}
+/* 몇 번째 사진인지. 휴대폰에서는 눌러서 한눈에 봐요 */
+#sheet .reel.walk .pk-btn{position:absolute;top:12px;right:12px;z-index:4;display:inline-flex;align-items:center;gap:7px;min-height:30px;height:30px;padding:0 11px;border:0;border-radius:999px;background:rgba(17,14,21,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1;cursor:pointer}
+#sheet .reel.walk .pk-btn::before{content:"";position:absolute;inset:-9px}
+#sheet .reel.walk .pk-btn svg{opacity:.85}
+/* 고르는 줄 (2026-12-22 지훈님 요청 16:49 '마우스를 그 근처에 가져다 놓으면 … 바가 올라오는 기능'). 올라오면 글이 그만큼 비켜 줘요 */
+#sheet .reel.walk .pk{position:absolute;inset:0;z-index:3;display:flex;align-items:flex-end;pointer-events:none;overflow:hidden}
+#sheet .reel.walk .pk-in{width:100%;padding:8px 22px 18px;box-sizing:border-box;opacity:0;transform:translateY(24px);transition:opacity .2s ease,transform .32s cubic-bezier(.2,.8,.25,1)}
+#sheet .reel.walk.pk-on .pk-in{opacity:1;transform:none;pointer-events:auto}
+#sheet .reel.walk .pk-n{display:none}
+#sheet .reel.walk .pk-row{display:flex;gap:8px;max-width:760px}
+#sheet .reel.walk .pk-row button{flex:1 1 0;min-width:0;min-height:0;padding:0;border:0;border-radius:7px;overflow:hidden;aspect-ratio:4/3;background:#17131f;cursor:pointer;transform:translateY(12px);transition:transform .28s cubic-bezier(.2,.8,.25,1),box-shadow .16s}
+#sheet .reel.walk.pk-on .pk-row button{transform:none;transition-delay:calc(var(--i)*16ms),0s}
+#sheet .reel.walk .pk-row button[aria-current="true"]{box-shadow:0 0 0 2px #fff}
+#sheet .reel.walk.pk-on .pk-row button:focus-visible{outline:3px solid #ffd98a;outline-offset:2px}
+@media(hover:hover){#sheet .reel.walk.pk-on .pk-row button:hover{transform:translateY(-4px) scale(1.07);transition-delay:0s}}
+#sheet .reel.walk .pk-row img{display:block;width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto;object-fit:cover}
+#sheet .reel.walk.pk-on figure::after{height:72%}
+#sheet .reel.walk.pk-on figure.on figcaption{transform:translateY(calc(-1*var(--pk,62px)));transition:transform .32s cubic-bezier(.2,.8,.25,1)}
+@media(max-width:600px){
+  #sheet .reel.walk figcaption{padding:0 16px 13px;font-size:14.5px;line-height:1.55}
+  #sheet .reel.walk .pk-in{padding:6px 14px 13px}
+  #sheet .reel.walk .pk-row{gap:5px}
+  #sheet .reel.walk .pk-row button{aspect-ratio:1/1}
+}
+@media(prefers-reduced-motion:reduce){#sheet .reel.walk *{transition:none!important;animation:none!important}}
+
+/* 짧게 정리한 장소 글 (2026-12-22 지훈님 요청 16:57 '한 대목에 하나씩'). 색은 절기를 따르지 않고 늘 종이·먹·놋쇠·숲빛이에요 */
+#sheet .pl{container:pl/inline-size;display:flex;flex-direction:column;gap:30px;padding-top:4px;--pen:#2f2c25;--dim:#6d6554;--rule:rgba(110,88,48,.2);--brass2:#80592a;--wood:#1e3830;--red:#a83e2c;--hand:#f3d98f}
+#sheet .pl header{display:flex;flex-direction:column;gap:8px}
+#sheet .pl h3{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.4;color:var(--ink)}
+#sheet .pl-key{margin:0;font-size:15px;font-weight:600;color:var(--brass,#80592a)}
+#sheet .pl-one{margin:4px 0 0;font-size:16.5px;line-height:1.7;color:var(--ink2)}
+
+/* 이름 하나가 따라가는 세 칸 (2026-12-22 지훈님 요청 17:09 '여기도 뭔가... 더 좋은 방법이 있을 것 같은데'). 세 번 접은 종이 한 장이에요 */
+#sheet .nm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:2px 0;filter:drop-shadow(0 14px 14px rgba(66,48,16,.13)) drop-shadow(0 1px 1.5px rgba(66,48,16,.26))}
+#sheet .nm-p{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;min-width:0;padding:15px 15px 19px;text-align:center;text-decoration:none;color:var(--pen)}
+#sheet .nm-p::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fffdf7 64%,#f2ead9);transform:skewY(1.9deg)}
+#sheet .nm-p:nth-child(2)::before{background:linear-gradient(90deg,#e9e0cc,#f8f2e4 15%,#fffdf7 40%);transform:skewY(-1.9deg)}
+#sheet .nm-p:nth-child(3)::before{background:linear-gradient(90deg,#fffdf7 64%,#f4ecdc)}
+#sheet .nm-p>b{margin-bottom:10px;font-size:13.5px;font-weight:700;line-height:1.3;color:var(--brass2)}
+#sheet .nm-v{position:relative;display:grid;place-items:center;width:100%;height:128px;border-radius:3px;overflow:hidden}
+#sheet .nm-v img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.25,1)}
+#sheet .nm-p strong{margin-top:12px;font-family:var(--serif);font-size:17px;font-weight:700;line-height:1.35}
+#sheet .nm-p small{margin-top:3px;font-size:13.5px;line-height:1.5;color:var(--dim);word-break:keep-all;text-wrap:balance}
+#sheet a.nm-p small{color:var(--pen);text-decoration:underline;text-decoration-color:rgba(128,89,42,.5);text-underline-offset:4px}
+#sheet .nm-me{cursor:text}
+#sheet .nm-me .nm-v::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 56%,#fff6da 0,#ffe5a8 30%,#f3c673 66%,#d99f4f 100%);opacity:0;transition:opacity .9s ease}
+#sheet .nm.lit .nm-me .nm-v::before{opacity:1}
+#sheet .nm .nm-me input[type="text"]{position:relative;min-height:0;box-shadow:none;box-sizing:border-box;width:100%;height:100%;margin:0;padding:0 6px;border:1.5px dashed #b09a6c!important;border-radius:3px!important;background:transparent!important;color:#33260c;font-family:var(--serif);font-size:27px;font-weight:700;letter-spacing:.02em;text-align:center;transition:border-color .5s}
+#sheet .nm .nm-me input[data-size="s"]{font-size:21px;letter-spacing:0}
+#sheet .nm .nm-me input[data-size="xs"]{font-size:17px;letter-spacing:0}
+#sheet .nm-me input::placeholder{color:#8a7d62;font-size:16px;font-weight:600;letter-spacing:0;opacity:1}
+#sheet .nm .nm-me input[type="text"]:focus{outline:0!important;border:2px solid var(--brass2)!important;box-shadow:none!important}
+#sheet .nm.lit .nm-me input[type="text"]:not(:focus){border-color:transparent!important}
+/* 다 적으면 이름을 글로 겹쳐 보여요. 입력 칸은 줄을 바꾸지 못해서 긴 이름이 잘려요 */
+#sheet .nm-w{position:absolute;inset:0;display:grid;place-items:center;padding:0 8px;color:#33260c;font-family:var(--serif);font-size:27px;font-style:normal;font-weight:700;line-height:1.35;letter-spacing:.02em;text-align:center;word-break:keep-all;pointer-events:none}
+#sheet .nm-w[data-size="s"]{font-size:21px;letter-spacing:0}
+#sheet .nm-w[data-size="xs"]{font-size:19px;letter-spacing:0}
+#sheet .nm .nm-me input[type="text"]:focus+.nm-w{visibility:hidden}
+#sheet .nm.lit .nm-me input[type="text"]:not(:focus){color:transparent}
+#sheet .nm-me small i{font-style:normal}
+#sheet .nm:not(.lit) .nm-me small i+i,#sheet .nm.lit .nm-me small i:first-child{display:none}
+#sheet .nm-q .nm-v{background:var(--wood);color:#f8f2e4}
+#sheet .nm-q q span{white-space:nowrap}
+#sheet .nm-q q{quotes:none;padding:0 12px;font-family:var(--serif);font-size:17px;font-weight:600;line-height:1.6;word-break:keep-all;text-wrap:balance}
+#sheet .nm-p{transition:opacity .5s ease,transform .7s cubic-bezier(.22,.8,.3,1);transform-origin:0 50%}
+#sheet .nm-p:nth-child(2){transition-delay:.12s}
+#sheet .nm-p:nth-child(3){transition-delay:.5s}
+#sheet .nm.shut .nm-p:nth-child(n+2){opacity:0;transform:perspective(900px) rotateY(-84deg);transition:none}
+@media(hover:hover){#sheet a.nm-p:hover img{transform:scale(1.05)}#sheet a.nm-p:hover small{text-decoration-color:currentColor}}
+@container pl (max-width:479.9px){
+  #sheet .nm-p{padding:13px 8px 16px}
+  #sheet .nm-p>b{font-size:13px;margin-bottom:8px}
+  #sheet .nm-v{height:112px}
+  #sheet .nm-p strong{margin-top:10px;font-size:15.5px}
+  #sheet .nm-p small{font-size:13px}
+  #sheet .nm-q q{padding:0 5px;font-size:14.5px;line-height:1.5}
+  #sheet .nm .nm-me input[type="text"]{font-size:23px}
+  #sheet .nm .nm-me input[data-size="s"]{font-size:18px}
+  #sheet .nm .nm-me input[data-size="xs"]{font-size:16px}
+  #sheet .nm-w{font-size:23px;padding:0 5px}
+  #sheet .nm-w[data-size="s"]{font-size:18px}
+  #sheet .nm-w[data-size="xs"]{font-size:17px}
+  #sheet .nm-me input::placeholder{font-size:14px}
+}
+
+/* 선생님 준비 노트 (2026-12-22 지훈님 요청 17:09 '준비 노트라면 아예 노트 그림으로 만든다던지'). 펼친 노트 두 쪽: 왼쪽은 할 일, 오른쪽은 고른 할 일 하나 */
+#sheet .nt{position:relative;isolation:isolate;margin:0;border-radius:9px;background:linear-gradient(135deg,#2a4a40,#1e3830 55%,#172c26);color:var(--pen);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 20px 30px -18px rgba(40,30,12,.6),0 3px 8px rgba(40,30,12,.2)}
+#sheet .nt::before,#sheet .nt::after,#sheet .nt-leaf{content:"";position:absolute;z-index:-1;top:8px;bottom:11px;background-color:#fdfaf1;background-image:linear-gradient(rgba(120,96,52,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(120,96,52,.075) 1px,transparent 1px);background-size:20px 20px}
+#sheet .nt h4{white-space:nowrap;margin:0;font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.4;color:var(--pen);display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#sheet .nt-n{flex:none;font:600 13px/1 var(--sans);color:var(--dim);font-variant-numeric:tabular-nums}
+#sheet .nt.done .nt-n{padding:5px 9px 5px;border:1.5px solid var(--red);border-radius:4px;color:var(--red);font:700 14px/1 var(--serif);transform:rotate(-5deg);animation:nt-stamp .34s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes nt-stamp{from{opacity:0;transform:rotate(-14deg) scale(1.9)}}
+#sheet .nt-g{margin:0;font-size:13px;font-weight:700;line-height:1.3;color:var(--brass2)}
+#sheet .nt-row>input{appearance:none;-webkit-appearance:none;box-sizing:border-box;width:100%;height:100%;min-height:52px;margin:0;border:0;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.4 9.1c5.6-.7 11.6-.8 17.6-.4.5 5.500.4 11-.2 16.700-5.700.5-11.600.6-17.300.1-.6-5.400-.6-11-.1-16.400z' stroke='%236d6554' stroke-width='1.600'/%3E%3C/svg%3E") no-repeat 10px 50%/34px}
+#sheet .nt-row>input:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.4 9.1c5.6-.7 11.6-.8 17.6-.4.5 5.500.4 11-.2 16.700-5.700.5-11.600.6-17.300.1-.6-5.400-.6-11-.1-16.400z' stroke='%236d6554' stroke-opacity='.55' stroke-width='1.600'/%3E%3Cpath d='M10.500 16.500c2 1.900 3.500 4 4.800 6.500C18.500 15.500 23 9.200 30 4' stroke='%23a83e2c' stroke-width='3'/%3E%3C/svg%3E")}
+#sheet .nt-row>input:focus-visible{outline:2px solid var(--brass2);outline-offset:-4px;border-radius:6px}
+#sheet .nt-row>button{display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:0;min-height:52px;padding:7px 12px 7px 0;border:0;background:none;color:inherit;font-family:var(--sans);text-align:left;cursor:pointer}
+#sheet .nt-row>button b{align-self:flex-start;padding:0 3px;margin-left:-3px;font-size:16px;font-weight:650;line-height:1.4;background:linear-gradient(var(--hand),var(--hand)) no-repeat 0 78%/0 46%;transition:background-size .3s ease,color .2s}
+#sheet .nt-row>button span{font-size:13.5px;line-height:1.4;color:var(--dim)}
+#sheet .nt-row>input:checked+button b{color:var(--dim);text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:rgba(168,62,44,.7)}
+#sheet .nt-d{flex-direction:column;gap:13px;min-width:0;box-sizing:border-box}
+#sheet .nt h5{margin:0;font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.4;color:var(--pen)}
+#sheet .nt-d p,#sheet .nt-leaf p{margin:0;font-size:15px;line-height:1.65;color:var(--pen);word-break:keep-all;text-wrap:pretty}
+#sheet .nt .nt-s{flex:1 0 100%;font-size:14px;color:var(--dim)}
+#sheet .nt-a{display:flex;flex-wrap:wrap;gap:8px}
+#sheet .nt-a a,#sheet .nt-a button{display:inline-flex;align-items:center;justify-content:center;flex:1 1 84px;min-height:48px;padding:0 8px;border:1px solid rgba(47,44,37,.34);border-radius:5px;background:#fffefa;color:var(--pen);font:600 15px/1.3 var(--sans);text-decoration:none;cursor:pointer;font-variant-numeric:tabular-nums}
+#sheet .nt-a a.tel{flex-basis:100%}
+#sheet .nt-a a.txt{flex:0 0 auto;min-height:44px;padding:0 2px;border:0;background:none;color:var(--dim);font-weight:500;text-decoration:underline;text-decoration-color:rgba(128,89,42,.5);text-underline-offset:4px}
+@media(hover:hover){#sheet .nt-a a:not(.txt):hover,#sheet .nt-a button:hover{border-color:var(--wood);background:#fff}#sheet .nt-row>button:hover b{color:var(--brass2)}}
+/* 오른쪽 쪽의 그림들. 꾸밈이 아니라 그 할 일의 답을 보여 줘요 */
+#sheet .v-week{display:grid;grid-template-columns:repeat(7,1fr);row-gap:3px;max-width:290px}
+#sheet .v-week i{padding:4px 0;font:600 18px/1.5 var(--serif);text-align:center}
+#sheet .v-week .off{color:var(--red);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23a83e2c' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M32.500 6.500C24.500 14 16.500 23.500 7.500 34'/%3E%3C/svg%3E") center/36px no-repeat}
+#sheet .v-week span{position:relative;padding-top:11px;font-size:15px;font-weight:700;text-align:center}
+#sheet .v-week span.off{color:var(--red);background:none}
+#sheet .v-week span.off::before{display:none}
+#sheet .v-week span::before{content:"";position:absolute;left:6px;right:6px;top:0;height:6px;border:1.500px solid #8c8371;border-top:0;border-radius:0 0 4px 4px}
+#sheet .v-big{display:flex;flex-direction:column;gap:9px}
+#sheet .v-big p{display:flex;flex-direction:column}
+#sheet .v-big small,#sheet .v-cap{font-size:14px;line-height:1.5;color:var(--dim)}
+#sheet .v-big strong{font-family:var(--serif);font-size:25px;line-height:1.4}
+#sheet .nt ul{list-style:none;margin:0;padding:0}
+#sheet .v-form li{padding:5px 0 3px;border-bottom:1.500px dotted #a5977a;font-size:15px;line-height:1.5}
+#sheet .v-photo{display:block;width:calc(100% - 4px);height:auto;max-height:none;margin:2px;border:5px solid #fff;box-sizing:border-box;box-shadow:0 1px 5px rgba(50,38,14,.32);transform:rotate(-1.100deg)}
+#sheet .v-say{display:flex;flex-direction:column;gap:7px}
+#sheet .v-say li{text-wrap:balance;word-break:keep-all;padding-left:27px;font-family:var(--serif);font-size:16px;font-weight:600;line-height:1.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a83e2c' stroke-width='2.600' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.500 13c2 1.500 3.300 3.300 4.500 5.700C10.500 12.500 14.500 7.500 20.500 3.500'/%3E%3C/svg%3E") 0 2px/20px no-repeat}
+#sheet .nt-leaf{visibility:hidden}
+@container pl (min-width:480px){
+  #sheet .nt{display:grid;grid-template-columns:50px minmax(0,1fr) minmax(0,50%);grid-template-rows:repeat(9,auto) minmax(12px,1fr);padding:8px 12px 11px}
+  #sheet .nt::before{left:12px;right:50%;border-radius:5px 0 0 5px;box-shadow:0 2px 0 #d9cdb1,-2px 1px 0 #efe7d4,-3px 1px 0 #cdc0a2,-5px 2px 0 #f3ecdc,-6px 2px 0 #c4b695;background-image:linear-gradient(270deg,rgba(74,54,20,.26),rgba(74,54,20,.07) 5%,transparent 15%),linear-gradient(rgba(120,96,52,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(120,96,52,.075) 1px,transparent 1px);background-size:auto,20px 20px,20px 20px}
+  #sheet .nt::after,#sheet .nt-leaf{left:50%;right:12px;border-radius:0 5px 5px 0;background-image:linear-gradient(90deg,rgba(74,54,20,.26),rgba(74,54,20,.07) 5%,transparent 15%),linear-gradient(rgba(120,96,52,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(120,96,52,.075) 1px,transparent 1px);background-size:auto,20px 20px,20px 20px}
+  #sheet .nt::after{box-shadow:0 2px 0 #d9cdb1,2px 1px 0 #efe7d4,3px 1px 0 #cdc0a2,5px 2px 0 #f3ecdc,6px 2px 0 #c4b695}
+  #sheet .nt-row{display:contents}
+  #sheet .nt h4{grid-column:1/3;padding:20px 20px 6px 21px}
+  #sheet .nt-g{grid-column:1/3;padding:11px 20px 1px 21px}
+  #sheet .nt-row>input{grid-column:1}
+  #sheet .nt-row>button{grid-column:2}
+  #sheet .nt-row.on>button b{background-size:100% 46%}
+  #sheet .nt-d,#sheet .nt-leaf{display:flex;padding:20px 20px 22px 28px}
+  #sheet .nt-d{grid-column:3;grid-row:1/-1;visibility:hidden}
+  #sheet .nt-row.on .nt-d{visibility:visible}
+  #sheet .nt-leaf{z-index:3;flex-direction:column;gap:13px;box-sizing:border-box;transform-origin:0 50%;backface-visibility:hidden;visibility:hidden;pointer-events:none;overflow:hidden}
+  #sheet .nt-leaf.turn{visibility:visible;animation:nt-turn .56s cubic-bezier(.45,.05,.55,.95) forwards}
+  #sheet .nt-leaf.back{visibility:visible;animation:nt-turn .5s cubic-bezier(.45,.05,.55,.95) reverse forwards}
+}
+@keyframes nt-turn{from{transform:perspective(1500px) rotateY(0);filter:brightness(1)}to{transform:perspective(2200px) rotateY(-96deg);filter:brightness(.93)}}
+@container pl (max-width:479.9px){
+  #sheet .nt{padding:8px 11px 11px 8px}
+  #sheet .nt::before{left:8px;right:11px;border-radius:3px 5px 5px 3px;box-shadow:2px 1px 0 #efe7d4,3px 1px 0 #cdc0a2,5px 2px 0 #f3ecdc,6px 2px 0 #c4b695;background-image:linear-gradient(90deg,rgba(74,54,20,.24),rgba(74,54,20,.06) 4%,transparent 11%),linear-gradient(rgba(120,96,52,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(120,96,52,.075) 1px,transparent 1px);background-size:auto,20px 20px,20px 20px}
+  #sheet .nt::after{display:none}
+  #sheet .nt h4{padding:20px 18px 6px 20px}
+  #sheet .nt-g{padding:11px 18px 0 20px}
+  #sheet .nt-row{display:grid;grid-template-columns:49px minmax(0,1fr)}
+  #sheet .nt-row>button{position:relative;padding-right:40px}
+  #sheet .nt-row>button::after{content:"";position:absolute;right:20px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid var(--dim);border-width:0 1.800px 1.800px 0;transform:rotate(45deg);transition:transform .2s}
+  #sheet .nt-row .nt-d{display:none;grid-column:1/-1;padding:4px 18px 20px 49px}
+  #sheet .nt-d h5{display:none}
+  #sheet .nt.go .nt-row.on .nt-d{display:flex}
+  #sheet .nt.go .nt-row.on>button b{background-size:100% 46%}
+  #sheet .nt.go .nt-row.on>button::after{margin-top:-2px;transform:rotate(225deg)}
+}
+@container pl (min-width:640px){
+  #sheet .nm-v{height:150px}
+  #sheet .nm-p{padding:20px 20px 24px}
+  #sheet .nm-p strong{font-size:19px}
+  #sheet .nm-p small{font-size:15px}
+  #sheet .nm-q q{font-size:19px}
+  #sheet .nm .nm-me input[type="text"]{font-size:32px}
+  #sheet .nm .nm-me input[data-size="s"]{font-size:25px}
+  #sheet .nm .nm-me input[data-size="xs"]{font-size:20px}
+  #sheet .nm-w{font-size:32px}
+  #sheet .nm-w[data-size="s"]{font-size:25px}
+  #sheet .nm-w[data-size="xs"]{font-size:22px}
+  #sheet .nt h4{padding-top:24px;padding-left:26px;font-size:20px}#sheet .nt-g{padding-left:26px}
+  #sheet .nt-row>input{background-position:15px 50%}
+  #sheet .nt{grid-template-columns:58px minmax(0,1fr) minmax(0,50%)}
+  #sheet .nt-row>button b{font-size:17px}#sheet .nt-row>button span{font-size:14.5px}
+  #sheet .nt-d,#sheet .nt-leaf{padding:24px 28px 28px 36px;gap:15px}
+  #sheet .nt h5{font-size:20px}
+}
+#sheet .pl-own>summary{display:inline-block;padding:6px 0;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;list-style:none}
+#sheet .pl-own>summary::-webkit-details-marker{display:none}
+#sheet .pl-own .own{margin-top:8px}
+#sheet .pl-src{display:flex;flex-direction:column;gap:4px;margin-top:-14px}
+#sheet .pl-src .src{margin:0}
+@media(max-width:600px){#sheet .pl h3{font-size:20px}}
+@media(prefers-reduced-motion:reduce){#sheet .pl *,#sheet .pl *::before{transition:none!important;animation:none!important}}

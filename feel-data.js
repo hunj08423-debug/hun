@@ -1328,8 +1328,25 @@ const extraScenes = {
     0,
     {"src":"https://christculture.net/_read/n/img/gallery-bskorea-4.jpg","cap":["지금은 성경 한 면을 두 단으로 나눠 찍기도 해요. 옛 성경과 달리 장과 절은 어디에 표시했을까요?","This Korean Bible has two columns on each page. Where are the chapters and verses marked?"],"credit":["https://commons.wikimedia.org/wiki/File:Korean_Bible_(11206927015).jpg",["한글 성경의 지면","A Korean Bible"],"George Bannister from Woodville, MS, USA","CC BY 2.0"],"pos":"fit"}
   ],
+  /* 2026-12-22 지훈님 요청(16:33 '이제 사이트에 어떻게 올릴지'): 한국기독교순교자기념관이 12월 22일 메일로 보내 주고 게재를 허락한 사진이에요.
+     허락 범위는 이 사이트의 장소 목록과 기념관 소개(한국어 · 영어)이고, 크기 줄이기와 목록의 작은 사진에서 일부 자르기까지예요.
+     이 묶음이 생기면 companionScenes의 여수 · 신안 임시 사진과 AI 그림은 저절로 나오지 않아요. */
+  martyrs:[
+    {"src":"https://christculture.net/_read/n/img/gallery-martyrs-1.jpg","cap":["가을 산에 둘러싸인 하얀 기념관이에요. 이곳에 순교자 260명의 이름이 모셔져 있어요.", "A white memorial hall among autumn hills. The names of 260 martyrs are honoured here."],"credit":["https://www.martyr.or.kr/",["기념관 전경", "The memorial hall"],"","given"],"pos":"fit"},
+    {"src":"https://christculture.net/_read/n/img/gallery-martyrs-2.jpg","cap":["단풍 든 길을 걸어 기념관으로 올라가요. 길가의 돌에 새긴 글도 하나 골라 읽어 보세요.", "The road up to the memorial in autumn. Stop at one of the carved stones along the way and read it."],"credit":["https://www.martyr.or.kr/",["들어가는 길", "The road in"],"","given"],"pos":"fit"},
+    {"src":"https://christculture.net/_read/n/img/gallery-martyrs-3.jpg","cap":["순교가 무엇인지 배우는 1전시실이에요. 가면 벽에서 마틴 루터 킹 목사를 찾아보세요.", "Gallery 1 explains what martyrdom means. When you visit, look for Martin Luther King Jr. on the wall."],"credit":["https://www.martyr.or.kr/",["1전시실", "Gallery 1"],"","given"],"pos":"fit"},
+    {"src":"https://christculture.net/_read/n/img/gallery-martyrs-4.jpg","cap":["‘순교자의 글’을 듣는 자리예요. 헤드폰을 쓰면 감옥에서 쓴 편지와 시, 설교, 찬송이 들려와요.", "Put on the headphones to hear ‘Words of the Martyrs’: letters from prison, poems, sermons, and hymns."],"credit":["https://www.martyr.or.kr/",["순교자의 글", "Words of the Martyrs"],"","given"],"pos":"fit"},
+    {"src":"https://christculture.net/_read/n/img/gallery-martyrs-5.jpg","cap":["2전시실 입구에 ‘순교자라 불리다’라고 적혀 있어요. 누가 이분들을 그렇게 불러 주었을까요?", "The red letters at the entrance to Gallery 2 read ‘Called as martyrs.’ Who do you think called them that?"],"credit":["https://www.martyr.or.kr/",["2전시실 입구", "Entrance to Gallery 2"],"","given"],"pos":"fit"},
+    {"src":"https://christculture.net/_read/n/img/gallery-martyrs-6.jpg","cap":["순교자들의 흔적이 남은 낡은 성경이에요. 모두 몇 권인지 세어 보세요.", "These worn Bibles still bear traces of the martyrs. How many can you count?"],"credit":["https://www.martyr.or.kr/",["순교자의 성경", "Bibles of the martyrs"],"","given"],"pos":"fit","zoom":[2.1,"52% 74%"]},
+    {"src":"https://christculture.net/_read/n/img/gallery-martyrs-7.jpg","cap":["화면에 한 사람 한 사람의 얼굴과 이야기가 나타나요. 누구의 이름을 먼저 불러 보고 싶나요?", "Faces and stories appear on the screens, one person at a time. Whose name would you like to call first?"],"credit":["https://www.martyr.or.kr/",["2전시실 화면", "Screens in Gallery 2"],"","given"],"pos":"fit"},
+    {"src":"https://christculture.net/_read/n/img/gallery-martyrs-8.jpg","cap":["둘러본 뒤 조용히 앉아 생각하는 마르튀스채플이에요. ‘마르튀스’는 그리스 말로 ‘증인’이에요.", "The Martyrs Chapel, a place to sit quietly after your visit. In Greek, martys means ‘witness.’"],"credit":["https://www.martyr.or.kr/",["마르튀스채플", "Martyrs Chapel"],"","given"],"pos":"fit"}
+  ],
   underwood:[
     {"src":"https://christculture.net/_read/n/img/gallery-underwood-1.jpg","cap":["나무 그늘 아래 돌집이 가족이 살던 집이에요. 창문 가장자리를 따라 돌을 어떻게 쌓았나요?","This stone house was the family home. Follow the stonework around its windows."],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4411108070000&pageNo=1_1_1_1&sngl=Y",["언더우드 가옥 앞면","Front of the Underwood house"],["국가유산청","Korea Heritage Service"],"공공누리 제2유형"],"pos":"fit"},
+    /* 2026-12-22 지훈님 요청(17:33 '이번엔 언더우드가 입니다'): 연세대학교 기록관이 12-22에 이 안내 한 곳에만 싣도록 허가한 세 장. 다른 화면으로 넓히지 말아 달라고 했어요. 그래서 목록 등에 쓰이는 맨 앞 자리에는 두지 않고, 출처는 사진마다 바로 아래에 적어요 */
+    {"src":"https://christculture.net/_read/n/img/gallery-underwood-5.jpg","cap":["1928년, 처음 지은 집이에요. 지금의 기념관은 이 돌벽을 살려 다시 지었어요.","The house when it was new, in 1928. Today's memorial was rebuilt using these stone walls."],"by":["사진: 연세대학교 기록관 소장 · 허락을 받아 씀 · 무단 전재·재배포 금지","Photo: Yonsei University Archives · used with permission · do not copy or redistribute"],"credit":["given","","",""],"pos":"fit"},
+    {"src":"https://christculture.net/_read/n/img/gallery-underwood-6.jpg","cap":["1929년, 집 안의 서재예요. 벽난로 위에 걸린 사진 속 사람은 누구일까요?","The study in 1929. Who might be in the picture above the fireplace?"],"by":["사진: 연세대학교 기록관 소장 · 허락을 받아 씀 · 무단 전재·재배포 금지","Photo: Yonsei University Archives · used with permission · do not copy or redistribute"],"credit":["given","","",""],"pos":"fit"},
+    {"src":"https://christculture.net/_read/n/img/gallery-underwood-7.jpg","cap":["1953년, 전쟁으로 부서진 집이에요. 지붕은 사라지고 돌벽만 남았어요.","In 1953, after the war. The roof is gone and only the stone walls are left."],"by":["사진: 연세대학교 기록관 소장 · 허락을 받아 씀 · 무단 전재·재배포 금지","Photo: Yonsei University Archives · used with permission · do not copy or redistribute"],"credit":["given","","",""],"pos":"fit"},
     {"src":"https://christculture.net/_read/n/img/gallery-underwood-3.jpg","cap":["나무 탁자 위의 등과 벽에 걸린 사진들이 보여요. 어느 자리에 앉아 책을 읽고 싶나요?","Notice the lamp and the photographs on the wall. Where would you sit to read?"],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4411108070000&pageNo=1_1_1_1&sngl=Y",["언더우드 가옥 안","Inside the house"],["국가유산청","Korea Heritage Service"],"공공누리 제2유형"],"pos":"fit"},
     {"src":"https://christculture.net/_read/n/img/gallery-underwood-2.jpg","cap":["집 뒤편으로 가면 벽을 타고 오른 잎 사이로 작은 창이 보여요.","Behind the house, a small window peeks through the leaves climbing the wall."],"credit":["https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4411108070000&pageNo=1_1_1_1&sngl=Y",["언더우드 가옥 뒷면","Back of the house"],["국가유산청","Korea Heritage Service"],"공공누리 제2유형"],"pos":"fit"},
     {"src":"https://christculture.net/_read/n/img/gallery-underwood-4.jpg","cap":["언더우드 선교사와 의사였던 아내 릴리어스예요. 이 집을 지은 사람은 두 사람의 아들이에요.","Horace Underwood and his wife Lillias, a physician. It was their son who built this house."],"credit":["https://commons.wikimedia.org/wiki/File:Horace_G._Underwood_with_his_wife.jpg",["언더우드 부부","The Underwoods"],["작자 미상","Unknown"],"PD"],"pos":"fit"},
@@ -1539,6 +1556,17 @@ for(const p of PLACES){
 }
 
 
+/* 기관이 이 사이트에 싣도록 직접 보내 준 사진. 곳 이름 · 누리집 · 허락받은 달 */
+const givenBy={martyrs:{n:["한국기독교순교자기념관","Korean Christian Martyrs' Memorial Hall"],u:"https://www.martyr.or.kr/",on:["2026년 12월","December 2026"]}};
+for(const p of PLACES){
+  const g=givenBy[p.id]; if(!g||!p.gallery?.length) continue;
+  p.given={n:localized(g.n),u:g.u,on:localized(g.on)};
+  p.peek=true;   /* 작은 사진 줄을 쓰는 곳 (2026-12-22 지훈님 요청 16:49) */
+  if(p.photoLinks) p.src=p.src.concat(p.photoLinks,[[EN?"Martyrs Chapel":"마르튀스채플","https://www.martyr.or.kr/sub/sub03_03.php"]]);
+}
+
+/* 언더우드가 기념관도 같은 사진 칸을 써요 (2026-12-22 지훈님 요청 16:57 '[<] [>] 버튼 … 보라색 창도 마음에 안 들어요') */
+for(const p of PLACES) if(p.id==="underwood"&&p.gallery?.length>4) p.peek=true;
 const MAIN = new Set(Object.values(SEASONS).flatMap(s => [s.hand, s.together]));
 const FRONT_PLACES = ["ganghwa","yanghwajin","cheongna","kwon"];
 
@@ -1610,7 +1638,7 @@ Object.values(fields).flat().forEach(p=>{if(p.src.endsWith(".jpg"))BIGPIC.add(p.
 const COURSEPIC = new Set("ep1-piero east3-caravaggio east4-witz advent2-visitation xmas2-rembrandt ep4-bellini pt4-tintoretto pt3-vangogh".split(" "));
 // 2026-12-19 장소 사진 중 작은 파일이 따로 없는 27장은 원본 경로를 유지한다.
 "go-myeongdong-2 go-myeongdong-3 go-myeongdong-4 go-anglican-2 go-anglican-3 go-jeoldusan-2 go-jeoldusan-3 go-gongseri-2 go-gongseri-3 go-gongseri-4 go-solmoe-2 go-solmoe-3 go-solmoe-4 go-haemi-2 go-haemi-3 go-jeondong-2 go-jeondong-3 go-sorokdo-2 go-sorokdo-3 go-gyesan-2 go-gyesan-3 go-isidore-2 go-isidore-3 go-baeron-2 go-baeron-3 go-daegujeil-2 go-bangju-2".split(" ").forEach(f=>BIGPIC.delete(f));
-["gallery-starsingers-1","gallery-handwash-1","gallery-livenativity-1","gallery-elders-1","gallery-lammas-1","gallery-worldbread-1","gallery-wheels-1","gallery-questions-1","gallery-history-1","gallery-bskorea-1","gallery-underwood-1"].forEach(f=>BIGPIC.add(f));
+["gallery-starsingers-1","gallery-handwash-1","gallery-livenativity-1","gallery-elders-1","gallery-lammas-1","gallery-worldbread-1","gallery-wheels-1","gallery-questions-1","gallery-history-1","gallery-bskorea-1","gallery-underwood-1","gallery-underwood-5","gallery-underwood-6","gallery-underwood-7","gallery-martyrs-1","gallery-martyrs-2","gallery-martyrs-3","gallery-martyrs-4","gallery-martyrs-5","gallery-martyrs-6","gallery-martyrs-7","gallery-martyrs-8"].forEach(f=>BIGPIC.add(f));
 function thumb(s){const m=/^img\/([^/]+)\.jpg$/.exec((s||"").replace("https://christculture.net/_read/n/",""));return m&&BIGPIC.has(m[1])?`https://christculture.net/_read/n/img/${m[1]}-s.jpg`:m&&COURSEPIC.has(m[1])?`https://christculture.net/_read/n/img/${m[1]}-t.jpg`:s;}
 /* 사진에서 보일 곳. "fit"(여백 두고 통째로)과 "tall"(흐린 배경 위에 통째로)은 자르지 않습니다 */
 /* 공공누리 제3유형 사진은 고치면 안 돼서, 목록의 작은 사진에서도 자르지 않고 통째로 보여요 (2026-12-15 가 볼 곳 사진을 더하며) */

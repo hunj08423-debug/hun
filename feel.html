@@ -716,7 +716,7 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 @media(max-width:560px){.manger-option>div{padding-left:0}}
 @media print{.manger-option{display:none}}
 </style>
-<link rel="stylesheet" href="events.css?v=rd1-20261219.4">
+<link rel="stylesheet" href="events.css?v=rd1-20261222.1">
 </head>
 <body data-page="seasons">
 
@@ -806,12 +806,12 @@ html[lang="en"] .wk-stop span{font-size:12.5px;padding:0 8px}
 
 <script src="site-config.js"></script>
 <!-- 2026-12-15 22:5x 지훈님 요청(19:38 '이미지도 필요하시면 … 프로그램 만들어주시면 제가 다운 받으면 되니까요')으로 행사 그림 34장과 가 볼 곳 사진 35장을 더해, 아래 네 파일의 판 번호를 .7로 맞춤(자료 길잡이의 도우미와 같은 번호) -->
-<script src="feel-en.js?v=rd1-20261219.6"></script>
+<script src="feel-en.js?v=rd1-20261222.1"></script>
 <script src="qp-bridge.js?v=rd1-20261219.3"></script>
 <!-- 함께 가 볼 곳의 지도·장소·하루 길 자료 (2026-12-15 지훈님 요청 — 곳을 더할 때 이 파일만 고치면 되게 따로 둠) -->
-<script src="feel-places.js?v=rd1-20261216.5"></script>
+<script src="feel-places.js?v=rd1-20261222.1"></script>
 <!-- 그림 · 행사 · 장소 · 절기의 글과 날짜 (2026-12-15 feel.html에서 옮김 — 자료 길잡이 도우미와 함께 읽는 파일) -->
-<script src="feel-data.js?v=rd1-20261219.covers1"></script>
+<script src="feel-data.js?v=rd1-20261222.1"></script>
 <script>
 const PRACTICE_URL = "./";
 /* 영어판: feel-en.html이 feel-en.js(FEEL_EN)를 먼저 불러오면 화면 글과 내용이 영어로 바뀝니다. */
@@ -895,9 +895,84 @@ function vidToggle(b){
   if(v.paused){b.setAttribute("aria-pressed","true");const r=v.play();if(r&&r.catch)r.catch(()=>vidFace(b,false));}else v.pause();
 }
 const vidStop=root=>root.querySelectorAll("video").forEach(v=>v.pause());
+/* ---------- 사진 고르는 줄 ----------
+   2026-12-22 지훈님 요청(16:49 '한눈에 고르기가 기능적으로는 좋은데, 약간 지저분 … 마우스를 그 근처에 가져다 놓으면 바가 올라오는 기능'):
+   평소에는 숨겨 두고, 마우스가 사진 아래쪽에 오면 작은 사진 줄이 올라와요. 휴대폰은 막대 자리의 '한눈에 보기'를 눌러 열어요.
+   먼저 순교자기념관 한 곳에서만 켜요. 다른 곳에도 켜려면 그곳 자료에 peek:true를 적으면 돼요. */
+const peekName=(g,i)=>(g[i].credit&&g[i].credit[1])||t("{n}번째 사진",{n:i+1});
+function peekHtml(g){
+  const n=g.length;
+  return `<div class="pk"><div class="pk-in"><p class="pk-n" aria-hidden="true">${esc(peekName(g,0))}</p><div class="pk-row" role="group" aria-label="${EN?"Choose a photo":"사진 골라 보기"}">${g.map((p,i)=>`<button type="button" data-peek="${i}" data-n="${esc(peekName(g,i))}" style="--i:${i}" aria-current="${i===0}" tabindex="${i?-1:0}" aria-label="${esc(peekName(g,i))} ${i+1}/${n}"><img src="${thumb(p.src)}" alt="" style="object-position:${posOf(p)}${p.zoom?`;transform:scale(${p.zoom[0]});transform-origin:${p.zoom[1]}`:""}"></button>`).join("")}</div></div></div><button class="pk-btn" type="button" data-peek-open aria-expanded="false" aria-label="${EN?`See all ${n} photos`:`사진 ${n}장 한눈에 보기`}"><span class="pk-c">1 / ${n}</span><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M1.5 1.5h5v5h-5zM9.5 1.5h5v5h-5zM1.5 9.5h5v5h-5zM9.5 9.5h5v5h-5z" fill="currentColor"/></svg></button>`;
+}
+function peekSet(r,on){
+  if(!r||r.classList.contains("pk-on")===on)return;
+  if(on)r.style.setProperty("--pk",r.querySelector(".pk-row").offsetHeight+12+"px");   /* 글이 줄 높이만큼 비켜 줘요 */
+  r.classList.toggle("pk-on",on);
+  const b=r.querySelector(".pk-btn"); if(b)b.setAttribute("aria-expanded",on);
+  if(!on)peekLabel(r);
+}
+function peekLabel(r,b){
+  const x=b||r.querySelector('.pk-row [aria-current="true"]'), n=r.querySelector(".pk-n"); if(x&&n)n.textContent=x.dataset.n;
+}
+const peekWait=new WeakMap();
+function peekLater(r,on,ms){clearTimeout(peekWait.get(r));peekWait.set(r,setTimeout(()=>peekSet(r,on),ms));}
+document.addEventListener("pointermove",e=>{
+  if(e.pointerType==="touch")return;
+  const r=e.target.closest&&e.target.closest(".reel.has-pk"); if(!r)return;
+  const pic=r.querySelector(".pk").getBoundingClientRect(), near=e.clientY>pic.bottom-pic.height*.34&&!e.target.closest(".nav");   /* 화살표로 넘기는 동안에는 사진을 가리지 않게 내려 둬요 */
+  if(near)delete r.dataset.hold;
+  if(r.classList.contains("walk")){   /* 화살표 단추 대신 마우스 모양으로 어느 쪽으로 넘어가는지 알려 줘요 */
+    const i=Number(r.dataset.i||0), n=r.querySelectorAll(".track figure").length, left=e.clientX<pic.left+pic.width/2, on=!e.target.closest(".pk-in,.pk-btn");
+    r.classList.toggle("at-l",on&&left&&i>0); r.classList.toggle("at-r",on&&!left&&i<n-1);
+  }
+  if(r.dataset.hold)return;
+  if(near!==r.classList.contains("pk-on")){if(r.dataset.pkw!==String(near)){r.dataset.pkw=near;peekLater(r,near,near?70:260);}}
+  else if(r.dataset.pkw!==undefined){delete r.dataset.pkw;clearTimeout(peekWait.get(r));}
+  const b=e.target.closest("[data-peek]"); if(b)peekLabel(r,b);else if(near)peekLabel(r);
+});
+document.addEventListener("pointerout",e=>{
+  if(e.pointerType==="touch")return;
+  const r=e.target.closest&&e.target.closest(".reel.has-pk"); if(r&&!(e.relatedTarget&&r.contains(e.relatedTarget))){delete r.dataset.pkw;delete r.dataset.hold;r.classList.remove("at-l","at-r");peekLater(r,false,260);}
+});
+let peekBy="mouse";   /* 마지막으로 누른 것이 마우스인지 손가락인지. 마우스는 가까이 오면 이미 열려 있어서 눌러도 닫지 않아요 */
+document.addEventListener("pointerdown",e=>{
+  peekBy=e.pointerType||"mouse";
+  if(e.pointerType==="touch"&&e.target.closest){const r=e.target.closest(".reel.has-pk .track"); if(r)peekSet(r.closest(".reel"),false);}
+});
+document.addEventListener("focusin",e=>{const b=e.target.closest&&e.target.closest(".pk-row [data-peek]");if(b&&b.matches(":focus-visible")){const r=b.closest(".reel");peekSet(r,true);peekLabel(r,b);}});
+document.addEventListener("focusout",e=>{const b=e.target.closest&&e.target.closest(".pk-row");if(b&&!(e.relatedTarget&&b.contains(e.relatedTarget))&&!b.closest(".reel").matches(":hover"))peekLater(b.closest(".reel"),false,120);});
+document.addEventListener("keydown",e=>{
+  const b=e.target.closest&&e.target.closest(".pk-row [data-peek]"), k={ArrowLeft:-1,ArrowRight:1}[e.key]; if(!b||!k)return;
+  const x=b.parentNode.children[Number(b.dataset.peek)+k]; if(x){e.preventDefault();e.stopPropagation();x.focus();}
+});
+/* 화살표 단추가 없어서, 처음 한 번은 사진이 살짝 옆으로 움직였다 돌아와 넘길 수 있다는 걸 알려 줘요 */
+let NUDGED=false; try{NUDGED=sessionStorage.getItem("feel-nudge")==="1";}catch(e){}
+function nudge(root){
+  const r=root.querySelector(".reel.walk"); if(!r||NUDGED)return; NUDGED=true; try{sessionStorage.setItem("feel-nudge","1");}catch(e){}
+  r.classList.add("nudge"); setTimeout(()=>r.classList.remove("nudge"),2600);
+}
+/* 마우스로 끌어서 넘기기. 손가락은 원래 밀어서 넘어가요 */
+let DRAG=null;
+document.addEventListener("pointerdown",e=>{
+  const tr=e.pointerType!=="touch"&&e.button===0&&e.target.closest&&e.target.closest(".reel.walk .track"); if(!tr)return;
+  DRAG={tr,x:e.clientX,s:tr.scrollLeft,on:false};
+});
+document.addEventListener("pointermove",e=>{
+  if(!DRAG)return; const d=e.clientX-DRAG.x;
+  if(!DRAG.on&&Math.abs(d)>6){DRAG.on=true;DRAG.tr.classList.add("drag");}
+  if(DRAG.on)DRAG.tr.scrollLeft=DRAG.s-d;
+});
+const dragEnd=e=>{
+  if(!DRAG)return; const {tr,x,s,on}=DRAG; DRAG=null; if(!on)return;
+  const w=tr.clientWidth||1, d=(e.clientX??x)-x, i=Math.max(0,Math.min(tr.children.length-1,Math.round(s/w)+(d<-w*.12?1:d>w*.12?-1:0)));
+  tr.dataset.dragged="1"; setTimeout(()=>delete tr.dataset.dragged,60);
+  reelGo(tr,i); setTimeout(()=>tr.classList.remove("drag"),420);
+};
+document.addEventListener("pointerup",dragEnd); document.addEventListener("pointercancel",dragEnd);
 function reel(g, emb, cls=""){
+  const pk=/\bhas-pk\b/.test(cls)&&g.length>4&&!g.some(p=>p.own);
   const n=g.length, many=n>1, later=!/\bfull\b/.test(cls);
-  return `<div class="reel ${cls}">${many?`<div class="bars" aria-hidden="true">${g.map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div>`:""}<div class="track"${many?` tabindex="0" role="group" aria-label="${t("사진 {n}장. 옆으로 넘기거나 사진을 누르면 다음 사진이 나와요.",{n})}"`:""}>${g.map((p,i)=>`<figure class="${i===0?"on":""}${p.own?" own":""}${p.pos==="fit"?" fit":""}${p.pos==="tall"?" tall":""}"${p.pos==="tall"?` style="--tall:url('${p.src}')"`:""}><img ${i&&later&&p.pos!=="tall"?`data-lazy="${p.src}"`:`src="${p.src}"`} alt=""${i?' loading="lazy"':""} style="object-position:${posOf(p)}" data-emb="${emb}">${p.own?`<span class="own-badge">${t("우리 교회")}</span>`:""}${p.credit&&p.credit[0]==="ai"?`<span class="ai-badge">${t("AI 그림")}</span>`:""}${p.cap?`<figcaption>${esc(p.cap)}</figcaption>`:""}${p.vid&&!later?`<button class="vplay" type="button" data-vid="${p.vid}" aria-pressed="false">${VP[0]}<span>${t("움직이는 장면")}</span></button>`:""}</figure>`).join("")}</div>${many?`<button class="nav prev" type="button" data-reel-step="-1" aria-label="${t("이전 사진")}" hidden>‹</button><button class="nav next" type="button" data-reel-step="1" aria-label="${t("다음 사진")}">›</button>`:""}</div>`;
+  return `<div class="reel ${cls}">${many?`<div class="bars" aria-hidden="true">${g.map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div>`:""}<div class="track"${many?` tabindex="0" role="group" aria-label="${t("사진 {n}장. 옆으로 넘기거나 사진을 누르면 다음 사진이 나와요.",{n})}"`:""}>${g.map((p,i)=>`<figure class="${i===0?"on":""}${p.own?" own":""}${p.pos==="fit"?" fit":""}${p.pos==="tall"?" tall":""}"${p.pos==="tall"?` style="--tall:url('${p.src}')"`:pk?` style="--pic:url('${thumb(p.src)}')"`:""}><img ${i&&later&&p.pos!=="tall"?`data-lazy="${p.src}"`:`src="${p.src}"`} alt=""${i?' loading="lazy"':""} style="object-position:${posOf(p)}" data-emb="${emb}">${p.own?`<span class="own-badge">${t("우리 교회")}</span>`:""}${p.credit&&p.credit[0]==="ai"?`<span class="ai-badge">${t("AI 그림")}</span>`:""}${p.cap?`<figcaption>${esc(p.cap)}${p.by?`<small>${esc(Array.isArray(p.by)?p.by[EN?1:0]:p.by)}</small>`:""}</figcaption>`:""}${p.vid&&!later?`<button class="vplay" type="button" data-vid="${p.vid}" aria-pressed="false">${VP[0]}<span>${t("움직이는 장면")}</span></button>`:""}</figure>`).join("")}</div>${many?`<button class="nav prev" type="button" data-reel-step="-1" aria-label="${t("이전 사진")}" hidden>‹</button><button class="nav next" type="button" data-reel-step="1" aria-label="${t("다음 사진")}">›</button>`:""}${pk?peekHtml(g):""}</div>`;
 }
 /* 카드의 사진 띠는 화면 가까이 오면(또는 넘기기 시작하면) 나머지 사진을 받습니다 */
 function wakeReel(r){if(!r)return;r.querySelectorAll("img[data-lazy]").forEach(im=>{im.src=im.dataset.lazy;im.removeAttribute("data-lazy");});guardImgs(r);}
@@ -909,6 +984,9 @@ function syncReel(track){
   if(!r||r.dataset.i===String(i))return; r.dataset.i=i;
   [...track.children].forEach((f,k)=>{f.classList.toggle("on",k===i);if(k!==i)vidStop(f);});
   r.querySelectorAll(".bars i").forEach((b,k)=>b.classList.toggle("on",k<=i));
+  r.querySelectorAll(".pk-row button").forEach((b,k)=>{b.setAttribute("aria-current",k===i);b.tabIndex=k===i?0:-1;});
+  if(r.querySelector(".pk-row")&&!(peekBy==="mouse"&&r.querySelector(".pk-row :hover")))peekLabel(r);
+  const cnt=r.querySelector(".pk-c"); if(cnt)cnt.textContent=(i+1)+" / "+n;
   const p=r.querySelector(".prev"), x=r.querySelector(".next"); if(p)p.hidden=i===0; if(x)x.hidden=i===n-1;
 }
 function reelGo(track, i){const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;track.scrollTo({left:i*track.clientWidth,behavior:rm?"auto":"smooth"});}
@@ -1342,6 +1420,7 @@ function capWide(){const d=$("#sheet");if(!d)return;
     imgs.forEach(im=>{if(!im.complete)im.addEventListener("load",fit,{once:true});});fit();});
   d.querySelectorAll(".sh-body img.full").forEach(im=>{const fit=()=>{im.style.maxWidth=WIDE&&im.naturalWidth?Math.round(im.naturalWidth*1.15)+"px":"";if(WIDE)im.style.marginInline="auto";};if(!im.complete)im.addEventListener("load",fit,{once:true});fit();});}
 function openSheet(title,html,subject=null){const d=$("#sheet");applyWide();$("#shTitle").textContent=title;$("#shBody").innerHTML=html;capWide();$("#shBody").scrollTop=0;guardImgs($("#shBody"));keepRows($("#shBody"));lastFocus=document.activeElement;if(!d.open){try{d.showModal();}catch(e){d.setAttribute("open","");}}
+  nudge($("#shBody")); $("#shBody").querySelectorAll(".nt").forEach(ntSync); unfold($("#shBody"));
   d.dataset.subject=subject ? subject.k+":"+subject.id : "";
   d.dispatchEvent(new Event("feel:subject"));
 }
@@ -1371,6 +1450,7 @@ const hasOriginalPhotos=g=>g.some(p=>/제4유형|KOGL Type 4/.test(p.credit?.[3]
 function galleryCredit(g, intro){
   /* 2026-12-15 지훈님 요청(18:17 '관광 콘텐츠랩 … 그곳 사진들도 필요하다면 얼마든지 쓸 수 있습니다'): 한국관광콘텐츠랩 사진은 그곳이 정한 대로 'ⓒ한국관광콘텐츠랩-찍은 분'으로 적어요.
      자료에는 ["kto", 찍은 분, "", "공공누리 제1유형"]으로 적으면 돼요. */
+  g=g.filter(p=>!p.by);   /* 사진 바로 아래에 출처를 적은 사진은 여기서 빼요 (2026-12-22 연세대학교 기록관) */
   const ai=g.filter(p=>p.credit&&p.credit[0]==="ai"), kt=g.filter(p=>p.credit&&p.credit[0]==="kto"), wm=g.filter(p=>p.credit&&!["ai","kto"].includes(p.credit[0])), parts=[];
   if(g.some(p=>!p.credit)) parts.push(t("Unsplash 무료 사진"));
   const one=([u,n,by,lic])=>{
@@ -1418,10 +1498,12 @@ function placeMedia(p){
   }
   if(g.length===1&&!own.length) return `<img class="full go-one" src="${g[0].src}" alt="${esc(p.name)}" data-emb="${p.emb||"hanok"}">${g[0].cap?`<p class="small muted">${esc(g[0].cap)}</p>`:""}`;
   const original=(p.photoSrc==="seoul" || hasOriginalPhotos(g) || g.some(x=>x.pos==="fit" && x.src.startsWith("https://christculture.net/_read/n/img/gallery-"))) && g.some(x=>!x.own);
-  return reel(g,p.emb||"hanok","full big"+(p.gallery&&(p.photoSrc==="kto"||p.whole)?" whole":"")+(original?" original-photos":""));
+  return reel(g,p.emb||"hanok","full big"+(p.gallery&&(p.photoSrc==="kto"||p.whole)?" whole":"")+(p.peek?" walk has-pk":original?" original-photos":""));
 }
 function placeCredit(p){
   const tg="place:"+p.id, own=OWN.get(tg)||[]; if(own.length&&!OWN_MIX[tg]) return "";
+  /* 2026-12-22 지훈님 요청(16:33 '이제 사이트에 어떻게 올릴지'): 기관이 이 사이트에 싣도록 직접 보내 준 사진은 곳 이름과 허락 범위를 적어요. 자료는 feel-data.js의 givenBy */
+  if(p.given&&p.gallery) return `<p class="src">${EN?"Photos courtesy of":"사진:"} <a href="${p.given.u}" target="_blank" rel="noopener noreferrer">${esc(p.given.n)}</a>${EN?`. Used here with permission (${p.given.on}). Resized only. For any other use, please ask the memorial.`:` 제공. 이 사이트에 싣도록 허락받은 사진이에요. 다른 곳에 쓰시려면 기념관에 문의해 주세요.`}</p>`;
   if(p.gallery){
     if(p.photoSrc==="seoul"){
       const source=EN?"Seoul Metropolitan Government · Citizen reporter Baek Jin-suk, 2025 · Visit to the Salvation Army History Museum":"서울시 내 손안에 서울 · 시민기자 백진숙(2025) 「연말이 되면 더 생각나는 곳, 구세군역사박물관 다녀왔어요!」";
@@ -1485,7 +1567,88 @@ function stepHtml(p){
   const s = (FP.step || {})[p.id], x = s && (EN ? (FEEL_EN.step || {})[p.id] : s.t); if (!x) return "";
   return blk(t("휠체어와 유모차"), `<p>${esc(x)}</p><p class="small muted">${t(s.u ? "한국관광공사 열린관광에 적힌 안내예요(2026년 12월에 확인)." : "가기 전에 전화로 한 번 더 확인해 주세요.")}</p>${s.u ? `<div class="gm-links"><a href="https://access.visitkorea.or.kr/ms/detail.do?cotId=${s.u}" target="_blank" rel="noopener noreferrer">${t("열린관광에서 보기")}</a></div>` : ""}`);
 }
+/* ---------- 짧게 정리한 장소 글 ----------
+   2026-12-22 지훈님 요청(16:57 '카드 내용도 너무 많아요. 정리가 필요해요. 한 대목에 하나씩'):
+   가기 전 · 가서 · 다녀와서에 하나씩만 두고, 선생님이 찾아볼 것은 한 줄 답만 보이게 접어요. 눌러야 자세한 글이 나와요.
+   feel-places.js의 그곳 자료에 sum을 적은 곳만 이 모양으로 나와요. 없으면 예전 모양이에요. */
+/* 이름 하나가 따라가는 세 칸 (2026-12-22 지훈님 요청 17:09 '여기도 뭔가... 더 좋은 방법이 있을 것 같은데' · 17:11 '조사와 생각해보고서 적용해주세요').
+   가운데 칸에 이름을 적으면 불이 켜지고, '다녀와서' 물음이 그 이름으로 바뀌어요. 이름은 이 기기에만 남아요 */
+const NAMES=store.get("feel-names",{})||{}, TODO=store.get("feel-todo",{})||{};
+const nameAsk=(s,n)=>n?esc(s.ask2).replace(/\S*\{name\}\S*/,m=>{const x=m.replace("{name}",()=>esc(n)); return n.length>6?x:`<span>${x}</span>`;}):esc(s.ask);   /* 이름과 뒤에 붙는 말이 줄에서 떨어지지 않게 */
+const nameSize=n=>n.length>6?"xs":n.length>3?"s":"";
+function nameCard(p){
+  const s=p.sum.name, c=cardsOf(p)[0], n=String(NAMES[p.id]||"");
+  return `<section class="nm${n?" lit":""}" data-nm="${p.id}" aria-label="${t("아이와 함께")}">
+     <a class="nm-p" href="${cardUrl(c)}" target="_blank" rel="noopener noreferrer"><b>${t("가기 전")}</b><span class="nm-v"><img src="https://christculture.net/_read/n/img/${s.pic}-s.jpg" alt="${esc(s.alt)}" style="object-position:${s.pos}"></span><strong>${esc(s.who)}</strong><small>${esc(s.before)}</small></a>
+     <label class="nm-p nm-me"><b>${t("가서")}</b><span class="nm-v"><input type="text" maxlength="10" data-name="${p.id}" data-size="${nameSize(n)}" value="${esc(n)}" placeholder="${t("여기에 적어요")}" autocomplete="off" enterkeyhint="done" aria-label="${t("기억하고 싶은 이름")}"><em class="nm-w" data-size="${nameSize(n)}" aria-hidden="true">${esc(n)}</em></span><strong>${t("이름 하나")}</strong><small><i>${esc(s.go)}</i><i>${t("이 기기에만 남아요")}</i></small></label>
+     <div class="nm-p nm-q"><b>${t("다녀와서")}</b><span class="nm-v"><q aria-live="polite">${nameAsk(s,n)}</q></span><strong>${t("물음 하나")}</strong><small>${esc(s.after)}</small></div>
+   </section>`;
+}
+function nameSet(inp){
+  const id=inp.dataset.name, p=findPlace(id), n=inp.value.trim(), box=inp.closest(".nm"); if(!p||!box) return;
+  if(n) NAMES[id]=n; else delete NAMES[id]; store.set("feel-names",NAMES);
+  const w=inp.nextElementSibling; inp.dataset.size=w.dataset.size=nameSize(n); w.textContent=n; box.classList.toggle("lit",!!n); box.querySelector("q").innerHTML=nameAsk(p.sum.name,n);
+}
+/* 선생님 준비 노트 (2026-12-22 지훈님 요청 17:09 '준비 노트라면 아예 노트 그림으로 만든다던지'). 왼쪽은 체크하는 할 일, 오른쪽은 고른 할 일 하나만. 좁은 화면에서는 누른 줄 아래에 펼쳐져요 */
+const WEEK=EN?["M","T","W","T","F","S","S"]:["월","화","수","목","금","토","일"];
+function prepNote(p){
+  const s=p.sum, done=new Set(TODO[p.id]||[]), ext=(u,n)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`; let k=0;
+  const see={
+    week:([off,time])=>`<div class="v-week" role="img" aria-label="${esc(WEEK.filter((_,i)=>!off.includes(i)).join(", "))} ${esc(time)}, ${esc(WEEK.filter((_,i)=>off.includes(i)).join(", "))} ${t("쉼")}">${WEEK.map((d,i)=>`<i${off.includes(i)?' class="off"':""}>${d}</i>`).join("")}<span style="grid-column:1/7">${esc(time)}</span><span class="off">${t("쉼")}</span></div>`,
+    big:([l])=>`<div class="v-big">${l.map(([n,c])=>`<p><small>${esc(c)}</small><strong>${esc(n)}</strong></p>`).join("")}</div>`,
+    form:([l,cap])=>`<div><p class="v-cap">${esc(cap)}</p><ul class="v-form">${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`,
+    photo:([i])=>{const g=p.gallery&&p.gallery[i]; return g?`<img class="v-photo" src="${thumb(g.src)}" alt="${esc(g.cap||"")}">`:"";},
+    say:([l])=>`<ul class="v-say">${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`
+  };
+  const act={
+    call:()=>`<p class="nt-s">${p.asof?t("{when}에 확인했어요.",{when:esc(p.asof)})+" ":""}${t("떠나기 전에 전화로 한 번 더 물어보세요.")}</p><a class="tel" href="tel:${esc(s.tel)}">${esc(s.tel)}</a>`,
+    info:()=>`<a class="txt" href="${s.info}" target="_blank" rel="noopener noreferrer">${t("공식 안내 보기")}</a>`, book:()=>ext(s.book,t("예약하러 가기")),
+    letter:()=>`<button type="button" data-copy="go:${p.id}">${t("보호자 안내문 복사")}</button>`,
+    map:()=>{const e=encodeURIComponent(p.mapq||p.name); return EN?ext(`https://www.google.com/maps/search/?api=1&query=${e}`,"Google Maps"):ext(`https://map.kakao.com/link/search/${e}`,"카카오맵")+ext(`https://map.naver.com/p/search/${e}`,"네이버 지도");}
+  };
+  const row=x=>{const i=k++, id=`nt-${p.id}-${x.id}`; return `<div class="nt-row${i?"":" on"}"><input type="checkbox" data-todo="${p.id}:${x.id}"${done.has(x.id)?" checked":""} aria-label="${esc(x.t)} · ${t("준비했어요")}"><button type="button" data-nt="${i}" aria-expanded="${!i}" aria-controls="${id}"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></button><div class="nt-d" id="${id}"><h5>${esc(x.t)}</h5>${see[x.v[0]](x.v.slice(1))}${x.p.map(y=>`<p>${esc(y)}</p>`).join("")}${x.x?`<div class="nt-a">${x.x.map(y=>act[y]()).join("")}</div>`:""}</div></div>`;};
+  const n=s.todo.reduce((m,g)=>m+g[1].length,0);
+  return `<section class="nt${done.size===n?" done":""}" data-ntp="${p.id}" aria-label="${t("선생님 준비 노트")}"><h4>${t("선생님 준비 노트")}<span class="nt-n" aria-live="polite">${done.size===n?t("준비 끝"):`${done.size} / ${n}`}</span></h4>${s.todo.map(([g,l],i)=>`<p class="nt-g g${i+1}">${esc(g)}</p>${l.map(row).join("")}`).join("")}<i class="nt-leaf" aria-hidden="true"></i></section>`;
+}
+/* 접힌 종이가 화면에 들어올 때 한 칸씩 펼쳐져요. 움직임을 줄인 기기에서는 처음부터 펼쳐져 있어요 */
+function unfold(root){
+  const nm=root.querySelector(".nm"); if(!nm||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  nm.classList.add("shut"); const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();requestAnimationFrame(()=>nm.classList.remove("shut"));}},{threshold:.45}); io.observe(nm);
+}
+const ntSolo=nt=>getComputedStyle(nt).display!=="grid";   /* 한 쪽만 보이는 좁은 화면인지 */
+function ntSync(nt){const solo=ntSolo(nt), go=nt.classList.contains("go"); nt.querySelectorAll(".nt-row").forEach(r=>r.querySelector("button").setAttribute("aria-expanded",r.classList.contains("on")&&(!solo||go)));}
+function ntOpen(btn){
+  const nt=btn.closest(".nt"), row=btn.closest(".nt-row"), was=nt.querySelector(".nt-row.on"), solo=ntSolo(nt), leaf=nt.querySelector(".nt-leaf");
+  if(solo){ nt.classList.toggle("go",!(row===was&&nt.classList.contains("go"))); }
+  else{
+    nt.classList.add("go"); if(row===was) return;
+    /* 책장 넘기기: 뒤 할 일로 가면 보던 쪽이 넘어가고, 앞 할 일로 가면 그쪽이 되돌아와요 */
+    if(leaf&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+      const back=[...nt.querySelectorAll(".nt-row")].indexOf(row)<[...nt.querySelectorAll(".nt-row")].indexOf(was);
+      leaf.innerHTML=(back?row:was).querySelector(".nt-d").innerHTML; leaf.className="nt-leaf"; void leaf.offsetWidth; leaf.classList.add(back?"back":"turn");
+      leaf.onanimationend=()=>{leaf.className="nt-leaf";leaf.innerHTML="";};
+    }
+  }
+  if(was&&was!==row) was.classList.remove("on"); row.classList.add("on"); ntSync(nt);
+}
+function todoSet(inp){
+  const [id,x]=inp.dataset.todo.split(":"), set=new Set(TODO[id]||[]); if(inp.checked) set.add(x); else set.delete(x);
+  if(set.size) TODO[id]=[...set]; else delete TODO[id]; store.set("feel-todo",TODO);
+  const nt=inp.closest(".nt"), n=nt&&nt.querySelector(".nt-n"); if(n){const a=nt.querySelectorAll("[data-todo]:checked").length, z=nt.querySelectorAll("[data-todo]").length; nt.classList.toggle("done",a===z); n.textContent=a===z?t("준비 끝"):`${a} / ${z}`;}
+}
+function placeBrief(p){
+  const s=p.sum;
+  return `${placeMedia(p)}
+   <div class="pl">
+     <header><h3>${esc(p.line)}</h3><p class="pl-key">${esc(s.key)}</p><p class="pl-one">${esc(s.one)}</p></header>
+     ${nameCard(p)}
+     ${prepNote(p)}
+     <details class="pl-own"><summary>${t("우리 교회 사진 넣기")}</summary>${ownBlock("place:"+p.id)}</details>
+     <div class="pl-src">${placeCredit(p)}<p class="src">${t("‘가기 전’ 사진")}: ${esc(s.name.by)}</p><p class="src">${t("더 알아보기")}: ${s.links.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join(" · ")}</p></div>
+   </div>`;
+}
 function goHtml(p){
+  if(p.sum) return placeBrief(p);
   return `${placeMedia(p)}${p.photoNote?`<p class="small muted">${esc(p.photoNote)}</p>`:""}
    <div><p class="small muted">${esc(p.area)}</p><p class="serif" style="font-size:21px;font-weight:700;line-height:1.4;margin-top:4px">${esc(p.line)}</p>${p.visit?`<p class="gm-visit">${esc(p.visit)}</p>`:""}</div>
    ${meetHtml(p)}
@@ -1586,6 +1749,7 @@ $("#ownImport").addEventListener("change",async e=>{
 document.addEventListener("change",async e=>{
   const el=e.target;
   if(el.dataset.ownCap){const id=+el.dataset.ownCap;try{const rec=await ownGet(id);if(rec){rec.cap=el.value.trim().slice(0,120);await ownPut(rec);}for(const l of OWN.values())for(const p of l)if(p.id===id)p.cap=el.value.trim().slice(0,120);renderAll();renderGo();toast(t("한 줄을 저장했어요."));}catch(err){}return;}
+  if(el.dataset.todo){todoSet(el);return;}   /* 준비 노트 체크 (2026-12-22) */
   if(el.dataset.ownMix){OWN_MIX[el.dataset.ownMix]=el.checked;store.set("feel-own-mix",OWN_MIX);renderAll();renderGo();refreshSheet();}
 });
 async function ownClick(el,ds){
@@ -1618,13 +1782,23 @@ function printBook(){$("#printBook").innerHTML=`<h1 style="font-size:22pt">${t("
 
 function renderAll(){setSeasonClass(view);renderStage();renderScenes();renderYear();}
 document.addEventListener("scroll",e=>{const el=e.target;if(el&&el.classList&&el.classList.contains("track"))syncReel(el);},true);
+document.addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.name)nameSet(e.target);});   /* 이름 칸 (2026-12-22) */
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.name)e.target.blur();});
 document.addEventListener("click",e=>{
   const fig=e.target.closest(".reel figure");
+  const wk=e.target.closest(".reel.walk .track");
+  if(wk&&!e.target.closest("button, a")){   /* 2026-12-22 지훈님 요청(16:57 '사진 양옆을 누르거나 슬라이드 하면 넘어가게'): 왼쪽 반은 이전, 오른쪽 반은 다음 */
+    if(wk.dataset.dragged){delete wk.dataset.dragged;return;}
+    const b=wk.getBoundingClientRect(), i=Math.round(wk.scrollLeft/(wk.clientWidth||1))+(e.clientX<b.left+b.width/2?-1:1);
+    if(i>=0&&i<wk.children.length)reelGo(wk,i);return;
+  }
   if(fig&&!e.target.closest("button, a")){const tr=fig.parentElement,n=tr.children.length;if(n>1)reelGo(tr,([...tr.children].indexOf(fig)+1)%n);return;}
   const land=e.target.closest("[data-go-land].has");if(land){goPick(land.dataset.goLand);return;}   /* 지도에서 땅을 눌러도 그 지역으로 */
   const el=e.target.closest("button, a");if(!el)return;const ds=el.dataset;
   if(ds.ownAdd||ds.ownOk||"ownCancel" in ds||ds.ownSwap||ds.ownDel||ds.ownUp||"ownExport" in ds||"ownImport" in ds||"ownClear" in ds){ownClick(el,ds);return;}
   if(ds.vid){vidToggle(el);return;}
+  if(ds.peek){const r=el.closest(".reel");reelGo(r.querySelector(".track"),Number(ds.peek));if(e.detail&&peekBy==="touch")peekLater(r,false,750);return;}   /* 손가락으로 고르면 줄이 내려가고 사진이 온전히 보여요 */
+  if("peekOpen" in ds){const r=el.closest(".reel");const on=!r.classList.contains("pk-on");if(on)r.dataset.hold="1";else delete r.dataset.hold;clearTimeout(peekWait.get(r));peekSet(r,on);return;}
   if(ds.reelStep){const tr=el.closest(".reel").querySelector(".track"),i=Math.round(tr.scrollLeft/(tr.clientWidth||1))+Number(ds.reelStep);reelGo(tr,Math.max(0,Math.min(tr.children.length-1,i)));return;}
   if(ds.season){view=ds.season;renderAll();$("#stage").scrollIntoView({behavior:"smooth",block:"start"});return;}
   if("today" in ds){view=CUR.key;renderAll();return;}
@@ -1657,6 +1831,7 @@ document.addEventListener("click",e=>{
   if(ds.show){openShow(ds.show);return;}
   if(ds.swing){showState.open=ds.swing==="1";renderShow();return;}
   if(ds.step){const n=showState.a.look.length+1;showState.i=ds.step==="1"?(showState.i+1)%n:Math.max(0,showState.i-1);renderShow();return;}
+  if(ds.nt){ntOpen(el);return;}   /* 준비 노트에서 할 일 고르기 (2026-12-22) */
   if(ds.copy){const [k,id]=ds.copy.split(":");copy(k==="make"?makeText(findMake(id)):k==="walk"?walkText(findWalk(id)):goText(findPlace(id)));return;}
   if(ds.stamp){if(stamps[ds.stamp])delete stamps[ds.stamp];else stamps[ds.stamp]=true;store.set("feel-stamps",stamps);renderStamps();return;}
   if(ds.stampOpen){stamps[ds.stampOpen]=true;store.set("feel-stamps",stamps);renderStamps();el.textContent=t("도장 찍었어요");toast(t("순례 수첩에 도장을 찍었어요."));return;}
