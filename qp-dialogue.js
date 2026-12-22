@@ -1,6 +1,8 @@
 /* 첫 화면의 연습 결과와 아이별로 둘러보는 화면이 같은 대화와 전환을 사용한다. */
 (() => {
 'use strict';
+const mobileShelf=!!document.querySelector('meta[name="qp-mobile"]');
+const shelfTitle=mobileShelf?'상황별 대화 연습':'열한 아이의 질문';
 const library=window.QPDialogues;
 if(!Array.isArray(library))return;
 const template=document.createElement('template');
@@ -263,12 +265,12 @@ a.book{text-decoration:none}
 <main class="page">
  <header>
   <a class="book" href="./"><svg aria-hidden="true" width="28" height="22" viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 24C12 20 6 20 1 20V2Q10 2 17 7Q22 2 33 2V20Q24 20 17 24V7M5 7Q10 7 13 10M5 11Q10 11 13 14M25 7V16M22 10H28"/></svg>그림과 질문 노트</a>
-  <a href="#all" id="home" hidden><span aria-hidden="true">←</span> 아이들의 질문</a>
+  <a href="#all" id="home" hidden><span aria-hidden="true">←</span> ${mobileShelf?"질문 목록":"아이들의 질문"}</a>
   <span id="place">대화 연습</span>
  </header>
  <section id="shelf" aria-labelledby="shelfTitle" hidden>
-  <div class="intro"><h1 id="shelfTitle" tabindex="-1">열한 아이의 질문</h1>
-  <p>마음에 남는 질문을 골라 보세요. 선생님은 어떤 말부터 건네시겠어요?</p></div>
+  <div class="intro"><h1 id="shelfTitle" tabindex="-1">${shelfTitle}</h1>
+  <p>${mobileShelf?"연습할 질문을 고르세요.":"마음에 남는 질문을 골라 보세요. 선생님은 어떤 말부터 건네시겠어요?"}</p></div>
   <ul id="children"><li><a href="#pet" id="open-pet"><img id="thumb-pet" alt=""><span><b>서아 <small>초등학교 3학년</small></b><span class="excerpt">“우리 콩이가 죽었어요. 콩이도 천국에 갔어요?”</span></span></a></li>
 <li><a href="#hypo" id="open-hypo"><img id="thumb-hypo" alt=""><span><b>현우 <small>고등학교 1학년</small></b><span class="excerpt">“교회 다니는 사람들이 더 나쁜 것 같아요. 저 교회 계속 다녀야 돼요?”</span></span></a></li>
 <li><a href="#creation" id="open-creation"><img id="thumb-creation" alt=""><span><b>채원 <small>고등학교 1학년</small></b><span class="excerpt">“과학 시간에 지구가 46억 살이래요. 그럼 성경이 틀린 거예요?”</span></span></a></li>
@@ -450,7 +452,7 @@ function route(initial=false){
   if(!get('shelf').hidden)lastY=window.scrollY;
   loadQuestion(d);if(!initial)get('first').focus({preventScroll:true});
  }else{
-  document.title='열한 아이의 질문 · 그림과 질문 노트';
+  document.title=shelfTitle+' · 그림과 질문 노트';
   get('practice').hidden=true;get('home').hidden=true;root.querySelector('.book').hidden=false;
   put('place','대화 연습');get('shelf').hidden=false;
   const previous=get('open-'+lastID);
@@ -546,7 +548,14 @@ if(single){
  again.innerHTML='<button data-session="again">다시 3초 연습하기</button><button data-session="toneAgain">다른 말투로 연습하기</button><button data-session="other">다른 질문 받기</button>';
  get('practice').querySelector('footer span').innerHTML='<button data-session="more">연습과 관련 자료 더 보기 →</button>';
 }else{
- for(const d of library)get('thumb-'+d.id).src=d.photo;
+ for(const d of library){
+  const thumb=get('thumb-'+d.id);
+  if(mobileShelf){
+   thumb.loading='lazy';
+   thumb.addEventListener('error',()=>{thumb.src=d.photo},{once:true});
+   thumb.src=d.photo.replace(/\.jpg$/, '-s.jpg');
+  }else thumb.src=d.photo;
+ }
  window.addEventListener('hashchange',()=>route());
 }
 route(true);

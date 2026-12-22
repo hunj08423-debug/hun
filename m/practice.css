@@ -1,0 +1,96 @@
+/* /m/ 질문과 대화 전용. PC 화면으로 전환하면 이 파일은 불러오지 않습니다. */
+@media (max-width: 430px) {
+  body[data-page="dialogue"] .wrap:has(.hm) {
+    padding-inline: max(14px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    padding-top: .35rem;
+  }
+  body[data-page="dialogue"] .wrap:has(.hm) .top { gap: .3rem; padding-block: .3rem .6rem; margin-bottom:.75rem; }
+  body[data-page="dialogue"] .wrap:has(.hm) .top .size-btn { padding-inline:.5rem !important; }
+}
+@media (max-width: 370px) {
+  body[data-page="dialogue"] .wrap:has(.hm) .top .brand { font-size:.95rem; }
+  body[data-page="dialogue"] .wrap:has(.hm) .top .size-btn { padding-inline:.35rem !important; font-size:.79rem !important; }
+}
+.ab-sum .ab-first { display:block; margin:.55rem 0 -.3rem; padding:.45rem 0; min-height:44px; border:none; background:none; color:inherit; font:inherit; font-size:.92rem; font-weight:600; text-decoration:underline; text-underline-offset:.24em; cursor:pointer; }
+.ab-sum .ab-first:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+html .nw-try::backdrop { background:rgba(14,21,18,.68); backdrop-filter:blur(7px); }
+/* 오늘의 장면과 한 가지 시작점. 질문 내용은 연습을 열 때만 표시합니다. */
+.nw-feature {
+  isolation:isolate; position:relative; display:grid; align-items:center; color:#fdf9ef;
+  background:var(--deep); border-radius:18px; text-align:left; overflow:hidden;
+}
+.nw-scene { position:relative; margin:0; height:clamp(190px,58vw,335px); }
+.nw-scene img { width:100%; height:100%; display:block; object-fit:cover; object-position:50% 34%; }
+.nw-scene::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg,var(--deep),transparent 35%); }
+.nw-scene .nw-ai { z-index:1; top:14px; right:14px; font-size:.72rem; font-family:var(--font-body); }
+.nw-intro { position:relative; padding:1.7rem clamp(1.1rem,5vw,2.1rem) 2rem; }
+.nw-scene:where(:not([hidden])) + .nw-intro { padding-top:0; }
+.nw-date, .nw-start-row, .nw-start-row span, .nw-start-row .nw-cta { display:flex; align-items:center; gap:.55rem; }
+.nw-date { font-size:.88rem; color:#ebc783; font-weight:650; letter-spacing:.01em; }
+.nw-feature .nw-heading { margin:.8rem 0 .4rem; color:inherit; font-family:var(--font-head); font-size:clamp(1.55rem,6.5vw,2.3rem); font-weight:700; letter-spacing:-.043em; line-height:1.35; text-wrap:balance; word-break:keep-all; }
+.nw-student { color:#ddd9ca; font-size:.95rem; }
+.nw .nw-instruction { margin-top:1.4rem; color:#f5f1e8; line-height:1.7; text-wrap:pretty; word-break:keep-all; }
+.nw-start-row { margin-top:1.1rem; gap:.5rem 1.1rem; flex-wrap:wrap; }
+.nw-start-row .nw-cta { margin:0; padding:.68rem 1.25rem; gap:.9rem; font-size:1rem; color:#172822; box-shadow:none; }
+.nw-start-row span { font-size:.85rem; color:#deded5; gap:.32rem; }
+html .nw-in .nw-feature + .nw-sheet { margin-top:clamp(1.25rem,3.6vw,3rem); padding:0; }
+.nw-feature + .nw-sheet .nw-sheet-in { border-radius:16px; box-shadow:0 4px 24px #251b1008; border:1px solid var(--line); }
+.nw-ask .nw-askq { text-wrap:balance; word-break:keep-all; }
+html .nw-sheet-in details.nw-others { border:0; border-radius:0; padding-inline:0; border-top:1px solid var(--line); }
+html .nw-sheet-in details.nw-research { margin-top:-1.4rem; }
+.nw-practice { border-top:1px solid var(--line); margin-top:1.4rem; }
+.nw-practice a, .nw-practice .nw-logbtn:not([hidden]) { display:flex; align-items:center; justify-content:space-between; gap:.5em; width:100%; margin:0; padding:1rem 0; text-align:left; border-bottom:1px solid var(--line); border-radius:0; text-decoration:none; color:var(--accent); font:inherit; font-weight:650; }
+.nw-practice svg { flex:none; }
+.nw-practice a:hover, .nw-practice .nw-logbtn:hover { text-decoration:underline; text-underline-offset:.25em; }
+.nw-memory .nw-logbtn { color:var(--accent); }
+@media (min-width:800px) {
+  .nw-feature { max-width:680px; margin-inline:auto; }
+  .nw-scene { height:350px; }
+}
+@media (min-width:1000px) {
+  html .nw-sheet-in details.nw-research { margin-top:-44px; }
+  .nw-in .nw-sheet-in { padding-bottom:1.3rem; }
+}
+/* 답변을 적는 단계에서는 사진 아래에 학생의 질문과 입력란만 이어 둡니다. */
+html .nw-try[data-photo="1"]:is([data-step="say"],[data-step="pick"]) .nw-try-top { height:clamp(95px,min(30vw,25dvh),218px); }
+html .nw-try[data-step="say"] .nw-try-body { padding:1.25rem 1.65rem 1.1rem; gap:.7rem; }
+.nw-try[data-step="say"] .nw-tb, .nw-try[data-step="ask"] .nw-tb {
+  background:none; border-left:3px solid #bd965a; border-radius:0; max-width:100%; padding:.08rem 0 .08rem .95rem;
+}
+.nw-try[data-step="say"] .nw-tb-line { font-size:1.08rem; line-height:1.6; margin-top:.25rem; }
+.nw-answer { margin-top:.25rem; border-top:1px solid var(--line); padding-top:.5rem; display:grid; gap:.6rem; }
+.nw-answer-title { display:flex; flex-wrap:wrap; gap:0 .5rem; justify-content:space-between; align-items:center; }
+.nw-answer .nw-try-q { font-size:1.12rem; }
+html .nw-try .nw-answer textarea { display:block; font-size:1rem; border:1px solid var(--line); border-radius:10px; background:var(--bg); }
+html .nw-try .nw-answer textarea:focus { outline:2px solid var(--accent); outline-offset:1px; }
+.nw-answer-actions { display:flex; flex-wrap:wrap; gap:.6rem; }
+.nw-answer-actions .btn { flex:1 1 auto; padding:.6rem .8rem; }
+.nw-answer-title .nw-link { font-size:.86rem; min-height:44px; text-decoration:none; }
+.nw-answer-title .nw-link:hover { text-decoration:underline; }
+@media (max-width:600px) {
+  html .nw-try[data-photo="1"]:is([data-step="say"],[data-step="pick"]) .nw-try-top { height:clamp(85px,min(48vw,23dvh),208px); }
+  html .nw-try[data-step="say"] .nw-try-body { padding:1rem 1.1rem; }
+  .nw-try .nw-answer-actions .btn { font-size:.91rem; padding-inline:.45rem; }
+  .nw-try[data-step] .nw-answer-title .nw-try-q { font-size:1.06rem; }
+  .nw-try[data-step="say"] .nw-tb .nw-tb-line { font-size:1.08rem; line-height:1.6; }
+  .nw-try[data-step="say"] .nw-answer textarea { font-size:1rem; line-height:1.5; }
+  .nw .nw-instruction { margin-top:1.1rem; text-wrap:balance; }
+  .nw-start-row { column-gap:.75rem; }
+  .nw-start-row .nw-cta { padding:.65rem .95rem; gap:.6rem; }
+}
+@media (max-width:759px) {
+  html.m-mobile .nw-try[open] { width:100%; }
+}
+@media (max-width:380px) {
+  html .nw-try[data-step="say"] .nw-try-body { padding:.8rem .9rem; }
+  .nw-try[data-step="say"] .nw-tb { padding-left:.7rem; }
+  .nw-try[data-step="say"] .nw-answer-actions .btn { font-size:.87rem; padding-inline:.35rem; }
+  .nw-try[data-step="say"] .nw-answer-title .nw-try-q { font-size:1.02rem; }
+  .nw-answer-title .nw-link { font-size:.82rem; }
+  .nw-date { font-size:.82rem; gap:.4rem; }
+  .nw-start-row .nw-cta { font-size:.95rem; padding:.58rem .72rem; }
+  .nw-start-row .nw-cta svg { width:17px; }
+  .nw-start-row span { font-size:.8rem; }
+  .nw-intro { padding-inline:1rem; padding-bottom:1.4rem; }
+  .nw-start-row { column-gap:.6rem; }
+}

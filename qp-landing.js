@@ -68,6 +68,9 @@
 
   /* '절기와 그림'의 짜임(짙은 띠 + 그 위에 얹힌 종이 + 그림과 '이 그림이 여는 질문')을 따릅니다.
      색과 글꼴은 각 화면의 변수(editorial-theme.css)를 그대로 씁니다. 이름은 모두 nw-로 시작해 다른 화면과 겹치지 않아요. */
+  const mobile = !!document.querySelector('meta[name="qp-mobile"]');
+  const smallScene = () => mobile && window.matchMedia("(max-width: 600px)").matches;
+  const sceneSrc = id => `https://christculture.net/_read/n/img/${id}${smallScene() ? "-s" : ""}.jpg`;
   const CSS = `
 .nw { --deep: #172822; --gold: #D8AF63; --light: #EFE8DC; display: block; }
 /* 본 화면처럼 좁은 본문 안에 들어갈 때(o.inset)는 띠를 둥근 판으로 둡니다 */
@@ -563,16 +566,10 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     return `<section class="nw nw-band nw-sm${o.inset ? " nw-in" : ""}" aria-labelledby="nwTitle">${head}</section>`;
   }
   /* o.inset: 좁은 본문 안에 둥근 판으로 넣음(본 화면)
-     o.skipTo: '연습 메뉴로 바로 가기' 단추가 옮겨 갈 요소의 id
      o.startHtml: 시작 단추(각 화면이 넣음) · o.startNote: 단추 위 한 줄 */
-  function html(o) {
-    o = o || {};
-    ensureCss();
-    const sub = o.heading === "h2" ? "h3" : "h2";
-    const pic = (src, sizes) => `srcset="https://christculture.net/_read/n/img/${src}-s.jpg 640w, https://christculture.net/_read/n/img/${src}.jpg 1600w" sizes="${sizes}" src="https://christculture.net/_read/n/img/${src}.jpg" width="1600" height="1195"`;
-    /* 첫 화면은 '오늘의 질문'부터: 누르면 아이가 말을 걸고 3초를 세요(아래 openTry). */
+  function desktopBand(o, today) {
     const H = o.heading === "h2" ? "h2" : "h1", H2 = o.heading === "h2" ? "h3" : "h2";
-    const live = todayScene() ? `<div class="nw-live">
+    const live = today ? `<div class="nw-live">
         <p class="nw-eyebrow">오늘의 질문 · ${esc(todayLabel())}</p>
         <${H} class="nw-title" id="nwTitle"><span>아이가 지금 말을 걸어요.</span> <span>3초 안에, 어떤 말이 나올까요?</span></${H}>
         <p class="nw-line">아이의 말이 끝나면 3초가 흘러가요. 그 안에 소리 내어 대답해 보세요.</p>
@@ -586,7 +583,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     const doubtHead = live
       ? `<${H2} class="nw-title nw-title2" id="nwDoubtT"><span>의심하는 아이는 믿음에서</span> <span>멀어지는 중일까요, 다가오는 중일까요?</span></${H2}>`
       : titleHtml(o);
-    const band = `<section class="nw-band" aria-labelledby="nwTitle">${live}
+    return `<section class="nw-band" aria-labelledby="nwTitle">${live}
       <div class="${live ? "nw-doubt" : ""}">${doubtHead}
       <p class="nw-line">교회 다니는 고등학생의 70% 이상이 신앙을 심각하게 의심해 본 적이 있지만, 그 이야기를 누구에게든 털어놓은 학생은 절반도 되지 않았습니다.</p>
       <p class="nw-bandask">그 아이들은 왜 아무에게도 말하지 않았을까요?</p>
@@ -594,14 +591,39 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       ${o.skipTo ? `<button class="nw-skip" type="button" data-nw-skip="${esc(o.skipTo)}">연습 메뉴로 바로 가기 ↓</button>` : ""}
       </div>
     </section>`;
+  }
+
+  function html(o) {
+    o = o || {};
+    ensureCss();
+    /* 첫 화면은 '오늘의 질문'부터: 누르면 아이가 말을 걸고 3초를 세요(아래 openTry). */
+    const H = o.heading === "h2" ? "h2" : "h1";
+    const today = todayScene(), scene = mobile && today && EVERY.find(e => e.scene === today.id);
+    const arrow = mobile && `<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>`;
+    const band = !mobile ? desktopBand(o, today) : today ? `<section class="nw-feature" aria-labelledby="nwTitle">
+      ${scene ? `<figure class="nw-scene">
+        <img src="${sceneSrc(scene.src)}" width="1600" height="1195" alt="${esc(scene.alt)}" fetchpriority="high">
+        <figcaption class="nw-ai">AI 그림</figcaption>
+      </figure>` : ""}
+      <div class="nw-intro">
+        <p class="nw-date"><svg aria-hidden="true" width="26" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 21Q9 17 1 18V3Q9 2 14 6 19 2 27 3V18Q19 17 14 21V6M5 8Q8 8 10 9M5 12Q8 12 10 13M21 7V14M18.5 9.5H23.5"/></svg>오늘의 질문 · ${esc(todayLabel())}</p>
+        <${H} class="nw-heading" id="nwTitle">${scene ? esc(scene.where) : EN() ? "Conversation practice" : "대화 연습"}</${H}>
+        ${scene ? `<p class="nw-student">${esc(scene.who)}</p>` : ""}
+        <p class="nw-instruction">${EN() ? "When the question ends, answer out loud within three seconds." : "질문이 끝나면 3초 안에 소리 내어 답해 보세요."}</p>
+        <div class="nw-start-row">
+          <button class="nw-cta" type="button" data-nw-live="${esc(today.id)}">${EN() ? "Start practice" : "대화 연습 시작"}${arrow}</button>
+          <span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg>${EN() ? "3 min" : "약 3분"}</span>
+        </div>
+      </div>
+    </section>` : `<section class="nw-band" aria-labelledby="nwTitle">${titleHtml(o)}</section>`;
     const sheet = `<section class="nw-sheet" aria-labelledby="nwAskT"><div class="nw-sheet-in">
       <figure class="nw-art">
-        <img srcset="https://christculture.net/_read/n/img/thomas-s.jpg 640w, https://christculture.net/_read/n/img/thomas.jpg 2000w" sizes="(min-width: 1000px) 620px, 92vw" src="https://christculture.net/_read/n/img/thomas.jpg" width="2000" height="1485" alt="${esc(THOMAS.alt)}" decoding="async">
+        <img ${mobile ? 'loading="lazy"' : ""} srcset="https://christculture.net/_read/n/img/thomas-s.jpg 640w, https://christculture.net/_read/n/img/thomas.jpg 2000w" sizes="(min-width: 1000px) 620px, 92vw" src="https://christculture.net/_read/n/img/thomas.jpg" width="2000" height="1485" alt="${esc(THOMAS.alt)}" decoding="async">
         <figcaption><b>카라바조, 「의심하는 도마」</b><span>1601~1602년 · 독일 포츠담, 상수시 궁전 회화관</span></figcaption>
       </figure>
       <div class="nw-ask">
-        <p class="nw-label" id="nwAskT">이 그림이 여는 질문</p>
-        <p class="nw-askq">도마의 말과 예수님의 말을 나란히 놓으면, 무엇이 보이나요?</p>
+        <p class="nw-label" id="nwAskT">${!mobile ? "이 그림이 여는 질문" : EN() ? "Art and Scripture" : "그림과 말씀"}</p>
+        <p class="nw-askq">${!mobile ? "도마의 말과 예수님의 말을 나란히 놓으면, 무엇이 보이나요?" : EN() ? "How did Jesus answer Thomas?" : "도마의 말에 예수님은 어떻게 답하셨나요?"}</p>
         <div class="nw-verses">
           <figure class="nw-verse"><figcaption>도마 · 요한복음 20:25</figcaption><blockquote>“${esc(THOMAS.said)}”</blockquote></figure>
           <figure class="nw-verse"><figcaption>여드레 뒤, 예수님 · 요한복음 20:27</figcaption><blockquote>“${esc(THOMAS.reply)}”</blockquote></figure>
@@ -613,13 +635,24 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
         <ul class="nw-small">${THOMAS.seen.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
         <p class="nw-small nw-muted nw-note">여기 없는 것을 보셨어도 괜찮아요. 본문과 어긋나지 않는다면, 선생님이 본 것도 이 그림이 여는 답이에요.</p>
       </details>
+      ${mobile ? `<details class="nw-others nw-research">
+        <summary>${EN() ? "Research on faith and doubt in teenagers" : "관련 연구 · 청소년의 신앙 고민"}</summary>
+        <p class="nw-small">교회 다니는 고등학생의 70% 이상이 신앙을 심각하게 의심해 본 적이 있지만, 그 이야기를 누구에게든 털어놓은 학생은 절반도 되지 않았습니다.</p>
+        <p class="nw-small nw-note"><a href="${esc(doubtUrl())}" target="_blank" rel="noopener">출처: 풀러 청소년 연구소 연구 (영어 기사)</a></p>
+      </details>` : ""}
     </div></section>`;
     const memory = !EN() && o.startHtml ? `<section class="nw-remind" id="memory" aria-labelledby="nwMemT">
       <div class="nw-letter">
-        <p class="nw-label">선생님의 기억 하나</p>
+        ${mobile ? `<p class="nw-label">대화 연습</p>
+        <h2 id="nwMemT">어떤 질문을 연습할까요?</h2>
+        <nav class="nw-practice" aria-labelledby="nwMemT">
+          <a href="m/children.html">상황별 대화 연습${arrow}</a>
+          <a href="next-week.html?start=1">다음 주일 대화 준비하기${arrow}</a>
+          ${logLinkHtml()}
+        </nav>` : `<p class="nw-label">선생님의 기억 하나</p>
         <h2 id="nwMemT">어렵게 꺼낸 질문에<br><em>어떤 말<svg viewBox="0 0 132 13" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M1 11C27 3 91-3 131 5L128 7C82 3 36 7 1 12ZM31 12Q81 3 116 8Q87 6 31 12"/></svg></em>이 돌아왔나요?</h2>
         <p class="nw-story">그때 선생님이 듣고 싶었던 한마디를<br>이번에는 아이에게 건네 보세요.</p>
-        <div class="nw-begin"><a class="btn" href="next-week.html?start=1">다음 주일 대화 준비하기 →</a><small>약 5분</small></div>
+        <div class="nw-begin"><a class="btn" href="next-week.html?start=1">다음 주일 대화 준비하기 →</a><small>약 5분</small></div>`}
       </div>
       <figure><img width="1254" height="1254" loading="lazy" src="https://christculture.net/_read/n/img/sunday-steps.webp" alt="마을 교회 계단에 나란히 앉아 이야기를 나누는 아이와 선생님"><figcaption>AI 그림</figcaption></figure>
     </section>` : `<section class="nw-memory" aria-labelledby="nwMemT">
@@ -628,12 +661,13 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       <p>그 말 덕분에 다시 물을 수 있었나요, 아니면 그 뒤로 묻지 않게 됐나요? 그때 정말 듣고 싶었던 말은 무엇이었나요?</p>
       <p class="nw-turn">그 한마디를 한 사람은, 자기 말이 이렇게 오래 남을 줄 알았을까요?</p>
       ${o.startHtml ? `<div class="nw-start">${o.startNote ? `<p class="nw-small nw-muted">${esc(o.startNote)}</p>` : ""}${o.startHtml}</div>` : ""}
+      ${mobile ? logLinkHtml() : ""}
     </section>`;
     return `<div class="nw${o.inset ? " nw-in" : ""}">${band}${sheet}${memory}</div>`;
   }
   /* ---------- 오늘의 질문 · 3초 연습 ----------
      '질문 듣기'를 누르면 아이의 질문이 문장 하나씩 자막처럼 떠오르고(문장마다 3~5초), 말이 끝나면 3초가 흘러가요(실전처럼).
-     → "좋은 마음이면, 그 순간에 좋은 말이 나올까요?" 방금 나온 말을 적어요(휴대폰은 자판 마이크로 말해도 돼요).
+     → "어떻게 답하셨나요?" 방금 나온 말을 적어요(휴대폰은 자판 마이크로 말해도 돼요).
      → AI를 쓸 수 있으면 아이가 AI로 대답하고, 세 번까지 주고받은 뒤 AI가 대화를 돌아봐요.
        '대화 주고받아 보기'와 같은 아이 역할, 보내기 전 안전 확인(규칙 + AI), 돌아보기 기준을 써요(index.html의 window.QPAI).
        AI를 쓸 수 없으면 적은 첫마디를 정해 둔 규칙으로 비춰 봐요(겉으로 보이는 신호만 찾는 참고예요).
@@ -913,7 +947,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     d.querySelector(".nw-try-x").addEventListener("click", () => d.close());
     /* 창 바깥을 눌러도 닫히지 않아요. 실수로 눌러 적던 글이 사라지지 않게요(2026-12-04 지훈 님 요청). 닫기는 × 단추로 해요.
        적은 글이나 나눈 대화가 있으면 Esc로도 닫히지 않아요. */
-    const hasWork = () => !!TRY && TRY.step !== "log" && (!!TRY.text || TRY.mine > 0 || [...d.querySelectorAll("textarea")].some(t => t.value.trim())); /* 2026-12-12: '지난 연습'을 보는 중에는 잃을 글이 없어요 */
+    const hasWork = () => !!TRY && TRY.step !== "log" && ((TRY.step === "pick" && !!TRY.draft) || !!TRY.text || TRY.mine > 0 || [...d.querySelectorAll("textarea")].some(t => t.value.trim())); /* 2026-12-12: '지난 연습'을 보는 중에는 잃을 글이 없어요 */
     d.addEventListener("cancel", e => { if (hasWork()) e.preventDefault(); });
     /* 2026-12-12 지난 연습: 첫 화면에서 열었으면(연습 없이) 그 단추로 돌아가고, 닫을 때 '지난 연습 N개 보기'를 다시 세요 */
     d.addEventListener("close", () => { unmountStory(d); clearTimers(); voStop(); /* 2026-12-14 목소리도 멈춰요 */ if (TRY && TRY.ctl) { try { TRY.ctl.abort(); } catch (e) {} } const back = (TRY && TRY.back) || (LOGV && LOGV.back); TRY = null; LOGV = null; paintLogLinks(); if (back && back.isConnected) { try { back.focus(); } catch (e) {} } });
@@ -930,7 +964,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       if (t === "say") {
         const v = ((d.querySelector("#nwSaid") || {}).value || "").trim(); if (!v) return;
         T.text = v;
-        if (T.ai === true && AI()) { T.first = v; talkSend(v); } else { T.mode = "typed"; step("result"); }
+        if ((!mobile || b.dataset.ai === "1") && T.ai === true && AI()) { T.first = v; talkSend(v); } else { T.mode = "typed"; step("result"); }
       }
       else if (t === "send") { const v = ((d.querySelector("#nwNext") || {}).value || "").trim(); if (v) talkSend(v); }
       else if (t === "last") { const v = ((d.querySelector("#nwNext") || {}).value || "").trim(); if (v) lastSend(v); }
@@ -946,7 +980,17 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       else if (t === "page") showPage(+b.getAttribute("data-i"));
       else if (t === "next") showPage(T.page + 1);
       else if (t === "prev") showPage(T.page - 1);
-      else if (t === "pickopen") step("pick");
+      else if (t === "pickopen") {
+        if (mobile) T.draft = body.querySelector("#nwSaid").value;
+        step("pick");
+      }
+      else if (t === "write") {
+        step("say");
+        const input = body.querySelector("#nwSaid");
+        input.value = T.draft || "";
+        body.querySelector('[data-t="say"]').disabled = !input.value.trim();
+        input.focus();
+      }
       else if (t === "none") { T.mode = "none"; step("result"); }
       else if (t === "pick") { const k = b.getAttribute("data-k"); if (k === "none") T.mode = "none"; else { T.mode = "picked"; T.k = +k; } step("result"); }
       else if (t === "tip") showTip(b);
@@ -1148,7 +1192,12 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     if (said) T.ai = !!(Q && said.ai);
     else if (Q) Q.ready().then(ok => { T.ai = !!ok; }).catch(() => { T.ai = false; }); else T.ai = false;
     const d = dialogEl(), top = d.querySelector(".nw-try-top"), img = top.querySelector("img");
-    if (ph) { img.srcset = `https://christculture.net/_read/n/img/${ph.src}-s.jpg 640w, https://christculture.net/_read/n/img/${ph.src}.jpg 1600w`; img.sizes = "(min-width: 760px) 700px, 100vw"; img.src = `https://christculture.net/_read/n/img/${ph.src}.jpg`; img.alt = ph.alt; }
+    if (ph && mobile) {
+      img.removeAttribute("srcset");
+      img.src = sceneSrc(ph.src);
+      img.alt = ph.alt;
+    }
+    else if (ph) { img.srcset = `https://christculture.net/_read/n/img/${ph.src}-s.jpg 640w, https://christculture.net/_read/n/img/${ph.src}.jpg 1600w`; img.sizes = "(min-width: 760px) 700px, 100vw"; img.src = `https://christculture.net/_read/n/img/${ph.src}.jpg`; img.alt = ph.alt; }
     else { img.removeAttribute("srcset"); img.removeAttribute("src"); img.alt = ""; }
     d.setAttribute("data-photo", ph ? "1" : "0");
     top.querySelector(".nw-try-kicker").textContent = `오늘의 질문 · ${todayLabel()}`;
@@ -1187,22 +1236,44 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     else if (name === "say") {
       const ai = T.ai === true && !!AI();
       const keep = logOn() && canStore(); /* 2026-12-12: '지난 연습'을 켜 두었으면 이 기기에 남는다고 알려요 */
-      h = `${where}${kidSays(T.line)}
-      <div class="nw-rise">
-        <p class="nw-after">3초가 지났어요</p>
-        <p class="nw-try-h nw-try-q" tabindex="-1">좋은 마음이면, 그 순간에 좋은 말이 나올까요?</p>
-        <p>방금 나온 말을 그대로 적어 보세요. 고치지 말고, 나온 그대로요.</p>
-        <label class="nw-sr" for="nwSaid">방금 한 말</label>
-        <textarea id="nwSaid" rows="3" maxlength="400" placeholder="방금 한 말을 그대로"></textarea>
-        <div class="nw-try-acts"><button class="btn" type="button" data-t="say" disabled>${ai ? `${esc(T.call)}에게 말하기` : "비춰 보기"}</button><button class="btn ghost" type="button" data-t="none">말이 안 나왔어요</button></div>
-        <p class="nw-small nw-muted">휴대폰은 자판의 마이크를 누르고 말해도 글자로 바뀌어요. ${ai ? `보낸 말은 ${esc(T.call)}의 대답을 만들려고 AI(Claude)에게 가고, 이 사이트에는 저장하지 않아요.` : keep ? "적은 말은 어디에도 보내지 않아요." : "적은 말은 어디에도 보내지 않고 저장하지 않아요."}${keep ? " 이 연습은 '지난 연습'으로 이 기기에만 남아요." : ""}</p>
-        <button class="nw-link" type="button" data-t="pickopen">적기 어렵다면, 보기에서 고르기</button>
-      </div>`;
+      if (mobile) {
+        const privacy = EN()
+          ? (ai ? "Your reply goes to Claude AI for this conversation. This site does not save it." : "Your reply stays on this device.") + (keep ? " Past practice is saved in this browser." : "")
+          : (ai ? "대화를 위해 답변을 AI(Claude)에 보내며, 사이트에는 저장하지 않아요." : keep ? "답변은 외부로 전송되지 않아요." : "답변은 전송하거나 저장하지 않아요.") + (keep ? " ‘지난 연습’은 이 기기에만 저장돼요." : "");
+        h = `${kidSays(T.line)}
+        <div class="nw-answer">
+          <div class="nw-answer-title">
+            <label class="nw-try-h nw-try-q" tabindex="-1" for="nwSaid">${EN() ? "What did you say?" : "어떻게 답하셨나요?"}</label>
+            <button class="nw-link" type="button" data-t="pickopen">${EN() ? "See examples" : "예시에서 고르기"}<span aria-hidden="true"> ›</span></button>
+          </div>
+          <textarea id="nwSaid" rows="3" maxlength="400" aria-describedby="nwPrivacy" placeholder="${EN() ? "Write your first response here." : "방금 한 말을 그대로 적어 보세요."}"></textarea>
+          <div class="nw-answer-actions">
+            <button class="btn" type="button" data-t="say" data-ai="${ai ? "1" : "0"}" disabled>${ai ? EN() ? `Reply to ${esc(T.call)}` : `${esc(T.call)}에게 말하기` : EN() ? "Review my answer" : "답변 돌아보기"}</button>
+            <button class="btn ghost" type="button" data-t="none">말이 안 나왔어요</button>
+          </div>
+          <p id="nwPrivacy" class="nw-small nw-muted">${privacy}</p>
+        </div>`;
+      } else {
+        h = `${where}${kidSays(T.line)}
+        <div class="nw-rise">
+          <p class="nw-after">3초가 지났어요</p>
+          <p class="nw-try-h nw-try-q" tabindex="-1">좋은 마음이면, 그 순간에 좋은 말이 나올까요?</p>
+          <p>방금 나온 말을 그대로 적어 보세요. 고치지 말고, 나온 그대로요.</p>
+          <label class="nw-sr" for="nwSaid">방금 한 말</label>
+          <textarea id="nwSaid" rows="3" maxlength="400" placeholder="방금 한 말을 그대로"></textarea>
+          <div class="nw-try-acts"><button class="btn" type="button" data-t="say" disabled>${ai ? `${esc(T.call)}에게 말하기` : "비춰 보기"}</button><button class="btn ghost" type="button" data-t="none">말이 안 나왔어요</button></div>
+          <p class="nw-small nw-muted">휴대폰은 자판의 마이크를 누르고 말해도 글자로 바뀌어요. ${ai ? `보낸 말은 ${esc(T.call)}의 대답을 만들려고 AI(Claude)에게 가고, 이 사이트에는 저장하지 않아요.` : keep ? "적은 말은 어디에도 보내지 않아요." : "적은 말은 어디에도 보내지 않고 저장하지 않아요."}${keep ? " 이 연습은 '지난 연습'으로 이 기기에만 남아요." : ""}</p>
+          <button class="nw-link" type="button" data-t="pickopen">적기 어렵다면, 보기에서 고르기</button>
+        </div>`;
+      }
     }
     else if (name === "pick") h = `${where}${kidSays(T.line)}
       <div class="nw-rise">
-        <p class="nw-try-h nw-try-q" tabindex="-1">방금 한 말은 어디에 가까웠나요?</p>
-        <p class="nw-small nw-muted">정답을 고르는 게 아니에요. 방금 입에서 나온 말과 가장 가까운 것을 골라 보세요.</p>
+        ${mobile ? `<div class="nw-answer-title">
+          <p class="nw-try-h nw-try-q" tabindex="-1">${EN() ? "Which is closest to your reply?" : "어떤 답에 가장 가까웠나요?"}</p>
+          <button class="nw-link" type="button" data-t="write">${EN() ? "Write my own" : "직접 쓰기"}</button>
+        </div>` : `<p class="nw-try-h nw-try-q" tabindex="-1">방금 한 말은 어디에 가까웠나요?</p>
+        <p class="nw-small nw-muted">정답을 고르는 게 아니에요. 방금 입에서 나온 말과 가장 가까운 것을 골라 보세요.</p>`}
         <div class="nw-picks">${shuffle(T.opts.map((o, k) => k)).map(k => `<button class="nw-pick" type="button" data-t="pick" data-k="${k}">“${esc(T.opts[k].say)}”</button>`).join("")}
           <button class="nw-pick nw-pick-none" type="button" data-t="pick" data-k="none">말이 안 나왔어요</button></div>
       </div>`;
@@ -1229,7 +1300,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       else if (!EN()) questionPace(body);
       else speak(body.querySelector(".nw-tb"), T.heard ? 0.5 : 1, 500, count);
     }
-    if (name === "say" && !EN() && !T.voice) {
+    if (!mobile && name === "say" && !EN() && !T.voice) {
       const group=body.querySelector(".nw-rise");
       paceLines(body,[group.children[0],group.children[1],[...group.children].slice(2)]);
     }
@@ -1804,7 +1875,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   /* 첫 화면 '질문 듣기' 아래: 남겨 둔 연습이 있을 때만 보여요 */
   /* 2026-12-16 15:27 지훈님 요청("이미 한번 경험을 해 본 사람에게 매번 보여 주면 불필요"): 첫 장면은 처음 한 번만 저절로 열리고, 그다음부터는 이 단추로만.
      '들어올 때마다 보기' 칸은 첫 화면이 지저분해지지 않게(15:51) 이 단추를 눌렀을 때 나오는 알림 화면에 있어요 */
-  function firstLinkHtml() { return window.QPFirst && !EN() ? `<button class="nw-logbtn" type="button" data-nw-first>첫 장면 다시 보기</button>` : ""; }
+  function firstLinkHtml() { return window.QPFirst && !EN() ? `<button class="${mobile ? "ab-first" : "nw-logbtn"}" type="button" data-nw-first>첫 장면 다시 보기</button>` : ""; }
   function logLinkHtml() { const n = logCount(); return `<button class="nw-logbtn" type="button" data-nw-log data-n="${n}"${n ? "" : " hidden"}>${esc(logBtnText(n))}</button>`; }
   function paintLogLinks() {
     const n = logCount();
@@ -2339,8 +2410,10 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   /* 2026-12-16 지훈님 요청: 첫 장면(qp-first.js). 저절로(처음 온 분) 또는 '첫 장면 다시 보기'로 열고, 3초까지 보면 원래 연습 창으로 이어져요. 건너뛰면 첫 화면 그대로예요 */
   function playFirst(again, back) {
     if (!window.QPFirst || EN()) return;
+    ensureCss();
     const Q = AI(), ai = Q ? Promise.race([Q.ready().catch(() => false), new Promise(r => setTimeout(() => r(false), 3000))]) : Promise.resolve(false);
-    const ph = EVERY.find(e => e.scene === "pet"); if (ph) { const i = new Image(); i.sizes = "(min-width: 760px) 700px, 100vw"; i.srcset = `https://christculture.net/_read/n/img/${ph.src}-s.jpg 640w, https://christculture.net/_read/n/img/${ph.src}.jpg 1600w`; } /* 이어질 창의 사진을 미리 받아 둬요 */
+    const ph = EVERY.find(e => e.scene === "pet"); if (ph && mobile) { const i = new Image(); i.src = sceneSrc(ph.src); }
+    else if (ph) { const i = new Image(); i.sizes = "(min-width: 760px) 700px, 100vw"; i.srcset = `https://christculture.net/_read/n/img/${ph.src}-s.jpg 640w, https://christculture.net/_read/n/img/${ph.src}.jpg 1600w`; } /* 이어질 창의 사진을 미리 받아 둬요 */
     QPFirst.open({ again, done: x => x.finished ? ai.then(ok => openTry(scenOf("pet"), back || document.querySelector("[data-nw-live]"), 0, { ai: ok })) : null });
   }
   /* 사이트에 들어온 순간 첫 화면일 때만 index.html 맨 끝에서 한 번 불러요. 카톡에서 기본 브라우저로 넘기는 중이거나 검색 로봇이면 열지 않아요 */
@@ -2350,8 +2423,13 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   }
   function bind(root) {
     if (location.hash==="#memory") requestAnimationFrame(()=>document.getElementById("memory")?.scrollIntoView());
+    if (mobile) (root || document).querySelectorAll(".nw-scene img").forEach(img => {
+      const hide = () => { img.closest("figure").hidden = true; };
+      img.addEventListener("error", hide, { once: true });
+      if (img.complete && !img.naturalWidth) hide();
+    });
     (root || document).querySelectorAll("[data-nw-first]").forEach(b => b.addEventListener("click", () => playFirst(true, b)));
-    (root || document).querySelectorAll("[data-nw-live]").forEach(b => b.addEventListener("click", () => openTry(todayScene(), b)));
+    (root || document).querySelectorAll("[data-nw-live]").forEach(b => b.addEventListener("click", () => openTry(scenOf(b.dataset.nwLive) || todayScene(), b)));
     /* 2026-12-12 지훈 님 요청: '지난 연습 N개 보기' — 이 기기에 남겨 둔 연습 목록 */
     (root || document).querySelectorAll("[data-nw-log]").forEach(b => b.addEventListener("click", () => openLog(b)));
     paintLogLinks();
@@ -2364,5 +2442,5 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       if (h) { h.tabIndex = -1; try { h.focus({ preventScroll: true }); } catch (e) {} }
     }));
   }
-  window.QPLanding = { html, compact, bind, ensureCss, firstTime, openToday: back => openTry(todayScene(), back), openLog: back => openLog(back) };
+  window.QPLanding = { html, compact, bind, ensureCss, firstTime, firstLinkHtml: mobile ? firstLinkHtml : null, openToday: back => openTry(todayScene(), back), openLog: back => openLog(back) };
 })();
