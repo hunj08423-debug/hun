@@ -67,6 +67,7 @@
 .deckCard .readingPage .passageTitle{margin:0 0 6px}
 .deckCard .readingPage .passageTitle~.passageTitle{margin-top:15px}
 .deckCard .readingPage .application{padding:0;margin:0;background:transparent;color:#313932}
+.deckCard .readingPage .said+.application{margin-top:13px} /* 2026-12-23 지훈님 요청(20:12) — 자료가 말하는 내용과 권하는 이유를 한 칸에 나란히 둔다 */
 .deckCard .readingPage .application .partTitle{font-weight:600;margin-bottom:5px;color:#22665e;display:flex;align-items:center;gap:7px}
 .deckCard .readingPage .application .partTitle::before{content:'';width:9px;height:14px;background:#d3a04d;clip-path:polygon(0 0,100% 0,100% 100%,50% 77%,0 100%)}
 .deckCard .readingPage p:not(.sub){font-size:1rem;line-height:1.68;letter-spacing:-.024em}

@@ -107,6 +107,8 @@ body:has(#hello[hidden]) footer{position:sticky;bottom:0;z-index:1;margin-inline
 #meaning[open] #meaningState{width:auto;height:auto;left:18px;bottom:calc(100% + 13px);clip-path:none;z-index:2;background:white;color:var(--teal);font-weight:600}
 .popover{position:absolute;z-index:1;bottom:100%;left:-1px;padding:16px 16px 44px;width:min(100%,380px);color:#414b56;background:white;box-shadow:0 6px 28px #1025231f;border:1px solid var(--line);border-radius:16px}
 /* 2026-12-23 지훈님 요청(18:42 '설치하는 과정 자체를 힘들어하거나 … 불편해 하시는 분들') — 설치하지 않아도 켜져 있으므로, 받아서 쓰는 두 가지는 설명 아래에 나란히 둔다. */
+/* 자료가 말하는 내용은 감싸기만 하고 모양은 그대로 둔다. */
+.said{display:contents}
 #meaningOwn{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 #meaningOwn p{margin:0 0 4px}
 #meaningOwn button{display:block;width:100%;padding:7px 0;text-align:left;font-size:.9rem;color:var(--teal)}

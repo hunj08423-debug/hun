@@ -1,12 +1,14 @@
 // 설치 없이 뜻으로 찾기. 질문과 벡터는 저장하지 않는다.
 // 2026-12-23 지훈님 요청(18:42 'BEG를 깔고, KURE를 설치하는 과정 자체를 힘들어하거나, 불편해 하시는 분들이 있을 겁니다 … 휴대폰에서도 비교적 빠른 답변이 가능하게끔') —
 // KURE(389MB)를 받지 않은 분도 질문의 뜻으로 자료를 찾는다. 검색 문장을 숫자로 바꾸는 일만 사이트 중계 서버(worker.js의 ?embed)의 Cloudflare Workers AI가 맡고,
-// 자료 쪽 숫자는 미리 만들어 둔 파일(약 2.7MB)로 받아 이 기기에서 견준다. 견주는 계산은 문장 여덟 개에 0.04초(지훈님 PC)라 휴대폰에도 부담이 없다.
+// 자료 쪽 숫자는 미리 만들어 둔 파일(약 3MB)로 받아 이 기기에서 견준다. 견주는 계산은 문장 여덟 개에 0.04초(지훈님 PC)라 휴대폰에도 부담이 없다.
 // 두 모델(bge-m3 · embeddinggemma-2)의 점수를 더한다. 교사 질문 53개로 견주니 하나씩 쓰면 KURE보다 낮고(0.61 · 0.62), 더하면 KURE와 같았다(0.69 · 0.69).
+// 2026-12-23 지훈님 요청(20:12 '답변 자체는 약간 오류도 있어보이고, 좀 애매하긴 하네요') — 요지가 한 줄뿐인 대목은 뜻이 드러나지 않아 뒤로 밀렸다(교회에 실망했다는 질문에 '교회의 불의'가 87번째).
+// 꼬리표와 편집자의 제안까지 넣은 줄을 하나 더 두고, 둘 가운데 나은 점수를 쓴다(같은 질문에서 1번째). 덧붙인 줄은 rows()의 셋째 값만큼 점수를 깎는다. 찾을 때만 쓰고 설명의 근거로는 쓰지 않는다.
 // 자료가 바뀌면 바뀐 줄만 빠지고 나머지는 그대로 찾는다. 숫자 파일은 tools/guide-cloud/build.js로 다시 만든다.
 (self=>{
 'use strict';
-const root=new URL('guide-model/cloud-1/',self.document?.baseURI||self.location.href);
+const root=new URL('guide-model/cloud-2/',self.document?.baseURI||self.location.href);
 const print=text=>{let h=0x811c9dc5;for(let i=0;i<text.length;i++)h=Math.imul(h^text.charCodeAt(i),0x01000193);return h>>>0};
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 let store; // 화면과 백그라운드 작업자가 저마다 한 번만 읽는다.
@@ -28,7 +30,7 @@ async function read(){
   for(let i=0,p=0;i<count;i++){let s=0;for(let k=0;k<dim;k++,p++)s+=rows[p]*rows[p];norm[i]=Math.sqrt(s)||1}
   return {name,dim,rows,norm};
  });
- return {works:index.works,prints:new Uint32Array(data,0,index.rows),count,models};
+ return {works:index.works,prints:new Uint32Array(data,0,index.rows),count,plain:count-(index.extra||0),models};
 }
 const load=()=>store||=read().catch(e=>{store=null;throw e});
 
@@ -41,7 +43,7 @@ self.createGuideCloud=({endpoint,rows,fetch=(...args)=>self.fetch(...args)})=>{
  function lookup(data){
   if(names)return names;
   const now=new Map();
-  for(const [id,text] of rows()){const p=print(text);if(!now.has(p))now.set(p,[]);now.get(p).push(id)}
+  for(const [id,text,less=0] of rows()){const p=print(text);if(!now.has(p))now.set(p,[]);now.get(p).push([id,less])}
   return names=Array.from(data.prints,p=>now.get(p)||[]);
  }
  async function embed(model,texts,signal){
@@ -94,18 +96,24 @@ self.createGuideCloud=({endpoint,rows,fetch=(...args)=>self.fetch(...args)})=>{
    for(const [{dim,rows,norm},vectors] of usable){
     const q=vectors[t];
     for(let i=0,p=0;i<N;i++){let v=0;for(let k=0;k<dim;k++)v+=q[k]*rows[p++];one[i]=v/norm[i]}
-    for(const [a,b] of [[0,W],[W,N]]){
+    for(const [a,b,end] of [[0,W,W],[W,data.plain,N]]){ // 덧붙인 줄은 평균과 폭을 셈하는 데 넣지 않는다.
      let mean=0,spread=0;
      for(let i=a;i<b;i++)mean+=one[i];
      mean/=b-a||1;
      for(let i=a;i<b;i++)spread+=(one[i]-mean)**2;
      spread=Math.sqrt(spread/(b-a||1))||1;
-     for(let i=a;i<b;i++)total[i]+=(one[i]-mean)/spread;
+     for(let i=a;i<end;i++)total[i]+=(one[i]-mean)/spread;
     }
    }
    return total;
   });
   return {data,list};
+ }
+ // 대목마다 가장 나은 줄의 점수
+ function best(data,s){
+  const W=data.works.length,top=new Map();
+  lookup(data).forEach((found,i)=>{for(const [id,less] of found){const v=s[W+i]-less;if(!(top.get(id)>=v))top.set(id,v)}});
+  return top;
  }
  return {
   enabled,rows,
@@ -114,17 +122,16 @@ self.createGuideCloud=({endpoint,rows,fetch=(...args)=>self.fetch(...args)})=>{
   async rankAll(texts,signal){
    const got=await scores(texts,signal);
    if(!got)return null;
-   const {data,list}=got,W=data.works.length,ids=lookup(data);
-   const order=(s,a,b)=>Array.from({length:b-a},(_,i)=>i).sort((x,y)=>s[a+y]-s[a+x]||x-y);
-   return list.map(s=>({works:order(s,0,W).map(i=>data.works[i]),passages:order(s,W,data.count).flatMap(i=>ids[i])}));
+   const {data,list}=got;
+   return list.map(s=>({works:data.works.map((id,i)=>[id,s[i]]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]),
+    passages:[...best(data,s)].sort((a,b)=>b[1]-a[1]).map(x=>x[0])}));
   },
   // 후보 대목이 '찾는 일' 한 문장과 얼마나 가까운지. 숫자가 없는 대목은 null.
   async compare(text,candidates,signal){
    const got=await scores([text],signal);
    if(!got)return null;
-   const {data,list:[s]}=got,W=data.works.length,at=new Map();
-   lookup(data).forEach((ids,i)=>{for(const id of ids)at.set(id,W+i)});
-   return candidates.map(id=>at.has(id)?s[at.get(id)]:null);
+   const top=best(got.data,got.list[0]);
+   return candidates.map(id=>top.get(id)??null);
   }
  };
 };

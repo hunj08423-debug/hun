@@ -60,10 +60,10 @@
    const header=take('.cardTop,.book'),guard=take('.caution'),go=card.querySelector('.refs>.go');
    // 한 작품의 여러 대목은 각 장에서도 같은 대목 번호로 연결한다.
    const slots=[[],[],[]],lastTitle=[];
-   let title;
+   let title,advice=null;
    for(const n of original){
      if(n===header||n===guard||n.matches('.warn'))continue;
-     if(n.matches('.passageTitle')){title=n;continue}
+     if(n.matches('.passageTitle')){title=n;advice=null;continue}
      const page=follow
        ? (n.matches('.basis')?1:n.matches('.extra,.sub')?2:0)
        : (n.matches('.application')?0:n.matches('.matched,.sub,.reviewLink')?2:1);
@@ -72,6 +72,14 @@
        lastTitle[page]=title;
      }
      slots[page].push(n);
+     if(n.matches('.application'))advice=n;
+     // 2026-12-23 지훈님 요청(20:12 '답변 자체는 … 좀 애매하긴 하네요') — 첫 칸에 권하는 말만 있어서 어느 대목이 무슨 이야기를 하는지 알 수 없었다. 대목 제목과 그 내용을 권하는 말 위에 먼저 보인다.
+     if(!follow&&n.matches('.said')){
+       const place=n.previousElementSibling,first=slots[0];
+       const copy=[...(place?.matches('.location')?[place]:[]),n].map(x=>x.cloneNode(true));
+       if(advice)first.splice(first.indexOf(advice),0,...copy);
+       else{if(title&&title!==lastTitle[0]){first.push(title.cloneNode(true));lastTitle[0]=title}first.push(...copy)}
+     }
    }
    const labels=follow?['답변','관련 대목','출처·근거']:['추천 이유',header?.querySelector('.still')?'볼 대목':'읽을 대목','출처·근거'];
    const pages=slots.map((items,i)=>({items,name:labels[i]})).filter(p=>p.items.length);

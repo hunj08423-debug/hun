@@ -25,7 +25,7 @@ function world({broken,late,hold,now={t:0},reply}={}){
  let files
  w.fetch=async url=>{
   const name=String(url).split('/').at(-1).split('?')[0];sent.push('파일 '+name)
-  assert(String(url).startsWith('https://example.org/guide-model/cloud-1/'))
+  assert(String(url).startsWith('https://example.org/guide-model/cloud-2/'))
   if(name==='index.json')return Response.json(files.index)
   await hold
   return new Response(broken?Buffer.alloc(files.data.length):files.data)

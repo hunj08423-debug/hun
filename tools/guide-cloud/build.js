@@ -2,7 +2,7 @@
 // 2026-12-23 지훈님 요청(18:42 'KURE를 설치하는 과정 자체를 힘들어하거나 … 휴대폰에서도 비교적 빠른 답변이 가능하게끔')
 //
 // 쓰는 법: 자료를 더하거나 고친 뒤 https://note.christculture.net/guide-lab.html 을 열고, 개발자 도구(F12)의 Console에 이 파일을 통째로 붙여 넣는다.
-//   2분쯤 뒤 index.json과 vectors-….bin이 내려받아진다. 둘을 guide-model/cloud-1/에 넣고(예전 .bin은 지운다) guide-lab/cloud.js의 'index.json?v=1' 숫자를 하나 올린다.
+//   2분쯤 뒤 index.json과 vectors-….bin이 내려받아진다. 둘을 guide-model/cloud-2/에 넣고(예전 .bin은 지운다) guide-lab/cloud.js의 'index.json?v=1' 숫자를 하나 올린다.
 //   하지 않아도 사이트는 그대로 돌아간다. 새로 더했거나 글이 바뀐 대목만 기본 검색으로 찾는다.
 // 비용: Cloudflare Workers AI의 하루 무료 한도 1만 뉴런 가운데 300쯤 쓴다. 제목과 짧은 요지만 한 번 보내고(선정 근거와 긴 분석 글은 보내지 않는다), 사이트에는 숫자만 남는다. 숫자만 봐서는 글을 읽을 수 없다.
 window.buildGuideCloud=async({save=true,step=()=>{}}={})=>{
@@ -47,7 +47,8 @@ window.buildGuideCloud=async({save=true,step=()=>{}}={})=>{
   }
   return best;
  }
- const list=await works(),rows=cloud.rows(),texts=[...list,...rows].map(([,text])=>text);
+ const list=await works(),every=cloud.rows(),rows=[...every.filter(r=>!r[2]),...every.filter(r=>r[2])]; // 덧붙인 줄은 뒤에 모은다
+ const texts=[...list,...rows].map(([,text])=>text);
  if(texts.some(t=>!t?.trim()))throw Error('빈 글이 있어요.');
  const vectors=await Promise.all(models.map(([name])=>embed(name,texts)));
  models.forEach(([name,dim],m)=>{if(vectors[m].some(v=>v.length!==dim))throw Error(name)});
@@ -59,7 +60,7 @@ window.buildGuideCloud=async({save=true,step=()=>{}}={})=>{
   for(const row of table.slice(list.length)){const q=squeeze(row);for(let k=0;k<q.length;k+=2)data[at++]=(q[k]+8)|(q[k+1]+8)<<4}
  }
  const sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('');
- const index=JSON.stringify({made:new Date().toISOString().slice(0,10),models,works:list.map(([id])=>id),rows:rows.length,file:'vectors-'+sha256.slice(0,14)+'.bin',bytes,sha256});
+ const index=JSON.stringify({made:new Date().toISOString().slice(0,10),models,works:list.map(([id])=>id),rows:rows.length,extra:rows.filter(r=>r[2]).length,file:'vectors-'+sha256.slice(0,14)+'.bin',bytes,sha256});
  if(save)for(const [name,body] of [['index.json',index],['vectors-'+sha256.slice(0,14)+'.bin',data]]){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body]));a.download=name;a.click();
   await new Promise(resolve=>setTimeout(resolve,800));

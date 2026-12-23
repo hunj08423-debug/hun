@@ -134,8 +134,9 @@ function apply(i,raw,q,h,limits){
  m.works=once?old.works||[]:lookupOnly?durableWorks:i.excludeWorks;
  m.authors=once?old.authors||[]:lookupOnly?durableAuthors:i.excludeAuthors;
 
+ // 2026-12-23 지훈님 요청(20:12) — '책들이 있나요? 영상도 좋고요'처럼 둘 다 반긴 질문은 어느 한쪽으로 좁히지 않고, 앞서 기억한 '책만·영상만' 조건도 지운다.
  const medium=raw.medium;
- if(['video','book'].includes(medium)&&!i.dual&&
+ if(['video','book'].includes(medium)&&!i.dual&&!i.media?.open&&
   (medium==='book'?/책|도서|권|읽/.test(q):/영상|강의|시청|상영/.test(q))){
   i.medium=medium;i.excludedMedia=i.excludedMedia.filter(x=>x!==medium);
   i.media={...i.media,required:medium,excluded:i.excludedMedia};
@@ -147,6 +148,7 @@ function apply(i,raw,q,h,limits){
   i.media={...i.media,required:i.medium,excluded:i.excludedMedia};
  }
  if(!once&&!targeted&&i.medium!=='any')m.medium=i.medium;
+ else if(!once&&i.media?.open)delete m.medium;
  if(/(?:영상|상영).{0,12}(?:조건|제한).{0,8}(?:내려놓|해제|없애|풀|취소)/.test(q))delete m.video;
  if(i.medium==='video'){
   i.limits=limits(timeText(q),m.video);
