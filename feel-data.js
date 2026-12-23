@@ -1637,6 +1637,8 @@ const SPAN = {
   alfombras:y=>[add(easter(y),-7),add(easter(y),-1)],
   creation:y=>[at(y,8,1),at(y,9,4)],
   christingle: y => [advent1(y), at(y, 11, 24)], manger: y => [advent1(y), at(y + 1, 0, 6)], lentbox: y => [add(easter(y), -46), easter(y)], vbs100: y => [at(y, 6, 15), at(y, 7, 20)] };   /* vbs100(2026-12-15): 여름방학 동안 */
+/* 그해의 첫날과 끝날. 도우미가 '연말' · '이번 주일' 같은 때에 맞는지 볼 때 쓴다 (2026-12-23 지훈님 요청 22:57 행사 내용 손보기 — ask-more.js의 fitSpan) */
+function spell(m,y){const f=SPAN[m.id];return f?f(y):null;}
 function till(m,t){const f=SPAN[m.id];if(!f)return null;t=at(t.getFullYear(),t.getMonth(),t.getDate());for(const y of [t.getFullYear()-1,t.getFullYear()]){const [a,b]=f(y);if(t>=a&&t<=b)return b;}return null;}
 const md = d => EN ? `${EN.months[d.getMonth()]} ${d.getDate()}` : `${d.getMonth()+1}월 ${d.getDate()}일`, ymd = d => EN ? `${md(d)}, ${d.getFullYear()}` : `${d.getFullYear()}년 ${md(d)}`;
 function seasonStart(key,t){const cy=churchYear(t);let d=cy.start;while(d<=cy.end){const z=seasonOf(d);if(z.key===key)return z;d=add(z.end,1);}return null;}
@@ -1674,5 +1676,5 @@ const posOf=p=>(p&&p.pos&&p.pos!=="fit"&&p.pos!=="tall"?p.pos:"50% 50%")+(noCut(
 const WD = ["일","월","화","수","목","금","토"], wd = d => EN && EN.wd ? EN.wd[d.getDay()] : WD[d.getDay()];
 const dayLabel = d => EN ? `${md(d)} (${wd(d)})` : `${md(d)}(${wd(d)})`;
 
-return { ART, MAKE:active, RETIRED, PLACES, SEASONS, FEEL, BORROW, TASTE, FP, AGE, ageT, MAIN, FRONT_PLACES, COURSES, thumb, posOf, DAY, at, add, easter, advent1, seasonOf, churchYear, dateIn, nextDate, till, md, ymd, WD, wd, dayLabel, seasonStart };
+return { ART, MAKE:active, RETIRED, PLACES, SEASONS, FEEL, BORROW, TASTE, FP, AGE, ageT, MAIN, FRONT_PLACES, COURSES, thumb, posOf, DAY, at, add, easter, advent1, seasonOf, churchYear, dateIn, nextDate, till, spell, md, ymd, WD, wd, dayLabel, seasonStart };
 };

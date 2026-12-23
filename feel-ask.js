@@ -204,8 +204,18 @@ html.qa-open:has(#qaBox.fm-event),html.qa-open:has(#qaBox.fm-event) body{overflo
     else if (k.startsWith("r:")) { const r = k.slice(2), x = M.regionList(r); add("me", esc(L(`${x.n}에 가 볼 곳을 보여 주세요`, `Show me places in ${x.n}`)));
       add("bot", say(x.say) + cards(x.all) + (typeof EVPAGE !== "undefined" && EVPAGE ? "" : `<div class="qa-more"><button type="button" data-qa="map:${r}">${L("지도에서 보기", "See on the map")}</button></div>`)); }
   }
-  const EX = en ? [["A day trip in Jeonju with children", "Where could we go for a day in Jeonju with elementary school children?"], ["Something for the Sunday before Christmas", "Is there an event we could do on the Sunday before Christmas?"], ["Where can we go on a Sunday afternoon?", "Where in Seoul can we go on a Sunday afternoon after church?"]]
-    : [["초등부와 전주 하루 나들이", "초등부 아이들과 전주에 하루 나들이 가려는데 어디가 좋을까요?"], ["성탄 전 주일에 할 행사", "성탄 전 주일에 아이들과 할 만한 행사가 있나요?"], ["주일 오후, 서울에서 갈 곳", "주일 예배 마치고 오후에 서울에서 중고등부와 갈 만한 곳이 있나요?"]];
+  /* 2026-12-23 지훈님 요청(22:57 행사 내용 손보기): 예시 물음 가운데 하나는 지금 때에 맞춘다. 12월 23일에도 이미 지난 '성탄 전 주일'이 그대로 떠 있었다 */
+  const TIMELY = (() => { const y = TODAY.getFullYear(), at = FD.at, xmas = at(y, 11, 25), before = FD.add(xmas, -((xmas.getDay() + 6) % 7 + 1)), E = FD.easter(y), t = TODAY;
+    return t < at(y, 1, 1) ? [["새해에 할 행사", "새해에 아이들과 할 만한 행사가 있나요?"], ["Something for the new year", "Is there an event we could do with children in the new year?"]]
+      : t < FD.add(E, -7) ? [["사순절에 할 활동", "사순절에 아이들과 할 만한 활동이 있나요?"], ["Something for Lent", "Is there an activity we could do with children during Lent?"]]
+      : t <= E ? [["부활절에 할 행사", "부활절에 아이들과 할 만한 행사가 있나요?"], ["Something for Easter", "Is there an event we could do with children at Easter?"]]
+      : t <= FD.add(E, 49) ? [["성령강림절에 할 행사", "성령강림절에 아이들과 할 만한 행사가 있나요?"], ["Something for Pentecost", "Is there an event we could do with children at Pentecost?"]]
+      : t < at(y, 8, 1) ? [["여름에 할 활동", "7월과 8월에 아이들과 할 만한 활동이 있나요?"], ["Something for the summer", "Is there an activity we could do with children in July and August?"]]
+      : t < at(y, 10, 22) ? [["추수감사절에 할 행사", "추수감사절에 아이들과 할 만한 행사가 있나요?"], ["Something for Thanksgiving", "Is there an event we could do with children at Thanksgiving?"]]
+      : t <= before ? [["성탄 전 주일에 할 행사", "성탄 전 주일에 아이들과 할 만한 행사가 있나요?"], ["Something for the Sunday before Christmas", "Is there an event we could do on the Sunday before Christmas?"]]
+      : [["연말에 할 행사", "올 연말에 아이들과 할 만한 행사가 있나요?"], ["Something for the end of the year", "Is there an event we could do with children at the end of the year?"]]; })();
+  const EX = en ? [["A day trip in Jeonju with children", "Where could we go for a day in Jeonju with elementary school children?"], TIMELY[1], ["Where can we go on a Sunday afternoon?", "Where in Seoul can we go on a Sunday afternoon after church?"]]
+    : [["초등부와 전주 하루 나들이", "초등부 아이들과 전주에 하루 나들이 가려는데 어디가 좋을까요?"], TIMELY[0], ["주일 오후, 서울에서 갈 곳", "주일 예배 마치고 오후에 서울에서 중고등부와 갈 만한 곳이 있나요?"]];
   function intro() {
     if (pcDesk) return pcDesk.intro();
     const s = soon(9).slice(0, 2);

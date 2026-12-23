@@ -18,7 +18,7 @@
 (() => {
 "use strict";
 const SRC = (document.currentScript && document.currentScript.src) || "", HERE = /^https?:/.test(SRC) ? SRC : document.baseURI;
-const at0 = f => new URL(f, HERE).href, VER = (/[?]v=[\w.]+$/.exec(SRC) || [""])[0];   /* VER: 이 파일을 부른 주소의 판 번호. 아래 자료 파일도 같은 번호로 불러서, 고친 자료가 브라우저에 남은 옛것과 섞이지 않게 */
+const at0 = f => new URL(f, HERE).href, VER = (/[?]v=[\w.-]+$/.exec(SRC) || [""])[0];   /* 2026-12-23: 판 번호에 '-'가 들어간 뒤로 빈 글이 되던 것 고침. VER: 이 파일을 부른 주소의 판 번호. 아래 자료 파일도 같은 번호로 불러서, 고친 자료가 브라우저에 남은 옛것과 섞이지 않게 */
 const getJs = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
 
 /* 자료 길잡이처럼 절기와 그림의 자료가 없는 쪽에서: 필요할 때만 불러와요(첫 화면이 무거워지지 않게) */
@@ -120,8 +120,15 @@ const make = (FD, en, opt) => {
 
   /* 하루가 아니라 한동안 하는 행사(크리스팅글 · 구유 · 사순절 상자)의 끝 날. 셈은 feel-data.js의 SPAN에 있어요(2026-12-15 옮김) */
   const till = m => FD.till ? FD.till(m, TODAY) : null;
-  const when = m => till(m) || nextDate(m, TODAY);   /* 거를 때 쓰는 날 */
-  const whenTxt = m => { if(m.id==="kettle") return L("12월 · 해마다 달라요","December · dates vary"); const e = till(m), d = nextDate(m, TODAY); return e ? L(`지금부터 ${dayLabel(e)}까지`, `From now until ${dayLabel(e)}`) : d ? day(d) : L("언제든", "Any time"); };
+  /* 2026-12-23: 바실로피타처럼 '우리 반은 새해 첫 주일'이라고 적은 행사는 1월 1일이 지나도 첫 주일까지는 할 수 있어요. 1월 2일(토)에 물으면 이튿날 할 수 있는데 '한 해 뒤'로 셈했어요 */
+  const firstSun = (m, y) => { const d = /새해 첫 주일|first sunday of the (new )?year/i.test(m.when || "") ? FD.dateIn(m, y) : null; return d ? add(d, (7 - d.getDay()) % 7) : null; };
+  const lateSun = m => { const s = firstSun(m, TODAY.getFullYear()); return s && s >= TODAY && FD.dateIn(m, TODAY.getFullYear()) < TODAY ? s : null; };
+  const when = m => till(m) || lateSun(m) || nextDate(m, TODAY);   /* 거를 때 쓰는 날 */
+  const whenTxt = m => { if(m.id==="kettle") return L("12월 · 해마다 달라요","December · dates vary"); const e = till(m), s1 = lateSun(m), d = nextDate(m, TODAY); return s1 ? L(`새해 첫 주일 ${dayLabel(s1)}`, `the first Sunday of the year, ${dayLabel(s1)}`) : e ? L(`지금부터 ${dayLabel(e)}까지`, `From now until ${dayLabel(e)}`) : d ? day(d) : L("언제든", "Any time"); };
+
+  /* 남은 날(AI에게만): '지금부터 12월 24일까지'만 적으면 그게 내일인 줄 몰라요 — 2026-12-23 */
+  const leftTxt = m => { if (m.id === "kettle" || lateSun(m)) return ""; const e = till(m), d = e || nextDate(m, TODAY); if (!d) return ""; const s1 = firstSun(m, d.getFullYear()), sun = s1 && +s1 !== +d && d - TODAY <= 60 * 864e5 ? L(`, 새해 첫 주일은 ${dayLabel(s1)}`, `, the first Sunday is ${dayLabel(s1)}`) : ""; const n = Math.round((d - TODAY) / 864e5); return e ? L(n < 1 ? ", 오늘 끝남" : n < 2 ? ", 내일 끝남" : `, ${n}일 남음`, n < 1 ? ", ends today" : n < 2 ? ", ends tomorrow" : `, ${n} days left`) : n > 60 ? "" : L(n < 1 ? ", 오늘" : n < 2 ? ", 내일" : `, ${n}일 뒤`, n < 1 ? ", today" : n < 2 ? ", tomorrow" : `, in ${n} days`) + sun; };
+  const seasonNow = () => { const n = NOW.end ? Math.round((NOW.end - TODAY) / 864e5) : 99; return SEASONS[NOW.key].name + (n <= 7 ? L(`(${dayLabel(NOW.end)}에 끝난다)`, ` (ends ${dayLabel(NOW.end)})`) : ""); };
 
   /* ---------- 이어지는 카드 (처음 만나는 기독교 문화) ---------- */
   const cardUrl = id => window.QPBridge && QPBridge.cardbookUrl ? QPBridge.cardbookUrl(id) : `https://christculture.net/#c-${id}`;
@@ -184,6 +191,60 @@ const make = (FD, en, opt) => {
     f.solo = has(/(?:교사|선생님|성인|어른|인솔자)(?:이|가|는|은|도)?\s*(?:한\s*명|한\s*분|1\s*[명인분]|한\s*사람|혼자|하나)|(?:저|나|저희)\s*혼자|(?:한\s*명|한\s*분|1\s*[명인])의?\s*(?:교사|선생님|어른|성인)|^혼자/, /\b(?:one|1|single|only)\s+(?:adult|teacher|leader)|\b(?:alone|on my own|by myself)\b/i);
     return f;
   };
+  /* 2026-12-23 지훈님 요청(22:57 '행사 내용에 대해서도 조금 손봐야겠네요'): 때를 달이 아니라 날짜로 읽기.
+     12월 23일에 '올 연말에 진행할 행사'를 물으면 '12월 전체'로 읽어, 내일 끝나는 크리스팅글과 대림절 첫 주부터 채우는 구유를 먼저 권했어요.
+     '이번 주일(27일)'에도 24일에 끝나는 크리스팅글을, '올해 마지막 주일'에도 '성탄 아침을 기다리는' 빈 구유를 권했고요(실제 AI로 물은 12가지 가운데 6가지).
+     뜻을 못 알아들은 것이 아니라 날짜 문제라서, 날짜는 AI에게 맡기지 않고 여기서 정해요. → { a, b: 첫날과 끝날, t: 부르는 이름, lo · hi: 하루짜리 행사를 앞뒤로 며칠까지 함께 볼지 } */
+  const spanOf = q => {
+    const has = (ko, e) => L(ko, e).test(q), Y = TODAY.getFullYear(), from = d => d < TODAY ? TODAY : d;
+    const W = (a, b, ko, e, lo = 0, hi = 0) => ({ a, b, t: L(ko, e), lo, hi }), one = (d, ko, e) => W(d, d, ko, e, 4, 7);
+    const coming = (m, d) => { const x = at(Y, m, d); return x < TODAY ? at(Y + 1, m, d) : x; }, xmas = coming(11, 25), eve = coming(11, 31), ny = TODAY.getMonth() === 0 && TODAY.getDate() <= 14 ? at(Y, 0, 1) : at(Y + 1, 0, 1);
+    const dm = en ? null : /(\d{1,2})\s*월\s*(\d{1,2})\s*일/.exec(q); if (dm && +dm[1] >= 1 && +dm[1] <= 12 && +dm[2] >= 1 && +dm[2] <= 31) return one(coming(+dm[1] - 1, +dm[2]), `${+dm[1]}월 ${+dm[2]}일`, "");
+    if (has(/모레/, /day after tomorrow/i)) return W(add(TODAY, 2), add(TODAY, 2), "모레", "the day after tomorrow", 0, 1);
+    if (has(/내일/, /\btomorrow\b/i)) return W(add(TODAY, 1), add(TODAY, 1), "내일", "tomorrow", 0, 1);
+    if (has(/오늘 ?(저녁|밤|오후|오전|당장|바로|할|하기|모임)/, /\b(today|tonight)\b/i)) return W(TODAY, TODAY, "오늘", "today", 0, 1);
+    if (has(/(성탄|크리스마스)절? ?(전야|이브)/, /christmas eve/i)) return W(add(xmas, -1), add(xmas, -1), "성탄 전야", "Christmas Eve", 0, 1);
+    if (has(/(성탄|크리스마스)절? ?(바로 ?)?전 ?(마지막 ?)?(주일|일요일)/, /sunday before christmas/i)) { const s = add(at(Y, 11, 25), -((at(Y, 11, 25).getDay() + 6) % 7 + 1)); return s >= TODAY || TODAY > at(Y, 11, 25) ? one(s >= TODAY ? s : add(at(Y + 1, 11, 25), -((at(Y + 1, 11, 25).getDay() + 6) % 7 + 1)), "성탄 전 주일", "the Sunday before Christmas") : { ...W(TODAY, at(Y, 11, 25), "성탄절까지", "from now to Christmas"), gone: s }; }
+    if (has(/(성탄|크리스마스)절? ?(당일|아침|새벽|낮)/, /christmas (day|morning)/i)) return W(xmas, xmas, "성탄절", "Christmas Day");
+    if (days(TODAY, xmas) <= 10 && has(/성탄절|성탄(에|때)|크리스마스/, /christmas/i)) return W(from(add(xmas, -1)), xmas, "성탄 전야와 성탄절", "Christmas Eve and Christmas Day", 7, 0);   /* 멀리서 물으면 절기 전체를 보여 주고, 열흘 안이면 그날로 좁혀요 */
+    if (has(/(새해|신년|내년)(의|에)? ?(첫 ?(번째 ?)?)?(주일|일요일)(?!학교)|1월 ?첫 ?(번째 ?)?(주일|일요일)/, /first sunday (of|in) (the (new )?year|january)/i)) { const s = add(ny, (7 - ny.getDay()) % 7); if (s >= TODAY) return one(s, "새해 첫 주일", "the first Sunday of the year"); }
+    if (has(/연말 ?연시/, /holiday season/i)) return W(from(add(eve, -6)), add(eve, 6), "연말연시", "the turn of the year");
+    if (has(/송구 ?영신|제야|올해 ?(의 ?)?마지막 ?날|한 ?해 ?(의 ?)?마지막 ?날/, /new year'?s eve|last day of the year/i)) return W(eve, add(eve, 1), "송구영신", "New Year's Eve", 0, 2);
+    if (has(/(올해|한 ?해|12월|송년)(의|을|를)? ?마지막 ?(주일|일요일)|송년 ?주일/, /last sunday of (the year|december)/i)) { const s = add(eve, -eve.getDay()); return one(s < TODAY ? add(s, 364) : s, "올해 마지막 주일", "the last Sunday of the year"); }
+    if (has(/연말|송년|12월 ?말|한 ?해(를|의)? ?(마무리|돌아)/, /year[- ]?end|end of (the|this) year/i)) return W(from(add(eve, -6)), eve, "연말", "the end of the year", 0, 1);
+    if (!has(/설날|구정|음력/, /lunar/i) && has(/새해|신년|연초|정초/, /new year/i)) return W(from(ny), add(ny, 13), "새해", "the new year");
+    if (has(/겨울 ?방학/, /winter (break|vacation)/i)) { const a = TODAY.getMonth() < 2 ? TODAY : from(at(Y, 11, 26)); return W(a, at(a.getMonth() === 11 ? a.getFullYear() + 1 : a.getFullYear(), 2, 0), "겨울방학", "the winter break"); }
+    if (has(/이번 ?주말/, /this weekend/i)) return W(add(SUNDAY, -1), SUNDAY, "이번 주말", "this weekend", 4, 7);
+    if (has(/(이번|다가오는|돌아오는) ?(주 ?)?(주일|일요일)(?!학교)/, /(this|coming) sunday/i)) return one(SUNDAY, "이번 주일", "this Sunday");
+    if (has(/다음 ?주 ?말/, /next weekend/i)) return W(add(SUNDAY, 6), add(SUNDAY, 7), "다음 주말", "next weekend", 4, 7);
+    if (has(/다음 ?(주 ?)?(주일|일요일)(?!학교)/, /next sunday/i)) return one(add(SUNDAY, 7), "다음 주일", "next Sunday");
+    if (has(/이번 ?주(?![가-힣])|이번 ?주(에|엔|안|중|내|까지|는|은|도|의|쯤)/, /this week\b/i)) return W(TODAY, SUNDAY, "이번 주", "this week", 0, 7);
+    if (has(/다음 ?주(?![가-힣])|다음 ?주(에|엔|안|중|내|까지|부터|는|은|도|의|쯤)/, /next week\b/i)) return W(add(SUNDAY, 1), add(SUNDAY, 7), "다음 주", "next week", 2, 3);
+    if (has(/이번 ?달|이달/, /this month/i)) return W(TODAY, at(Y, TODAY.getMonth() + 1, 0), "이번 달", "this month");
+    if (has(/다음 ?달|내달/, /next month/i)) return W(at(Y, TODAY.getMonth() + 1, 1), at(Y, TODAY.getMonth() + 2, 0), "다음 달", "next month");
+    return null; };
+  /* 여러 날에 걸쳐 조금씩 채우거나 모으는 활동: 절반이 지났으면 '지금 처음부터' 권하지 않아요. 여기에 적은 것은 그때에도 할 수 있는 부분이에요(feel-data.js의 steps에서). 빈 글은 '남은 부분이 따로 없음'이에요.
+     지시 글에 '처음부터는 늦었으니 남은 부분만 말하라'고 적었더니, AI가 오히려 구유 이야기만 하거나 '빈 마구간부터 시작해 보세요'라고 했어요(2026-12-23 실제 AI로 12가지를 물어봄).
+     그래서 당부하지 않고, 목록에서 그 줄 자체를 '그때 할 수 있는 것'으로 바꿔 보여 줘요(아래 line의 on) */
+  const SLOW = { manger: w => { const x = at(w.a.getFullYear() - (w.a.getMonth() < 6 ? 1 : 0), 11, 25); return [w.a <= x && L("구유에 아기 예수 인형을 성탄 아침에 눕히기", "laying the baby Jesus figure in the manger on Christmas morning"), w.b > x && L("동방박사 인형을 구유 쪽으로 조금씩 옮겨 1월 6일 주현절에 도착하게 하기", "moving the wise men a little closer each time so that they reach the manger on January 6, Epiphany")].filter(Boolean).join(L(" · ", "; ")); },
+    lentbox: () => L("부활절까지 남은 날 동안 나눌 몫을 모으기", "collecting something to share in the days left until Easter"), simbang: () => "" };
+  const MSD = 864e5, days = (a, b) => Math.round((b - a) / MSD), spell = (m, y) => FD.spell ? FD.spell(m, y) : null;
+  const past = (m, p) => !!SLOW[m.id] && TODAY >= p[0] && TODAY <= p[1] && days(p[0], TODAY) > days(p[0], p[1]) / 2, late = m => [TODAY.getFullYear() - 1, TODAY.getFullYear()].some(y => { const p = spell(m, y); return p && past(m, p); });
+  const flex = m => /무렵|주일|가까운|다른 때/.test(m.when || "") || /near|sunday|around|other times/i.test(m.when || "");   /* 그날이 아니어도 가까운 주일에 하는 행사인지(feel-data.js의 when) */
+  /* 물은 때에 맞는지와 놓는 차례(작을수록 앞): 0 그때 날짜가 드는 것 · 1 그때 한창인 것 · 1.5 많이 지났지만 바로 그날 할 일이 있는 것(성탄 아침의 아기 예수 · 끝 날) · 2 많이 지났지만 할 수 있는 부분이 남은 것 · 3 내일이면 끝나는 것 · 4 물은 때와 며칠 차이 나는 것 · 5 많이 지나 남은 부분이 없는 것 → [차례, 끝 날] */
+  const fitSpan = (m, w) => { let best = null; for (const y of new Set([w.a.getFullYear() - 1, w.a.getFullYear(), add(w.b, w.hi).getFullYear()])) { const p = spell(m, y), d = p ? p[0] : FD.dateIn(m, y), e = p ? p[1] : d, s1 = firstSun(m, y); let r = null; if (!d) continue;
+      if (s1 && s1 >= TODAY && s1 >= w.a && s1 <= w.b) r = days(w.a, s1) / 1e3;
+      else if (e < TODAY) continue;
+      else if (d <= w.b && e >= w.a) r = p ? (past(m, p) ? (!SLOW[m.id](w) ? 5 : days(w.a, w.b) <= 3 && ((+w.a <= +at(p[0].getFullYear(), 11, 25) && +w.b >= +at(p[0].getFullYear(), 11, 25)) || (+w.a <= +e && +w.b >= +e)) ? 1.5 : 2) : days(TODAY, e) <= 1 && days(w.a, w.b) > 3 ? 3 : 1) + Math.max(0, days(d, w.a)) / 1e4 : days(w.a, d) / 1e3;
+      else if (!p && d > w.b && d <= add(w.b, w.hi)) r = 4 + days(w.b, d) / 1e3;
+      else if (!p && d < w.a && d >= add(w.a, -w.lo) && flex(m)) r = 4.5 + days(d, w.a) / 1e3;   /* 이미 지난 날의 행사는 가까운 주일로 옮겨 할 수 있는 것만 */
+      if (r != null && (!best || r < best[0])) best = [r, e]; } return best; };
+  const sunAt = d => (x => x ? x.x.w.split(" · ")[0] : "")(SCENES.find(x => x.d && +x.d === +d));   /* 그 주일의 이름(성탄 후 첫 주일 …) */
+  /* AI에게 물은 때를 알려 주는 글: 짧게, 그때의 절기까지. '대림절이 지났다'고 적으면 AI가 그 말만 되풀이해서 그때의 절기만 적어요 */
+  const spanFact = sp => { const one = +sp.a === +sp.b, sun = add(sp.a, (7 - sp.a.getDay()) % 7), sn = days(sp.a, sp.b) <= 8 && sun <= sp.b ? sunAt(sun) : "", k = seasonOf(sp.a).key, sea = k === seasonOf(sp.b).key && SEASONS[k] ? SEASONS[k].name : "";
+    return L(`물은 때는 ${sp.t}(${dayLabel(sp.a)}${one ? (sn ? `, ${sn}` : "") : `~${dayLabel(sp.b)}`})이다.`, `The time they asked about is ${sp.t} (${dayLabel(sp.a)}${one ? (sn ? `, ${sn}` : "") : ` to ${dayLabel(sp.b)}`}).`)
+      + (sea ? L(` 그때의 절기: ${sea}.`, ` The church season then: ${sea}.`) : "") + (!one && sn ? L(` 그 사이의 주일: ${dayLabel(sun)}, ${sn}.`, ` The Sunday in that time: ${dayLabel(sun)}, ${sn}.`) : "")
+      + L(" 목록에는 그때 할 수 있는 것만 남겼고, 잘 맞는 것부터 놓았다.", " The list keeps only what can be done then, best first."); };
   const two = s => { const r = new Set(); String(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").split(" ").forEach(w => { for (let i = 0; i < w.length - 1; i++) r.add(w.slice(i, i + 2)); }); return r; };
   const shutOn = (p, d) => { const s = SHUT[p.id] || ""; return d === "일" ? p.sun === 0 || s.includes("일") : s.includes(d); };
   const inFeast = (m, k) => k === "thanks" ? m.id === "thanks" : (m.seasons || []).includes(k);
@@ -191,8 +252,11 @@ const make = (FD, en, opt) => {
   const callName = m => [m.name, borrow(m)].filter(Boolean).map(x => x.replace(/\s+/g, "")).filter(x => x.length >= 3);
   const list = ks => ks.map(regName).join(L(" · ", " and "));
   const DAYN = en ? { "일": "Sundays", "월": "Mondays", "화": "Tuesdays", "수": "Wednesdays", "목": "Thursdays", "금": "Fridays", "토": "Saturdays" } : { "일": "주일", "월": "월요일", "화": "화요일", "수": "수요일", "목": "목요일", "금": "금요일", "토": "토요일" };
+  /* 때는 가장 나중에 말한 것만: '올 연말 행사' 다음에 '그럼 새해에는요?' → 새해, 그다음 '30분 안에 할 수 있는 것은요?'도 새해(이어 묻는 말은 줄을 나눠 이어 둬요). 2026-12-23 */
+  const timeLine = q => { const l = q.split("\n"); return (l.length > 1 && l.reverse().find(x => { const f = flags(x); return spanOf(x) || f.feast.length || f.week; })) || q; };
   const narrow = (q, s) => {
-    let near = false, named = 0; const F = flags(q), flat = q.replace(/\s+/g, ""), lead = [], fact = [], gone = [], ids = [], want = new Set(s.kinds), push = l => l.forEach(x => { if (!ids.includes(x)) ids.push(x); });
+    let near = false, named = 0, win = null; const on = {}, F = flags(q), tq = timeLine(q), flat = q.replace(/\s+/g, ""), lead = [], fact = [], gone = [], ids = [], want = new Set(s.kinds), push = l => l.forEach(x => { if (!ids.includes(x)) ids.push(x); });
+    if (tq !== q) { const f = flags(tq); F.feast = f.feast; F.week = f.week; F.soon = f.soon; }
     if (want.has("go")) {
       const called = PLACES.filter(p => CALLED[p.id] ? CALLED[p.id].test(q) : flat.includes(p.name.replace(/\s+/g, ""))), regs = s.regions || []; named = called.length; let l = home, w = WALKS;
       if (s.abroad) { l = away.concat(regs.length ? home.filter(p => regs.includes(p.r)) : []); w = []; }
@@ -227,10 +291,20 @@ const make = (FD, en, opt) => {
         else { lead.length = fact.length = gone.length = 0; near = false; lead.push(L("휠체어나 유모차로 다닐 수 있는지는 아직 확인하지 못했어요. 지역을 고르시면 그곳의 전화번호와 함께 보여 드릴게요. 가기 전에 꼭 물어봐 주세요.", "We have not checked wheelchair or stroller access yet. Choose a region to see places with their phone numbers, and please ask before you go.")); } }
     }
     if (want.has("make")) {
-      const dated = MAKE.map(m => [m, when(m)]).sort((a, b) => (a[1] || 9e15) - (b[1] || 9e15)), called = MAKE.filter(m => callName(m).some(n => flat.includes(n))); let l = dated;
+      /* 하루 안에 끝나는 것은 맨 앞에 두지 않아요(준비할 틈이 없어요). 바로 그날을 물으면 아래 spanOf가 앞으로 가져와요 — 2026-12-23 */
+      const soonOver = ([m, d]) => (d || 9e15) - 0 + (till(m) && days(TODAY, d) <= 1 ? 10 * MSD : 0) + (d && late(m) ? 20 * MSD : 0);
+      const dated = MAKE.map(m => [m, when(m)]).sort((a, b) => soonOver(a) - soonOver(b)), called = MAKE.filter(m => callName(m).some(n => flat.includes(n))); let l = dated;
       const feast = F.feast.filter(k => dated.some(([m]) => inFeast(m, k)));
       const winter = feast.length && feast.every(k=>k==="advent"||k==="christmas");
-      if (feast.length && !(winter && (F.week || s.months.length))) { l = dated.filter(([m]) => feast.some(k => inFeast(m, k))); fact.push(L("아래 행사는 모두 물은 절기에 하는 것이다.", "Every event below belongs to the season they asked about.")); }
+      /* 물은 때에 맞는 것만: 꼭 맞는 것이 둘 이상이면 그것만 두고, 모자라면 많이 지났거나 내일 끝나는 것까지 넣어요. 그래도 셋이 안 되면 며칠 차이 나는 것으로 채워요.
+         AI는 목록에 있으면 고르기 때문에(12월 23일에 '이번 달'을 물으니 내일 끝나는 포사다스를 먼저 권했어요) 당부하지 않고 목록에서 빼요. 시간 · 나이 조건에 안 맞는 것도 먼저 빼요 */
+      const sp = spanOf(tq);
+      const fit = sp ? dated.map(([m]) => [m, ...(fitSpan(m, sp) || [null])]).filter(([m, r]) => r != null && fitsEvent(m, F) && (!feast.length || feast.some(k => inFeast(m, k)))).sort((x, y) => x[1] - y[1]).map(([m, r, d]) => [m, d, r]) : [];
+      let hit = fit.filter(x => x[2] < 2); if (hit.length < 2) hit = fit.filter(x => x[2] < 4); hit = hit.concat(fit.filter(x => x[2] >= 4 && x[2] < 5).slice(0, Math.max(0, 3 - hit.length))); if (hit.length < 2) hit = hit.concat(fit.filter(x => x[2] >= 5));
+      if (hit.length) { l = hit; win = sp; fact.push(spanFact(sp));
+        hit.forEach(([m, d, r]) => { if (r >= 1.5 && r < 3) on["m-" + m.id] = { can: SLOW[m.id](sp) }; else if (r >= 4 && r < 5) on["m-" + m.id] = { off: d }; });
+        if (sp.gone) lead.push(L(`올해 성탄 전 주일은 ${dayLabel(sp.gone)}이라 지났어요. 성탄절까지 할 수 있는 것을 골랐어요.`, `This year's Sunday before Christmas was ${dayLabel(sp.gone)}. Here is what still fits before Christmas.`)); }
+      else if (feast.length && !(winter && (F.week || s.months.length))) { l = dated.filter(([m]) => feast.some(k => inFeast(m, k))); fact.push(L("아래 행사는 모두 물은 절기에 하는 것이다.", "Every event below belongs to the season they asked about.")); }
       else if (F.week) { const y = dated.filter(([, d]) => d && d - F.week >= -8 * 864e5 && d >= add(TODAY, -2) && d - F.week <= 10 * 864e5); l = y.length ? y : dated.filter(([,d]) => !d); }
       else if (s.months.length) { let y = dated.filter(([m, d]) => { const e = till(m); if (!e) return inMonths(d, s.months); for (let x = TODAY; x <= e; x = at(x.getFullYear(), x.getMonth() + 1, 1)) if (inMonths(x, s.months)) return true; return false; }); const ahead = y.filter(([, d]) => !(d.getMonth() === TODAY.getMonth() && (d < TODAY || d.getFullYear() > TODAY.getFullYear()))); if (ahead.length >= 2) y = ahead;   /* 이번 달에 이미 지나 한 해 뒤에나 돌아오는 행사는 빼요 */
         const any = dated.filter(([, d]) => !d), mn = s.months.map(n => en ? at(2026, n - 1, 1).toLocaleString("en", { month: "long" }) : n + "월").join(L(" · ", ", "));
@@ -258,28 +332,32 @@ const make = (FD, en, opt) => {
     if (want.has("art") || s.ask) {
       let a = ART, c = SCENES; const feastOf = x => x.d && (F.feast.includes(seasonOf(x.d).key) || (F.feast.includes("thanks") && /추수감사|Thanksgiving/.test(x.x.w)));
       if (!s.ask) {
-        if (F.week) { const y = SCENES.filter(x => x.d && Math.abs(x.d - F.week) <= 4 * 864e5); if (y.length) { c = y; a = ART.filter(x => artSeason[x.id] === seasonOf(F.week).key); fact.push(L("아래 그림은 물은 주일에 맞는 것이다.", "The paintings below match the Sunday they asked about.")); } }
+        const sp = spanOf(tq), own = sp && SCENES.filter(x => x.d && x.d >= add(sp.a, -Math.min(sp.lo, 3)) && x.d <= add(sp.b, Math.min(sp.hi, 3)));   /* 그림도 행사와 같은 날짜로 (2026-12-23) */
+        if (own && own.length) { c = own; const ks = new Set(own.map(x => seasonOf(x.d).key)); a = ART.filter(x => ks.has(artSeason[x.id])); fact.push(L(`아래 그림은 물은 때(${sp.t})에 맞는 것이다.`, `The paintings below fit ${sp.t}.`)); }
+        else if (F.week) { const y = SCENES.filter(x => x.d && Math.abs(x.d - F.week) <= 4 * 864e5); if (y.length) { c = y; a = ART.filter(x => artSeason[x.id] === seasonOf(F.week).key); fact.push(L("아래 그림은 물은 주일에 맞는 것이다.", "The paintings below match the Sunday they asked about.")); } }
         else if (F.feast.length) { const y = SCENES.filter(feastOf); if (y.length) { c = y; a = ART.filter(x => F.feast.includes(artSeason[x.id])); } }
         else if (s.months.length) { const y = SCENES.filter(x => inMonths(x.d, s.months)), ks = new Set(y.map(x => seasonOf(x.d).key)); if (y.length) { c = y; a = ART.filter(x => ks.has(artSeason[x.id])); } } }
       push([...a.map(x => "a-" + x.id), ...c.map(x => "s-" + x.id)]);
     }
-    return { ids, lead: lead.join(" "), fact, gone, F, near, named, must: (F.access || (want.has("go") && s.regions.length > 0)) && ids.some(x => x.startsWith("p-")) };   /* must: AI가 비워도 사이트가 앞의 셋은 보여 줘요. 2026-12-15 18:52 지역을 물은 때도 더함 — 제주에 한 곳이 있는데도 AI가 '여행 정보라 안내하기 어렵다'고 한 번 비워서 */
+    return { ids, lead: lead.join(" "), fact, gone, F, near, named, on, win, must: (F.access || (want.has("go") && s.regions.length > 0)) && ids.some(x => x.startsWith("p-")) };   /* must: AI가 비워도 사이트가 앞의 셋은 보여 줘요. 2026-12-15 18:52 지역을 물은 때도 더함 — 제주에 한 곳이 있는데도 AI가 '여행 정보라 안내하기 어렵다'고 한 번 비워서 */
   };
 
   /* ---------- 3) 본 지시 글: 거른 목록만 ---------- */
   const TAG = en ? { craft: "craft", food: "food", music: "singing", out: "outdoors", share: "sharing", word: "story" } : { craft: "만들기", food: "음식", music: "노래", out: "바깥", share: "나눔", word: "이야기" };
-  const line = (id, full) => { const k = id.slice(0, 2), x = id.slice(2), bar = a => a.filter(Boolean).join(" | ");
+  const line = (id, full, on) => { const k = id.slice(0, 2), x = id.slice(2), bar = a => a.filter(Boolean).join(" | ");
     if (k === "p-") { const p = PLACES.find(y => y.id === x); return bar([id, p.name, p.area, KIND[x], p.abroad ? "" : p.kid ? L("어린이부터", "good for children") : L("청소년부터(어린아이에게는 미리 설명)", "teens and up (explain first to young children)"), p.sun === -1 ? L("주일은 전화로 확인", "call to check Sundays") : "", p.line, ...(full ? [p.feel, p.kids ? L("아이와: ", "with children: ") + p.kids : "", p.with ? L("함께 들를 곳: ", "nearby: ") + p.with : "", p.care ? L("조심: ", "note: ") + p.care : ""] : [])]); }
     if (k === "w-") { const w = WALKS.find(y => y.id === x); return bar([id, w.name, L("하루 길", "day walk"), regName(w.r), `${w.best} ${w.why}`, w.stops.map(y => y.n).join(" → "), full && w.before ? w.before.p : ""]); }
-    if (k === "m-") { const m = MAKE.find(y => y.id === x), b = borrow(m); return bar([id, m.name, m.title, m.branch, L("때: ", "when: ") + m.when + (when(m) ? ` (${whenTxt(m)})` : ""), m.time, ageT(m), (x => x ? L("성경: ", "Bible: ") + x : "")(m.bible || (window.QPBridge && QPBridge.feelPassage ? QPBridge.feelPassage("make", m.id, en) : "")), (TASTE[x] || []).map(t => TAG[t]).join("/"), b ? L("우리 교회식 이름: ", "name for our church: ") + b : "", ...(full ? [((FEEL[x] || [])[1] || (m.story || [])[0] || ""), L("뜻: ", "meaning: ") + m.root, m.q ? L("이런 물음에도: ", "also for the question: ") + m.q : "", m.care ? L("조심: ", "note: ") + cut(m.care, en ? 170 : 100) : ""] : [])]); }
+    if (k === "m-") { const m = MAKE.find(y => y.id === x), b = borrow(m), o = (on && on[id]) || {};
+      if (o.can) return bar([id, m.name, m.branch, L("때: ", "when: ") + whenTxt(m), L("그때 할 수 있는 것: ", "what can be done then: ") + o.can, ageT(m), L("뜻: ", "meaning: ") + m.root]);
+      return bar([id, m.name, m.title, m.branch, L("때: ", "when: ") + m.when + (when(m) ? ` (${whenTxt(m)}${leftTxt(m)})` : "") + (o.off ? L(" — 물은 때와 날짜가 다르니 고르면 이 날짜를 말한다", " — not the time they asked about, so say this date if you pick it") : ""), m.time, ageT(m), (x => x ? L("성경: ", "Bible: ") + x : "")(m.bible || (window.QPBridge && QPBridge.feelPassage ? QPBridge.feelPassage("make", m.id, en) : "")), (TASTE[x] || []).map(t => TAG[t]).join("/"), b ? L("우리 교회식 이름: ", "name for our church: ") + b : "", ...(full ? [((FEEL[x] || [])[1] || (m.story || [])[0] || ""), L("뜻: ", "meaning: ") + m.root, m.q ? L("이런 물음에도: ", "also for the question: ") + m.q : "", m.care ? L("조심: ", "note: ") + cut(m.care, en ? 170 : 100) : ""] : [])]); }
     if (k === "a-") { const a = ART.find(y => y.id === x); return bar([id, `「${a.title}」`, a.artist, artSeason[x] ? SEASONS[artSeason[x]].name : "", L("여는 물음: ", "opens the question: ") + a.q, ...(full ? [a.line, a.care ? L("조심: ", "note: ") + cut(a.care, en ? 160 : 90) : ""] : [])]); }
     const s = SCENES.find(y => y.id === x); return bar([id, `「${s.x.t}」`, s.x.a.split(" · ")[0], s.x.w + (s.d ? ` (${day(s.d)})` : ""), L("여는 물음: ", "opens the question: ") + s.x.q, ...(full ? [s.x.l, s.x.c ? L("조심: ", "note: ") + cut(s.x.c, en ? 160 : 90) : ""] : [])]); };
   /* 글자 한도 안에서: 물음과 가까운 것부터 자세히, 나머지는 짧게. 그래도 넘치면 덜 가까운 것부터 빠져요 */
-  const catalog = (ids, q, room) => { const qs = two(q), full = ids.map(id => line(id, true)), rank = ids.map((id, i) => [i, [...two(full[i])].filter(b => qs.has(b)).length]).sort((a, b) => b[1] - a[1] || a[0] - b[0]), out = {}; let used = 0;
-    for (const [i] of rank) { const s = line(ids[i], false); if (used + s.length + 1 > room) continue; out[i] = s; used += s.length + 1; }
+  const catalog = (ids, q, room, on) => { const qs = two(q), full = ids.map(id => line(id, true, on)), rank = ids.map((id, i) => [i, [...two(full[i])].filter(b => qs.has(b)).length]).sort((a, b) => b[1] - a[1] || a[0] - b[0]), out = {}; let used = 0;
+    for (const [i] of rank) { const s = line(ids[i], false, on); if (used + s.length + 1 > room) continue; out[i] = s; used += s.length + 1; }
     for (const [i] of rank) { if (!out[i]) continue; const d = full[i].length - out[i].length; if (d > 0 && used + d <= room) { out[i] = full[i]; used += d; } }
     return ids.map((_, i) => out[i]).filter(Boolean).join("\n"); };
-  const MAX = 15000, sunName = (x => x ? `, ${x.x.w.split(" · ")[0]}` : "")(SCENES.find(x => x.d && +x.d === +SUNDAY));
+  const MAX = 15000, sunName = (x => x ? `, ${x}` : "")(sunAt(SUNDAY));
   const prompt = (q, s, c, past, pins) => { const names = s.ask ? L("그림", "a painting") : s.kinds.filter(k => k !== "res").map(k => KO_OF[k]).join(L(" · ", ", "));
     const head = (en ? [
       `[Task] You are the helper of 'Art & Question Notes'. From the [List] below, choose what fits a Sunday school teacher's request (${names}). Write everything in English.`,
@@ -293,7 +371,7 @@ const make = (FD, en, opt) => {
       "- Do not give your own judgment on the Bible or doctrine. Do not praise anything as the best or perfect. Do not repeat a child's name or school.",
       s.solo ? `- They want other things too, but you handle only ${names}. The rest is answered separately, so do not mention it.` : "",
       s.kinds.includes("make") ? "- The events are things the teacher runs at church, not events held somewhere. Do not write that they 'are held' or 'take place'." : "",
-      `- Today is ${ymdNow}. The coming Sunday is ${day(SUNDAY)}${sunName}. The church season now: ${SEASONS[NOW.key].name}. Do not work out dates yourself.`].filter(Boolean)
+      `- Today is ${ymdNow}. ${c.win && !(SUNDAY >= c.win.a && SUNDAY <= c.win.b) ? "" : `The coming Sunday is ${day(SUNDAY)}${sunName}.`}${c.win ? "" : ` The church season now: ${seasonNow()}.`} Do not work out dates yourself.${c.win ? "" : " Pick something that ends today or tomorrow only if they ask about exactly that time."}`].filter(Boolean)
     : [`[할 일] 너는 '그림과 질문 노트'의 자료 도우미다. 교회학교 선생님이 찾는 것(${names})을 아래 [목록]에서 골라 건넨다.`,
       "- 목록은 사이트가 물음의 지역 · 때 · 나이에 맞춰 이미 거른 것이다. 목록에 있는 것만 말하고, 지어내지 않는다.",
       s.ask ? "- 선생님이나 아이의 물음과 같은 물음을 여는 그림이 있을 때만 1~2점 고른다. 없으면 picks를 비운다. 억지로 잇지 않는다." : "- 물음에 맞는 것을 1~4개 고른다. 맞는 것이 여럿이면 2~4개를 고른다. 맞는 것이 없으면 picks를 비운다.",
@@ -305,12 +383,12 @@ const make = (FD, en, opt) => {
       "- 성경 · 교리에 대한 판단을 직접 말하지 않는다. '최고' · '완벽한' 같은 말로 치켜세우지 않는다. 아이 이름 · 학교는 되풀이하지 않는다.",
       s.solo ? `- 선생님은 다른 것도 함께 찾지만 너는 ${names}만 맡는다. 나머지는 따로 답하니 그 이야기는 하지 않는다.` : "",
       s.kinds.includes("make") ? "- 행사는 어디에서 열리는 것이 아니라 선생님이 교회에서 직접 해 보는 활동이다. '열린다' · '참여한다'고 쓰지 않고 '해 본다'고 쓴다." : "",
-      `- 오늘은 ${ymdNow}이다. 다가오는 주일은 ${day(SUNDAY)}${sunName}이다. 지금 절기: ${SEASONS[NOW.key].name}. 날짜는 이 말과 목록만 따르고 따로 셈하지 않는다.`].filter(Boolean))
+      `- 오늘은 ${ymdNow}이다. ${c.win && !(SUNDAY >= c.win.a && SUNDAY <= c.win.b) ? "" : `다가오는 주일은 ${day(SUNDAY)}${sunName}이다.`}${c.win ? "" : ` 지금 절기: ${seasonNow()}.`} 날짜는 이 말과 목록만 따르고 따로 셈하지 않는다.${c.win ? "" : " 오늘이나 내일 끝나는 것은 물음이 바로 그때를 말할 때만 고른다."}`].filter(Boolean))
       .concat(c.fact.length ? [L("[사이트가 거른 조건] ", "[What the site filtered] ") + c.fact.join(" ")] : [], c.lead ? [L(`[사이트가 이미 선생님께 한 말] "${c.lead}" — say에서 되풀이하거나 뒤집지 않는다.`, `[What the site already told the teacher] "${c.lead}" Do not repeat or contradict it in say.`)] : [],
         pins && pins.length ? [L("[늘 함께 두는 곳] 물음에 아이가 다치거나 위험하다는 말, 죽고 싶다는 말, 오래 이어진 우울이 있을 때만 여기에서 골라 picks 맨 앞에 넣는다. 그런 말이 없으면 고르지 않고 이야기하지도 않는다.", "[Always here] Choose from these, and put them first in picks, only if the request says a child is being hurt or in danger, wants to die, or has long-lasting depression. Otherwise do not choose or mention them."), ...pins.map(p => p.line)] : [],
         [L('답은 JSON 하나: {"say":"","picks":[{"id":"","why":""}]}', 'Answer with one JSON object: {"say":"","picks":[{"id":"","why":""}]}'), "", L("[목록] (id | 이름 | 나머지 안내)", "[List] (id | name | details)")]).join("\n");
     const tail = (past && past.length ? `\n\n${L("[앞선 대화]", "[Earlier]")}\n${past.map((x, i) => `${i + 1}) ${L("선생님", "Teacher")}: ${x.q} → ${L("고른 것", "picked")}: ${x.names.join(", ") || L("없음", "none")}`).join("\n")}` : "") + `\n\n${L("[선생님의 물음]", "[Teacher's request]")}\n${q}`;
-    return head + "\n" + catalog(c.ids, q, MAX - head.length - tail.length - 1) + tail; };
+    return head + "\n" + catalog(c.ids, q, MAX - head.length - tail.length - 1, c.on) + tail; };
 
   /* ---------- 4) 답 다듬기 ---------- */
   const tidy = (j, c) => { const seen = new Set(), ok = new Set(c.ids), r = (j && Array.isArray(j.picks) ? j.picks : []).filter(p => p && typeof p.id === "string" && ok.has(p.id.trim()) && !seen.has(p.id.trim()) && seen.add(p.id.trim())).slice(0, 4).map(p => ({ it: item(p.id.trim()), why: p.why })).filter(p => p.it);
@@ -327,7 +405,7 @@ const make = (FD, en, opt) => {
   const NOT_MINE = L(/(드릴|추천할|도울|도와줄|소개할|다룰|답할|안내할|고를) 수(는|가)? ?없|범위가 아니|범위 밖|맡지 않/, /can(?:'|no)t (?:help|recommend|suggest|offer|provide|give|answer)|unable to|outside (?:what|my|the)/i), KINDW = L(/자료|영상|책|그림|곳|장소|행사|활동|나들이|유적/, /resource|video|book|painting|picture|place|trip|event|activit/i);
   const mine = t => sents(t).filter(x => !(NOT_MINE.test(x) && KINDW.test(x))).join("").trim();
   const lastW = n => { const w = String(n || "").split(" "), x = w[w.length - 1]; return !en && x.length >= 4 ? x : String(n || ""); };
-  const stray = (t, c, picks) => { if (!picks.length) return t; const on = picks.map(p => p.it.name).join(" "), off = c.ids.filter(id => !picks.some(p => p.it.id === id)).map(id => lastW((item(id) || {}).name)).filter(n => n.length >= 3 && !on.includes(n)), l = sents(t), y = l.filter(x => !off.some(n => x.includes(n))); return (y.length ? y : l).join("").trim(); };
+  const stray = (t, c, picks) => { if (!picks.length) return t; const on = picks.map(p => p.it.name).join(" "), off = c.ids.filter(id => !picks.some(p => p.it.id === id)).flatMap(id => { const n = String((item(id) || {}).name || ""); return [lastW(n), n.split(/\s·\s|[와과]\s/)[0]]; }).filter(n => n.replace(/\s/g, "").length >= 3 && !on.includes(n)), l = sents(t), y = l.filter(x => !off.some(n => x.includes(n))), r = (y.length ? y : l).join("").trim(); return y.length && y[0] !== l[0] ? r.replace(L(/^(이어서|그리고|그다음에?는?|그 다음에?는?|다음으로|마지막으로|또한?|이어)[,]?\s+/, /^(then|next|and|also|after that|finally)[,]?\s+/i), "") : r; };   /* 2026-12-23: 앞 문장을 뺀 자리에 '이어서 …'만 남던 것, '워치 나이트와 자유의 전야'를 '워치 나이트'로 줄여 말하면 못 알아보던 것 고침 */
 
   /* ---------- 답 카드 (갈래마다 모양이 달라요) ---------- */
   const noPic = '<span class="am-no" aria-hidden="true">✦</span>';
@@ -355,7 +433,7 @@ const make = (FD, en, opt) => {
     if (/(?:어른|교사|선생님|성인|인솔자)(?:이|가|는|은)?\s*(?:두|세|둘|[2-9])\s*(?:명|분|사람)?|(?:two|[2-9])\s*(?:adults|teachers|leaders)/i.test(q)) {
       base=base.replace(/(?:교사|선생님|성인|어른|인솔자)(?:이|가|는|은)?\s*(?:한\s*[명분]|1\s*[명인분]|혼자)|(?:저|나)?\s*혼자|(?:one|1|single)\s+(?:adult|teacher|leader)|alone/gi,"");
     }
-    return (base+" "+q).slice(-600);
+    return (base+"\n"+q).slice(-600);   /* 줄을 나눠 둬요: 때는 가장 나중 줄의 것을 읽어요(아래 lastTime) — 2026-12-23 */
   }
   const answer = ({ q, text, sort, past, post, sig, pins, onPart }) => {
     q=refinedQuestion(q,past?.at(-1));
