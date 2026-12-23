@@ -75,6 +75,44 @@ window.createFeelDesk = function({box,context,topics,inp,go,logEl,lim,soon,seaso
       +line(notes,'pc-reference','book','해설 참고');
   }
   // 공용 추천 카드의 한 문장 미리보기에서 뒤에 있는 안전 수칙도 빠지지 않게 한다.
+  /* 2026-12-23 지훈님 요청(22:44 '디자인 개선할만한 부분들 있을까요?' · 22:57 '네 배포부탁드려요'): 답변 카드.
+     카드를 누르면 준비 노트나 그림 이야기가 열리는데 그런 표시가 없었다. 무엇이 열리는지 단추로 알리고, 날짜 · 시간 · 나이는 첫 화면 카드처럼 나눠 적는다.
+     글과 사진은 ask-more.js가 만든 것을 그대로 쓴다(휴대폰과 자료 길잡이의 카드는 바꾸지 않는다). */
+  const OPENS={m:'준비 노트 보기',a:'그림 이야기 보기',s:'그림 이야기 보기',c:'코스 보기',p:'자세히 보기',w:'하루 길 보기'};
+  function dressCards(root) {
+    for(const it of root.querySelectorAll('.am-it:not(.pc-dressed)')){
+      const card=it.querySelector('.am-card'), id=it.dataset.am||'', label=OPENS[id[0]];
+      if(!card||!label)continue;
+      it.classList.add('pc-dressed');
+      if(/^[asc]-/.test(id))it.classList.add('pc-art');
+      const name=card.querySelector('b'), sub=card.querySelector('small');
+      const m=id[0]==='m'&&MAKE.find(x=>'m-'+x.id===id), at=m?sub.textContent.indexOf(m.time):-1;
+      if(at>0){
+        const ai='AI 그림 · ', all=sub.textContent;
+        let date=all.slice(0,at).replace(/ · $/,'');
+        if(all.startsWith(ai)){
+          date=date.slice(ai.length);
+          card.querySelector('.am-th').insertAdjacentHTML('beforeend','<span class="pc-ai">AI 그림</span>');
+        }
+        const [age,...rest]=all.slice(at+m.time.length).split(' · ').filter(Boolean);
+        name.insertAdjacentHTML('beforebegin','<span class="pc-date">'+esc(date)+'</span>');
+        sub.innerHTML='<span>'+svg('time')+esc(m.time)+'</span>'+(age?'<span>'+svg('group')+esc(age)+'</span>':'')+rest.map(v=>'<span>'+esc(v)+'</span>').join('');
+      }
+      // 절기 코스의 장면 그림은 새 탭에서 열어 하던 대화를 남긴다. '조심할 점'은 코스 쪽에서 쓰는 이름 그대로다.
+      const link=!card.dataset.open, care=link&&card.querySelector('.c');
+      if(care){
+        care.classList.add('pc-notices');
+        care.innerHTML='<span class="pc-care"><span class="pc-notice-label">'+svg('care')+'조심할 점</span> '+esc(care.textContent)+'</span>';
+      }
+      if(link){card.target='_blank';card.rel='noopener';}
+      let acts=it.querySelector('.am-acts');
+      if(!acts){acts=block('am-acts');it.append(acts);}
+      const text=label+(link?' <span aria-hidden="true">↗</span>':svg('next')), aria=' aria-label="'+esc(name.textContent+' '+label)+'"';
+      acts.insertAdjacentHTML('afterbegin',link
+        ? '<a class="pc-go" target="_blank" rel="noopener" href="'+esc(card.getAttribute('href'))+'"'+aria+'>'+text+'</a>'
+        : '<button type="button" class="pc-go" data-open="'+esc(card.dataset.open)+'"'+aria+'>'+text+'</button>');
+    }
+  }
   function labelCards(root) {
     for(const el of root.querySelectorAll('.am-card[data-open] .c:not(.pc-notices)')){
       const key=el.closest('.am-card').dataset.open;
@@ -299,6 +337,8 @@ window.createFeelDesk = function({box,context,topics,inp,go,logEl,lim,soon,seaso
       const line=block('pc-line');line.textContent=current?current.name+' 자료로 전환했어요.':'전체 자료에서 찾아요.';logEl.append(line);
     }
     historyKey=current?.key||'';
+    // 이어 묻기 단추는 마지막 답에만 남긴다. 누른 단추가 바로 아래 물음과 똑같은 글로 겹쳐 보였다 (2026-12-23)
+    for(const b of logEl.querySelectorAll('.qa-more [data-ask]'))b.hidden=true;
     chat=true;layout();
     requestAnimationFrame(scrollToQuestion);
   }
@@ -391,15 +431,20 @@ window.createFeelDesk = function({box,context,topics,inp,go,logEl,lim,soon,seaso
       }
     });
   }
+  // 지금 보는 자료와 상관없는 물음: 그림을 접는다. 여기서 바로 sync해 두면 뒤늦게 오는 변경 알림이 대화를 숨기지 않는다.
+  function part(){
+    if(firstShow || !context.current())return;
+    context.part();sync();
+  }
   function showChat(){
     if(firstShow || chat)return;
     chat=true;layout();
   }
   new MutationObserver(changes=>{
     for(const change of changes)for(const node of change.addedNodes){
-      if(node.nodeType===1)labelCards(node);
+      if(node.nodeType===1){dressCards(node);labelCards(node);}
     }
   }).observe(logEl,{childList:true,subtree:true});
   bindControls();
-  return {intro,beforeBubble,factsHtml,showChat};
+  return {intro,beforeBubble,factsHtml,showChat,part};
 };

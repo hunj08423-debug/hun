@@ -182,6 +182,7 @@
     const input=box.querySelector("textarea"), original=input.placeholder;
     const quick=box.querySelector("#qaSubjectQuick"), photo=row.querySelector("img");
     let current=null, detached=false, chosen=null, frame=0, recent=null, frozen=null, real=null;
+    let parted="";   // 답을 넓게 보려고 part()로 잠시 연결을 푼 자료
     const selector=".mo-feat,.mo-card,.ev-card,.scene,.gm-row,.gm-walk,.hero,.prow";
     function read(el) {
       const note=el===sheet;
@@ -255,7 +256,14 @@
       quick.hidden=!list.length;
     }
     const later=()=>{if(!box.hidden && !frame) frame=requestAnimationFrame(refresh);};
+    // part()로 푼 연결은 다른 자료 앞에 오면(도우미를 다시 열거나 노트를 열 때) 저절로 다시 잇는다. '전체 자료로'를 직접 누른 것은 그대로 둔다.
+    function wake() {
+      if(!parted) return;
+      const c=visible()[0];
+      if(c && c.key!==parted) {parted="";detached=false;}
+    }
     function host() {
+      wake();
       const parent=sheet.open ? sheet : document.body;
       if (fab.parentNode!==parent) {
         const focused=document.activeElement===input;
@@ -295,15 +303,19 @@
     addEventListener("resize",later);
     input.addEventListener("input",()=>{frozen=input.value.trim()?current:null;});
     menu.addEventListener("change",()=>{
-      chosen=menu.value;detached=!chosen;frozen=null;refresh();
+      chosen=menu.value;detached=!chosen;parted="";frozen=null;refresh();
       if(input.value.trim()) frozen=current;
     });
     cut.addEventListener("click",()=>{
-      detached=true;frozen=null;refresh();input.focus({preventScroll:true});
+      detached=true;parted="";frozen=null;refresh();input.focus({preventScroll:true});
     });
     host();
     return {...api, current:()=>current, refresh, host,
-      reset(){detached=false;frozen=null;chosen=null;refresh();},
+      reset(){detached=false;parted="";frozen=null;chosen=null;refresh();},
+      /* 2026-12-23 지훈님 요청(22:44 '디자인 개선할만한 부분들 있을까요?' · 22:57 '네 배포부탁드려요'): 연말 행사를 물어도 화면 절반이 '수태고지'로 남아 답이 좁은 칸에 눌렸다.
+         지금 보는 자료와 상관없는 물음이면 연결을 잠시 풀어 답을 넓게 본다. */
+      part(){if(!current)return;parted=current.key;detached=true;frozen=null;refresh();},
+      wake,
       sent(){frozen=null;},
       contextForSend(){refresh();return current;}
     };

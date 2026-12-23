@@ -198,6 +198,7 @@ html.qa-open:has(#qaBox.fm-event),html.qa-open:has(#qaBox.fm-event) body{overflo
   const seasonItems = () => { const k = CUR.key, c = k === "ordinary" || k === "pentecost" ? (TODAY.getMonth() < 4 ? "afterEpiphany" : "afterPentecost") : COURSE_OF[k], s = SEASONS[k], wk = M.SCENES.filter(x => x.d && x.d - TODAY >= -86400000 && x.d - TODAY <= 8 * 86400000)[0];
     return [wk ? item("s-" + wk.id) : s.art ? item("a-" + s.art) : null, item("c-" + c), ...MAKE.filter(m => (m.seasons || []).includes(k) && near(nextDate(m, TODAY), 60)).slice(0, 2).map(m => item("m-" + m.id))].filter(Boolean); };
   function quick(k) {
+    pcDesk?.part();   /* '다가오는 행사' · '이번 절기' · 지역은 지금 보는 그림과 상관없는 목록이라 넓게 보여 준다 (2026-12-23) */
     if (k === "soon") { const l = soon(45); add("me", esc(L("다가오는 행사를 보여 주세요", "Show me what's coming up"))); add("bot", say(l.length ? L("앞으로 한 달 반 안에 할 수 있는 행사예요.", "These events fall within the next six weeks.") : L("한 달 반 안에 정해진 행사는 없어요. 언제든 할 수 있는 활동부터 보여 드릴게요.", "Nothing is set for the next six weeks, so here are activities for any time.")) + cards(l.length ? l.slice(0, 4) : [item("m-illum"), item("m-treasure")].filter(Boolean))); }
     else if (k === "season") { const s = SEASONS[CUR.key].name; add("me", esc(L(`${s}에 볼 것을 보여 주세요`, `Show me ${s}`))); add("bot", say(L(`지금은 ${s}이에요. 코스와 그림, 곧 할 수 있는 행사를 놓았어요.`, `It is ${s} now. Here are a course, a painting, and events coming up.`)) + cards(seasonItems())); }
     else if (k.startsWith("r:")) { const r = k.slice(2), x = M.regionList(r); add("me", esc(L(`${x.n}에 가 볼 곳을 보여 주세요`, `Show me places in ${x.n}`)));
@@ -227,6 +228,8 @@ html.qa-open:has(#qaBox.fm-event),html.qa-open:has(#qaBox.fm-event) body{overflo
 
   /* ---------- 묻고 답하기 ---------- */
   const BOOKS = L(/영상|유튜브|책|도서|기사|자료집|누리집/, /video|youtube|book|article|website/i);   /* 영상 · 책을 찾는 물음은 곧장 자료 길잡이 도우미로 */
+  /* 2026-12-23 지훈님 요청(22:44 '디자인 개선할만한 부분들 있을까요?'): 화면의 그림을 가리키는 듯한 말이면 답을 못 찾아도 그림을 접지 않는다 */
+  const POINTS = /(^|\s)[이저그]\s+[가-힣]|누구|왼쪽|오른쪽|가운데|배경|무슨 뜻|왜 이렇게/;
   let busy = false, last = null, ctl = null;
   function partHtml(x) {
     const sy = x.say || (x.picks.length ? "" : L("아직 여기에 맞는 것이 없어요.", "Nothing here fits yet."));
@@ -254,6 +257,7 @@ html.qa-open:has(#qaBox.fm-event),html.qa-open:has(#qaBox.fm-event) body{overflo
     const key = (subject?.stamp || (nearby ? attached.key : ""))+"|"+keyOf(q); if (last && last.key === key && last.el.isConnected) { if (count(false)) { barRest(); return; } inp.value = ""; size(); pcDesk?.showChat(); mobile?.showChat(); logEl.scrollTop = Math.max(0, (last.el.previousElementSibling || last.el).offsetTop - 10); bar(L("조금 전에 답해 드린 물음이에요. 그 답을 다시 보여 드려요.", "You just asked this. Here is that answer again.")); return; }
     const no = count(true); if (no) { keep(); if (no === "day") bar(L("오늘은 AI가 답할 수 있는 만큼 다 답해 드렸어요. 위의 단추로는 계속 보실 수 있어요.", "That's all the AI can answer today. The buttons above still work."), true); else barRest(); return; }
     busy = true; barHide(); inp.value = ""; size(); go.disabled = true; const m = hide(q);
+    if (!subject && !nearby && !rs.length && (fromList || !POINTS.test(q))) pcDesk?.part();   /* 지금 보는 자료와 상관없는 물음: 그림을 접고 답을 넓게 (까닭은 feel-context.js의 part) */
     context.sent(); add("me", subjectText(subject || (nearby ? attached : null),q)); if (rs.length) add("bot", riskHtml(rs));
     const wait = add("bot wait", `<p class="qa-say">${L("이 방에서 고르는 중이에요…", "Looking through this room…")}<span class="qa-dots" aria-hidden="true"><i></i><i></i><i></i></span></p><button type="button" class="qa-stop" data-qa="stop">${L("멈추기", "Stop")}</button>`);
     const ct = ctl = new AbortController(); ct.end = w => { ct.why = w; ct.abort(); }; const late = setTimeout(() => ct.end("late"), WAIT); let j = null, err = "", sec = 0, why = "";
@@ -351,7 +355,7 @@ html.qa-open:has(#qaBox.fm-event),html.qa-open:has(#qaBox.fm-event) body{overflo
   new ResizeObserver(()=>{fit();alignArrows();}).observe(box);
   $q("#sheet").addEventListener("feel:subject",alignArrows);
   addEventListener("resize",alignArrows);
-  const open = () => { if (!box.hidden) return; still(); box.hidden = false; context.refresh(); fab.hidden = true; fab.setAttribute("aria-expanded", "true"); document.documentElement.classList.add("qa-open"); start(); if (!opened) { opened = true; intro(); logEl.scrollTop = 0; } size(); if (aiOff()) barOff(); else if (left()) barRest();
+  const open = () => { if (!box.hidden) return; still(); box.hidden = false; context.wake(); context.refresh(); fab.hidden = true; fab.setAttribute("aria-expanded", "true"); document.documentElement.classList.add("qa-open"); start(); if (!opened) { opened = true; intro(); logEl.scrollTop = 0; } size(); if (aiOff()) barOff(); else if (left()) barRest();
     mobile?.sync();
     if (FULL.matches) { try { history.pushState({ qaPanel: 1 }, ""); pushed = true; } catch (e) { pushed = false; } } else inp.focus({ preventScroll: true }); fit(); };
   const close = (pop, then) => { if (box.hidden) return; mobile?.leave(); keepWin(); box.hidden = true; fab.hidden = false; fab.setAttribute("aria-expanded", "false"); document.documentElement.classList.remove("qa-open","qa-full"); fit(); fab.focus({ preventScroll: true });
