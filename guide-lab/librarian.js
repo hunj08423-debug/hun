@@ -12,7 +12,9 @@ window.GUIDE_LIBRARIAN=async function({q,h,i,pool,ranks,semantic,relation,settle
  const body=d=>d.context.body||d.summary;
  const heading=d=>d.context.body?d.heading||d.title:'작품 전체 소개';
  const searchText=d=>[d.workName,heading(d),body(d)].join(' · ').slice(0,190);
- const query=[i.task,i.concept,i.carry||q].filter(Boolean).join(' ').slice(0,190);
+ // 2026-12-23 지훈님 요청(17:01 'BGE는 필요한 기능') 점검 — 예전에는 찾는 일·개념·질문을 길게 이어 붙여 보냈다. 그러면 BGE가 '오늘 점심 메뉴는 김치찌개입니다'에도
+ // 7.6점을 주는 식으로 모든 후보를 높게 매겨 순서가 우연에 가까웠다(맞는 자료가 무관한 자료보다 위에 온 비율 59%, 우연이면 50%). 대화의 맥락이 담긴 '찾는 일' 한 문장만 보내면 93%가 된다.
+ const query=(i.task||i.concept||i.carry||q).slice(0,190);
  const engine=window.GUIDE_RERANK;
  // 2026-12-23 지훈님 요청(17:01 'BGE는 필요한 기능 … 문제는 이제 시간이예요') — 사건을 맞춰 보고 하이쿠가 목록을 읽는 동안 BGE가 앞쪽 후보의 점수를 먼저 매긴다.
  // 점수는 (질문·맥락, 후보)마다 따로 정해지므로 순서를 앞당겨도 같다. 아래에서 정한 비교 목록에 새로 들어온 후보만 이어서 매긴다.

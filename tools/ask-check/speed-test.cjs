@@ -90,8 +90,8 @@ async function resume(){
      const found=await engine.rankAll(['하나','둘'])
      const early=env.GUIDE_RERANK.rank('질문',['가'])
      const event=await engine.rankAll(['사건'])
-     const match=await post('match'),review=await post('review')
-     return {say:[match.v,review.v,await early,found,event].join('|'),cards:[]}
+     const match=await post('match'),checked=await Promise.all([post('대조1'),post('대조2')])
+     return {say:[match.v,...checked.map(x=>x.v),await early,found,event].join('|'),cards:[]}
     }}
    },
    fetch:async(_,o)=>{fetches.push(o.body);if(gate?.has(o.body))await new Promise(noOp);return Response.json({v:o.body})},
@@ -116,11 +116,22 @@ async function resume(){
  const back=worker()({...data,ticket:{...ticket,queued:undefined}})
  await back.done
  assert.equal(back.seen.at(-1).type,'result')
- assert.equal(back.seen.at(-1).result.rows[0].turn.say,'match|review|bge:질문|kure-all:하나,둘|kure-all:사건')
- assert.deepEqual(fetches,['match','review']) // 이미 받은 답은 다시 보내지 않는다
+ assert.equal(back.seen.at(-1).result.rows[0].turn.say,'match|대조1|대조2|bge:질문|kure-all:하나,둘|kure-all:사건')
+ assert.deepEqual(fetches,['match','대조1','대조2']) // 이미 받은 답은 다시 보내지 않는다
  assert.deepEqual(back.seen.filter(e=>e.type==='rank').map(e=>e.kind),['bge']) // 끝난 KURE는 다시 돌리지 않는다
+ // 카드별 문장 대조를 한꺼번에 보낸 사이에 화면이 사라진 경우: 답이 온 카드는 두고 나머지만 다시 묻는다
+ rows.clear();fetches=[];gate=new Set(['대조2'])
+ const other={...data,ticket:{...ticket,token:'c'.repeat(64)},until:9999}
+ worker()(other)
+ for(let n=0;n<300&&!fetches.includes('대조2');n++)await tick()
+ await tick();await tick();assert.deepEqual(fetches,['plan 질문','match','대조1','대조2'])
+ gate=null;fetches=[]
+ const again=worker()({...other,ticket:{...other.ticket,queued:undefined}})
+ await again.done
+ assert.equal(again.seen.at(-1).result.rows[0].turn.say,'match|대조1|대조2|bge:질문|kure-all:하나,둘|kure-all:사건')
+ assert.deepEqual(fetches,['대조2']);assert(!again.seen.some(e=>e.type==='rank'))
 }
 ;(async()=>{
  await together();await warm();await resume()
- console.log('PASS 함께 돌리기 · 비교 목록 · BGE 재사용과 맥락별 재정렬 · 멈춤 · 빠진 파일 · 동시 요청 복구')
+ console.log('PASS 함께 돌리기 · 비교 목록 · BGE 재사용과 맥락별 재정렬 · 멈춤 · 빠진 파일 · 함께 보낸 요청 복구')
 })().catch(e=>{console.error(e);process.exitCode=1})

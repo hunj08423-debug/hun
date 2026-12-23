@@ -1212,7 +1212,7 @@ async function retrieve(i,q,h,signal,model,progress=()=>{},ahead=false){
  }
  const semantic=channels.length?'passages':Array.isArray(hits)?'works':false;
  if(!relational||semantic!=='passages'||!pool.length){
-  await events?.catch(()=>{}); // 하이쿠에게 보내는 요청은 언제나 하나씩이다.
+  await events?.catch(()=>{}); // 먼저 보낸 요청의 답을 받은 뒤 다음 단계로 간다.
   return {pool,ranks,semantic,relation};
  }
  async function relate(){
@@ -1773,6 +1773,13 @@ function checkRows(v,plan){
  }
  return pending;
 }
+// 2026-12-23 지훈님 요청(16:36 '시간이 오래걸려요') — 카드마다 근거가 따로여서, 카드별로 나눠 한꺼번에 대조한다. 묻는 내용은 같고, 기다리는 시간은 가장 긴 카드 하나만큼이다.
+async function assessCards(q,fields,signal,progress,model){
+ const groups=[...new Set(fields.map(f=>f.group))].map(n=>fields.filter(f=>f.group===n));
+ const audits=await Promise.all(groups.map(set=>assessSentences(q,set,signal,progress,model)));
+ const states=new Set(audits.map(a=>a.status).filter(s=>s!=='skip'));
+ return {calls:audits.reduce((n,a)=>n+a.calls,0),status:states.size>1?'partial':[...states][0]||'skip',rows:audits.flatMap(a=>a.rows)};
+}
 async function assessSentences(q,fields,signal,progress,model){
  const plan=proofPlan(fields);
  const audit={calls:0,status:'skip',rows:[]};
@@ -1780,7 +1787,7 @@ async function assessSentences(q,fields,signal,progress,model){
  signal.throwIfAborted();
  const input=proofRequest(q,plan);
  let result;
- // One review per answer. Budget and outage failures are distinct from unsupported claims.
+ // Budget and outage failures are distinct from unsupported claims.
  if(input.length>15000||plan.lines.length>40)audit.status='oversize';
  else{
   progress('자료에서 확인한 내용과 해석을 구분하고 있어요',undefined,3);
@@ -1824,7 +1831,7 @@ async function proofCards(answer,q,signal,progress,model){
   if(!src||!c.matched||!src.요지.includes(c.matched))return {...answer,proof:{calls:0,status:'unbound',rows:[]},say:[answer.say,'대조할 기록을 확인하지 못했어요.'].filter(Boolean).join(' ')};
   for(const kind of ['why','interpretation','application'])if(c[kind])fields.push({group,kind,text:c[kind],sources:[src]});
  }
- const proof=await assessSentences(q,fields,signal,progress,model);
+ const proof=await assessCards(q,fields,signal,progress,model);
  for(const f of fields)if(f.changed){
   const c=cards[f.group];
   c[f.kind]=f.value;

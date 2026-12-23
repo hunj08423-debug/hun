@@ -106,14 +106,15 @@ async function post(job,url,options){
  const previous=job.state.responses[key];
  if(previous)return Response.json(previous);
  job.ctrl.signal.throwIfAborted();
- if(job.replaying&&job.state.inflight&&job.state.inflight!==key)throw Error('changed');
- job.state.inflight=key;
+ // 이어받을 때는 답을 받지 못했던 요청부터 그대로 다시 보내는지 확인한다.
+ if(job.unanswered?.size&&!job.unanswered.delete(key))throw Error('changed');
+ job.state.inflight=[...new Set([...job.state.inflight||[],key])];
  await checkpoint(job);
  const response=await fetch(url,options);
  if(!response.ok)return response;
  const data=await response.json();
  job.state.responses[key]=data;
- delete job.state.inflight;
+ job.state.inflight=job.state.inflight.filter(k=>k!==key);
  await checkpoint(job);
  return Response.json(data);
 }
@@ -144,7 +145,9 @@ async function run(job,data){
    if(job.state.fingerprint!==fingerprint)throw Error('changed');
    job.saved=true;
    send(job,{type:'stored'});
-   job.replaying=true;
+   // 2026-12-23 지훈님 요청(16:36) — 문장 대조는 카드별로 한꺼번에 보내므로, 답을 기다리던 요청이 여럿일 수 있다.
+   job.unanswered=new Set([].concat(job.state.inflight||[]));
+   job.state.inflight=[];
   }else{
    if(resume&&ticket.queued!==true)throw Error('missing');
    job.state={fingerprint,responses:{},ranks:{}};
