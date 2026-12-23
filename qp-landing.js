@@ -667,7 +667,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   }
   /* ---------- 오늘의 질문 · 3초 연습 ----------
      '질문 듣기'를 누르면 아이의 질문이 문장 하나씩 자막처럼 떠오르고(문장마다 3~5초), 말이 끝나면 3초가 흘러가요(실전처럼).
-     → "어떻게 답하셨나요?" 방금 나온 말을 적어요(휴대폰은 자판 마이크로 말해도 돼요).
+     → "좋은 마음이면, 그 순간에 좋은 말이 나올까요?" 방금 나온 말을 적어요(휴대폰은 자판 마이크로 말해도 돼요).
      → AI를 쓸 수 있으면 아이가 AI로 대답하고, 세 번까지 주고받은 뒤 AI가 대화를 돌아봐요.
        '대화 주고받아 보기'와 같은 아이 역할, 보내기 전 안전 확인(규칙 + AI), 돌아보기 기준을 써요(index.html의 window.QPAI).
        AI를 쓸 수 없으면 적은 첫마디를 정해 둔 규칙으로 비춰 봐요(겉으로 보이는 신호만 찾는 참고예요).
@@ -1240,17 +1240,18 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
         const privacy = EN()
           ? (ai ? "Your reply goes to Claude AI for this conversation. This site does not save it." : "Your reply stays on this device.") + (keep ? " Past practice is saved in this browser." : "")
           : (ai ? "대화를 위해 답변을 AI(Claude)에 보내며, 사이트에는 저장하지 않아요." : keep ? "답변은 외부로 전송되지 않아요." : "답변은 전송하거나 저장하지 않아요.") + (keep ? " ‘지난 연습’은 이 기기에만 저장돼요." : "");
+        /* 2026-12-24 지훈님 요청(03:04): 휴대폰의 "어떻게 답하셨나요?"가 훈계하거나 따지는 말로 들릴 수 있어, 예전 문장(PC와 같은 글)으로 되돌림. 영어의 "What did you say?"도 같은 까닭으로 함께 바꿈. 문장이 길어져 '예시에서 고르기'는 단추 아래로 */
         h = `${kidSays(T.line)}
         <div class="nw-answer">
-          <div class="nw-answer-title">
-            <label class="nw-try-h nw-try-q" tabindex="-1" for="nwSaid">${EN() ? "What did you say?" : "어떻게 답하셨나요?"}</label>
-            <button class="nw-link" type="button" data-t="pickopen">${EN() ? "See examples" : "예시에서 고르기"}<span aria-hidden="true"> ›</span></button>
+          <div class="nw-answer-title nw-answer-ask">
+            <label class="nw-try-h nw-try-q" tabindex="-1" for="nwSaid">${EN() ? "If your heart is in the right place, will the right words come out in that moment?" : `좋은 마음이면, <span>그 순간에 좋은 말이 나올까요?</span>`}</label>
           </div>
           <textarea id="nwSaid" rows="3" maxlength="400" aria-describedby="nwPrivacy" placeholder="${EN() ? "Write your first response here." : "방금 한 말을 그대로 적어 보세요."}"></textarea>
           <div class="nw-answer-actions">
             <button class="btn" type="button" data-t="say" data-ai="${ai ? "1" : "0"}" disabled>${ai ? EN() ? `Reply to ${esc(T.call)}` : `${esc(T.call)}에게 말하기` : EN() ? "Review my answer" : "답변 돌아보기"}</button>
             <button class="btn ghost" type="button" data-t="none">말이 안 나왔어요</button>
           </div>
+          <button class="nw-link nw-answer-pick" type="button" data-t="pickopen">${EN() ? "See examples" : "예시에서 고르기"}<span aria-hidden="true"> ›</span></button>
           <p id="nwPrivacy" class="nw-small nw-muted">${privacy}</p>
         </div>`;
       } else {
