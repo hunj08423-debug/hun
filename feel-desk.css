@@ -148,6 +148,11 @@ html:has(#qaBox.pc-guide.max:not([hidden])){overflow:hidden}
 .pc-guide .pc-talking .qa-topics button{min-height:36px;padding:6px 10px;font-size:14px;gap:6px;border-radius:10px}
 .pc-guide #qaLog{padding:14px 3px 18px;gap:12px;scrollbar-width:thin}
 .pc-guide #qaLog .qa-say{background:var(--qc);color:var(--qi);border-radius:6px 16px 16px;font-size:16px;line-height:1.65}
+/* 2026-12-23 지훈님 요청(22:19 '이 아이콘이 문장을 가려요'): 위쪽 '.pc-guide :is(h3,h4,p,figure){margin:0}'이 대화 글의 바깥 여백까지 지워서,
+   등불(32px)이 첫 글자를 덮고 말풍선이 아래 카드에 붙었다. feel-ask.js에 정해 둔 원래 여백을 되돌린다. 등불이 없는 말풍선(두 갈래 답)은 들여 쓰지 않는다. */
+.pc-guide #qaLog .qa-b.say>.qa-say{margin-left:41px}
+.pc-guide #qaLog .qa-say:not(:last-child){margin-bottom:10px}
+.pc-guide #qaLog .qa-fine{margin:12px 2px 0}
 .pc-guide .pc-bound .am-its{grid-template-columns:1fr}
 .pc-guide .pc-line{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--leaf);font-size:14px}
 .pc-guide .pc-line:before,.pc-guide .pc-line:after{content:'';height:1px;background:#c9d2ca;flex:1}
