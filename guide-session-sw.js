@@ -68,7 +68,7 @@ function attach(job,port){
  job.port?.close();
  job.port=port;
  port.onmessage=({data})=>{
-  if(data.type==='ranked'&&job.waiting?.seq===data.seq)job.waiting.resolve(data.value);
+  if(data.type==='ranked')job.waiting.get(data.seq)?.resolve(data.value);
   if(data.type==='hold'){
    job.until=Math.min(Number(data.until)||0,Date.now()+ttl);
    if(job.until)checkpoint(job);
@@ -78,11 +78,12 @@ function attach(job,port){
  send(job,{type:'attached'});
  if(job.saved)send(job,{type:'stored'});
  if(job.last)send(job,job.last);
- if(job.waiting)send(job,job.waiting.request);
+ for(const {request} of job.waiting.values())send(job,request);
  if(job.final)send(job,job.final);
 }
 // CPU-heavy KURE and BGE keep using the existing device workers. When the
 // page is reclaimed, a new connection can service the same unfinished rank.
+// 2026-12-23 지훈님 요청(17:01 '문제는 이제 시간이예요') — BGE가 비교하는 동안 KURE도 찾을 수 있어, 기다리는 계산을 번호별로 따로 둔다.
 async function rank(job,kind,args){
  const signal=job.ctrl.signal;
  signal.throwIfAborted();
@@ -92,10 +93,9 @@ async function rank(job,kind,args){
  const value=await new Promise((resolve,reject)=>{
   const abort=()=>reject(signal.reason);
   signal.addEventListener('abort',abort,{once:true});
-  job.waiting={seq,request,resolve:value=>{signal.removeEventListener('abort',abort);resolve(value)}};
+  job.waiting.set(seq,{request,resolve:value=>{signal.removeEventListener('abort',abort);resolve(value)}});
   send(job,request);
- });
- job.waiting=null;
+ }).finally(()=>job.waiting.delete(seq));
  job.state.ranks[key]=value;
  await checkpoint(job);
  return value;
@@ -121,7 +121,7 @@ function runtime(job,data){
  const {catalog,records,ticket}=data;
  const scope={GUIDE_CATALOG:catalog,GUIDE_LIBRARY:{records},ASK_THREAD:self.ASK_THREAD,
   QP_SITE:{aiEndpoint:endpoint},guideFetch:(url,opts)=>post(job,url,opts),
-  ASK_HYBRID:{createForIds:()=>({status:ticket.kure?'ready':'idle',rank:text=>rank(job,'kure',[text])})},
+  ASK_HYBRID:{createForIds:()=>({status:ticket.kure?'ready':'idle',rank:text=>rank(job,'kure',[text]),rankAll:texts=>rank(job,'kure-all',[texts])})},
   GUIDE_RERANK:{enabled:()=>ticket.bge,rank:(text,docs)=>rank(job,'bge',[text,docs])}};
  createGuideFinder(scope);
  createGuideThread(scope);
@@ -189,7 +189,7 @@ self.addEventListener('message',event=>{
  if(existing){attach(existing,port);event.waitUntil(existing.done);return}
  if(data.probe){port.postMessage({type:'missing'});return}
  if(data.resume&&!(data.until>Date.now())){port.postMessage({type:'error'});return}
- const job={ctrl:new AbortController(),writes:Promise.resolve(),seq:0,until:Math.min(Number(data.until)||0,Date.now()+ttl)};
+ const job={ctrl:new AbortController(),writes:Promise.resolve(),seq:0,waiting:new Map(),until:Math.min(Number(data.until)||0,Date.now()+ttl)};
  tasks.set(token,job);
  job.timer=setTimeout(()=>{job.ctrl.abort();tasks.delete(token);remove(job)},ttl);
  attach(job,port);

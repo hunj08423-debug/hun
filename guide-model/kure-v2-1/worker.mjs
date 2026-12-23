@@ -1,8 +1,8 @@
 // Same-origin, explicit download only. This version does not share E5 consent.
 import meta from './manifest.mjs';
-import {create} from './search.mjs';
-import * as ort from '../e5-q8-v1/ort.wasm.min.mjs';
-const base=new URL('./',import.meta.url),assets=meta.parts;
+import {create} from './search.mjs?v=30a';
+// 2026-12-23 지훈님 요청(16:36) — 계산기를 바꿔 ONNX Runtime과 작은 그래프 세 개는 더 쓰지 않는다. 받아 둔 나머지 파일은 그대로 쓴다.
+const base=new URL('./',import.meta.url),assets=meta.parts.filter(([name])=>!/^(?:\.\.|(?:block|tail|score)\.bin$)/.test(name));
 const digest=async a=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",a)),x=>x.toString(16).padStart(2,'0')).join('');
 async function file(url) {
   const response=await fetch(url,{mode:"same-origin",redirect:"error"});
@@ -63,19 +63,14 @@ async function init({signature,ids,unit,download,cacheName}){
     }
   }
   await Promise.all([read(),read()]);
-  ort.env.wasm.numThreads=1;
-  ort.env.wasm.wasmPaths=new URL('../e5-q8-v1/',base).href;
-  ort.env.wasm.wasmBinary=files.get(assets[0][0]);
-  ort.env.logLevel='error';
-  rank=await create(ort,files,meta,ids,unit);
+  rank=await create(files,meta,ids,unit);
   self.postMessage({type:'ready',cached,count:ids.length,units:unit.ids.length});
 }
-let queue=Promise.resolve();
+const fail=e=>self.postMessage({type:'failed',reason:e.message?.slice(0,160)||'worker'});
+let started;
 self.onmessage=({data})=>{
-  queue=queue.then(async()=>{
-    if(data.type==='init')return init(data);
-    if(data.type==='query'&&typeof data.text==='string'){
-      self.postMessage({type:'rank',seq:data.seq,...await rank(data.text.slice(0,750))});
-    }
-  }).catch(e=>self.postMessage({type:'failed',reason:e.message?.slice(0,160)||'worker'}));
+  if(data.type==='init')started=init(data).catch(fail);
+  // 질문 여러 개를 기다리지 않고 받아 갈래마다 이어서 셈한다. 답은 seq로 구분한다.
+  if(data.type==='query'&&typeof data.text==='string')started?.then(()=>rank(data.text.slice(0,750)))
+    .then(result=>self.postMessage({type:'rank',seq:data.seq,...result})).catch(fail);
 };

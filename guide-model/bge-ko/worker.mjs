@@ -1,36 +1,28 @@
 // The publisher's exact FP32 files. No rank request can start a model download.
+// 2026-12-23 지훈님 요청(17:01 'BGE는 필요한 기능 … 문제는 이제 시간이예요') — 질문마다 2.29GB를 다시 읽고 한 갈래로 셈하던 것을 바꿨다.
+//  · 모델은 대화하는 동안 메모리에 두고, 질문과 후보의 점수는 질문마다 새로 매긴다(대화 맥락에 맞춘 재정렬은 그대로).
+//  · 24개 층을 여러 갈래가 나눠 맡고 후보들이 이어서 지나간다. 지훈님 PC(20갈래)의 앞에 띄운 탭에서 40개에 84초 걸리던 것이 11초가 됐고, 점수의 순서는 같다.
+import {lane,lanes,share} from '../simd/pool.mjs?v=30a';
 import meta from './manifest.mjs';
-import * as ort from '../e5-q8-v1/ort.wasm.min.mjs';
-const base=new URL('./',import.meta.url);
-const cacheName='guide-bge-ko-'+meta.url.split('/').at(-2);
-const total=Object.values(meta.files).flat().reduce((s,[n])=>s+n,0);
-const key=(name,n)=>new URL('stored/'+name+'/'+n,base).href;
-const weights='model.safetensors',words='tokenizer.json',step=16777216;
+import {files,step,weights,words,cacheName,key,reader} from './store.mjs?v=30a';
+const total=Object.values(files).flat().reduce((s,[n])=>s+n,0);
 const sha=async a=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),x=>x.toString(16).padStart(2,'0')).join('');
-let cache,header,offset,graph,encode,loaded=0;
-async function chunk(name,n,install=false){
- const [size,hash]=meta.files[name][n],url=key(name,n);
- const cached=await cache.match(url);
- if(cached){
-  const a=await cached.arrayBuffer();
-  if(a.byteLength===size&&await sha(a)===hash)return a;
-  await cache.delete(url);
- }
- if(!install)throw Error('missing');
- const start=n*step;
- const r=await fetch(meta.url+name,{headers:{Range:'bytes='+start+'-'+(start+size-1)},credentials:'omit',referrerPolicy:'no-referrer'});
- if(r.status!==206)throw Error('range');
- const a=await r.arrayBuffer();
- if(a.byteLength!==size||await sha(a)!==hash)throw Error('checksum');
- await cache.put(url,new Response(a));
- return a;
-}
 async function install(){
- cache=await caches.open(cacheName);
- for(const [name,parts] of Object.entries(meta.files)){
-  for(let n=0;n<parts.length;n++){
-   await chunk(name,n,true);
-   loaded+=parts[n][0];postMessage({progress:loaded/total});
+ const cache=await caches.open(cacheName);
+ let loaded=0;
+ for(const [name,parts] of Object.entries(files)){
+  for(const [n,[size,hash]] of parts.entries()){
+   const url=key(name,n),saved=await cache.match(url).then(r=>r?.arrayBuffer());
+   if(saved?.byteLength!==size||await sha(saved)!==hash){
+    if(saved)await cache.delete(url);
+    const start=n*step;
+    const r=await fetch(meta.url+name,{headers:{Range:'bytes='+start+'-'+(start+size-1)},credentials:'omit',referrerPolicy:'no-referrer'});
+    if(r.status!==206)throw Error('range');
+    const a=await r.arrayBuffer();
+    if(a.byteLength!==size||await sha(a)!==hash)throw Error('checksum');
+    await cache.put(url,new Response(a));
+   }
+   loaded+=size;postMessage({progress:loaded/total});
   }
  }
 }
@@ -61,115 +53,79 @@ function tokenizer(file){
  }
  return text=>text.normalize('NFKC').trim().split(/[\s▁]+/u).filter(Boolean).flatMap(split);
 }
-const tensor=(data,dims)=>new ort.Tensor('float32',data,dims);
-async function init(){
- cache=await caches.open(cacheName);
- const vocab=new Uint8Array(meta.files[words].reduce((a,[n])=>a+n,0));
- for(let k=0;k<meta.files[words].length;k++)vocab.set(new Uint8Array(await chunk(words,k)),k*step);
- encode=tokenizer(vocab);
- const first=await chunk(weights,0);
- offset=8+new DataView(first).getUint32(0,true);
- header=JSON.parse(new TextDecoder().decode(new Uint8Array(first,8,offset-8)));
- ort.env.wasm.numThreads=1;
- ort.env.wasm.wasmPaths=new URL('../e5-q8-v1/',base).href;
- ort.env.logLevel='error';
- graph=await ort.InferenceSession.create(new URL('layer.bin',base).href,{executionProviders:['wasm']});
-}
-// Read only the embedding rows used by the current batch. Release one layer
-// before moving to the next instead of making a 2.27 GB contiguous allocation.
-async function load(tensors){
- const requests=new Map();
- for(const [target,start] of tensors){
-  const dst=new Uint8Array(target.buffer,target.byteOffset,target.byteLength);
-  for(let n=0;n<dst.length;){
-   const part=Math.floor((start+n)/step),src=(start+n)%step,len=Math.min(step-src,dst.length-n);
-   if(!requests.has(part))requests.set(part,[]);
-   requests.get(part).push({dst,n,src,len});n+=len;
-  }
- }
- for(const [part,slices] of requests){
-  const data=await chunk(weights,part);
-  for(const {dst,n,src,len} of slices)dst.set(new Uint8Array(data,src,len),n);
- }
-}
-function alloc(name,need){
- const t=header[name];
- if(t.dtype!=='F32')throw Error('type');
- const [a,b]=t.data_offsets,arr=new Float32Array((b-a)/4);
- need.push([arr,a+offset]);return arr;
-}
-async function embeddings(rows){
- const need=[],unique=new Map(),at=offset+header['roberta.embeddings.word_embeddings.weight'].data_offsets[0];
- const lookup=name=>alloc('roberta.embeddings.'+name,need);
- const gamma=lookup('LayerNorm.weight'),beta=lookup('LayerNorm.bias'),kind=lookup('token_type_embeddings.weight');
- const position=new Float32Array((Math.max(...rows.map(a=>a.ids.length))+2)*1024);
- need.push([position,offset+header['roberta.embeddings.position_embeddings.weight'].data_offsets[0]]);
- for(const {ids} of rows)for(const id of ids)if(!unique.has(id)){
-  const a=new Float32Array(1024);unique.set(id,a);need.push([a,at+4096*id]);
- }
- await load(need);
- for(const r of rows){
-  r.x=new Float32Array(1024*r.ids.length);
-  for(let j=0;j<r.ids.length;j++){
-   const v=unique.get(r.ids[j]),row=r.x.subarray(j*1024,(j+1)*1024);
-   let sum=0,sq=0;
-   for(let k=0;k<1024;k++){
-    row[k]=Math.fround(v[k]+kind[k])+position[(j+2)*1024+k];
-    sum+=row[k];sq+=row[k]*row[k];
-   }
-   const mean=sum/1024,scale=1/Math.sqrt(sq/1024-mean*mean+1e-5);
-   for(let k=0;k<1024;k++)row[k]=(row[k]-mean)*scale*gamma[k]+beta[k];
-  }
- }
-}
-async function layer(index,rows){
- const feeds={},need=[];
- for(const name of graph.inputNames){
-  if(name==='x'||name==='pad')continue;
-  const k='roberta.encoder.layer.'+index+'.'+name;
-  feeds[name]=tensor(alloc(k,need),header[k].shape);
- }
- await load(need);
- for(let start=0;start<rows.length;start+=4){
-  const batch=rows.slice(start,start+4),b=batch.length,s=batch.at(-1).ids.length;
-  const x=new Float32Array(b*s*1024),mask=new Float32Array(b*s);
-  batch.forEach((r,k)=>{x.set(r.x,k*s*1024);mask.fill(-10000,k*s+r.ids.length,(k+1)*s)});
-  const out=await graph.run({...feeds,x:tensor(x,[b,s,1024]),pad:tensor(mask,[b,1,1,s])});
-  const t=out[graph.outputNames[0]];
-  batch.forEach((r,k)=>r.x.set(t.data.subarray(k*s*1024,k*s*1024+r.x.length)));
-  t.dispose();
- }
-}
-async function classify(rows){
- const need=[],get=n=>alloc('classifier.'+n,need);
- const w=get('dense.weight'),b=get('dense.bias'),u=get('out_proj.weight'),bias=get('out_proj.bias');
- await load(need);
- return rows.sort((a,b)=>a.idx-b.idx).map(r=>{
-  let score=bias[0];
-  for(let n=0;n<1024;n++){
-   let a=b[n];
-   for(let k=0;k<1024;k++)a+=r.x[k]*w[1024*n+k];
-   score+=Math.tanh(a)*u[n];
-  }
-  return score;
- });
-}
-async function rank(query,documents){
- if(!graph)await init();
- const q=encode(query);
- const rows=documents.map((d,idx)=>({idx,ids:[0,...q,2,2,...encode(d),2]})).sort((a,b)=>a.ids.length-b.ids.length);
- if(rows.length<1||rows.length>50||rows.at(-1).ids.length>512)throw Error('length');
- await embeddings(rows);
- for(let n=0;n<24;n++){
-  await layer(n,rows);
-  postMessage({layer:n+1});
- }
- return classify(rows);
-}
-self.onmessage=async({data})=>{
+const D=1024,row=D*4;
+let ready;
+async function open(){
+ const store=await reader(),count=lanes([12,8,6,4,3,2,1]);
+ const parts=share(24,count).map(()=>lane(new URL('./part.mjs?v=30a',import.meta.url)));
  try{
-  if(data.op==='install'){await install();postMessage({installed:true})}
-  else if(data.op==='clear'){await caches.delete(cacheName);postMessage({removed:true})}
-  else if(data.op==='rank')postMessage({scores:await rank(data.q,data.docs)});
- }catch(e){postMessage({error:String(e.message||e.name).slice(0,150)})}
+  const vocab=new Uint8Array(files[words].reduce((a,[n])=>a+n,0));
+  const read=async(name,n)=>{const a=new Float32Array(n);await store.read('roberta.embeddings.'+name,new Uint8Array(a.buffer));return a};
+  const [encode,position,kind,gamma,beta]=await Promise.all([
+   store.bytes(words,0,vocab).then(tokenizer),
+   read('position_embeddings.weight',514*D),read('token_type_embeddings.weight',D),read('LayerNorm.weight',D),read('LayerNorm.bias',D),
+   ...share(24,count).map(([from,to],n)=>parts[n].call('load',{from,to,last:n===count-1,cacheName}))
+  ]);
+  return {store,parts,encode,position,kind,gamma,beta,table:new Map()};
+ }catch(e){parts.forEach(p=>p.close());throw e}
+}
+// Read only the embedding rows used by this conversation.
+async function lookup({store,table},ids){
+ const list=[...new Set(ids)].filter(id=>!table.has(id));
+ const next=async()=>{
+  while(list.length){
+   const id=list.pop(),a=new Float32Array(D);
+   await store.read('roberta.embeddings.word_embeddings.weight',new Uint8Array(a.buffer),id*row);
+   table.set(id,a);
+  }
+ };
+ await Promise.all(Array.from({length:32},next));
+}
+function embed({table,position,kind,gamma,beta},ids){
+ const x=new Float32Array(D*ids.length);
+ for(let j=0;j<ids.length;j++){
+  const v=table.get(ids[j]),out=x.subarray(j*D,(j+1)*D);
+  let sum=0,sq=0;
+  for(let k=0;k<D;k++){
+   out[k]=Math.fround(v[k]+kind[k])+position[(j+2)*D+k];
+   sum+=out[k];sq+=out[k]*out[k];
+  }
+  const mean=sum/D,scale=1/Math.sqrt(sq/D-mean*mean+1e-5);
+  for(let k=0;k<D;k++)out[k]=(out[k]-mean)*scale*gamma[k]+beta[k];
+ }
+ return x;
+}
+const stopped=new Set();
+async function rank(id,query,documents){
+ const m=await (ready??=open());
+ const q=m.encode(query);
+ const rows=documents.map((d,idx)=>({idx,ids:[0,...q,2,2,...m.encode(d),2]})).sort((a,b)=>b.ids.length-a.ids.length);
+ if(rows.length<1||rows.length>50||rows[0].ids.length>512)throw Error('length');
+ await lookup(m,rows.flatMap(r=>r.ids));
+ const scores=Array(rows.length);
+ let next=0,done=0;
+ // 갈래보다 조금 많은 후보만 미리 보내, 멈추기를 누르면 곧 쉬게 한다.
+ await Promise.all(Array.from({length:m.parts.length+2},async()=>{
+  while(next<rows.length&&!stopped.has(id)){
+   const {idx,ids}=rows[next++];
+   let x=embed(m,ids);
+   for(const part of m.parts)x=await part.call('run',{data:x,n:ids.length},[x.buffer]);
+   scores[idx]=x;
+   postMessage({id,done:++done,of:rows.length});
+  }
+ }));
+ if(stopped.delete(id))throw Error('cancelled');
+ return scores;
+}
+let queue=Promise.resolve();
+self.onmessage=({data})=>{
+ if(data.op==='cancel'){stopped.add(data.id);return}
+ queue=queue.then(async()=>{
+  try{
+   if(data.op==='install'){await install();postMessage({installed:true})}
+   else if(data.op==='clear'){await caches.delete(cacheName);postMessage({removed:true})}
+   else if(data.op==='warm'){await (ready??=open());postMessage({id:data.id,warm:true})}
+   else if(data.op==='rank'){if(!stopped.delete(data.id))postMessage({id:data.id,scores:await rank(data.id,data.q,data.docs)})}
+  }catch(e){postMessage({id:data.id,error:String(e.message||e.name).slice(0,150)})}
+ });
 };

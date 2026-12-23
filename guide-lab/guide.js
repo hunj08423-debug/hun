@@ -330,6 +330,13 @@ const engine=window.ASK_HYBRID?.createForIds(()=>base,window.GUIDE_SEMANTIC,'KUR
 function warm(){
  if(engine?.preference==='on'&&!off()&&engine.status!=='fallback')return engine.warm();
 }
+// 2026-12-23 지훈님 요청(16:36 '시간이 오래걸려요') — 질문을 여러 표현으로 찾을 때 하나씩 기다리지 않고 한꺼번에 보낸다. 결과의 순서는 보낸 순서와 같다.
+async function rankAll(texts,signal){
+ if(engine.rankAll)return await engine.rankAll(texts,signal)||[];
+ const out=[];
+ for(const text of texts)out.push(await engine.rank(text,signal));
+ return out;
+}
 const names={unclear:'필요한 도움을 더 확인',explore:'관심 주제와 관련된 자료 찾기',listen:'이야기 듣기',support:'당사자를 위한 위로',daily:'일상 회복',prayer:'탄식과 기도',companion:'곁에서 돕기',grief:'사별 경험담',text:'본문 해설',theory:'신학적 논증',study:'학습과 수업',locate:'특정 자료나 대목 찾기',other:'다른 요청'};
 const whoNames={self:'본인이 볼 자료',helper:'곁에서 돕는 분',study:'학습·수업 준비',unknown:'독자 미확인'};
 const sources={marriage:'이혼에 관한 본문',job:'욥과 친구들의 논쟁',lament:'욥의 항의',help:'곁에서 돕기',prayer:'탄식과 기도',death:'사별',pain:'고통에 대한 논증',general:'일반 주제'};
@@ -1016,9 +1023,10 @@ async function eventPool(plan,eligible,signal){
  const buckets=[],global=new Map();
  // Only rank actual records. Generated text is a query, never an indexed fact.
  const usable=d=>!!d.context?.body&&eligible(d);
+ const ranked=await rankAll(queries,signal);
+ signal.throwIfAborted();
  for(const [n,text] of queries.entries()){
-  const result=await engine.rank(text,signal);
-  signal.throwIfAborted();
+  const result=ranked[n];
   if(!Array.isArray(result?.passages))return [];
   const lexical=window.LAB_FIND(text,[],usable,45).list.map(d=>d.id);
   const local=new Map();
@@ -1074,16 +1082,19 @@ function eventHits(raw,entries,events,eligible){
  }
  return hits;
 }
-async function eventSearch(q,i,eligible,ranks,signal,model,progress,trace){
- const works=relationWorks(eligible,ranks);
+// 어떤 사건을 찾을지 정하는 첫 요청.
+async function eventPlan(q,i,works,signal,model,progress,trace){
  const request=eventQuery(q,i,works);
- if(!request.limit)return [];
+ if(!request.limit)return null;
  progress('누가 어떤 일을 겪고 어떻게 행동했는지 살펴보고 있어요',undefined,1);
  trace.calls++;
  const raw=await model(request.input,signal,true);
  signal.throwIfAborted();
  const plan=parseEvents(raw,q,i,works.slice(0,request.limit));
- if(!plan){trace.state=Array.isArray(raw?.events)&&!raw.events.length?'no-event':'unconfirmed';return []}
+ if(!plan)trace.state=Array.isArray(raw?.events)&&!raw.events.length?'no-event':'unconfirmed';
+ return plan;
+}
+async function eventSearch(q,i,eligible,signal,model,progress,trace,plan){
  const offers=await eventPool(plan,eligible,signal);
  const {entries,input}=eventCompare(q,i,plan,offers);
  if(!entries.length){trace.state='empty';return []}
@@ -1103,7 +1114,7 @@ function weave(pool,ids,keep,limit){
  return [...merged].slice(0,limit);
 }
 
-async function retrieve(i,q,h,signal,model,progress=()=>{}){
+async function retrieve(i,q,h,signal,model,progress=()=>{},ahead=false){
  const selected=new Map(),prev=h.at(-1);
  const focus=window.ASK_THREAD.query({omit:i.omit},q);
  const task=i.task;
@@ -1140,7 +1151,10 @@ async function retrieve(i,q,h,signal,model,progress=()=>{}){
  const earlier=i.follow&&!i.broader?h.filter(t=>!t.safety&&t.calls!==0).slice(-3).map(t=>t.q).join(' ').slice(-260):'';
  const contextual=pure([q,earlier].filter(Boolean).join(' ')).slice(0,700)
  const channels=[],seen=new Set()
- let hits
+ const eligible=d=>!skip.has(d.work)&&permitted(d,i);
+ const relation={state:'off',calls:0,hits:[]};
+ const relational=!!model&&i.safety==='normal'&&i.demand==='open';
+ let hits,events
  if(engine?.status==='ready'){
   const purpose=i.focus?.찾는대목;
   const runs=[['combined',input],['original',contextual],['concept',concept],['practice',practice||''],...i.angles.map(x=>['angle',x])];
@@ -1148,12 +1162,25 @@ async function retrieve(i,q,h,signal,model,progress=()=>{}){
   // rewrites of the same question still count as one family in combine().
   for(const text of perspectives)runs.push([text===i.carry?'original':'angle',text]);
   if(purpose && norm(purpose).length>=10)runs.push(['angle',purpose]);
+  const asks=[]
   for(const [kind,value] of runs){
    const text=pure(value).trim(),k=norm(text)
    if(!k||seen.has(k))continue
    seen.add(k)
-   const res=await engine.rank(text,signal)
-   signal.throwIfAborted()
+   asks.push([kind,text])
+  }
+  // 2026-12-23 지훈님 요청(16:36) — 작품이 260개 이하이면 사건을 묻는 첫 요청의 내용이 검색 순위와 상관없이 같다. KURE가 찾는 동안 먼저 보낸다.
+  if(relational){
+   const works=relationWorks(eligible,[]);
+   if(works.length<=260){
+    events=eventPlan(q,i,works,signal,model,progress,relation);
+    events.catch(()=>{}); // 오류는 아래에서 기다릴 때 그대로 전한다.
+   }
+  }
+  const found=await rankAll(asks.map(([,text])=>text),signal)
+  signal.throwIfAborted()
+  for(const [n,[kind]] of asks.entries()){
+   const res=found[n]
    if(!res)break
    hits=res.works||res
    if(!res.passages)break
@@ -1170,7 +1197,6 @@ async function retrieve(i,q,h,signal,model,progress=()=>{}){
   if(seeds.includes(b))add(byId.get(a),60)
  }
  const initial=ordered().slice(0,7);
- const eligible=d=>!skip.has(d.work)&&permitted(d,i);
  const queries=[...new Set([focus,i.carry,task,input,i.terms.join(' '),contextual,...topics,...i.angles].map(pure).filter(Boolean))];
  const previous=i.follow&&!i.broader&&prev?[...prev.cards.map(x=>x.id),...docs.filter(d=>d.work===prev.work&&prev.refs?.includes(d.noteId)).map(d=>d.id)]:[];
  const {pool,ranks}=combine({classic:initial,channels,queries,eligible,previous});
@@ -1185,16 +1211,23 @@ async function retrieve(i,q,h,signal,model,progress=()=>{}){
   pool.splice(0,pool.length,...weave(pool,fav,6,32));
  }
  const semantic=channels.length?'passages':Array.isArray(hits)?'works':false;
- const relation={state:'off',calls:0,hits:[]};
- if(!model||semantic!=='passages'||i.safety!=='normal'||i.demand!=='open'||!pool.length)return {pool,ranks,semantic,relation};
- const hitsByRole=await eventSearch(q,i,eligible,ranks,signal,model,progress,relation);
- relation.hits=hitsByRole;
- const ids=hitsByRole.map(o=>o.id);
- if(!ids.length)return {pool,ranks,semantic,relation};
- // The first six fused hits are retained. Final grading sees the original question and the actual passages only.
- const combined=weave(pool,ids,6,32);
- const reranked=[...new Set([...ranks.slice(0,6),...ids,...ranks])];
- return {pool:combined,ranks:reranked,semantic,relation};
+ if(!relational||semantic!=='passages'||!pool.length){
+  await events?.catch(()=>{}); // 하이쿠에게 보내는 요청은 언제나 하나씩이다.
+  return {pool,ranks,semantic,relation};
+ }
+ async function relate(){
+  const plan=await(events||eventPlan(q,i,relationWorks(eligible,ranks),signal,model,progress,relation));
+  const hitsByRole=plan?await eventSearch(q,i,eligible,signal,model,progress,relation,plan):[];
+  relation.hits=hitsByRole;
+  const ids=hitsByRole.map(o=>o.id);
+  if(!ids.length)return {pool,ranks,semantic,relation};
+  // The first six fused hits are retained. Final grading sees the original question and the actual passages only.
+  const combined=weave(pool,ids,6,32);
+  const reranked=[...new Set([...ranks.slice(0,6),...ids,...ranks])];
+  return {pool:combined,ranks:reranked,semantic,relation};
+ }
+ // 사서는 사건을 맞춰 보는 동안 BGE를 먼저 시작할 수 있게 지금까지의 목록과 마지막 목록의 약속을 함께 받는다.
+ return ahead?{pool,ranks,semantic,relation,settled:relate()}:relate();
 }
 function delivery(i){return [readerDelivery(i),i.refine?(i.medium==='book'?'책만':i.medium==='video'?'영상만':''):'',mediaHint(i),limitText(i),i.repeat?'최신 조건만 적용하고 앞의 주제 유지':''].filter(Boolean).join(' · ')}
 function readerDelivery(i){
@@ -1580,10 +1613,11 @@ async function selectResponse(q,h,signal,progress,model=ask,safetyOnly=false,cho
   const read=chosen===proposed&&Array.isArray(raw.read)?raw.read.filter(id=>typeof id==='string'&&chosen.rec.notes.some(n=>n.id===id)).slice(0,8):[];
   return {discuss:chosen.rec.work,metadataOnly:raw.metadataOnly===true,read,intent:i};
  }
- const {pool,semantic,ranks,relation}=await retrieve(i,q,history,signal,model,progress);
+ const shelving=librarian&&i.safety==='normal'&&!i.dual&&i.demand!=='location';
+ const {pool,semantic,ranks,relation,settled}=await retrieve(i,q,history,signal,model,progress,!!shelving);
  if(signal.aborted)throw signal.reason;
- if(librarian&&i.safety==='normal'&&!i.dual&&i.demand!=='location'){
-  return librarian({q,h:history,i,pool,ranks,semantic,relation,model,signal,progress,byId,permitted,allowWork,verified,verifyFit,retrieve,visible,readingLabel});
+ if(shelving){
+  return librarian({q,h:history,i,pool,ranks,semantic,relation,settled,model,signal,progress,byId,permitted,allowWork,verified,verifyFit,retrieve,visible,readingLabel});
  }
  if(!pool.length){
   const say=i.personal?'말씀하신 상황에 맞는 도움을 담았다고 확인한 자료를 아직 찾지 못했어요. 지금 마음에 걸리는 이야기를 조금 더 들려주셔도 돼요.':'말씀하신 조건을 함께 만족하는 자료를 찾지 못했어요. 기억나는 표현이나 제목의 일부가 있다면 더 알려 주세요.';

@@ -119,7 +119,7 @@ const worker={
  console,URL,AbortController,clearTimeout,setTimeout,localStorage:{getItem:()=>'on'},
  location:{search:''},URLSearchParams,
  document:{getElementById:()=>({}),baseURI:'https://example.org/'},
- Worker:class {terminate(){}postMessage({q,docs}){seen.push([q,...docs]);this.onmessage({data:{scores:docs.map(t=>t.length)}})}}
+ Worker:class {terminate(){}postMessage({id,q,docs}){seen.push([q,...docs]);this.onmessage({data:{id,scores:docs.map(t=>t.length)}})}}
 }
 worker.window=worker
 vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../guide-lab/bge.js'),'utf8'),worker)

@@ -14,9 +14,12 @@ async function trial(scores,budget){
    assert.equal(opts[0].근거.whole,docs[50].summary)
    return {cards:raw.accepted.map(x=>byId.get(x.id))}
   }}
- let calls=0
+ let calls=0,compared=0
  w.GUIDE_RERANK={budget,enabled:()=>true,rank:async(q,rows)=>{
-  assert.equal(calls,1);assert.equal(rows.length,budget??40)
+  // 2026-12-23 — 하이쿠가 목록을 읽기 전에 앞쪽 후보를 먼저 비교하고, 고른 후보를 넣은 마지막 목록으로 순위를 정한다.
+  assert.equal(rows.length,budget??40)
+  if(!compared++){assert.equal(calls,0);return scores}
+  assert.equal(calls,1)
   assert(rows.some(row=>row.includes(docs[50].summary)));return scores
  }}
  args.model=async input=>{

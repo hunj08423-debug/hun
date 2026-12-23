@@ -92,7 +92,7 @@
         if(Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join("")!==passages.catalog)return fail("catalog");
         unit={ids:rows.map(row=>row[0]),sha256:passages.sha256,catalog:passages.catalog};
       }
-      worker=new Worker(new URL(kure?"guide-model/kure-v2-1/worker.mjs":"guide-model/rank-worker.mjs?v=20261218.1",document.baseURI),{type:"module"});
+      worker=new Worker(new URL(kure?"guide-model/kure-v2-1/worker.mjs?v=30a":"guide-model/rank-worker.mjs?v=20261218.1",document.baseURI),{type:"module"});
       worker.onerror=()=>fail("worker");
       worker.onmessageerror=()=>fail("message");
       worker.onmessage=({data})=>{
@@ -143,7 +143,7 @@
       return new Promise(resolve=>{
         const id=++seq;
         const abort=()=>finish(null);
-        const timeout=setTimeout(abort,kure?30000:passages?10000:1500);
+        const timeout=setTimeout(abort,kure?45000:passages?10000:1500);
         const finish=ids=>{
           if(!pending.delete(id))return;
           clearTimeout(timeout);
@@ -156,6 +156,8 @@
         try{worker.postMessage({type:"query",seq:id,text})}catch{abort()}
       });
     }
+    // 2026-12-23 지훈님 요청(16:36 '시간이 오래걸려요') — 한 질문을 여러 표현으로 찾을 때 하나씩 기다리지 않고 함께 보낸다.
+    const rankAll=(texts,signal)=>Promise.all(texts.map(text=>rank(text,signal)));
     async function remove() {
       if(status==="clearing")return;
       remember("later");
@@ -175,7 +177,7 @@
       warm:()=>prepare(false),download:()=>prepare(true),pause,remove,subscribe,
       later:()=>{if(!preference)remember("later")},
       sync(value){preference=value||"";if(preference!=="on")stop("idle")},
-      rank,releaseLater,supported,preferenceKey,model,
+      rank,rankAll,releaseLater,supported,preferenceKey,model,
       disable(){stop("idle");remember("later");emit()},
       get status(){return status},get reason(){return reason},get preference(){return preference},
       get progress(){return progress},get downloading(){return saving},get completed(){return completed}

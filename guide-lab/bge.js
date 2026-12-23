@@ -18,40 +18,80 @@ function paint(message){
  toggle.textContent=downloading?'설치 중단':mode==='on'?'끄기':mode==='off'?'다시 켜기':mode==='part'?'설치 이어 하기':'원본 설치';
  info.textContent=message||(mode==='on'?'원본으로 후보를 비교해요.':mode==='off'?'저장한 원본을 보관하고 있어요.':mode==='part'?'다시 시작하면 저장한 부분부터 확인해요.':'선택 사항이에요.');
 }
-function job(op,payload={},signal,progress){
+const address=()=>new URL('guide-model/bge-ko/worker.mjs?v=30a',document.baseURI);
+// 설치와 삭제는 끝나면 닫는 작업자가 맡는다. 설치를 멈추면 작업자째 닫는다.
+function job(op){
  return new Promise((resolve,reject)=>{
-  const worker=new Worker(new URL('guide-model/bge-ko/worker.mjs?v=24b',document.baseURI),{type:'module'});
+  const worker=new Worker(address(),{type:'module'});
   let timer;
-  const done=(value,err)=>{
-   clearTimeout(timer);signal?.removeEventListener('abort',cancel);
-   worker.terminate();stop=null;
-   if(err)reject(Error(err));else resolve(value);
+  const done=err=>{
+   clearTimeout(timer);worker.terminate();stop=null;
+   if(err)reject(Error(err));else resolve(true);
   };
-  const cancel=()=>done(null,'cancelled');
-  const watch=()=>{clearTimeout(timer);timer=setTimeout(()=>done(null,'timeout'),op==='rank'?600000:120000)};
-  stop=cancel;
-  if(signal?.aborted)return cancel();
-  signal?.addEventListener('abort',cancel,{once:true});
-  worker.onerror=()=>done(null,'worker');
-  worker.onmessageerror=()=>done(null,'response');
+  const watch=()=>{clearTimeout(timer);timer=setTimeout(()=>done('timeout'),120000)};
+  stop=()=>done('cancelled');
+  worker.onerror=()=>done('worker');
+  worker.onmessageerror=()=>done('response');
   worker.onmessage=({data:d})=>{
-   if(d.error)return done(null,d.error);
-   if(d.installed||d.removed||d.scores)return done(d.scores||true);
+   if(d.error)return done(d.error);
+   if(d.installed||d.removed)return done();
    if(d.progress){
     watch();meter.value=100*d.progress;
     const pct=Math.floor(meter.value)+'%';
     open.textContent='BGE 원본 설치 중 · '+pct;info.textContent='파일을 확인하고 저장하고 있어요. '+pct;
    }
-   if(d.layer&&d.layer%4===0)progress?.('BGE로 후보를 비교하고 있어요 · '+d.layer+'/24',undefined,2);
   };
-  watch();worker.postMessage({op,...payload});
+  watch();worker.postMessage({op});
  });
+}
+// 2026-12-23 지훈님 요청(17:01 'BGE는 필요한 기능 … 문제는 이제 시간이예요') — 질문마다 작업자를 새로 띄워 2.29GB를 다시 읽던 것을 바꿨다.
+// 대화하는 동안 모델을 메모리에 두고, 2분 동안 쓰지 않으면 KURE처럼 내려놓는다. 다시 올리는 1~2초는 하이쿠가 질문을 읽는 동안 지나간다.
+// 점수는 질문마다 그때의 대화 맥락으로 새로 매긴다.
+let engine=null,rest,seq=0;
+const calls=new Map();
+function close(why='closed'){
+ clearTimeout(rest);
+ engine?.terminate();engine=null;
+ for(const call of calls.values())call.end(why);
+}
+function ask(op,payload={},signal,progress){
+ if(!engine){
+  engine=new Worker(address(),{type:'module'});
+  engine.onerror=()=>close('worker');
+  engine.onmessageerror=()=>close('response');
+  engine.onmessage=({data:d})=>calls.get(d.id)?.on(d);
+ }
+ clearTimeout(rest);
+ return new Promise((resolve,reject)=>{
+  const id=++seq;
+  let timer;
+  const watch=()=>{clearTimeout(timer);timer=setTimeout(()=>close('timeout'),120000)};
+  const cancel=()=>{engine?.postMessage({op:'cancel',id});end('cancelled')};
+  function end(err,value){
+   if(!calls.delete(id))return;
+   clearTimeout(timer);signal?.removeEventListener('abort',cancel);
+   if(!calls.size&&engine)rest=setTimeout(close,120000);
+   if(err)reject(Error(err));else resolve(value);
+  }
+  calls.set(id,{end,on(d){
+   if(d.error)end(d.error);
+   else if(d.scores||d.warm)end(null,d.scores||true);
+   else{watch();if(d.done%4===0)progress?.('BGE로 후보를 비교하고 있어요 · '+d.done+'/'+d.of,undefined,2)}
+  }});
+  signal?.addEventListener('abort',cancel,{once:true});
+  watch();engine.postMessage({op,id,...payload});
+ });
+}
+function broke(e){
+ close();
+ set(e.message==='missing'?'part':'off');
+ paint(mode==='part'?'저장 파일이 부족해요. 다시 설치해 주세요.':'이번 기기에서 비교하지 못해 BGE를 껐어요. 다시 켤 수 있어요.');
 }
 // Cache only exact input pairs in this tab. Never persist questions in the model cache.
 const pairs=new Map();
 async function manage(op){
  if(busy)return;
- pairs.clear();
+ pairs.clear();close();
  if(!ready()){paint('이 환경에서는 원본을 저장하거나 실행할 수 없어요.');return}
  busy=op;meter.value=0;
  paint(op==='install'?'설치하는 동안 페이지를 열어 두세요.':'저장 파일을 삭제하고 있어요.');
@@ -74,20 +114,22 @@ $('bgeClose').onclick=()=>panel.close();
 toggle.onclick=()=>{
  if(busy==='install'){stop?.();return}
  if(busy)return;
- pairs.clear();
+ pairs.clear();close();
  if(mode==='on'||mode==='off'){set(mode==='on'?'off':'on');paint();return}
  manage('install');
 };
 remove.onclick=()=>manage('clear');
-window.GUIDE_RERANK={enabled,reset:()=>pairs.clear(),async rank(q,docs,signal,progress){
+window.GUIDE_RERANK={enabled,reset:()=>pairs.clear(),
+warm(){if(enabled()&&!engine)ask('warm').catch(e=>{if(e.message!=='closed'&&mode==='on')broke(e)})},
+async rank(q,docs,signal,progress){
  if(!enabled())return null;
  busy='rank';paint('기기에서 후보를 비교하고 있어요.');
- let message;
+ let failed;
  try{
   signal?.throwIfAborted();
   const key=text=>JSON.stringify([q,text]);
   const missing=[...new Set(docs.filter(text=>!pairs.has(key(text))))];
-  const values=missing.length?await job('rank',{q,docs:missing},signal,progress):[];
+  const values=missing.length?await ask('rank',{q,docs:missing},signal,progress):[];
   signal?.throwIfAborted();
   if(values?.length!==missing.length||!values.every(Number.isFinite))return null;
   missing.forEach((text,n)=>pairs.set(key(text),values[n]));
@@ -95,13 +137,8 @@ window.GUIDE_RERANK={enabled,reset:()=>pairs.clear(),async rank(q,docs,signal,pr
   while(pairs.size>150)pairs.delete(pairs.keys().next().value);
   return scores;
  }
- catch(e){
-  if(!signal?.aborted){
-   set(e.message==='missing'?'part':'off');
-   message=mode==='part'?'저장 파일이 부족해요. 다시 설치해 주세요.':'이번 기기에서 비교하지 못해 BGE를 껐어요. 다시 켤 수 있어요.';
-  }
-  return null;
- }finally{busy='';paint(message)}
+ catch(e){if(!signal?.aborted)failed=e;return null}
+ finally{busy='';if(failed&&failed.message!=='closed')broke(failed);else paint()}
 }};
 paint();
 if(new URLSearchParams(location.search).get('bge')==='1')window.addEventListener('load',()=>{if(!panel.open)panel.showModal()},{once:true});
