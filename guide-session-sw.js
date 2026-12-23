@@ -1,6 +1,8 @@
 // Dedicated to the guide. No fetch handler, page cache or server-side transcript.
 // Each request has isolated search state. The catalogue comes from the open guide.
 'use strict';
+// 2026-12-23 지훈님 요청(18:10 '실제로 써볼께요') — 새 판을 올리면, 열려 있던 길잡이 탭을 모두 닫지 않아도 다음 질문부터 새 판이 맡는다.
+self.addEventListener('install',()=>self.skipWaiting());
 self.window=self;
 importScripts('qp-guard.js','ask-thread.js','guide-lab/finder.js','guide-lab/thread.js',
  'guide-lab/librarian.js','guide-lab/guide.js','mere/reader.js','mere/continuity.js');
