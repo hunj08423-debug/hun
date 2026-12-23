@@ -53,6 +53,7 @@
 | `favicon.svg` | 브라우저 탭에 보이는 작은 아이콘 |
 | `og-image.png` | 카카오톡 등에 링크를 보낼 때 보이는 미리보기 그림 |
 | `worker.js` | AI 중계 서버 코드. Cloudflare에 붙여 넣는 용도이고, GitHub에 함께 올라가도 괜찮습니다 (비밀 정보 없음) |
+| `guide-lab/cloud.js` · `guide-model/cloud-1/` | 자료 길잡이의 **설치 없이 뜻으로 찾기** (2026-12-23). 검색 문장을 숫자로 바꾸는 일은 중계 서버(`worker.js`의 `?embed`)의 Cloudflare Workers AI가 하고, 자료 쪽 숫자는 `cloud-1` 폴더의 파일(약 2.7MB)로 받아 읽는 분의 기기에서 견줍니다. 자료를 더하거나 고쳤으면 `tools/guide-cloud/build.js` 맨 위 설명대로 다시 만듭니다. 하지 않아도 멈추지는 않고, 바뀐 대목만 기본 검색으로 찾습니다. 예전에 받아서 쓰던 KURE·BGE는 결과가 비슷해 화면에서 감췄고(12-23), 견줘 볼 때만 `guide-lab.html?pc=1`로 엽니다. 점검: `node tools/ask-check/cloud-test.cjs` |
 | `LICENSE` | 프로그램 코드의 라이선스 (MIT) |
 | `LICENSE-CONTENT.md` | 내용의 라이선스 (CC BY-SA 4.0)와 출처 표시 방법 |
 | `README.md` | 지금 읽고 계신 안내 |
@@ -101,7 +102,8 @@ GitHub Pages는 GitHub Free 계정의 **공개(Public) 저장소**에서 무료�
 3. **Hello World**로 시작하는 Worker를 고르고, 이름을 정한 뒤(예: `qp-ai`) **Deploy**를 누릅니다.
 4. **Edit code**를 누르고, 왼쪽 코드 창의 내용을 모두 지운 뒤 `worker.js`의 내용 전체를 붙여 넣고 **Deploy**를 누릅니다.
 5. Worker 화면의 **Settings** → **Variables and Secrets** → **Add**를 누릅니다. Type은 **Secret**, 이름은 `ANTHROPIC_API_KEY`, 값에는 1단계에서 복사한 키를 넣고 **Deploy**를 누릅니다.
-6. Worker 주소(`https://qp-ai.계정이름.workers.dev` 모양)를 브라우저 주소창에 넣어 엽니다. "API 키: 넣음"이 보이면 됩니다.
+6. **Settings** → **Bindings** → **Add**에서 **Workers AI**를 고르고 이름에 `AI`를 넣어 **Deploy**합니다. 자료 길잡이의 '뜻으로 찾기'에 쓰며, 하루 1만 뉴런까지 무료입니다(질문 하나에 1뉴런 안팎). 연결하지 않으면 이 기능만 꺼지고 나머지는 그대로 됩니다.
+7. Worker 주소(`https://qp-ai.계정이름.workers.dev` 모양)를 브라우저 주소창에 넣어 엽니다. "API 키: 넣음"과 "뜻으로 찾기: 켜짐"이 보이면 됩니다.
 
 ### 3. 사이트에 연결 (5분)
 
@@ -116,6 +118,7 @@ GitHub Pages는 GitHub Free 계정의 **공개(Public) 저장소**에서 무료�
 - **사이트 주소가 바뀌면**(자기 도메인 등): `worker.js` 맨 위 `ALLOWED_ORIGINS`의 주소를 새 주소로 바꿔 다시 Deploy합니다. 주소는 `https://`부터 도메인까지만 적습니다(뒤의 `/hun/` 같은 경로는 빼기).
 - **모델**: 기본은 가장 저렴한 Claude Haiku 5.5입니다. 돌아보기와 준비 카드를 더 꼼꼼하게 하려면 `worker.js`의 `MODEL_DEEP`을 `"claude-sonnet-5-5"`로 바꿉니다. 그 부분의 비용은 약 20배가 됩니다.
 - **횟수 제한(도배 막기)**: 중계 서버는 한 접속 주소에서 1분 40번 · 한 시간 120번 · 하루 400번까지, 똑같은 글은 10분에 20번까지 받고, 모든 방문자를 합쳐 하루 3,000번까지만 AI를 부릅니다. 숫자는 `worker.js` 위쪽 `DEFAULTS`에 있습니다. 교회 와이파이처럼 여러 사람이 한 주소를 쓰면 함께 셉니다.
+- **고칠 때는 GitHub의 `worker.js`를 먼저 고친 뒤 Cloudflare에 붙여 넣습니다.** 2026-12-17에 Cloudflare에서 바로 고치면서 12-15에 넣은 도배 막기가 빠진 적이 있습니다(12-23에 다시 합침).
 - **교사 모임처럼 여럿이 같은 와이파이로 쓰는 날**: Worker의 **Settings** → **Variables and Secrets**에 종류 **Text**, 이름 `PER_HOUR`, 값 `600`을 넣고 배포합니다. 1분 · 하루 · 똑같은 글 한도도 같은 배수(5배)로 함께 올라갑니다. 끝나면 그 줄을 지웁니다.
 - **자료 길잡이 도우미의 화면 쪽 한도**: 한 기기에서 1분 6번 · 10분 20번 · 하루 60번을 넘으면 잠깐 쉽니다(30초 → 2분 → 10분). 바로 앞과 같은 물음과 글자 없는 글은 AI를 부르지 않습니다. 숫자는 `library.html`의 `ASK_LIM`에 있습니다.
 

@@ -106,8 +106,10 @@ body:has(#hello[hidden]) footer{position:sticky;bottom:0;z-index:1;margin-inline
 #meaningState{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
 #meaning[open] #meaningState{width:auto;height:auto;left:18px;bottom:calc(100% + 13px);clip-path:none;z-index:2;background:white;color:var(--teal);font-weight:600}
 .popover{position:absolute;z-index:1;bottom:100%;left:-1px;padding:16px 16px 44px;width:min(100%,380px);color:#414b56;background:white;box-shadow:0 6px 28px #1025231f;border:1px solid var(--line);border-radius:16px}
-#meaningToggle{color:var(--teal);position:absolute;bottom:4px;right:15px}
-#meaning #bgeOpen{display:block;width:100%;margin-top:8px;padding:9px 0 3px;border-top:1px solid var(--line);text-align:left;font-size:.9rem;color:var(--teal)}
+/* 2026-12-23 지훈님 요청(18:42 '설치하는 과정 자체를 힘들어하거나 … 불편해 하시는 분들') — 설치하지 않아도 켜져 있으므로, 받아서 쓰는 두 가지는 설명 아래에 나란히 둔다. */
+#meaningOwn{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+#meaningOwn p{margin:0 0 4px}
+#meaningOwn button{display:block;width:100%;padding:7px 0;text-align:left;font-size:.9rem;color:var(--teal)}
 #bgePanel p{margin:12px 0;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
 #bgePanel progress{width:100%;accent-color:var(--teal)}
 #bgeStatus{font-weight:600;color:var(--teal)}

@@ -1,6 +1,6 @@
 // Shortlist records before asking for a grounded reading. The order is a hint, never evidence.
 function createGuideLibrarian(window){
-window.GUIDE_LIBRARIAN=async function({q,h,i,pool,ranks,semantic,relation,settled,model,signal,progress,byId,permitted,allowWork,verified,verifyFit,retrieve,visible,readingLabel}){
+window.GUIDE_LIBRARIAN=async function({q,h,i,pool,ranks,semantic,relation,settled,model,signal,progress,byId,permitted,allowWork,verified,verifyFit,retrieve,visible,readingLabel,compare}){
  const recent=h.slice(-4).filter(t=>!t.safety&&t.calls!==0).map(t=>({
   질문:t.q.slice(0,420),자료:[...new Set(t.cards.map(d=>d.workName))].slice(0,3),목적:t.intent?.task
  }));
@@ -31,8 +31,10 @@ window.GUIDE_LIBRARIAN=async function({q,h,i,pool,ranks,semantic,relation,settle
  // Look at every eligible candidate, including items that were not in the first screen.
  const rows=initial.map((d,k)=>[k+1,d.kind,searchText(d).slice(0,163)]);
  progress('하이쿠가 후보를 하나씩 읽고 있어요',undefined,2);
+ // 2026-12-23 지훈님 요청(18:42 '휴대폰에서도 비교적 빠른 답변이 가능하게끔') — BGE가 없는 기기에서는 '찾는 일' 한 문장과 뜻이 가까운 차례로 후보를 다시 정한다. 하이쿠가 목록을 읽는 동안 끝난다.
+ const near=compare&&!engine?.enabled()&&initial.length>1?compare(query,initial.map(d=>d.id),signal).catch(()=>null):null;
  const reviewPrompt=prefix+'[목록 검토] 각 후보에서 질문자에게 유용한 사건·행동·관점과 독자 조건을 확인한다. 제목만 비슷한 것은 제외한다. 작품 전체 소개도 주제의 근거다. keep에는 세부 근거를 읽을 후보 번호를 중요도순으로 최대 6개 적는다. 적절한 단서가 부족하면 query에 다른 구체적 장면이나 관점으로 검색할 문장을 쓴다. 충분하면 비운다. {"keep":[],"query":""}\n'+base+'\n'+JSON.stringify(rows);
- const reviewed=reviewPrompt.length<=14800?await model(reviewPrompt,signal,true):null;
+ const reviewed=reviewPrompt.length<=14800?await model(reviewPrompt,signal,'light'):null;
  if(reviewed)calls++;
  const keep=Array.isArray(reviewed?.keep)?reviewed.keep.filter(n=>Number.isInteger(n)&&initial[n-1]).slice(0,6).map(n=>initial[n-1]):[];
  let sorted=initial;
@@ -51,6 +53,9 @@ window.GUIDE_LIBRARIAN=async function({q,h,i,pool,ranks,semantic,relation,settle
    reranker='bge';
   }else reranker='fallback';
  }
+ const close=await near;
+ signal.throwIfAborted();
+ if(close?.some(Number.isFinite))sorted=initial.map((d,n)=>({d,v:close[n]??-1})).sort((a,b)=>b.v-a.v).map(x=>x.d);
  const additional=visible(reviewed?.query,120);
  let extra=[];
  if(additional&&additional!==q){
@@ -92,7 +97,7 @@ window.GUIDE_LIBRARIAN=async function({q,h,i,pool,ranks,semantic,relation,settle
   }
   return chosen;
  }
- const response=await model(prompt,signal,true);calls++;
+ const response=await model(prompt,signal,'light');calls++;
  let chosen=bind(response);
  if(!chosen.length&&(!Array.isArray(response?.picks)||response.picks.length||keep.length)){
   const retry=await model(prompt+'\n앞선 검토에서 놓친 대목을 독립적으로 한 번 더 대조한다. 번호와 연속 인용을 정확히 복사한다. 필수 조건이나 근거가 없으면 빈 배열을 유지한다.',signal,true);

@@ -469,7 +469,7 @@ function select(key){
  pcDesk?.select(work,h);
  $('target').hidden=$('shelf').hidden=!rec;
  $('scope').hidden=!!rec;
- $('meaning').hidden=!!rec||g.off()||!g.engine?.supported||!window.GUIDE_SEMANTIC;
+ $('meaning').hidden=!!rec||g.off()||!g.cloud&&!(g.engine?.supported&&window.GUIDE_SEMANTIC);
  if(rec){
   $('cover').replaceChildren(thumbnail(rec));
   $('title').textContent=rec.name;$('author').textContent=rec.author;
@@ -803,17 +803,24 @@ draft.addEventListener('input',()=>{
  sync();
 });
 draft.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229&&(!matchMedia('(pointer:coarse)').matches||e.ctrlKey||e.metaKey)){e.preventDefault();if(!active)$('chat').requestSubmit()}});
-if($('meaning')&&g.engine&&window.GUIDE_SEMANTIC){
- const e=g.engine,box=$('meaning'),toggle=$('meaningToggle'),state=$('meaningState');
+// 2026-12-23 지훈님 요청(18:42 'BEG를 깔고, KURE를 설치하는 과정 자체를 힘들어하거나, 불편해 하시는 분들이 있을 겁니다') — 뜻으로 찾기는 설치하지 않아도 켜져 있다.
+// 2026-12-23 지훈님 요청(19:48 'KURE와 BEG를 굳이 쓰는 메리트가 없어지지 않나요') — 받아서 쓰는 KURE와 BGE의 단추는 감추고, 이미 받아 둔 분에게만 지우는 단추를 보인다. 주소에 ?pc=1을 붙이면 예전 단추가 나온다.
+if($('meaning')&&g.engine&&(g.cloud||window.GUIDE_SEMANTIC)){
+ const e=g.engine,box=$('meaning'),toggle=$('meaningToggle'),state=$('meaningState'),ours=$('meaningOwn'),light=g.shared();
  function refresh(){
-  const pending=e.status==='loading',on=e.status==='ready';
-  box.hidden=!!work||g.off()||!e.supported;box.classList.toggle('on',on);box.classList.toggle('loading',pending);
-  state.textContent=on?'KURE-v2 켜짐':pending?'준비 중 '+e.progress+'%':e.status==='fallback'?'준비 실패 · 기본 검색 중':'꺼짐';
-  toggle.textContent=pending?'준비 중단':on?'끄기':e.status==='fallback'?'다시 준비':'켜기';
-  if(on)box.open=false;
+  const pending=e.status==='loading',own=e.status==='ready',on=own||!!g.cloud?.enabled(),kept=['on','partial'].includes(e.preference);
+  box.hidden=!!work||g.off()||!on&&!e.supported;box.classList.toggle('on',on&&!pending);box.classList.toggle('loading',pending);
+  state.textContent=own?'KURE-v2로 켜짐':pending?'KURE 준비 중 '+e.progress+'%':on?'켜짐':e.status==='fallback'?'준비 실패 · 기본 검색 중':'꺼짐';
+  toggle.textContent=light?'KURE 파일 삭제 · 389MB':pending?'준비 중단':own?'KURE 끄기':e.status==='fallback'?'KURE 다시 준비':kept?'KURE 켜기':'KURE 받기';
+  toggle.hidden=light&&!kept;
+  ours.hidden=light?!kept&&!window.GUIDE_RERANK?.installed?.():!e.supported;
+  $('meaningHelp').textContent=light?'예전에 받아 둔 KURE와 BGE는 이제 쓰지 않아요. 삭제하면 저장 공간이 늘어나요.':'PC에서는 모델을 받아 직접 계산할 수도 있어요. KURE-v2(약 389MB)로 찾은 결과는 설치하지 않을 때와 비슷하고, BGE(약 2.29GB)는 찾은 자료의 순서를 한 번 더 다듬어요.';
+  if(own)box.open=false;
  }
+ window.GUIDE_RERANK?.paint?.();
  toggle.onclick=async()=>{
   if(active)return;
+  if(light){await e.remove();refresh();return}
   if(e.status==='ready'||e.status==='loading'){e.disable();box.open=false;return}
   await e.download();refresh();
  };

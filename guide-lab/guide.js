@@ -327,15 +327,27 @@ function passageViews(docs){
 const view=passageViews(docs.filter(d=>!d.edition));
 if(window.GUIDE_SEMANTIC)window.GUIDE_SEMANTIC={entries:()=>view.rows,catalog:"259f781f637e92d5c4186666ed274546a56e6b914b41a43fc4ba005659291e72",sha256:"ee94fca0c5c2f7f41cedf8f1651bf73dd31c6ddb8173ee63cf6de4d8e2009afe"};
 const engine=window.ASK_HYBRID?.createForIds(()=>base,window.GUIDE_SEMANTIC,'KURE-v2');
+// 2026-12-23 지훈님 요청(18:42 'KURE를 설치하는 과정 자체를 힘들어하거나 … 휴대폰에서도 비교적 빠른 답변이 가능하게끔') — KURE를 받지 않은 기기에서는 설치 없이 뜻으로 찾는다(cloud.js). KURE 색인에 없는, 나중에 더한 자료도 함께 찾는다.
+const cloud=window.GUIDE_CLOUD?.(()=>[...view.rows,...passageViews(docs.filter(d=>d.edition)).rows.filter(([id])=>id[0]!=='~')])||null;
+const onDevice=()=>engine?.status==='ready';
+const byMeaning=()=>onDevice()||!off()&&!!cloud?.enabled();
+// 2026-12-23 지훈님 요청(19:48 '이러면 하이쿠가 제한되니까. KURE와 BEG를 굳이 쓰는 메리트가 없어지지 않나요') — 설치 없이 찾은 결과가 KURE와 비슷하고 기다리는 시간도 같아서,
+// 받아 둔 KURE와 BGE는 쓰지 않는다. 누구나 같은 방법으로 찾는다. 다시 견줘 보고 싶을 때만 주소 뒤에 ?pc=1을 붙이면 예전처럼 쓴다.
+const own=new URLSearchParams(globalThis.location?.search||'').get('pc')==='1';
+const shared=()=>!own&&!!cloud?.enabled();
 function warm(){
+ if(shared())return;
  if(engine?.preference==='on'&&!off()&&engine.status!=='fallback')return engine.warm();
 }
 // 2026-12-23 지훈님 요청(16:36 '시간이 오래걸려요') — 질문을 여러 표현으로 찾을 때 하나씩 기다리지 않고 한꺼번에 보낸다. 결과의 순서는 보낸 순서와 같다.
+// 2026-12-23 지훈님 요청(18:42) — KURE가 준비되지 않았거나 이번에 답하지 못하면 설치 없이 찾는다.
 async function rankAll(texts,signal){
- if(engine.rankAll)return await engine.rankAll(texts,signal)||[];
- const out=[];
- for(const text of texts)out.push(await engine.rank(text,signal));
- return out;
+ if(onDevice()){
+  const out=engine.rankAll?await engine.rankAll(texts,signal)||[]:[];
+  if(!engine.rankAll)for(const text of texts)out.push(await engine.rank(text,signal));
+  if(out.some(Boolean)||off()||!cloud?.enabled())return out;
+ }
+ return !off()&&await cloud?.rankAll(texts,signal)||[];
 }
 const names={unclear:'필요한 도움을 더 확인',explore:'관심 주제와 관련된 자료 찾기',listen:'이야기 듣기',support:'당사자를 위한 위로',daily:'일상 회복',prayer:'탄식과 기도',companion:'곁에서 돕기',grief:'사별 경험담',text:'본문 해설',theory:'신학적 논증',study:'학습과 수업',locate:'특정 자료나 대목 찾기',other:'다른 요청'};
 const whoNames={self:'본인이 볼 자료',helper:'곁에서 돕는 분',study:'학습·수업 준비',unknown:'독자 미확인'};
@@ -665,11 +677,13 @@ function widePrompt(q,h,i,pool,compact=false){
 `+JSON.stringify(request);
 }
 
+// 2026-12-23 지훈님 요청(18:42 '휴대폰에서도 비교적 빠른 답변이 가능하게끔') — 'light'는 하이쿠가 짧게 생각하고 답한다. 후보를 고르고 문장을 대조하는 단계에만 쓴다.
+// 질문을 읽는 단계는 그대로 깊게 생각한다. 짧게 하니 위험을 알리는 말의 근거를 옮겨 적지 못했다(두 번 가운데 두 번).
 async function ask(input,signal,review=false){
  if(!ready||off())throw Error('AI 연결이 꺼져 있습니다.');
  if(input.length>15000)throw Error('전송할 자료가 너무 깁니다. 질문을 조금 나눠 주세요.');
  let resp;
- try{resp=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',redirect:'error',cache:'no-store',body:JSON.stringify({input,tier:review?'deep':'quick',json:true}),signal:AbortSignal.any([signal,AbortSignal.timeout(review?90000:45000)])})}
+ try{resp=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',redirect:'error',cache:'no-store',body:JSON.stringify({input,tier:review==='light'?'light':review?'deep':'quick',json:true}),signal:AbortSignal.any([signal,AbortSignal.timeout(review?90000:45000)])})}
  catch(err){if(signal.aborted)throw err;throw Error(err.name==='TimeoutError'?'하이쿠 응답을 기다리는 시간이 길어졌습니다.':'중계 서버와 연결되지 않았습니다. 인터넷 연결을 확인해 주세요.')}
  const data=await resp.json().catch(()=>({}));
  if(!resp.ok){
@@ -1088,7 +1102,7 @@ async function eventPlan(q,i,works,signal,model,progress,trace){
  if(!request.limit)return null;
  progress('누가 어떤 일을 겪고 어떻게 행동했는지 살펴보고 있어요',undefined,1);
  trace.calls++;
- const raw=await model(request.input,signal,true);
+ const raw=await model(request.input,signal,'light');
  signal.throwIfAborted();
  const plan=parseEvents(raw,q,i,works.slice(0,request.limit));
  if(!plan)trace.state=Array.isArray(raw?.events)&&!raw.events.length?'no-event':'unconfirmed';
@@ -1100,7 +1114,7 @@ async function eventSearch(q,i,eligible,signal,model,progress,trace,plan){
  if(!entries.length){trace.state='empty';return []}
  progress('비슷한 장면을 실제 기록과 맞춰 보고 있어요',undefined,1);
  trace.calls++;
- const reply=await model(input,signal,true);
+ const reply=await model(input,signal,'light');
  signal.throwIfAborted();
  trace.examined=entries.length;
  const hits=eventHits(reply,entries,plan.events,eligible);
@@ -1155,7 +1169,7 @@ async function retrieve(i,q,h,signal,model,progress=()=>{},ahead=false){
  const relation={state:'off',calls:0,hits:[]};
  const relational=!!model&&i.safety==='normal'&&i.demand==='open';
  let hits,events
- if(engine?.status==='ready'){
+ if(byMeaning()){
   const purpose=i.focus?.찾는대목;
   const runs=[['combined',input],['original',contextual],['concept',concept],['practice',practice||''],...i.angles.map(x=>['angle',x])];
   // Separate searches for subject, reader action and the original need. Multiple
@@ -1524,7 +1538,8 @@ async function revisit(q,history,i,trace,grades,cards,draft,final,aspect,model,s
 
 async function selectResponse(q,h,signal,progress,model=ask,safetyOnly=false,choices=[],audience=null){
  const early=localProtection(q,h);if(early)return {...early,calls:0};
- warm();progress('대화의 맥락을 읽고 있어요');
+ warm();if(!onDevice()&&!off())cloud?.warm(); // 자료 쪽 숫자는 하이쿠가 질문을 읽는 동안 받아 둔다.
+ progress('대화의 맥락을 읽고 있어요');
  h=h.map(t=>t.calls===0?{...t,q:'',say:''}:t);
  const signalInfo=turnSignals(q,h);
  const librarian=window.GUIDE_LIBRARIAN;
@@ -1617,7 +1632,7 @@ async function selectResponse(q,h,signal,progress,model=ask,safetyOnly=false,cho
  const {pool,semantic,ranks,relation,settled}=await retrieve(i,q,history,signal,model,progress,!!shelving);
  if(signal.aborted)throw signal.reason;
  if(shelving){
-  return librarian({q,h:history,i,pool,ranks,semantic,relation,settled,model,signal,progress,byId,permitted,allowWork,verified,verifyFit,retrieve,visible,readingLabel});
+  return librarian({q,h:history,i,pool,ranks,semantic,relation,settled,model,signal,progress,byId,permitted,allowWork,verified,verifyFit,retrieve,visible,readingLabel,compare:!off()&&cloud?.enabled()?cloud.compare:null});
  }
  if(!pool.length){
   const say=i.personal?'말씀하신 상황에 맞는 도움을 담았다고 확인한 자료를 아직 찾지 못했어요. 지금 마음에 걸리는 이야기를 조금 더 들려주셔도 돼요.':'말씀하신 조건을 함께 만족하는 자료를 찾지 못했어요. 기억나는 표현이나 제목의 일부가 있다면 더 알려 주세요.';
@@ -1774,13 +1789,13 @@ function checkRows(v,plan){
  return pending;
 }
 // 2026-12-23 지훈님 요청(16:36 '시간이 오래걸려요') — 카드마다 근거가 따로여서, 카드별로 나눠 한꺼번에 대조한다. 묻는 내용은 같고, 기다리는 시간은 가장 긴 카드 하나만큼이다.
-async function assessCards(q,fields,signal,progress,model){
+async function assessCards(q,fields,signal,progress,model,note){
  const groups=[...new Set(fields.map(f=>f.group))].map(n=>fields.filter(f=>f.group===n));
- const audits=await Promise.all(groups.map(set=>assessSentences(q,set,signal,progress,model)));
+ const audits=await Promise.all(groups.map(set=>assessSentences(q,set,signal,progress,model,note)));
  const states=new Set(audits.map(a=>a.status).filter(s=>s!=='skip'));
  return {calls:audits.reduce((n,a)=>n+a.calls,0),status:states.size>1?'partial':[...states][0]||'skip',rows:audits.flatMap(a=>a.rows)};
 }
-async function assessSentences(q,fields,signal,progress,model){
+async function assessSentences(q,fields,signal,progress,model,note='자료에서 확인한 내용과 해석을 구분하고 있어요'){
  const plan=proofPlan(fields);
  const audit={calls:0,status:'skip',rows:[]};
  if(!plan.lines.length)return audit;
@@ -1790,9 +1805,9 @@ async function assessSentences(q,fields,signal,progress,model){
  // Budget and outage failures are distinct from unsupported claims.
  if(input.length>15000||plan.lines.length>40)audit.status='oversize';
  else{
-  progress('자료에서 확인한 내용과 해석을 구분하고 있어요',undefined,3);
+  progress(note,undefined,3);
   audit.calls=1;
-  try{result=await model(input,signal,true);audit.status='checked'}
+  try{result=await model(input,signal,'light');audit.status='checked'}
   catch(error){signal.throwIfAborted();audit.status='unavailable'}
   signal.throwIfAborted();
  }
@@ -1831,7 +1846,9 @@ async function proofCards(answer,q,signal,progress,model){
   if(!src||!c.matched||!src.요지.includes(c.matched))return {...answer,proof:{calls:0,status:'unbound',rows:[]},say:[answer.say,'대조할 기록을 확인하지 못했어요.'].filter(Boolean).join(' ')};
   for(const kind of ['why','interpretation','application'])if(c[kind])fields.push({group,kind,text:c[kind],sources:[src]});
  }
- const proof=await assessCards(q,fields,signal,progress,model);
+ // 2026-12-23 지훈님 요청(18:42 '휴대폰에서도 비교적 빠른 답변이 가능하게끔') — 문장을 대조하는 5~9초 동안, 이미 고른 자료의 제목을 먼저 보여 드린다.
+ const titles=[...new Set(cards.map(c=>c.workName))];
+ const proof=await assessCards(q,fields,signal,progress,model,'고른 자료 · ‘'+titles[0]+'’'+(titles.length>1?' 외 '+(titles.length-1)+'개':'')+'. 설명이 자료와 맞는지 확인하고 있어요');
  for(const f of fields)if(f.changed){
   const c=cards[f.group];
   c[f.kind]=f.value;
@@ -1869,6 +1886,6 @@ async function respond(q,h,signal,progress,model=ask,...args){
  if(!answer?.cards?.length)return finish(answer);
  return finish(await proofCards(answer,q,signal,progress,model));
 }
-window.GUIDE_CHAT={respond,verified,durationSeconds,proofReading,localProtection,safe,ready,off,warm,names,whoNames,engine,groupCards};
+window.GUIDE_CHAT={respond,verified,durationSeconds,proofReading,localProtection,safe,ready,off,warm,names,whoNames,engine,cloud,shared,groupCards};
 }
 if(typeof ServiceWorkerGlobalScope==='undefined')createGuideSearch(window);

@@ -4,7 +4,7 @@
 // 2026-12-23 지훈님 요청(18:10 '실제로 써볼께요') — 새 판을 올리면, 열려 있던 길잡이 탭을 모두 닫지 않아도 다음 질문부터 새 판이 맡는다.
 self.addEventListener('install',()=>self.skipWaiting());
 self.window=self;
-importScripts('qp-guard.js','ask-thread.js','guide-lab/finder.js','guide-lab/thread.js',
+importScripts('qp-guard.js','ask-thread.js','guide-lab/cloud.js','guide-lab/finder.js','guide-lab/thread.js',
  'guide-lab/librarian.js','guide-lab/guide.js','mere/reader.js','mere/continuity.js');
 const tasks=new Map(),ttl=30*60*1000,encoder=new TextEncoder();
 const endpoint='https://ap-ai.hunji08423.workers.dev';
@@ -86,21 +86,32 @@ function attach(job,port){
 // CPU-heavy KURE and BGE keep using the existing device workers. When the
 // page is reclaimed, a new connection can service the same unfinished rank.
 // 2026-12-23 지훈님 요청(17:01 '문제는 이제 시간이예요') — BGE가 비교하는 동안 KURE도 찾을 수 있어, 기다리는 계산을 번호별로 따로 둔다.
-async function rank(job,kind,args){
- const signal=job.ctrl.signal;
- signal.throwIfAborted();
+function rank(job,kind,args){
+ return once(job,kind,args,()=>{
+  const {signal}=job.ctrl,seq=++job.seq,request={type:'rank',kind,args,seq};
+  return new Promise((resolve,reject)=>{
+   const abort=()=>reject(signal.reason);
+   signal.addEventListener('abort',abort,{once:true});
+   job.waiting.set(seq,{request,resolve:value=>{signal.removeEventListener('abort',abort);resolve(value)}});
+   send(job,request);
+  }).finally(()=>job.waiting.delete(seq));
+ });
+}
+// 이어받은 검색이 같은 후보로 계속되도록, 한 번 정한 순서는 다시 계산하지 않는다.
+async function once(job,kind,args,work){
+ job.ctrl.signal.throwIfAborted();
  const key=await digest(JSON.stringify([kind,args]));
  if(Object.hasOwn(job.state.ranks,key))return job.state.ranks[key];
- const seq=++job.seq,request={type:'rank',kind,args,seq};
- const value=await new Promise((resolve,reject)=>{
-  const abort=()=>reject(signal.reason);
-  signal.addEventListener('abort',abort,{once:true});
-  job.waiting.set(seq,{request,resolve:value=>{signal.removeEventListener('abort',abort);resolve(value)}});
-  send(job,request);
- }).finally(()=>job.waiting.delete(seq));
+ const value=await work();
  job.state.ranks[key]=value;
  await checkpoint(job);
  return value;
+}
+// 2026-12-23 지훈님 요청(18:42 '휴대폰에서도 비교적 빠른 답변이 가능하게끔') — 설치 없이 뜻으로 찾는 일은 화면을 거치지 않고 여기서 한다. 휴대폰 화면이 잠시 꺼져도 이어진다.
+function meaning(job,rows){
+ const cloud=createGuideCloud({endpoint,rows}),{signal}=job.ctrl;
+ return {...cloud,rankAll:texts=>once(job,'cloud',[texts],()=>cloud.rankAll(texts,signal)),
+  compare:(text,ids)=>once(job,'near',[text,ids],()=>cloud.compare(text,ids,signal))};
 }
 async function post(job,url,options){
  if(url!==endpoint||options.method!=='POST')throw Error('endpoint');
@@ -125,6 +136,7 @@ function runtime(job,data){
  const scope={GUIDE_CATALOG:catalog,GUIDE_LIBRARY:{records},ASK_THREAD:self.ASK_THREAD,
   QP_SITE:{aiEndpoint:endpoint},guideFetch:(url,opts)=>post(job,url,opts),
   ASK_HYBRID:{createForIds:()=>({status:ticket.kure?'ready':'idle',rank:text=>rank(job,'kure',[text]),rankAll:texts=>rank(job,'kure-all',[texts])})},
+  GUIDE_CLOUD:rows=>meaning(job,rows),
   GUIDE_RERANK:{enabled:()=>ticket.bge,rank:(text,docs)=>rank(job,'bge',[text,docs])}};
  createGuideFinder(scope);
  createGuideThread(scope);

@@ -7,16 +7,20 @@ const pref='guide.bge.fp32.2aca5884';
 let mode='',busy='',stop;
 try{mode=localStorage.getItem(pref)||''}catch{}
 const set=v=>{mode=v;try{if(v)localStorage.setItem(pref,v);else localStorage.removeItem(pref)}catch{}};
-const enabled=()=>mode==='on'&&!busy;
+// 2026-12-23 지훈님 요청(17:32 '휴대폰에서 질문한번 날렸는데 4~5분씩 렉 걸린 것 마냥 …' · 19:48 'KURE와 BEG를 굳이 쓰는 메리트가 없어지지 않나요') — 받아 둔 원본이 있어도 쓰지 않고, 뜻이 가까운 차례로 가볍게 정렬한다(guide.js의 shared).
+const idle=()=>!!window.GUIDE_CHAT?.shared?.();
+const enabled=()=>mode==='on'&&!busy&&!idle();
 const ready=()=>self.isSecureContext&&self.Worker&&self.caches&&self.WebAssembly&&crypto.subtle;
 function paint(message){
- const downloading=busy==='install',ranking=busy==='rank';
+ const downloading=busy==='install',ranking=busy==='rank',unused=idle();
  open.textContent='BGE 원본 · '+(downloading?'설치 중':mode==='on'?'사용 중':mode==='off'?'꺼짐':mode==='part'?'설치 계속':'선택 설치 2.29GB');
  meter.hidden=!downloading;
  remove.hidden=!!busy||!mode;
  toggle.disabled=ranking||busy==='clear';
  toggle.textContent=downloading?'설치 중단':mode==='on'?'끄기':mode==='off'?'다시 켜기':mode==='part'?'설치 이어 하기':'원본 설치';
- info.textContent=message||(mode==='on'?'원본으로 후보를 비교해요.':mode==='off'?'저장한 원본을 보관하고 있어요.':mode==='part'?'다시 시작하면 저장한 부분부터 확인해요.':'선택 사항이에요.');
+ toggle.hidden=unused&&!downloading;
+ if(unused&&mode&&!downloading)open.textContent='BGE 파일 삭제 · 2.29GB';
+ info.textContent=message||(unused&&mode?'이제 쓰지 않는 파일이에요. 삭제하면 저장 공간이 늘어나요.':mode==='on'?'원본으로 후보를 비교해요.':mode==='off'?'저장한 원본을 보관하고 있어요.':mode==='part'?'다시 시작하면 저장한 부분부터 확인해요.':'선택 사항이에요.');
 }
 const address=()=>new URL('guide-model/bge-ko/worker.mjs?v=30a',document.baseURI);
 // 설치와 삭제는 끝나면 닫는 작업자가 맡는다. 설치를 멈추면 작업자째 닫는다.
@@ -119,7 +123,7 @@ toggle.onclick=()=>{
  manage('install');
 };
 remove.onclick=()=>manage('clear');
-window.GUIDE_RERANK={enabled,reset:()=>pairs.clear(),
+window.GUIDE_RERANK={enabled,installed:()=>!!mode,paint:()=>paint(),reset:()=>pairs.clear(),
 warm(){if(enabled()&&!engine)ask('warm').catch(e=>{if(e.message!=='closed'&&mode==='on')broke(e)})},
 async rank(q,docs,signal,progress){
  if(!enabled())return null;

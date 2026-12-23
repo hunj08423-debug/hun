@@ -5,14 +5,14 @@
 const sw=navigator.serviceWorker;
 if(!sw||!window.isSecureContext||!window.crypto?.subtle||!window.indexedDB)return;
 const scope=new URL('guide-lab.html',document.baseURI).href;
-const registration=sw.register('guide-session-sw.js?v=30b',{scope,updateViaCache:'none'}).then(async reg=>{
+const registration=sw.register('guide-session-sw.js?v=31a',{scope,updateViaCache:'none'}).then(async reg=>{
  if(!reg.active)await sw.ready;
  return reg;
 }).catch(()=>null);
 function create({work,all,audience}){
  const token=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
  const engine=window.GUIDE_CHAT.engine;
- const kure=engine?.preference==='on'&&engine.status!=='fallback';
+ const kure=engine?.preference==='on'&&engine.status!=='fallback'&&!window.GUIDE_CHAT.shared();
  // 2026-12-23 지훈님 요청(17:01 'BGE는 필요한 기능 … 문제는 이제 시간이예요') — 하이쿠가 질문을 읽는 동안 BGE를 미리 메모리에 올린다.
  window.GUIDE_RERANK?.warm?.();
  return {token,queued:true,work,all,audience:audience?.ids?{...audience,ids:[...audience.ids]}:audience,
