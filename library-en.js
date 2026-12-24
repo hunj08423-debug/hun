@@ -201,6 +201,8 @@
     [globalThis.CC_read_library_en[352]]: globalThis.CC_read_library_en[353], /* 2026-12-15 지훈님 요청(12:32 '메일이 왔네요. 확인 부탁드려요'): 표지 제공 도서출판 좋은씨앗 */
     [globalThis.CC_read_library_en[354]]: globalThis.CC_read_library_en[355], /* 2026-12-15 지훈님 요청(12:32 '메일이 왔네요. 확인 부탁드려요'): 표지 제공 성서침례대학원대학교출판부 */
     "복있는사람": "Bokinneunsaram", /* 2026-12-15 지훈님 요청(17:57 '출판사분께 또 메일이 왔을거예요. 표지 사용 허가 나왔으니 확인 부탁드려요' · 18:00 표지 파일 받기 '네 받으셔도 됩니다'): 표지 제공 복있는사람 */
+    "성서유니온": "Scripture Union Korea", /* 2026-12-24 지훈님 요청(11:52 '메일 왔어요. 책 두 권에 대한 표지 이미지예요. 보시고 업데이트 후에 감사 메일 보내주세요'): 표지 제공 성서유니온 */
+    "성서유니온 책 소개 ↗": "Book page at Scripture Union Korea ↗", /* 2026-12-24 지훈님 요청(11:52 '메일 왔어요. 책 두 권에 대한 표지 이미지예요. 보시고 업데이트 후에 감사 메일 보내주세요'): 성서유니온이 알려 준 누리집 책 소개 단추 */
     [globalThis.CC_read_library_en[356]]: globalThis.CC_read_library_en[357], /* 2026-12-15 지훈님 요청(12:32 '메일이 왔네요. 확인 부탁드려요'): 표지 제공 좋은씨앗 도서 안내 ↗ */
     [globalThis.CC_read_library_en[358]]: globalThis.CC_read_library_en[359], /* 2026-12-09 지훈님 요청: 판정표 고칠 점 반영 — 자료 소개(HOOK) 한국어가 바뀌어 사전도 함께 */
     [globalThis.CC_read_library_en[360]]: globalThis.CC_read_library_en[361],
