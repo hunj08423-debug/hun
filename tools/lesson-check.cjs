@@ -37,4 +37,9 @@ for(const s of ['아모스 0장','암 10장','요한복음 1:5~3','마 3:0','아
   assert.equal(parse(s),null);
   assert.deepEqual([...scanRefs(s)],[],s);
 }
+// 2026-12-25 지훈 님 요청(사진 인식), Claude: 두 장에 걸친 쪽머리, 글자가 빠진 책 이름, 절까지 적힌 글
+assert.deepEqual([...scanRefs('1316 스가랴 5ㆍ6장')],['스가랴 5장','스가랴 6장']);
+assert.deepEqual([...scanRefs('사무엘상 16-17장')],['사무엘상 16장','사무엘상 17장']);
+assert.equal(scanRefs('스가 5ㆍ6장').guess,true);
+assert.deepEqual([...scanRefs('아모스 4장 1절부터 3절까지')],['아모스 4:1~3']);
 console.log('66권, 1189장, 개요 영상 연결과 장절 판독 검사 통과');

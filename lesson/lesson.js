@@ -159,13 +159,38 @@ document.addEventListener('keydown',e=>{
 function lock(flag){
  loading=flag;for(const id of ['browse','photo','find','verse','sample'])el(id).disabled=flag;
 }
+// 2026-12-25 지훈 님 요청(사진 인식), Claude: 책장은 한쪽이 접히거나 그늘져서 글자가 통째로 날아가곤 한다.
+// 칸마다 종이 밝기를 재어 고르게 펴 준 뒤에 읽는다. 사진은 이 화면 안에서만 쓴다.
+function evenLight(canvas){
+ const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,k=Math.max(24,Math.round(w/28));
+ const data=ctx.getImageData(0,0,w,h),px=data.data,gw=Math.ceil(w/k),gh=Math.ceil(h/k);
+ const gray=new Uint8Array(w*h),paper=new Float32Array(gw*gh);
+ for(let i=0,j=0;j<gray.length;i+=4,j++)gray[j]=(px[i]*77+px[i+1]*150+px[i+2]*29)>>8;
+ for(let gy=0;gy<gh;gy++)for(let gx=0;gx<gw;gx++){
+  const count=new Uint32Array(256);let n=0;
+  for(let y=gy*k;y<Math.min(h,gy*k+k);y+=2)for(let x=gx*k;x<Math.min(w,gx*k+k);x+=2){count[gray[y*w+x]]++;n++;}
+  let v=255,left=n*0.2;
+  while(v>0&&(left-=count[v])>0)v--;
+  paper[gy*gw+gx]=Math.max(40,v);
+ }
+ for(let y=0,j=0;y<h;y++){
+  const fy=Math.min(gh-1,Math.max(0,y/k-0.5)),y0=Math.floor(fy),y1=Math.min(gh-1,y0+1),ty=fy-y0;
+  for(let x=0;x<w;x++,j++){
+   const fx=Math.min(gw-1,Math.max(0,x/k-0.5)),x0=Math.floor(fx),x1=Math.min(gw-1,x0+1),tx=fx-x0;
+   const p=(paper[y0*gw+x0]*(1-tx)+paper[y0*gw+x1]*tx)*(1-ty)+(paper[y1*gw+x0]*(1-tx)+paper[y1*gw+x1]*tx)*ty;
+   const v=Math.min(255,gray[j]*245/p),i=j*4;
+   px[i]=px[i+1]=px[i+2]=v;
+  }
+ }
+ ctx.putImageData(data,0,0);
+}
 async function readImage(blob,isSample=false){
  if(loading)return;
  clear();lock(true);
  el('candidates').replaceChildren();
  el('scan').hidden=false;el('samplePreview').hidden=!isSample;
  say('progress','이 기기에서 글자를 읽고 있어요. 처음에는 준비 시간이 조금 걸려요.');
- let worker,timer;
+ let worker,timer,now='장절을 찾고 있어요';
  try{
   const img=await createImageBitmap(blob);
   const canvas=document.createElement('canvas');
@@ -175,53 +200,79 @@ async function readImage(blob,isSample=false){
   ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);
   ctx.drawImage(img,0,0,canvas.width,canvas.height);img.close();
   if(isSample)el('samplePreview').src=canvas.toDataURL();
-  const stop=new Promise((resolve,reject)=>{timer=setTimeout(()=>reject(new Error('timeout')),40000)});
+  const stop=new Promise((resolve,reject)=>{timer=setTimeout(()=>reject(new Error('timeout')),75000)});
   const data=await Promise.race([initOCR(),stop]);
   worker=await Promise.race([Tesseract.createWorker([{code:'kor',data}],1,{
     workerBlobURL:false,workerPath:'lesson/ocr/reader.js',cacheMethod:'none',errorHandler:()=>{},
-    logger:o=>{if(o.status==='recognizing text')say('progress','장절을 찾고 있어요… '+Math.round(o.progress*100)+'%')}
+    logger:o=>{if(o.status==='recognizing text')say('progress',now+'… '+Math.round(o.progress*100)+'%')}
   }),stop]);
-  const read=async (mode,ratio,portion=1)=>{
+  // 2026-12-25 지훈 님 요청(“제대로 인식이 되는지조차 의문이네요”), Claude.
+  // 쪽머리를 못 알아보면 온 쪽을 두 번 읽다가 40초를 넘겨 ‘사진을 읽지 못했어요’로 끝났다.
+  // 이제 쪽 맨 위 → 맨 위만 크게 → 위쪽 절반 → 아래쪽 절반 차례로 읽고, 장절이 나오면 바로 멈춘다.
+  const line=canvas.width>canvas.height*4;
+  const page=canvas.height>=canvas.width*0.8;
+  const wide=n=>n/canvas.width;
+  let seen='';
+  const read=async (mode,ratio,from=0,to=1)=>{
    const buffer=document.createElement('canvas');
    buffer.width=Math.max(1,Math.round(canvas.width*ratio));
-   const fullHeight=Math.max(1,Math.round(canvas.height*ratio));
-   buffer.height=Math.max(1,Math.round(fullHeight*portion));
-   buffer.getContext('2d').drawImage(canvas,0,0,buffer.width,fullHeight);
+   buffer.height=Math.max(1,Math.round(canvas.height*ratio*(to-from)));
+   buffer.getContext('2d').drawImage(canvas,0,canvas.height*from,canvas.width,canvas.height*(to-from),0,0,buffer.width,buffer.height);
+   if(!line)evenLight(buffer);
    const pictureData=new Uint8Array(await (await new Promise(resolve=>buffer.toBlob(resolve,'image/png'))).arrayBuffer());
    await worker.setParameters({tessedit_pageseg_mode:mode,user_defined_dpi:'180',
      tessedit_char_blacklist:"'‘’“”「」\"/;?\\|!"});
    const res=await worker.recognize(pictureData);
+   seen+=res.data.text;
    return scanRefs(res.data.text);
   };
-  const line=canvas.width>canvas.height*4;
-  // 성경 한 쪽은 쪽수와 장 제목이 있는 상단부터 읽는다. 본문을 세로로 압축하지 않는다.
-  let refs=[];
-  if(canvas.height>=canvas.width*0.8){
-   refs=await Promise.race([read('11',Math.min(1,1100/canvas.width),0.20),stop]);
+  // [읽는 방식, 크기, 어디부터, 어디까지, 화면에 보일 말]
+  const steps=page?[
+   ['11',Math.min(1,wide(1100)),0,0.2,'쪽 맨 위를 읽고 있어요'],
+   ['6',Math.min(1.6,wide(1700)),0,0.09,'쪽 맨 위를 크게 다시 읽고 있어요'],
+   ['11',Math.min(1,wide(1000)),0.16,0.55,'위쪽 절반을 읽고 있어요'],
+   ['11',Math.min(1,wide(1000)),0.52,1,'아래쪽 절반을 읽고 있어요']
+  ]:line?[
+   // 한 줄짜리 사진에서 콜론이 숫자로 뭉개지면 다른 글자 크기로 다시 읽는다.
+   ['7',Math.min(1,110/canvas.height),0,1,'글자를 읽고 있어요'],
+   ...(canvas.height>110?[['7',Math.min(1,142/canvas.height),0,1,'크기를 바꿔 다시 읽고 있어요']]:[]),
+   ['11',1,0,1,'글자를 하나씩 찾고 있어요'],
+   ['7',0.58,0,1,'작게 줄여 다시 읽고 있어요']
+  ]:[
+   ['6',1,0,1,'글자를 읽고 있어요'],
+   ['11',0.8,0,1,'글자를 하나씩 찾고 있어요']
+  ];
+  let refs=[],byText=false;
+  for(const [mode,ratio,from,to,what] of steps){
+   now=what;say('progress',what+'…');
+   refs=await Promise.race([read(mode,ratio,from,to),stop]);
+   if(refs.length&&!refs.guess)break;
+   // 책 이름이 없거나 흐리면, 읽어 낸 본문 글이 성경 어느 장과 닮았는지 견주어 본다.
+   const near=await Promise.race([lessonChapters.find(seen).catch(()=>[]),stop]);
+   if(near.length){
+    byText=!refs.some(r=>near.includes(r));
+    if(byText)refs=near;
+    refs.guess=false;
+    break;
+   }
+   if(refs.length)break;
   }
-  if(!refs.length)refs=await Promise.race([read(line?'7':'6',line?Math.min(1,110/canvas.height):1),stop]);
-  // 한 줄짜리 사진에서 콜론이 숫자로 뭉개지면 다른 글자 크기로 다시 읽는다.
-  if(!refs.length&&line&&canvas.height>110){
-   refs=await Promise.race([read('7',Math.min(1,142/canvas.height)),stop]);
-  }
-  if(!refs.length)refs=await Promise.race([read('11',line?1:0.8),stop]);
-  if(!refs.length&&line)refs=await Promise.race([read('7',0.58),stop]);
   if(!refs.length){
-    say('progress','책 이름과 장을 찾지 못했어요. ‘아모스 4장’처럼 제목 부분만 가까이 찍거나 아래에 입력해 주세요.');
-  }else if(refs.length===1){
+    say('progress',(/[가-힣]{2}/.test(seen)?'글자는 읽었는데 어느 본문인지 찾지 못했어요.':'사진에서 글자를 찾지 못했어요.')+' 쪽 맨 위의 ‘스가랴 5·6장’ 같은 곳이 나오게 찍거나 아래에 입력해 주세요.');
+  }else if(refs.length===1&&!refs.guess){
     const ref=refs[0];
-    say('progress',(isSample?'예시':'사진')+'에서 장절을 읽었어요.');
+    say('progress',byText?'본문 글을 보고 찾았어요. 맞는지 확인해 주세요.':(isSample?'예시':'사진')+'에서 장절을 읽었어요.');
     await selectRef(ref);
   }else{
-    say('progress','여러 본문을 찾았어요. 하나를 골라 주세요.');
+    say('progress',refs.guess?'혹시 이 본문인가요? 맞는 것을 골라 주세요.':'본문이 여럿 있어요. 하나를 골라 주세요.');
     for(const ref of refs){
       const b=document.createElement('button');b.textContent=ref;
       b.onclick=()=>selectRef(ref);
       el('candidates').append(b);
     }
   }
- }catch{
-  say('progress','사진을 읽지 못했어요. 다른 사진을 고르거나 아래에 직접 입력해 주세요.');
+ }catch(error){
+  say('progress',error?.message==='timeout'?'글자가 많아서 오래 걸려 멈췄어요. 책 이름과 장이 적힌 쪽 맨 위만 가까이 찍거나 아래에 입력해 주세요.':'사진을 읽지 못했어요. 다른 사진을 고르거나 아래에 직접 입력해 주세요.');
  }finally{
   clearTimeout(timer);
   if(worker)worker.terminate();

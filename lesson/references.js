@@ -100,15 +100,64 @@ function refLabel([book,c,s,e,has=true]){
 const names=[...byName.keys()].sort((a,b)=>b.length-a.length)
   .map(name=>[...name].join(' *')).join('|');
 const refPattern=new RegExp(String.raw`(?:^|[^가-힣A-Za-z0-9])((?:${names}) *\d{1,3} *(?:[:장편] *\d{1,3} *절?(?: *(?:~|-|부터) *\d{1,3} *절?(?: *까지)?)?|[장편]))(?! *(?:[:\d~;?'’/\-]|부터))`,'g');
-function scanRefs(text){
-  const refs=new Set();
-  for(const line of clean(text).replace(/(\d) *; *(?=\d)/g,'$1:').split(/[\r\n]+/)){
-    for(const m of line.matchAll(refPattern)){
-      const p=parse(m[1]);
-      if(p)refs.add(refLabel(p));
+// 2026-12-25 지훈 님 요청(“실제로 성경 장면을 찍어 올려보니 제대로 인식이 되는지조차 의문이네요”), Claude.
+// 성경은 한 쪽에 두 장이 걸치면 쪽머리를 ‘스가랴 5·6장’처럼 적는다. 이 꼴을 몰라 지나쳤고,
+// 글자 하나를 빠뜨린 ‘스가 5ㆍ6장’도 버렸다. 이제 두 장을 모두 찾고, 비슷한 이름은 맞는지 물어본다.
+// 가운뎃점은 글자 정리(NFKC)를 거치면 다른 글자가 되기도 해서 닮은 점을 함께 받는다.
+const headPattern=/((?:[가-힣]+(?: ?[123](?=서))? *)+)(\d{1,3}) *(?:([·ㆍ\u119e•‧∙・.,&]|~|-) *(\d{1,3}) *)?([장편])/g;
+const jamo=s=>[...s.normalize('NFD')];
+function distance(a,b){
+  let row=[...Array(b.length+1).keys()];
+  for(let i=1;i<=a.length;i++){
+    let left=row[0];row[0]=i;
+    for(let j=1;j<=b.length;j++){
+      const up=row[j];
+      row[j]=Math.min(up+1,row[j-1]+1,left+(a[i-1]===b[j-1]?0:1));
+      left=up;
     }
   }
-  return [...refs];
+  return row[b.length];
+}
+// 인쇄된 이름에서 뒤가 빠졌거나 자모 한두 개가 다른 책을 찾는다. 뜻밖의 낱말이 걸리지 않게 가장 가까운 것만 남긴다.
+function nearBooks(name){
+  if(name.length<2)return [];
+  const cut=books.filter(b=>b[0].length>name.length&&b[0].startsWith(name));
+  if(cut.length)return cut.length<4?cut:[];
+  const near=books.map(b=>[distance(jamo(name),jamo(b[0])),b])
+    .filter(([d,b])=>d<=(b[0].length<3?1:b[0].length<5?2:3)).sort((x,y)=>x[0]-y[0]);
+  return near.filter(x=>x[0]===near[0][0]).map(x=>x[1]).slice(0,3);
+}
+function headRefs(line){
+  const sure=[],maybe=[];
+  for(const m of line.matchAll(headPattern)){
+    const words=m[1].trim().split(/ +/),tails=[];
+    for(let k=1;k<=Math.min(6,words.length);k++)tails.push(words.slice(-k).join(''));
+    const exact=tails.filter(t=>byName.has(t)).pop();
+    const rows=exact?[byName.get(exact)]:tails.map(nearBooks).find(r=>r.length)||[];
+    const a=+m[2],b=m[4]?+m[4]:a;
+    if(b<a||b-a>5)continue;
+    const chapters=/[~-]/.test(m[3]||'')?Array.from({length:b-a+1},(_,i)=>a+i):[...new Set([a,b])];
+    for(const row of rows)for(const ch of chapters){
+      if(ch<1||ch>row[2]||(m[5]==='편')!==(row[0]==='시편'))continue;
+      (exact?sure:maybe).push(refLabel([row[0],ch,1,999,false]));
+    }
+  }
+  return [sure,maybe];
+}
+function scanRefs(text){
+  const refs=new Set(),maybe=new Set();
+  for(const line of clean(text).replace(/(\d) *; *(?=\d)/g,'$1:').split(/[\r\n]+/)){
+    const exact=[...line.matchAll(refPattern)].map(m=>parse(m[1])).filter(Boolean);
+    const [sure,near]=headRefs(line);
+    // ‘아모스 4장 1절부터 3절까지’처럼 절까지 적혀 있으면 그것만 쓴다. ‘아모스 4장’을 따로 또 내놓지 않는다.
+    const whole=new Set(exact.map(([book,ch])=>refLabel([book,ch,1,999,false])));
+    sure.filter(r=>!whole.has(r)).forEach(r=>refs.add(r));near.forEach(r=>maybe.add(r));
+    exact.forEach(p=>refs.add(refLabel(p)));
+  }
+  // 확실한 것이 하나도 없을 때만 비슷한 이름을 내놓는다. guess가 참이면 화면에서 맞는지 물어본다.
+  const found=refs.size?[...refs]:[...maybe];
+  found.guess=!refs.size&&maybe.size>0;
+  return found;
 }
 
 const groupNames={kings:'열왕기상하',chron:'역대상하',ezneh:'에스라-느헤미야','1john':'요한1~3서'};
