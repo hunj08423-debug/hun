@@ -138,7 +138,7 @@ figcaption b{display:block;font-size:18px;color:var(--ink);margin-bottom:4px}
 .item small{display:block;color:var(--gold);font-size:14px;line-height:1.45;margin:1px 0 5px}
 .item span span{display:block;font-size:15.5px;line-height:1.55}
 button.item{width:100%;min-height:0;font-weight:400;text-align:left;justify-items:start}
-button.item:hover{color:var(--ink)}
+.item:hover{color:var(--ink)}
 .item:hover strong{text-decoration:underline;text-underline-offset:4px}
 .wide{grid-template-columns:1fr;gap:10px}
 .wide img{width:100%;height:auto;max-height:130px}
