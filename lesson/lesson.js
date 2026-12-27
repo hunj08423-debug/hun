@@ -45,8 +45,80 @@ function matches(p){
 let lookupVersion=0;
 const notice=s=>{
  lookupVersion++;
- say('note',s);el('note').hidden=!s;el('related').hidden=true;el('sceneResults').hidden=true;
+ say('note',s);el('note').hidden=!s;el('related').hidden=true;el('sceneResults').hidden=true;el('roomResults').hidden=true;
 };
+const add=(tag,text,cls)=>{
+ const e=document.createElement(tag);
+ if(text)e.textContent=text;
+ if(cls)e.className=cls;
+ return e;
+};
+// 2026-12-27 지훈 님 요청(12-25 11:24 자료실과 잇기), Claude. 장면마다 맞는 자료를 보여 준다.
+// 장면 이름만 한눈에 늘어놓고 첫 장면 하나만 펼친다. 나머지는 접어 둔다(지훈 님 12-15 “너무 길어요 · 핵심이 눈에 잘 안 들어와요”).
+function roomItem(item){
+ const a=add('a','',!item.im?'item bare':item.wide?'item wide':'item'),b=add('span');
+ a.href=item.href;a.target='_blank';a.rel='noopener noreferrer';
+ if(item.im){
+  const img=add('img');
+  img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.src=item.im;
+  img.onerror=()=>{img.remove();a.className='item bare'};
+  a.append(img);
+ }
+ b.append(add('strong',item.title),add('small',item.when),add('span',item.say));
+ a.append(b);
+ return a;
+}
+// 절기 그림은 본문에 꼭 맞춰 고른 것이라 맨 위에 둔다. 누르면 아이와 함께 볼 질문이 나온다.
+function artRow(a){
+ const b=add('button','','item'),img=add('img'),t=add('span');
+ b.type='button';img.src=a.image;img.alt='';
+ t.append(add('strong',a.t),add('small','그림과 질문'),add('span',a.q));
+ b.append(img,t);b.onclick=()=>result(a);
+ return b;
+}
+function roomFold(label,items){
+ const d=add('details','','fold');
+ d.append(add('summary',label),...items.map(roomItem));
+ return d;
+}
+function showRoom(passages,room,rows,paintings){
+ const count=room.scenes.reduce((n,s)=>n+s.items.length,0);
+ say('roomTitle',refsLabel(passages));
+ say('roomSum',!room.near?'장면마다 이어 볼 자료 '+count+'점':
+  (paintings.length?'':'이 절에 이은 자료는 아직 없어요. ')+'같은 장의 다른 장면에는 자료 '+count+'점이 있어요.');
+ el('roomArt').replaceChildren(...paintings.slice(0,2).map(artRow));
+ el('roomScenes').replaceChildren(...room.scenes.map((s,n)=>{
+  const d=add('details','','scene'),m=add('summary'),now=s.items.filter(i=>!i.first),first=s.items.filter(i=>i.first);
+  d.name='room';d.open=!n&&!room.near;
+  m.append(add('strong',s.title),add('small',(passages.length>1?s.ch+(s.name==='시편'?'편 ':'장 '):'')+(s.a===s.b?s.a:s.a+'~'+s.b)+'절'),add('i',s.items.length+'점'));
+  d.append(m,add('p',s.line),...now.slice(0,3).map(roomItem));
+  if(now.length>3)d.append(roomFold('이 장면의 다른 자료 '+(now.length-3)+'점',now.slice(3)));
+  if(first.length)d.append(roomFold('선생님이 먼저 읽어 보시면 좋은 자료 '+first.length+'점',first));
+  if(!now.length)d.lastChild.open=true;
+  return d;
+ }));
+ say('roomRest',room.rest.length&&!room.near?'따로 이은 자료가 없는 장면  ·  '+room.rest.map(s=>s.title).join(', '):'');
+ el('roomRest').hidden=!el('roomRest').textContent;
+ const outside=(label,href)=>{
+  const a=add('a');
+  a.href=href;a.target='_blank';a.rel='noopener noreferrer';
+  a.append(add('span',label),add('span','↗'));
+  return a;
+ };
+ el('roomMore').replaceChildren(...room.more.map(m=>outside('자료실에서 '+m.label+' 더 보기',m.href)));
+ if(rows.length){
+  const d=add('details','','fold');
+  d.append(add('summary','성경 장면 카드 '+rows.length+'개'+(rows.some(r=>r.draft)?'  ·  시안':'')),...rows.map(r=>outside(r.title,r.href)));
+  el('roomMore').append(d);
+ }
+ if(paintings.length>2){
+  const b=add('button','그림과 질문 '+paintings.length+'점 모두 보기 →');
+  b.type='button';b.onclick=()=>browse(paintings);
+  el('roomMore').append(b);
+ }
+ el('roomResults').hidden=false;
+ el('roomResults').scrollIntoView({block:'start'});
+}
 function showScenes(p,rows,paintings){
  say('sceneTitle',refLabel(p)+' · 장면 카드 '+rows.length+'개');
  el('sceneDraft').hidden=!rows.some(item=>item.draft);
@@ -70,14 +142,20 @@ function showScenes(p,rows,paintings){
  el('sceneResults').hidden=false;
  el('sceneResults').scrollIntoView({block:'nearest'});
 }
-async function lookupPassage(p,confirmed){
+// passages: 보통 하나. ‘스가랴 5·6장’처럼 한 쪽에 두 장이 걸치면 둘을 함께 찾는다.
+async function lookupPassage(passages,confirmed){
  notice('');
- const version=lookupVersion;
- const paintings=matches(p);
- say('note','본문과 겹치는 장면을 찾고 있어요…');el('note').hidden=false;
- const rows=await lessonScenes.find(p);
+ const version=lookupVersion,p=passages[0];
+ const paintings=[...new Set(passages.flatMap(matches))];
+ say('note','본문에 맞는 자료를 찾고 있어요…');el('note').hidden=false;
+ const [found,room]=await Promise.all([Promise.all(passages.map(lessonScenes.find)),lessonRoom.find(passages)]);
  if(lookupVersion!==version)return;
+ const rows=found.some(r=>r)?found.flatMap(r=>r||[]):null;
  el('note').hidden=true;
+ if(room?.scenes.length){
+  showRoom(passages,room,rows||[],paintings);
+  return;
+ }
  if(rows?.length){
   showScenes(p,rows,paintings);
   return;
@@ -91,7 +169,7 @@ async function lookupPassage(p,confirmed){
   return;
  }
  const item=overview(p);
- say('unavailable',rows?'이 장절에 맞는 장면 카드와 그림은 아직 없어요.':'장면 목록을 불러오지 못했어요. 잠시 후 ‘자료 찾기’를 다시 눌러 주세요.');
+ say('unavailable',rows&&room?'이 본문에 이은 자료는 아직 없어요.':'자료 목록을 불러오지 못했어요. 잠시 후 ‘자료 찾기’를 다시 눌러 주세요.');
  say('overviewTitle',item.title+' 보기');
  el('overview').href=item.href;
  el('related').hidden=false;
@@ -103,7 +181,7 @@ el('verse').addEventListener('input',()=>{
 });
 function selectRef(ref){
  el('verse').value=ref;
- return lookupPassage(parse(ref),false);
+ return lookupPassage(parseAll(ref),false);
 }
 let current=null,loading=false;
 function start(){
@@ -139,7 +217,7 @@ for(const dialog of document.querySelectorAll('dialog')){
 }
 el('lookup').onsubmit=e=>{
  e.preventDefault();if(loading)return;
- const p=parse(el('verse').value);
+ const p=parseAll(el('verse').value);
  if(!p){notice('책 이름과 장절을 확인해 주세요. 예) 아모스 4장, 요 1:5, 누가복음 2장 8절');return}
  lookupPassage(p,true);
 };
@@ -257,10 +335,12 @@ async function readImage(blob,isSample=false){
    }
    if(refs.length)break;
   }
+  // 한 쪽에 걸친 두 장(‘스가랴 5·6장’)은 고르게 하지 않고 함께 찾는다.
+  const both=!refs.guess&&refs.length===2?joinRefs(refs):'';
   if(!refs.length){
     say('progress',(/[가-힣]{2}/.test(seen)?'글자는 읽었는데 어느 본문인지 찾지 못했어요.':'사진에서 글자를 찾지 못했어요.')+' 쪽 맨 위의 ‘스가랴 5·6장’ 같은 곳이 나오게 찍거나 아래에 입력해 주세요.');
-  }else if(refs.length===1&&!refs.guess){
-    const ref=refs[0];
+  }else if(both||refs.length===1&&!refs.guess){
+    const ref=both||refs[0];
     say('progress',byText?'본문 글을 보고 찾았어요. 맞는지 확인해 주세요.':(isSample?'예시':'사진')+'에서 장절을 읽었어요.');
     await selectRef(ref);
   }else{
@@ -277,7 +357,7 @@ async function readImage(blob,isSample=false){
   clearTimeout(timer);
   if(worker)worker.terminate();
   lock(false);
-  if(el('related').hidden&&el('sceneResults').hidden)el('scan').scrollIntoView({block:'nearest'});
+  if(el('related').hidden&&el('sceneResults').hidden&&el('roomResults').hidden)el('scan').scrollIntoView({block:'nearest'});
  }
 }
 action('photo',()=>el('file').click());

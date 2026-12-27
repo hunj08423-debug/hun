@@ -160,6 +160,23 @@ function scanRefs(text){
   return found;
 }
 
+// 2026-12-27 Claude, 지훈 님 요청(12-25 11:24 스가랴 5·6장 사진). 이어진 장 두셋을 한 번에 찾는다: ‘스가랴 5·6장’ → [5장, 6장].
+function parseAll(s){
+  const one=parse(s);
+  if(one)return [one];
+  const refs=headRefs(clean(s))[0];
+  return refs.length&&refs.length<4&&joinRefs(refs)?refs.map(parse):null;
+}
+function refsLabel(passages){
+  const [book,first]=passages[0],last=passages[passages.length-1][1];
+  return passages.length===1?refLabel(passages[0]):book+' '+first+(passages.length===2?'·':'~')+last+(book==='시편'?'편':'장');
+}
+// 같은 책의 이어진 장이면 한 이름으로 묶고, 아니면 빈 글을 준다.
+function joinRefs(refs){
+  const passages=refs.map(parse);
+  return passages.every((p,i)=>p&&!p[4]&&p[0]===passages[0][0]&&p[1]===passages[0][1]+i)?refsLabel(passages):'';
+}
+
 const groupNames={kings:'열왕기상하',chron:'역대상하',ezneh:'에스라-느헤미야','1john':'요한1~3서'};
 function overview([book,chapter]){
   const [, ,last,first,split,second]=byName.get(book);
