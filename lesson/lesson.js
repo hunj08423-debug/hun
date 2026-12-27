@@ -60,7 +60,8 @@ function roomItem(item){
  a.href=item.href;a.target='_blank';a.rel='noopener noreferrer';
  if(item.im){
   const img=add('img');
-  img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.src=item.im;
+  // 사진 창고는 우리 사이트에서 부른 것만 내준다. referrerPolicy를 no-referrer로 두면 사진이 막힌다(12-28 올린 뒤 직접 열어 보고 고침).
+  img.alt='';img.loading='lazy';img.src=item.im;
   img.onerror=()=>{img.remove();a.className='item bare'};
   a.append(img);
  }
