@@ -3274,12 +3274,12 @@ QP_EN.re.push([/^브라우저 설정에서 이 사이트\((.+)\)의 데이터를
     /* 중계 서버가 받는 글 길이(16,000자)를 넘지 않도록 자료 목록은 짧게 */
     var TAG = { "창조와 과학": "creation & science", "구약의 어려운 본문": "hard OT texts", "성경 읽기": "Bible reading", "학문으로 보는 성경·종교": "academic study", "슬픔과 고난": "grief & suffering", "기적과 복음서": "miracles", "성령과 은사": "Spirit & gifts", "가톨릭과 개신교": "Catholic & Protestant", "이웃 종교": "other faiths", "요한계시록과 이단": "Revelation & cults", "교회를 떠나고 싶을 때": "leaving church", "위기와 보호": "crisis & protection", "교사를 위한 자료": "for teachers" };
     var short = function (v) { v = /^Reading the whole Bible as one story/.test(v || "") ? "whole-Bible story (evangelical)" : (v || "-"); return v.length > 70 ? v.slice(0, 68) + "…" : v; };
-    /* 판정에서 추천하지 않음으로 정한 자료(META의 fail)도 넣지 않아요(한국어판 2026-12-08과 같게) */
-    var list = Object.keys(RES).filter(function (id) { return !isEnglishRes(id) && !(META[id] || {}).fail; }).map(function (id) {
+    /* 2026-12-28: 자료가 늘어 요청문이 40,187자가 되면서 카드가 만들어지지 않던 것을 고침. 어떤 자료를 몇 개까지 적을지는 한국어판과 같은 prepList(index.html)가 골라요 */
+    var line = function (id) {
       var r = RES[id], m = META[id] || {};
       return id + " | " + r.title + " | " + (r.tags || []).map(function (t) { return TAG[t] || T(t); }).join(", ") + " | " + short(m.v) + " | " + (Array.from(agesOf(id)).join(" ") || "-");
-    }).join("\n");
-    return "You are a 'conversation prep helper' for church-school teachers. A teacher wrote down a question from a child and what they know of the background. Make a one-page prep card that helps the teacher keep the conversation going with empathy.\n\n" +
+    };
+    var make = function (list) { return "You are a 'conversation prep helper' for church-school teachers. A teacher wrote down a question from a child and what they know of the background. Make a one-page prep card that helps the teacher keep the conversation going with empathy.\n\n" +
       "[Absolute principles]\n" +
       "1. Never make a plan to steer the child toward a particular conclusion or group. The goal is to work through the child's question together, not to change the child.\n" +
       "2. Never write words that justify harming or controlling a child: physical punishment, violence, isolation, threats, shaming, or making the child doubt their own feelings or memories.\n" +
@@ -3317,7 +3317,8 @@ QP_EN.re.push([/^브라우저 설정에서 이 사이트\((.+)\)의 데이터를
       "Child's state: " + T(inp.state || "잘 모름") + "\n" +
       "Added situation: " + (inp.extra || "(none)") + "\n\n" +
       "Answer with only one JSON object of this shape:\n" +
-      "{\"risk\": \"none\", \"topic\": \"short topic\", \"read\": [\"2–3 possible backgrounds of the question (not definite)\"], \"stateRead\": \"a guess about the child's state or how to check it, 1–2 sentences\", \"askFirst\": [\"2–3 questions to ask first\"], \"bridge\": \"2–3 sentences on how the child's tradition or setting may see this and how it may differ in temperature from our church ('needs checking' if unknown)\", \"positions\": [{\"name\": \"position\", \"line\": \"one sentence\"}], \"common\": \"what every position holds, 1–2 sentences with a Bible reference\", \"opener\": \"an opening answer the teacher can say as is, 3–5 sentences, leaving '(your own view)' where the teacher's own faith goes\", \"translate\": {\"core\": \"the shared core in one sentence\", \"entry\": \"first words in the other person's language\", \"say\": \"2–4 sentences conveying the core in that language\", \"miss\": \"one sentence on what that language tends to miss\"}, \"avoid\": [\"2–3 things to avoid saying, with why\"], \"next\": [\"1–3 next steps\"], \"resources\": [\"ids from the list\"], \"heart\": \"2 sentences of a believable inner feeling for playing the practice child (no exaggeration)\"}";
+      "{\"risk\": \"none\", \"topic\": \"short topic\", \"read\": [\"2–3 possible backgrounds of the question (not definite)\"], \"stateRead\": \"a guess about the child's state or how to check it, 1–2 sentences\", \"askFirst\": [\"2–3 questions to ask first\"], \"bridge\": \"2–3 sentences on how the child's tradition or setting may see this and how it may differ in temperature from our church ('needs checking' if unknown)\", \"positions\": [{\"name\": \"position\", \"line\": \"one sentence\"}], \"common\": \"what every position holds, 1–2 sentences with a Bible reference\", \"opener\": \"an opening answer the teacher can say as is, 3–5 sentences, leaving '(your own view)' where the teacher's own faith goes\", \"translate\": {\"core\": \"the shared core in one sentence\", \"entry\": \"first words in the other person's language\", \"say\": \"2–4 sentences conveying the core in that language\", \"miss\": \"one sentence on what that language tends to miss\"}, \"avoid\": [\"2–3 things to avoid saying, with why\"], \"next\": [\"1–3 next steps\"], \"resources\": [\"ids from the list\"], \"heart\": \"2 sentences of a believable inner feeling for playing the practice child (no exaggeration)\"}"; };
+    return make(prepList(inp, line, PREP_MAX - make("").length));
   };
 })();
 
