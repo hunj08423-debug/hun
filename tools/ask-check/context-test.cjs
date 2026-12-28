@@ -118,8 +118,10 @@ async function query({question=q,intent={},d=chosen,h=empty,alter={},audience,re
   if(!deep)return {goal:'study',who:'study',medium:'video',subject:1,safety:'normal',follow:true,read:[]}
   const stage=checkStage(s)
   if(stage)return stage
-  assert(s.includes(untimed.context.body))
-  return {p:[{kind:'record',proof:untimed.context.body.slice(0,18),t:'이 대목은 탄식에 관한 내용이에요.',r:[card.noteId]}]}
+  // 2026-12-28: 하이쿠에게는 편집용 표시(E는)를 사람이 쓰는 말로 바꾼 글을 건넨다. 근거로 베낀 구절도 그 글과 맞대어 본다.
+  const plain=g.GUIDE_CHAT.plainNote(untimed,untimed.context.body)
+  assert(s.includes(plain)&&!/영어판 근거 · 한국어 시각 미확인|(?:^|[\s"])E는 /.test(s.slice(s.indexOf('{"자료기록"'))))
+  return {p:[{kind:'record',proof:plain.slice(0,18),t:'이 대목은 탄식에 관한 내용이에요.',r:[card.noteId]}]}
  }})
  assert(follow.carried.includes(card.noteId))
  assert(!(await query({...video,question:'이 영상 재생 지점을 구체적으로 알려 주세요.',intent:{...video.intent,demand:'location',required:'재생 지점'},alter:{relation:'direct'}})).result.cards.length)
