@@ -313,7 +313,9 @@ html.qa-open:has(#qaBox.fm-event),html.qa-open:has(#qaBox.fm-event) body{overflo
     else try {
       /* 1) 무엇을 · 어디서 · 언제(짧은 지시 글) 2) 사이트가 거르기 3) 거른 목록에서 고르기 — 까닭은 ask-more.js 맨 위 */
       const askText = nearby ? attached.name+" · "+m.t : m.t;
-      const question = M.sortPrompt(askText, subject || nearby ? null : log[log.length-1]);
+      /* 2026-12-28 올린 뒤 확인하다 고침: '엘리야가 죽고 싶다고 했던 장면 그림 있나요?'를 AI가 위급하다고 읽어서, 성경 이야기를 물은 말이면 한 줄 알려 준다. 판단은 그대로 AI가 한다 */
+      const told = !CARE ? "" : asStory ? "그림이나 성경 이야기를 물은 말이라고 확인했다. 낱말만으로 급하다고 보지 않는다." : CARE.forAI(q);
+      const question = M.sortPrompt(askText, subject || nearby ? null : log[log.length-1]) + (told ? "\n(참고) " + told : "");
       const r = await post(subject ? question+"\n"+context.prompt(subject,m.t) : question, ct.signal).catch(e => { if (ct.why) throw e; return { ok: true, j: null }; });
       if (!r.ok) bad(r.d);
       else { sort = r.j ? M.settle(M.readSort(r.j), q, log[log.length - 1]) : { kinds: M.guess(q), regions: [], months: [], abroad: false }; if (!r.j && !sort.kinds.length) sort.kinds = ["go"];

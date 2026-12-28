@@ -5369,6 +5369,8 @@ const askCare = !LB_EN && window.QP_CARE || null;
 const askRisks = q => askCare ? askCare.risks(q) : typeof riskOf === "function" ? riskOf(q) : [];
 const askMask = q => askCare ? askCare.hide(q) : typeof maskPII === "function" ? maskPII(q) : { t: q, n: 0 };
 const askMaskSay = s => askCare ? askCare.hideAnswer(s).t : askMask(s).t;
+/* 성경 이야기의 '죽고 싶다' · '때렸다'를 AI가 위기로 읽지 않게 한 줄 알려 줘요. 판단은 그대로 AI가 해요 */
+const askTold = q => { const s = askCare ? askCare.forAI(q) : ""; return s ? "\n(참고) " + s : ""; };
 const askRemember = item => {
   // 답변에 사용자가 적은 말이 되풀이될 수도 있다.
   const masked = s => s && askMaskSay(s);
@@ -5591,7 +5593,7 @@ const askWhereOk = w => { const ok = new Set(ASK_WHERE.map(x => x[0])), one = x 
 window.ASK_LAB = { wherePrompt: askWherePrompt, whereOk: askWhereOk, who: ASK_H && ASK_H.readWho, give: ASK_GIVE, read: ASK_S && ASK_S.read, settle: ASK_S && ASK_S.settle, KO_OF: ASK_S && ASK_S.KO_OF, regName: ASK_S && ASK_S.regName }; /* 2026-12-15: 점검 도구(tools/ask-check/where-test.js)가 지금 쓰는 짧은 지시 글을 그대로 읽게 — 도구 안에 같은 글을 따로 적어 두지 않으려고 */
 const askPost = async (text, sig) => { const r = await fetch(ASK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ input: text, tier: "quick", json: true, feature:"guide" }), signal: sig }), d = await r.json().catch(() => ({})); if (!r.ok) return { ok: false, d }; const t = String(d.text || ""), a = t.indexOf("{"), b = t.lastIndexOf("}"); return { ok: true, d, j: JSON.parse(a >= 0 && b > a ? t.slice(a, b + 1) : t) }; };
 const askClassify = async (t, sig, prev, hp, turns) => { try { /* 실패하면 처지 없음(아무것도 빼지 않고 '피할 것' 줄만 남아요) · 찾는 것 모름(예전처럼 자료로 답해요) */
-    const r = await (ASK_H ? askPost2 : askPost)(LB_EN ? ASK_S.prompt(t, prev) : askWherePrompt(t, prev, hp, turns), sig); if (!r.ok || r.d?.truncated || !r.j || typeof r.j!=="object" || Array.isArray(r.j)) return {where:[],sort:null,failed:true,d:r.d};
+    const r = await (ASK_H ? askPost2 : askPost)(LB_EN ? ASK_S.prompt(t, prev) : askWherePrompt(t + askTold(t), prev, hp, turns), sig); if (!r.ok || r.d?.truncated || !r.j || typeof r.j!=="object" || Array.isArray(r.j)) return {where:[],sort:null,failed:true,d:r.d};
     return { where: LB_EN ? [] : askWhereOk(r.j.where), sort: ASK_S ? ASK_S.read(r.j) : null, who: ASK_H ? ASK_H.readWho(r.j) : "", continues: typeof r.j.continues==="boolean" ? r.j.continues : undefined, intent:r.j.intent };
   } catch (e) { return {where:[],sort:null,failed:true}; } };
 /* 그림 · 가 볼 곳 · 행사 답 (2026-12-15, 위 ASK_S 주석과 같은 까닭): 고르고 거르는 일은 ask-more.js가, 말풍선은 여기서 */
@@ -6203,7 +6205,7 @@ async function askRun(raw) {
       }
     }
     const first = !purpose && ASK_TWO && !LB_EN ? await askStage1(thread.forAnswer(mk.t,turn), ctl.signal) : null; /* 2026-12-15: 위 ASK_TWO 주석과 같은 까닭(시험판에서만) */
-    const r = await fetch(ASK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ input: askPrompt(moreP ? mk.t + AL("\n(가 볼 곳 · 행사 · 그림은 다른 도우미가 따로 답한다. 너는 자료만 고르고 그 이야기는 하지 않는다.)", "\n(Places, events, and paintings are answered separately. Choose only resources and do not mention the rest.)") : mk.t + (ASK_H ? ASK_H.seek(q) : ""), first, turn, purpose), tier: "quick", json: true, feature:"guide" }), signal: main.signal });
+    const r = await fetch(ASK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ input: askPrompt(moreP ? mk.t + AL("\n(가 볼 곳 · 행사 · 그림은 다른 도우미가 따로 답한다. 너는 자료만 고르고 그 이야기는 하지 않는다.)", "\n(Places, events, and paintings are answered separately. Choose only resources and do not mention the rest.)") : mk.t + (ASK_H ? ASK_H.seek(q) : ""), first, turn, purpose) + askTold(q), tier: "quick", json: true, feature:"guide" }), signal: main.signal });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { rest = +d.retry_after || 0; why = String(d.reason || ""); /* 중계 서버(worker.js)가 막은 까닭과 풀리는 때(초) */
       err = why === "same" ? "같은 글이 여러 번 와서 잠깐 쉬어요." : why === "total" ? "오늘 이 사이트의 AI가 답할 수 있는 횟수를 다 썼어요. 내일 다시 물어봐 주세요." : d.error === "rate_limited" ? "지금 묻는 사람이 많아요. 조금 뒤에 다시 해 주세요." : d.error === "no_credit" ? "AI 사용량이 다 떨어졌어요. 운영자에게 알려 주세요." : "AI가 지금 답하지 못했어요."; }
