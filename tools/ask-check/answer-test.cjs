@@ -36,6 +36,16 @@ const part=(t,r=['p1_1'],kind='record')=>({t,r,kind})
   assert.equal(c.plainNote(book,'E는 재판을 1926년으로 적는다.'),'E는 재판을 1926년으로 적는다.')
   assert.equal(c.plainSource(book),'발췌 · 출처 약호 E=example.invalid')
  })
+ // 2026-12-28 지훈님 요청(10:53) — ‘출 34:28’이 든 답을 34분 28초로 알고 통째로 버린 일이 있었다.
+ await test('성경 장절 줄임은 읽는 말로 풀고, 재생 시각으로 잘못 알지 않는다',async()=>{
+  for(const [a,b] of [['물까지 끊은 대목은 출 34:28이다.','물까지 끊은 대목은 출애굽기 34장 28절이다.'],['금식하셨다(마 4:2)','금식하셨다(마태복음 4장 2절)'],['시 8:2와 요일 4:8~10','시편 8편 2절과 요한일서 4장 8~10절'],['누가복음 4:2에는','누가복음 4장 2절에는'],['행 1:8은 명사고 눅 4:2는 다르다.','사도행전 1장 8절은 명사고 누가복음 4장 2절은 다르다.'],
+   ['다시 3:47부터 보면','다시 3:47부터 보면'],['3:47에 나와요','3:47에 나와요'],['5:1~2의 서술','5:1~2의 서술'],['7:22나 8:19처럼','7:22나 8:19처럼']])assert.equal(c.verses(a),b)
+  assert.equal(c.verses('9:34에는 바로와 신하가, 5:1~2와 7:22나 8:19처럼 나온다. 0:059는 표기다.',true),'9장 34절에는 바로와 신하가, 5장 1~2절과 7장 22절나 8장 19절처럼 나온다. 0:059는 표기다.')
+  assert.equal(c.plainNote(docs[0],'E의 물 금지는 출 34:28과 다르다.'),'영상의 물 금지는 출애굽기 34장 28절과 다르다.')
+  const say=async t=>(await g.MERE_READER.reader('v1').discuss('왼뺨을 돌려 대라는 말은 무슨 뜻인가요?',[],signal(),quiet,async input=>input.includes('문장별 출처 대조')?{rows:JSON.parse(input.slice(input.lastIndexOf('\n')+1)).문장.map(x=>[x[0],'I'])}:{p:[{t,r:['p1_1'],kind:'reading',proof:''}]},['p1_1'])).say
+  assert.equal(await say('이 말씀은 마 5:39에 나와요.'),'이 말씀은 마태복음 5장 39절에 나와요.')
+  assert(!(await say('이 이야기는 34:28쯤에 나와요.')).includes('34:28'))
+ })
  await test('맞는 문장은 그대로 두고 안내를 붙이지 않는다',async()=>{
   const a=await check([part(right+' '+more)],[[1,'F',1,'보복을 멈추게 한다고'],[2,'I']])
   assert.equal(a.say,right+' '+more);assert.equal(a.calls,1);assert.equal(a.status,'checked')
@@ -104,6 +114,7 @@ const part=(t,r=['p1_1'],kind='record')=>({t,r,kind})
   const rows=[[1,'I'],[2,'X','똑같이 갚으라고','detail'],[3,'I'],[4,'I']]
   assert.equal((await check([part(more+' '+wrong+' 먼저 상대를 살펴보자는 뜻이에요. 이것은 하나의 해석이에요.')],rows)).say,more)
   assert.equal((await check([part(more+' '+wrong+' 그래서 보복은 거기서 멈춰요. 이것은 하나의 해석이에요.')],rows)).say,more+' 보복은 거기서 멈춰요. 이것은 하나의 해석이에요.')
+  for(const t of ['그것을 하지 않아서 다툼이 이어졌다고 봐요.','그렇게 하면 다툼이 멈춘다고 봐요.'])assert.equal((await check([part(more+' '+wrong+' '+t)],[[1,'I'],[2,'X','똑같이 갚으라고','detail'],[3,'I']])).say,more,t)
   // 빠진 문장이 없으면 손대지 않는다.
   const whole=more+' '+right+' 그래서 보복은 거기서 멈춰요. 이것은 하나의 해석이에요.'
   assert.equal((await check([part(whole)],[1,2,3,4].map(n=>[n,'I']))).say,whole)
@@ -143,6 +154,21 @@ const part=(t,r=['p1_1'],kind='record')=>({t,r,kind})
   assert(!/영어판 근거|한국어 시각|출처 약호|MAT05|재생 위치/.test(a.asked)&&a.asked.includes('마태복음 5장 38~42절'))
   assert.equal(a.say,right+' '+more)
   assert.equal((await write('왼뺨을 돌려 대라는 말은 무슨 뜻인가요?',right+' 다만 이 부분은 자동 자막을 바탕으로 한 내용이라 표현을 그대로 확인하지는 못했어요. 길잡이로 보면, '+more)).say,right+' '+more)
+ })
+ // 2026-12-28 지훈님 요청(10:53) — 실제 하이쿠의 답에 남아 있던 말들
+ await test('누가 준비했는지만 말하는 문장은 빼고, 내용이 있는 문장은 앞머리만 뗀다',async()=>{
+  for(const t of ['편집 메모도 다른 갈래의 자료와 함께 보라고 권해요.','편집자도 이 대목을 함께 보라고 짚어 둬요.','다만 이 연결은 편집자가 덧붙인 풀이라서 구분해서 보면 좋아요.','이 부분은 자료를 만든 쪽의 해석으로 볼 수 있어요.','이 부분은 안내 쪽의 풀이예요.','이 구분은 풀이하는 쪽에서 살핀 것으로 볼 수 있어요.','풀이로 볼 수 있어요.','이 부분은 하나의 해석으로 볼 수 있어요.'])
+   assert.equal((await write('왼뺨을 돌려 대라는 말은 무슨 뜻인가요?',right+' '+t+' '+more)).say,right+' '+more,t)
+  const own='상대의 반응이 달라질 수 있다고 볼 수 있어요.'
+  for(const head of ['편집자의 해석으로는 ','길잡이 해석으로는, '])assert.equal((await write('왼뺨을 돌려 대라는 말은 무슨 뜻인가요?',right+' '+head+own)).say,right+' '+own,head)
+  for(const t of ['이 자료를 정리한 길잡이는 상대의 반응이 달라질 수 있다고 해석해요.','영상을 만든 이들은 이웃의 마음을 살피라고 권해요.','왼뺨 이야기는 맞서지 말라는 풀이로 볼 수 있어요.'])assert((await write('왼뺨을 돌려 대라는 말은 무슨 뜻인가요?',right+' '+t)).say.includes(t),t)
+ })
+ await test('고친 문장도 해요체로 맞춘다',async()=>{
+  for(const [end,polite] of [['설명한다.','설명해요.'],['설명된다.','설명돼요.'],['놀라게 했다.','놀라게 했어요.'],['멈추게 하는 것이다.','멈추게 하는 것이에요.']]){
+   const a=await check([part(wrong+' '+more)],[[1,'X','똑같이 갚으라고','detail'],[2,'I']],{fix:{1:'영상은 왼뺨을 돌려 대는 행동이 상대를 놀라게 하고 보복을 '+end}})
+   assert.equal(a.say,'영상은 왼뺨을 돌려 대는 행동이 상대를 놀라게 하고 보복을 '+polite+' '+more,end)
+  }
+  assert.equal((await check([part(wrong+' '+more)],[[1,'X','똑같이 갚으라고','detail'],[2,'I']],{fix:{1:'영상은 왼뺨을 돌려 대는 행동이 보복을 멈추게 한다고 부른다.'}})).say,more)
  })
  await test('언어판이나 출처를 물으면 확인한 사정을 함께 건네고 답에도 남긴다',async()=>{
   const t='한국어 영상에서 같은 말을 했는지는 확인하지 못했어요.',a=await write('이 말이 한국어 영상에도 그대로 나오나요?',right+' '+t)

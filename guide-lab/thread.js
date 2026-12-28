@@ -172,7 +172,7 @@ function videoRequest(q){
  return {position,total};
 }
 function timedCaption(d){
- if(!d.noteId||d.noteId==='about'||d.profile?.link==='whole'||!/^(?:자막 기준|자동 자막)/.test(d.source))return false;
+ if(!d.noteId||d.noteId==='about'||d.profile?.link==='whole'||!/^(?:자막 기준|자동 자막|한국어 영상)/.test(d.source))return false;
  const start=d.at?.split('~')[0];
  if(!/^(?:\d+:)?\d+:[0-5]\d$/.test(start))return false;
  const seconds=start.split(':').reduce((sum,v)=>sum*60+Number(v),0);
@@ -209,7 +209,9 @@ function addVideoFacts(q,plan,answer){
  if(total)parts.unshift({kind:'talk',t:catalogueText(rec,plan),r:[]});
  if(position){
   const times=rec.docs.filter(d=>answer.refs.includes(d.noteId)&&timedCaption(d));
-  const t=times.length?'답변에 연결된 대목의 자막 위치예요. '+times.map(d=>d.at+' ('+d.source+')').join(', ')+'. 실제 장면의 시작 시각과 다를 수 있어요.':
+  // 2026-12-28 지훈님 요청(10:53 '네, 하세요') — 한국어 영상에서 들은 말을 붙인 대목(korean.js)은 어느 이야기가 언제 나오는지 함께 적는다.
+  const t=times.length?times.every(d=>d.source==='한국어 영상')?'한국어 영상에서 나오는 자리예요. '+times.map(d=>d.at+' ‘'+(d.heading||d.title)+'’').join(', ')+'. 몇 초쯤 다를 수 있어요.':
+   '답변에 연결된 대목의 자막 위치예요. '+times.map(d=>d.at+' ('+d.source+')').join(', ')+'. 실제 장면의 시작 시각과 다를 수 있어요.':
    '찾으시는 장면의 재생 위치는 확인하지 못했어요.';
   parts.push({kind:'talk',t,r:[]});
  }

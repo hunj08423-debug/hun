@@ -200,7 +200,7 @@ function showWait(task){
 }
 
 function edit(s){if(active)return;draft.value=s;sync();draft.focus();draft.setSelectionRange(s.length,s.length)}
-function short(d){return [d.at,d.title].filter(Boolean).join(' · ')}
+function short(d){return [d.at||d.clock,d.title].filter(Boolean).join(' · ')}
 const {records,mere,stamp,status}=window.GUIDE_LIBRARY;
 const start=document.body.dataset.start==='C'?mere:null;
 let work=start,all=false;
@@ -359,16 +359,24 @@ function show(rec,ids=[],focus='',pane){
   section.dataset.note=d.id;
   const c=d.context;
   if(c){
-   section.append(el('p','sub',c.source),el('p','',c.body));
+   section.append(el('p','sub',c.source+(d.clock?' · '+d.clock+'부터':'')),el('p','',c.body));
+   if(c.play)section.append(link('여기부터 재생',c.play));
    if(c.use)section.append(readingPart('이런 관점으로 읽어 볼 수 있어요',c.use));
    if(c.editorial)section.append(readingPart('편집자의 제안',c.editorial));
-   if(c.limit)section.append(readingPart('해석과 한계',c.limit));
+   // 한국어 영상에서 들은 말 아래에서는, 영어판을 두고 적은 한계 글의 약호(E)를 ‘영어판’으로 읽어 준다.
+   if(c.limit)section.append(readingPart('해석과 한계',c.english?window.GUIDE_CHAT.plainNote(d,c.limit,'영어판'):c.limit));
    if(c.risk)section.append(readingPart('주의할 점',c.risk,'risk'));
   }else{
    section.append(el('p','',d.body));
    if(d.reading)section.append(el('p','sub','길잡이의 해석과 참고 사항 · '+d.reading));
   }
-  for(const [name,url] of d.links)section.append(link(name,url));
+  // 2026-12-28 지훈님 요청(10:53 '네, 하세요') — 한국어 영상에서 들은 말을 먼저 보이고, 영어판과 문헌을 읽은 예전 메모는 아래에 접어 둔다(korean.js).
+  const older=c?.english&&disclosure('matched','영어판 해설과 문헌');
+  if(older){
+   older.append(el('p','sub','영어판 대본과 문헌을 읽고 적은 메모예요. 한국어 영상에서는 말하지 않거나 다르게 말할 수 있어요.'),el('p','',c.english),el('p','sub',c.from));
+   section.append(older);
+  }
+  for(const [name,url] of d.links)(older||section).append(link(name,url));
   if(d.id===focus||ids.length===1){section.open=true;target=section}
   content.append(section);
  }

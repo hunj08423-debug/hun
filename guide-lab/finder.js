@@ -29,13 +29,14 @@ function makeFinder(docs,links){
   const feats=new Map();
   const put=(k,w)=>feats.set(k,Math.max(w,feats.get(k)||0));
   // 활용 관점은 검색 단서일 뿐이다. 주의·금지 문구가 일치해 순위가 오르는 일은 피한다.
-  const c=d.context;
-  for(const [field,w] of [[d.title,1.65],[c?.body??d.guide,.82],[c?.use,.65],[d.profile?.audience,.55],[d.tags,1.05],[d.chapter,.22],[d.workName,.33]])for(const t of parts(field))put(t,w);
+  // 2026-12-28 지훈님 요청(10:53) — 한국어 영상에서 들은 말을 붙인 대목도 찾기는 예전 제목과 메모(found)로 한다(korean.js).
+  const c=d.context,f=d.found||{title:d.title,body:c?.body??d.guide};
+  for(const [field,w] of [[f.title,1.65],[f.body,.82],[c?.use,.65],[d.profile?.audience,.55],[d.tags,1.05],[d.chapter,.22],[d.workName,.33]])for(const t of parts(field))put(t,w);
   for(const k of feats.keys())df.set(k,(df.get(k)||0)+1);
   const names=[d.workName,d.workName.split('·')[0].trim(),d.author?.replace(/\s*(?:교수|목사|박사)$/,'')].filter(Boolean).map(clean).filter(k=>k.length>=3);
-  for(const field of [d.title,d.tags,d.guide,d.workName,d.author])for(const token of words(field))known.add(trim(token));
+  for(const field of [f.title,d.tags,d.guide,d.workName,d.author])for(const token of words(field))known.add(trim(token));
   works.set(d.work,names);
-  return {d,feats,terms:words(d.tags).filter(t=>t.length>=2&&!noise.test(t)),compact:clean(d.title)};
+  return {d,feats,terms:words(d.tags).filter(t=>t.length>=2&&!noise.test(t)),compact:clean(f.title)};
  });
  // 유사한 문구가 여러 자료에 있으면 명시한 자료의 범위부터 확인한다.
  function analyze(input){
