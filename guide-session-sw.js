@@ -133,7 +133,7 @@ async function post(job,url,options){
 }
 function runtime(job,data){
  const {catalog,records,ticket}=data;
- const scope={GUIDE_CATALOG:catalog,GUIDE_LIBRARY:{records},ASK_THREAD:self.ASK_THREAD,
+ const scope={GUIDE_CATALOG:catalog,GUIDE_LIBRARY:{records},ASK_THREAD:self.ASK_THREAD,QP_CARE:self.QP_CARE,
   QP_SITE:{aiEndpoint:endpoint},guideFetch:(url,opts)=>post(job,url,opts),
   ASK_HYBRID:{createForIds:()=>({status:ticket.kure?'ready':'idle',rank:text=>rank(job,'kure',[text]),rankAll:texts=>rank(job,'kure-all',[texts])})},
   GUIDE_CLOUD:rows=>meaning(job,rows),
