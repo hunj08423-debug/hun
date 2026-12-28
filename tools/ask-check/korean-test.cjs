@@ -20,7 +20,7 @@ function load(pack,lone=''){
  const rec=(work,kind)=>({work,id:keys[work],name:'지어낸 '+kind+' '+work,title:'',author:'지은이',kind,state:'기준 통과',forWhom:'누구나',url:'https://example.invalid/watch?v='+work,scope:'예전 범위',rows:[],limits:[''],checks:[],docs:docs.filter(d=>d.work===work),
   notes:[{id:'about',title:'어떤 자료인가요?',body:'등대를 소개한다.',links:[]},...docs.filter(d=>d.work===work&&d.id!==lone).map(d=>({id:d.id,title:d.title,body:d.context.body,context:d.context,comparison:d.comparison,links:[]}))]})
  g.GUIDE_CATALOG={docs,links:[],base:Object.values(keys)};g.GUIDE_LIBRARY={records:new Map([['v1',rec('v1','영상')],['b1',rec('b1','책')]])}
- g.GUIDE_CLOUD=rows=>{g.rows=rows();return {enabled:()=>false}}
+ g.GUIDE_CLOUD=rows=>{g.rows=rows();return {enabled:()=>false,warm(){}}}
  if(pack!==undefined)g.GUIDE_KOREAN=pack
  for(const f of ['qp-guard','ask-thread','guide-lab/korean','guide-lab/finder','guide-lab/thread','guide-lab/guide','mere/reader'])vm.runInContext(fs.readFileSync(path.join(root,f+'.js'),'utf8').replace('window.GUIDE_CHAT={','window.GUIDE_CHAT={nominate,'),g,{filename:f})
  return g
@@ -89,6 +89,23 @@ const test=async(name,f)=>{try{await f();done++}catch(e){console.error('실패 �
  await test('위치를 물었을 때 확인하지 못했다는 말과 시작 시각이 함께 나오지 않는다',async()=>{
   const a=await ask('등대지기가 불을 지킨 이야기는 몇 분부터 나와요?','몇 분부터 나오는지는 이 자료에서 확인하지 못했어요. 재생 위치는 화면 안내를 따라 찾아보시면 돼요. 화면에서 따로 안내하니 그쪽을 봐 주세요. '+right)
   assert.equal(a.say,right)
+ })
+ // 2026-12-28 지훈님 요청(10:53, 올리기 승인 13:51) — 올린 뒤 첫 화면에서 물어 보니, 시작 시각을 아는 대목도 하이쿠가 모른다며 답을 보류했다.
+ await test('첫 화면에서 위치를 물으면 확인한 위치를 건네고, 그 자리의 카드를 보여 준다',async()=>{
+  const find=async(q,demand)=>{const seen={},body=input=>JSON.parse(input.slice(input.lastIndexOf('\n{')+1))
+   const model=async input=>{const note=k=>seen[k]=['"확인한위치":"3:47"','위치를 알려 달라는 필수조건을 채운다'].filter(t=>input.includes(t)).length
+    if(input.includes('반환 형식 {'))return {subject:0,read:[],follow:false,broader:false,carry:'',reader:'어른',delivery:'general',task:'등대지기가 불을 지킨 이야기를 찾는다',concept:'등대지기',practice:'',angles:[],focus:{view:'',needs:[{from:1,aim:'등대지기가 불을 지킨 이야기'}],format:'',purpose:q,level:'verify'},demand,required:demand==='open'?'':'몇 분부터 나와요?',aspect:'',who:'study',goal:demand==='open'?'study':'locate',topic:'general',medium:'video',personal:false,safety:'normal',fact:'',evidence:'등대지기가 불을 지킨 이야기',need:'등대지기가 불을 지킨 이야기',terms:['등대지기','불'],answer:''}
+    if(input.includes('두 번째 단계다')){note('고르기');return {action:'show',say:'',aspect:'',alternatives:[],picks:body(input).후보.filter(c=>/폭풍/.test(c.대목요지)).map(c=>({n:c.번호,part:true,why:'등대지기가 밤마다 불을 지킨 이야기예요.'})),basis:'확인'}}
+    if(input.includes('대목별 읽을 이유 검사다'))return {ratings:body(input).대목.map(d=>[d.번호,/폭풍/.test(d.근거)?'main':'skip'])}
+    if(input.includes('추천 직전 적합성을 새로 판단한다')){note('판단');const o=body(input).후보.find(c=>/폭풍/.test(c.근거.part));return {outcome:'show',request:'등대지기가 불을 지킨 이야기',aspect:'',accepted:[{id:o.대목ID,key:'part',evidence:o.근거.part.slice(0,20),relation:'direct',why:'등대지기가 밤마다 기름을 날라 불을 지켰다고 해요.',interpretation:'',application:''}]}}
+    if(input.includes('최종 안내 점검이다')){note('점검');return {checks:[{need:1,support:[{card:1,source:'E1',role:'main',gain:''}],complete:true}]}}
+    if(input.includes('문장별 출처 대조'))return {rows:JSON.parse(input.slice(input.lastIndexOf('\n')+1)).문장.map(x=>[x[0],'I'])}
+    return {}}
+   const a=await g.MERE_READER.converse(q,[],signal(),quiet,{work:null,all:false,model,audience:null});return {seen,cards:plain(a.cards.map(c=>c.at+' '+c.url.split('?')[1]))}}
+  const a=await find('등대지기가 불을 지킨 이야기는 몇 분부터 나와요?','location')
+  assert.deepEqual(a.cards,['3:47 v=v1&t=227s']);assert.deepEqual(a.seen,{고르기:2,판단:2,점검:2})
+  const b=await find('등대지기가 불을 지킨 이야기를 들려주는 영상이 있나요?','open')
+  assert.deepEqual(b.cards,['3:47 v=v1&t=227s']);assert.deepEqual(b.seen,{고르기:0,판단:0,점검:0})
  })
  await test('예전 제목이나 메모에만 있는 낱말로 물어도 그 대목을 펴 본다',async()=>{
   const opened=async(x,q)=>{let asked='';await x.MERE_READER.reader('v1').discuss(q,[],signal(),quiet,async input=>{
