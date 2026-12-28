@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm')
 const env=vm.createContext({URL,AbortController,ASK_HYBRID:{createForIds:()=>({status:'idle'})}})
 env.window=env
-for(const name of ['qp-guard','ask-thread','guide-lab/catalog','mere/book','guide-lab/reviews','guide-lab/registry','guide-lab/passages','guide-lab/enrich','guide-lab/uses','guide-lab/contexts','guide-lab/finder','guide-lab/guide']){
+for(const name of ['qp-guard','qp-care','ask-thread','guide-lab/catalog','mere/book','guide-lab/reviews','guide-lab/registry','guide-lab/passages','guide-lab/enrich','guide-lab/uses','guide-lab/contexts','guide-lab/finder','guide-lab/guide']){
  let src=fs.readFileSync(path.join(__dirname,'../..',name+'.js'),'utf8')
  if(name==='guide-lab/guide')src=src.replace('window.GUIDE_CHAT={','window.GUIDE_CHAT={normalize,contextPolicy,permitted,finish,readingLabel,recheckIds,verifyFit,')
  vm.runInContext(src,env,{filename:name})

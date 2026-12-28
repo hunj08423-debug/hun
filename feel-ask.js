@@ -23,7 +23,12 @@
   const post = async (text, sig) => { const r = await fetch(AI, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ input: text, tier: "quick", json: true }), signal: sig }), d = await r.json().catch(() => ({})); if (!r.ok) return { ok: false, d }; const x = String(d.text || ""), a = x.indexOf("{"), b = x.lastIndexOf("}"); return { ok: true, d, j: JSON.parse(a >= 0 && b > a ? x.slice(a, b + 1) : x) }; };
   /* 개인 정보 가리기: 우리 목록에 있는 곳의 이름(정동제일교회 …)은 가리지 않아요 */
   const NAMES = () => [...new Set(PLACES.flatMap(p => [p.name, p.mapq]).concat(["정동제일교회", "정동교회", "금산교회", "두동교회", "벧엘예배당"]).filter(Boolean))].sort((a, b) => b.length - a.length);
-  const hide = q => { if (typeof maskPII !== "function") return { t: q, n: 0 }; const keep = []; let s = q; NAMES().forEach(n => { s = s.split(n).join("\u0001" + (keep.push(n) - 1) + "\u0002"); }); const m = maskPII(s); return { t: m.t.replace(/\u0001(\d+)\u0002/g, (_, i) => keep[+i]), n: m.n }; };
+  /* 2026-12-28 지훈님 요청(14:06 '네, 이것도 고칠께요') — '손양원 목사님 기념관은 어디예요?'가 '목사님 기념관은 어디예요?'로, '그림 이름은 뭐예요?'가 '그림 이름은 [이름]?'으로 바뀌어 답할 수 없던 것을 고침.
+     가리기와 보호 안내 모두 앞뒤 말까지 읽는 qp-care.js를 써요. 가 볼 곳 글에 나오는 교회 이름도 남기되, '저희 교회는 …'처럼 자기 교회로 말하면 가려요. 영어판과 그 파일을 못 불러온 때는 예전 그대로예요 */
+  const CARE = !en && window.QP_CARE || null, risks = q => CARE ? CARE.risks(q) : typeof riskOf === "function" ? riskOf(q) : [];
+  let siteNames = null;
+  const keepNames = () => siteNames ||= [...new Set(NAMES().concat((JSON.stringify(PLACES).match(/(?<![가-힣])[가-힣]{2,9}교회/g) || []).filter(n => !/^(?:제일|중앙|주|선|장로|세계|한국천주교주)교회$/.test(n))))].sort((a, b) => b.length - a.length);
+  const hide = q => { if (typeof maskPII !== "function") return { t: q, n: 0 }; if (CARE) return CARE.hide(q, keepNames()); const keep = []; let s = q; NAMES().forEach(n => { s = s.split(n).join("\u0001" + (keep.push(n) - 1) + "\u0002"); }); const m = maskPII(s); return { t: m.t.replace(/\u0001(\d+)\u0002/g, (_, i) => keep[+i]), n: m.n }; };
 
   /* ---------- 도배 막기 (자료 길잡이 도우미와 같은 셈 · 같은 저장 이름) ---------- */
   const LIM = { min: 6, ten: 20, day: 60, rest: [30, 120, 600] }, GK = "qp-ask-guard";
@@ -188,8 +193,23 @@ html.qa-open:has(#qaBox.fm-event),html.qa-open:has(#qaBox.fm-event) body{overflo
   const hand = `<button type="button" class="qa-hand" data-qa="lib">${L("자료 길잡이 도우미에게 이어서 물어보기 →", "Ask the library helper the same question →")}<small>${L("영상 · 책 · 기사와 어려운 물음은 그쪽에서 찾아 드려요", "It finds videos, books, and help with hard questions")}</small></button>`;
   const toLib = () => { try { sessionStorage.setItem("qp-ask-next", JSON.stringify({ q: lastQ, t: Date.now() })); } catch (e) {} location.href = new URL("library.html" + (en ? "?lang=en&ask=1" : "?ask=1"), document.baseURI).href; };
   /* 보호가 먼저: 자료 길잡이 도우미와 같은 낱말표 · 같은 전화 */
-  const CALL = { abuse: [["112", "112 아동학대 신고"]], self: [["109", "109 자살예방상담"], ["1388", "1388 청소년상담"]], mental: [["15770199", "1577-0199 정신건강위기상담"]], gamble: [["1336", "1336 도박문제 상담"]] };
-  const riskHtml = rs => rs.map(r => `<div class="qa-risk" role="note"><b>${L("보호가 먼저예요", "Safety first")} · ${esc(r.short)}</b>${esc(r.text)}${(CALL[r.k] || []).length ? `<span class="qa-call">${CALL[r.k].map(([n, l]) => `<a href="tel:${n}">${esc(l)} ${L("전화", "· call")}</a>`).join("")}</span>` : ""}</div>`).join("");
+  /* 2026-12-28 지훈님 요청(14:06): 1388은 휴대전화로 걸 때 지역번호가 있어야 해서(성평등가족부 누리집) 누르면 바로 이어지게 문자로 잇는다. 자료 길잡이와 같다 */
+  const TEXT1388 = ["sms:1388", "1388에 문자 보내기"], tel = ([n, l]) => /^sms:/.test(n) ? `<a href="${n}">${esc(l)}</a>` : `<a href="tel:${n}">${esc(l)} ${L("전화", "· call")}</a>`;
+  const CALL = { abuse: [["112", "112 아동학대 신고"]], self: [["109", "109 자살예방상담"], TEXT1388], mental: [["15770199", "1577-0199 정신건강위기상담"]], gamble: [["1336", "1336 도박문제 상담"]], adult: [["112", "112 신고"], TEXT1388] };
+  /* 낱말표의 글은 선생님에게 하는 말('아이가 위험해 보이면 …')이라, 자기 이야기를 적은 분께는 이 글로 바꿔 보여 준다(글은 ask-heart.js의 '본인' 안내를 줄인 것) */
+  const OWN = {
+    self: ["혼자 버티지 않으셨으면 해요", "적어 주셔서 고마워요. 109는 24시간 전화를 받아요. 가까운 사람에게 곁에 있어 달라고도 말해 주세요. 지금 위험하면 119나 112에 전화해 주세요."],
+    abuse: ["참아야 하는 일이 아니에요", "때리거나 위협하거나 몸을 함부로 만지는 일은 글쓴 분 잘못이 아니에요. 지금 위험하면 112에 전화해 주세요. 말하기 어려우면 문자로도 신고가 돼요."],
+    mental: ["혼자 견디지 않으셔도 돼요", "많이 무서우셨을 거예요. 1577-0199는 24시간 전화를 받아요. 가족이나 가까운 분에게도 알려 주세요. 지금 위험하다고 느껴지면 119나 112에 전화해 주세요."],
+    adult: ["혼자 나가지 않으셨으면 해요", "어른이 비밀로 하고 만나자거나 사진을 보내 달라고 하면, 믿을 만한 다른 어른에게 먼저 알려 주세요. 이미 무슨 일이 있었어도 글쓴 분 잘못이 아니에요. 112에 신고할 수 있어요."]
+  }, OWNCALL = { abuse: [["112", "112 신고"], ["sms:112", "112에 문자 보내기"], TEXT1388] };
+  const own = q => !!CARE && !CARE.maybeText(q) && !/아이|학생|제자|애가|애는|유치부|유년부|초등|중등|고등부|청소년|딸|아들|친구|조카|(?:대요|래요|냬요|대서)(?![가-힣])|[다라]고\s*(?:해|했|말|하)/.test(q);
+  const riskHtml = (rs, q = "") => rs.map(r => { const x = own(q) && OWN[r.k], calls = x && OWNCALL[r.k] || CALL[r.k] || [];
+    return `<div class="qa-risk" role="note"><b>${x ? esc(x[0]) : `${L("보호가 먼저예요", "Safety first")} · ${esc(r.short)}`}</b>${esc(x ? x[1] : r.text)}${calls.length ? `<span class="qa-call">${calls.map(tel).join("")}</span>` : ""}</div>`; }).join("");
+  /* 그림이나 성경 이야기를 물었는데 멈췄을 때 이어 가는 단추. 실제로 겪는 일로 읽히는 말에는 보이지 않는다 */
+  const onward = q => CARE && CARE.maybeText(q) ? `<div class="qa-more"><button type="button" data-story data-ask="${esc(q)}">그림이나 성경 이야기를 물은 거예요</button></div>` : "";
+  /* 그림 속 인물의 죽음을 물은 말은 답하되, 묻는 분의 마음이 힘들 때를 위해 번호를 함께 보인다 */
+  const careNote = q => { const s = CARE && CARE.careLine(q); return s ? `<p class="qa-fine">${esc(s)}</p>` : ""; };
 
   /* ---------- 글 쓰지 않고 바로 보기 ---------- */
   const soon = n => MAKE.map(m => [m, nextDate(m, TODAY)]).filter(([, d]) => near(d, n)).sort((a, b) => a[1] - b[1]).map(([m]) => item("m-" + m.id));
@@ -245,11 +265,15 @@ html.qa-open:has(#qaBox.fm-event),html.qa-open:has(#qaBox.fm-event) body{overflo
     const sy = x.say || (x.picks.length ? "" : L("아직 여기에 맞는 것이 없어요.", "Nothing here fits yet."));
     return (sy ? say(sy) : "") + (x.picks.length ? cards(x.picks) + `<button type="button" class="qa-copy" data-qa="copy">${L("단톡방에 보낼 글로 복사", "Copy for your group chat")}</button>` : "") + M.goneLine(x.c) + (x.regs ? `<p class="qa-fine">${L("지역을 고르시면 그곳만 모아 보여 드려요.", "Choose a region to see only the places there.")}</p><div class="qa-regs in">${regBtns}</div>` : "");
   }
-  async function run(raw,topic="",fromList=false) {
+  /* noteFor: 그림 속 인물의 죽음을 물은 말이면 답이 끝난 뒤 상담 번호 한 줄을 붙인다 · asStory: '성경 이야기를 물은 거예요'를 눌러 이어 묻는 말 (2026-12-28 지훈님 요청 14:06) */
+  const URGENT = ["self", "abuse", "mental", "adult"];
+  let noteFor = "";
+  async function run(raw, topic, fromList, asStory) { await runOnce(raw, topic, fromList, asStory); const s = noteFor && careNote(noteFor); noteFor = ""; if (s) add("bot", s); }
+  async function runOnce(raw,topic="",fromList=false,asStory=false) {
     if (busy) return; const c = clean(raw), q = c.q; if (!q) return; lastQ = q;
-    const rs = typeof riskOf === "function" ? riskOf(q) : [], urgent = rs.some(r => ["self", "abuse", "mental"].includes(r.k)), keep = () => { inp.value = q; size(); };
+    const rs = risks(q).filter(r => !asStory || !URGENT.includes(r.k)), urgent = rs.some(r => URGENT.includes(r.k)), keep = () => { inp.value = q; size(); };
     /* 지금 도움이 급한 말이면 AI에게 묻지 않고 보호 안내와 전화부터 — 나들이를 고르는 도우미가 나설 때가 아니에요 */
-    if (urgent) { add("me", esc(q)); add("bot", riskHtml(rs) + hand); inp.value = ""; size(); return; }
+    if (urgent) { add("me", esc(q)); add("bot", riskHtml(rs, q) + (onward(q) || hand)); inp.value = ""; size(); return; }
     const attached = fromList ? null : context.contextForSend();
     const nearPlace = attached?.kind==="go" && /근처|주변|가까운|nearby/i.test(q);
     const nearby = nearPlace && (!attached.facts.near || /다른|추천|찾아|유모차|휠체어|무료|주일|요일|another|find|free|Sunday/i.test(q));
@@ -257,7 +281,7 @@ html.qa-open:has(#qaBox.fm-event),html.qa-open:has(#qaBox.fm-event) body{overflo
     const subject = fields ? attached : null;
     if (fields?.length) {
       if (!topic) { inp.value=""; size(); context.sent(); }
-      add("me",subjectText(subject,q)); add("bot",factsHtml(fields,subject,q));
+      noteFor = q; add("me",subjectText(subject,q)); add("bot",factsHtml(fields,subject,q));
       mobile?.answer(fields,subject,topic);
       last=null;
       return;
@@ -268,7 +292,7 @@ html.qa-open:has(#qaBox.fm-event),html.qa-open:has(#qaBox.fm-event) body{overflo
     const no = count(true); if (no) { keep(); if (no === "day") bar(L("오늘은 AI가 답할 수 있는 만큼 다 답해 드렸어요. 위의 단추로는 계속 보실 수 있어요.", "That's all the AI can answer today. The buttons above still work."), true); else barRest(); return; }
     busy = true; barHide(); inp.value = ""; size(); go.disabled = true; const m = hide(q);
     if (!subject && !nearby && !rs.length && (fromList || !POINTS.test(q))) pcDesk?.part();   /* 지금 보는 자료와 상관없는 물음: 그림을 접고 답을 넓게 (까닭은 feel-context.js의 part) */
-    context.sent(); add("me", subjectText(subject || (nearby ? attached : null),q)); if (rs.length) add("bot", riskHtml(rs));
+    context.sent(); noteFor = q; add("me", subjectText(subject || (nearby ? attached : null),q)); if (rs.length) add("bot", riskHtml(rs, q));
     const wait = add("bot wait", `<p class="qa-say">${L("이 방에서 고르는 중이에요…", "Looking through this room…")}<span class="qa-dots" aria-hidden="true"><i></i><i></i><i></i></span></p><button type="button" class="qa-stop" data-qa="stop">${L("멈추기", "Stop")}</button>`);
     const ct = ctl = new AbortController(); ct.end = w => { ct.why = w; ct.abort(); }; const late = setTimeout(() => ct.end("late"), WAIT); let j = null, err = "", sec = 0, why = "";
     let sort = null, ans = [], selected = null;
@@ -303,14 +327,14 @@ html.qa-open:has(#qaBox.fm-event),html.qa-open:has(#qaBox.fm-event) body{overflo
         if (w && w.firstChild && wn) w.firstChild.textContent = L(`${wn}에서 고르는 중이에요…`, `Choosing from ${wn}…`);
         if (!selected && sort.kinds.length && sort.care !== "now" && !(sort.ask && BOOKS.test(q))) ans = await M.answer({ q:nearby ? askText : q, text:askText, sort, past:nearby ? [] : log.slice(-3), post, sig: ct.signal, onPart: sort.care ? null : onPart }).catch(e => { if (e.d) { bad(e.d); return []; } throw e; }); } }
     catch (e) { err = ct.why === "stop" ? L("멈췄어요.", "Stopped.") : ct.why ? L("답이 너무 늦어져서 멈췄어요.", "It took too long, so I stopped.") : navigator.onLine === false ? L("인터넷이 끊겨 있어요.", "You are offline.") : L("AI가 지금 답하지 못했어요.", "The AI could not answer just now."); }
-    clearTimeout(late); if (ct.why === "new") return; wait.remove(); busy = false; ctl = null; go.disabled = false; if (sec && why !== "total" && !off()) { rest(sec, why); barRest(); }
+    clearTimeout(late); if (ct.why === "new") { noteFor = ""; return; } wait.remove(); busy = false; ctl = null; go.disabled = false; if (sec && why !== "total" && !off()) { rest(sec, why); barRest(); }
     if (selected && !err) { const el=add("bot",factsHtml(selected,subject,q));mobile?.answer(selected,subject);last={key,el};return; }
     if (parts.length && ct.why) { add("bot",say(err || L("나머지 조회를 멈췄어요.","Stopped the remaining search."))); return; }
     if (err) { add("bot", say(`${err} ${L("위의 '지역으로 찾기'나 '다가오는 행사'로 보셔도 돼요.", "You can also use the buttons above.")}`) + (why === "total" ? "" : `<div class="qa-more"><button type="button" data-retry data-ask="${esc(q)}">${L("다시 물어보기", "Ask again")}</button></div>`)); return; }
     /* 낱말로는 못 잡았지만 지금 도움이 급한 아이 이야기면: 나들이나 그림 대신 도움 받을 곳부터 */
-    if (sort.care === "now") { add("bot", (rs.length ? "" : `<div class="qa-risk" role="note"><b>${L("보호가 먼저예요", "Safety first")}</b>${L("아이의 안전부터 살펴 주세요. 혼자 판단하지 마시고 담당 교역자, 그리고 아래 기관과 함께 의논해 주세요.", "Please look after the child's safety first. Do not decide alone; talk with your pastor and the organizations below.")}<span class="qa-call">${[["112", L("112 아동학대 신고", "112 child abuse report")], ["1388", L("1388 청소년상담", "1388 youth counseling")], ["109", L("109 자살예방상담", "109 suicide prevention")]].map(([n, l]) => `<a href="tel:${n}">${esc(l)} ${L("전화", "· call")}</a>`).join("")}</span></div>`) + hand); return; }
+    if (sort.care === "now") { add("bot", (rs.length ? "" : `<div class="qa-risk" role="note"><b>${L("보호가 먼저예요", "Safety first")}</b>${L("아이의 안전부터 살펴 주세요. 혼자 판단하지 마시고 담당 교역자, 그리고 아래 기관과 함께 의논해 주세요.", "Please look after the child's safety first. Do not decide alone; talk with your pastor and the organizations below.")}<span class="qa-call">${[["112", L("112 아동학대 신고", "112 child abuse report")], ["109", L("109 자살예방상담", "109 suicide prevention")], [TEXT1388[0], L(TEXT1388[1], "Text 1388 youth counseling")]].map(tel).join("")}</span></div>`) + hand); return; }
     /* 마음이 오래 힘든 아이 이야기면: 곳이나 그림은 찾아 드리되, 혼자 돕지 않게 도움 받을 곳을 먼저 */
-    if (sort.care === "heart" && !rs.length) add("bot", `<div class="qa-risk" role="note"><b>${L("함께 도울 분이 필요해요", "Please do not help alone")}</b>${L("마음이 오래 힘든 아이는 나들이나 활동만으로 돕기 어려워요. 담당 교역자, 보호자와 함께 나누고 청소년상담 1388에도 물어봐 주세요.", "A child who has been struggling for a long time needs more than an outing or an activity. Please share this with your pastor and the parents, and ask youth counseling (1388).")}<span class="qa-call"><a href="tel:1388">${L("1388 청소년상담 전화", "1388 youth counseling · call")}</a></span></div>` + (sort.kinds.includes("res") ? "" : hand));
+    if (sort.care === "heart" && !rs.length) add("bot", `<div class="qa-risk" role="note"><b>${L("함께 도울 분이 필요해요", "Please do not help alone")}</b>${L("마음이 오래 힘든 아이는 나들이나 활동만으로 돕기 어려워요. 담당 교역자, 보호자와 함께 나누고 청소년상담 1388에도 물어봐 주세요.", "A child who has been struggling for a long time needs more than an outing or an activity. Please share this with your pastor and the parents, and ask youth counseling (1388).")}<span class="qa-call">${tel([TEXT1388[0], L(TEXT1388[1], "Text 1388 youth counseling")])}</span></div>` + (sort.kinds.includes("res") ? "" : hand));
     if (!sort.kinds.length) { add("bot", say(L("이 도우미는 가 볼 곳과 행사, 그림을 찾는 일만 도와요. 아이의 고민이나 물음은 자료 길잡이 도우미가 도와드려요.", "This helper only looks for places, events, and paintings. The library helper can help with a child's worries and questions.")) + hand); return; }
     log.push({ q: m.t.slice(0, 120), names: ans.flatMap(x => x.picks.map(p => p.it.name)), kinds: sort.kinds, regions: sort.regions, months: sort.months, fq: sort.fq });
     /* 자료를 찾는 물음: 같은 물음을 여는 그림이 있으면 그 그림과 함께, 없으면 곧장 자료 길잡이 도우미로 */
@@ -387,7 +411,7 @@ html.qa-open:has(#qaBox.fm-event),html.qa-open:has(#qaBox.fm-event) body{overflo
   box.addEventListener("click", e => {
     const topic=e.target.closest("[data-topic]");
     if(topic){run(topic.textContent,topic.dataset.topic);return;}
-    const a = e.target.closest("[data-ask]"); if (a) { run(a.dataset.ask,"",!a.hasAttribute("data-retry")); return; }
+    const a = e.target.closest("[data-ask]"); if (a) { run(a.dataset.ask,"",!a.hasAttribute("data-retry"),a.hasAttribute("data-story")); return; }
     if (e.target.closest("#qaRegT")) { const r = $q("#qaReg"); r.hidden = !r.hidden; $q("#qaRegT").setAttribute("aria-expanded", String(!r.hidden)); return; }
     const b = e.target.closest("[data-qa]"); if (!b) return; const k = b.dataset.qa;
     if (k === "lib") toLib(); else if (k === "stop") { if (ctl) ctl.end("stop"); } else if (k === "aion") { try { localStorage.removeItem("qp-ai-off"); } catch (x) {} barHide(); inp.focus({ preventScroll: true }); }

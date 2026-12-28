@@ -17,7 +17,7 @@ function readSource(f){
  assert.equal(require('node:crypto').createHash('sha256').update(buf).digest('hex').slice(0,40),file.slice(0,40))
  return buf.toString('utf8')
 }
-for(const f of ['qp-guard','ask-thread','guide-lab/catalog','mere/book','guide-lab/reviews','guide-lab/registry','guide-lab/passages','guide-lab/enrich','guide-lab/uses','data/context','guide-lab/contexts','guide-lab/finder','guide-lab/thread','guide-lab/librarian','guide-lab/guide','mere/reader','mere/continuity']){
+for(const f of ['qp-guard','qp-care','ask-thread','guide-lab/catalog','mere/book','guide-lab/reviews','guide-lab/registry','guide-lab/passages','guide-lab/enrich','guide-lab/uses','data/context','guide-lab/contexts','guide-lab/finder','guide-lab/thread','guide-lab/librarian','guide-lab/guide','mere/reader','mere/continuity']){
  const src=readSource(f)
  vm.runInContext(src.replace('window.GUIDE_CHAT={','window.GUIDE_CHAT={limits,normalize,contextPolicy,turnSignals,workFilters,permitted,'),g,{filename:f})
 }

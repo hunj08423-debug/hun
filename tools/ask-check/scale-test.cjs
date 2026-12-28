@@ -3,7 +3,7 @@ const vm=require('node:vm'),path=require('node:path'),fs=require('node:fs'),asse
 const g=vm.createContext({AbortController,URL})
 g.window=g
 const load=name=>vm.runInContext(fs.readFileSync(path.join(__dirname,'../..',name+'.js'),'utf8'),g,{filename:name})
-for(const name of ['qp-guard','ask-thread','guide-lab/catalog','mere/book','guide-lab/reviews','guide-lab/registry','guide-lab/passages','guide-lab/enrich'])load(name)
+for(const name of ['qp-guard','qp-care','ask-thread','guide-lab/catalog','mere/book','guide-lab/reviews','guide-lab/registry','guide-lab/passages','guide-lab/enrich'])load(name)
 const {records}=g.GUIDE_LIBRARY,{docs}=g.GUIDE_CATALOG
 const original=records.size,marker='작은텃밭돌봄'
 for(let n=0;n<1000;n++){

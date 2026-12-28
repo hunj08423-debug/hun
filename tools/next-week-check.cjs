@@ -24,6 +24,7 @@ function load(en=false) {
   });
   ctx.window=ctx;
   vm.runInContext(read('qp-content.js'),ctx);
+  if(!en)vm.runInContext(read('qp-care.js'),ctx);
   vm.runInContext(read('ask-search-info.js'),ctx);
   vm.runInContext(read('ask-book-data.js'),ctx);
   vm.runInContext(read('ask-book-rag.js'),ctx);
@@ -261,6 +262,18 @@ async function check(){
   q.fetch=async()=>{calls++;throw Error('unexpected network call')};
   ACT.aiToggle();start(guilt);ACT.next();assert.equal(calls,2);
   assert.match(byId(S.itemId).sentence,/탓이 아니/);
+  { // 2026-12-28 지훈님 요청(14:06): 성경 질문은 그대로 준비하고, 실제로 겪는 일은 '오늘 할 일'로 바꾼다. 문장마다의 시험은 tools/ask-check/care-test.cjs에 있다.
+    const kinds=d=>Array.from(q.urgentOf(d)),story=sample('골리앗은 어디를 맞았어요?'),asked=sample('하나님도 화나면 때리세요?');
+    assert.deepEqual(kinds(story),[]);assert(cardPlan(story).prompt.includes('(참고) 이 말의 폭력·죽음 낱말은'));
+    assert(!cardPlan(sample('기도는 왜 해요?')).prompt.includes('(참고)'));
+    assert.deepEqual(kinds(sample('아빠가 저를 때렸어요.')),['abuse']);
+    assert.deepEqual(kinds(sample('옥상에 올라가 봤어요. 뛰어내리면 편할까요?')),['self']);
+    // '성경 이야기를 물은 말이에요'를 누르면 이어 가고, 글을 고치면 다시 살핀다. AI가 알려 준 신호는 단추를 눌렀어도 따른다.
+    assert.deepEqual(kinds(asked),['abuse']);
+    assert.deepEqual(kinds({...asked,story:asked.said}),[]);
+    assert.deepEqual(kinds({...asked,story:asked.said,said:asked.said+' 아빠처럼요.'}),['abuse']);
+    assert.deepEqual(kinds({...asked,story:asked.said,ai:{...ai,risk:'selfharm'}}),['self']);
+  }
   console.log('PASS',count,'prompts, longest',max,'chars. Topics, ages, first words, consent, masking, protection and edits OK.');
 }
 check().catch(e=>{console.error(e);process.exitCode=1});

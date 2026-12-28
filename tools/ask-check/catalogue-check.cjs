@@ -40,7 +40,7 @@ const built=src.replace(pattern,()=>'const catalogue='+next+';')
 const g=vm.createContext({AbortController,URL,console})
 g.window=g
 g.ASK_HYBRID={createForIds:()=>({preference:'off',status:'idle'})}
-for(const f of ['qp-guard','ask-thread','guide-lab/catalog','mere/book','guide-lab/reviews','guide-lab/registry','guide-lab/passages','guide-lab/enrich','guide-lab/uses','guide-lab/contexts','guide-lab/finder']){
+for(const f of ['qp-guard','qp-care','ask-thread','guide-lab/catalog','mere/book','guide-lab/reviews','guide-lab/registry','guide-lab/passages','guide-lab/enrich','guide-lab/uses','guide-lab/contexts','guide-lab/finder']){
  vm.runInContext(read(f+'.js'),g,{filename:f})
 }
 vm.runInContext(built,g,{filename:target})

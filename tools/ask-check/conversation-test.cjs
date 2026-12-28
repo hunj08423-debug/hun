@@ -2,7 +2,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict')
 const g=vm.createContext({AbortController,URL,console})
 g.window=g
-for(const name of ['qp-guard','ask-thread','guide-lab/catalog','mere/book','guide-lab/reviews','guide-lab/registry','guide-lab/passages','guide-lab/enrich','guide-lab/uses','guide-lab/contexts','guide-lab/finder','guide-lab/guide','mere/reader']){
+for(const name of ['qp-guard','qp-care','ask-thread','guide-lab/catalog','mere/book','guide-lab/reviews','guide-lab/registry','guide-lab/passages','guide-lab/enrich','guide-lab/uses','guide-lab/contexts','guide-lab/finder','guide-lab/guide','mere/reader']){
  vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../..',name+'.js'),'utf8'),g,{filename:name})
 }
 const {mere,records}=g.GUIDE_LIBRARY

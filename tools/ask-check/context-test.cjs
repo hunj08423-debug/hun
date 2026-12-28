@@ -4,7 +4,7 @@ const site=path.resolve(__dirname,'../..'),g=vm.createContext({AbortController,U
 g.window=g
 const engine={preference:'off',status:'idle'}
 g.ASK_HYBRID={createForIds:()=>engine}
-for(const f of ['qp-guard','ask-thread','guide-lab/catalog','mere/book','guide-lab/reviews','guide-lab/registry','guide-lab/passages','guide-lab/enrich','guide-lab/uses','guide-lab/contexts','guide-lab/finder','guide-lab/guide','mere/reader']){
+for(const f of ['qp-guard','qp-care','ask-thread','guide-lab/catalog','mere/book','guide-lab/reviews','guide-lab/registry','guide-lab/passages','guide-lab/enrich','guide-lab/uses','guide-lab/contexts','guide-lab/finder','guide-lab/guide','mere/reader']){
  vm.runInContext(fs.readFileSync(path.join(site,f+'.js'),'utf8'),g,{filename:f})
 }
 const {docs}=g.GUIDE_CATALOG,record=id=>docs.find(d=>d.id===id)

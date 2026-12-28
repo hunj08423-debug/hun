@@ -163,6 +163,8 @@ mark { background: var(--mark); color: inherit; border-radius: 0.2rem; padding: 
 .protect.soft { border-width: 1px; }
 .protect .pk { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.2rem; }
 .protect .pk li { display: flex; flex-wrap: wrap; column-gap: 0.6rem; margin: 0; }
+#risk > * { margin-top: 0.8rem; }   /* 2026-12-28: 적는 칸에 붙어 보이지 않게 */
+.protect .pk-story { padding: 0.1rem 0; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
 .protect .pk li .pk-k { color: var(--muted); }
 .protect .pk .pk-n { display: inline-block; }
 .protect .pk .pk-no { white-space: nowrap; }
@@ -693,7 +695,7 @@ body[data-view] .wrap footer.foot{display:flex!important}
 <script crossorigin="anonymous" src="https://christculture.net/_read/n/ask-book-data.js?v=20261217.4"></script><script src="ask-book-rag.js?v=rd1-20261217.4"></script>
 
 <script src="ask-hybrid.js?v=rd1-20261217.10"></script>
-<script crossorigin="anonymous" src="https://christculture.net/_read/n/data/catalog.js?v=1"></script><script src="qp-content.js?v=rd1-20261215.23"></script><!-- 2026-12-14 판정표 12/9 메모('사생활 부분은 빼고, 자세한 건 이 시트에만')를 따라 사이트 표시는 '개인적인 잘못을 스스로 고백'으로 — 리폼드 저널 서평(비판)도 더함 — 판 번호 올림 --><!-- 2026-12-14 지훈님 요청(13:32 '켈러… 표기만 하고 넘기면 돼요' · 13:24 '저자 개인의 스캔들이라면 표기만 제대로'): 다시 판정한 책 3권 되살림 — 판 번호 올림 --><!-- 2026-12-14 지훈님 요청(13:24 '남은 기존 책 4권을 입문서 기준으로 정식 판정' → '네 좋습니다'): 기존 책 4권 정식 판정(만든 곳·조심할 점 보탬) — 판 번호 올림 --><!-- 2026-12-14 지훈님 요청(12:37 '판정에 걸릴 것 같다 싶은 것들은 가차없이 다시 보류로 바꾸고 내려버리세요. 정말 대다수가 동의할만한 검증된, 수준 높은 도서들만'): 책 13권 판정 보류로 내리고 새 책 7권 수록 — 판 번호 올림 -->
+<script crossorigin="anonymous" src="https://christculture.net/_read/n/data/catalog.js?v=1"></script><script src="qp-content.js?v=rd1-20261215.23"></script><script src="qp-care.js?v=34a"></script><!-- 2026-12-28 지훈님 요청(14:06 '네, 이것도 고칠께요'): 보호 안내와 개인 정보 가리기가 앞뒤 말까지 읽게 하는 규칙(까닭은 그 파일 맨 위) --><!-- 2026-12-14 판정표 12/9 메모('사생활 부분은 빼고, 자세한 건 이 시트에만')를 따라 사이트 표시는 '개인적인 잘못을 스스로 고백'으로 — 리폼드 저널 서평(비판)도 더함 — 판 번호 올림 --><!-- 2026-12-14 지훈님 요청(13:32 '켈러… 표기만 하고 넘기면 돼요' · 13:24 '저자 개인의 스캔들이라면 표기만 제대로'): 다시 판정한 책 3권 되살림 — 판 번호 올림 --><!-- 2026-12-14 지훈님 요청(13:24 '남은 기존 책 4권을 입문서 기준으로 정식 판정' → '네 좋습니다'): 기존 책 4권 정식 판정(만든 곳·조심할 점 보탬) — 판 번호 올림 --><!-- 2026-12-14 지훈님 요청(12:37 '판정에 걸릴 것 같다 싶은 것들은 가차없이 다시 보류로 바꾸고 내려버리세요. 정말 대다수가 동의할만한 검증된, 수준 높은 도서들만'): 책 13권 판정 보류로 내리고 새 책 7권 수록 — 판 번호 올림 -->
 <!-- 영어판: 주소 끝에 ?lang=en 이 있을 때만 영어 사전(qp-content-en.js · qp-landing-en.js · next-week-en.js)을 불러와요. 한국어 화면에는 아무 영향이 없어요. -->
 <script src="qp-en.js?v=rd1-20261214.6"></script><!-- 2026-12-14 지훈님 요청(12:37 '판정에 걸릴 것 같다 싶은 것들은 가차없이 다시 보류로 바꾸고 내려버리세요. 정말 대다수가 동의할만한 검증된, 수준 높은 도서들만'): 영어 내용(qp-content-en.js)에서 내린 책 13권을 막음 — 판 번호 올림 --><!-- 2026-12-14 10:17 지훈님 요청: 창조 장면 아이 이름(채원) · 처음 온 분의 첫 연습에만 아이 목소리, 그다음엔 '듣기' 단추 — 판 번호 올림 --><!-- 2026-12-12 지훈님 요청(13:13): '지난 연습' 영어 글(qp-landing-en.js) — 판 번호 올림  · 2026-12-13 지훈님 요청: 지난 연습을 점 지도 대신 '되돌아보기'로 — 판 번호 올림 · 2026-12-13 11:34 지훈님 요청(가독성): 지난 연습 화면에서 필요한 것만 먼저 보이고 나머지는 접어 둠 — 판 번호 올림-->
 <script>if (window.QP_LANG === "en") document.write('<script src="next-week-en.js?v=rd1-20261209.1"><\/script>');</script>
@@ -721,19 +723,29 @@ const RISK_COPY = [
   { k: "cult", words: ["신천지", "JMS", "구원파", "비밀로", "말하지 말", "숨기라", "어머니 하나님", "하나님 어머니", "복음방", "재림주", "구원받은 날짜"], hush: ["비밀로", "말하지 말", "숨기라"], short: "한국기독교이단상담소협회 · 교단 이단대책위원회", text: "이단·사이비가 의심되면 교사 혼자 해결하려 하지 말고 부모님과 함께, 한국기독교이단상담소협회의 지역 상담소나 소속 교단 이단대책위원회의 도움을 받으세요. 아이를 비난하지 마세요." },
   { k: "mental", words: ["누가 나를 감시", "누가 저를 감시", "도청당", "도청하고 있", "미행당", "누가 미행", "전파 신호", "환청이 들려", "환청이 계속", "뇌에 칩", "나만 들리", "저만 들리", "나한테만 들리", "저한테만 들리", "다른 사람은 못 듣는", "다른 사람들은 못 듣는", "남들은 못 듣는"], short: "정신건강위기상담전화 1577-0199", text: "들리지 않는 소리가 들린다거나 누가 감시한다는 생각처럼 현실과 다른 경험이 보이면, 신앙 문제나 영적인 문제로만 보지 말고 보호자와 함께 정신건강의학과 진료로 이어 주세요. 정신건강위기상담전화 1577-0199(24시간)에서 상담받을 수 있고, 자살 생각이 보이면 109, 지금 위험해 보이면 119나 112에 바로 연락하세요." },
   { k: "gamble", words: ["도박 사이트", "도박사이트", "도박해", "도박 해", "도박했", "도박 했", "도박하고", "도박 하고", "도박 빚", "도박빚", "도박에 빠", "도박 중독", "도박중독", "도박으로 돈", "토토사이트", "토토 사이트", "사설토토", "사설 토토", "불법토토", "불법 토토", "스포츠토토", "스포츠 토토", "토토해", "토토 해", "토토했", "토토 했", "토토로 돈", "베팅", "바카라", "파워볼", "홀덤", "꽁머니", "슬롯머신", "돈을 땄", "돈 땄", "돈을 걸고", "돈 걸고"], short: "한국도박문제예방치유원 1336", text: "도박이 의심되면 꾸짖기 전에 먼저 들어 주세요. 아이와 가족은 한국도박문제예방치유원 1336(국번 없이, 무료)에서 상담받을 수 있어요. 돈 때문에 협박을 받고 있으면 112에 신고하세요." },
-  { k: "adult", words: [], short: "담당 교역자와 먼저 의논하세요", text: "성인이 미성년자와 사귀거나 단둘이 몰래 만나자고 한다는 말은 교사 혼자 판단하지 말고 담당 교역자와 먼저 의논하세요. 상대에게 먼저 따지거나 소문내지 마세요. 성적인 말이나 사진을 요구하거나 몸을 만졌다면 112에 신고할 수 있어요." }
+  { k: "adult", words: [], short: "담당 교역자와 먼저 의논하세요 · 그 사람이 교역자이면 보호자와", text: "성인이 미성년자와 사귀거나 단둘이 몰래 만나자고 한다는 말은 교사 혼자 판단하지 말고 담당 교역자와 먼저 의논하세요. 그 사람이 교역자이면 다른 교역자나 보호자와 의논하세요. 상대에게 먼저 따지거나 소문내지 마세요. 성적인 말이나 사진을 요구하거나 몸을 만졌다면 112에 신고할 수 있어요." }
 ];
 const RISKS = (typeof RISK !== "undefined" && Array.isArray(RISK)) ? RISK : RISK_COPY;
 const SCENES = (typeof SCEN !== "undefined" && Array.isArray(SCEN)) ? SCEN : [];
 const CORES = (typeof CORE_MSG !== "undefined" && CORE_MSG) ? CORE_MSG : {};
 const CHURCH_LINE = (typeof CHURCH_SCRIPT === "string" && CHURCH_SCRIPT) ? CHURCH_SCRIPT : "우리 교회는 이렇게 가르쳐. 다른 교회들은 다르게 보기도 해. 더 궁금하면 목사님께도 같이 여쭤보자.";
-/* 학대가 함께 잡히고 이단 쪽은 입막음 말(hush: 비밀로·말하지 말·숨기라)에만 걸렸으면 이단 안내는 빼요. 해친 사람이 입막음한 말일 때가 많아요(2026-12-08, qp-content.js의 riskOf와 같아요) */
+/* 2026-12-28 지훈님 요청(14:06 '네, 이것도 고칠께요') — 성경 질문('골리앗은 어디를 맞았어요?')이 보호 카드로 바뀌어 다음 주 준비를 할 수 없고,
+   '아빠가 저를 때렸어요'는 AI를 거치지 않으면 지나가던 것을 고침. 앞뒤 말까지 읽는 qp-care.js의 규칙을 쓰고, 그 파일을 못 불러오면 예전처럼 낱말로 찾아요. 영어판은 그대로예요 */
+const CARE = !NW_EN && window.QP_CARE || null;
+const hidePII = t => CARE ? CARE.hide(t) : maskPII(t);
 const risksIn = t => {
   t = String(t || "");
+  if (CARE) return CARE.risks(t);
+  /* 학대가 함께 잡히고 이단 쪽은 입막음 말(hush: 비밀로·말하지 말·숨기라)에만 걸렸으면 이단 안내는 빼요. 해친 사람이 입막음한 말일 때가 많아요(2026-12-08, qp-content.js의 riskOf와 같아요) */
   const list = RISKS.filter(r => (Array.isArray(r.words) && r.words.some(w => t.includes(w))) || !!(NW_EN && NW_EN.risk(r.k, t)));
   const hushOnly = r => Array.isArray(r.hush) && r.words.filter(w => t.includes(w)).every(w => r.hush.includes(w)) && !(NW_EN && NW_EN.cultStrong(r.k, t));
   return list.some(r => r.k === "abuse") ? list.filter(r => !hushOnly(r)) : list;
 };
+/* 성경 이야기를 물은 말인데도 멈췄을 때 선생님이 '성경 이야기를 물은 말이에요'를 누른 글. 글이 한 자라도 바뀌면 다시 살펴요. AI가 알려 준 신호는 그대로 따라요 */
+const asStory = it => !!it.story && it.story === String(it.said || "").trim();
+const wordRisks = it => asStory(it) ? [] : risksIn(it.said);
+/* 성경 이야기의 '죽고 싶다' · '때렸다'를 AI가 위험 신호로 읽지 않게 한 줄 알려요. 판단은 그대로 AI가 해요 */
+const noteForAI = it => { const s = asStory(it) ? "교사가 성경 이야기를 물은 말이라고 확인했다. 낱말만으로 위험 신호로 분류하지 않는다." : CARE ? CARE.forAI(it.said) : ""; return s && `\n(참고) ${s}`; };
 const RISK_NAME = { abuse: "학대가 의심될 때", self: "자해나 자살이 걱정될 때", cult: "이단·사이비가 의심될 때", mental: "현실과 다른 경험을 말할 때", gamble: "도박이 의심될 때", adult: "어른과의 교제가 걱정될 때" };
 
 
@@ -902,7 +914,7 @@ ${list}
 
 [교사가 적은 내용]
 대화 상대: ${parent ? "자녀에 관해 말한 보호자, 자녀의 나이" : adult ? "청년·어른 본인" : "아이 본인"} (${d.age || "나이 모름"})
-상대가 한 말: ${d.said}
+상대가 한 말: ${d.said}${noteForAI(d)}
 고른 마음: ${m ? m.t : "잘 모르겠어요"}
 관련 주제: ${topicNames[focus] || sc?.topic || "없음"}
 
@@ -961,7 +973,7 @@ function checkedDraft(d, ai, ids, passages) {
 
 async function askCards(key) {
   /* 알아볼 수 있는 말을 이 기기에서 가린 뒤에만 보내요. 가리는 도구(qp-content.js)를 못 불러왔으면 보내지 않아요 */
-  const mk = typeof maskPII === "function" ? maskPII(S.d.said) : null;
+  const mk = typeof maskPII === "function" ? hidePII(S.d.said) : null;
   if (!mk) { S.d.ai = { key, status: "fail", code: "no_mask", at: new Date().toISOString() }; commit(); return; }
   const ctl = new AbortController();
   let timedOut = false;
@@ -971,6 +983,7 @@ async function askCards(key) {
   try {
     const masked = {said:mk.t,age:S.d.age,mood:S.d.mood};
     if(!NW_EN)masked.speaker=speakerOf(S.d);
+    if(asStory(S.d))masked.story=masked.said.trim();
     const {prompt,ids,passages}=await planForDraft(masked,ctl.signal);
     if (ctl.signal.aborted || S.aiCtl!==ctl || !aiOn()) throw Error("cancelled");
     const res = await fetch(AI_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ input: prompt, json: true, tier: "quick" }), signal: ctl.signal });
@@ -998,17 +1011,17 @@ async function askCards(key) {
 /* 1장 맨 위 보호 안내: 낱말로 찾은 것과 AI가 알려 준 신호를 한 상자에 함께 띄워요 */
 const AI_RISK = { abuse: "abuse", selfharm: "self", cult: "cult", mental: "mental", gamble: "gamble", adult: "adult" };
 function riskAll(it) {
-  const words = risksIn(it.said);
+  const words = wordRisks(it);
   const ai = it.ai && it.ai.status === "done" ? String(it.ai.risk || "").split(/[\s,·/|]+/).map(x => AI_RISK[x.trim()]).filter(Boolean) : [];
   const extra = [...new Set(ai)].filter(k => !words.some(r => r.k === k)).map(k => RISKS.find(r => r.k === k)).filter(Boolean);
-  return protectBox([...words, ...extra]);
+  return words.length || extra.length ? protectBox([...words, ...extra], extra.length ? "" : it.said) : careNote(it);
 }
 
 /* ---------- 보호 카드 (2026-12-07): 학대·자해·자살·정신건강 위기 신호면 다음 주일 준비 대신 '오늘' 할 일로 넉 장을 바꿔요 ----------
    낱말(qp-content.js의 RISK)로 찾은 것과 AI가 알려 준 신호를 함께 봐요. 이단 신호는 보호 안내만 띄우고 카드는 그대로예요.
    문장은 이 파일에 있는 검토한 글이에요. AI가 위험 신호를 알려 주었을 때만 1장 첫마디를 AI 초안으로 써요. */
 function riskKeysOf(it) {
-  const words = risksIn(it.said).map(r => r.k);
+  const words = wordRisks(it).map(r => r.k);
   const ai = it.ai && it.ai.status === "done" ? String(it.ai.risk || "").split(/[\s,·/|]+/).map(x => AI_RISK[x.trim()]).filter(Boolean) : [];
   return [...new Set([...words, ...ai])];
 }
@@ -1465,15 +1478,22 @@ function downloadIcs(it) {
 /* ---------- 화면 조각 ---------- */
 /* 보호 안내 상자 (2026-12-08): 무엇이 걱정되는지와 연락할 곳만 보이고, 긴 안내는 '자세히'에 접어 둬요.
    학대·자해·자살·정신건강은 '오늘' 할 일이고, 이단·도박은 혼자 해결하지 말라는 안내예요 */
-function protectBox(list) {
+function protectBox(list, said) {
   if (!list.length) return "";
   const urgent = list.some(r => URGENT.includes(r.k));
   return `<div class="protect" role="alert"><b>${urgent ? "이 일은 다음 주로 미루지 마세요" : "혼자 해결하려 하지 마세요"}</b>
     <ul class="pk">${list.map(r => `<li><span class="pk-k">${esc(RISK_NAME[r.k] || "보호가 먼저예요")}</span><span class="pk-c">${String(r.short || "").split(" · ").map(x => `<span class="pk-n">${esc(x).replace(/\d[\d-]*\d/g, n => `<span class="pk-no">${n}</span>`)}</span>`).join(" · ")}</span></li>`).join("")}</ul>
-    <details class="pk-more"><summary>자세히</summary>${list.map(r => `<p>${esc(r.text)}</p>`).join("")}</details></div>`;
+    <details class="pk-more"><summary>자세히</summary>${list.map(r => `<p>${esc(r.text)}</p>`).join("")}</details>${urgent && said && CARE && CARE.maybeText(said) ? `<button type="button" class="link-btn pk-story" data-act="isStory">성경 이야기를 물은 말이에요</button>` : ""}</div>`;
 }
-function riskHtml(text) { return protectBox(risksIn(text)); }
-const riskKey = text => risksIn(text).map(r => r.k).join(",");
+/* 2026-12-28 지훈님 요청(14:06): 성경 속 인물의 죽음을 물은 말은 막지 않는 대신 번호를 함께 보여 줘요. 아이가 자기 마음을 빗대어 묻는 것일 수도 있어서예요 */
+function careNote(it) {
+  if (!CARE) return "";
+  if (asStory(it)) return S.view === "card" ? "" : `<p class="hint">성경 이야기를 물은 말로 보고 준비해요. <button type="button" class="link-btn inline" data-act="notStory">되돌리기</button></p>`;
+  const call = CARE.careCall(it.said);
+  return call ? `<p class="hint">혹시 ${isAdult(it) ? "그분이" : "아이가"} 자기 마음을 빗대어 묻는 것 같으면, 요즘 어떤지 먼저 물어봐 주세요. ${esc(call)}</p>` : "";
+}
+function riskHtml(it, still) { const list = wordRisks(it); return list.length ? protectBox(list, still ? "" : it.said) : careNote(it); }   /* still: 단추 없이 보여 주기만 하는 자리 */
+const riskKey = it => wordRisks(it).map(r => r.k).join(",") || (careNote(it) ? "note" : "");
 function stepHead(n, title, extra) {
   return `<button class="back" type="button" data-act="prev">← ${n === 1 ? "처음으로" : "이전"}</button>${extra || ""}
   <div class="progress" aria-label="다섯 단계 가운데 ${n}단계"><div class="bars">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</div><span class="n">${n} / 5</span></div>
@@ -1525,7 +1545,7 @@ function mirrorHtml(d) {
 }
 function summaryHtml(it) {
   const rows = [[`${who(it)}가 한 말`, it.said], [["ready", "notyet", "absent"].includes(it.status) ? "다음 주일에 꺼낼 말" : "꺼낸 말", it.sentence], [FIELDS(it).sure, it.sure], [FIELDS(it).split, it.split], [FIELDS(it).unknown, it.unknown]].filter(r => String(r[1] || "").trim());
-  return `${riskHtml(it.said)}<dl class="card sum">${rows.map(([k, v], i) => `<div><dt>${esc(k)}</dt><dd${i === 1 ? ' class="say"' : ""}>${esc(v).replace(/\n/g, "<br>")}</dd></div>`).join("")}</dl>`;
+  return `${riskHtml(it, true)}<dl class="card sum">${rows.map(([k, v], i) => `<div><dt>${esc(k)}</dt><dd${i === 1 ? ' class="say"' : ""}>${esc(v).replace(/\n/g, "<br>")}</dd></div>`).join("")}</dl>`;
 }
 const lastNote = it => { const l = (it.log || []).filter(x => x.note && (x.result === "more" || x.result === "later")); return l.length ? l[l.length - 1] : null; };
 function itemCard(it) {
@@ -1756,8 +1776,8 @@ VIEW.s1 = () => {
     <div class="field"><label class="sr" for="said">아이가 한 말</label>
       <textarea id="said" data-f="said" maxlength="600" placeholder="예: 선생님, 우리 콩이가 죽었어요. 콩이도 천국에 갔어요?">${esc(d.said)}</textarea>
       <p class="hint">이름, 학교·반, 사는 곳, 연락처처럼 아이나 다른 사람을 알아볼 수 있는 말은 빼고 ‘친구’, ‘삼촌’처럼 적어 주세요.</p>
-      <p class="hint" id="riskHint"${risksIn(d.said).length ? " hidden" : ""}>아이가 지금 위험해 보이면, 카드를 만들기 전에 보호자나 교역자에게 먼저 알리세요. 위급하면 112·119에 연락하세요.</p></div>
-    <div id="risk" data-k="${esc(riskKey(d.said))}">${riskHtml(d.said)}</div>
+      <p class="hint" id="riskHint"${wordRisks(d).length ? " hidden" : ""}>아이가 지금 위험해 보이면, 카드를 만들기 전에 보호자나 교역자에게 먼저 알리세요. 위급하면 112·119에 연락하세요.</p></div>
+    <div id="risk" data-k="${esc(riskKey(d))}">${riskHtml(d)}</div>
     <button class="btn wide" type="button" data-act="next" ${d.said.trim() ? "" : "disabled"}>다음</button>
     <p class="cs-tiny">${aiLine()}</p>
     <details class="cs-before"><summary>쓰기 전에 알아 둘 것</summary>${beforeList()}</details>
@@ -1834,7 +1854,7 @@ function cardsFor(it) {
     else if (m==="hurt") out.push({lab:"함께 볼 자료",mid:"자료보다 사람이 먼저예요. 오늘은 먼저 들어 주세요."});
     else if (m!=="vent" && !riskKeysOf(d).length) out[out.length-1].link ||= ["library.html#sit","자료 길잡이에서 상황별로 찾기"];
   } else if (m !== "vent") {
-    const masked=typeof maskPII==="function"?maskPII(it.said).t:it.said;
+    const masked=typeof maskPII==="function"?hidePII(it.said).t:it.said; /* 2026-12-28: 보낼 때와 같은 규칙으로 가려야 AI가 고른 자료가 후보에 그대로 있어요 */
     const allowed=candidateIds({said:masked,age:it.age,mood:m}, matchScenes(masked)[0]);
     const res=[...new Set((ai ? ai.res : ts?.res) || [])].filter(id=>allowed.includes(id)).slice(0,3);
     if (m === "unsure") out.push({ lab: "함께 볼 자료", mid: "자료는 아이 마음을 들은 뒤에 골라요. 같은 질문이라도 마음에 따라 맞는 자료가 달라요.", link: sc ? [`./?view=q&topic=${encodeURIComponent(sc.id)}`, "질문 한 장에서 마음별 자료 보기"] : ["library.html#sit", "자료 길잡이에서 상황별로 찾기"] });
@@ -1858,7 +1878,7 @@ function resCard(c) {
     // AI 카드에서는 선택된 책끼리 다시 검색하면 처음 보내지 않은 대목이 붙을 수 있다.
     // 이전 카드나 자료가 바뀐 카드는 책 소개만 보여 준다. AI 없이 만든 카드는 기존 방식으로 찾는다.
     const rag=window.ASK_BOOK_RAG;
-    const masked=!c.ai && typeof maskPII==="function"?maskPII(c.readings.said).t:"";
+    const masked=!c.ai && typeof maskPII==="function"?hidePII(c.readings.said).t:"";
     const passages=masked ? rag?.find(masked,new Set(c.res))||[] : [];
     const blocks=c.res.map(id=>{
       const hit=c.ai ? rag?.resolve?.(id,c.readings.ai?.readingRefs?.[id]) : passages.find(h=>h.id===id);
@@ -2027,7 +2047,7 @@ function commit() {
   const old = byId(id) || {};
   const it = Object.assign({}, old, {
     id, created: old.created || d.created, said: d.said.trim(), age: d.age, mine: String(d.mine || "").trim(), type: d.type, grief: !!d.grief, mood: d.mood,
-    speaker: NW_EN ? undefined : d.speaker || "",
+    speaker: NW_EN ? undefined : d.speaker || "", story: asStory(d) ? d.story : undefined,
     sure: String(d.sure || "").trim(), split: String(d.split || "").trim(), unknown: String(d.unknown || "").trim(),
     sentence: String(d.sentence).trim(), sentenceEdited: !!d.sentenceEdited, sentenceFromAi: !!d.sentenceFromAi, ai: d.ai || null, spoken: String(d.spoken || "").trim(), spokeOnce: !!d.spokeOnce,
     sunday: old.sunday || nextSundayISO(), status: old.status || "ready", log: old.log || []
@@ -2043,6 +2063,9 @@ function commit() {
 const ACT = {
   quick(){const d=S.d||{};go("quick",{quickIndex:quickIndexFor(d),polite:isAdult(d)||guardianOf(d),showPromise:false})},
   copyQuick(){copy(quickText(),"문장을 복사했어요")},
+  /* 2026-12-28 지훈님 요청(14:06): 성경 이야기인데 보호 안내로 멈췄을 때 이어 가기 · 되돌리기 */
+  isStory(){const it=S.view==="card"?byId(S.itemId):S.d;if(!it)return;it.story=String(it.said||"").trim();if(S.view==="card"){save();openWord(it,S.fromList);}else{keep();render(false);}},
+  notStory(){const it=S.view==="card"?byId(S.itemId):S.d;if(!it)return;delete it.story;if(S.view==="card"){save();openWord(it,S.fromList);}else{keep();render(false);}},
   entries(){go("entries",{delId:null})},
   plan(){if(hasDraft())ACT.resume();else ACT.start()},
   discard(){if(confirm("쓰던 질문을 지울까요?")) ACT.dropDraft()},
@@ -2182,8 +2205,8 @@ app.addEventListener("input", e => {
       app.querySelector('[data-act="sample"]').hidden=!!el.value;
       app.querySelector('[data-act="clearSaid"]').hidden=!el.value;
     }
-    const box = document.getElementById("risk"), k = riskKey(el.value);
-    if (box && box.dataset.k !== k) { box.dataset.k = k; box.innerHTML = riskHtml(el.value); const rh = document.getElementById("riskHint"); if (rh) rh.hidden = !!k; }
+    const at = { ...S.d, said: el.value }, box = document.getElementById("risk"), k = riskKey(at);
+    if (box && box.dataset.k !== k) { box.dataset.k = k; box.innerHTML = riskHtml(at); const rh = document.getElementById("riskHint"); if (rh) rh.hidden = !!k; }
     const nx = app.querySelector('[data-act="next"]'); if (nx) nx.disabled = !el.value.trim();
   }
   if (onItem) save(); else keep();
@@ -2270,7 +2293,7 @@ function directEntry() {
         <small id="ccCount">${d.said.length} / 600</small>
       </div>
     </div>
-    <div id="risk" data-k="${esc(riskKey(d.said))}">${riskHtml(d.said)}</div>
+    <div id="risk" data-k="${esc(riskKey(d))}">${riskHtml(d)}</div>
     <div class="context" id="context" ${d.said.trim()?"":"hidden"}>
      <label class="speaker"><input type="checkbox" id="guardianPick" ${guardianOf(d)?"checked":""}>보호자가 자녀에 대해 한 말이에요</label>
      <label>나이대<select id="agePick" required>

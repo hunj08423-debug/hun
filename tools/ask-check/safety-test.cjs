@@ -14,7 +14,7 @@ function open(files){
  for(const f of files)vm.runInContext(fs.readFileSync(path.join(root,f+'.js'),'utf8'),g,{filename:f})
  return g
 }
-const files=['qp-guard','ask-thread','guide-lab/finder','guide-lab/thread','guide-lab/guide','mere/reader']
+const files=['qp-guard','qp-care','ask-thread','guide-lab/finder','guide-lab/thread','guide-lab/guide','mere/reader']
 const g=open(files),c=g.GUIDE_CHAT
 // 화면(mere/app.js)처럼 가린 글과 원래 글을 모두 살핀다.
 const stops=q=>c.localProtection(c.safe(q),[])||c.localProtection(q,[])

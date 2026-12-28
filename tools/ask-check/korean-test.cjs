@@ -22,7 +22,7 @@ function load(pack,lone=''){
  g.GUIDE_CATALOG={docs,links:[],base:Object.values(keys)};g.GUIDE_LIBRARY={records:new Map([['v1',rec('v1','영상')],['b1',rec('b1','책')]])}
  g.GUIDE_CLOUD=rows=>{g.rows=rows();return {enabled:()=>false,warm(){}}}
  if(pack!==undefined)g.GUIDE_KOREAN=pack
- for(const f of ['qp-guard','ask-thread','guide-lab/korean','guide-lab/finder','guide-lab/thread','guide-lab/guide','mere/reader'])vm.runInContext(fs.readFileSync(path.join(root,f+'.js'),'utf8').replace('window.GUIDE_CHAT={','window.GUIDE_CHAT={nominate,'),g,{filename:f})
+ for(const f of ['qp-guard','qp-care','ask-thread','guide-lab/korean','guide-lab/finder','guide-lab/thread','guide-lab/guide','mere/reader'])vm.runInContext(fs.readFileSync(path.join(root,f+'.js'),'utf8').replace('window.GUIDE_CHAT={','window.GUIDE_CHAT={nominate,'),g,{filename:f})
  return g
 }
 const row=(id='p1_1',more={})=>[id,more.match??print(bodies[id]),more.start??227,more.said??said,...(more.ask===undefined?[]:[more.ask])],pack=(...rows)=>({version:1,rows})

@@ -13,7 +13,7 @@ const docs=[memo('p1_1','왼뺨을 돌려 대는 까닭은?','E는 왼뺨을 돌
 g.GUIDE_CATALOG={docs,links:[],base:['t1']}
 g.GUIDE_LIBRARY={records:new Map([['v1',{work:'v1',id:'t1',name:'지어낸 영상',title:'지어낸 영상',author:'지은이',kind:'영상',state:'기준 통과',forWhom:'누구나',url:docs[0].url,scope:'문헌의 위치를 한국어 영상 시각으로 옮기지 않아요.',rows:[],limits:[''],checks:[],docs,
  notes:[{id:'about',title:'어떤 자료인가요?',body:'지어낸 영상 · 지은이 · 영상 소개와 판정 기록을 바탕으로 이야기해요. 정확한 재생 위치는 확인하지 못했어요.',links:[]},...docs.map(d=>({id:d.id,title:d.title,body:d.context.body,context:d.context,links:[]}))]}]])}
-for(const f of ['qp-guard','ask-thread','guide-lab/finder','guide-lab/thread','guide-lab/guide','mere/reader'])vm.runInContext(fs.readFileSync(path.join(root,f+'.js'),'utf8'),g,{filename:f})
+for(const f of ['qp-guard','qp-care','ask-thread','guide-lab/finder','guide-lab/thread','guide-lab/guide','mere/reader'])vm.runInContext(fs.readFileSync(path.join(root,f+'.js'),'utf8'),g,{filename:f})
 const c=g.GUIDE_CHAT,rec=g.GUIDE_LIBRARY.records.get('v1'),notes=new Map(rec.notes.map(n=>[n.id,n]))
 const plain=v=>JSON.parse(JSON.stringify(v))
 let done=0
