@@ -124,7 +124,7 @@ function checkParagraphs(p,opened,timing){
  const parts=[];
  for(const v of p){
   if(!v||typeof v.t!=='string'||!v.t.trim()||!Array.isArray(v.r))return null;
-  let t=g.safe(v.t).replace(/\*\*/g,'').replace(/^\s*#+\s*/,'');
+  let t=g.safeAnswer(v.t).replace(/\*\*/g,'').replace(/^\s*#+\s*/,'');
   // Keep redactions in place. Discard a sentence damaged by masking rather than guessing a name.
   const marker=/\[이름\]|(?:^|[^a-z0-9])(?:lit\d+_\d+|p\d+_\d+|v\d+|n\d+)(?![a-z0-9])/i;
   const codes=new Set(v.r.flatMap(k=>(byId.get(key(k))?.context?.source?.split('출처 약호 ')[1]||'').split(', ').map(a=>a.split('=')[0])));

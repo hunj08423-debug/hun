@@ -143,6 +143,8 @@ body:has(#hello[hidden]) footer{position:sticky;bottom:0;z-index:1;margin-inline
 .extra,.sub,.warn{font-size:.86rem;color:var(--muted);margin-top:10px}
 .warn,#error,#disabled{color:#974f18}#error,#disabled{font-size:.9rem;margin:5px 0}
 .collection{display:grid;gap:11px;align-items:start}
+/* 2026-12-28 지훈님 요청(09:29) 멈춘 안내의 상담 번호. 손가락으로 누르기 쉽게 위아래를 띄운다. */
+.calls{display:flex;flex-wrap:wrap;gap:0 20px}.calls a{padding:9px 0;font-weight:600;white-space:nowrap}
 .count{font-size:.93rem;color:var(--teal);font-weight:600;line-height:34px;margin-bottom:9px}
 .card{min-width:0;border:1px solid var(--line);border-radius:16px;background:white;padding:clamp(15px,3.2vw,23px);color:#36352f;container-type:inline-size}
 .cardTop{display:flex;align-items:center;gap:15px;margin-bottom:1rem}

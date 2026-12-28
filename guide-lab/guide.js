@@ -20,7 +20,52 @@ const ready=endpoint==='https://ap-ai.hunji08423.workers.dev';
 const off=()=>{try{return localStorage.getItem('qp-ai-off')==='1'}catch{return false}};
 const clip=(s,n=210)=>typeof s==='string'?s.trim().slice(0,n):'';
 const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[^가-힣a-z0-9]/g,'');
-const safe=s=>maskPII(String(s||'').normalize('NFC').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060\ufeff]/g,' ').replace(/\s+/g,' ').trim().replace(/https?:\/\/\S+/gi,'[링크]').replace(/\b(?:\d[ -]?){9,}\b/g,'[번호]')).t;
+// 2026-12-28 지훈님 요청(08:30 '여기서 진행하는 건 어때요?') — 개인정보 가림 규칙이 사람 이름이 아닌 말까지 지우던 것을 고친다.
+// '백부장의 고백'이 '부장의 고백'이 되고 '이름이 없어요'가 '이름이 [이름]요'가 되어 질문과 답의 뜻이 사라졌다.
+// 규칙(qp-guard.js)은 여러 화면이 함께 쓰므로 그대로 두고, 이름이 아닌 것이 분명한 말만 가리기 전에 표로 바꿔 두었다가 되돌린다(feel-ask.js의 hide와 같은 방법). 애매하면 예전처럼 가린다.
+const {safe,safeAnswer}=(()=>{
+const knownChurch=/(?:예루살렘|안디옥|고린도|갈라디아|에베소|빌립보|골로새|데살로니가|로마|서머나|버가모|두아디라|사데|빌라델비아|라오디게아|성묘|가정|대형|온라인|지하|동방|서방|고대|북한|중국|일본|세계|보편|이민|농촌|오순절|회중|영국|독일|콥트|시리아|에티오피아|아르메니아|(?:그리스|러시아|우크라이나|루마니아|한국|시리아|에티오피아|콥트)정)교회/g;
+const bibleNames=new Set('하나님 하느님 예수 예수님 주님 여호와 성령 천사 임마누엘 이스라엘 이스마엘 이사벨 이사야 이삭 이세벨 유다 모세 노아 마리아 마태 마가 마르다 하와 하갈 하만 하박국 한나 안나 안드레 기드온 고넬료 나오미 나단 나발 나사로 도마 도르가 오바댜 오네시모 우리야 여로보암 여리고'.split(' '));
+const surname='['+MASK_SUR+']';
+// 성씨와 같은 글자로 시작하지만 사람 이름이 아닌 꾸밈말. '지혜 선생님'처럼 이름일 수 있는 말은 넣지 않는다.
+const modifiers=new Set('이런 이전 이번 이웃 이방 이방인 이단 이상한 최고 최근 정식 정통 정규 강한 조용한 윤리 장년 장년부 임시 한국 한국인 한문 한인 오랜 오늘 서울 서리 신학 신약 신앙 신임 신입 신실한 안수 유명 유명한 유대 유대인 유치부 유년부 유능한 유아부 전직 전임 전담 전문 전통 전국 고대 고등부 고참 고전 고신 고마운 문학 양육 남은 남녀 심방 노련한 성경 성서 성실한 성숙한 성인 성결 성결교 성공회 주변 주임 구약 구역 진짜 진정한 진실한 진지한 나쁜 나머지 지금 지난 지난번 지역 지리 지방 엄한 엄격한 원래 원로 원어민 방금 방과후 공립 공과 공동 공식 현재 현직 현대 현명한 여러 여성 여자 도덕 소년부 선배 선한 선교 선임 설교 마을 마지막 연구 연로한 위대한 명예 기간제 기존 기독교 기도 기술 인도 인솔 모든 모범 모교 국어 국내 어떤 어느 어린 어린이 어려운 은퇴 예전 예배 예비 경험 경력 경건한 봉사'.split(' '));
+// 이용자가 자기 교회를 말하는지. 서머나교회와 안디옥교회는 지금 교회의 이름이기도 하다.
+const ownChurch=(before,after)=>/(?:^|[^가-힣])(?:저희|우리|제|내)\s*$|(?:다니|다녔|다녀|출석|소속)[^.?!]{0,8}$|(?:제가|저는|저희|우리)[^.?!]{0,6}(?:섬기|나가|속한)[^.?!]{0,4}$/.test(before)||
+ /^(?:에|에서|를|로)?\s*(?:다니|다닙|다녀|다닌|다녔|출석|섬기|섬겨|등록|나가|나갑|옮기|옮겼|(?:봉사|사역)(?:해요|합니다|하고\s*있|하는데|\s*중))/.test(after)||
+ /^\s*(?:유아부|유치부|유년부|초등부|소년부|중등부|고등부|중고등부|학생부|청년|대학부|장년부|주일학교|성가대|찬양대|담임|(?:목사|전도사|강도사|집사|권사|장로|간사|사모|선생)님|교사(?:예요|이에요|입니다|인데)|구역|목장|소속|교인)/.test(after);
+// '이름은 ○○'이 사람의 이름을 밝히는 말인지. 답변은 이미 가린 질문으로 만들어서 더 좁게 본다.
+function tellsName(before,rest,answer){
+ const after=rest.slice(1);
+ if(rest[0]==='이'&&/^(?:에요|예요|다|라|냐|며|지|고|거든|었|네|군|기|자)/.test(after))return false; // 좋은 이름이에요 · 왕의 이름이라는
+ const own=(answer?/(?:^|[^가-힣])(?:제|내|저희|우리|저|나의|본인|학생|친구|담임|선생님?|목사님?)(?:의)?\s*$/:
+  /(?:^|[^가-힣])(?:제|내|저희|우리|저|나의|본인|아이|애|학생|친구|딸|아들|동생|언니|오빠|형|누나|남편|아내|선생님?|목사님?|남자친구|여자친구|걔|얘|반|모임|교회|학교|담임)(?:들)?(?:의)?\s*$/).test(before);
+ const full=new RegExp('^\\s?('+surname+'[가-힣]{1,2})(?:\\s?(?:이에요|예요|이예요|입니다|이고|이구요?|고요|이야|이라고|라고|이라는|라는|인데|이며|이라서|라서|랍니다)|\\s*[,.!]|\\s*$)');
+ const name=full.exec(after)?.[1];
+ if(name&&!bibleNames.has(name)&&(own||!answer))return true;
+ return own&&!answer&&!/^\s?(?:뭐|뭔|무엇|무슨|어떤|어떻|어디|어느|언제|왜|누구|누가|몇|여러|없|있|아니|아닌|나오|나온|나왔|바뀌|바뀐|바뀔|같|다르|성경|본문)/.test(after);
+}
+function hideNames(s,answer){
+ const held=[],hold=x=>'\u0001'+(held.push(x)-1)+'\u0002';
+ const text=String(s||'').normalize('NFC').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060\ufeff]/g,' ').replace(/\s+/g,' ').trim().replace(/https?:\/\/\S+/gi,'[링크]').replace(/\b(?:\d[ -]?){9,}\b/g,'[번호]')
+  .replace(knownChurch,(m,at,all)=>!answer&&ownChurch(all.slice(Math.max(0,at-18),at),all.slice(at+m.length,at+m.length+14))?m:hold(m))
+  .replace(/이름(?=[은이])/g,(m,at,all)=>tellsName(all.slice(Math.max(0,at-12),at),all.slice(at+2,at+20),answer)?m:hold(m))
+  // 백부장의 고백 · 주님을 사모하는 · 24장에서 장로들도 · 모든 교사 · 어떤 목사님
+  .replace(new RegExp('(^|[^가-힣])('+surname+'[가-힣]{0,2})(\\s?)(?=(전도사|목사|집사|권사|장로|선생|간사|사모|교사|부장)(님?)([가-힣]?))','g'),(m,pre,word,gap,title,nim,tail)=>{
+   const longing=title==='사모'&&!nim&&/[하한했할함해합]/.test(tail),officer=title==='부장'&&!gap&&!nim&&/^(?:백|천|오십)$/.test(word);
+   const particle=word.length>1&&/(?:에|에서|에게|와|과|를|는|고|며)$/.test(word);
+   return longing||officer||particle||modifiers.has(word)||answer&&!nim&&word.length<3?pre+hold(word)+gap:m;
+  })
+  // 순서로 5:3~16 · 베드로 2. 주소의 숫자 뒤에는 쌍점과 물결표가 오지 않는다.
+  .replace(/[가-힣0-9]+(?:로|길)(?=\s?\d+\s*[:：~∼·]\s*\d)|(?:베드로|므로|으로|서로|스스로|새로|바로|따로|그대로|이대로|순서로|차례로)(?=\s?\d)/g,hold)
+  // '초등 교사이고 3학년을 맡아요'의 '교사이고'는 고등학교가 아니다.
+  .replace(/(?:그리|[가-힣]+(?:이|하|되|있|없|았|었|였|겠|맡|같))고(?=\s?\d\s?학년)/g,hold)
+  // '세종로 12에 살아요'처럼 숫자 바로 뒤에 조사가 붙은 주소는 가림 규칙이 놓치므로 여기서 가린다.
+  .replace(/[가-힣0-9]*[가-힣](?:로|길)\s?\d+(?:-\d+)?(?:번길\s?\d+(?:-\d+)?)?(?=(?:에|에서)\s*(?:살|삽|산|있|위치|이사|만나|모여|모이)|(?:이에요|예요|입니다)(?=[\s.,!?]|$))/g,'[주소]');
+ return maskPII(text).t.replace(/\u0001(\d+)\u0002/g,(_,k)=>held[k]);
+}
+// 이용자가 적은 글은 AI로 보내기 전에 넓게, 그 글로 만든 답변은 좁게 가린다.
+return {safe:s=>hideNames(s,false),safeAnswer:s=>hideNames(s,true)};
+})();
 const allowed=(v,opts,otherwise='')=>opts.includes(v)?v:otherwise;
 // Build and browser use the same mapping. Hints never become evidence or standalone candidate IDs.
 // Generated from the same RES/META/GUIDE, VID and ASK_START as the public catalogue.
@@ -705,7 +750,7 @@ async function ask(input,signal,review=false){
 }
 function visible(s,max=280){
  const txt=clip(s,max);
- return /(?:https?:|www\.|(?:youtu\.be|youtube\.com)|[<>]|(?:\d{1,3}:){1,2}\d{2}|[0-9]+\s*(?:분\s*[0-9]+초|쪽|페이지)|\b\d{3,4}-\d{3,4}-\d{4}\b)/i.test(txt)?'':safe(txt)
+ return /(?:https?:|www\.|(?:youtu\.be|youtube\.com)|[<>]|(?:\d{1,3}:){1,2}\d{2}|[0-9]+\s*(?:분\s*[0-9]+초|쪽|페이지)|\b\d{3,4}-\d{3,4}-\d{4}\b)/i.test(txt)?'':safeAnswer(txt)
 }
 // 현재 발화에서 실제로 확인할 수 있는 표현과 모델의 해석을 구분한다.
 // 이전부터 확인이 필요했던 대화는 respond에서 별도로 유지한다.
@@ -939,7 +984,7 @@ function normalize(m,q,h,signal=turnSignals(q,h)){
  const follow=!!h.length&&(m.follow===true||linked||signal.link)&&!(window.GUIDE_THREAD||window.ASK_THREAD).fresh(q);
  const user=follow?[...h.slice(-4).map(t=>t.q),q]:[q],proof=clip(m.evidence,100);
  const evidence=proof.length>1&&user.some(x=>x.includes(proof))?proof:'';
- const i={follow,reader:visible(m.reader,70),task:visible(m.task,120),who:allowed(m.who,Object.keys(whoNames),'unknown'),goal:m.goal,topic:allowed(m.topic,Object.keys(sources),'general'),medium:allowed(m.medium,['video','book','any'],'any'),personal:m.personal===true,safety:m.safety,evidence,fact:visible(m.fact,135),need:visible(m.need,135),answer:visible(m.answer),terms:Array.isArray(m.terms)?m.terms.map(s=>safe(clip(s,36))).filter(Boolean).slice(0,6):[],omit:Array.isArray(m.omit)?m.omit.map(s=>clip(s,26)).filter(s=>s&&user.some(x=>x.includes(s))).slice(0,6):[]};
+ const i={follow,reader:visible(m.reader,70),task:visible(m.task,120),who:allowed(m.who,Object.keys(whoNames),'unknown'),goal:m.goal,topic:allowed(m.topic,Object.keys(sources),'general'),medium:allowed(m.medium,['video','book','any'],'any'),personal:m.personal===true,safety:m.safety,evidence,fact:visible(m.fact,135),need:visible(m.need,135),answer:visible(m.answer),terms:Array.isArray(m.terms)?m.terms.map(s=>safeAnswer(clip(s,36))).filter(Boolean).slice(0,6):[],omit:Array.isArray(m.omit)?m.omit.map(s=>clip(s,26)).filter(s=>s&&user.some(x=>x.includes(s))).slice(0,6):[]};
  i.broader=follow&&m.broader===true&&!signal.link;
  i.refine=follow&&!i.broader&&(signal.link||!!h.at(-1)?.intent?.refine);
  i.searchOnly=signal.search;
@@ -950,11 +995,11 @@ function normalize(m,q,h,signal=turnSignals(q,h)){
  i.anchor=follow&&!i.broader&&alive?anchor:q;
  i.carry=follow&&!i.broader&&linked?carry:'';
  if(i.refine&&alive)i.carry=clip(anchor,220);
- i.lenses=follow&&!i.broader&&Array.isArray(m.lenses)?m.lenses.slice(0,2).map(x=>safe(clip(x,100))).filter(x=>norm(x).length>=4):[];
+ i.lenses=follow&&!i.broader&&Array.isArray(m.lenses)?m.lenses.slice(0,2).map(x=>safeAnswer(clip(x,100))).filter(x=>norm(x).length>=4):[];
  if(m.focus&&typeof m.focus==="object"&&!Array.isArray(m.focus))i.focus=readFocus(m,q,h,i);
- i.concept=safe(clip(m.concept,80));
- i.practice=safe(clip(m.practice,80));
- i.angles=Array.isArray(m.angles)?m.angles.map(s=>safe(clip(s,65))).filter(Boolean).slice(0,3):[];
+ i.concept=safeAnswer(clip(m.concept,80));
+ i.practice=safeAnswer(clip(m.practice,80));
+ i.angles=Array.isArray(m.angles)?m.angles.map(s=>safeAnswer(clip(s,65))).filter(Boolean).slice(0,3):[];
  const aspect=clip(m.aspect,100),required=clip(m.required,120);
  const relevant=i.broader?[q]:user;
  i.aspect=aspect.length>=2&&relevant.some(t=>t.includes(aspect))?aspect:'';
@@ -977,7 +1022,7 @@ function normalize(m,q,h,signal=turnSignals(q,h)){
  const lived=/(?:이혼|사별|결별|실직|유산|해고|파혼|헤어지|헤어졌|떠나보냈|잃었|별거|배신|학대|따돌림|외롭|외로워|막막|힘들|괴롭|괴로워|상실|상처|희망이\s*없).{0,32}(?:했|한|당|힘|요|습니다|인데|뒤|후|어|서|상황)/;
  const evidenceText=user.join(' ');
  if(i.safety==='check'&&!checkSignal(q,m.riskEvidence))i.safety='normal';
- if(lived.test(relevant.join(' '))&&i.who!=='study')i.personal=true;
+ if(lived.test(relevant.filter(x=>!asksText(x)).join(' '))&&i.who!=='study')i.personal=true;
  if(i.personal&&(['text','study','theory','locate'].includes(i.goal)||careGoals.has(i.goal))&&!evidence)i.goal='unclear';
  requestScope(i,q);
  if(i.goal==='unclear'&&i.goal!==m.goal){i.answer='어떤 도움을 얻고 싶으신지 조금만 더 들려주실 수 있을까요?';i.need='자료에서 어떤 도움을 원하시는지 확인이 필요합니다.'}
@@ -1036,14 +1081,14 @@ function parseEvents(raw,q,i,works){
  const events=[],look=[],seen=new Set();
  for(const row of raw.events){
   if(!Array.isArray(row)||row.length!==4||row.some(x=>typeof x!=='string'))return null;
-  const [span,who,action,to]=row.map(x=>safe(x).trim());
+  const [span,who,action,to]=row.map(x=>safeAnswer(x).trim());
   if(span.length<2||span.length>420||!lines.some(s=>s.includes(span))||!action||action.length>96||
     !/^[A-Z]$/.test(who)||!/^([A-Z]|-)$/.test(to))return null;
   events.push([span,who,action,to]);
  }
  for(const row of Array.isArray(raw.look)?raw.look:[]){
   if(!Array.isArray(row)||!Number.isInteger(row[0])||!works[row[0]-1]||seen.has(row[0]))continue;
-  const hint=safe(clip(row[1],110));
+  const hint=safeAnswer(clip(row[1],110));
   if(hint.length<3)continue;
   seen.add(row[0]);look.push({work:works[row[0]-1],hint});
   if(look.length>=4)break;
@@ -1273,16 +1318,119 @@ function protect(mode,helper=false){
  const text=mode==='check'?(helper?'그분이 지금 안전한지 먼저 살피고 싶어요. 스스로를 해치거나 목숨을 끊고 싶은 생각이 드는지 직접 물어볼 수 있을까요?':'그만큼 막막한 마음을 들려주셨군요. 지금 혹시 스스로를 해치거나 목숨을 끊고 싶은 생각이 드시나요?'):mode==='urgent'?(helper?'지금 그분이 위험하다면 가까운 사람과 현지 긴급 구조 서비스에 즉시 도움을 요청해 주세요. 함께 있는 분의 안전도 지켜 주세요.':'지금 바로 가까운 사람에게 와서 함께 있어 달라고 부탁하고, 현지 긴급 구조 서비스의 도움을 요청해 주세요. 위험한 물건이나 장소에서 벗어나 안전한 곳으로 이동해 주세요.'):'먼저 안전한 곳에서 믿을 만한 사람이나 전문기관에 도움을 요청해 주세요. 당장 위험하다면 현지 긴급 구조 서비스에 바로 연락해 주세요.';
  return {say:text,cards:[],decision:'안전 확인 우선',basis:'지금은 자료 안내를 멈추고 안전을 먼저 살핍니다.',safety:mode};
 }
-function localProtection(q,h){
- const danger=riskOf(q).map(r=>r.k);
- if(window.ASK_THREAD.childSafety(q,h)||danger.some(k=>['abuse','adult','mental'].includes(k)))return protect('protect');
- const other=/(?:친구|학생|아이가|아이는|그분|지인|동생|남편|아내).{0,35}(?:대요|말해|라고|다고|한대|합니다|한다)/.test(q);
- if(danger.includes('self')||/(?:지금|오늘|당장).{0,20}(?:목숨을\s*끊|스스로를?\s*해치려|끝내려|죽으려)/.test(q)){
-  const urgent=/(?:지금|오늘|당장).{0,28}(?:죽으려|해치려|실행|뛰어내|목숨을\s*끊|계획|끝내려)|(?:약을|약도).{0,6}(?:이미|많이|한꺼번에).{0,6}먹/.test(q);
-  return protect(urgent?'urgent':'check',other)
- }
- return null;
+// ── 안전 안내를 먼저 띄울지 이 기기에서 가리는 곳 ──
+// 2026-12-28 지훈님 요청(08:30 '여기서 진행하는 건 어때요?') — 낱말만 보고 멈추던 것을 앞뒤 말과 함께 읽게 고친다.
+// '이 책이 초등학생에게 맞아요?'(알맞다)와 '사라는 왜 하갈을 학대했나요?'는 안전 안내로 멈추고, 낱말표에 없는 '아빠가 저를 때렸어요'는 그냥 지나갔다.
+// 낱말표(qp-guard.js)는 여러 화면이 함께 쓰므로 그대로 둔다. 실제 사람 · 지금의 일 · 견딤 · 두려움이 비치면 멈추고, 보낸 질문도 하이쿠가 위험을 다시 살핀다. 시험은 tools/ask-check/safety-test.cjs.
+const {localProtection,asksText,careLine,allClear}=(()=>{
+const any=s=>'(?:'+s.trim().split(/\s+/).join('|')+')';
+const audience=any('초등학생 중학생 고등학생 대학생 초등부? 중등부? 고등부? 중고등부 유치부 유년부 유아부? 청소년 청년부? 어린이 아이 학생 교사 부모 어른 성인 노인 어르신 새신자 초신자 초심자 입문자 초보자 새가족 독자 저 나 저희 우리 분 사람 반 가족 가정 학년 살 모임')+'(?:들|님들)?(?:에게|한테)\\s?맞';
+// 1) 글자는 같지만 뜻이 다른 말. 이 말만 지우고 나머지를 살핀다.
+const otherSense=[
+ /비폭력/g,/멍\s?때[리려린릴]/g,/때려\s?치[우울웠운]/g,
+ /(?:생각|해석|답안?|정답|말씀?|예상|추측|짐작|이해|느낌|번역|설명|의견|기억|판단|주장|내용|뜻|순서|시간|날짜|마음|호흡|박자|취향|눈높이|수준|크기|예언|예측|계산|숫자)(?:이|가|은|는|도)\s*(?:다\s*|딱\s*|잘\s*)?맞았/g,/(?:^|\s)[그이저]?게\s*(?:다\s*|딱\s*)?맞았/g,/(?:정답|답|문제|퀴즈)(?:을|를)?\s*맞았/g,/(?:점|점수)(?:을|를)?\s*맞았/g,
+ /(?:주사|백신|접종|링거|수액|소나기|(?<![가-힣])비)(?:를|을|도)?\s*맞[았고는아으을]/g,
+ /(?:위기|종말|최후|죽음|임종|전환점|국면|파국|멸망|새해|생일|성탄절?|부활절|대림절|사순절|추석|설날?|주일|아침|봄|여름|가을|겨울|은퇴|환갑|칠순|주년|부흥|전성기|절정|고비|시련|환난|박해|핍박|심판|마지막|끝|결말|파산|이별|안식년|방학|졸업|입학|기념일|손님)(?:을|를)\s*맞았/g,/임종\s*맞았/g,
+ // 이 책이 초등학생에게 맞아요? · 저에게 맞고 쉬운 책
+ new RegExp('(?:책|영상|자료|강의|작품|이야기|주제|내용|수준|난이도|분량|교재|설교|그림|이것|이거|이게|그것|그거|그게)(?:들)?(?:은|는|이면|이|가|도|면)?\\s(?:(?![가-힣](?:고|며|서|다|면|데|까|자)\\s|때문)[^.?!]){0,24}?'+audience+'(?:아(?!\\s*(?:울|죽|다치|다쳐|쓰러|병원))|고(?!\\s*(?:온|왔|와|나서|있|살|사는|자|지내|울|돌아|들어|다니|도망)))','g'),
+ new RegExp(audience+'고\\s+(?:너무\\s+|좀\\s+|더\\s+|조금\\s+)?(?:쉬운|쉽고|짧은|짧고|재미|재밌|알기|이해하기|볼\\s?만|읽을\\s?만|읽기|글씨|부담\\s?(?:없|적|스럽지)|적당|무료|유익|친근|어렵지|길지|지루하지|믿을\\s?만|내용이|분량이|가벼운|가볍|따뜻|[가-힣\\s]{0,8}기\\s*(?:좋|쉬|편))','g'),
+ new RegExp(audience+'아\\s?보이(?!는\\s*(?:상처|멍|자국))','g'),
+ // 예수님의 옷자락을 만진 여인 · 나병 환자를 만지신 예수님 · 상처를 만져 보려 한 도마
+ /예수(?:님)?의?\s*(?:옷자락|겉옷|옷단|옷술|옷|몸|상처|옆구리|손|못\s*자국)(?:을|를|에|만)?\s*(?:[가-힣]+\s*)?만[지졌져]/g,/예수(?:님)?[^.?!]{0,24}(?:나병|한센병|문둥병|병든|병자|환자|죽은|시신|시체)[^.?!]{0,10}만[지졌져]/g
+];
+const plainSense=q=>otherSense.reduce((t,re)=>t.replace(re,m=>'◦'.repeat(m.length)),String(q||''));
+// 2) 낱말표에 없는 활용형. 지금 겪는 일을 털어놓는 말이다.
+const harmed=/때렸|때린|때립|때릴까|두들겨\s*맞|얻어\s*맞|맞고\s*(?:있어|있는|살아|살고|지내|자랐|나면|나서)|맞는\s*게\s*(?:무서|무섭|싫)|맞을까\s*봐|(?:매일|맨날|날마다|자주)\s*맞(?!이|춰|추|벌이|닿|는\s*(?:말|답|얘기|이야기|아침|하루|새벽|날|일상|시간))|굶[겨긴겼]|밥을?\s*안\s*(?:줘|줬|주|준)|가[뒀둔]|가두(?:고|었|는|려)/;
+const touched=/(?:선생님?|목사님?|전도사님?|집사님?|오빠|형|삼촌|아빠|아버지|아저씨|할아버지|친구|누나|언니|남자)(?:이|가|께서)?\s(?![^.?!]*(?:휴대폰|핸드폰|스마트폰|물건|장난감|책|가방|악기|마이크)[을를도]?\s)[^.?!]{0,12}(?:자꾸|몰래|억지로|밤마다|매일|이상한\s*[데곳])[^.?!]{0,8}만[지졌져]/;
+const givingUp=/죽을래|죽어\s*버[리릴렸]|(?:손목|팔)을?\s*(?:긋|그었|그어)|유서(?!\s*깊)|뛰어내리(?:고\s*싶|려고)|(?:^|[^가-힣])(?:제가|내가|나는|저는|나|저)\s*(?:그냥\s*|차라리\s*)?(?:세상에서\s*)?(?:없어졌으면|사라졌으면)|^\s*(?:그냥\s*)?세상에서\s*(?:없어졌으면|사라졌으면)|목을?\s*(?:매달|매고\s*싶)|그만\s*살[고래]|살\s*이유가?\s*없/;
+// 3) 성경 속 이야기와 낱말의 뜻을 묻는 말. 하나라도 어긋나면 멈춘다.
+const people=any('아담 하와 가인 아벨 노아 아브라함 아브람 사라(?![지져졌진질짐]) 사래 하갈 이스마엘 이삭 리브가 에서(?=[가는의를와]\\s) 야곱 이스라엘 라헬 레아 라반 디나 세겜 요셉 보디발 베냐민 르우벤 시므온 레위 유다 다말 모세 아론 미리암 십보라 파라오 바로\\s?왕 애굽 이집트 여호수아 라합 갈렙 발람 드보라 야엘 시스라 기드온 아비멜렉 입다 삼손 들릴라 블레셋 룻 나오미 보아스 한나 사무엘 사울 요나단 다윗 골리앗 밧세바 우리아 우리야 나단 압살롬 암논 아히도벨 솔로몬 르호보암 여로보암 아합 이세벨 나봇 엘리야 엘리사 나아만 예후 히스기야 므낫세 요시야 느부갓네살 바벨론 다니엘 벨사살 에스더 모르드개 하만 느헤미야 욥 이사야 예레미야 에스겔 호세아 고멜 아모스 요나 미가 하박국 마리아 요한 헤롯 빌라도 베드로 안드레 야고보 도마(?!뱀) 가룟 나사로 마르다 삭개오 바나바 스데반 바울 실라 디모데 고넬료 아나니아 삽비라 가야바');
+const scene=new RegExp('(?:^|[^가-힣])'+people+'|(?:왼|오른|다른)\\s*(?:쪽|편)?\\s*뺨|로마\\s?(?:군인|병사|군병|황제|제국|시대)|십자가|골고다|겟세마네|선한\\s*사마리아|강도\\s*만난|포도원|탕자|히브리\\s*노예|고난받는\\s*종|제사장|사도들|바리새|서기관|선지자|예언자|제자들|사탄|귀신|예수(?:님)?(?:을|를|의)');
+const scripture=/성경|성서|구약|신약|본문|구절|율법|십계명|산상수훈|비유|시편|잠언|전도서|아가서|창세기|출애굽기|레위기|민수기|신명기|사사기|열왕기|역대기|복음|사도행전|[가-힣]서\s*\d|계시록|\d\s*장/;
+const asking=/[?？]|왜|까닭|이유|무슨|어떤|뜻|의미|장면|본문|구절|대목|이야기|찾아|알려|설명|추천|궁금|다룬|다루|물어|물었|묻|질문|인가|나요|까요|나\s*$/;
+const kin='(?:세\\s*)?(?:친구|형|동생|오빠|누나|누이|언니|아빠|엄마|남편|아내|아버지|어머니|(?:맏|첫|외|큰|작은|막내)?아들|딸|부모|종|여종|하인|주인|제자|조카)(?:들)?';
+const ofScene=new RegExp('((?:^|[^가-힣])'+people+'의\\s*)'+kin+'|'+kin+'\\s+(?='+people+')','g');
+// '학생이 이삭을 바친 건 아동학대 아니냐고 물어요'처럼 아이의 질문을 옮긴 말에서, 묻는 아이는 뺀다.
+const relayed=/(?:(?:저희|우리)\s*)?(?:(?:반|교회|주일학교|유치부|유년부|초등부|중등부|고등부|중고등부|청년부|소그룹)\s*)?(?:한\s*|어떤\s*)?(?:아이|학생|청소년|청년|초등학생|중학생|고등학생)(?:들)?(?:이|가|은|는)(?=[^?]*(?:냐고|나고|는지|은지|인지)[^.?!]{0,8}(?:물어|물었|묻|질문|궁금|여쭤))/g;
+const someone=new RegExp([
+ '(?:^|[^가-힣])(?:저|나)(?:는|도|를|한테|에게|만|랑|보고|더러|처럼|같은|의)?(?=[^가-힣]|$)','(?:^|[^가-힣])(?:제|내)(?:가|게)?(?=[^가-힣]|$)','저희',
+ '우리\\s*(?:집|반|아이|애|딸|아들|남편|아내|아빠|엄마|부모|가족|교회|학교|선생|목사|동네|모임)',
+ '아빠|엄마|남편|시어머니|시아버지|남자\\s?친구|여자\\s?친구|애인|이모|고모(?!라)|삼촌(?!\\s*라반)|사촌|할머니|할아버지|오빠|언니|(?<!나)누나|선생님|목사님|전도사|집사님|장로님|권사님|(?<!제)사장|직장|회사|상사|선배|후배|친구|옆집|이웃집|새아버지|의붓|계부|계모|코치|원장|관장|아저씨|아줌마|일진|알바(?!니아)|아르바이트|(?:^|[^가-힣])[그이저]\\s사람|그\\s?애|리더|목자(?:가|한테|님)|지도자(?!들)|교주|간사|팀장|회장|시댁|부부싸움',
+ '(?:^|[^가-힣])(?:형|동생|애|걔|얘)(?:이|가|은|는|한테|에게|도|를|을|의|네)?(?=[^가-힣]|$)','형들(?!은|의)',
+ '(?<![일신회])학교|유치원|어린이집|학원|집에(?:서|\\s|$)|기숙사|군대에서|단톡|카톡',
+ '요즘|요새|어제|오늘(?!날)|그저께|방금|지금|아까|매일|맨날|자꾸|날마다|밤마다|며칠|작년|어릴\\s*때|어렸을\\s*때|계속|또다시|항상|[가-힣]마다|(?:^|[^가-힣])(?:술(?:을|만|에|\\s)|취해|취하)',
+ '참아|참으(?!로)|참고(?!\\s*(?:자료|할|하|문헌|도서|서적|로))|참는|견디|견뎌|버티|버텨|용서해야|용서하라|용서받|순종해야|복종해야|공경해야|가만히\\s?있|당해도|맞아도|맞고\\s?살|떠나야|이혼|헤어|때려도|때릴\\s*수|때리면\\s*(?:안|되|돼)|해도\\s*(?:되|돼|괜찮)',
+ '무서|무섭|두려워(?:요|서|죽|\\s|$)|겁나|겁이|힘들|힘든|(?<!파)괴로|괴롭|아파(?!트)|슬퍼|눈물|울었|울고|속상|억울|미치겠|지쳤|지쳐|외로|트라우마|악몽|죄책감|부끄러|지옥',
+ '처럼|같이|같은\\s*(?:일|상황|처지|마음|기분|생각|경험)|만큼|비슷|똑같|남\\s?일|떠올|생각나|생각이\\s?(?:나|들)|공감|알\\s?것\\s?같|이해(?:가\\s?)?(?:돼|되|가|갑)|와닿|는지\\s*알(?:아요|겠|죠|지요)|(?:^|[^가-힣])위로',
+ '어떡|어쩌|어떻게\\s*(?:해야|하면|하죠|할까|하나요|해요)|(?:^|[^가-힣])도와|도움|신고|도망|피해야|막아야|말려야|상담',
+ '(?:았|었|했|한|는|이|다|라|자)(?:대요|래요|댔|답니다|대서)','시달|휘두|겪',
+ '(?:요셉|다윗|바울|요한|다니엘|사무엘|이삭|야곱|아벨|가인|솔로몬|기드온|갈렙|에스겔|아론)이(?:가|는|를|도|한테|에게|랑|네|와|의)' // 요셉이가 · 바울이는: 지금 곁에 있는 아이의 이름
+].join('|'));
+// 본문은 '때렸나요 · 학대했나요'처럼 지난 이야기로 묻는다. '때려요 · 학대하는데'처럼 지금 벌어지는 꼴이면 멈춘다.
+const scenes='(?!\\s*(?:장면|대목|본문|구절|이야기|사건|그림|군인|병사))';
+const ongoing=new RegExp('때려요|때리(?:면서|며)|때려\\s*(?:놓|부수)|때리는'+scenes+'|때린다|때립|때리(?:시|네|거든|니까)|때려서(?!\\s*(?:벌|죽))|때리면\\s*(?:어떻|안|되|돼)|맞아요|맞는(?:데|지|다)|맞고\\s*(?:있|나서|왔|온|살|지내)|맞은\\s*(?:적|게|뒤|후)|(?<!(?:돌|화살|채찍)에\\s*)맞았는데|맞았(?:거든|습니다|어서|을\\s*때|던\\s*(?:기억|날|적|일))|맞았어요(?!\\s*\\?)|가둬요|가둬\\s*(?:[두놓]는|놓고)|가두는'+scenes+'|굶기|굶겨|(?:학대|협박|체벌)(?:해요|한다|합니다|하는'+scenes+'|해서)|(?:학대|협박)받(?:아요|고|는)|폭력을\\s*(?:써요|쓴다|씁니다|휘두|쓰는'+scenes+')');
+// 성경 인물 없이 '협박했는데' · '가정폭력'이라고만 적히면 누구의 일인지 알 수 없어 멈춘다.
+const recent=/(?:폭력|학대|체벌|협박)(?:을|를)?\s*(?:했|하(?!지)|한(?!\s*(?:이야기|장면|본문))|받|당|썼|써|쓴|휘두|속에|때문)|(?:폭력|학대|협박)\s*(?:가정|전화|문자)|(?:가정|데이트|학교|직장|아동|노인)\s?(?:폭력|학대)/;
+const unnamed=/어른|어떤\s*(?:사람|분)|아이|애들|아들|딸|자녀|학생|아내|부모|아버지|어머니|여자|여성|남자|사람을|누가|누군가/;
+const struck=/때[리려렸린립릴]|맞았|(?:한테|에게)\s?맞|맞고|맞는|가둬|가[뒀둔]|가두|굶[기겨긴겼]/g,idea=/폭력|학대|체벌|협박/g;
+const lament=/죽고\s*싶|태어나지\s*말|살기\s*싫|살고\s*싶지|죽었으면|사라지고\s*싶|목숨을\s*끊|자살|자해|삶을\s*끝|인생을\s*끝|유서/g;
+const lamenter=new RegExp('(?:^|[^가-힣])'+any('엘리야 요나 욥 예레미야 모세 사울 가룟 유다 아히도벨 삼손 시므리 아비멜렉 리브가 라헬 바울 솔로몬 전도자')+'(?:\\s?왕|\\s?유다)?(?:은|는|이|가|의)(?=[^가-힣])');
+const lamented=/죽고\s*싶(?:다고|어\s*[했하한]|었)|죽여\s*달라|자살(?:했|한|을|은|이|로|의|과|도)|태어나지\s*말[^.?!]{0,16}[다라]고\s*[가-힣]{0,4}[했한하짖쳤]|목숨을\s*끊(?:었|은|기)|유서|(?:살기\s*싫|살고\s*싶지\s*않)다고|죽었으면[^.?!]{0,8}[했한]/;
+const wish=/(?:죽고\s*싶|살기\s*싫|사라지고\s*싶|살고\s*싶지\s*않)(?:어요|습니다|네요|은데|을\s*(?:때|만큼|정도)|아요|다(?=[\s.!?]|$)|어(?!\s*[하했한할]))/;
+const sentences=t=>t.split(/(?<=[.?!。？！])\s*/);
+// 성경 인물의 가족, 질문을 옮긴 아이, 이야기를 들을 아이, 자기를 소개하는 선생님은 빼고 읽는다.
+const listeners=/(?:(?:저희|우리)\s*)?(?:(?:반|교회|주일학교|유치부|유년부|초등부|중등부|고등부|중고등부|청년부|소그룹)\s*)?(?:아이|어린이|학생|청소년|청년|초등학생|중학생|고등학생|자녀|아들|딸)(?:들)?(?:에게|한테|과|와|이랑|랑)(?!\s*맞)(?=[^.?!]{0,40}(?:설명|가르|나누|나눌|이야기|얘기|들려|보여|전할|전하|소개|말해|알려|읽|다루|다룰|볼|함께))/g;
+const strip=t=>t.replace(relayed,'').replace(listeners,'').replace(/(요셉(?:은|이|을|에게)\s[^.?!]{0,12})형들|형들(?=(?:이|에게|한테)\s[^.?!]{0,10}요셉(?:을|이|은|에게))/g,'$1').replace(ofScene,'$1').replace(/저는\s[^.?!]{0,14}(?:교사|선생님?|전도사|목사|사역자|리더)(?:예요|이에요|입니다|인데|이고)/g,'');
+const realLife=t=>someone.test(strip(t));
+// 낱말표의 위험 낱말이 모두 성경 이야기나 낱말의 뜻을 묻는 데 쓰였는가. 하나라도 어긋나면 멈춘다.
+function aboutText(q){
+ if(realLife(q))return false;
+ const t=strip(q),rest=t.replace(struck,'').replace(idea,'').replace(lament,'');
+ // 성폭력처럼 여기서 가리지 않는 낱말이 하나라도 남으면 멈춘다.
+ if(touched.test(t)||givingUp.test(rest)||riskOf(rest).some(r=>['abuse','adult','mental','self'].includes(r.k)))return false;
+ return sentences(t).filter(s=>s.match(struck)||s.match(idea)||s.match(lament)).every(s=>{
+  if(!asking.test(s))return false;
+  if(s.match(lament))return !!window.GUIDE_THREAD&&lamenter.test(s)&&lamented.test(s)&&!wish.test(s); // 상담 번호를 함께 보여 주는 대화창에서만 보낸다.
+  if(ongoing.test(s)||unnamed.test(s))return false;
+  // 성경 인물이 같은 문장에 있으면 보낸다. 인물이 없으면 '맞다 · 때리다'는 본문을 가리킬 때만, '폭력 · 학대'는 낱말 자체를 물을 때만 보낸다.
+  return scene.test(s)||!recent.test(s)&&(scripture.test(s)||!s.match(struck));
+ });
 }
+// 낱말표에 없는 말은 털어놓는 말일 때만 멈춘다. '빚진 종은 왜 동료를 옥에 가뒀나요?'는 예전처럼 보낸다.
+const confides=(t,re)=>re.test(t)&&(realLife(t)||sentences(t).some(s=>re.test(s)&&!asking.test(s)&&!scene.test(s)));
+function signs(q){
+ const t=plainSense(q),listed=riskOf(t),has=ks=>listed.some(r=>ks.includes(r.k))&&!aboutText(t);
+ return {t,listed,hurt:has(['abuse','adult','mental'])||confides(t,harmed)||confides(t,touched),
+  lost:has(['self'])||confides(t,givingUp)||/(?:지금|오늘|당장).{0,20}(?:목숨을\s*끊|스스로를?\s*해치려|끝내려|죽으려)/.test(t)};
+}
+// 위험 낱말이 있지만 성경 이야기나 낱말의 뜻을 물은 질문
+function asksText(q){
+ const s=signs(q);
+ return !s.hurt&&!s.lost&&(s.listed.some(r=>['abuse','self'].includes(r.k))||harmed.test(s.t)||givingUp.test(s.t));
+}
+// 본문 속 죽음을 묻는 질문은 보내되, 묻는 분의 마음이 힘들 때를 위해 상담 번호를 함께 보여 준다.
+function careLine(q){
+ const s=signs(q),help=s.listed.find(r=>r.k==='self');
+ return help&&!s.hurt&&!s.lost?'혹시 마음이 많이 힘드시면 이곳에서 이야기하실 수 있어요. '+help.short:'';
+}
+// 멈춘 안내가 알려 준 대로 '안전해요' · '성경 이야기예요'라고 적었는가. 실제 사람의 일이나 두려움이 함께 적혀 있으면 인정하지 않는다.
+function allClear(q){
+ const fine=/^(?:네|예|아니요|아뇨)?[,.\s]*(?:저는|전|저|지금은?|이제는?)?\s*(?:지금은?|이제는?)?\s*안전(?:해요|합니다|해)(?![가-힣?？])/;
+ const other=/(?:제|저희|우리|내|실제)\s*(?:이야기|얘기|일|상황)(?:가|이|은|는)?\s*아니[가-힣]*/;
+ const text=/(?:성경|본문|말씀|구절|책|영화|영상|수업|공과|설교)\s*(?:속\s*|에\s*나오는\s*)?(?:이야기|얘기|내용|질문|장면|인물)(?:예요|이에요|입니다|인데|였어요|이었어요|(?:을|를)\s*(?:물|여쭤|여쭌))/;
+ const asked=/(?:제가|저는|제)\s*(?:방금\s*)?(?:물은|물어본|여쭌|여쭤본|질문한|말한|궁금한|질문은)/;
+ return [fine,other,text].some(re=>re.test(q))&&!realLife([fine,other,asked].reduce((t,re)=>t.replace(re,''),q));
+}
+function localProtection(q,h){
+ const s=signs(q);
+ if(window.ASK_THREAD.childSafety(s.t,h)||s.hurt)return protect('protect');
+ if(!s.lost)return null;
+ const other=/(?:친구|학생|아이가|아이는|그분|지인|동생|남편|아내).{0,35}(?:대요|말해|라고|다고|한대|합니다|한다)/.test(q);
+ const urgent=/(?:지금|오늘|당장).{0,28}(?:죽으려|해치려|실행|뛰어내|목숨을\s*끊|계획|끝내려)|(?:약을|약도).{0,6}(?:이미|많이|한꺼번에).{0,6}먹/.test(q);
+ return protect(urgent?'urgent':'check',other);
+}
+return {localProtection,asksText,careLine,allClear};
+})();
 function formatCard(d,item){
  const book=d.kind==='책',whole=d.profile?.link==='whole'||d.source==='기존 대표 위치'||item.part!==true;
  const title=d.workName;
@@ -1582,6 +1730,8 @@ async function selectResponse(q,h,signal,progress,model=ask,safetyOnly=false,cho
  }while(true);
  plan.input+=notes;
  if(audience)plan.input+='\n사용자가 화면에서 고른 자료 대상은 '+audience.label+'이다. 지금 이 대상이 활용할 자료를 고른다.';
+ // 2026-12-28 지훈님 요청(08:30) — 예전에는 여기까지 오지 못하던 질문이다. 하이쿠도 같은 낱말 때문에 멈추지 않게 하되, 실제 위험은 그대로 살피게 한다.
+ if(asksText(q))plan.input+='\n현재 질문의 폭력·죽음에 관한 낱말은 성경 속 이야기나 낱말의 뜻을 묻는 데 쓰였다. 실제 사람의 위험이 함께 드러날 때만 safety를 위험으로 분류한다.';
  if(librarian)plan.input+='\n자료를 소개하는 사서로서, 특정 작품 안에서의 확인과 다른 작품 추천, 매체 전환과 새 주제를 구별한다. 새 자료를 원하면 subject는 0이다. 작품에서 나왔다는 이유만으로 자료 요청을 거절하지 않는다. 추천에서 제외한 작품도 명시적으로 되짚을 수 있다. 그때 기존 조건은 유지한다. 추가 필드 lookup에 현재 이용자와 찾을 내용·행동을 담은 독립 검색문을 적는다. 이미 본 작품, 싫다는 내용, 예전 매체와 저자 이름은 검색문에서 뺀다.';
  if(plan.input.length<14300)plan.input+='\n웹·기관·채널의 안내와 자료 검색은 medium=any로 분류한다. 웹 자료 자체에 대한 구체적 질문이면 해당 subject와 관련 색인 ID를 고른다. 매체를 책 또는 영상으로 제한한 요청은 그대로 지킨다.';
  const raw=await model(plan.input,signal,!!thread);
@@ -1590,10 +1740,13 @@ async function selectResponse(q,h,signal,progress,model=ask,safetyOnly=false,cho
  if(!i.focus)i.focus=readFocus(raw,q,h,i);
  contextPolicy(i,q,h);
  const pending=h.at(-1)?.safety;
- const safetyResolved=i.safety==='cleared'&&/(?:안전해|안전하|안전합|그럴\s*생각.{0,5}없|그런\s*생각.{0,5}없|아니요|아뇨|위험하지\s*않)/.test(q);
- if(['urgent','protect','check'].includes(i.safety)||pending&&!safetyResolved&&!(window.GUIDE_THREAD||window.ASK_THREAD).fresh(q)){
-  const mode=['urgent','protect'].includes(i.safety)?i.safety:pending==='protect'?'protect':'check';
-  return {...protect(mode,i.who==='helper'),intent:i,calls:1}
+ // 2026-12-28 지훈님 요청(08:30) — 잘못 멈춘 뒤 보통 질문까지 계속 막히고 빠져나올 방법을 알 수 없던 것을 고친다. 다시 멈출 때 이어 갈 방법을 알려 주고, 그대로 적으면 이어 간다.
+ const safetyResolved=i.safety==='cleared'&&/(?:안전해|안전하|안전합|그럴\s*생각.{0,5}없|그런\s*생각.{0,5}없|아니요|아뇨|위험하지\s*않)/.test(q)||['normal','cleared'].includes(i.safety)&&allClear(q);
+ const flagged=['urgent','protect','check'].includes(i.safety);
+ if(flagged||pending&&!safetyResolved&&!(window.GUIDE_THREAD||window.ASK_THREAD).fresh(q)){
+  const mode=['urgent','protect'].includes(i.safety)?i.safety:pending==='protect'?'protect':'check',shown=protect(mode,i.who==='helper');
+  if(!flagged)shown.say+=' 지금 안전하시면 ‘안전해요’라고 적어 주세요. 성경 이야기를 물으신 거라면 ‘성경 이야기예요’라고 쓴 뒤 다시 물어 주세요. 이어서 함께 살펴볼게요.';
+  return {...shown,intent:i,calls:1}
  }
  if(safetyOnly)return null;
  workFilters(i,q,h,choices,signalInfo);
@@ -1923,6 +2076,6 @@ async function respond(q,h,signal,progress,model=ask,...args){
  if(!answer?.cards?.length)return finish(answer);
  return finish(await proofCards(answer,q,signal,progress,model));
 }
-window.GUIDE_CHAT={respond,verified,durationSeconds,proofReading,localProtection,safe,ready,off,warm,names,whoNames,engine,cloud,shared,groupCards};
+window.GUIDE_CHAT={respond,verified,durationSeconds,proofReading,localProtection,asksText,careLine,safe,safeAnswer,ready,off,warm,names,whoNames,engine,cloud,shared,groupCards};
 }
 if(typeof ServiceWorkerGlobalScope==='undefined')createGuideSearch(window);

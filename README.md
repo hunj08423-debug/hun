@@ -54,6 +54,7 @@
 | `og-image.png` | 카카오톡 등에 링크를 보낼 때 보이는 미리보기 그림 |
 | `worker.js` | AI 중계 서버 코드. Cloudflare에 붙여 넣는 용도이고, GitHub에 함께 올라가도 괜찮습니다 (비밀 정보 없음) |
 | `guide-lab/cloud.js` · `guide-model/cloud-2/` | 자료 길잡이의 **설치 없이 뜻으로 찾기** (2026-12-23). 검색 문장을 숫자로 바꾸는 일은 중계 서버(`worker.js`의 `?embed`)의 Cloudflare Workers AI가 하고, 자료 쪽 숫자는 `cloud-2` 폴더의 파일(약 3MB)로 받아 읽는 분의 기기에서 견줍니다. 대목마다 제목·요지로 만든 줄과, 꼬리표·제안까지 붙인 줄을 함께 두고 더 가까운 쪽을 씁니다. 자료를 더하거나 고쳤으면 `tools/guide-cloud/build.js` 맨 위 설명대로 다시 만듭니다. 하지 않아도 멈추지는 않고, 바뀐 대목만 기본 검색으로 찾습니다. 예전에 받아서 쓰던 KURE·BGE는 결과가 비슷해 화면에서 감췄고(12-23), 견줘 볼 때만 `guide-lab.html?pc=1`로 엽니다. 점검: `node tools/ask-check/cloud-test.cjs` |
+| `tools/ask-check/safety-cases.json` · `safety-test.cjs` | 자료 길잡이가 **안전 안내로 멈출 말과 보낼 질문, 가릴 개인정보와 그대로 둘 말**을 모아 둔 문장과 그 시험 (2026-12-28). 규칙은 `guide-lab/guide.js`에 있고, 낱말표는 `qp-guard.js`를 함께 씁니다. 길잡이가 잘못 멈추거나 놓친 말을 발견하면 문장 파일의 알맞은 묶음에 한 줄을 더한 뒤 규칙을 고칩니다. AI를 부르지 않고 비공개 자료 없이 돌아갑니다. 점검: `node tools/ask-check/safety-test.cjs` |
 | `LICENSE` | 프로그램 코드의 라이선스 (MIT) |
 | `LICENSE-CONTENT.md` | 내용의 라이선스 (CC BY-SA 4.0)와 출처 표시 방법 |
 | `README.md` | 지금 읽고 계신 안내 |

@@ -558,7 +558,14 @@ function render(turn,localNotice=''){
  const box=el('div','turn'),article=el('article','response'),head=el('div','book');
  box.append(article);article.append(head);
  if(turn.help){head.textContent='길잡이 사용법';article.append(compareTable())}
- else if(turn.safety){head.textContent='먼저 함께 확인해요';article.append(el('p','',turn.say))}
+ else if(turn.safety){
+  head.textContent='먼저 함께 확인해요';article.append(el('p','',turn.say));
+  // 2026-12-28 지훈님 요청(09:29 '번호도 넣어서') — 멈춘 안내에 누르면 바로 이어지는 번호를 함께 둔다.
+  // 1388은 휴대전화로 걸 때 지역번호가 있어야 해서(성평등가족부 누리집) ask-heart.js의 단추처럼 문자로 잇는다.
+  const calls=el('p','calls');
+  for(const [name,url] of [['아동학대 신고 112','tel:112'],['자살예방상담전화 109','tel:109'],['청소년상담 1388 문자','sms:1388']]){const a=el('a','',name);a.href=url;calls.append(a)}
+  article.append(calls);
+ }
  else if(turn.mode==='B'){
   head.remove();
   if(turn.say)article.append(el('p','',turn.say));
@@ -612,6 +619,9 @@ function render(turn,localNotice=''){
   extra.append(reviewLink(rec),nav);article.append(extra);
  }
  if(localNotice)article.prepend(el('p','',localNotice));
+ // 2026-12-28 지훈님 요청(08:30) — '엘리야는 왜 죽고 싶다고 했나요?'를 이제 멈추지 않고 답하는 대신, 묻는 분을 위해 상담 번호를 함께 보여 준다. warn은 휴대폰에서 장을 나눠도 늘 보이는 자리다.
+ const care=!turn.help&&!turn.safety&&g.careLine?.(turn.q);
+ if(care)article.append(el('p','warn',care));
  log.append(box);
  // 2026-12-19 지훈님 요청. 검토된 답변을 그대로 두고 모바일에서만 같은 요소를 나누어 보여 준다.
  if(panel)window.mobileReading?.add(box,turn);
