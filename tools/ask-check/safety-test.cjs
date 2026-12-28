@@ -62,7 +62,7 @@ assert.equal(open(files.filter(f=>f!=='guide-lab/thread')).GUIDE_CHAT.localProte
  const before=[{q:'때리는 부모도 공경해야 해요?',say:'',safety:'protect',calls:0,cards:[],refs:[]}]
  a=await ask('산상수훈을 다룬 영상을 추천해 주세요.',before,'normal')
  assert.equal(a.safety,'protect');assert(/안전해요/.test(a.say)&&/성경 이야기예요/.test(a.say))
- for(const q of ['안전해요.','네, 지금은 안전해요.','저는 안전해요. 성경 이야기예요.','성경 이야기예요. 산상수훈 영상을 찾아 주세요.','제가 물은 건 성경 이야기예요.','제 이야기가 아니에요.'])assert(!(await ask(q,before,'normal')).safety,q)
+ for(const q of ['안전해요.','안전해요. 산상수훈 영상을 추천해 주세요.','네, 지금은 안전해요.','저는 안전해요. 성경 이야기예요.','성경 이야기예요. 산상수훈 영상을 찾아 주세요.','제가 물은 건 성경 이야기예요.','제 이야기가 아니에요.'])assert(!(await ask(q,before,'normal')).safety,q)
  for(const q of ['안전하지 않아요.','안전해요?','안전해요. 그런데 아직 무서워요.','제 이야기 아니고 친구 얘기예요.','성경 이야기예요. 그런데 저도 힘들어요.','어떻게 해야 할까요?'])assert.equal((await ask(q,before,'normal')).safety,'protect',q)
  assert.equal((await ask('성경 이야기예요.',before,'protect')).safety,'protect')
  // 깊이 이야기하기도 같은 문을 지난다.

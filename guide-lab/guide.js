@@ -1740,12 +1740,12 @@ async function selectResponse(q,h,signal,progress,model=ask,safetyOnly=false,cho
  if(!i.focus)i.focus=readFocus(raw,q,h,i);
  contextPolicy(i,q,h);
  const pending=h.at(-1)?.safety;
- // 2026-12-28 지훈님 요청(08:30) — 잘못 멈춘 뒤 보통 질문까지 계속 막히고 빠져나올 방법을 알 수 없던 것을 고친다. 다시 멈출 때 이어 갈 방법을 알려 주고, 그대로 적으면 이어 간다.
+ // 2026-12-28 지훈님 요청(08:30) — 잘못 멈춘 뒤 보통 질문까지 계속 막히고 빠져나올 방법을 알 수 없던 것을 고친다. 다시 멈출 때 이어 갈 방법을 알려 주고, 그대로 적으면 이어 간다. 멈춘 동안의 질문은 하이쿠가 이어받지 않으므로 다시 물어 달라고 한다(올린 뒤 실제 화면에서 확인).
  const safetyResolved=i.safety==='cleared'&&/(?:안전해|안전하|안전합|그럴\s*생각.{0,5}없|그런\s*생각.{0,5}없|아니요|아뇨|위험하지\s*않)/.test(q)||['normal','cleared'].includes(i.safety)&&allClear(q);
  const flagged=['urgent','protect','check'].includes(i.safety);
  if(flagged||pending&&!safetyResolved&&!(window.GUIDE_THREAD||window.ASK_THREAD).fresh(q)){
   const mode=['urgent','protect'].includes(i.safety)?i.safety:pending==='protect'?'protect':'check',shown=protect(mode,i.who==='helper');
-  if(!flagged)shown.say+=' 지금 안전하시면 ‘안전해요’라고 적어 주세요. 성경 이야기를 물으신 거라면 ‘성경 이야기예요’라고 쓴 뒤 다시 물어 주세요. 이어서 함께 살펴볼게요.';
+  if(!flagged)shown.say+=' 지금 안전하시면 ‘안전해요’, 성경 이야기를 물으신 거라면 ‘성경 이야기예요’라고 쓴 뒤 다시 물어 주세요. 이어서 함께 살펴볼게요.';
   return {...shown,intent:i,calls:1}
  }
  if(safetyOnly)return null;

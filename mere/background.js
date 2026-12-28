@@ -5,7 +5,7 @@
 const sw=navigator.serviceWorker;
 if(!sw||!window.isSecureContext||!window.crypto?.subtle||!window.indexedDB)return;
 const scope=new URL('guide-lab.html',document.baseURI).href;
-const registration=sw.register('guide-session-sw.js?v=33a',{scope,updateViaCache:'none'}).then(async reg=>{
+const registration=sw.register('guide-session-sw.js?v=33b',{scope,updateViaCache:'none'}).then(async reg=>{
  if(!reg.active)await sw.ready;
  return reg;
 }).catch(()=>null);
