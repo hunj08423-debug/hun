@@ -1893,6 +1893,8 @@ const BOOK_COLOR = { "book-barclay-grace": ["#D4A03A", "#1B1A17"], "book-dunn-nt
 /* 실제 표지에 pub를 적으면 그 출판사 이름으로 '표지 제공'을 붙여요(없으면 새물결플러스) */
 const creditOf = id => `표지 제공: ${(REAL_COVER[id] && REAL_COVER[id].pub) || "새물결플러스"}`;
 const REAL_COVER = {
+  "book-mcdonald-canon": { src: "https://christculture.net/_read/n/img/library/book-mcdonald-canon.jpg", item: "69510911", h: 598, pub: "솔로몬" },
+  "book-wenham-gen": { src: "https://christculture.net/_read/n/img/library/book-wenham-gen.jpg", item: "294938", h: 586, pub: "솔로몬" },
   "book-quad-wesley": { src: "https://christculture.net/_read/n/img/library/book-quad-wesley.jpg", h: 602, pub: "웨슬리르네상스", link: "https://www.yes24.com/product/goods/125346254", linkLabel: "예스24 책 정보 ↗" },
   "book-fischer-ot": {"src": "https://christculture.net/_read/n/img/library/book-fischer-ot.jpg", "h": 584, "pub": "대한성서공회", "link": "https://www.bskorea.or.kr/prog/catalogue_detail.php?device=pc&sn=164", "linkLabel": globalThis.CC_read_library[557]},
   "book-poiema-atlas": {"src": "https://christculture.net/_read/n/img/library/book-poiema-atlas.jpg", "h": 525, "pub": globalThis.CC_read_library[558], "link": "https://gimmyoung.com/book/books/view/book/2114", "linkLabel": globalThis.CC_read_library[559]},
