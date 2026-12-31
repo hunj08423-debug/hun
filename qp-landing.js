@@ -97,6 +97,13 @@
 .nw-cta:hover { background: #FFFFFF; transform: translateY(-1px); }
 .nw-cta:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .nw .nw-cta-note { margin-top: 0.75rem; font-size: 0.82rem; color: rgba(239, 232, 220, 0.72); }
+.nw-cta-note a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: -0.35rem; color: var(--light); font-weight: 600; text-decoration: underline; text-underline-offset: 0.22em; }
+.nw-cta-note a:hover { color: #FBF6EC; text-decoration-thickness: 2px; }
+.nw-cta-note a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .nw-cta-note span { display: none; }
+  .nw-cta-note a { display: flex; margin-top: 0; }
+}
 .nw-doubt { margin-top: 2.4rem; padding-top: 2rem; border-top: 1px solid rgba(239, 232, 220, 0.16); }
 .nw .nw-title2 { margin-top: 0; font-size: clamp(1.15rem, 4.6vw, 1.6rem); }
 .nw-in .nw-title2 { font-size: clamp(1.1rem, 4.4vw, 1.5rem); }
@@ -331,7 +338,6 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
 /* 지난 연습 (2026-12-12 지훈 님 요청: 오늘의 질문 연습을 이 기기에만 남겨 다시 보기 · 같은 날 13:37: 질문별로 정리하고 변화가 보이게) */
 .nw-logbtn { margin-top: 0.4rem; min-height: 44px; padding: 0.3rem 0.7rem; border: 0; border-radius: 6px; background: none; color: rgba(239, 232, 220, 0.86); font: inherit; font-size: 0.9rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.22em; cursor: pointer; }
 .nw-logbtn:hover { color: #FBF6EC; }
-.nw-links a.nw-logbtn { display: inline-flex; align-items: center; }
 .nw-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.6rem; }
 .nw-logbtn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .nw-logbtn[hidden] { display: none; }
@@ -569,15 +575,17 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
      o.startHtml: 시작 단추(각 화면이 넣음) · o.startNote: 단추 위 한 줄 */
   function desktopBand(o, today) {
     const H = o.heading === "h2" ? "h2" : "h1", H2 = o.heading === "h2" ? "h3" : "h2";
+    const dailyNote = "질문은 날마다 하나씩 바뀌어요";
+    const note = EN() ? `3분이면 충분해요 · ${dailyNote}`
+      : `3분이면 충분해요<span aria-hidden="true"> · </span><a href="children.html" aria-label="${dailyNote} — 아이별 질문 모아 보기" title="아이별 질문 모아 보기">${dailyNote}</a>`;
     const live = today ? `<div class="nw-live">
         <p class="nw-eyebrow">오늘의 질문 · ${esc(todayLabel())}</p>
         <${H} class="nw-title" id="nwTitle"><span>아이가 지금 말을 걸어요.</span> <span>3초 안에, 어떤 말이 나올까요?</span></${H}>
         <p class="nw-line">아이의 말이 끝나면 3초가 흘러가요. 그 안에 소리 내어 대답해 보세요.</p>
         <button class="nw-cta" type="button" data-nw-live>${EN()?"질문 듣기":"질문 보기"}</button>
-        <p class="nw-cta-note">3분이면 충분해요 · 질문은 날마다 하나씩 바뀌어요</p>
+        <p class="nw-cta-note">${note}</p>
         <div class="nw-links">
           ${logLinkHtml()}${firstLinkHtml()}
-          ${EN() ? "" : `<a class="nw-logbtn" href="children.html">열한 아이의 질문</a>`}
         </div>
       </div>` : "";
     const doubtHead = live
