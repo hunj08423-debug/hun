@@ -645,10 +645,16 @@ $('chat').onsubmit=e=>{e.preventDefault();sendQuestion()};
 async function sendQuestion(resume){
  if(active)return;
  const thread=window.GUIDE_THREAD,localInput=thread?.mask(draft.value);
- const input=g.safe(localInput?.q??draft.value).slice(0,420);
+ const masked=g.safe(localInput?.q??draft.value);
+ let input=masked.slice(0,420);
  if(!/[a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ]/i.test(input)){error('질문을 글로 적어 주세요.');return}
  const fresh=(thread||window.ASK_THREAD).fresh(input),prev=fresh?[]:h;
  const local=g.localProtection(input,prev)||(thread&&g.localProtection(draft.value,prev));
+ if(!local&&!resume&&pcDesk?.enabled&&pcDesk.reviewQuestion){
+  const reviewed=pcDesk.reviewQuestion(localInput,masked);
+  if(reviewed===null)return;
+  input=reviewed.slice(0,420);
+ }
  if(!local&&localInput?.uncertain){
   error('모임 이름을 정확히 가리기 어려워 전송하지 않았어요. ‘기억한 조건’에 별칭을 등록하고, 질문에서는 이름을 빼 주세요.');
   return;
