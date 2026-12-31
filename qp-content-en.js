@@ -2784,7 +2784,11 @@ QP_EN.re.push([/^질문 (\d+)개$/, "$1 questions"]);
     "아이의 말이 이상하게 들리거나, 그동안 가르친 것이 무너지는 것 같아 배신감이 들 때도 있습니다. 자연스러운 마음입니다. 반박하듯 묻는 아이도 아직 대화할 마음이 있어서 묻는 것입니다.": "Sometimes a child's words sound strange, or you may feel betrayed, as if everything you've taught is crumbling. That's a natural feeling. Even a child who asks as if arguing is asking because they still want to talk.",
     "아이가 그 질문을 선생님께 했다는 것 자체가 신뢰의 표시입니다.": "The fact that the child asked you that question is itself a sign of trust.",
     "이런 말은 문을 닫습니다": "Words like these close the door",
-    "교회 다니는 고등학생의 70% 이상이 신앙에 심각한 의심을 겪었지만, 누구에게든 털어놓은 학생은 절반도 되지 않았습니다. 연구진의 결론은 \"신앙에 해로운 것은 의심이 아니라 침묵\"이었습니다.": "More than 70% of churchgoing high schoolers had serious doubts about faith, but fewer than half had shared them with anyone. The researchers concluded that \"what harms faith is not doubt but silence.\"",
+    "고등학교 때 신앙을 깊이 의심한 이는 70%가 넘었습니다. 그중 어른이나 친구에게 털어놓은 이는 절반도 안 됐습니다.": "Over 70% had serious doubts about their faith in high school. Fewer than half of them told an adult or a friend.",
+    "풀러 청소년 연구소가 교회 청소년부 졸업생 500명에게 물었습니다.": "The Fuller Youth Institute surveyed 500 church youth group graduates.",
+    "교회 청소년부 졸업생 500명 조사": "Survey of 500 church youth group graduates",
+    "풀러 청소년 연구소(영문)": "Fuller Youth Institute",
+    "연구진의 결론은 \"신앙에 해로운 것은 의심이 아니라 침묵\"이었습니다.": "The researchers concluded that \"what harms faith is not doubt but silence.\"",
     "출처: 풀러 청소년 연구소 연구 (영어 기사)": "Source: Fuller Youth Institute research (article)",
     "아이의 질문이 선생님이 오래 덮어 둔 질문을 건드릴 수도 있습니다. 흔들려도 괜찮고, 모르면 \"선생님도 잘 몰라. 같이 찾아보자\"라고 말해도 됩니다. 마음이 많이 흔들렸다면 아이 앞에서가 아니라 담당 교역자나 믿을 만한 동료와 먼저 나누세요.": "A child's question may touch a question you've long kept covered. It's okay to be shaken, and if you don't know, you can say, \"I'm not sure either. Let's look for answers together.\" If you're deeply shaken, share it first with the minister in charge or a trusted colleague, not in front of the child.",
     "교회의 가르침과 다를 때": "When it differs from the church's teaching",
@@ -2922,7 +2926,8 @@ Object.assign(QP_EN.ui, {
    - '의견 정리하기'의 '보내기'(의견 보내기 2판이 구글 시트에 이어져 있을 때만 보여요).
    - 징검다리는 한국어로만 나오는 달마다의 소식지라 영어판에서는 보이지 않아요. 그래서 '(Korean only)'를 붙였어요. */
 Object.assign(QP_EN.ui, {
-  "그림과 질문 노트는 아이와 청소년·청년이 신앙에 대해 물어 올 때, 주일학교 선생님과 부모님이 그 질문을 반갑게 받고 대화를 이어 가도록 돕는 작은 노트예요.": "Art & Question Notes is a small set of notes that helps Sunday school teachers and parents welcome the questions children, teens, and young adults ask about faith, and keep the conversation going.",
+  "선생님과 부모님이 아이의 신앙 질문에 답해 보는 곳이에요.": "Teachers and parents can practice answering children’s questions about faith here.",
+  "전문가 검토 전인 무료 체험판입니다.": "This free trial version is awaiting expert review.",
   "선생님·부모님용": "For teachers and parents",
   "무료": "Free",
   "회원 가입 없음": "No sign-up",
@@ -2949,7 +2954,7 @@ Object.assign(QP_EN.ui, {
   "다음 주일, 준비한 한 문장으로 그 질문을 다시 꺼내 보세요.": "Next Sunday, bring the question up again with the one sentence you prepared.",
   "부모님도 같은 순서로 쓰실 수 있어요. 휴대폰 홈 화면에 아이콘으로 두면 다음 주에 다시 열기 쉬워요.": "Parents can follow the same steps. If you keep it as an icon on your phone's home screen, it's easy to open again next week.",
   "누가, 어떻게 만드나요": "Who makes it, and how",
-  "교단이나 기관이 아닌 개인이 비영리로 만들어요.": "It's made on a nonprofit basis by an individual, not by a denomination or an organization.",
+  "개인이 비영리로 운영합니다. 회원 가입이나 광고 없이 무료로 이용할 수 있어요.": "This is an independently run nonprofit project. It’s free, with no ads or sign-up.",
   "생성형 AI(Anthropic의 Claude)의 도움을 받아 자료를 찾고 초안을 쓰고, 사람이 하나하나 확인해요. 아직 전문가 검토 전 체험판이라 부족한 내용이 있을 수 있어요.": "Generative AI (Anthropic's Claude) helps find resources and write drafts, and a person checks each one. It's still a trial version, not yet reviewed by experts, so some content may fall short.",
   "무엇": "What",
   "어디로": "Where it goes",

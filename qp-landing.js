@@ -9,7 +9,8 @@
 (function () {
   "use strict";
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const doubtUrl = () => (typeof DOUBT_SRC === "string" && DOUBT_SRC) ? DOUBT_SRC : "https://christianitytoday.com/ct/2019/february-web-only/doubt-parenting-biggest-hindrance-kids-faith-is-silence.html";
+  const doubtUrl = () => (typeof DOUBT_SRC === "string" && DOUBT_SRC) ? DOUBT_SRC : "https://www.christianitytoday.com/2019/02/doubt-parenting-biggest-hindrance-kids-faith-is-silence/";
+  const doubtSource = () => `<span>교회 청소년부 졸업생 500명 조사</span> <a href="${esc(doubtUrl())}" target="_blank" rel="noopener">풀러 청소년 연구소(영문)</a>`;
 
   const THOMAS = {
     alt: "카라바조의 그림. 도마가 몸을 숙여 예수의 옆구리 상처에 손가락을 대고, 예수가 도마의 손을 잡아 이끈다.",
@@ -86,9 +87,10 @@
 .nw-title { color: #FBF6EC; font-family: var(--font-head); font-size: clamp(1.5rem, 6.2vw, 2.7rem); line-height: 1.38; margin: 0.6rem auto 0; max-width: 21em; text-wrap: balance; letter-spacing: -0.018em; }
 .nw-title span { display: block; }
 .nw .nw-line { margin: 1rem auto 0; max-width: 33em; color: var(--light); font-size: 1rem; line-height: 1.85; }
-.nw .nw-bandask { margin: 1.1rem auto 0; max-width: 30em; color: var(--gold); font-family: var(--font-head); font-size: 1.12rem; font-weight: 600; line-height: 1.6; }
-.nw .nw-src { margin-top: 0.7rem; font-size: 0.82rem; }
-.nw-src a { color: rgba(239, 232, 220, 0.78); }
+.nw .nw-src { margin-top: 0.85rem; font-size: 0.82rem; color: rgba(239, 232, 220, 0.78); }
+.nw-src a { color: inherit; text-underline-offset: 0.2em; }
+.nw-src, .nw-research .nw-note { display: flex; flex-wrap: wrap; justify-content: center; column-gap: .65em; }
+.nw-research .nw-note { justify-content: flex-start; }
 .nw-skip { margin-top: 1.3rem; min-height: 44px; padding: 0.4rem 1rem; border-radius: 6px; border: 1px solid rgba(239, 232, 220, 0.36); background: transparent; color: #FBF6EC; font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
 .nw-skip:hover { background: rgba(251, 249, 245, 0.1); }
 .nw-skip:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
@@ -105,6 +107,7 @@
   .nw-cta-note a { display: flex; margin-top: 0; }
 }
 .nw-doubt { margin-top: 2.4rem; padding-top: 2rem; border-top: 1px solid rgba(239, 232, 220, 0.16); }
+.nw-doubt .nw-line { text-wrap: balance; }
 .nw .nw-title2 { margin-top: 0; font-size: clamp(1.15rem, 4.6vw, 1.6rem); }
 .nw-in .nw-title2 { font-size: clamp(1.1rem, 4.4vw, 1.5rem); }
 .nw-band.nw-sm { padding: 1.6rem 1.25rem 1.8rem; }
@@ -338,7 +341,6 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
 /* 지난 연습 (2026-12-12 지훈 님 요청: 오늘의 질문 연습을 이 기기에만 남겨 다시 보기 · 같은 날 13:37: 질문별로 정리하고 변화가 보이게) */
 .nw-logbtn { margin-top: 0.4rem; min-height: 44px; padding: 0.3rem 0.7rem; border: 0; border-radius: 6px; background: none; color: rgba(239, 232, 220, 0.86); font: inherit; font-size: 0.9rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.22em; cursor: pointer; }
 .nw-logbtn:hover { color: #FBF6EC; }
-.nw-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.6rem; }
 .nw-logbtn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .nw-logbtn[hidden] { display: none; }
 .nw-keep { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; padding-top: 0.75rem; border-top: 1px dashed var(--line); }
@@ -576,26 +578,23 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   function desktopBand(o, today) {
     const H = o.heading === "h2" ? "h2" : "h1", H2 = o.heading === "h2" ? "h3" : "h2";
     const dailyNote = "질문은 날마다 하나씩 바뀌어요";
-    const note = EN() ? `3분이면 충분해요 · ${dailyNote}`
-      : `3분이면 충분해요<span aria-hidden="true"> · </span><a href="children.html" aria-label="${dailyNote} — 아이별 질문 모아 보기" title="아이별 질문 모아 보기">${dailyNote}</a>`;
+    const note = EN() ? `연습 시간 약 3분 · ${dailyNote}`
+      : `연습 시간 약 3분<span aria-hidden="true"> · </span><a href="children.html" aria-label="${dailyNote} — 아이별 질문 모아 보기" title="아이별 질문 모아 보기">${dailyNote}</a>`;
     const live = today ? `<div class="nw-live">
         <p class="nw-eyebrow">오늘의 질문 · ${esc(todayLabel())}</p>
         <${H} class="nw-title" id="nwTitle"><span>아이가 지금 말을 걸어요.</span> <span>3초 안에, 어떤 말이 나올까요?</span></${H}>
         <p class="nw-line">아이의 말이 끝나면 3초가 흘러가요. 그 안에 소리 내어 대답해 보세요.</p>
-        <button class="nw-cta" type="button" data-nw-live>${EN()?"질문 듣기":"질문 보기"}</button>
+        <button class="nw-cta" type="button" data-nw-live>대화 연습 시작</button>
         <p class="nw-cta-note">${note}</p>
-        <div class="nw-links">
-          ${logLinkHtml()}${firstLinkHtml()}
-        </div>
+        ${logLinkHtml()}
       </div>` : "";
     const doubtHead = live
       ? `<${H2} class="nw-title nw-title2" id="nwDoubtT"><span>의심하는 아이는 믿음에서</span> <span>멀어지는 중일까요, 다가오는 중일까요?</span></${H2}>`
       : titleHtml(o);
     return `<section class="nw-band" aria-labelledby="nwTitle">${live}
       <div class="${live ? "nw-doubt" : ""}">${doubtHead}
-      <p class="nw-line">교회 다니는 고등학생의 70% 이상이 신앙을 심각하게 의심해 본 적이 있지만, 그 이야기를 누구에게든 털어놓은 학생은 절반도 되지 않았습니다.</p>
-      <p class="nw-bandask">그 아이들은 왜 아무에게도 말하지 않았을까요?</p>
-      <p class="nw-src"><a href="${esc(doubtUrl())}" target="_blank" rel="noopener">출처: 풀러 청소년 연구소 연구 (영어 기사)</a></p>
+      <p class="nw-line">${esc(DOUBT_SUMMARY)}</p>
+      <p class="nw-src">${doubtSource()}</p>
       ${o.skipTo ? `<button class="nw-skip" type="button" data-nw-skip="${esc(o.skipTo)}">연습 메뉴로 바로 가기 ↓</button>` : ""}
       </div>
     </section>`;
@@ -645,8 +644,8 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       </details>
       ${mobile ? `<details class="nw-others nw-research">
         <summary>${EN() ? "Research on faith and doubt in teenagers" : "관련 연구 · 청소년의 신앙 고민"}</summary>
-        <p class="nw-small">교회 다니는 고등학생의 70% 이상이 신앙을 심각하게 의심해 본 적이 있지만, 그 이야기를 누구에게든 털어놓은 학생은 절반도 되지 않았습니다.</p>
-        <p class="nw-small nw-note"><a href="${esc(doubtUrl())}" target="_blank" rel="noopener">출처: 풀러 청소년 연구소 연구 (영어 기사)</a></p>
+        <p class="nw-small">${esc(DOUBT_SUMMARY)}</p>
+        <p class="nw-small nw-note">${doubtSource()}</p>
       </details>` : ""}
     </div></section>`;
     const memory = !EN() && o.startHtml ? `<section class="nw-remind" id="memory" aria-labelledby="nwMemT">
@@ -674,7 +673,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     return `<div class="nw${o.inset ? " nw-in" : ""}">${band}${sheet}${memory}</div>`;
   }
   /* ---------- 오늘의 질문 · 3초 연습 ----------
-     '질문 듣기'를 누르면 아이의 질문이 문장 하나씩 자막처럼 떠오르고(문장마다 3~5초), 말이 끝나면 3초가 흘러가요(실전처럼).
+     '대화 연습 시작'을 누르면 아이의 질문이 문장 하나씩 자막처럼 떠오르고(문장마다 3~5초), 말이 끝나면 3초가 흘러가요(실전처럼).
      → "좋은 마음이면, 그 순간에 좋은 말이 나올까요?" 방금 나온 말을 적어요(휴대폰은 자판 마이크로 말해도 돼요).
      → AI를 쓸 수 있으면 아이가 AI로 대답하고, 세 번까지 주고받은 뒤 AI가 대화를 돌아봐요.
        '대화 주고받아 보기'와 같은 아이 역할, 보내기 전 안전 확인(규칙 + AI), 돌아보기 기준을 써요(index.html의 window.QPAI).
@@ -1881,10 +1880,9 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
   function logClear() { try { localStorage.removeItem(LOG_KEY); } catch (e) { return false; } if (TRY && TRY.logId) { TRY.logId = null; TRY.logGone = true; } return true; }
   const logCount = () => canStore() ? logLoad().length : 0;
   const logBtnText = n => `지난 연습 ${n}개 보기`;
-  /* 첫 화면 '질문 듣기' 아래: 남겨 둔 연습이 있을 때만 보여요 */
-  /* 2026-12-16 15:27 지훈님 요청("이미 한번 경험을 해 본 사람에게 매번 보여 주면 불필요"): 첫 장면은 처음 한 번만 저절로 열리고, 그다음부터는 이 단추로만.
-     '들어올 때마다 보기' 칸은 첫 화면이 지저분해지지 않게(15:51) 이 단추를 눌렀을 때 나오는 알림 화면에 있어요 */
-  function firstLinkHtml() { return window.QPFirst && !EN() ? `<button class="${mobile ? "ab-first" : "nw-logbtn"}" type="button" data-nw-first>첫 장면 다시 보기</button>` : ""; }
+  /* 첫 장면은 처음 방문하면 자동으로 열고, 다시 보기는 이용 안내에만 둡니다. */
+  function firstLinkHtml() { return window.QPFirst && !EN() ? `<button class="ab-first" type="button" data-nw-first>서아의 첫 질문 다시 보기</button>` : ""; }
+  /* 지난 연습은 이 기기에 기록이 있을 때만 표시합니다. */
   function logLinkHtml() { const n = logCount(); return `<button class="nw-logbtn" type="button" data-nw-log data-n="${n}"${n ? "" : " hidden"}>${esc(logBtnText(n))}</button>`; }
   function paintLogLinks() {
     const n = logCount();
@@ -2416,7 +2414,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
     }
   }
   /* '오늘의 질문' 단추와 '연습 메뉴로 바로 가기' 단추 */
-  /* 2026-12-16 지훈님 요청: 첫 장면(qp-first.js). 저절로(처음 온 분) 또는 '첫 장면 다시 보기'로 열고, 3초까지 보면 원래 연습 창으로 이어져요. 건너뛰면 첫 화면 그대로예요 */
+  /* 2026-12-16 지훈님 요청: 첫 장면(qp-first.js). 저절로(처음 온 분) 또는 '서아의 첫 질문 다시 보기'로 열고, 3초까지 보면 원래 연습 창으로 이어져요. 건너뛰면 첫 화면 그대로예요 */
   function playFirst(again, back) {
     if (!window.QPFirst || EN()) return;
     ensureCss();
@@ -2451,5 +2449,5 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       if (h) { h.tabIndex = -1; try { h.focus({ preventScroll: true }); } catch (e) {} }
     }));
   }
-  window.QPLanding = { html, compact, bind, ensureCss, firstTime, firstLinkHtml: mobile ? firstLinkHtml : null, openToday: back => openTry(todayScene(), back), openLog: back => openLog(back) };
+  window.QPLanding = { html, compact, bind, ensureCss, firstTime, firstLinkHtml, openToday: back => openTry(todayScene(), back), openLog: back => openLog(back) };
 })();

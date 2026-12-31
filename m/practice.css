@@ -11,8 +11,6 @@
   body[data-page="dialogue"] .wrap:has(.hm) .top .brand { font-size:.95rem; }
   body[data-page="dialogue"] .wrap:has(.hm) .top .size-btn { padding-inline:.35rem !important; font-size:.79rem !important; }
 }
-.ab-sum .ab-first { display:block; margin:.55rem 0 -.3rem; padding:.45rem 0; min-height:44px; border:none; background:none; color:inherit; font:inherit; font-size:.92rem; font-weight:600; text-decoration:underline; text-underline-offset:.24em; cursor:pointer; }
-.ab-sum .ab-first:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
 html .nw-try::backdrop { background:rgba(14,21,18,.68); backdrop-filter:blur(7px); }
 /* 오늘의 장면과 한 가지 시작점. 질문 내용은 연습을 열 때만 표시합니다. */
 .nw-feature {
