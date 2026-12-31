@@ -107,7 +107,7 @@
   .nw-cta-note a { display: flex; margin-top: 0; }
 }
 .nw-doubt { margin-top: 2.4rem; padding-top: 2rem; border-top: 1px solid rgba(239, 232, 220, 0.16); }
-.nw-doubt .nw-line { text-wrap: balance; }
+.nw .nw-study { max-width: 40em; white-space: pre-line; text-wrap: balance; }
 .nw .nw-title2 { margin-top: 0; font-size: clamp(1.15rem, 4.6vw, 1.6rem); }
 .nw-in .nw-title2 { font-size: clamp(1.1rem, 4.4vw, 1.5rem); }
 .nw-band.nw-sm { padding: 1.6rem 1.25rem 1.8rem; }
@@ -593,7 +593,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       : titleHtml(o);
     return `<section class="nw-band" aria-labelledby="nwTitle">${live}
       <div class="${live ? "nw-doubt" : ""}">${doubtHead}
-      <p class="nw-line">${esc(DOUBT_SUMMARY)}</p>
+      <p class="nw-line nw-study">${esc(DOUBT_SUMMARY)}</p>
       <p class="nw-src">${doubtSource()}</p>
       ${o.skipTo ? `<button class="nw-skip" type="button" data-nw-skip="${esc(o.skipTo)}">연습 메뉴로 바로 가기 ↓</button>` : ""}
       </div>
@@ -644,7 +644,7 @@ button.nw-row { width: 100%; border: 0; background: none; font: inherit; text-al
       </details>
       ${mobile ? `<details class="nw-others nw-research">
         <summary>${EN() ? "Research on faith and doubt in teenagers" : "관련 연구 · 청소년의 신앙 고민"}</summary>
-        <p class="nw-small">${esc(DOUBT_SUMMARY)}</p>
+        <p class="nw-small nw-study">${esc(DOUBT_SUMMARY)}</p>
         <p class="nw-small nw-note">${doubtSource()}</p>
       </details>` : ""}
     </div></section>`;

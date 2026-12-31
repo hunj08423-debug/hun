@@ -1526,7 +1526,7 @@ const STARTERS_POLITE = ["말씀해 주셔서 감사해요.", "그동안 마음�
 
 /* ===================== 선생님의 마음과 교회의 자리 ===================== */
 const DOUBT_SRC = "https://www.christianitytoday.com/2019/02/doubt-parenting-biggest-hindrance-kids-faith-is-silence/";
-const DOUBT_SUMMARY = "고등학교 때 신앙을 깊이 의심한 이는 70%가 넘었습니다. 그중 어른이나 친구에게 털어놓은 이는 절반도 안 됐습니다.";
+const DOUBT_SUMMARY = "고등학생 열 명 중 일곱 명 이상이 자신의 믿음을 깊이 의심해 봤어요.\n하지만 그중 절반 이상은 그 고민을 어른이나 친구에게 말하지 않았어요.";
 const HEART_STEPS = [
   ["1 · 잠깐 멈추기", "숨을 한 번 고르세요. 바로 바로잡지 않아도 됩니다. 대화는 오늘 끝나지 않습니다."],
   ["2 · 고맙다고 말하기", "\"물어봐 줘서 고마워.\" 이 한마디가 다음 질문의 문을 열어 둡니다."],
