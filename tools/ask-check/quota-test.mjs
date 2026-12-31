@@ -32,6 +32,10 @@ const send=async (body,ip=source,path='')=>{
  return {status:res.status,...await res.json()}
 }
 const finish=(c,ip)=>send({id:c.repeat(64)},ip,'?guideEnd')
+const status=ip=>send({},ip,'?guideStatus')
+assert.deepEqual(await status(),{status:200,reason:null,low:true})
+assert.equal(db.prepare("select count(*) as n from usage").get().n,0)
+assert.equal(dispatched,0)
 assert.equal((await send({input:''})).status,400)
 assert.equal((await send(message('a',false))).status,409)
 assert.equal((await send(message('a',false,gate))).status,400)
@@ -42,6 +46,7 @@ const results=await Promise.all(['a','b'].map(c=>send(message(c))))
 assert.deepEqual(results.map(x=>x.status).sort(),[200,429])
 const winner=results[0].status===200?'a':'b'
 assert.equal(results.find(x=>x.status===429).reason,'day')
+assert.deepEqual(await status(),{status:200,reason:'day',retry_after:86400})
 assert.equal(total(),2)
 assert.equal((await send(message(winner,false),'192.0.2.6')).status,409)
 assert.equal((await send(message(winner,false,prompt,'다른 주제'))).status,409)
@@ -62,12 +67,17 @@ assert.equal((await send(message('c'),'192.0.2.7')).reason,'total')
 assert.equal((await send(message(winner,false,prompt+' 재시도'))).guideCalls,4)
 assert.equal(total(),5)
 assert.equal(dispatched,5)
+assert.deepEqual(await status('192.0.2.7'),{status:200,reason:'total',retry_after:5})
+assert.equal((await status()).reason,'day')
+assert.equal(total(),5)
+assert.equal(dispatched,5)
 await finish(winner)
 assert.equal((await send(message(winner,false))).status,409)
 assert.equal((await send(message('e'))).reason,'day')
 assert.equal((await send({input:'site'},'192.0.2.9')).retry_after,5)
 assert.equal(total(),5)
 now+=5000
+assert.equal((await status('192.0.2.7')).reason,null)
 assert.equal((await send(message('e'))).reason,'day')
 const ip='192.0.2.10'
 nextStatus=529

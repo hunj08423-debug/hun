@@ -21,6 +21,15 @@ html.guide-phone.ask-open,html.guide-phone.ask-open body{overflow:hidden}
 .guide-phone .reading .ask-ava{width:34px;height:34px;background-size:29px;margin-right:5px}
 .guide-phone .reading :is(.ask-k,#askNew){display:none}
 .guide-phone .reading #askSiteName{font:600 17px/1.4 var(--sans);letter-spacing:-.045em}
+#askAllowance{display:none}
+.guide-phone .reading #askAllowance:not([hidden]){display:block;color:#d8f4eb;font:500 13px/16px var(--sans);letter-spacing:-.035em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.guide-phone .reading #askAllowance.dayLow{color:#ffe19d}
+.guide-phone .reading.focus-work .ask-top>div:has(#askAllowance:not([hidden])){position:relative}
+.guide-phone .reading.focus-work #askTitle:has(+#askAllowance:not([hidden])) #askCurrent{padding-bottom:16px;min-height:42px}
+.guide-phone .reading.focus-work #askTitle:has(+#askAllowance:not([hidden])) #askCurrent span{-webkit-line-clamp:1}
+.guide-phone .reading.focus-work #askAllowance:not([hidden]){position:absolute;bottom:1px;pointer-events:none}
+.guide-phone .reading .ask-top>div{container-type:inline-size}
+@container (max-width:90px){.guide-phone .reading #askAllowance:not([hidden]){font-size:12px;letter-spacing:-.055em}}
 .guide-phone .reading #askAgain{display:block}
 .guide-phone .reading .ask-top :is(#mobileSearch,#mobileSource):not([hidden]){
  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:0 10px;font:500 14px/1.3 var(--sans);border:0;border-radius:10px}

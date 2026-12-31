@@ -37,6 +37,10 @@ const send=async (first,k,close=false)=>{
 ;(async()=>{
  try{
  let closed
+ const status=site=>mf.dispatchFetch('https://example.invalid/?guideStatus',{method:'POST',headers:{Origin:site}})
+ assert.equal((await status('https://another.invalid')).status,403)
+ for(let i=0;i<2;i++)assert.deepEqual(await (await status(origin)).json(),{reason:null,low:true})
+ assert.equal(sent,0)
  const done=new Promise(r=>closed=r),receipts=[]
  const proxy=async(url,o)=>{
   if(url.includes('?embed'))return Response.json({error:'embed_off'},{status:503})

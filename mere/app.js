@@ -67,12 +67,15 @@ function error(msg=''){$('error').textContent=msg;$('error').hidden=!msg}
 if(!g?.ready||!r||!window.GUIDE_LIBRARY?.records.has(window.GUIDE_LIBRARY.mere)||!window.ASK_THREAD||!window.LAB_FIND||typeof maskPII!=='function'||typeof riskOf!=='function'||($('chatMemory')&&!window.GUIDE_THREAD?.separateName)){
  error('독서 자료를 모두 불러오지 못했어요. 새로고침해 주세요.');return
 }
-function limit(){
+// Reading the remaining allowance must never advance the submission or cooldown counters.
+function limit(peek=false){
  const date=new Date(),d=[date.getFullYear(),date.getMonth()+1,date.getDate()].join('-'),now=Date.now(),key='qp-ask-guard';
  let m=guard;try{m=JSON.parse(localStorage.getItem(key))||guard}catch{}
+ const max=60;
+ if(peek)return {max,left:max-Math.min(max,Math.max(0,m?.d===d?Math.floor(Number(m.n)||0):0))};
  if(Number(m?.u)>now)return '잠시 쉬고 있어요. '+Math.ceil((m.u-now)/1000)+'초 뒤에 다시 시도해 주세요.';
  if(m?.d!==d)m={d,t:[],n:0,s:0,u:0,w:''};
- if(m.n>=60)return '오늘 이 브라우저의 사이트 이용 한도에 도달했어요.';
+ if(m.n>=max)return '오늘 이 브라우저의 사이트 이용 한도에 도달했어요.';
  m.t=(Array.isArray(m.t)?m.t:[]).filter(t=>t<=now&&now-t<600000);
  const wait=m.t.length>=20||m.t.filter(t=>now-t<60000).length>=6;
  if(wait){m.s=(Number(m.s)||0)+1;m.u=now+[30,120,600][Math.min(m.s-1,2)]*1000;m.t=[]}
@@ -80,9 +83,20 @@ function limit(){
  guard=m;try{localStorage.setItem(key,JSON.stringify(m))}catch{}
  return wait?'이용이 잦아 잠시 쉬고 있어요. '+Math.ceil((m.u-now)/1000)+'초 뒤 다시 시도해 주세요.':'';
 }
-function sync(){
+function sizeDraft(){
  draft.style.height='auto';
  draft.style.height=draft.scrollHeight+'px';
+}
+// A quota change can swap the send button while the user is still composing.
+let lastDraftWidth;
+new ResizeObserver(()=>{
+ const width=draft.offsetWidth;
+ if(width&&width!==lastDraftWidth)sizeDraft();
+ lastDraftWidth=width;
+}).observe(draft);
+function sync(){
+ allowance?.update(!!active);
+ sizeDraft();
  // 지금 열어 둔 자료와 마지막 답변의 제목이 같을 때만 중복을 피한다.
  const last=log.lastElementChild?.querySelector('.book[data-work]');
  for(const heading of log.querySelectorAll('.book[data-work]')){
@@ -106,16 +120,17 @@ function sync(){
 
 }
 let starting=false;
-async function begin(task){
+async function begin(task,usage){
  if(active)return false;
  if(g.off()){sync();error('사이트 AI를 켜면 보낼 수 있어요.');return false}
+ if(usage?.blocked()){sync();return false}
  // The shared browser allowance is counted once per submission, never per AI call.
  let msg;
  starting=true;
  try{msg=navigator.locks?await navigator.locks.request('qp-ask-guard',()=>limit()):limit()}
  catch{error('질문 전송을 준비하지 못했어요. 다시 보내 주세요.');return false}
  finally{starting=false}
- if(msg){error(msg);return false}
+ if(msg){sync();if(!usage?.blocked())error(msg);return false}
  task.ctrl=new AbortController();active=task;error();$('info').open=false;$('busy').textContent='연결하고 있어요';sync();return true;
 }
 function cancel(restore=true){
@@ -681,7 +696,7 @@ async function sendQuestion(resume){
  const help=!local&&asksHelp(q);
  const audience=resume?resume.audience:restart||(panel?window.guideAudience?.():null);
  const task={q,work:fresh?null:work,all,audience,bubble:el('div','question',audience?audience.label+' · '+q:q),until,resuming:!!resume};
- if(!local&&!help&&!resume&&!await begin(task))return;
+ if(!local&&!help&&!resume&&!await begin(task,allowance))return;
  if(local||help||resume){task.ctrl=new AbortController();active=task;error()}
  if(!help&&!local&&jobs)task.ticket=resume||jobs.create(task);
  task.confirm=()=>{if(active===task)checkpoint()};
@@ -869,5 +884,8 @@ const pcDesk=panel?window.createGuideDesk?.({$,el,link,button,mark,thumbnail,sho
 if(pcDesk)window.pcDesk=pcDesk;
 const mobileDesk=panel?window.createMobileDesk?.({$,el,button,mark,show,review,edit,focusChat,log,draft,dialog,records}):null;
 if(mobileDesk)window.mobileDesk=mobileDesk;
+const allowance=window.createGuideAllowance?.({$,el,button,draft,choose,openDialog,shelf,panel,visiblePanel,
+ read:()=>limit(true),off:g.off});
+if(panel)window.guideAllowance=allowance;
 select(start);sync();restore();
 })();

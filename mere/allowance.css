@@ -1,0 +1,41 @@
+.entry .dayCount{display:inline-flex;align-items:center;gap:5px;flex:none;white-space:nowrap;align-self:flex-end;background:none;color:#205f56;min-height:42px;padding:0 6px;border:0;font-size:14px;font-weight:500;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.dayCount .dayInfo{display:inline-grid;place-content:center;border:1.4px solid;border-radius:50%;width:15px;height:15px;font:700 12px/1 Georgia,serif}
+.entry .dayCount:hover{background:#edf4f0}
+.entry .dayLow{color:#92500c}
+.mobile-guide .in-guide .dayCount{display:none}
+#standaloneAllowance{display:none}
+@media(max-width:719px){
+ body:not(.in-guide) #standaloneAllowance:not([hidden]){display:block;font-size:13px;font-weight:500;line-height:16px;white-space:nowrap}
+ body:not(.in-guide) .entry .dayCount{display:none}
+}
+.dayNotice{display:flex;align-items:center;gap:11px;margin:5px 0 8px;padding:9px 13px;border-radius:14px;background:#fcf2dc;color:#794412;font-size:15px;line-height:1.48;word-break:keep-all;overflow-wrap:anywhere}
+.dayNotice img{flex:none}
+.dayNotice p{margin:1px 0 0;color:#544d41;font-size:14px;line-height:1.5}
+.dayNotice .dayFind,.entry .dayCopy{flex:none;border:0;color:white;background:#21665c;min-height:42px;padding:0 13px;border-radius:12px;font-weight:600;white-space:nowrap}
+.dayNotice .dayFind{margin-left:auto}
+.dayNotice .dayFind:hover,.entry .dayCopy:hover{background:#154940;color:white}
+.dayLocked #send,.dayEmpty #chat{display:none!important}
+.dayLocked .dayNotice{background:#eaf3ed;color:#17524b}
+.welcomeInput #chat{grid-template-columns:minmax(0,1fr) auto auto}
+.welcomeInput .entry .dayCount{grid-area:2/2;align-self:center;padding:0 12px 0 4px;min-height:35px}
+.welcomeInput #chat .entry :is(#send,#stop,.dayCopy){grid-area:2/3}
+.welcomeInput .dayEmpty .dayNotice{margin-block:10px}
+@media(max-width:999px){
+ .welcomeInput #chat:has(.dayCount:not([hidden])) #aiNotice{display:none}
+}
+@media(min-width:596px) and (max-width:999px){
+ .welcomeInput footer:has(.dayCount:not([hidden])) #info summary:before{content:"AI도 실수할 수 있어요. "}
+}
+@media(max-width:489px){
+ .entry .dayCount{font-size:13px;padding-inline:1px}
+ .entry .dayInfo{display:none}
+ .entry:has(.dayCount:not([hidden])) #draft::placeholder{font-size:14px}
+ .dayNotice{gap:8px;padding:7px 8px;font-size:14px}
+ .dayNotice img{width:40px;height:auto}
+ .dayNotice p{font-size:13px}
+ .dayNotice .dayFind{padding:0 9px;font-size:14px}
+}
+@media(max-width:380px){
+ html:not(.mobile-guide) .in-guide .entry:has(.dayCount:not([hidden])){flex-wrap:wrap;justify-content:flex-end}
+ html:not(.mobile-guide) .in-guide .entry:has(.dayCount:not([hidden])) #draft{flex-basis:100%}
+}

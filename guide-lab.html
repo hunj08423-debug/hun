@@ -14,8 +14,9 @@
 <link rel="stylesheet" href="mere/mere.css?v=33a">
 <!-- 2026-12-19 지훈님 요청. 내장 대화에서만 모바일 카드와 접이식 질문 도구를 켠다. -->
 <link rel="stylesheet" href="mere/reading-view.css?v=rd1-20">
-<link rel="stylesheet" href="mere/mobile-desk.css?v=rd1-20261221-sheet1">
+<link rel="stylesheet" href="mere/mobile-desk.css?v=rd1-20261221-day1">
 <link id="pcDeskStyle" rel="stylesheet" href="mere/pc-desk.css?v=pc-privacy-1" media="not all">
+<link rel="stylesheet" href="mere/allowance.css?v=day1">
 <script defer src="site-config.js"></script>
 <script defer src="qp-guard.js?v=26a"></script>
 <script defer src="qp-care.js?v=34a"></script>
@@ -48,12 +49,13 @@
 <script defer src="mere/continuity.js?v=32a"></script>
 <script defer src="mere/background.js?v=quota1"></script>
 <script defer src="mere/notebook.js?v=rd1-25a"></script>
-<script defer src="mere/app.js?v=quota1"></script>
+<script defer src="mere/allowance.js?v=day1"></script>
+<script defer src="mere/app.js?v=quota-display-1"></script>
 </head>
 <body data-start="B">
 <header>
 <nav class="flex" aria-label="자료 길잡이">
-<strong class="brand"><img src="mere/lantern.svg" alt="">자료 길잡이</strong>
+<strong class="brand"><img src="mere/lantern.svg" alt=""><span>자료 길잡이<span id="standaloneAllowance" hidden></span></span></strong>
 <button id="help" aria-haspopup="dialog">이용 방법</button>
 <button id="clear" title="새 대화" aria-label="새 대화"><svg viewBox="0 0 24 24"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M10 14l1-4 9-9 3 3-9 9z"/></svg></button>
 </nav>

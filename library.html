@@ -1268,7 +1268,7 @@ details.sx[open] > summary .sx-tog::after { content: "접기 ▴"; }
 </style>
 <!-- 2026-12-19 지훈님 요청. 탐색을 한 줄에 모으고 대화를 읽을 때 접는다. -->
 <link rel="stylesheet" href="mere/panel.css?v=rd1-25a">
-<link rel="stylesheet" href="mere/mobile-panel.css?v=rd1-20261221-sheet1">
+<link rel="stylesheet" href="mere/mobile-panel.css?v=rd1-20261221-day1">
 <link id="pcPanelStyle" rel="stylesheet" href="mere/pc-panel.css?v=rd1-19" media="(min-width:720px) and (any-hover:hover)">
 </head>
 <body>
@@ -1366,7 +1366,7 @@ details.sx[open] > summary .sx-tog::after { content: "접기 ▴"; }
 <div class="askbox" id="askBox" role="dialog" aria-modal="false" aria-labelledby="askTitle" hidden>
   <div class="ask-top">
     <span class="ask-ava" aria-hidden="true"></span><!-- 2026-12-15 지훈님 요청(12:42 '자료 도우미 디자인은 좀 어떤가요? 그 외에 또 다른 면들은요? 개선해야 할 부분들이 있어보이나요?'): 길잡이 '등불' 얼굴 -->
-    <div><h2 class="ask-h" id="askTitle"><span id="askSiteName">자료 길잡이 도우미</span><button type="button" hidden id="askCurrent" aria-expanded="false" aria-controls="askNav"><span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button></h2><p class="ask-k">시험판 · 엄선한 자료 안에서만</p></div>
+    <div><h2 class="ask-h" id="askTitle"><span id="askSiteName">자료 길잡이 도우미</span><button type="button" hidden id="askCurrent" aria-expanded="false" aria-controls="askNav"><span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button></h2><span id="askAllowance" hidden></span><p class="ask-k">시험판 · 엄선한 자료 안에서만</p></div>
     <button id="askFold" type="button" hidden aria-controls="askExplore" aria-expanded="false">탐색<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button>
     <button id="askAll" type="button" hidden><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>전체 자료로 돌아가기</button>
     <button hidden type="button" id="mobileSearch" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>제목 검색</button>
@@ -1382,6 +1382,7 @@ details.sx[open] > summary .sx-tog::after { content: "접기 ▴"; }
     <button type="button" id="askWorkInfo" hidden>이 자료의 선정 근거</button>
     <button type="button" id="askSearchOther" hidden>제목으로 다른 자료 찾기</button>
     <button type="button" id="askView" hidden>길게 보기</button>
+    <button type="button" id="askMemory" aria-haspopup="dialog" hidden>기억한 조건</button>
     <button type="button" id="askSaved" aria-haspopup="dialog" hidden>대화 보관함</button>
     <button type="button" id="askAgain" hidden>새 대화</button>
     <button type="button" id="askBrowse">자료 둘러보기</button>
@@ -6470,6 +6471,7 @@ if (ASK_ON) {
    $('askView').hidden=!small||!frame?.contentWindow?.mobileReading;
    $('askView').textContent=slides?'길게 보기':'넘겨 보기';
    $('askAgain').hidden=!small&&!selected&&!(mobile&&FULL.matches&&reading);
+   $('askMemory').hidden=!FULL.matches||!reading||!loaded||talk||selected||!inside('chatMemory');
    $('askSaved').hidden=!reading||!loaded||!inside('savedChats');
    mobile?.layout(loaded&&reading,selected,talk);
    for(const el of [current,allWorks,$('askWorkInfo'),$('askSearchOther'),$('askWorkMenu')])el.hidden=!selected;
@@ -6511,6 +6513,7 @@ if (ASK_ON) {
    moreMenu(!nav.classList.contains('expanded'));
    if(nav.classList.contains('expanded'))$('askWorkInfo').focus({preventScroll:true});
   });
+  $('askMemory').addEventListener('click',()=>inside('chatMemory')?.click());
   $('askSaved').addEventListener('click',()=>inside('savedChats')?.click());
   $('askWorkInfo').addEventListener('click',()=>inside('initialReview').click());
   $('askSearchOther').addEventListener('click',()=>inside('scope').click());
@@ -6652,6 +6655,7 @@ if (ASK_ON) {
       showReader(false); askRun(q); return;
     }
     const draft=inside("draft");
+    if (frame.contentWindow.guideAllowance?.blocked()) return;
     if(draft.readOnly)return;
     draft.value=q;
     draft.dispatchEvent(new Event("input",{bubbles:true}));
@@ -6731,7 +6735,7 @@ if (ASK_ON) {
     // 대화창의 책도 책장과 동일한 표지 허가 목록을 사용한다.
     frame.libraryCoverFor = id => Object.hasOwn(REAL_COVER, id)
       ? {src: REAL_COVER[id].src, credit: creditOf(id)} : null;
-    frame.src = "guide-lab.html?v=28a-sheet1";
+    frame.src = "guide-lab.html?v=28a-day1";
     reader.append(frame);
   }
   browse.addEventListener("click", () => {

@@ -34,7 +34,7 @@
       하루 10,000 뉴런까지 무료이고(2026-12 확인), 질문 하나에 1 뉴런도 쓰지 않습니다. 보낸 글은 저장하지 않습니다.
     → 가볍게 생각하기(tier "light"): 하이쿠가 짧게 생각하고 답합니다. 자료 길잡이의 기다리는 시간을 줄이려고 더했습니다.
 */
-const VERSION = "2026-12-31 질문별 호출 집계";
+const VERSION = "2026-12-31 질문별 호출 집계 · 한도 미리 보기";
 const DEFAULTS = {
   ALLOWED_ORIGINS: "https://hunj08423-debug.github.io,https://note.christculture.net", // 여러 개면 쉼표로 나눕니다 (2026-12-01 새 주소 더함)
   MODEL_QUICK: "claude-haiku-5-5", // 대화 상대, 귀띔
@@ -198,6 +198,10 @@ export default {
         return reply(503, { error: "unavailable" });
       }
     };
+    // No prompt, turn, reservation or AI request for the composer's availability check.
+    if (new URL(request.url).searchParams.has("guideStatus")) {
+      return relay({ check: true, perDay: cap("PER_DAY"), total: num("DAY_TOTAL") });
+    }
     if (new URL(request.url).searchParams.has("guideEnd")) {
       if (Number(request.headers.get("Content-Length")) > 128) return reply(400, { error: "bad_request" });
       const msg = await request.json().catch(() => null);
@@ -336,15 +340,7 @@ export class GuideUsage {
     if (this.one("SELECT 1 FROM usage LIMIT 1") || this.one("SELECT 1 FROM turns LIMIT 1"))
       await this.storage.setAlarm(now + HOUR);
   }
-  take({ guide, perDay, total }, owner, id, opening) {
-    const now = Date.now();
-    const prior = id && this.one("SELECT * FROM turns WHERE id=?", id);
-    const expired = () => ({ status: 409, error: "turn_expired" });
-    if (prior) {
-      if (prior.owner !== owner || prior.expires <= now || prior.closed || prior.n >= MAX_TURN) return expired();
-      if (prior.opening !== opening || (guide.classifier && prior.n !== 1)) return expired();
-    } else if (guide && !guide.first) return expired();
-
+  windows({ perDay, total }, owner, now) {
     // The line window is anchored at its first call. The shared day ends at KST midnight.
     const windows = [
       { k: "d:"+owner, cap: perDay, reason: "day", end: now+DAY },
@@ -354,6 +350,29 @@ export class GuideUsage {
       const old = this.one("SELECT n,expires FROM usage WHERE k=? AND expires>?", w.k, now);
       w.n = old?.n || 0;
       if (old) w.end = old.expires;
+    }
+    return windows;
+  }
+  availability(payload, owner) {
+    const now = Date.now();
+    const windows = this.windows(payload, owner, now);
+    const blocked = windows.filter(w => w.n >= w.cap).sort((a,b) => b.end-a.end)[0];
+    // Reveal neither usage totals nor any identifier. Remaining calls aren't questions.
+    if (blocked) return { reason: blocked.reason, retry_after: Math.ceil((blocked.end-now)/1000) };
+    return { reason: null, low: windows.some(w => w.cap-w.n <= 5) };
+  }
+  take(payload, owner, id, opening) {
+    const { guide } = payload;
+    const now = Date.now();
+    const prior = id && this.one("SELECT * FROM turns WHERE id=?", id);
+    const expired = () => ({ status: 409, error: "turn_expired" });
+    if (prior) {
+      if (prior.owner !== owner || prior.expires <= now || prior.closed || prior.n >= MAX_TURN) return expired();
+      if (prior.opening !== opening || (guide.classifier && prior.n !== 1)) return expired();
+    } else if (guide && !guide.first) return expired();
+
+    const windows = this.windows(payload, owner, now);
+    for (const w of windows) {
       if (!prior && w.n >= w.cap) return {
         status: 429, reason: w.reason, error: w.reason==="total" ? "no_credit" : "rate_limited",
         retry_after: Math.max(1, Math.ceil((w.end-now)/1000))
@@ -378,6 +397,7 @@ export class GuideUsage {
     const { line, origin, guide, body, close } = payload;
     // Only salted, opaque identifiers persist. Never store prompts, outputs or addresses.
     const owner = await printOf(this.salt + "/line/" + line);
+    if (payload.check) return Response.json(this.availability(payload, owner));
     const id = (close || guide) ? await printOf(this.salt + "/turn/" + origin + "/" + (close || guide.id)) : null;
     if (close) {
       this.sql.exec("UPDATE turns SET closed=1 WHERE id=? AND owner=?", id, owner);

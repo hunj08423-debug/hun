@@ -5,6 +5,8 @@
 .mobile-guide body.in-guide main{grid-row:1;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;margin:0;padding:0 var(--pad);scrollbar-width:thin;scroll-padding-block:6px}
 .mobile-guide body.in-guide footer,.mobile-guide body.in-guide:has(#target[hidden]):has(#hello:not([hidden])) footer{
  grid-row:3;position:relative;bottom:auto;margin:0;padding:7px var(--pad) max(6px,env(safe-area-inset-bottom));background:var(--sheet);border-top:1px solid var(--line);min-width:0;max-height:78dvh;overflow:auto}
+/* 첫 화면에서는 입력창 높이만 확보한다. 기억한 조건과 보관함은 상단 더보기에 둔다. */
+.mobile-guide body.in-guide:has(#target[hidden]):has(#hello:not([hidden])) #chatSaves{display:none}
 .mobile-guide body.in-guide:has(#target[hidden]):has(#hello:not([hidden])) footer{max-height:none;min-height:max-content}
 .mobile-guide body.in-guide:has(#hello[hidden]) footer{margin-inline:0;padding-inline:var(--pad)}
 .mobile-guide body.in-guide:has(#hello:not([hidden])) #info:not([open]){max-height:none}

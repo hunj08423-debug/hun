@@ -9,14 +9,21 @@ let lock=Promise.resolve()
 const locks={request(k,fn){assert.equal(k,'qp-ask-guard');return lock=lock.then(fn)}}
 function tab(){
  const s=vm.createContext({navigator:{locks},localStorage,AbortController,$:()=>({}),sync(){},error(){},g:{off:()=>false}})
- vm.runInContext('let active,guard;\n'+app.slice(app.indexOf('function limit('),app.indexOf('function sync('))+
+ vm.runInContext('let active,guard;\n'+app.slice(app.indexOf('function limit('),app.indexOf('function sizeDraft('))+
   app.slice(app.indexOf('let starting='),app.indexOf('function cancel('))+';globalThis.start=()=>active||starting?false:begin({})',s)
  return s
 }
 ;(async()=>{
  const a=tab(),b=tab()
+ const before=store.get('qp-ask-guard')
+ assert.equal(a.limit(true).left,1)
+ assert.equal(b.limit(true).left,1)
+ assert.equal(store.get('qp-ask-guard'),before)
  assert.deepEqual(await Promise.all([a.start(),a.start(),b.start()]),[true,false,false])
  assert.equal(JSON.parse(store.get('qp-ask-guard')).n,60)
+ assert.equal(b.limit(true).left,0)
+ store.set('qp-ask-guard',JSON.stringify({d:'yesterday',n:60}))
+ assert.equal(a.limit(true).left,60)
  let calls=0
  const s=vm.createContext({URL,TextEncoder,TextDecoder,crypto:require('node:crypto').webcrypto,Response,
   addEventListener(){},importScripts(){},fetch:async()=>Response.json({guideCalls:++calls,text:'{}'})})
