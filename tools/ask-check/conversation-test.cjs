@@ -17,7 +17,11 @@ async function run(q,h,opts,first,reply){
    assert(!deep)
    return {goal:'study',safety:'normal',follow:!!h.length,medium:'book',terms:['공동체','경청'],evidence:q,...first}
   }
-  assert(deep)
+  if(!deep){
+   assert.equal(calls.length,2)
+   assert(input.includes('선택 가능한 추가 자료'))
+   return {read:[]}
+  }
   const stage=require('./review-fixture.cjs')(input)
   if(stage)return stage
   return reply||{action:'none',say:'자료를 더 확인해 볼게요.'}

@@ -1,0 +1,14 @@
+{
+  "name": "ap-ai",
+  "main": "../../worker.js",
+  "compatibility_date": "2026-11-09",
+  "workers_dev": true,
+  "keep_vars": true,
+  "ai": { "binding": "AI" },
+  "durable_objects": { "bindings": [
+    { "name": "GUIDE_USAGE", "class_name": "GuideUsage" }
+  ] },
+  "migrations": [
+    { "tag": "guide-usage-1", "new_sqlite_classes": ["GuideUsage"] }
+  ]
+}

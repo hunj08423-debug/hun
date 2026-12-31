@@ -1,7 +1,7 @@
 // node tools/ask-check/thread-test.cjs
 // Uses the real catalogue and guard, with controlled interpretation outputs. No API calls.
 const vm=require('node:vm'),path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict')
-const g=vm.createContext({AbortController,URL,console})
+const g=vm.createContext({AbortController,URL,URLSearchParams,console})
 g.window=g
 g.ASK_HYBRID={createForIds:()=>({preference:'off',status:'idle'})}
 // Read site-only fixtures locally. Never copy the catalogue or reviews into the public tree.
@@ -116,7 +116,7 @@ t.forgetName()
 assert(!t.notice('모임 이름은요?',{}).includes('푸른 나무'))
 const seen=[]
 const worker={
- console,URL,AbortController,clearTimeout,setTimeout,localStorage:{getItem:()=>'on'},
+ console,URL,AbortController,clearTimeout,setTimeout:(cb,ms)=>setTimeout(cb,ms).unref(),localStorage:{getItem:()=>'on'},
  location:{search:''},URLSearchParams,
  document:{getElementById:()=>({}),baseURI:'https://example.org/'},
  Worker:class {terminate(){}postMessage({id,q,docs}){seen.push([q,...docs]);this.onmessage({data:{id,scores:docs.map(t=>t.length)}})}}
@@ -130,14 +130,25 @@ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../guide-lab/bge.js')
  const prior=[{q:'영상은 10분 이내로 정했어요.',calls:1,cards:[],memory:{day:'금요일',video:{duration:{seconds:600}}}}]
  const selected={safety:'normal',goal:'study',medium:'video',subject:1,follow:true,metadataOnly:true,read:[]}
  const inputs=[]
- const model=async input=>{
+ const tiers=[]
+ const model=async (input,signal,deep)=>{
   inputs.push(input)
+  tiers.push(deep)
   if(inputs.length===1)return selected
   return {p:[{kind:'talk',t:'모임 이름은 몰라요. 4분 13초부터 보세요. 함께 살펴봐요.',r:[]}]}
  }
  t.commit({name:t.alias('소나무숲')})
  const result=await g.MERE_READER.converse(mixed,prior,signal,()=>{},{work:video,model})
- assert.equal(inputs.length,2)
+ assert.equal(inputs.length,3)
+ assert.equal(result.calls,inputs.length)
+ assert.deepEqual(tiers,[true,false,true])
+ const planned=[]
+ const preselected=await g.MERE_READER.converse(mixed,prior,signal,()=>{},{work:video,model:async (input,signal,deep)=>{
+  planned.push(deep)
+  return planned.length===1?{...selected,read:['about']}:{p:[{kind:'talk',t:'함께 살펴봐요.',r:[]}]}
+ }})
+ assert.equal(preselected.calls,2)
+ assert.deepEqual(planned,[true,true])
  assert(!inputs.some(input=>input.includes('소나무숲')||input.includes('모임 이름과 요일을 알려 주세요')))
  assert(t.notice(mixed,result.memory).includes('소나무숲'))
  assert(!JSON.stringify(result).includes('소나무숲'))
@@ -159,6 +170,7 @@ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../guide-lab/bge.js')
  for(const strict of [true,false]){
   const prev=[{...prior[0],memory:{video:{duration:{seconds:442,strict}}}}]
   const answer=await g.MERE_READER.converse('이 영상 전체 길이가 7분 22초 맞나요?',prev,signal,()=>{},{work:video,model:async()=>selected})
+  assert.equal(answer.calls,1)
   assert.equal(answer.memory.video.duration.strict,strict)
   assert(answer.say.includes(strict?'미만 조건에 맞지 않아요':'이내 조건에 맞아요'))
  }

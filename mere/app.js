@@ -105,10 +105,17 @@ function sync(){
  if($('meaningToggle'))$('meaningToggle').disabled=!!active;
 
 }
-function begin(task){
+let starting=false;
+async function begin(task){
  if(active)return false;
  if(g.off()){sync();error('사이트 AI를 켜면 보낼 수 있어요.');return false}
- const msg=limit();if(msg){error(msg);return false}
+ // The shared browser allowance is counted once per submission, never per AI call.
+ let msg;
+ starting=true;
+ try{msg=navigator.locks?await navigator.locks.request('qp-ask-guard',()=>limit()):limit()}
+ catch{error('질문 전송을 준비하지 못했어요. 다시 보내 주세요.');return false}
+ finally{starting=false}
+ if(msg){error(msg);return false}
  task.ctrl=new AbortController();active=task;error();$('info').open=false;$('busy').textContent='연결하고 있어요';sync();return true;
 }
 function cancel(restore=true){
@@ -643,7 +650,7 @@ function asksHelp(q){
 const jobs=window.GUIDE_JOBS;
 $('chat').onsubmit=e=>{e.preventDefault();sendQuestion()};
 async function sendQuestion(resume){
- if(active)return;
+ if(active||starting)return;
  const thread=window.GUIDE_THREAD,localInput=thread?.mask(draft.value);
  const masked=g.safe(localInput?.q??draft.value);
  let input=masked.slice(0,420);
@@ -674,7 +681,7 @@ async function sendQuestion(resume){
  const help=!local&&asksHelp(q);
  const audience=resume?resume.audience:restart||(panel?window.guideAudience?.():null);
  const task={q,work:fresh?null:work,all,audience,bubble:el('div','question',audience?audience.label+' · '+q:q),until,resuming:!!resume};
- if(!local&&!help&&!resume&&!begin(task))return;
+ if(!local&&!help&&!resume&&!await begin(task))return;
  if(local||help||resume){task.ctrl=new AbortController();active=task;error()}
  if(!help&&!local&&jobs)task.ticket=resume||jobs.create(task);
  task.confirm=()=>{if(active===task)checkpoint()};

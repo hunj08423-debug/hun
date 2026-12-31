@@ -105,14 +105,15 @@ record는 자료기록의 요지에서만 설명한다. proof는 r에 든 한 �
 `;
 // 2026-12-28 지훈님 요청(09:45 '네 하셔도 됩니다') — 문장을 대조하는 단계는 'light'로 부르기로 했는데(12-23) 여기서는 깊게 생각하는 쪽으로 보내고 있었다.
 // 재 보니 23~32초가 걸리고, 생각이 길어져 답이 잘리기도 했다. 틀린 문장을 잡는 힘은 'light'와 같았다.
-async function call(input,signal,wide=false){
+async function call(input,signal,wide=false,turn){
  if(!g.ready||g.off())throw Error('사이트 AI 연결을 확인해 주세요.');
  if(input.length>15400)throw Error('대화가 길어졌어요. 새 대화에서 이어 주세요.');
  signal.throwIfAborted();
  let r,data;
  try{
-  r=await fetch(endpoint,{method:'POST',credentials:'omit',redirect:'error',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({input,tier:wide==='light'?'light':wide?'deep':'quick',json:true}),signal:AbortSignal.any([signal,AbortSignal.timeout(wide?90000:55000)])});
+  r=await fetch(endpoint,{method:'POST',credentials:'omit',redirect:'error',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({input,tier:wide==='light'?'light':wide?'deep':'quick',json:true,guide:g.guideRequest(turn)}),signal:AbortSignal.any([signal,AbortSignal.timeout(wide?90000:55000)])});
   data=await r.json().catch(()=>({}));
+  g.receipt(turn,data);
  }catch(e){
   if(signal.aborted)throw e;
   throw Error(e.name==='TimeoutError'?'하이쿠의 응답이 늦어지고 있습니다. 잠시 뒤 다시 시도해 주세요.':'중계 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.');
@@ -181,13 +182,16 @@ function checkParagraphs(p,opened,timing,full=true){
  // If only generated times were removed, the verified local answer is sufficient.
  return parts.length||timing?parts:null;
 }
-async function discuss(q,h,signal,progress,model=call,planned=null){
+async function discuss(q,h,signal,progress,model,planned=null,turn){
+ return g.measured(t=>read(q,h,signal,progress,t.model(model||((...args)=>call(...args,t))),planned,t,model),turn);
+}
+async function read(q,h,signal,progress,model,planned,turn,transport){
  const danger=g.localProtection(q,h);
  if(danger)return {...care(danger.safety),say:danger.say,parts:[{t:danger.say,r:[]}],calls:0};
  const last=h.at(-1);
  const recheck=!planned&&last?.safety&&!window.ASK_THREAD.fresh(q);
  if(recheck){
-  const result=await g.respond(q,h,signal,progress,undefined,true);
+  const result=await g.respond(q,h,signal,progress,transport,true,undefined,undefined,turn);
   if(result?.safety)return {...care(result.safety),say:result.say,parts:[{t:result.say,r:[]}],calls:result.calls};
  }
  const original=/(?:그대로|정확한?|직접)\s*(?:인용|옮겨|문장|자막|쪽수|페이지)|(?:원문|전문|자막|문장|쪽수|대사).{0,16}(?:그대로|통째|보여|인용|복사|적어|알려)/.test(q);
@@ -277,7 +281,10 @@ function addressedCard(q,cards){
  return card;
 }
 // 전체 목록은 기기에 둔다. 현재 자료, 직접 언급한 제목, 직전 추천에서만 대화 후보를 만든다.
-async function converse(q,h,signal,progress,{work,all=false,model,audience}={}){
+async function converse(q,h,signal,progress,options={}){
+ return g.measured(t=>converseInTurn(q,h,signal,progress,options,t));
+}
+async function converseInTurn(q,h,signal,progress,{work,all=false,model,audience},turn){
  const {records}=window.GUIDE_LIBRARY,choices=[];
  function add(id,source){
   const rec=records.get(id);
@@ -303,13 +310,13 @@ async function converse(q,h,signal,progress,{work,all=false,model,audience}={}){
  }
  const thread=window.GUIDE_THREAD;
  const question=thread&&!h.at(-1)?.safety&&!g.localProtection(q,h)?thread.separateName(q)||q:q;
- const plan=await g.respond(question,h,signal,progress,model,false,choices,audience);
+ const plan=await g.respond(question,h,signal,progress,model,false,choices,audience,turn);
  const done=answer=>thread?.finish(q,h,answer)||answer;
  if(!plan.discuss)return done(plan);
  const chosen=records.get(plan.discuss);
  // When discovery selected a work but no note, let the reader inspect its index.
  const planned=plan.read?.length?plan.read:null;
- let result=thread?.details(question,plan)||await reader(chosen.work).discuss(question,h,signal,progress,model,planned);
+ let result=thread?.details(question,plan)||await reader(chosen.work).discuss(question,h,signal,progress,model,planned,turn);
  if(thread)result=thread.addVideoFacts(question,plan,result);
  return done({...result,talkWork:plan.discuss,intent:plan.intent});
 }

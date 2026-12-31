@@ -2,15 +2,16 @@
   그림과 질문 노트 · AI 중계 서버 (Cloudflare Worker)
 
   하는 일
+  - tools/ask-check/wrangler.relay.jsonc의 GUIDE_USAGE 바인딩과 SQLite 마이그레이션을 함께 사용합니다.
   - 연습실 사이트에서 보낸 글을 Claude API로 넘기고, 답 글만 돌려줍니다.
   - API 키는 이 코드에 적지 않습니다. Cloudflare의 Settings → Variables and Secrets에서
     종류 Secret, 이름 ANTHROPIC_API_KEY로 넣습니다.
-  - 받은 글을 저장하지 않습니다. 횟수를 세려고 접속 주소(IP)와 글의 지문(되돌릴 수 없는 짧은 숫자)만 잠깐 메모리에 둡니다.
+  - 받은 글을 저장하지 않습니다. 하루 집계는 GUIDE_USAGE에 익명 키와 횟수, 만료 시각만 둡니다.
 
   안전장치
   - ALLOWED_ORIGINS 주소에서 연 페이지의 요청만 받습니다.
   - 한 접속 주소에서 1분 · 한 시간 · 하루에 정한 횟수까지만 받습니다. 같은 와이파이를 쓰는 사람들은 함께 셉니다.
-    (Cloudflare가 서버 여러 대에 나눠 돌리면 조금 더 받을 수 있습니다)
+    (분·시간·도배 방지는 각 서버, 하루 집계는 모든 서버가 공유합니다.)
   - 똑같은 글은 한 접속 주소에서 10분에 SAME_TEXT번까지만 받습니다(복사해서 계속 붙여 넣는 도배 막기).
   - 모든 방문자를 합쳐 하루 DAY_TOTAL번까지만 AI를 부릅니다(누가 하루 만에 한 달 치를 다 써 버리지 않게).
   - 한 번에 MAX_CHARS 글자까지만 받고, 답 길이도 제한합니다.
@@ -33,7 +34,7 @@
       하루 10,000 뉴런까지 무료이고(2026-12 확인), 질문 하나에 1 뉴런도 쓰지 않습니다. 보낸 글은 저장하지 않습니다.
     → 가볍게 생각하기(tier "light"): 하이쿠가 짧게 생각하고 답합니다. 자료 길잡이의 기다리는 시간을 줄이려고 더했습니다.
 */
-const VERSION = "2026-12-23 뜻으로 찾기";
+const VERSION = "2026-12-31 질문별 호출 집계";
 const DEFAULTS = {
   ALLOWED_ORIGINS: "https://hunj08423-debug.github.io,https://note.christculture.net", // 여러 개면 쉼표로 나눕니다 (2026-12-01 새 주소 더함)
   MODEL_QUICK: "claude-haiku-5-5", // 대화 상대, 귀띔
@@ -169,6 +170,7 @@ export default {
       const lines = [
         "그림과 질문 노트 AI 중계 서버가 켜져 있습니다.",
         "코드 판: " + VERSION,
+        "하루 집계: " + (env.GUIDE_USAGE ? "공유 집계 연결" : "GUIDE_USAGE 미연결"),
         "API 키: " + (key ? "넣음" : "아직 넣지 않음 (Settings → Variables and Secrets)"),
         "받는 사이트: " + allowed.join(", "),
         "모델: 대화 " + cfg("MODEL_QUICK") + " / 돌아보기·준비 카드 " + cfg("MODEL_DEEP"),
@@ -182,6 +184,26 @@ export default {
     if (!allowed.includes(origin)) return reply(403, { error: "forbidden" });
 
     const line = lineOf(request.headers.get("CF-Connecting-IP") || "unknown");
+    const relay = async payload => {
+      // One durable writer for both windows. Never fall back to an isolate-local day.
+      try {
+        const ledger = env.GUIDE_USAGE.get(env.GUIDE_USAGE.idFromName("shared"));
+        const response = await ledger.fetch("https://usage.internal/", {
+          method: "POST", body: JSON.stringify({ ...payload, line, origin })
+        });
+        const result = await response.json();
+        if (result.retry_after) headers["Retry-After"] = String(result.retry_after);
+        return reply(response.status, result);
+      } catch {
+        return reply(503, { error: "unavailable" });
+      }
+    };
+    if (new URL(request.url).searchParams.has("guideEnd")) {
+      if (Number(request.headers.get("Content-Length")) > 128) return reply(400, { error: "bad_request" });
+      const msg = await request.json().catch(() => null);
+      if (!validId(msg?.id)) return reply(400, { error: "bad_request" });
+      return relay({ close: msg.id });
+    }
     // 뜻으로 찾기는 하이쿠를 부르지 않으므로 횟수를 따로 셉니다. 주소 끝의 ?embed 로 구별합니다
     if (new URL(request.url).searchParams.has("embed")) {
       if (!env.AI) return reply(503, { error: "embed_off" });
@@ -206,7 +228,6 @@ export default {
 
     let wait = over("m:" + line, cap("PER_MINUTE"), MINUTE); if (wait) return stop("minute", wait);
     wait = over("h:" + line, num("PER_HOUR"), HOUR); if (wait) return stop("hour", wait);
-    wait = over("d:" + line, cap("PER_DAY"), DAY); if (wait) return stop("day", wait);
 
     const maxChars = num("MAX_CHARS"), maxBytes = maxChars * 8 + 4096; // 한글 한 글자는 3바이트, \uXXXX로 적으면 6바이트
     if (Number(request.headers.get("Content-Length") || 0) > maxBytes) return reply(413, { error: "too_long" }); // 2026-12-15: 아주 큰 글은 읽기도 전에 돌려보냅니다
@@ -218,7 +239,8 @@ export default {
     if (!size) return reply(400, { error: "bad_request" });
     if (size > maxChars) return reply(413, { error: "too_long" });
     wait = over("s:" + line + ":" + await printOf(JSON.stringify(messages)), cap("SAME_TEXT"), 10 * MINUTE); if (wait) return stop("same", wait);
-    wait = over("t:" + today(), num("DAY_TOTAL"), tillMidnight()); if (wait) return stop("total", wait, "no_credit");
+    const guide = guidePhase(req);
+    if (guide === false) return reply(400, { error: "bad_request" });
 
     const quick = req.tier === "quick";
     const model = cfg(quick ? "MODEL_QUICK" : "MODEL_DEEP");
@@ -231,6 +253,13 @@ export default {
     }
     if (req.tier === "light") body.output_config = { effort: "low" }; // 2026-12-23: 생각은 하되 짧게
 
+    return relay({ body, guide, perDay: cap("PER_DAY"), total: num("DAY_TOTAL") });
+  },
+};
+
+async function dispatch(env, body, count) {
+    const key = String(env.ANTHROPIC_API_KEY).trim();
+    const reply = (status, data) => Response.json(count ? { ...data, guideCalls: count } : data, { status });
     let r, data = null;
     try {
       r = await fetch(env.API_URL || API_URL, {
@@ -253,5 +282,117 @@ export default {
       .filter(b => b && b.type === "text").map(b => b.text).join("").trim();
     if (!text) return reply(502, { error: "empty_completion" });
     return reply(200, { text, truncated: data.stop_reason === "max_tokens", usage: data.usage }); // 2026-12-23: 쓴 토큰 수(질문 하나에 얼마인지 재려고)
-  },
-};
+}
+
+// Only our classifier can open a turn. A second classifier input cannot be
+// disguised as a follow-up merely by setting first=false.
+const validId = id => typeof id === "string" && /^[a-f0-9]{64}$/.test(id);
+function guidePhase({ guide, input, tier, json }) {
+  if (guide === undefined) return null; // Older clients and the other site tools.
+  if (!validId(guide?.id) || typeof input !== "string" || json !== true ||
+      !["quick","deep","light"].includes(tier)) return false;
+  const search = input.startsWith("그림과 질문 노트의 기독교 자료 길잡이다.");
+  const first = search && input.slice(0, 1300).includes("먼저 지금 필요한 도움을 읽는다. 아직 자료를 추천하지 마라.");
+  const reading = /^(?:전체 길이, 상영 제한과 재생 위치는 [^\n]*\n)?그림과 질문 노트에서 /.test(input);
+  const library = input.startsWith("그림과 질문 노트의 신앙 대화를 준비하는 자료 사서다.");
+  if (!(search || reading || library) || typeof guide.first !== "boolean" || (guide.first && !first)) return false;
+  // The transport carries no extra copy of the question. Read the existing,
+  // already masked JSON payload and bind every phase to that same question.
+  for (const line of input.split("\n").reverse()) {
+    if (!line.startsWith("{")) continue;
+    let row;
+    try { row = JSON.parse(line); } catch { continue; }
+    const q = reading ? row.지금질문 : library ? row.현재질문 : row.현재사용자 ?? row.현재질문 ?? row.질문;
+    if (typeof q === "string" && q.length)
+      return { id: guide.id, first: guide.first, classifier: first, q };
+  }
+  return false;
+}
+
+// Same absolute recovery window as guide-session-sw.js. Reserve room for
+// unfinished turns only when two concurrent turns could both overrun a day.
+// This bound is not debited. The ledger increments only at a real dispatch.
+const TURN_TTL = 30 * MINUTE, MAX_TURN = 40;
+export class GuideUsage {
+  constructor(ctx, env) {
+    this.env = env;
+    this.storage = ctx.storage;
+    this.sql = ctx.storage.sql;
+    this.pending = new Map();
+    this.sql.exec("CREATE TABLE IF NOT EXISTS usage (k TEXT PRIMARY KEY, n INTEGER, expires INTEGER)");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS turns (id TEXT PRIMARY KEY, owner TEXT, opening TEXT, n INTEGER, expires INTEGER, closed INTEGER)");
+    this.sql.exec("CREATE INDEX IF NOT EXISTS active_turns ON turns(expires,owner,n) WHERE closed=0");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS config (salt TEXT PRIMARY KEY)");
+    this.salt = this.one("SELECT salt FROM config")?.salt;
+    if (!this.salt) {
+      this.salt = crypto.randomUUID();
+      this.sql.exec("INSERT INTO config VALUES (?)", this.salt);
+    }
+  }
+  one(sql, ...args) { return this.sql.exec(sql, ...args).toArray()[0]; }
+  async alarm() {
+    const now = Date.now();
+    for (const table of ["usage","turns"]) this.sql.exec("DELETE FROM " + table + " WHERE expires<=?", now);
+    if (this.one("SELECT 1 FROM usage LIMIT 1") || this.one("SELECT 1 FROM turns LIMIT 1"))
+      await this.storage.setAlarm(now + HOUR);
+  }
+  take({ guide, perDay, total }, owner, id, opening) {
+    const now = Date.now();
+    const prior = id && this.one("SELECT * FROM turns WHERE id=?", id);
+    const expired = () => ({ status: 409, error: "turn_expired" });
+    if (prior) {
+      if (prior.owner !== owner || prior.expires <= now || prior.closed || prior.n >= MAX_TURN) return expired();
+      if (prior.opening !== opening || (guide.classifier && prior.n !== 1)) return expired();
+    } else if (guide && !guide.first) return expired();
+
+    // The line window is anchored at its first call. The shared day ends at KST midnight.
+    const windows = [
+      { k: "d:"+owner, cap: perDay, reason: "day", end: now+DAY },
+      { k: "total", cap: total, reason: "total", end: now+DAY-((now+9*HOUR)%DAY) }
+    ];
+    for (const w of windows) {
+      const old = this.one("SELECT n,expires FROM usage WHERE k=? AND expires>?", w.k, now);
+      w.n = old?.n || 0;
+      if (old) w.end = old.expires;
+      if (!prior && w.n >= w.cap) return {
+        status: 429, reason: w.reason, error: w.reason==="total" ? "no_credit" : "rate_limited",
+        retry_after: Math.max(1, Math.ceil((w.end-now)/1000))
+      };
+    }
+    if (!prior) {
+      for (const w of windows) {
+        const reserved = this.one("SELECT COALESCE(SUM(?-n),0) AS n FROM turns WHERE closed=0 AND expires>? AND (?='total' OR owner=?)",
+          MAX_TURN, now, w.reason, owner).n;
+        if (reserved && w.cap-w.n < reserved+(guide ? MAX_TURN : 1))
+          return { status: 409, error: "busy", reason: "finishing", retry_after: 2 };
+      }
+    }
+    for (const w of windows)
+      this.sql.exec("INSERT OR REPLACE INTO usage VALUES (?,?,?)", w.k, w.n+1, w.end);
+    if (id) this.sql.exec("INSERT OR REPLACE INTO turns VALUES (?,?,?,?,?,0)",
+      id, owner, opening, (prior?.n || 0)+1, prior?.expires || now+TURN_TTL);
+    return { count: id ? (prior?.n || 0)+1 : 0 };
+  }
+  async fetch(request) {
+    const payload = await request.json();
+    const { line, origin, guide, body, close } = payload;
+    // Only salted, opaque identifiers persist. Never store prompts, outputs or addresses.
+    const owner = await printOf(this.salt + "/line/" + line);
+    const id = (close || guide) ? await printOf(this.salt + "/turn/" + origin + "/" + (close || guide.id)) : null;
+    if (close) {
+      this.sql.exec("UPDATE turns SET closed=1 WHERE id=? AND owner=?", id, owner);
+      return Response.json({ ok: true });
+    }
+    if (!await this.storage.getAlarm()) await this.storage.setAlarm(Date.now()+HOUR);
+    const opening = id && await printOf(this.salt + id + guide.q);
+    const fingerprint = id && await printOf(this.salt + owner + id + JSON.stringify(body));
+    if (id && this.pending.has(fingerprint)) return (await this.pending.get(fingerprint)).clone();
+    const { status, count, ...error } = this.storage.transactionSync(()=>this.take(payload, owner, id, opening));
+    if (status) return Response.json(error, { status });
+    const sent = dispatch(this.env, body, count);
+    if (!id) return sent;
+    this.pending.set(fingerprint, sent);
+    try { return (await sent).clone(); }
+    finally { this.pending.delete(fingerprint); }
+  }
+}

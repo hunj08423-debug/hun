@@ -106,7 +106,7 @@ GitHub Pages는 GitHub Free 계정의 **공개(Public) 저장소**에서 무료�
 1. cloudflare.com에서 무료 계정을 만들고 메일 인증을 합니다.
 2. 대시보드 왼쪽 **Workers & Pages** → **Create**(또는 **Create application**)를 누릅니다.
 3. **Hello World**로 시작하는 Worker를 고르고, 이름을 정한 뒤(예: `qp-ai`) **Deploy**를 누릅니다.
-4. **Edit code**를 누르고, 왼쪽 코드 창의 내용을 모두 지운 뒤 `worker.js`의 내용 전체를 붙여 넣고 **Deploy**를 누릅니다.
+4. [중계 설정 예시](tools/ask-check/wrangler.relay.jsonc)를 복사해 본인 Worker 이름과 코드 경로를 지정합니다. Wrangler로 배포할 때 `GuideUsage`의 SQLite 마이그레이션과 `GUIDE_USAGE` 바인딩을 함께 적용합니다. 이 바인딩이 없으면 일일 한도를 확인할 수 없어 AI 요청을 중단합니다.
 5. Worker 화면의 **Settings** → **Variables and Secrets** → **Add**를 누릅니다. Type은 **Secret**, 이름은 `ANTHROPIC_API_KEY`, 값에는 1단계에서 복사한 키를 넣고 **Deploy**를 누릅니다.
 6. **Settings** → **Bindings** → **Add**에서 **Workers AI**를 고르고 이름에 `AI`를 넣어 **Deploy**합니다. 자료 길잡이의 '뜻으로 찾기'에 쓰며, 하루 1만 뉴런까지 무료입니다(질문 하나에 1뉴런 안팎). 연결하지 않으면 이 기능만 꺼지고 나머지는 그대로 됩니다.
 7. Worker 주소(`https://qp-ai.계정이름.workers.dev` 모양)를 브라우저 주소창에 넣어 엽니다. "API 키: 넣음"과 "뜻으로 찾기: 켜짐"이 보이면 됩니다.

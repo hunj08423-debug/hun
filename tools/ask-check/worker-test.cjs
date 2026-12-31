@@ -12,21 +12,26 @@ const catalog={docs:[doc],links:[],base:['t1']}
 const records=new Map([['v1',{work:'v1',id:'t1',name:'지어낸 영상',title:'지어낸 영상',author:'지은이',kind:'영상',state:'기준 통과',forWhom:'누구나',url:doc.url,scope:'',rows:[],limits:[''],checks:[],docs:[doc],notes:[{id:'about',title:'어떤 자료인가요?',body,links:[]},{id:'p1_1',title:'왼뺨',body,context:doc.context,links:[]}]}]])
 const token='a'.repeat(64),origin='https://note.example.invalid'
 
-async function ask(q,reply){
+async function ask(q,reply,relay,work){
  const heard={},asked=[],stored=new Map
  const g=vm.createContext({console,URL,URLSearchParams,AbortController,AbortSignal,TextEncoder,TextDecoder,Response,structuredClone,setTimeout,clearTimeout,setInterval,clearInterval,crypto:webcrypto,performance,
   ServiceWorkerGlobalScope:function(){},location:{origin,href:origin+'/guide-session-sw.js'},IDBKeyRange:{upperBound:x=>x},
-  fetch:async(url,o)=>{asked.push(JSON.parse(o.body));return Response.json({text:JSON.stringify(reply(asked.at(-1).input))})},
+  fetch:async(url,o)=>{
+   if(!url.endsWith('?guideEnd'))asked.push(JSON.parse(o.body))
+   if(relay)return relay(url,o)
+   return Response.json({text:JSON.stringify(reply(asked.at(-1).input))})
+  },
   indexedDB:{open(){const req={};setTimeout(()=>{const store={index:()=>({openCursor:()=>({})}),put:(v,k)=>{stored.set(k,v);return {}},get:k=>({result:stored.get(k)}),delete:k=>{stored.delete(k);return {}}},tx={objectStore:()=>store};req.result={transaction:()=>tx,close(){}};req.onsuccess();setTimeout(()=>tx.oncomplete?.())});return req}}})
  g.self=g;g.addEventListener=(type,fn)=>{heard[type]=fn};g.skipWaiting=()=>{};g.importScripts=(...files)=>files.forEach(f=>vm.runInContext(read(f),g,{filename:f}))
  vm.runInContext(read('guide-session-sw.js'),g,{filename:'guide-session-sw.js'})
  return new Promise((resolve,reject)=>{
   const stop=setTimeout(()=>reject(Error('일꾼이 답하지 않음')),15000)
   const port={postMessage(m){if(m.type==='result'||m.type==='error'){clearTimeout(stop);resolve({...m,asked})}},close(){}}
-  heard.message({data:{type:'connect',ticket:{token,queued:true,kure:false,bge:false},until:0,q,history:[],resume:false,catalog,records},source:{url:origin+'/guide-lab.html'},ports:[port],waitUntil(){}})
+  heard.message({data:{type:'connect',ticket:{token,work,queued:true,kure:false,bge:false},until:0,q,history:[],resume:false,catalog,records},source:{url:origin+'/guide-lab.html'},ports:[port],waitUntil(){}})
  })
 }
-(async()=>{
+module.exports=ask
+if(require.main===module)(async()=>{
  // 보통 질문은 일꾼이 끝까지 답한다.
  const plain=await ask('산상수훈을 다룬 영상을 추천해 주세요.',()=>({goal:'listen',who:'study',medium:'any',delivery:'adult',safety:'normal',riskEvidence:'',reader:'어른',task:'이야기',answer:'네, 들었어요.',terms:['산상수훈'],focus:{needs:[],level:'browse'}}))
  assert.equal(plain.type,'result',plain.message);assert(plain.asked.length>0)

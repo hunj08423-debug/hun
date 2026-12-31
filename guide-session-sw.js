@@ -115,17 +115,31 @@ function meaning(job,rows){
 }
 async function post(job,url,options){
  if(url!==endpoint||options.method!=='POST')throw Error('endpoint');
+ // Old checkpoints have no relay turn. Keep their original request/cache keys.
+ if(job.legacy){
+  const body=JSON.parse(options.body);delete body.guide;
+  options={...options,body:JSON.stringify(body)};
+ }
  const key=await digest(options.body);
  const previous=job.state.responses[key];
  if(previous)return Response.json(previous);
+ if(job.posts.has(key))return (await job.posts.get(key)).clone();
+ const pending=sendOnce(job,key,url,options);
+ job.posts.set(key,pending);
+ try{return (await pending).clone()}finally{job.posts.delete(key)}
+}
+async function sendOnce(job,key,url,options){
  job.ctrl.signal.throwIfAborted();
  // 이어받을 때는 답을 받지 못했던 요청부터 그대로 다시 보내는지 확인한다.
  if(job.unanswered?.size&&!job.unanswered.delete(key))throw Error('changed');
  job.state.inflight=[...new Set([...job.state.inflight||[],key])];
  await checkpoint(job);
+ job.sent=true;
  const response=await fetch(url,options);
+ job.issued++;
  if(!response.ok)return response;
  const data=await response.json();
+ if(data.guideCalls)job.confirmed=Math.max(job.confirmed,data.guideCalls);
  job.state.responses[key]=data;
  job.state.inflight=job.state.inflight.filter(k=>k!==key);
  await checkpoint(job);
@@ -134,7 +148,7 @@ async function post(job,url,options){
 function runtime(job,data){
  const {catalog,records,ticket}=data;
  const scope={GUIDE_CATALOG:catalog,GUIDE_LIBRARY:{records},ASK_THREAD:self.ASK_THREAD,QP_CARE:self.QP_CARE,
-  QP_SITE:{aiEndpoint:endpoint},guideFetch:(url,opts)=>post(job,url,opts),
+  QP_SITE:{aiEndpoint:endpoint},guideQuestion:job.question,guideFetch:(url,opts)=>post(job,url,opts),
   ASK_HYBRID:{createForIds:()=>({status:ticket.kure?'ready':'idle',rank:text=>rank(job,'kure',[text]),rankAll:texts=>rank(job,'kure-all',[texts])})},
   GUIDE_CLOUD:rows=>meaning(job,rows),
   GUIDE_RERANK:{enabled:()=>ticket.bge,rank:(text,docs)=>rank(job,'bge',[text,docs])}};
@@ -151,6 +165,9 @@ async function run(job,data){
  try{
   job.key=await crypto.subtle.importKey('raw',fromHex(ticket.token),'AES-GCM',false,['encrypt','decrypt']);
   job.id=await digest(ticket.token);
+  // Neither the recovery key nor the IndexedDB lookup key leaves this worker.
+  job.question=await digest('guide-turn-v1/'+ticket.token);
+  job.posts=new Map();
   const fingerprint=await digest(JSON.stringify([q,ticket.work,ticket.all,ticket.audience,ticket.kure,ticket.bge]));
   // A first visit can end before the worker finishes installing. Only an
   // unacknowledged submission may start if no saved job exists.
@@ -164,15 +181,20 @@ async function run(job,data){
    job.state.inflight=[];
   }else{
    if(resume&&ticket.queued!==true)throw Error('missing');
-   job.state={fingerprint,responses:{},ranks:{}};
+   job.state={fingerprint,responses:{},ranks:{},meter:1};
    await checkpoint(job);
   }
   signal.throwIfAborted();
   if(!job.state.result&&!job.state.error){
+   job.legacy=!job.state.meter;
+   const saved=Object.values(job.state.responses);
+   job.issued=saved.length;
+   job.confirmed=Math.max(0,...saved.map(r=>r.guideCalls||0));
    const reader=runtime(job,data);
    const progress=(text,intent,step)=>send(job,job.last={type:'progress',text,intent,step});
    const audience=ticket.audience?.ids?{...ticket.audience,ids:new Set(ticket.audience.ids)}:ticket.audience;
    const answer=await reader.converse(q,history,signal,progress,{work:ticket.work,all:ticket.all,audience});
+   answer.calls=job.confirmed||job.issued;
    signal.throwIfAborted();
    const result=GUIDE_RECOVERY.snapshot([{turn:{q,...answer},label:q}],null,false);
    job.state={fingerprint,result};
@@ -180,7 +202,7 @@ async function run(job,data){
   }
   job.final=job.state.result?{type:'result',result:job.state.result}:{type:'error',message:job.state.error};
  }catch(e){
-  if(signal.aborted)return;
+  if(signal.aborted){await closeTurn(job);return}
   const message=/[가-힣]/.test(e.message)?e.message:'진행하던 검색을 이어오지 못했어요. 질문을 확인한 뒤 다시 보내 주세요.';
   if(job.state?.fingerprint){
    job.state={fingerprint:job.state.fingerprint,error:message};
@@ -189,6 +211,11 @@ async function run(job,data){
   job.final={type:'error',message};
  }
  send(job,job.final);
+ await closeTurn(job);
+}
+async function closeTurn(job){
+ if(job.confirmed||job.sent&&(job.ctrl.signal.aborted||job.state?.error)&&!job.legacy)await fetch(endpoint+'?guideEnd',{method:'POST',credentials:'omit',redirect:'error',cache:'no-store',
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({id:job.question}),signal:AbortSignal.timeout(4000)}).catch(()=>{});
 }
 self.addEventListener('message',event=>{
  const {data,source}=event,token=data?.ticket?.token;
