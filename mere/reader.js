@@ -112,14 +112,13 @@ async function call(input,signal,wide=false,turn){
  let r,data;
  try{
   r=await fetch(endpoint,{method:'POST',credentials:'omit',redirect:'error',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({input,tier:wide==='light'?'light':wide?'deep':'quick',json:true,guide:g.guideRequest(turn)}),signal:AbortSignal.any([signal,AbortSignal.timeout(wide?90000:55000)])});
-  data=await r.json().catch(()=>({}));
+  data=await r.json().catch(()=>null)||{};
   g.receipt(turn,data);
  }catch(e){
   if(signal.aborted)throw e;
   throw Error(e.name==='TimeoutError'?'하이쿠의 응답이 늦어지고 있습니다. 잠시 뒤 다시 시도해 주세요.':'중계 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.');
  }
- if(r.status===429)throw Error(data.reason==='total'?'오늘 사이트 이용 한도에 도달했습니다.':'이용 한도에 도달했습니다. '+(Number(data.retry_after)>0?Math.ceil(Number(data.retry_after))+'초 뒤':'잠시 뒤')+' 다시 시도해 주세요.');
- if(!r.ok)throw Error(({403:'운영 시험 주소에서 열어 주세요.',413:'요청이 너무 깁니다. 새 대화에서 이어 주세요.',422:'하이쿠에서 이번 요청에 답하지 않았어요.'})[r.status]||'AI 응답을 받지 못했어요. 잠시 뒤 다시 보내 주세요.');
+ if(!r.ok)throw g.relayError(r.status,data)||Error(({403:'운영 시험 주소에서 열어 주세요.',413:'요청이 너무 깁니다. 새 대화에서 이어 주세요.',422:'하이쿠에서 이번 요청에 답하지 않았어요.'})[r.status]||'AI 응답을 받지 못했어요. 잠시 뒤 다시 보내 주세요.');
  if(data.truncated)throw Object.assign(Error('답변이 전송 한도를 넘었어요. 질문을 둘로 나눠 보내 주세요.'),{truncated:true});
  const text=clip(data.text,14000);
  try{const json=JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1));if(json&&typeof json==='object'&&!Array.isArray(json))return json}catch{}

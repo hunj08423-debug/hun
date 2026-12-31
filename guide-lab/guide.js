@@ -725,18 +725,38 @@ function guideRequest(turn,search=false){
 function receipt(turn,data){
  if(turn&&Number.isSafeInteger(data?.guideCalls))turn.confirmed=Math.max(turn.confirmed,data.guideCalls);
 }
+// 자료를 찾을 때와 한 작품을 펼쳐 놓고 물을 때 같은 안내를 쓴다.
+// 예전 중계 서버는 하루 전체 한도 외에는 no_credit의 까닭을 알려 주지 않았다.
+function relayError(status,data){
+ const {error,reason,retry_after}=data||{};
+ const limit=message=>Object.assign(Error(message),{limited:true});
+ if(status===429&&reason==='total')return limit('오늘의 사이트 전체 이용 한도에 도달했습니다.');
+ if(error==='no_credit'){
+  if(reason==='monthly')return limit('이 사이트의 이번 달 AI 이용 한도가 다 찼어요. ‘제목 검색’으로 자료를 찾을 수 있어요.');
+  if(reason==='billing')return limit('이 사이트의 AI 이용을 위해 운영하는 분의 확인이 필요해요.');
+  return limit('이 사이트의 AI 이용 한도에 닿았어요. 운영하는 분께 알려 주세요.');
+ }
+ if(status===429||error==='rate_limited'){
+  const seconds=Math.ceil(Number(retry_after));
+  const when=Number.isSafeInteger(seconds)&&seconds>0?seconds+'초 뒤':'잠시 뒤';
+  return limit((reason?'이용 한도에 도달했습니다. ':'지금은 요청이 많아요. ')+when+' 다시 시도해 주세요.');
+ }
+ if(error==='not_configured'||error==='site_ai_off')return Error('현재 AI 연결이 준비되지 않았습니다.');
+ if(status===502&&error==='too_long')return Error('전송 분량이 너무 큽니다.');
+ if(error==='unavailable'||(status>=500&&error!=='empty_completion'))return Error('지금은 AI 서버에서 답을 받기 어려워요. 잠시 뒤 다시 시도해 주세요.');
+}
+
 async function ask(input,signal,review=false,turn){
  if(!ready||off())throw Error('AI 연결이 꺼져 있습니다.');
  if(input.length>15000)throw Error('전송할 자료가 너무 깁니다. 질문을 조금 나눠 주세요.');
  let resp;
  try{resp=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',redirect:'error',cache:'no-store',body:JSON.stringify({input,tier:review==='light'?'light':review?'deep':'quick',json:true,guide:guideRequest(turn,true)}),signal:AbortSignal.any([signal,AbortSignal.timeout(review?90000:45000)])})}
  catch(err){if(signal.aborted)throw err;throw Error(err.name==='TimeoutError'?'하이쿠 응답을 기다리는 시간이 길어졌습니다.':'중계 서버와 연결되지 않았습니다. 인터넷 연결을 확인해 주세요.')}
- const data=await resp.json().catch(()=>({}));
+ const data=await resp.json().catch(()=>null)||{};
  receipt(turn,data);
  if(data.reason==='finishing')throw Error('앞서 시작한 질문을 마무리하고 있어요. 잠시 뒤 다시 시도해 주세요.');
  if(!resp.ok){
-  if(resp.status===429)throw Error(data.reason==='total'?'오늘의 사이트 전체 이용 한도에 도달했습니다.':('이용 한도에 도달했습니다. '+(Number(data.retry_after)>0?Math.ceil(Number(data.retry_after))+'초 뒤':'잠시 뒤')+' 다시 시도해 주세요.'));
-  throw Error(({403:'이 주소에서는 중계 서버를 이용할 수 없습니다.',413:'전송 분량이 너무 큽니다.',422:'하이쿠에서 이번 요청에 답하지 않았습니다.',503:'현재 AI 연결이 준비되지 않았습니다.'})[resp.status]||'하이쿠의 답을 받지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
+  throw relayError(resp.status,data)||Error(({403:'이 주소에서는 중계 서버를 이용할 수 없습니다.',413:'전송 분량이 너무 큽니다.',422:'하이쿠에서 이번 요청에 답하지 않았습니다.'})[resp.status]||'하이쿠의 답을 받지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
  }
  const t=clip(data.text,12000);let value;
  try{value=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}catch{}
@@ -1973,7 +1993,7 @@ async function assessSentences(q,fields,signal,progress,model,note='자료에서
    try{
     result=await model(input,signal,'light');
     if(checkRows(result,plan).filter(d=>d.label!=='?').length*2>=plan.lines.length||Array.isArray(result?.rows)&&result.rows.length>=plan.lines.length){audit.status='checked';break}
-   }catch(error){signal.throwIfAborted();if(/한도/.test(error?.message))break}
+   }catch(error){signal.throwIfAborted();if(error?.limited||/한도/.test(error?.message))break}
    signal.throwIfAborted();
   }
  }
@@ -2072,6 +2092,6 @@ async function respondInTurn(q,h,signal,progress,model,...args){
  if(!answer?.cards?.length)return finish(answer);
  return finish(await proofCards(answer,q,signal,progress,model));
 }
-window.GUIDE_CHAT={respond,measured,guideRequest,receipt,plainNote,verses,plainSource,asksSource,verified,durationSeconds,proofReading,localProtection,asksText,careLine,safe,safeAnswer,ready,off,warm,names,whoNames,engine,cloud,shared,groupCards};
+window.GUIDE_CHAT={respond,relayError,measured,guideRequest,receipt,plainNote,verses,plainSource,asksSource,verified,durationSeconds,proofReading,localProtection,asksText,careLine,safe,safeAnswer,ready,off,warm,names,whoNames,engine,cloud,shared,groupCards};
 }
 if(typeof ServiceWorkerGlobalScope==='undefined')createGuideSearch(window);

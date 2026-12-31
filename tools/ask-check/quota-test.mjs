@@ -82,7 +82,10 @@ assert.equal((await send(message('e'))).reason,'day')
 const ip='192.0.2.10'
 nextStatus=529
 const err=await send(message('e'),ip)
-assert.equal(err.status,429);assert.equal(err.guideCalls,1)
+// A 529 is a server overload. The failed dispatch still counts once.
+assert.equal(err.status,502)
+assert.equal(err.error,'unavailable')
+assert.equal(err.guideCalls,1)
 assert.equal(total(),1)
 nextStatus=200
 assert.equal((await send(message('f'),ip)).reason,'finishing')

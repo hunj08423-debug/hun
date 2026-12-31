@@ -34,7 +34,7 @@
       하루 10,000 뉴런까지 무료이고(2026-12 확인), 질문 하나에 1 뉴런도 쓰지 않습니다. 보낸 글은 저장하지 않습니다.
     → 가볍게 생각하기(tier "light"): 하이쿠가 짧게 생각하고 답합니다. 자료 길잡이의 기다리는 시간을 줄이려고 더했습니다.
 */
-const VERSION = "2026-12-31 질문별 호출 집계 · 한도 미리 보기";
+const VERSION = "2026-12-31 질문별 호출 집계 · 한도 미리 보기 · 오류 안내";
 const DEFAULTS = {
   ALLOWED_ORIGINS: "https://hunj08423-debug.github.io,https://note.christculture.net", // 여러 개면 쉼표로 나눕니다 (2026-12-01 새 주소 더함)
   MODEL_QUICK: "claude-haiku-5-5", // 대화 상대, 귀띔
@@ -109,14 +109,23 @@ const today = () => new Date(Date.now() + 9 * HOUR).toISOString().slice(0, 10);
 const tillMidnight = () => DAY - ((Date.now() + 9 * HOUR) % DAY);
 
 // Claude API의 오류를 페이지가 아는 짧은 이름으로 바꿉니다
-function errorName(status, data) {
+function apiError(status, data) {
   const err = (data && data.error) || {};
   const msg = String(err.message || "").toLowerCase();
   const code = err.details && err.details.error_code;
-  if (code === "enforced_spend_limit_reached" || /credit balance|usage limits/.test(msg)) return "no_credit";
-  if (status === 429 || status === 529 || status >= 500) return "rate_limited";
-  if (status === 413) return "too_long";
-  return "site_ai_off"; // 키가 틀렸거나(401) 모델 이름 등 설정 문제(400, 404)
+  // 월 한도도 429로 올 수 있습니다. 다른 화면이 쓰는 no_credit은 그대로 두고 까닭을 더합니다.
+  if (code === "enforced_spend_limit_reached") return { error: "no_credit", reason: "monthly" };
+  if (status >= 500) return { error: "unavailable" }; // 529(서버 과부하) 포함
+  if (/credit balance/.test(msg) || status === 402) return { error: "no_credit", reason: "billing" };
+  // 직접 정한 월 한도는 코드 없이 400으로 오기도 합니다.
+  if (/monthly (?:api )?(?:usage|spend) (?:limit|threshold|cap)/.test(msg) ||
+      (status === 400 && /^you have reached your specified (?:workspace )?api usage limits/.test(msg))) {
+    return { error: "no_credit", reason: "monthly" };
+  }
+  if (status === 429) return { error: "rate_limited" };
+  if (/usage limits/.test(msg)) return { error: "no_credit" };
+  if (status === 413) return { error: "too_long" };
+  return { error: "site_ai_off" }; // 키가 틀렸거나(401) 모델 이름 등 설정 문제(400, 404)
 }
 
 function readInput(input) {
@@ -277,9 +286,16 @@ async function dispatch(env, body, count) {
       return reply(502, { error: "unavailable" });
     }
     if (!r.ok) {
-      const name = errorName(r.status, data);
-      console.log("Claude API 오류", r.status, (data && data.error && data.error.type) || "", name);
-      return reply(name === "rate_limited" ? 429 : 502, { error: name });
+      const problem = apiError(r.status, data);
+      console.log("Claude API 오류", r.status, problem.error, problem.reason || "");
+      if (problem.error === "rate_limited") {
+        const seconds = Number(r.headers.get("Retry-After"));
+        if (Number.isSafeInteger(seconds) && seconds > 0) {
+          problem.retry_after = seconds;
+        }
+        return reply(429, problem);
+      }
+      return reply(502, problem);
     }
     if (data && data.stop_reason === "refusal") return reply(422, { error: "refused" });
     const text = (data && Array.isArray(data.content) ? data.content : [])
