@@ -1,23 +1,20 @@
 .mg{padding-bottom:28px;max-width:680px}
 .mg h1{color:var(--green);font:700 1.48rem/1.45 var(--serif);letter-spacing:-.04em;text-wrap:balance}
 .mg h2{font-size:.97rem;line-height:1.5;font-weight:670;color:#815620}
-.mg-top,.mg-top button,.mg-menu a,.mg-helper,.mg summary,.mg-links,.mg-original{display:flex;align-items:center;gap:10px;min-height:46px}
-.mg-top,.mg-menu a,.mg summary{justify-content:space-between}
+.mg-top,.mg-top button,.mg-helper,.mg summary,.mg-links,.mg-original{display:flex;align-items:center;gap:10px;min-height:46px}
+.mg-top,.mg summary{justify-content:space-between}
 .mg-top{margin:13px 0 10px}
 .mg-top button{min-width:44px;color:#425b50;justify-content:center;font-weight:560}
 .mg-return{margin:3px 0 6px}
 .mg-return button{gap:4px}
 .mg-return button .ico{transform:rotate(90deg)}
-.mg-menu{border-top:1px solid var(--line)}
-.mg-menu a,.mg summary{font-size:1.045rem;font-weight:580;line-height:1.48;color:var(--ink);min-height:55px;padding:12px 0}
-.mg-menu a{text-wrap:balance}
-.mg-menu a,.mg-item,.mg-more,.mg-advice{border-bottom:1px solid var(--line)}
-.mg-menu a .ico,.mg-helper .ico{transform:rotate(-90deg);margin-left:auto}
-.mg-menu h2{margin:21px 0 2px}
+.mg summary{font-size:1.045rem;font-weight:580;line-height:1.48;color:var(--ink);min-height:55px;padding:12px 0}
+.mg-item,.mg-more,.mg-advice{border-bottom:1px solid var(--line)}
+.mg-helper .ico{transform:rotate(-90deg);margin-left:auto}
 .mg-helper{background:#ebf0e7;color:var(--green);padding:11px 15px;margin:23px 0 5px;border-radius:13px;font-weight:670}
 .mg-helper img{flex:none}
 .mg-original{color:#4d6256;justify-content:center;font-size:.94rem;text-decoration:underline;text-underline-offset:4px}
-.mg-top button:hover,.mg-menu a:hover,.mg summary:hover{color:#845921}
+.mg-top button:hover,.mg summary:hover{color:#845921}
 .mg-first,.mg-safety{background:#eeefe7;padding:16px 18px;margin:18px 0;border-radius:12px;line-height:1.72}
 .mg-first h2{color:var(--green)}
 .mg-safety{background:#f7eee3}
@@ -39,3 +36,62 @@
 .mg-advice ul{padding-left:1.3em;margin-top:0}
 .mg #mg-detail>p{margin-block:22px}
 @media(min-width:700px){.mg-top{margin-top:22px}.mg h1{font-size:1.8rem}.mg-menu a{min-height:61px}}
+
+/* The large picture is a link. The arrows and the picture index stay still. */
+.mg-overview .mg-top{margin:9px 0 12px}
+.mg-stage,.mg-scene{position:relative;isolation:isolate;background:#17352b;color:#fffcf3;border-radius:18px}
+.mg-overview>.mg-stage{margin-top:0}
+.mg-stage{margin-inline:calc(12px - var(--pad))}
+.mg-frame{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.mg-cover,.mg-scene{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;overflow:hidden}
+.mg-cover{min-height:max(17.75rem,72vw);border-radius:18px;padding:8.9rem 20px 19px;background:#17352b}
+.mg-cover:focus-visible{outline-offset:2px}
+.mg-photo,.mg-shade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mg-photo{object-fit:cover;object-position:50% 42%}
+.mg-cover .mg-photo{height:86%}
+.mg-shade{background:linear-gradient(to top,#0a211dfc 0%,#0a211df7 15%,rgba(9,23,19,.82) 30%,rgba(8,16,12,.32) 50%,transparent 66%)}
+.mg-caption,.mg-scene h1{position:relative}
+.mg-caption strong,.mg-scene h1{display:block;word-break:keep-all;color:#fffdf5;font:700 1.55rem/1.39 var(--serif);text-wrap:balance;text-shadow:0 1px 5px #0009;letter-spacing:-.045em}
+.mg-caption>span{display:inline-flex;align-items:center;gap:4px;color:#ffde9e;font-weight:680;font-size:1.04rem;margin-top:8px}
+.mg-caption svg,.mg-next svg{transform:rotate(-90deg)}
+.mg-prev svg{transform:rotate(90deg)}
+.mg-prev,.mg-next{position:absolute;top:35%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;color:#142e26;background:#fffcf1ef;box-shadow:0 1px 5px #0003;display:grid;place-items:center}
+body .mg-stage button:active{transform:translateY(-50%) scale(.96)}
+.mg-prev{left:10px}.mg-next{right:10px}
+.mg-stage button .ico{pointer-events:none;width:25px;height:25px;stroke-width:2.3}
+.mg-index,.mg-byline{position:absolute;top:12px;background:#0c1c19c9;border-radius:20px;color:white;padding:3px 10px;font-size:.86rem;font-weight:570;line-height:1.48;pointer-events:none}
+.mg-index{left:13px;font-variant-numeric:tabular-nums}
+.mg-byline{right:13px}
+.mg-sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.mg-scene{padding:7.8rem 17px 16px;min-height:12.6rem}
+.mg-scene h1{font-size:1.41rem}
+.mg-scene .mg-shade{background:linear-gradient(to top,#091e19f5,#0a1815b5 30%,transparent 69%)}
+.mg-menu h2{margin:28px 0 14px;font:700 1.27rem/1.42 var(--serif);color:var(--ink)}
+.mg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+.mg-grid a{display:block;min-width:0;color:var(--green);line-height:1.45;font-size:1.12rem;letter-spacing:-.036em}
+.mg-grid b{display:block;margin-top:8px;font-weight:680;text-wrap:balance}
+.mg-crop{display:block;position:relative;aspect-ratio:1.58;border-radius:12px;overflow:hidden;background:#ebeee6}
+.mg-grid a:hover b{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:354px){
+ .mg-grid{grid-template-columns:1fr;gap:12px}
+ .mg-grid a{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:13px}
+ .mg-grid b{margin:0}.mg-crop{aspect-ratio:1.3}
+ .mg-caption strong{font-size:1.42rem}
+ .mg-stage .mg-photo{height:76%}
+ .mg-stage .mg-shade{background:linear-gradient(to top,#0a211d 23%,rgba(9,23,19,.79) 37%,transparent 58%)}
+ .mg-stage .mg-prev,.mg-stage .mg-next{top:39%}
+}
+@media(min-width:520px){
+ .mg-stage{margin-inline:0}
+ .mg-cover{min-height:clamp(20rem,54vw,24rem);padding-inline:25px}
+ .mg-caption strong{font-size:1.78rem}
+ .mg-cover .mg-photo{height:100%}
+ .mg-shade{background:linear-gradient(to top,#071b16f5,#0a1815b8 27%,transparent 60%)}
+ .mg-prev,.mg-next{top:41%}
+ .mg-scene{min-height:16rem}
+ .mg-grid:first-of-type{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:no-preference){
+ .mg-cover .mg-photo{animation:mg-appear .28s ease-out}
+ @keyframes mg-appear{from{opacity:.55}to{opacity:1}}
+}
