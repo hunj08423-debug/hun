@@ -1,0 +1,32 @@
+/* Reserve the same space while the coach flies to its target or a tip is open. */
+.sp-perch{display:inline-flex;width:44px;height:44px;flex:0 0 44px;align-self:center}
+html{scroll-padding-top:calc(68px + env(safe-area-inset-top))}
+@media (hover:hover) and (pointer:fine){html{scrollbar-gutter:stable}}
+#top,.mt-head,.fl-bar,.pair-bar,.compare-bar{
+  position:sticky;top:0;z-index:14;background:var(--paper);
+  box-shadow:0 1px 0 #193d3114;
+}
+:is(.mt-head,.fl-bar,.compare-bar,.practice .pr-head):has(>.sp-perch){
+  grid-template-columns:44px minmax(0,1fr) 44px 44px;gap:4px;
+}
+:is(.mt-head,.fl-bar,.compare-bar,.practice .pr-head):has(>.sp-perch)>:is(h1,#pr-name){
+  min-width:0;overflow-wrap:anywhere;padding-left:clamp(0px,100vw - 372px,48px);
+}
+.pair-bar:has(>.sp-perch)>span:not(.sp-perch){display:none}
+.talk-bar:has(>.sp-perch){grid-template-columns:44px minmax(0,1fr) 44px auto;gap:4px}
+.first-header>.sp-perch{margin-left:auto;margin-right:6px}
+@media(max-width:355px){
+  .first-header{padding-inline:10px}
+  .first-header .first-skip{padding-inline:3px}
+  .fs .fs-brand{left:12px;font-size:15px}
+}
+.fw-photo>.sp-perch{position:absolute;left:12px;right:auto;top:calc(12px + env(safe-area-inset-top));bottom:auto;padding:0;background:transparent}
+.fs>.sp-perch{position:absolute;right:108px;top:max(10px,env(safe-area-inset-top));z-index:3}
+@media(max-width:480px){
+  #top .brand,.first-header .brand{font-size:min(4.65vw,1.2rem);gap:6px}
+  #top .brand img,.first-header .brand img{width:clamp(25px,7.5vw,32px);height:auto}
+}
+@media(min-width:840px) and (max-width:1090px){
+  #top nav{gap:1.6vw;margin-right:0}
+  #top .brand{font-size:min(1.15rem,2vw)}
+}

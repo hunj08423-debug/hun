@@ -1,0 +1,20 @@
+/* Keep the original white cover and controls, using the mobile note's fonts. */
+.fs.mobile-first{font-family:"Note Sans KR",system-ui,sans-serif}
+.fs.mobile-first .fs-l,.fs.mobile-first .fs-brand,.fs.mobile-first .fs-n{font-family:var(--serif)}
+.fs.mobile-first .fs-s1{overflow-y:auto;justify-content:safe center}
+.fs.mobile-first .fs-s1>*{flex-shrink:0}
+.fs.mobile-first .fs-sub{font-size:1.0625rem}
+.fs.mobile-first .fs-rights{font-size:.875rem}
+.fs.mobile-first .fs-btns{font-size:1rem}
+.fs.mobile-first .fs-skip{font-size:.95rem}
+.fs.mobile-first .fs-l{font-size:clamp(1.25rem,min(6.1vw,8.6vh),3.625rem)}
+@media(max-width:380px){
+ .fs.mobile-first .fs-s1{padding-inline:14px}
+ .fs.mobile-first .fs-b{padding-inline:18px}
+ .fs.mobile-first .fs-brand{left:16px}
+}
+@media(max-height:440px){
+ .fs.mobile-first .fs-l{font-size:clamp(1rem,5.4vh,1.6rem)}
+ .fs.mobile-first .fs-kid{top:34%}
+ .fs.mobile-first .fs-turn{top:57%}
+}

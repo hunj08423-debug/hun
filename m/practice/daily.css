@@ -1,0 +1,118 @@
+/* Today's question — retain the painted hillside and put the child's voice first. */
+.home .story-title{margin:.5rem 0 .52rem;line-height:1.39;font-size:clamp(1.45rem,7.14vw,2.24rem);letter-spacing:-.048em}
+.story-title span{display:block}
+.home .story-who{color:#f0eedd;font-weight:500;font-size:.96rem;letter-spacing:-.02em;margin:0 0 1.36rem}
+.story-cover .actions .replay{min-height:48px}
+.story-cover .actions .btn{font-weight:710}
+.story-all{font-size:.92rem;color:#476054;min-height:44px;font-weight:585;margin:-7px 0}
+.training-paths .heading{margin-bottom:.64rem}
+@media(max-width:559px){
+ .home .story-cover{padding-block:clamp(160px,55vw,286px) 27px}
+ .hero.home:after{background:linear-gradient(transparent 36vw,rgba(12,32,19,.34) 48vw,rgba(13,35,23,.86) 65vw,var(--shade) 99vw)}
+ .home .story-title:is([data-story-title=interfaith],[data-story-title=tongues],[data-story-title=creation],[data-story-title=loaves],[data-story-title=jesa]){font-size:clamp(1.29rem,6.1vw,1.94rem)}
+}
+@media(max-width:360px){
+ .home .story-cover{padding-bottom:22px}
+ .home .story-cover .actions{column-gap:13px}
+ .story-cover .actions .btn{font-size:.97rem;gap:7px;padding-inline:14px}
+ .story-cover .actions .replay{font-size:.87rem}
+}
+@media(min-width:840px){
+ .home .story-title{font-size:clamp(1.93rem,3.22vw,2.98rem);max-width:48%;margin:1rem 0 .8rem}
+ .home .story-title:is([data-story-title=interfaith],[data-story-title=tongues],[data-story-title=creation],[data-story-title=loaves],[data-story-title=jesa]){font-size:clamp(1.75rem,2.97vw,2.58rem)}
+ .home .story-who{font-size:1.06rem;margin-bottom:1.9rem}
+}
+.story-prop{display:block;flex:none;width:5rem;aspect-ratio:1;background:url(https://christculture-note-media.skippingtruffle.chatgpt.site/assets/story-objects.webp) var(--x) var(--y)/400% 300% no-repeat;mix-blend-mode:multiply;pointer-events:none}
+.story-index button{display:flex;align-items:center;gap:1rem;width:100%;border-top:1px solid var(--line);text-align:left;padding:.65rem 0}
+.story-index button .story-prop{width:3.92rem}
+.story-index button small{display:block;font-size:.9rem;color:#795928;font-weight:590;margin-bottom:.13rem}
+.story-index b{font-size:1.04rem;font-weight:620;color:var(--green)}
+.day-screen{padding:1.22rem var(--pad) calc(1.7rem + env(safe-area-inset-bottom));display:flex;flex-direction:column;min-height:100%}
+.day-setting,.day-next{display:flex;align-items:center;gap:1rem}
+.day-setting{margin:0 0 1.16rem -.26rem}
+.day-setting p{font-size:.97rem;line-height:1.57;margin-top:.23rem;color:#56645c}
+.day-setting b,.day-cue,.day-echo b{font-size:.925rem;font-weight:660;color:#856027;line-height:1.55}
+.practice .day-prompt h2{font-size:clamp(1.15rem,4.93vw,1.37rem);line-height:1.62}
+.day-picks{margin-top:1.48rem;padding-top:1.16rem;border-top:1px solid var(--line)}
+.day-picks h3{font-size:1.05rem;font-weight:680;color:var(--green);margin-bottom:.86rem}
+.day-tools{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.83rem}
+.day-screen .pr-option{background:#fffefa;border-color:#dadfd6;padding:.89rem 1rem;font-weight:510;line-height:1.58;letter-spacing:-.021em;box-shadow:0 2px 4px #182a2203}
+.day-screen .pr-option:active{background:#e8efe4;border-color:#8fae9d}
+.day-screen .pr-option small{color:#876025}
+.day-echo{border-bottom:1px solid var(--line);font-size:1rem;color:#486054;padding:0 0 1.16rem;margin-top:.34rem}
+.day-echo p{margin-top:.28rem}
+.day-echo b{color:#607065;font-weight:570}
+.day-speech{padding:.92rem 0}
+.practice .day-speech h2{font-size:clamp(1.3rem,5.9vw,1.57rem);line-height:1.67}
+.practice .day-speech .pr-person{margin-top:.7rem}
+.day-speech+.day-picks{margin-top:.9rem}
+.letter-area{border-top:1px solid var(--line);text-align:center;margin-top:1rem;padding-top:1.55rem}
+.letter-area>p{font-size:1.03rem;color:var(--green);margin-bottom:1.13rem}
+.letter-area .pr-link{display:inline-flex;margin-top:1rem}
+.day-letter{position:relative;width:100%;display:flex;align-items:center;justify-content:center;gap:.78rem;text-align:left;background:#f6efdd;min-height:130px;padding:1.2rem .85rem;border:1px solid #e7dac1;border-radius:16px;box-shadow:0 4px 9px #a4885110}
+.day-letter .story-prop{width:clamp(68px,20vw,96px);transform:rotate(-6deg)}
+.day-letter strong{display:block;color:var(--green);font-size:1.1rem;letter-spacing:-.04em}
+.day-letter small{color:#765d35}
+.day-letter:hover{background:#f3e9d2}
+.day-letter:active{transform:scale(.99)}
+.practice[data-step=day-read] .day-screen{padding-top:1.1rem}
+.day-paper{border-radius:3px 12px 3px 6px;background:linear-gradient(117deg,#f8f0dc,#faf5e6 70%,#f8efdb);padding:1.2rem 1.18rem 1.22rem;box-shadow:0 1px 0 #e4d9bd,0 3px #f9f1dc,0 4px #e8ddc4,0 7px 19px #42300d09;transform-origin:50% 0%;text-align:center}
+.day-paper .story-prop{width:clamp(78px,24vw,118px);margin:0 auto .62rem}
+.day-paper .day-cue{font-size:.92rem}
+.practice .day-paper h2{font-size:clamp(1.21rem,5.1vw,1.38rem);line-height:1.68;margin:.75rem auto;max-width:22em;text-wrap:pretty}
+.practice .day-paper small{color:#756c56;font-size:.86rem}
+.day-insight{margin-top:1.82rem}
+.day-parallel{padding-top:.3rem}
+.day-sample p{margin:.21rem 0 1.17rem;font-size:1.01rem}
+.day-sample blockquote{font:700 1.18rem/1.68 var(--serif);color:var(--green);letter-spacing:-.04em;margin:.3rem 0 1rem}
+.day-note{font-size:1rem;line-height:1.72;color:#395144}
+.day-rewind{display:block;width:100%;border:1px solid #c5d4c7;text-align:left;padding:1rem 1.12rem;margin-top:1.06rem;border-radius:.82rem;background:#fbfcf7;color:#26483c;font-size:1rem}
+.day-rewind span{display:flex;gap:7px;align-items:center;font-size:.92rem;color:#39614b;font-weight:660;margin-bottom:.27rem}
+.day-try{margin:1.5rem 0 .5rem;background:#edf1e6;padding:1rem 1.08rem;border-radius:13px}
+.day-try p{font-size:1rem}
+.day-next{margin-top:1.37rem;padding-inline:.17rem}
+.day-next .story-prop{width:4.32rem}
+.day-next small{color:#785825;font-weight:600}
+.day-next b{display:block;margin-top:.18rem;font-family:var(--serif);color:var(--green);font-size:1.1rem}
+@keyframes day-arrive{0%{opacity:0;transform:translateY(7px)}100%{opacity:1;transform:none}}
+@keyframes day-open{0%{opacity:.2;transform:perspective(950px) rotateX(-22deg)}100%{opacity:1;transform:none}}
+@keyframes day-letter{0%{transform:rotate(-6deg)}50%{transform:rotate(-1deg) translateY(-4px)}100%{transform:rotate(-6deg)}}
+@media(prefers-reduced-motion:no-preference){
+ .day-speech{animation:day-arrive .46s .14s both}
+ .day-echo,.day-setting,.day-prompt h2,.day-sample{animation:day-arrive .36s both}
+ .day-speech+.day-picks{animation:day-arrive .4s .52s both}
+ .day-letter .story-prop{animation:day-letter 1.8s 1.3s 2 ease-in-out}
+ .letter-area{animation:day-arrive .48s .8s both}
+ .day-paper{animation:day-open .51s ease-out both}
+ .day-paper .story-prop{animation:day-arrive .5s .12s both}
+ .day-paper h2{animation:day-arrive .45s .25s both}
+ .day-insight{animation:day-arrive .43s .44s both}
+}
+@media(max-height:715px){
+ .day-setting .story-prop{width:3.94rem}
+ .day-setting{margin-bottom:.73rem;gap:.7rem}
+ .day-screen{padding-top:.85rem}
+ .day-picks{margin-top:1rem;padding-top:.73rem}
+ .day-screen .pr-option{padding:.73rem .94rem}
+ .day-tools{margin-top:.37rem}
+ .day-paper .story-prop{width:4.2rem}
+ .day-paper{padding:1rem}
+ .day-insight{margin-top:1.2rem}
+}
+@media(min-width:760px){.day-screen{padding-block:1.8rem}.day-setting{margin-bottom:1.32rem}.day-speech{padding-top:1.5rem}}
+.day-speak{margin:1.12rem 0 0;display:flex;width:100%}
+.day-invite{line-height:1.65;color:#506256;margin:.78rem 0;font-size:1rem}
+.practice[data-step=day-try] .day-try{margin-top:.5rem}
+.practice[data-step=day-compare] .day-echo{margin:0;padding:.82rem 0}
+.practice[data-step=day-compare] .day-echo:last-child b{color:#906626}
+
+@media(max-height:715px){
+ .practice[data-step=day-try] .day-screen{padding-block:.6rem calc(.68rem + env(safe-area-inset-bottom))}
+ .practice[data-step=day-try] .day-speech{padding:.25rem 0 .48rem}
+ .practice[data-step=day-try] .day-speech .pr-person{margin:.28rem 0}
+ .practice[data-step=day-try] .day-speech h2{font-size:1.21rem;line-height:1.53}
+ .practice[data-step=day-try] .day-try{margin:.3rem 0;padding:.75rem .9rem}
+ .practice[data-step=day-try] .day-invite,.practice[data-step=day-try] .pr-draft{margin:.35rem 0}
+ .practice[data-step=day-try] .pr-draft textarea{padding:.47rem .64rem;line-height:1.36;min-height:3.75rem;margin-block:.2rem}
+ .practice[data-step=day-try] .pr-actions{margin-top:.6rem}
+}

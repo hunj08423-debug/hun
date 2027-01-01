@@ -1,0 +1,14 @@
+/* A quiet cut-in to a detail of the work, with its own viewing question. */
+.painting .detail-focus + .detail-focus{margin-top:1.35rem}
+.painting .look-frame{width:100%;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);position:relative;background:#151711;overflow:hidden}
+.painting .look-frame .look-mask{width:fit-content;max-width:100%;display:block;overflow:hidden}
+.painting .look-frame img{width:auto;height:auto;max-width:100%;max-height:56svh;transition:transform .82s cubic-bezier(.22,.65,.32,1)}
+.painting .is-close .look-frame img{transform:var(--detail);transition-duration:3.9s;transition-timing-function:cubic-bezier(.32,.05,.28,1)}
+.painting .look-expand{position:absolute;bottom:12px;right:12px;background:#141712ad;border-radius:50%;color:white;padding:12px}
+.detail-focus figcaption{display:flex;align-items:center;gap:14px;padding:15px var(--pad);background:#eaf0e7;color:var(--green)}
+.detail-focus figcaption p{font:700 1.025rem/1.64 var(--serif);letter-spacing:-.035em;flex:1}
+.look-change{display:flex;justify-content:center;align-items:center;gap:6px;min-height:44px;font-size:.89rem;font-weight:640;flex:none;border-radius:10px;border:1px solid #b4c5b7;min-width:6.5rem;padding:7px 10px}
+.look-change[aria-pressed=true]{background:#fffcf7;border-color:transparent}
+@media(max-width:355px){.detail-focus figcaption{flex-wrap:wrap;gap:8px;padding-block:12px}.detail-focus figcaption p{flex-basis:100%}.look-change{padding:4px 0;justify-content:flex-start;border:0}.look-change[aria-pressed=true]{background:none}}
+@media(min-width:700px){.painting .look-frame{border-radius:12px 12px 0 0}.detail-focus figcaption{border-radius:0 0 12px 12px}}
+@media(prefers-reduced-motion:reduce){.painting .look-frame img{transition:none}}

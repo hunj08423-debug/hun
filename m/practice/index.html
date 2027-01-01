@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fcfaf5">
+<meta name="qp-mobile" content="1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="manifest" href="../../manifest.json">
+<link rel="preconnect" href="https://christculture-note-media.skippingtruffle.chatgpt.site">
+<script defer data-view-media-loader src="../../view-media.js?v=rd1-1"></script>
+<meta name="robots" content="noindex">
+<title>참새 코치 · 그림과 질문 노트</title>
+<meta name="description" content="교회학교 선생님을 위한 대화 연습과 그림 감상, 절기별 활동을 모았습니다.">
+<link rel="icon" href="mark.svg">
+<script>
+  // Keep the daily headline out of the opening while deferred scripts load.
+  (() => {
+    let seen=false;
+    try { seen=JSON.parse(localStorage.getItem('cc.phone.v1'))?.opening==='seen' } catch {}
+    if(['#first-scene','#after-seoa','#first-word'].includes(location.hash)||location.hash.startsWith('#practice/')||location.hash.startsWith('#daily')||(!location.hash&&!seen))document.documentElement.classList.add('intro-boot');
+  })();
+</script>
+<style>
+.intro-boot body{visibility:hidden;background:white}</style>
+<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="practice.css?v=11">
+<link rel="stylesheet" href="visits.css?v=9">
+<link rel="stylesheet" href="closeup.css">
+<link rel="stylesheet" href="reactions.css">
+<link rel="stylesheet" href="talk.css">
+<link rel="stylesheet" href="pair.css?v=13">
+<link rel="stylesheet" href="daily.css">
+<link rel="stylesheet" href="film.css?v=20">
+<link rel="stylesheet" href="season-view.css?v=9">
+<link rel="stylesheet" href="mentor.css?v=22">
+<script defer src="data/Q.js"></script>
+<script defer src="data/S.js"></script>
+<script defer src="core.js?v=5"></script>
+<script defer src="data/details.js"></script>
+<script defer src="closeup.js"></script>
+<script defer src="data/lines.js"></script>
+<script defer src="context.js"></script>
+<script defer src="reactions.js"></script>
+<script defer src="data/role.js"></script>
+<script defer src="data/continuations.js"></script>
+<script defer src="intent.js?v=13"></script>
+<script defer src="sparrow-privacy.js"></script>
+<script defer src="sparrow-memory.js"></script>
+<script defer src="talk-check.js"></script>
+<script defer src="talk-ai.js?v=12"></script>
+<script defer src="talk-engine.js"></script>
+<script defer src="talk.js"></script>
+<script defer src="pair.js?v=13"></script>
+<script defer src="data/mentor.js?v=21"></script>
+<script defer src="mentor.js?v=21"></script>
+<script defer src="data/steps.js?v=39"></script>
+<script defer src="steps.js?v=23"></script>
+<script defer src="data/day.js"></script>
+<script defer src="daily.js?v=9"></script>
+<script defer src="practice.js?v=11"></script>
+<script defer src="visits.js?v=9"></script>
+<script defer src="data/films.js?v=7"></script>
+<script defer src="film.js?v=20"></script>
+<script defer src="pages.js?v=13"></script>
+<link rel="stylesheet" href="voice.css">
+<link rel="stylesheet" href="first-word.css?v=13">
+<script defer src="../../qp-first.js?v=first-scene-2"></script>
+<script defer src="first-coach.js?v=13"></script>
+<script defer src="first-word.js?v=13"></script>
+<script defer src="seoa-first.js"></script>
+<link rel="stylesheet" href="journey.css?v=13">
+<script defer src="data/course-cards.js?v=13"></script>
+<script defer src="data/after-scenes.js?v=39"></script>
+<script defer src="journey.js?v=17"></script>
+<script defer src="app.js?v=17"></script>
+<link rel="preload" as="style" href="sparrow.css?v=18">
+<link rel="stylesheet" href="coach-seat.css?v=18">
+<script defer src="sparrow-ai.js"></script>
+<script defer src="sparrow-map.js?v=22"></script>
+<script defer src="sparrow-context.js?v=17"></script>
+<script defer data-sparrow src="sparrow.js?v=22"></script>
+</head>
+<body>
+<header id="top"><div class="top-wrap"><a class="brand" href="#today"><img src="mark.svg" width="34" height="33" alt="">그림과 질문 노트</a></div></header>
+<main id="main" tabindex="-1"><div class="hero home"><img fetchpriority="high" class="mural" src="https://christculture-note-media.skippingtruffle.chatgpt.site/assets/sunday.webp" alt="교회가 보이는 언덕에 나란히 앉아 이야기하는 선생님과 아이">
+ <div class="cover"><div class="eyeline">오늘의 질문</div>
+ <h1>아이가 지금 말을 걸어요.<br>3초 안에, 어떤 말이 나올까요?</h1>
+ <div class="actions" style="height:50px"></div></div></div>
+ </main>
+<nav id="dock" aria-label="주요 메뉴"></nav>
+<dialog id="sheet"></dialog>
+<dialog id="viewer"></dialog>
+<div id="message" role="status"></div>
+<noscript>질문과 그림을 보려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+</body>
+</html>

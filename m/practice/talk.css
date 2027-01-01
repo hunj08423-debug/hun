@@ -1,0 +1,88 @@
+body.listening-mode{padding:0;overflow:hidden;background:#eceee8}
+.listening-mode #dock,.listening-mode #top{display:none}
+.listening{position:fixed;inset:0 0 auto;max-width:574px;margin:auto;background:var(--paper);height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;--inset:clamp(18px,5.6vw,32px);color:var(--ink)}
+.talk-bar{display:grid;grid-template-columns:58px minmax(0,1fr) 76px;align-items:center;text-align:center;padding:calc(6px + env(safe-area-inset-top)) 12px 6px 8px;border-bottom:1px solid var(--line);color:var(--green)}
+.talk-bar h1{font-weight:680;font-size:1.03rem;line-height:1.32}
+.talk-bar .scene-picker{margin:0;color:inherit;font-size:inherit;justify-content:center}
+.talk-bar>:last-child:not(h1),.talk-tools button,.talk-options button,.talk-fix,.go-pair,.redo{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:.93rem;font-weight:610;color:var(--green);min-height:44px}
+.talk-bar>:last-child:not(h1){justify-self:end}
+.talk-scroll{padding:0 var(--inset) 1.1rem;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain;outline-offset:-3px}
+.talk-question{padding:clamp(24px,5.3vh,52px) 0 1.62rem;border-bottom:1px solid var(--line)}
+.talk-meta,.talk-question b,.talk-child b,.talk-entry>b,.talk-memory b{font-size:.93rem;color:#89602c;font-weight:660}
+.talk-meta{display:block;color:var(--muted);font-weight:480;margin-bottom:1.55rem}
+.talk-question h2,.talk-child p,.book-page>h2{font:700 clamp(1.37rem,5.86vw,1.65rem)/1.64 var(--serif);margin-top:.48rem;color:var(--green);letter-spacing:-.032em;text-wrap:pretty}
+.talk-goal,.talk-next{background:#eff1e8;border-radius:16px;margin-top:1.4rem;padding:1rem 1.08rem}
+.talk-goal h3,.talk-next h3,.book-page>h3{font-size:1.05rem;color:var(--green);display:flex;align-items:center;gap:6px;margin-bottom:.42rem}
+.talk-goal p,.talk-next p{color:#3c5145;font-size:.98rem;line-height:1.7}
+.talk-notice,.talk-limit,.talk-opt,.talk-rest{font-size:.89rem;line-height:1.65;color:#616e65}
+.talk-notice,.talk-opt{margin-top:1.1rem;display:block}
+.talk-notice p+p{margin-top:.42rem}
+.talk-you{font-size:1.03rem;font-weight:480;margin:1.4rem 0 1rem auto;width:fit-content;max-width:90%;background:#e5eee5;padding:12px 16px;border-radius:17px 17px 3px 17px;white-space:pre-wrap}
+.talk-child{margin-top:1.12rem}
+.talk-child p{font-size:1.23rem;margin-top:.32rem}
+.talk-options,.talk-tools{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.talk-options{margin-top:10px}
+.talk-options button,.talk-fix,.redo,.go-pair{color:#466553;font-size:.9rem}
+.talk-fix{position:relative}
+.talk-fix select{position:absolute;inset:0;width:100%;opacity:0;font-size:1rem;cursor:pointer}
+.talk-fix:focus-within{outline:2px solid var(--gold)}
+.talk-wait,.talk-rest{margin:1.1rem 0;color:#626e63}
+.talk-foot{padding:0 var(--inset) calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fffdf8;max-height:60dvh;overflow:auto}
+.talk-foot>.talk-limit{margin-top:1rem}
+.talk-tools{margin:2px 0 4px}
+.talk-tools button{font-size:.93rem}
+.talk-compose{display:flex;align-items:stretch;gap:10px}
+.listening textarea{font-size:1rem;line-height:1.52;color:#1c382c;background:#fffefa;display:block;width:100%;border:1px solid #b9c8bc;border-radius:12px;resize:none;padding:11px 12px;min-width:0}
+.listening textarea::placeholder{color:#717971}
+.talk-compose .btn{padding:9px 15px;font-size:1rem}
+.talk-foot small{display:block;color:var(--muted);margin-top:8px;text-align:center;font-size:.81rem}
+.talk-tip,.talk-error{font-size:.92rem;color:#496153;padding-bottom:.8rem}
+.talk-error{color:#8a3f29}
+.book-page{padding-block:1.85rem;line-height:1.73}
+.book-page>p,.book-page>label{display:block;margin-top:1rem}
+.book-page>label{font-weight:620}
+.book-page textarea{margin-top:.45rem;font-weight:430}
+.book-page>h3{margin-top:1.6rem}
+.book-page details{margin-top:.88rem}
+.book-page summary{font-size:.98rem;font-weight:620;color:var(--green);padding:.6rem 0}
+.talk-guide,.talk-memory{margin-block:1.1rem .3rem;border-left:2px solid #b08e5a;padding-left:1rem;line-height:1.72}
+.talk-guide details{margin-top:.4rem}
+.talk-memory p,.talk-guide details p{margin-top:.4rem}
+.talk-entry{border-block-start:1px solid var(--line);padding-top:1.3rem;margin-top:1.35rem}
+.talk-entry .previous,.old-version{margin-top:.55rem;font-size:.97rem;color:#556359}
+.talk-entry .old-version{padding-top:12px;color:#785a34}
+.talk-entry .talk-you{margin-top:.75rem}
+.listening .full{display:flex;width:100%;margin-top:1rem}
+.talk-next .go-pair,.redo{text-decoration:underline;text-underline-offset:5px}
+.talk-next .go-pair{margin-top:6px}
+@media(max-height:710px){
+ .talk-question{padding:1rem 0 1.14rem}
+ .talk-meta{margin-bottom:.7rem}
+ .talk-goal{margin-top:1rem;padding:.82rem 1rem}
+ .talk-goal p,.talk-goal h3{font-size:.94rem}
+ .talk-notice,.talk-limit{font-size:.84rem}
+ .talk-notice{margin-top:.88rem}
+ .talk-question h2{font-size:1.32rem}
+ .talk-notice p+p{margin-top:.22rem}
+}
+@media(max-height:480px){
+ .talk-foot small{display:none}
+ .talk-compose textarea{height:49px}
+ .talk-bar{padding-block:0}
+ .talk-tools{margin:0}
+}
+@media(prefers-reduced-motion:no-preference){.talk-child.new-line,.pair-content,.book-page{animation:pr-arrive .33s ease-out both}}
+@media(max-height:735px){.compare-page .mind-thought{min-height:0}}
+.picture-extra{border-bottom:1px solid var(--line);font-size:.93rem;padding-bottom:.7rem}
+.picture-extra>button{min-height:46px;color:var(--green);display:flex;align-items:center;gap:.4rem}
+.picture-extra .reaction-shot{height:185px;margin:10px auto 0;border-radius:12px;max-width:340px}
+.picture-extra>p{color:#636c63;margin-bottom:4px}
+.pr-remind{border-bottom:1px solid var(--line);padding:8px 0 17px;color:#55645b;font-size:.99rem}
+.pr-remind b{color:var(--green);display:block;margin-bottom:4px}
+.practice .pr-answer{padding-top:18px}
+.practice .pr-quiet[hidden],.practice .pr-feedback[hidden]{display:none}
+.practice .pr-listen-first{margin-top:1.2rem;color:#526a5a;padding-top:1rem;border-top:1px solid var(--line);font-size:.98rem}
+.training-paths{padding-bottom:0}
+.training-paths .link-list{margin-top:2px}
+.training-paths .link-list b{font-size:1.02rem}
+@media(min-width:920px){body.pairing{background:#eceee8}.pair{background:var(--paper)}}

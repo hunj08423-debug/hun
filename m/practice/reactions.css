@@ -1,0 +1,110 @@
+/* The child's face, the scene and the reply share the same frame in practice and comparison. */
+.reaction-invite{display:flex;align-items:center;gap:16px;padding:16px 0 19px;border-bottom:1px solid var(--line)}
+.reaction-stack{display:flex;flex:none;isolation:isolate}
+.reaction-stack img{height:43px;width:43px;object-fit:cover;object-position:50% 41%;border:2px solid var(--paper);border-radius:50%}
+.reaction-stack img+img{margin-left:-13px}
+.reaction-invite b{color:var(--green);font-size:1.06rem}
+.reaction-invite small{display:block;font-size:.89rem;color:#57665f;margin-top:.15rem}
+.comparing #dock,.comparing #top{display:none}
+body.comparing{padding:0;background:#eceee8}
+.compare-page{max-width:540px;min-height:100dvh;background:var(--paper);margin-inline:auto;--pad:clamp(18px,5vw,29px)}
+.compare-bar{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;justify-items:center;color:var(--green);padding:calc(6px + env(safe-area-inset-top)) 10px 6px;border-bottom:1px solid var(--line)}
+.compare-bar h1{font-size:1.03rem;letter-spacing:-.03em}
+.compare-bar .save{position:relative;inset:auto;color:var(--green)}
+.compare-bar .save:before{display:none}
+.reaction-deck{line-height:1.58}
+.deck-caption{padding:14px var(--pad) 10px}
+.scene-picker{display:inline-flex;align-items:center;gap:5px;min-height:42px;cursor:pointer;position:relative;margin-top:-8px;color:#825c26;font-size:.95rem;font-weight:670;letter-spacing:-.035em}
+.scene-picker svg{stroke-width:2}
+.scene-picker select{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;appearance:none;font-size:1rem}
+.scene-picker:focus-within{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+.deck-caption h2,.practice .deck-caption h2{font:700 clamp(1.22rem,5.7vw,1.52rem)/1.45 var(--serif);color:var(--green);letter-spacing:-.045em;outline:none;text-wrap:pretty}
+.mind-box{margin:0 var(--pad) .94rem}
+.mind-switch{display:flex;align-items:stretch;gap:6px}
+.mind-switch button{flex:1;min-height:42px;font-weight:580;color:#52645c;border:1px solid #d4d9cf;font-size:.92rem;border-radius:10px;background:#fffdf9;letter-spacing:-.04em}
+.mind-switch button[aria-pressed=true]{background:var(--green);color:var(--paper);border-color:var(--green)}
+.mind-thought{display:flex;gap:.62rem;color:#53645b;font-size:.94rem;margin-top:.7rem;line-height:1.5;letter-spacing:-.025em;overflow-wrap:anywhere}
+.mind-thought b{color:#7e5d2a;font-weight:625;flex:none}
+.compare-page .mind-thought{min-height:2.9em}
+.reaction-shot{height:clamp(206px,min(35dvh,69vw),360px);width:100%;position:relative;isolation:isolate;overflow:hidden;background:#e1e5d9;flex:none}
+.reaction-shot[hidden]{display:none}
+.reaction-shot .expression{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.reaction-shot:is([data-portrait=pet],[data-portrait=hypo]) img{object-position:50% 35%}
+.reaction-shot figcaption{display:flex;align-items:end;justify-content:space-between;position:absolute;inset:auto 0 0;padding:38px var(--pad) 12px;color:white;background:linear-gradient(transparent,#1018129e);text-shadow:0 1px 5px #0008}
+.reaction-shot figcaption strong{font-size:.9375rem;letter-spacing:-.025em;font-weight:620}
+.reaction-shot figcaption small{color:#fffefa;font-size:.78rem;font-weight:460}
+.react-tabs{display:flex;gap:0;padding-inline:var(--pad);border-bottom:1px solid var(--line)}
+.react-tabs button{flex:1;padding:0 1px;position:relative;min-height:50px;color:#617169;font-size:.98rem;font-weight:540}
+.react-tabs [aria-pressed=true]{color:var(--green);font-weight:740}
+.react-tabs [aria-pressed=true]:after{content:"";position:absolute;inset:auto 4px -1px;height:3px;background:var(--green)}
+.reaction-copy{padding:0 var(--pad) calc(22px + env(safe-area-inset-bottom))}
+.spoken-pair{padding:17px 0}
+.spoken-pair h3,.deck-caption h3{color:#80602d;font-size:.9rem;letter-spacing:-.02em;font-weight:650;margin:0 0 5px}
+.spoken-pair .teacher-line p{font-size:1rem;line-height:1.62;letter-spacing:-.022em;color:#283b33}
+.spoken-pair .child-line{margin-top:15px;padding-left:14px;border-left:3px solid #b8c8b6}
+.spoken-pair .child-line h3{color:var(--green)}
+.spoken-pair .child-line p{font:700 1.165rem/1.6 var(--serif);letter-spacing:-.04em;color:var(--green)}
+.stage-line{display:block;font-weight:550;font-size:1.03rem;line-height:1.72;color:#495b53;letter-spacing:-.025em;font-family:"Note Sans KR",sans-serif}
+.react-coach{border-block:1px solid var(--line)}
+.react-coach summary{display:flex;align-items:center;justify-content:space-between;list-style:none;min-height:50px;color:var(--green);font-size:.98rem;font-weight:640}
+.react-coach summary::-webkit-details-marker{display:none}
+.react-coach summary:after{content:'＋'}
+.react-coach[open] summary:after{content:'−'}
+.react-coach p{font-size:1rem;line-height:1.7;padding:0 0 18px}
+.direct-practice{margin-top:18px;display:flex;width:100%}
+.react-foot{margin-top:17px;font-size:.875rem;color:#5a6962}
+.practice .mind-box{margin:16px 0 5px}
+.practice .mind-thought{margin-top:.7rem}
+.practice .earlier-line{padding:0 0 1rem;border-bottom:1px solid var(--line);margin-bottom:1.1rem;color:#596960;font-size:.95rem}
+.practice .earlier-line .stage-line{font-size:.95rem}
+.practice[data-step=reply] .pr-content{padding-top:.73rem}
+.practice[data-step=reply] .pr-answer{margin-top:0;animation-delay:0s}
+.practice .reply-label{display:flex;align-items:center;justify-content:space-between;margin-bottom:.35rem;min-height:35px}
+.practice .reply-label .pr-person{margin:0}
+.practice .pr-answer h2{font-size:clamp(1.22rem,5.05vw,1.42rem)}
+.practice .pr-answer .pr-link{font-size:.93rem}
+.practice .pr-quiet{display:flex;align-items:center;justify-content:space-between;margin:1.25rem 0;gap:16px;min-height:58px;border-top:1px solid var(--line)}
+.pr-quiet span{display:flex;gap:6px;margin-left:3px}
+.pr-quiet i{border-radius:50%;background:#ad864b;width:5px;height:5px}
+.practice .pr-feedback .pr-note{margin-top:1.18rem;outline-offset:3px}
+.practice[data-step=reply] .pr-actions{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:var(--paper);box-shadow:0 -12px 12px var(--paper);margin:14px 0 0}
+.practice[data-step=reply] .pr-content{padding-bottom:0}
+.practice .back-choice{display:flex;justify-content:center;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:3}
+.practice[data-step=alternatives] .pr-progress{display:none}
+.practice[data-step=alternatives] .reaction-copy{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+@keyframes quiet{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes curtain{from{opacity:.18}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .expression{animation:curtain .32s both ease-out}
+ .practice[data-step=reply]:not(.instant-reply) .expression{animation-duration:.52s}
+ .practice[data-step=reply]:not(.instant-reply) .pr-answer h2{animation:pr-arrive .48s .52s both}
+ .practice .pr-quiet i{animation:quiet 1.3s ease-in-out 3}
+ .practice .pr-quiet i:nth-child(2){animation-delay:.18s}
+ .practice .pr-quiet i:nth-child(3){animation-delay:.36s}
+ .spoken-pair .child-line{animation:pr-arrive .3s ease-out both}
+ .mind-switch button{transition:color .18s,background .18s}
+}
+@media(max-height:735px){
+ .compare-page .reaction-shot{height:min(32dvh,61vw)}
+ .compare-bar{padding-block:calc(3px + env(safe-area-inset-top)) 3px}
+ .deck-caption{padding-block:8px}
+ .mind-box{margin-bottom:.54rem}
+ .mind-thought{margin-top:7px;font-size:.89rem}
+ .mind-switch button{min-height:40px}
+ .react-tabs button{min-height:45px}
+ .spoken-pair{padding:13px 0}
+ .spoken-pair .child-line{margin-top:11px}
+ .practice[data-step=reply] .reaction-shot{height:min(32dvh,65vw)}
+ .practice[data-step=reply] .pr-content{padding-top:6px}
+ .practice .pr-feedback .pr-note{padding:14px;margin-top:1rem}
+}
+@media(max-width:355px){
+ .mind-switch{gap:4px}.mind-switch button{font-size:.857rem}
+ .react-tabs button{font-size:.91rem}
+ .reaction-stack img{width:34px;height:34px}
+ .reaction-invite{gap:12px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .practice[data-step=reply] .reaction-shot,.compare-page .reaction-shot{height:55dvh;width:75%;max-width:370px;margin:auto}
+ .practice[data-step=reply] .pr-actions{position:static}
+}
