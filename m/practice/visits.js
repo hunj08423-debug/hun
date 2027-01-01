@@ -327,13 +327,13 @@
 
   function fieldHeader(p){
     const pic=p.gallery?.[0];
-    const context=({colmar:'콜마르 시가지',songam:'점자 안내판 예시',gongsaeng:'유달산 풍경',haman:'AI 그림',sorokdo:'소록도 해안',potsdam:'궁전 전경'})[p.id];
+    const context=({soongsil:'연세대 소장본',history:'예수성교전서',bskorea:'누가복음전서',colmar:'콜마르 시가지',songam:'점자 안내판 예시',gongsaeng:'유달산 풍경',haman:'AI 그림',sorokdo:'소록도 해안',potsdam:'궁전 전경'})[p.id];
     // The place data carries one licensed photo or none. Keep its credit and description together.
     const photo=pic?`<button type="button" class="v-landscape" data-zoom="${h(pic.src)}" aria-label="${p.ai?'그림':'사진'} 크게 보기">
       <img src="${h(pic.src)}" alt="${h(pic.cap||p.name)}" style="object-position:${h(pic.pos||'center')}">
-      <span>${icon('expand',20)}</span></button>`:'';
+      <span>${icon('expand',20)}${pic.contain?' 사진 크게 보기':''}</span></button>`:'';
     const fallback=`<div aria-hidden="true" class="v-relief">${bookMark(p)}</div>`;
-    return `<div class="v-postcard${pic?'':' v-no-photo'}">
+    return `<div class="v-postcard${pic?.contain?' full-place':''}${pic?'':' v-no-photo'}">
       ${photo||fallback}
       <div class="v-over"><div class="v-territory">${icon('pin',18)}${h(p.area)}${context?' · '+h(context):''}</div>
       <h1>${h(p.name)}</h1></div>

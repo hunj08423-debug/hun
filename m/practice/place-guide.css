@@ -1,0 +1,84 @@
+/* A place is selected on the map before its list is shown. */
+.place-atlas{margin-block:0 2rem;display:grid;align-items:start;gap:14px}
+.atlas-side,.atlas-list{min-width:0;scroll-margin-top:12px}
+.atlas-tools,.atlas-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.atlas-tools{margin:0 0 8px;color:var(--green);font-weight:680}
+.atlas-tools label,.atlas-tools button,.atlas-heading button{display:inline-flex;align-items:center;min-height:44px;gap:6px}
+.atlas-tools button,.atlas-heading button{font-size:.94rem}
+.atlas-tools button .ico{transform:rotate(-90deg)}
+.atlas-tools button[aria-pressed=true]{color:#815814;text-decoration:underline;text-underline-offset:6px}
+.atlas-tools label{position:relative}
+.atlas-tools select{appearance:none;background:transparent;border:none;border-radius:0;padding:0 23px 0 0;min-height:44px;cursor:pointer;field-sizing:content;max-width:100%}
+.atlas-tools label .ico{position:absolute;right:1px;pointer-events:none}
+.place-map{width:100%;max-width:438px;min-height:max(376px,21rem);aspect-ratio:.9;position:relative;margin:auto;isolation:isolate}
+.place-map:before{content:"";position:absolute;inset:0 -4%;background:radial-gradient(ellipse closest-side at 50% 50%,#e4f0eb 0%,#e9f3ed 64%,transparent 100%);z-index:-1}
+.atlas-land{position:absolute;width:100%;height:100%;inset:0}
+.atlas-land [data-land]{fill:#dfdfd7;stroke:var(--paper);stroke-width:2;stroke-linejoin:round}
+.atlas-land .available{fill:#b7d1bd;cursor:pointer}
+.atlas-land .chosen{fill:var(--green);cursor:pointer}
+.atlas-isle{fill:#99b7a4}
+.atlas-north{color:#9c793f;fill:currentColor;font:600 14px var(--serif)}
+.atlas-waves{stroke:#90b2a6;stroke-width:1.7;fill:none;stroke-linecap:round}
+.atlas-islands{position:absolute;top:26%;right:1.5%;font-size:max(12px,.78rem);font-weight:500;color:#475e54}
+.region-pin{position:absolute;transform:translate(-50%,-50%);min-width:clamp(45px,12vw,53px);min-height:clamp(45px,12vw,53px);padding:3px 6px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;background:#fffef8;border:1.3px solid #729686;border-radius:99px;color:#173b30;font-size:clamp(.88rem,3.65vw,.97rem);font-weight:700;line-height:1.16;box-shadow:0 2px 5px #15312516;white-space:nowrap}
+.region-pin b{font-size:.92em;line-height:1.1;color:#496854;font-variant-numeric:tabular-nums;font-weight:580}
+.region-pin[aria-pressed=true]{background:var(--green);color:white;border:2px solid #fffbeb;box-shadow:0 0 0 2px var(--green),0 3px 7px #203d3633}
+.region-pin[aria-pressed=true] b{color:#ffe2a1}
+.region-pin:disabled{background:#f5f4ee;color:#75796f;border-color:#c9cbc5;box-shadow:none;cursor:default}
+.region-pin:disabled b{color:inherit}
+.region-pin:active{transform:translate(-50%,-50%) scale(.976)}
+.region-pin:focus-visible{z-index:1;outline-offset:4px}
+.atlas-heading{margin:0 0 12px;min-height:44px}
+.atlas-heading h2{font:700 1.56rem/1.35 var(--serif);color:var(--green)}
+.atlas-heading h2:focus{outline:none}
+.atlas-heading h2 span{font:550 1rem 'Note Sans KR',sans-serif;color:#53665d}
+.atlas-heading button{font-weight:640;color:#435e52}
+.atlas-heading button svg{transform:rotate(180deg)}
+.atlas-rows{display:grid;gap:0 24px}
+.atlas-rows .row{align-self:stretch}
+.atlas-rows .row-data small{color:#58665f}
+.atlas-rows>.row:first-child{grid-column:1/-1;display:block;position:relative;padding-top:0;--view:clamp(154px,48vw,242px)}
+.atlas-rows>.row:first-child .row-main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.atlas-rows>.row:first-child .mini{display:block;width:100%;height:var(--view);border-radius:14px}
+.atlas-rows>.row:first-child .row-data{padding-right:42px}
+.atlas-rows>.row:first-child b{font:700 1.23rem/1.45 var(--serif);text-wrap:balance}
+.atlas-rows>.row:first-child .save{position:absolute;top:calc(var(--view) + 8px);right:0}
+.mini.place-whole,.atlas-rows>.row:first-child .mini.place-whole{display:block;border-radius:0;background:#f0efe6}
+.mini.place-whole img{object-fit:contain}
+.atlas-rows>.row:first-child .mini.place-whole{height:auto}
+.atlas-rows>.row:first-child .mini.place-whole img{height:auto;max-height:clamp(214px,60vw,292px)}
+.atlas-rows>.row:first-child:has(.place-whole) .save{top:auto;bottom:16px}
+@media(hover:hover){
+ .region-pin:not(:disabled):hover{outline:2px solid var(--gold);outline-offset:2px}
+ .atlas-land .available:hover{fill:#96bea6}
+}
+@media(max-width:839px){
+ .place-shelf .page-h{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;margin:0}
+ .place-shelf .inputbox{margin-top:7px;height:47px}
+ .place-shelf .selector{margin:6px 0 7px}
+ .place-atlas{max-width:555px;margin-inline:auto}
+}
+@media(min-width:840px){
+ .place-atlas{grid-template-columns:minmax(336px,40%) minmax(0,1fr);gap:clamp(32px,5vw,70px)}
+ .atlas-side{position:sticky;top:calc(90px + env(safe-area-inset-top))}
+ .atlas-heading button{display:none}
+ .place-shelf #results{scroll-margin-top:10px}
+ .atlas-rows>.row:first-child{--view:clamp(205px,19vw,264px)}
+ .region-pin{font-size:.96rem;min-height:50px;min-width:50px}
+ .atlas-heading h2{font-size:1.7rem}
+}
+@media(min-width:1120px){.atlas-rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:369px){
+ .atlas-tools{font-size:.92rem}
+ .region-pin{min-width:44px;min-height:44px;padding-inline:4px;font-size:max(14px,.8rem)}
+ .atlas-islands{right:-2%;font-size:12px}
+}
+@media(min-width:840px) and (max-height:620px){.atlas-side{position:static}.atlas-heading button{display:inline-flex}}
+/* Preserve the entire photo and keep its title and controls off the image. */
+.v-field .v-postcard.full-place{display:block;background:#f2f1e9;border-radius:0}
+.v-field .full-place .v-landscape{display:block;height:auto;min-height:0}
+.v-field .full-place .v-landscape img{position:static;height:auto;max-height:55dvh;object-fit:contain}
+.v-field .full-place .v-landscape::after{display:none}
+.v-field .full-place .v-over{background:var(--green);text-shadow:none;padding:15px 64px 20px var(--field-pad);position:relative}
+.v-field .full-place>.save{top:auto;bottom:16px;left:auto;right:12px}
+.v-field .full-place .v-landscape>span{position:static;width:auto;display:flex;gap:6px;padding:4px 14px;height:44px;border-radius:0;background:#f2f1e9;color:#1b493d;font-weight:650;font-size:.95rem;backdrop-filter:none}

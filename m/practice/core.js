@@ -118,7 +118,7 @@ function row(t,x,sub=''){
  const pic=picture?{img:picture.thumb||picture.photo,pos:'50% 36%'}:x;
  const el=t==='q'?'button':'a';
  return `<article class="row"><${el} class="row-main" ${t==='q'?`data-practice="${x.id}"`:`href="#${t}/${x.id}"`}>
- <span class="mini">${pic.img?imageFor(pic):icon(t==='q'?'chat':'pin',25)}</span><span class="row-data"><b>${esc(title)}</b><small>${esc(by)}</small></span></${el}>${saveButton(t,x.id)}</article>`;
+ <span class="mini${t==='place'&&x.contain?' place-whole':''}">${pic.img?imageFor(pic):icon(t==='q'?'chat':'pin',25)}</span><span class="row-data"><b>${esc(title)}</b><small>${esc(by)}</small></span></${el}>${saveButton(t,x.id)}</article>`;
 }
 function footer(){
  return `<footer><p>그림과 질문 노트</p><div>교회학교 선생님을 위한 대화 연습과 절기 활동을 담았습니다. 감수 전 자료이니 교회에서 쓰기 전에 목회자와 함께 살펴보세요.</div><button data-sheet="info">이용 안내와 출처</button> <a href="../?classic=1">이전 화면</a> <a href="../../index.html" data-desktop>PC 화면으로 보기</a></footer>`;

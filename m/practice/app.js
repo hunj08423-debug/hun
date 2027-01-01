@@ -242,10 +242,11 @@ function openSheet(kind,back=false){
  sheet.querySelector('header b').focus({preventScroll:true});
 }
 function zoom(src,alt){
- // The mobile collection uses the same assets directory on its dedicated media host.
+ // The original place guide also serves photos for the mobile place cards.
  const media='https://christculture-note-media.skippingtruffle.chatgpt.site/';
  const asset=src.startsWith(media)?src.slice(media.length):src;
- if(!/^assets\/[\w-][\w.-]*\.(?:webp|jpe?g|png|gif|avif)$/i.test(asset))return;
+ const placePhoto=src.startsWith('https://christculture.net/_read/n/img/')&&S.places.some(p=>p.gallery?.[0]?.src===src);
+ if(!placePhoto&&!/^assets\/[\w-][\w.-]*\.(?:webp|jpe?g|png|gif|avif)$/i.test(asset))return;
  viewer.innerHTML=`<div class="zoom-tools"><button class="icon-btn" aria-label="축소" data-scale="-1">${icon('minus')}</button><button class="icon-btn" aria-label="확대" data-scale="1">${icon('plus')}</button><button class="icon-btn" aria-label="그림 닫기" data-dismiss>${icon('close')}</button></div><div class="zoom-scroll"><img src="${esc(src)}" alt="${esc(alt||'확대한 그림')}"></div>`;
  const image=viewer.querySelector('.zoom-scroll img');
  image.onerror=()=>{

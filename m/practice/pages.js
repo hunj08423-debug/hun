@@ -153,7 +153,6 @@ function seasonChoices(active){
 const names={all:'전체',q:'질문',art:'그림',event:'활동',place:'장소'};
 const searchState={text:'',filters:{}};
 function getGroups(t){
- if(t==='place')return S.regions.map(r=>r.name);
  if(t==='art')return ['절기 대표작',...Object.values(S.courses).map(s=>s.title)];
  if(t==='q')return [...new Set(Q.scenes.map(s=>s.group))];
  if(t==='event')return [...new Set(S.activities.flatMap(s=>s.tags))];
@@ -167,15 +166,16 @@ function browse(t='all'){
  if(!Object.hasOwn(names,t))t='all';
  const filter=getGroups(t);
  const active=searchState.filters[t]||'';
- return `<div class="container shelf"><h1 class="page-h">둘러보기</h1>
- <label class="inputbox">${icon('search',21)}<input id="query" type="search" autocomplete="off" value="${esc(searchState.text)}" placeholder="질문, 그림, 활동, 장소 검색" aria-label="검색어"></label>
+ return `<div class="container shelf${t==='place'?' place-shelf':''}"><h1 class="page-h">둘러보기</h1>
+ <label class="inputbox">${icon('search',21)}<input id="query" type="search" autocomplete="off" value="${esc(searchState.text)}" placeholder="${t==='place'?'국내·해외 장소나 지역 검색':'질문, 그림, 활동, 장소 검색'}" aria-label="검색어"></label>
  <div class="selector">${Object.entries(names).map(([k,v])=>`<a href="#browse/${k}" ${t===k?'aria-current="page"':''}>${v}</a>`).join('')}</div>
  ${filter.length?`<div class="scroll-x filters">${['',...filter].map(v=>`<button data-filter="${esc(v)}" aria-pressed="${active===v}">${esc(v||'전체')}</button>`).join('')}</div>`:''}
  <div id="results">${results(t)}</div>
  <section>${hx('더 찾아보기')}${linkList([['book','자료 길잡이',orig+'library.html#all','책 · 영상 · 강의'],['camera','공과책 사진이나 장절로 찾기',orig+'lesson.html']])}</section>${footer()}</div>`;
 }
 function results(t='all'){
- const search=searchState.text.trim().toLowerCase().split(/\s+/).filter(Boolean), sel=searchState.filters[t]||'';
+ const search=searchState.text.trim().toLowerCase().split(/\s+/).filter(Boolean), sel=t==='place'?'':searchState.filters[t]||'';
+ if(t==='place'&&!search.length)return PlaceGuide.list(searchState.filters);
  let out='';
  for(let [k,items] of Object.entries(groups)){
   if(t!=='all'&&t!==k)continue;
