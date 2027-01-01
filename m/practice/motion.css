@@ -1,0 +1,56 @@
+/* Short, interruptible movements for the mobile note. */
+@media screen and (max-width:839px) and (prefers-reduced-motion:no-preference){
+  @keyframes note-enter{from{opacity:0;transform:translateX(var(--arrive))}to{opacity:1;transform:none}}
+  @keyframes note-leave{from{opacity:1;transform:none}to{opacity:0;transform:translateX(var(--depart))}}
+  @keyframes note-rise{from{opacity:.35;translate:0 7px}to{opacity:1;translate:0 0}}
+
+  /* The bar stays put while the tab contents move in the direction of travel. */
+  html[data-dock-move]{--arrive:16px;--depart:-9px}
+  html[data-dock-move=previous]{--arrive:-16px;--depart:9px}
+  html[data-dock-move] #dock{view-transition-name:note-dock}
+  html[data-dock-move] #top{view-transition-name:note-top}
+  html[data-dock-move]::view-transition{pointer-events:none}
+  html[data-dock-move]::view-transition-group(*){animation-duration:220ms;animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+  html[data-dock-move]::view-transition-old(root){animation:note-leave 210ms cubic-bezier(.2,.68,.28,1) both;mix-blend-mode:plus-lighter}
+  html[data-dock-move]::view-transition-new(root){animation:note-enter 210ms cubic-bezier(.2,.68,.28,1) both;mix-blend-mode:plus-lighter}
+
+  /* Only affect fresh content. The original countdown, player and swipe timing remain intact. */
+  .sv-turn:not([hidden]),.sv-fold[open]>div,.fw-mine,.fw-busy,.fw-stop,
+  .fl-card[aria-hidden=false] .fl-caption,#sheet[open] .simple-menu{animation:note-rise 240ms cubic-bezier(.2,.72,.25,1)}
+  .fl-card .fl-art img{transition:scale 330ms cubic-bezier(.2,.72,.25,1)}
+  .fl-card[aria-hidden=true] .fl-art img{scale:1.035}
+  #dock a,.jr-entry,.row-main,.fl-card,.mt-launch,.fw-choices,.fw-collar,.pr-option,.icon-btn,.btn{
+    transition:transform 150ms ease-out,opacity 150ms ease-out
+  }
+  :is(#dock a,.jr-entry,.row-main,.fl-card,.mt-launch,.fw-collar):active{transform:scale(.983);opacity:.86;transition-duration:65ms}
+
+  /* Dialog.close still releases focus and unlocks the page immediately. */
+  @supports (transition-behavior:allow-discrete) and (overlay:auto){
+    dialog:is(.practice,#sheet,#viewer){
+      --lift:18px;
+      opacity:0;translate:0 var(--lift);pointer-events:none;
+      transition:opacity 145ms ease-in,translate 145ms ease-in,display 145ms allow-discrete,overlay 145ms allow-discrete
+    }
+    dialog#sheet{--lift:28px}
+    dialog#viewer{--lift:0px}
+    dialog:is(.practice,#sheet,#viewer)[open]{
+      opacity:1;translate:0 0;pointer-events:auto;
+      transition:opacity 190ms ease-out,translate 260ms cubic-bezier(.2,.76,.22,1);
+      animation:none
+    }
+    dialog:is(.practice,#sheet,#viewer)::backdrop{
+      opacity:0;transition:opacity 145ms ease-out,display 145ms allow-discrete,overlay 145ms allow-discrete
+    }
+    dialog:is(.practice,#sheet,#viewer)[open]::backdrop{opacity:1}
+    @starting-style {
+      dialog:is(.practice,#sheet,#viewer)[open]{opacity:0;translate:0 var(--lift)}
+      dialog:is(.practice,#sheet,#viewer)[open]::backdrop{opacity:0}
+    }
+  }
+  @supports not ((transition-behavior:allow-discrete) and (overlay:auto)){
+    dialog.practice[open],#viewer[open]{animation:note-rise 210ms ease-out}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-dock-move]::view-transition-group(*),html[data-dock-move]::view-transition-new(*),html[data-dock-move]::view-transition-old(*){animation:none!important}
+}

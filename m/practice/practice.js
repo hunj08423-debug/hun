@@ -50,7 +50,12 @@
     document.documentElement.classList.add('pr-lock');
     root.showModal();
     try {
-      if (history.state?.practiceId !== id) history.pushState({...history.state,practiceId:id,firstMode,initialMind:mind},'');
+      if (history.state?.practiceId !== id) {
+        // A tab may have been scrolled since the previous route was visited.
+        // Restore the row under the dialog instead of jumping to an older offset.
+        history.replaceState({...history.state,y:window.scrollY},'');
+        history.pushState({...history.state,practiceId:id,firstMode,initialMind:mind},'');
+      }
       pushed = true;
     } catch { /* A file preview may disallow history entries. */ }
 
@@ -69,7 +74,11 @@
       stop();
       drafts.length = picks.length = 0;
       if (root.open) root.close();
-      root.remove();
+      // The modal closes immediately. Let supporting browsers paint the short
+      // top-layer fade before detaching the closed, noninteractive element.
+      const exit=root.getAnimations?.().find(a=>a.transitionProperty==='opacity');
+      if(exit)exit.finished.then(()=>root.remove(),()=>root.remove());
+      else root.remove();
       document.documentElement.classList.remove('pr-lock');
       if(firstMode==='day-after-opening'&&!document.querySelector('#dock a'))render();
       if (oldFocus?.isConnected) oldFocus.focus({preventScroll:true});

@@ -3,14 +3,79 @@ const byPath=()=>/\/feel(?:\.html)?\/?$/.test(location.pathname)?'seasons':'toda
 function route(){return (location.hash.slice(1)||byPath()).split('/')}
 const sheet=$('#sheet'),viewer=$('#viewer');
 let msgTimer, lastTab='';
+// Keep media playback and focus changes synchronous. Only the four dock tabs
+// use a browser snapshot. The mobile page still works without motion support.
+const NoteMotion=(()=>{
+ const enabled=matchMedia('(max-width: 839px) and (prefers-reduced-motion: no-preference)');
+ const html=document.documentElement;
+ let transition,observer;
+ const seenImages=new Set();
+ function stop(){
+   transition?.skipTransition();
+   transition=null;
+   delete html.dataset.dockMove;
+ }
+ function tab(hash,reset){
+   const from=tabs.findIndex(([id])=>id===lastTab);
+   const to=tabs.findIndex(([id])=>hash==='#'+id);
+   if(!enabled.matches||!document.startViewTransition||from<0||to<0||from===to)return go(hash,reset);
+   stop();
+   html.dataset.dockMove=to>from?'next':'previous';
+   const tx=transition=document.startViewTransition(()=>{
+     if(transition===tx)go(hash,reset);
+   });
+   // Skipping on the next tap rejects ready even when the navigation succeeded.
+   tx.ready.catch(()=>{});
+   const finish=()=>{
+     if(transition===tx){transition=null;delete html.dataset.dockMove}
+   };
+   tx.finished.then(finish,finish);
+ }
+ function enter(page,back=false){
+   observer?.disconnect();
+   if(!enabled.matches||!Element.prototype.animate)return;
+   const main=$('#main');
+   const appear=(el,y,duration,opacity)=>el?.animate([
+     {opacity,translate:'0 '+y+'px'},{opacity:1,translate:'0 0'}
+   ],{duration,easing:'cubic-bezier(.2,.72,.25,1)'});
+   if(!transition&&page!=='first-word'){
+     // Animate the actual panel, never an ancestor of fixed video controls.
+     for(const el of main.children)appear(el,back?-6:9,back?185:235,.55);
+   }
+   if(page!=='today'||!('IntersectionObserver' in window))return;
+   // Start just outside the screen. Nothing is hidden while waiting for scroll.
+   observer=new IntersectionObserver((entries,io)=>{
+     for(const entry of entries){
+       if(!entry.isIntersecting)continue;
+       io.unobserve(entry.target);
+       if(enabled.matches&&entry.target.isConnected&&entry.boundingClientRect.top>innerHeight*.86)
+         appear(entry.target,10,300,.62);
+     }
+   },{rootMargin:'0px 0px 36px'});
+   main.querySelectorAll('.container > section').forEach(el=>observer.observe(el));
+ }
+ // Large, uncached illustrations used to appear abruptly after the text.
+ document.addEventListener('load',({target:img})=>{
+   if(!enabled.matches||!(img instanceof HTMLImageElement)||!img.animate||
+      !img.matches('.home .mural,.sv-picture img,.jr-hero img,.pr-photo img,.fl-art img,.fl-photo'))return;
+   if(seenImages.has(img.currentSrc)||!img.isConnected)return;
+   seenImages.add(img.currentSrc);
+   img.animate([{opacity:.35},{opacity:1}],{duration:285,easing:'ease-out'});
+ },true);
+ enabled.addEventListener?.('change',()=>{if(!enabled.matches){stop();observer?.disconnect()}});
+ window.addEventListener('pagehide',stop);
+ return {tab,enter,stop};
+})();
 function toast(s){
  let m=$('#message'); m.textContent=s;m.classList.add('on');clearTimeout(msgTimer);msgTimer=setTimeout(()=>m.classList.remove('on'),2000)
 }
-function render(){
+function render(back=false){
  Film.unmount();
  Mentor.unmount();Steps.unmount();Journey.unmount();
  Talk.unmount();
  const [t,id]=route();
+ const moved=$('#main').dataset.screen!==t;
+ $('#main').dataset.screen=t;
  const tab=({seasons:'seasons',notes:'notes',browse:'browse',art:'browse',place:'browse',event:'browse',stamps:'notes',course:'seasons'})[t]||'today';
  const prior=history.state?.source;
  const active=['art','event','place'].includes(t)&&prior?prior:tab;
@@ -22,6 +87,7 @@ function render(){
  document.body.classList.toggle('mentor-open',t==='training'||(t==='mentor'&&Mentor.has(id))||(t==='steps'&&!!Steps.find(id)));
  document.body.classList.toggle('first-word-mode',t==='first-word');
  if(t==='first-word'){
+   NoteMotion.enter(t);
    document.title='나의 첫마디 · 그림과 질문 노트';
    FirstWord.mount($('#main'));
    return;
@@ -46,6 +112,7 @@ function render(){
  if(t==='film'&&Film.has(id))Film.mount(id);
  if(t==='talk'&&scene(id))Talk.mount(id);
  guideArt();
+ if(moved)NoteMotion.enter(t,back);
  const title=t==='talk'&&scene(id)?scene(id).name+'의 질문':$('#main h1')?.innerText||'';
  document.title=(t==='today'?'질문과 대화':t==='seasons'?'절기와 그림':title)+' · 그림과 질문 노트';
  const chosen=$('.filters [aria-pressed=true]');if(chosen)chosen.parentElement.scrollLeft=chosen.offsetLeft-chosen.parentElement.offsetLeft-12;
@@ -70,11 +137,12 @@ function go(hash,reset=false){
 }
 if('scrollRestoration'in history)history.scrollRestoration='manual';
 window.addEventListener('popstate',e=>{
+ NoteMotion.stop();
  if(viewer.open)viewer.close();if(sheet.open)sheet.close();
  if(openSceneLink())return
  if(e.state?.practiceId){practice(e.state.practiceId,e.state.firstMode==='day',e.state.firstMode,e.state.initialMind);return}
  if(e.state?.search)Object.assign(searchState,e.state.search);
- render();if($('.strip'))$('.strip').scrollLeft=e.state?.strip||0;
+ render(true);if($('.strip'))$('.strip').scrollLeft=e.state?.strip||0;
  scrollTo(0,e.state?.y||0);
 })
 const menuItems={
@@ -187,10 +255,12 @@ function syncSaved(){
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,a');if(!b){if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom)sheet.close()}return}
  const d=b.dataset,href=b.getAttribute('href');
+ NoteMotion.stop();
  if('desktop' in d){try{localStorage.setItem('qp-prefer-pc','1')}catch{}return}
  if(href?.startsWith('#')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){
   e.preventDefault();if(sheet.open)sheet.close();
   const inBrowse=b.closest('.selector')||b.closest('#results .heading');
+  if(b.closest('#dock'))return NoteMotion.tab(href,href.startsWith('#browse'));
   const startFilm=b.classList.contains('fl-card');
   go(href,href.startsWith('#browse')&&!inBrowse);
   if(b.classList.contains('mt-launch'))$('#mentor .fl-toggle')?.click();
