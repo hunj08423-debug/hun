@@ -48,14 +48,11 @@ function seasonal(which){
    const e=find('event',id);
    return row('event',e,(i?'온 교회가 함께':'우리 반에서')+' · '+shortTime(e));
  }).join('');
- const more=linkList([
-  ['art',S.courses[course].title,'#course/'+course],
-  ...(extra?[['art',S.courses[extra].title,'#course/'+extra]]:[]),
-  ['book','모든 그림 보기','#browse/art'],
-  ['calendar','한 해 행사 계획표','#notes/plan'],
-  ['pin','함께 가 볼 곳','#browse/place'],
-  ['stamp','우리 반 순례 수첩','#stamps']
- ]);
+ const relatedArt=[course,extra].filter(Boolean).map((k,i)=>{
+   const total=S.works.filter(x=>x.season===k).length;
+   const title=S.courses[k].title.replace(/(?: \d+주)? 코스$/,'');
+   return `<a class="sv-reading sv-course" href="#course/${k}">${icon('art',21)}<span>${esc(title)} 그림 ${total}점과 질문 보기${i?'':'<small>'+esc(s.line)+'</small>'}</span>${icon('down',19)}</a>`;
+ }).join('');
  return `<article class="sv" data-season-key="${key}" data-turn="${initial}">
     <header class="sv-top">
       <div><h1><i style="background:${s.bar}"></i>${esc(s.name)}</h1>${date?`<p>${date}</p>`:''}</div>
@@ -82,8 +79,8 @@ function seasonal(which){
     </div>
     <div class="sv-extras">
       <a class="sv-reading" href="#art/${a.id}">${icon('book',21)}<span>${esc(a.q)}<small>그림 해설과 성경 이야기</small></span>${icon('down',19)}</a>
-      ${fold('함께 할 활동','calendar',activities+'<a class="sv-all" href="#browse/event">모든 활동 보기'+icon('down',18)+'</a>')}
-      ${fold('다른 그림과 교사 자료','art',`<p>${esc(s.line)}</p>${more}`)}
+      ${relatedArt}
+      ${fold(s.name+'에 해 볼 활동','calendar',activities+'<a class="sv-all" href="#browse/event">모든 활동 보기'+icon('down',18)+'</a>')}
       ${fold('이용 안내와 원래 자료','note',`<button data-sheet="info">이용 안내와 출처</button>${linkList([
        ['book','징검다리 · 새해를 맞는 일곱 풍경',orig+'jinggeomdari/2027-01/','2027년 1월호'],
        ['camera','공과책 사진이나 장절로 찾기',orig+'lesson.html'],
@@ -223,22 +220,46 @@ function artwork(id){
  <p class="credits">${esc(a.credit||a.artist)} ${id==='thomas'?'성경 본문은 개역한글판입니다.':''} ${external(a.url,'원문 보기')}</p>
  </div></div>`
 }
-function notes(t='saved'){
+function notes(t){
  const track=local.saved.map(x=>x.split('/')).filter(([k,id])=>find(k,id));
- let saved=track.map(([k,id])=>row(k,find(k,id))).join('')||empty('bookmark','다시 보고 싶은 장면을 모아 보세요.','책갈피를 누르면 이 기기에 저장돼요.','둘러보기','#browse');
- let done=local.done.filter(id=>find('q',id)).map(id=>row('q',find('q',id))).join('')||empty('chat','아직 마친 연습이 없어요.','두 번의 대화를 마치면 질문이 여기에 남아요.','오늘의 질문','#today');
+ const completed=local.done.filter(id=>find('q',id));
  const trained=local.training||local.after||local.steps||local.pairCheck;
- if(trained)done=Journey.hub()+(local.done.length?done:'');
- let events=local.plans.map(id=>find('event',id)).filter(Boolean).sort((a,b)=>planDate(a).localeCompare(planDate(b)));
- let plan=events.map(x=>`<div class="planned">${row('event',x,x.name)}<div><label>활동일 <input type="date" data-event-date="${x.id}" value="${esc(planDate(x))}"></label><button data-plan="${x.id}">빼기</button></div></div>`).join('');
- plan=plan?`<p class="note-copy">예정일을 누르면 우리 반 일정에 맞게 바꿀 수 있어요.</p>${plan}<a class="btn line" href="#browse/event">${icon('plus',18)}활동 더 담기</a>`:empty('calendar','우리 반 한 해를 계획해 보세요.','활동을 골라 계획표에 담고 날짜를 정할 수 있어요.','활동 고르기','#browse/event');
- const tabList=[['saved','저장한 항목',saved],['practice','지난 연습',done],['visits','탐방 기록',t==='visits'?VisitNotes.list():''],['plan','계획표',plan]];
- return `<div class="container narrow shelf"><h1 class="page-h">내 노트</h1>
- <div class="selector note-tabs">${tabList.map(([k,label])=>`<a href="#notes/${k}" ${t===k?'aria-current="page"':''}>${label}</a>`).join('')}</div>
- ${tabList.find(([k])=>t===k)?.[2]||saved}
- <section>${linkList([['stamp','우리 반 순례 수첩','#stamps',local.stamps.length+' / 16']])}</section>
- ${t==='visits'?'':'<p class="note-copy">저장한 항목과 연습을 마친 질문은 이 브라우저에만 남아요. 직접 적은 답변은 연습을 닫을 때 사라져요.</p>'}
- ${t==='practice'&&(trained||local.done.length)?'<button class="plain" data-sheet="clear">지난 연습 지우기</button>':''}</div>`
+ const events=local.plans.map(id=>find('event',id)).filter(Boolean).sort((a,b)=>planDate(a).localeCompare(planDate(b)));
+ const titles={saved:'책갈피',practice:'연습 기록',plan:'활동 계획표',visits:'탐방 기록'};
+ if(!Object.hasOwn(titles,t)){
+   const visits=VisitNotes.count(),stamped=local.stamps.length;
+   const entry=(ic,title,copy,action,href)=>`<a class="note-entry" href="${href}">
+    ${icon(ic,23)}<span><b>${title}</b><small>${copy}</small></span>
+    <span class="note-action">${action}${icon('down',18)}</span></a>`;
+   return `<div class="container narrow shelf note-index"><h1 class="page-h">내 노트</h1>
+   <section><h2>나의 기록</h2>
+    ${entry('bookmark',titles.saved,'다시 보고 싶은 그림과 질문을 모아요.',track.length?track.length+'개':'둘러보기',track.length?'#notes/saved':'#browse')}
+    ${entry('chat',titles.practice,trained||completed.length?'지난 대화를 다시 연습해요.':'연습을 마친 질문이 여기에 모여요.',trained?'이어 보기':completed.length?completed.length+'개':'오늘의 질문',trained||completed.length?'#notes/practice':'#today')}
+   </section>
+   <section><h2>우리 반 활동</h2>
+    ${entry('calendar',titles.plan,'함께 할 활동을 고르고 날짜를 정해요.',events.length?events.length+'개':'활동 찾기',events.length?'#notes/plan':'#browse/event')}
+    ${entry('pin',titles.visits,'다녀온 곳에 한 줄 기록을 남겨요.',visits?visits+'개':'장소 찾기',visits?'#notes/visits':'#browse/place')}
+    ${entry('stamp','순례 수첩','활동이나 탐방을 마치면 도장을 찍어요.',stamped?stamped+' / '+S.stamps.length:'도장 찍기','#stamps')}
+   </section>
+   <p class="note-copy">기록은 이 기기의 브라우저에만 남아요. 연습할 때 직접 쓴 답변은 저장하지 않아요.</p></div>`;
+ }
+ let body;
+ if(t==='saved'){
+   body=track.map(([k,id])=>row(k,find(k,id))).join('')||empty('bookmark','다시 보고 싶은 장면을 모아 보세요.','책갈피를 누르면 이 기기에 저장돼요.','둘러보기','#browse');
+ }else if(t==='practice'){
+   const done=completed.map(id=>row('q',find('q',id))).join('');
+   body=(trained?Journey.hub():'')+done||empty('chat','아직 마친 연습이 없어요.','두 번의 대화를 마치면 질문이 여기에 남아요.','오늘의 질문','#today');
+ }else if(t==='visits'){
+   body=VisitNotes.list();
+ }else{
+   const plan=events.map(x=>`<div class="planned">${row('event',x,x.name)}<div><label>활동일 <input type="date" data-event-date="${x.id}" value="${esc(planDate(x))}"></label><button data-plan="${x.id}">빼기</button></div></div>`).join('');
+   body=plan?`<p class="note-copy">활동일을 누르면 우리 반 일정에 맞게 바꿀 수 있어요.</p>${plan}<a class="btn line" href="#browse/event">${icon('plus',18)}활동 더 담기</a>`:empty('calendar','우리 반 한 해를 계획해 보세요.','활동을 골라 계획표에 담고 날짜를 정할 수 있어요.','활동 고르기','#browse/event');
+ }
+ return `<div class="container narrow shelf note-detail">
+  <a class="note-home" href="#notes">${icon('down',18)}내 노트</a>
+  <h1 class="page-h">${titles[t]}</h1>${body}
+  ${t==='visits'?'':'<p class="note-copy">저장한 항목과 연습을 마친 질문은 이 브라우저에만 남아요. 직접 적은 답변은 연습을 닫을 때 사라져요.</p>'}
+  ${t==='practice'&&(trained||local.done.length)?'<button class="plain" data-sheet="clear">지난 연습 지우기</button>':''}</div>`
 }
 function stamps(){
  return `<div class="container narrow shelf">${detailHeader('내 노트')}<h1 class="page-h">우리 반 순례 수첩</h1>

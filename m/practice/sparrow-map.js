@@ -594,13 +594,18 @@ const SparrowMap=(()=>{
        add('#results .empty .btn','결과가 없을 때','전체 보기를 누르고 더 짧은 단어로 다시 찾아보세요.');
        add('#results [data-practice]','이 질문에 답해 보려면','질문을 누르면 어떤 말부터 건넬지 연습할 수 있어요.');
        add('#results [data-save]','책갈피로 모아 두기','나중에 다시 보고 싶은 항목 옆 책갈피를 눌러 보세요. 내 노트에 남아요.');
-     }else if(find('.note-tabs')){
+     }else if(find('.note-index')){
+       add('.note-index section:first-of-type','모아 둔 자료와 연습','그림이나 질문 옆의 책갈피를 누르면 여기에 모여요. 지난 연습에서는 마친 대화를 다시 해 볼 수 있어요.');
+       add('.note-entry[href="#notes/plan"],.note-entry[href="#browse/event"]','활동 날짜 정하기','활동을 골라 ‘계획표에 담기’를 누르세요. 담아 둔 활동이 있으면 여기에서 날짜를 바꿀 수 있어요.');
+       add('.note-entry[href="#notes/visits"],.note-entry[href="#browse/place"]','다녀온 곳의 기억 남기기','장소를 찾아 ‘한 줄 기록하기’를 누르세요. 남긴 기록은 여기서 다시 읽거나 고칠 수 있어요.');
+       add('.note-entry[href="#stamps"]','우리 반 도장 모으기','수첩에서 우리 반이 해 본 활동이나 다녀온 곳의 그림을 누르면 도장이 찍혀요.');
+     }else if(find('.note-detail')){
        add('.v-empty a','탐방 기록을 남기려면','장소를 고른 다음 그곳에서 ‘한 줄 기록하기’를 눌러 보세요.');
        add('.v-memory [data-walk="edit"]','기록 고치기','날짜나 한 줄 기록을 고친 다음 수정 저장을 눌러 주세요.');
        add('input[data-event-date]','활동일 정하기','날짜를 눌러 우리 반이 활동할 날을 정하세요.');
        add('.empty a.btn','목록 채우기','여기를 누르면 시작할 수 있어요. 돌아오려면 아래 메뉴에서 ‘내 노트’를 고르세요.');
        add('.row-main','저장한 항목 다시 열기','이름이나 그림을 누르면 해당 내용으로 돌아갈 수 있어요.');
-       add('.note-tabs','다른 기록 찾기','항목 이름을 눌러 지난 연습, 탐방 기록, 계획표를 바꿔 볼 수 있어요.');
+       add('.note-home','다른 기록 찾기','내 노트로 돌아가 책갈피와 지난 연습, 우리 반 활동을 볼 수 있어요.');
      }else if(find('.v-field')){
        add('.v-moment h2','함께 찾아볼 한 가지','현장에서 이 질문을 하나 건네 보세요. 각자 찾은 것을 서로 보여 주어도 좋아요.');
        add('.v-moment [data-walk="new"]','다녀온 뒤 한 줄 남기기','여기를 눌러 다녀온 날과 기억에 남은 모습을 적으세요. 저장한 기록은 이 브라우저의 내 노트에서 볼 수 있어요.');
