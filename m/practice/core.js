@@ -104,9 +104,15 @@ function strip(items,kind='art'){
 function linkList(rows){
  return `<div class="link-list">${rows.map(([ic,label,url,info])=>`<a href="${esc(url)}" ${url.startsWith('https')?'target="_blank" rel="noopener noreferrer"':''}>${icon(ic)}<b>${label}</b><span>${info||''}</span></a>`).join('')}</div>`
 }
+// Without an editorial caption, quote the last question from the opening line.
+function questionCaption(x,dialogue){
+ if(dialogue?.caption)return dialogue.caption;
+ const question=x.opening?.match(/[^.?!…？]+[?？]/g)?.at(-1)?.trim();
+ return question?'“'+question+'”':x.topic;
+}
 function row(t,x,sub=''){
  const d=t==='q'?scene(x.id):null;
- const title=t==='q'?(d?.caption||x.topic):t==='art'?x.title:t==='event'?x.short||x.name:x.name;
+ const title=t==='q'?questionCaption(x,d):t==='art'?x.title:t==='event'?x.short||x.name:x.name;
  const by=sub||(t==='q'?(d?d.who:x.name+' · '+x.grade):t==='art'?x.artist.split(',')[0]:t==='event'?[shortTime(x),x.age].filter(Boolean).join(' · '):x.area+' · '+x.line);
  const picture=t==='q'?questionPicture(x.id,d):null;
  const pic=picture?{img:picture.thumb||picture.photo,pos:'50% 36%'}:x;
