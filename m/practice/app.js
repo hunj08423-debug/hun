@@ -241,9 +241,18 @@ function openSheet(kind,back=false){
  sheet.scrollTop=0;
  sheet.querySelector('header b').focus({preventScroll:true});
 }
-function zoom(src){
- if(!/^assets\/[\w.-]+$/.test(src))return;
- viewer.innerHTML=`<div class="zoom-tools"><button class="icon-btn" aria-label="축소" data-scale="-1">${icon('minus')}</button><button class="icon-btn" aria-label="확대" data-scale="1">${icon('plus')}</button><button class="icon-btn" aria-label="그림 닫기" data-dismiss>${icon('close')}</button></div><div class="zoom-scroll"><img src="${esc(src)}" alt="확대한 그림"></div>`;
+function zoom(src,alt){
+ // The mobile collection uses the same assets directory on its dedicated media host.
+ const media='https://christculture-note-media.skippingtruffle.chatgpt.site/';
+ const asset=src.startsWith(media)?src.slice(media.length):src;
+ if(!/^assets\/[\w-][\w.-]*\.(?:webp|jpe?g|png|gif|avif)$/i.test(asset))return;
+ viewer.innerHTML=`<div class="zoom-tools"><button class="icon-btn" aria-label="축소" data-scale="-1">${icon('minus')}</button><button class="icon-btn" aria-label="확대" data-scale="1">${icon('plus')}</button><button class="icon-btn" aria-label="그림 닫기" data-dismiss>${icon('close')}</button></div><div class="zoom-scroll"><img src="${esc(src)}" alt="${esc(alt||'확대한 그림')}"></div>`;
+ const image=viewer.querySelector('.zoom-scroll img');
+ image.onerror=()=>{
+   if(!viewer.open||!image.isConnected)return;
+   viewer.close();
+   toast('그림을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.');
+ };
  viewer.setAttribute('aria-label','크게 보기');viewer.dataset.level=1;viewer.showModal();
 }
 function toggle(list,key){let i=list.indexOf(key);if(i<0)list.unshift(key);else list.splice(i,1);return i<0}
@@ -281,7 +290,7 @@ document.addEventListener('click',e=>{
  if('size'in d){local.size=Number(d.size);persist();applySize();sheet.querySelectorAll('[data-size]').forEach(el=>el.setAttribute('aria-pressed',el===b));return}
  if('wipeSteps'in d){delete local.steps;delete local.currentStep;delete local.training;delete local.after;delete local.pairCheck;persist();sheet.close();render();return}
  if('clear'in d){delete local.steps;delete local.currentStep;delete local.training;delete local.after;delete local.pairCheck;local.done=[];delete local.lastStory;persist();sheet.close();render();return}
- if(d.zoom){zoom(d.zoom);return}
+ if(d.zoom){zoom(d.zoom,b.querySelector('img')?.alt);return}
  if(d.scale){
    const pane=viewer.querySelector('.zoom-scroll'),im=pane.querySelector('img'),l=+viewer.dataset.level,n=Math.max(1,Math.min(5,l+Number(d.scale)));
    const x=(pane.scrollLeft+pane.clientWidth/2)/pane.scrollWidth,y=(pane.scrollTop+pane.clientHeight/2)/pane.scrollHeight;
