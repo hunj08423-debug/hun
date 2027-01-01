@@ -7,6 +7,7 @@ body.first-word-mode{background:#eeeee6;padding:0}
 .fw-photo span{bottom:9px;padding:2px 6px;border-radius:4px;font-size:.77rem}
 .fw-photo a{top:calc(12px + env(safe-area-inset-top));display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
 .fw-body{padding:17px var(--inset) 24px}
+.fw-body:has(.fw-review){padding-bottom:40px}
 .fw-setting{color:#595e55;font-size:.94rem;font-weight:540}
 .fw-question{background:#efeadf;padding:13px 17px 15px;border-radius:3px 17px 17px 17px;margin:11px 0 0;width:fit-content;max-width:100%}
 .fw-question b,.fw-response b,.fw-mine b,.fw-elapsed{color:var(--green);font-size:.96rem;font-weight:680}
@@ -26,21 +27,30 @@ body.first-word-mode{background:#eeeee6;padding:0}
 #fw-note{margin-top:13px;color:#626a60;font-size:.9rem;line-height:1.65}
 #fw-warning{margin:0 0 12px;color:#893d27}
 .fw-mine{border-bottom:1px solid var(--line);padding-bottom:19px}
-.fw-mine>div,.fw-collar>div,.fw-choices{display:flex;align-items:center;justify-content:space-between}
+.fw-mine>div{display:flex;align-items:center;justify-content:space-between}
 .fw-mine>div{margin-top:-6px}
 .fw-mine button{display:inline-flex;gap:7px;align-items:center;color:#46614f;font-size:.93rem;min-height:44px}
 .fw-mine p{font-size:1.1rem;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
 .fw-response{padding:22px 0 25px}
 .fw-response h1{margin-bottom:0;outline:none;line-height:1.55;text-wrap:pretty}
 .fw-next{border-block:1px solid var(--line)}
-.fw-collar{display:block;padding:18px 0}
-.fw-collar img{width:100%;height:clamp(104px,31vw,154px);object-fit:cover;object-position:50% 50%;border-radius:11px;margin-bottom:12px}
-.fw-next .i-down{transform:rotate(-90deg)}
-.fw-next b,.fw-choices{font-size:1.12rem;line-height:1.55;color:var(--green);font-weight:700}
-.fw-next small{display:block;font-size:1rem;margin-top:3px}
-.fw-choices{width:100%;text-align:left;min-height:64px;padding:12px 0;border-top:1px solid var(--line)}
+.fw-next :is(.fw-choices,.fw-collar){display:flex;align-items:center;gap:clamp(11px,4vw,19px);width:100%;text-align:left;padding-block:13px;line-height:1.5}
+.fw-next img{flex:none;width:clamp(64px,21vw,96px);height:auto;aspect-ratio:1.08;object-fit:cover;border-radius:10px;object-position:50% 40%}
+.fw-next b{display:block;font-size:1.15rem;color:var(--green);font-weight:700}
+.fw-next small{display:block;font-size:1rem;margin-top:4px;color:#514d42}
+@media(hover:hover){.fw-next :is(.fw-choices,.fw-collar):hover b{text-decoration:underline;text-underline-offset:.18em}}
+.fw-ending .jr-entry{margin:18px 0 0;background:transparent;padding:4px 0;color:#53655a}
+.fw-ending .jr-entry img{display:none}
+.fw-ending .jr-entry strong{font-size:1rem;font-weight:560}
+.fw-ending .jr-entry small{font-size:.94rem}
 @media(max-height:720px){.fw-photo img{height:clamp(116px,22dvh,160px)}.fw-body{padding-top:12px}.fw-form{margin-top:16px}.fw-question{padding:10px 14px}.fw-form textarea{min-height:74px;margin:10px 0;padding:9px 12px}}
 @media(max-width:350px){.fw{--inset:16px}.fw-question{padding-inline:12px}.fw-actions{gap:7px}.fw-actions button{padding-inline:4px}.fw h1{letter-spacing:-.055em}}
+@media(max-height:675px){
+ .fw[data-page=reflect] .fw-form{margin-top:12px}
+ .fw[data-page=reflect] .fw-question{margin-top:6px;padding-block:7px}
+ .fw[data-page=reflect] .fw-form label[for=my-word]{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .fw[data-page=reflect] .fw-form textarea{min-height:72px;margin-block:7px;padding-block:8px}
+}
 @media(max-height:600px){
  .fw-body{padding-top:9px}.fw-question{margin-top:6px;padding-block:8px}
  .fw-form{margin-top:11px}.fw h1{margin:4px 0 7px}
@@ -55,7 +65,7 @@ body.first-word-mode{background:#eeeee6;padding:0}
 }
 .fw .fw-consent[hidden]{display:none}
 .fw .fw-consent{display:flex;align-items:center;gap:9px;font-weight:650;color:var(--green);min-height:44px;cursor:pointer}
-.fw-consent input{width:21px;height:21px;margin:0;accent-color:var(--green);flex-shrink:0}
+.fw-consent input{width:23px;height:23px;margin:0;accent-color:var(--green);flex-shrink:0}
 .fw-privacy{margin:-3px 0 14px}
 .fw-privacy #fw-note{margin:0;font-size:.9rem;line-height:1.58}
 .fw-actions [data-review]{color:var(--green);border:1px solid var(--green);background:#f4f4ea}

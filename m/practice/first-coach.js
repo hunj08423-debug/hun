@@ -1,55 +1,24 @@
 'use strict';
+// The existing mobile relay returns a reply and short feedback in one request.
+// Offering a checkbox does not contact the provider. Consent belongs to the open scene.
 const FirstCoach=(()=>{
- function allowed(){return false}
- async function provider(){
-   if(!allowed())return null;
-   const q=window.QPAI;
-   if(q){
-     if(!['ready','kid','review','conduct','transcript'].every(k=>typeof q[k]==='function'))return null;
-     try{return await q.ready()&&allowed()?q:null}catch{return null}
-   }
-   // On the standalone mobile app the existing opt-in AI returns a short
-   // note and alternative with each reply, without a separate review call.
-   return TalkAI.available()?TalkAI:null;
- }
- const person=()=>({
-    ...find('q','pet'),role:'young',
-    rules:"초등학교 3학년답게 짧고 쉬운 말로 말한다. 어려운 낱말은 못 알아듣고 되묻는다. 콩이 이야기를 물어 주면 신나게 추억을 말한다. '동물은 영혼이 없어'처럼 딱 잘라 말하면 운다. '새 강아지 키우면 돼' 같은 말에는 대답하지 않고 고개를 숙인다."
- });
- function context(items){
-   if(typeof SparrowPrivacy!=='undefined'&&items.some(t=>SparrowPrivacy.find(t.text)||SparrowPrivacy.find(t.line)))throw new Error('blocked');
-   const persona=person(),turns=[{who:'kid',text:persona.opening}];
-   for(const t of items)turns.push({who:'me',text:t.text},{who:'kid',text:t.line});
-   return {persona,turns,mine:items.length,blocked:[]};
- }
- function valid(api,signal){
-   if(!api||!allowed()||signal.aborted||
-     (api===TalkAI?!TalkAI.available():api!==window.QPAI))throw new Error('disabled');
+ function provider(){
+   return TalkAI.firstWord?.available()?TalkAI.firstWord:null;
  }
  function warning(text,api){
    const common=TalkCheck(text);
    if(common)return common;
    if(!api)return '';
-   if(!TalkAI.safeTeacherLine(text))return '개인정보나 실제 사연은 빼고 서아에게 건넬 말만 적어 주세요.';
-   if(api!==TalkAI&&api.conduct(text,person()).length)return '아이에게 안전하게 건넬 수 있는 말로 바꿔 주세요.';
+   if(!TalkAI.safeTeacherLine(text)||SparrowPrivacy.find(text))return '개인정보나 실제 사연은 빼고 서아에게 건넬 말만 적어 주세요.';
    return '';
  }
- async function child(api,items,text,signal){
-   valid(api,signal);
+ async function child(api,items,text,signal,consented){
+   if(!api||api!==provider()||!consented()||signal.aborted)throw new Error('disabled');
    if(warning(text,api))return {blocked:true};
-   if(api===TalkAI){
-     const reply=await api.reply(scene('pet'),'shaken',items,text,signal);
-     valid(api,signal);
-     return {line:reply.line,note:reply.note,alternative:reply.alternative,ai:true};
-   }
-   const c=context(items),before=api.transcript(c);
-   c.turns.push({who:'me',text});c.mine++;
-   const reply=await api.kid(c,{text,before},signal);
-   valid(api,signal);
-   if(reply?.blocked)return {blocked:true};
-   const line=typeof reply?.text==='string'?reply.text.trim():'';
-   if(!line||line.length>540||line==='…')throw new Error('invalid reply');
-   return {line,ai:true};
+   const reply=await api.reply(items,text,signal,consented);
+   if(api!==provider()||!consented()||signal.aborted)throw new Error('disabled');
+   const stop=/다음에도 콩이 얘기|(?:그만|여기까지).{0,9}(?:할래요|할게요)|(?:얘기|말|이야기) 안 하고 싶|엄마한테 갈래요/.test(reply.line);
+   return {line:reply.line,note:reply.note,alternative:reply.alternative,stop,ai:true};
  }
  function short(text){
    if(typeof text!=='string')return '';
@@ -89,18 +58,10 @@ const FirstCoach=(()=>{
      ai:false
    };
  }
- async function review(api,items,signal){
-   valid(api,signal);
-   if(api===TalkAI){
-     const last=items.filter(t=>t.ai&&t.note).at(-1);
-     if(!last)return localReview(items);
-     return {body:short(last.note),example:short(last.alternative),ai:true};
-   }
-   const r=await api.review(context(items),signal);
-   valid(api,signal);
-   const body=short(r?.conduct)||short(r?.summary)||short(r?.worry?.[0]?.why)||short(r?.checks?.find(x=>x.note)?.note);
-   if(!body)throw new Error('invalid review');
-   return {body,example:short(r.tryLine),ai:true};
+ function review(items){
+   const last=items.at(-1);
+   const body=last?.ai&&short(last.note);
+   return body?{body,example:short(last.alternative),ai:true}:localReview(items);
  }
- return {provider,warning,child,review,localReview,ending,allowed};
+ return {provider,warning,child,review,localReview,ending};
 })();

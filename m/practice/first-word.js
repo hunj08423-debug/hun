@@ -14,7 +14,6 @@ const FirstWord=(()=>{
    const items=s.items;
    const one=sel=>main.querySelector(sel);
    const photo=options.photo||d.photo;
-   const arrow=()=>icon('down',20);
    const history=entries=>entries.length?`<details class="fw-history"><summary>앞선 대화</summary>
      <p><b>서아</b>${esc(d.question)}</p>
      ${entries.map(t=>`<p><b>나</b>${esc(t.text)}</p><p><b>서아</b>${esc(t.line)}</p>`).join('')}
@@ -43,7 +42,7 @@ const FirstWord=(()=>{
          <label for="my-word">방금 나온 말을 그대로 적어 보세요.</label>
          ${field('방금 한 말을 그대로')}
          <div class="fw-privacy">
-           <label hidden class="fw-consent"><input type="checkbox">이번 대화와 돌아보기에 AI 사용</label>
+           <label hidden class="fw-consent"><input type="checkbox" autocomplete="off" aria-describedby="fw-note">이번만 외부 AI 사용에 동의해요</label>
            <p id="fw-note">미리 쓴 대사로 연습해요. 개인정보는 빼 주세요.</p>
          </div>
          <div class="fw-actions">
@@ -52,22 +51,23 @@ const FirstWord=(()=>{
          </div>
        </form>`;
      const choice=one('.fw-consent'),opt=choice.querySelector('input');
-     FirstCoach.provider().then(api=>{
-       if(!api||!live()||!choice.isConnected||s.request)return;
+     const api=FirstCoach.provider();
+     s.api=null;opt.checked=false;
+     if(api){
        choice.hidden=false;
-       one('#fw-note').textContent='선택하면 장면과 주고받은 말을 외부 AI로 보내요. 실제 사연이나 개인정보는 적지 마세요.';
+       one('#fw-note').textContent='서아의 답과 돌아보기를 위해 장면과 주고받은 글을 보내요. 실제 사연과 개인정보는 빼 주세요.';
        opt.onchange=()=>{s.api=opt.checked?api:null};
-     });
+     }
      bindForm();top();
    }
    function field(placeholder){
      return `<textarea id="my-word" rows="2" maxlength="250" placeholder="${esc(placeholder)}" aria-label="${esc(placeholder)}" autocomplete="off" spellcheck="false" aria-describedby="fw-note fw-warning"></textarea>
        <p id="fw-warning" role="alert" hidden></p>`;
    }
-   function busy(message){
+   function busy(){
      const node=document.createElement('div');
      node.className='fw-busy';
-     node.innerHTML=`<span role="status">${message}</span><button type="button">멈추기</button>`;
+     node.innerHTML='<span role="status">서아가 대답을 생각하고 있어요.</span><button type="button">멈추기</button>';
      node.querySelector('button').onclick=()=>s.request?.abort();
      const form=one('.fw-form');
      if(form)form.append(node);else body.append(node);
@@ -75,12 +75,12 @@ const FirstWord=(()=>{
      return node;
    }
    // Make abort immediate even when a provider takes time to cancel.
-   async function request(kind,job){
+   async function request(job){
      const ctl=new AbortController();s.request=ctl;
-     const status=busy(kind==='reply'?'서아가 대답을 생각하고 있어요.':'나눈 대화를 돌아보고 있어요.');
+     const status=busy();
      const cancelled=new Promise((_,reject)=>ctl.signal.addEventListener('abort',()=>reject(new Error('stopped')),{once:true}));
      let timedOut=false;
-     const timer=setTimeout(()=>{timedOut=true;ctl.abort()},kind==='reply'?24000:46000);
+     const timer=setTimeout(()=>{timedOut=true;ctl.abort()},24000);
      try{return await Promise.race([job(ctl.signal),cancelled])}
      catch{return ctl.signal.aborted&&!timedOut?{cancelled:true}:null}
      finally{clearTimeout(timer);status.remove();if(s.request===ctl)s.request=null}
@@ -106,8 +106,9 @@ const FirstWord=(()=>{
        lock(true);
        const fallback=Roleplay.turn('pet','shaken',items,text,wait?'wait':undefined);
        let answer=fallback;
-       if(s.api&&!wait){
-         const result=await request('reply',signal=>FirstCoach.child(s.api,items,text,signal));
+       if(s.api&&!wait&&!fallback.stop){
+         const api=s.api;
+         const result=await request(signal=>FirstCoach.child(api,items,text,signal,()=>live()&&s.api===api));
          if(!live())return;
          if(result?.cancelled){lock(false);return}
          if(result?.blocked){lock(false);warn('아이에게 안전하게 건넬 수 있는 다른 말로 바꿔 보세요.');return}
@@ -117,7 +118,7 @@ const FirstWord=(()=>{
        input.value='';
        items.push({...answer,text,quiet:wait});
        exchange();
-       if(items.length===3&&!answer.stop)await review();
+       if(items.length===3&&!answer.stop)review();
      }
      form.onsubmit=e=>{e.preventDefault();reply(false)};
      if(quiet)quiet.onclick=()=>reply(true);
@@ -137,7 +138,7 @@ const FirstWord=(()=>{
        </div>
        <div class="fw-ending"></div>`;
      one('.fw-response h1').focus({preventScroll:true});top();
-     if(s.report)showReview();
+     if(s.report)showReview(true);
      else if(end)stopHere(end);
      else if(n<3)compose();
    }
@@ -183,23 +184,14 @@ const FirstWord=(()=>{
      if(done)done.onclick=review;
      bindForm();
    }
-   async function review(){
+   function review(){
      if(!live()||s.request||s.report||items.length<2)return;
-     one('.fw-ending').replaceChildren();
-     let summary;
-     if(s.api&&items.some(t=>t.ai)){
-       summary=await request('review',signal=>FirstCoach.review(s.api,items,signal));
-       if(!live())return;
-       if(!summary||summary.cancelled){
-         off(summary?.cancelled?'AI 돌아보기를 멈췄어요. 기기 안의 도움말로 대신합니다.':'AI 돌아보기를 불러오지 못해 기기 안의 도움말로 대신합니다.');
-         summary=null;
-       }
-     }
-     s.report=summary||FirstCoach.localReview(items);
+     s.report=FirstCoach.review(items);
      Journey.schedule('pet',3);
      showReview();
    }
-   function showReview(){
+   function showReview(restoring=false){
+     s.api=null;
      const summary=s.report;
      article.dataset.page='chat';
      const ended=FirstCoach.ending(items);
@@ -211,29 +203,51 @@ const FirstWord=(()=>{
          <p>${esc(summary.body)}</p>
          ${summary.example&&!spoken?`<p class="fw-example"><b>다음엔 이렇게도</b>“${esc(summary.example.replace(/^[“"]|[”"]$/g,''))}”</p>`:''}
        </section>
-       ${!options.embedded?Journey.invite('pet'):''}
        <nav class="fw-next" aria-label="서아와 더 연습하기">
          ${ended?'<a class="btn fw-finish" href="#today">오늘은 여기까지</a>':''}
-         <button class="fw-choices" type="button"><span>다른 첫마디를 건넨다면?</span>${arrow()}</button>
+         <button class="fw-choices" type="button">
+           <img src="${esc(options.scene||'https://christculture-note-media.skippingtruffle.chatgpt.site/assets/films/pet6.webp')}" alt="" width="84" height="76">
+           <span><b>다른 첫마디 고르기</b><small>“콩이도 천국에 갔어요?”</small></span>
+         </button>
          <a class="fw-collar" href="#film/pet/read">
-           <img src="${esc(options.collar||'https://christculture-note-media.skippingtruffle.chatgpt.site/assets/films/pet5.webp')}" alt="서아가 손에 쥔 빨간 목줄">
-           <div><span><b>서아의 빨간 목줄</b><small>“이거 자꾸 딸깍거려도 돼요?”</small></span>${arrow()}</div>
+           <img src="${esc(options.collar||'https://christculture-note-media.skippingtruffle.chatgpt.site/assets/films/pet5.webp')}" alt="서아의 빨간 목줄" width="84" height="76">
+           <span><b>내 말로 이어 가기</b><small>“이거 자꾸 딸깍거려도 돼요?”</small></span>
          </a>
-       </nav>`;
+       </nav>
+       ${!options.embedded?Journey.invite('pet'):''}`;
+     for(const img of one('.fw-next').querySelectorAll('img')){
+       img.onerror=()=>img.remove();
+       if(img.complete&&!img.naturalWidth)img.remove();
+     }
      one('.fw-choices').onclick=()=>options.leave?options.leave('story'):practice('pet',false,'day-after-opening');
      if(options.leave&&ended)one('.fw-finish').onclick=e=>{e.preventDefault();clear();options.leave('home')};
      if(options.leave)one('.fw-collar').onclick=e=>{e.preventDefault();options.leave('read')};
-     const title=one('#review-title');
-     title.focus({preventScroll:true});
-     if(title.getBoundingClientRect().bottom>window.innerHeight-90)title.scrollIntoView({block:'center'});
+     if(restoring){
+       one('.fw-collar').focus({preventScroll:true});
+       return;
+     }
+     one('#review-title').focus({preventScroll:true});
+     // Keep the child's last line and both exercises together where they fit.
+     // With large type, start at the reply and let the rest flow normally.
+     const scroller=options.embedded?main:document.scrollingElement;
+     const origin=options.embedded?main.getBoundingClientRect().top:0;
+     const height=options.embedded?main.clientHeight:window.innerHeight;
+     const end=one('.fw-next').getBoundingClientRect().bottom-origin;
+     if(end>height-12){
+       const starts=['.fw-progress','.fw-mine','.fw-response'].map(sel=>
+         one(sel).getBoundingClientRect().top-origin-12);
+       const target=starts.find(y=>y>=end-height+12)??starts.at(-1);
+       scroller.scrollTop+=Math.max(0,target);
+     }
    }
    if(items.length)exchange();else start();
    if(!s.bound){
      s.bound=true;
      window.addEventListener('storage',e=>{
-       if(e.key==='qp-ai-off'&&e.newValue==='1'&&s.api){
+       if(e.key==='qp-ai-off'&&e.newValue==='1'){
          off('AI 사용을 중지했어요.');s.request?.abort();
-         const opt=one('.fw-consent');if(opt)opt.hidden=true;
+         const opt=one('.fw-consent');
+         if(opt){opt.hidden=true;opt.querySelector('input').checked=false;one('#fw-note').textContent='미리 쓴 대사로 연습해요. 개인정보는 빼 주세요.'}
          const button=one('[data-off]');if(button)button.click();
        }
      },{signal:s.events.signal});

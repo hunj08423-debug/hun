@@ -62,7 +62,13 @@ function startSeoa(again=false){
   SeoaFirst.open({
     again,always:local.opening==='always',
     preference:checked=>{local.opening=checked?'always':'seen';persist()},
-    cancel(){remember();if(!document.querySelector('#dock a'))render()},
+    cancel(){
+      remember();
+      // A shared opening link can arrive while a previous exercise is still mounted.
+      if(!document.querySelector('#dock a')||(!again&&location.hash==='#today')){
+        render();window.scrollTo(0,0);
+      }
+    },
     finish(){remember();afterSeoa()}
   });
 }
