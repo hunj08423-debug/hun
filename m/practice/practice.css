@@ -24,6 +24,8 @@ dialog.practice {
 .practice .pr-page{flex:1;overflow-y:auto;overscroll-behavior:contain;min-height:0;scroll-padding:16px}
 .practice .pr-photo{position:relative;margin:0;width:100%;height:clamp(142px,45vw,260px);background:var(--wash)}
 .practice .pr-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+.practice[data-step=choice] .pr-scene{height:auto;aspect-ratio:1530/896;max-height:35dvh}
+.practice .pr-scene img{object-position:50% 24%}
 .practice .pr-photo figcaption{position:absolute;bottom:10px;right:13px;background:#13231daa;border-radius:4px;padding:2px 7px;color:white;font-size:.75rem}
 .practice .pr-content{padding:1.4rem var(--pad) calc(2rem + env(safe-area-inset-bottom))}
 .practice .pr-person,.practice .pr-cap,.practice .pr-check{font-size:.925rem;font-weight:700;color:var(--green)}

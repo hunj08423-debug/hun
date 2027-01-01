@@ -5,6 +5,23 @@ const artList = ['thomas','angelico','millet','latour','prodigal','elgreco','ise
 const groups={q:Q.scenes,art:[...artList,...S.works], event:S.activities, place:S.places};
 const find=(t,id)=>groups[t]?.find(x=>x.id===id);
 const scene=id=>Q.dialogues.find(d=>d.id===id);
+// Keep these illustrations independent of the daily dialogue and mood data.
+const questionArt=new Map([
+ ['hell','목련이 핀 교회 앞 벤치에서 꽃 장식이 달린 가방을 쥔 하은과 선생님'],
+ ['prayer','교실에서 파란 종이별을 손에 올린 시우와 몸을 기울여 듣는 선생님'],
+ ['depress','겨울 햇살이 비치는 창가에서 배낭을 멘 예준과 찻잔을 든 선생님'],
+ ['women','스테인드글라스 아래 예배당 의자에 나란히 앉은 하린과 선생님'],
+ ['identity','벚꽃이 핀 학교 벤치에서 팔찌를 찬 서진과 이야기를 나누는 선생님'],
+ ['cult','도서실에서 책을 펼쳐 놓고 선생님에게 질문하는 준호'],
+ ['parent','찻잔과 차 열쇠가 놓인 탁자에서 도윤 어머니와 선생님이 나누는 대화'],
+ ['fade','비 오는 날 카페 창가에서 선생님과 마주 앉은 지민'],
+ ['canaan','저녁 무렵 교회가 보이는 테라스에서 사원증을 내려놓고 선생님과 이야기하는 서준']
+]);
+function questionPicture(id,dialogue){
+ if(dialogue?.photo)return dialogue;
+ const alt=questionArt.get(id);
+ return alt?{photo:'q-art/'+id+'.webp',thumb:'q-art/'+id+'-sm.webp',alt}:null;
+}
 const orig='https://note.christculture.net/';
 const paths = {
  down:'M6 9l6 6 6-6',
@@ -91,7 +108,8 @@ function row(t,x,sub=''){
  const d=t==='q'?scene(x.id):null;
  const title=t==='q'?(d?.caption||x.topic):t==='art'?x.title:t==='event'?x.short||x.name:x.name;
  const by=sub||(t==='q'?(d?d.who:x.name+' · '+x.grade):t==='art'?x.artist.split(',')[0]:t==='event'?[shortTime(x),x.age].filter(Boolean).join(' · '):x.area+' · '+x.line);
- const pic=d?{img:d.photo,pos:'50% 36%'}:x;
+ const picture=t==='q'?questionPicture(x.id,d):null;
+ const pic=picture?{img:picture.thumb||picture.photo,pos:'50% 36%'}:x;
  const el=t==='q'?'button':'a';
  return `<article class="row"><${el} class="row-main" ${t==='q'?`data-practice="${x.id}"`:`href="#${t}/${x.id}"`}>
  <span class="mini">${pic.img?imageFor(pic):icon(t==='q'?'chat':'pin',25)}</span><span class="row-data"><b>${esc(title)}</b><small>${esc(by)}</small></span></${el}>${saveButton(t,x.id)}</article>`;

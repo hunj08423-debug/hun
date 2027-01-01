@@ -33,7 +33,8 @@
     const episode=(firstMode==='day'||firstMode==='day-after-opening')&&DayStory.supported(id)
       ? DayStory.session({d,root,paint,btn,head,writing,drafts,opts,timed,mentorButton}) : null;
     const query = () => episode ? d.question.slice(1,-1) : round ? s.rounds[round].kid : s.opening;
-    const photo = d?.photo ? `<figure class="pr-photo"><img src="${esc(d.photo)}" alt="${esc(d.alt)}"><figcaption>AI 그림</figcaption></figure>` : '';
+    const picture = questionPicture(id,d);
+    const photo = picture?.photo ? `<figure class="pr-photo${picture.thumb?' pr-scene':''}"><img src="${esc(picture.photo)}" alt="${esc(picture.alt)}"><figcaption>AI 그림</figcaption></figure>` : '';
     const quote = () => `<div class="pr-person">${esc(who)}</div><h2 tabindex="-1">“${txt(query())}”</h2>`;
 
     root.innerHTML = `<div class="pr-frame">
@@ -151,9 +152,9 @@
     }
     function runFirst() {
       introNote();
-      if (d?.photo) {
+      if (picture?.photo) {
         const nextPhoto = new Image();
-        nextPhoto.src = d.photo;
+        nextPhoto.src = picture.photo;
       }
       const [a,b] = sentences(query());
       paint('opening','서아의 첫 질문',`
