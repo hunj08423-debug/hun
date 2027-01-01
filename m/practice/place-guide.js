@@ -125,9 +125,8 @@ const PlaceGuide=(()=>{
     aria-pressed="${id===active.id}" aria-controls="area-places" aria-label="${esc(name)} ${items.length}곳" ${items.length?'':'disabled'}>
     ${esc(name)}<b>${items.length}</b></button>`;
   }).join('');
-  const walk=DayWalk.forRegion(active.id,kind[0]);
   const rows=active.items.map((p,i)=>{
-   const item=!walk&&i===0&&!p.contain&&p.gallery?.[0]?.src?{...p,img:p.gallery[0].src}:p;
+   const item=i===0&&!p.contain&&p.gallery?.[0]?.src?{...p,img:p.gallery[0].src}:p;
    return row('place',item,kind[0]==='step'&&!away?p.area+' · '+accessible[p.id]:'');
   }).join('');
   return `<div class="place-atlas">
@@ -156,7 +155,7 @@ const PlaceGuide=(()=>{
      <div class="atlas-heading"><h2 id="region-title" tabindex="-1" aria-live="polite">${esc(active.name)} <span>${active.items.length}곳</span></h2>
       <button type="button" data-back-map>지도 보기 ${icon('down',17)}</button>
      </div>
-     <div class="atlas-rows">${walk}${rows}</div>
+     <div class="atlas-rows">${rows}</div>
     </section>
    </div>`;
  }

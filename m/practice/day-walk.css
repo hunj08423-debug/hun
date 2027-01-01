@@ -1,14 +1,6 @@
-/* The walk takes the existing lead photo slot in Seoul. */
-.walk-cue{display:grid;grid-template-columns:43% 1fr auto;grid-column:1/-1;align-items:center;gap:10px;padding:0 12px 0 0;background:#173f35;color:var(--paper);border-radius:13px;overflow:hidden;line-height:1.45;margin-bottom:6px}
-.walk-cue img{width:100%;height:auto;aspect-ratio:640/427;object-fit:contain}
-.walk-cue>span{display:grid;gap:4px;padding-block:12px}
-.walk-cue small{display:flex;align-items:center;gap:6px;color:#f0d194;font-weight:660;font-size:.9rem}
-.walk-cue strong{font:700 1.19rem/1.38 var(--serif);letter-spacing:-.045em}
-.walk-cue span span{color:#e2ece7;font-size:.91rem}
-.walk-cue>.ico,.walk-related>.ico{transform:rotate(-90deg)}
+.walk-related>.ico{transform:rotate(-90deg)}
 .walk-related{display:flex;align-items:center;gap:8px;color:var(--green);padding:12px 0;font-weight:670;min-height:50px}
 .walk-related>.ico{margin-left:auto}
-.walk-hit{max-width:650px}
 .day-walk{padding-bottom:44px;color:var(--ink)}
 .day-walk .detail-bar{border-bottom:1px solid var(--line);padding-block:4px;margin-bottom:18px}
 .day-walk header h1{font:700 1.75rem/1.35 var(--serif);letter-spacing:-.045em;color:var(--green)}
@@ -54,15 +46,9 @@
 .walk-plan textarea{font:inherit;background:#fff;border:1px solid #809787;border-radius:9px;padding:10px}
 @media(max-width:360px){
  .walk-park{writing-mode:vertical-rl;letter-spacing:.1em}
- .walk-cue{gap:7px;padding-right:7px;grid-template-columns:39% 1fr auto}
- .walk-cue strong{font-size:1.06rem}
  .walk-node{font-size:.85rem;padding-inline:5px;gap:3px}
 }
 @media(min-width:590px){
- .walk-cue{gap:20px;grid-template-columns:45% 1fr auto;padding-right:20px}
- .walk-cue strong{font-size:1.44rem}
- .walk-cue span span{font-size:1rem}
- .walk-cue>span{gap:8px}
  .walk-node{font-size:1rem;padding-inline:10px}
 }
 @media(min-width:940px){
@@ -71,3 +57,74 @@
  .walk-body{display:grid;grid-template-columns:1.2fr 1fr;gap:52px}
  .walk-map{height:22rem}
 }
+
+/* Make all six sections visible together, including in large type. */
+.browse-tabs a{white-space:nowrap;min-height:44px}
+@media(max-width:699px){
+ .shelf .browse-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) max-content;margin-inline:calc(6px - var(--pad))}
+ .browse-tabs a:last-child{padding-inline:8px}
+}
+@media(max-width:345px){
+ .shelf .browse-tabs{margin-inline:calc(2px - var(--pad))}
+ .browse-tabs a:last-child{padding-inline:5px}
+}
+.trail-heading,.trail-meta{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.trail-heading{padding:5px 0}
+.trail-heading button,.trail-meta button{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:.95rem;font-weight:650;color:var(--green)}
+.trail-library h2,.walk-editor h2{font:700 1.34rem/1.45 var(--serif);letter-spacing:-.04em}
+.trail-library h2 span{font:600 1rem 'Note Sans KR',sans-serif;color:var(--muted)}
+.trail-personal{margin-top:24px}
+.walk-list{display:grid;gap:0 30px}
+.walk-tile,.trail-site{display:grid;align-items:center;gap:clamp(10px,3.8vw,19px);grid-template-columns:31% minmax(0,1fr) auto}
+.walk-tile{padding:18px 0;border-bottom:1px solid var(--line)}
+.walk-tile>.ico,.trail-site>.ico{transform:rotate(-90deg);color:var(--green)}
+.trail-photo{display:grid;place-items:center;overflow:hidden;aspect-ratio:1.18;background:#eeeee5;border-radius:12px;color:var(--green)}
+.trail-photo img{width:100%;height:100%;object-fit:cover;min-height:0}
+.trail-photo:has(.whole){height:auto;aspect-ratio:auto;min-height:0;border-radius:0;background:transparent}
+.trail-photo img.whole{height:auto;max-height:125px;object-fit:contain}
+.walk-tile .trail-photo{aspect-ratio:1.5;border-radius:0}
+.walk-tile .trail-photo img.whole{height:100%;max-height:100%;object-fit:contain}
+.trail-label{display:grid;gap:3px;line-height:1.5}
+.trail-label small{color:#855c24;font-weight:650;font-size:.92rem}
+.trail-label strong{color:var(--green);font:700 1.21rem/1.48 var(--serif);letter-spacing:-.045em;text-wrap:balance}
+.trail-label span,.trail-meta,.trail-site small{font-size:.94rem;color:#536459}
+.walk-tile:hover strong,.trail-site:hover b{text-decoration:underline;text-underline-offset:5px}
+.trail-page header h1{text-wrap:balance}
+.trail-meta{margin-top:6px}
+.trail-theme{line-height:1.7}
+.trail-stops{list-style:none;padding:0;margin:0}
+.trail-stops li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;position:relative;padding-top:20px}
+.trail-stops li:not(:last-child)::before{position:absolute;content:"";top:calc(20px + 1.95rem);bottom:-16px;left:.9rem;border-left:2px dotted #c5cdbd}
+.trail-number{border-radius:50%;background:var(--green);color:#fffaf0;display:grid;place-items:center;width:1.85rem;height:1.85rem;font-weight:680;font-size:.94rem}
+.trail-site{grid-template-columns:clamp(60px,19vw,88px) minmax(0,1fr) auto;gap:10px}
+.trail-site b{line-height:1.5;font-size:1.05rem;color:var(--green)}
+.trail-site small{display:block;margin-top:3px;line-height:1.45}
+.trail-stops p{line-height:1.72;margin-top:10px}
+.trail-page .walk-links{margin-top:1px;gap:0 8px}
+.trail-page .walk-links a+a{margin-left:9px}
+.trail-page .walk-plan{margin-top:22px}
+@media(min-width:700px){
+ .walk-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .walk-tile{grid-template-columns:34% minmax(0,1fr) auto}
+}
+@media(min-width:940px){
+ .trail-page .walk-plan{margin-top:0}
+ .trail-label strong{font-size:1.4rem}
+ .trail-page .walk-body{margin-top:29px}
+}
+.walk-editor{width:min(490px,94vw);border-radius:18px;padding:14px clamp(14px,4vw,24px) 22px;margin:auto;max-height:90dvh}
+.walk-editor label{display:block;font-weight:660;margin:16px 0 6px}
+.walk-editor label small{font-size:.9rem;font-weight:450;color:#536459}
+.walk-editor input,.walk-editor select{display:block;background:white;border:1px solid #b6c5b8;width:100%;height:49px;border-radius:10px;padding:6px 10px;min-width:0;text-overflow:ellipsis}
+.trail-picker{margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px}
+.trail-picker .btn{padding:9px 18px}
+.walk-editor ol{margin:14px 0 0;padding:0}
+.walk-editor li{display:flex;align-items:center;min-height:50px;border-bottom:1px solid var(--line)}
+.walk-editor li span{margin-right:auto}
+.walk-editor button[disabled]{opacity:.36}
+.walk-editor li button{font-size:.9rem;font-weight:600;color:var(--green)}
+.walk-editor li [data-remove]{color:#894137}
+.walk-editor p{color:#526657;font-size:.92rem;text-align:center;margin:13px 0 9px}
+.walk-editor .trail-status{color:#85531c}
+.walk-editor [data-save-walk],.walk-editor [data-delete-walk]{width:100%;min-height:48px}
+.walk-editor [data-delete-walk]{margin-top:10px;color:#894137}

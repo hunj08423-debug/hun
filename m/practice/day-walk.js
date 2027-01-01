@@ -143,21 +143,8 @@ const DayWalk=(()=>{
   <circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="5" r="2.5"/><path d="M7 18h11a3 3 0 0 0 0-6H6a3.5 3.5 0 0 1 0-7h10"/></svg>`;
  const cards=()=>find('place',walk.id).cards.filter(c=>walk.before.cards.some(id=>c.url.endsWith('#c-'+id)));
  const label=t=>esc(t).replace(/0\d{1,2}-\d{3,4}-\d{4}/g,n=>`<a href="tel:${n}">${n}</a>`);
- const cue=()=>`<a class="walk-cue" href="${href}">
-  <img loading="lazy" src="${walk.thumb}" alt="${esc(walk.alt)}" width="640" height="427">
-  <span><small>${routeIcon} 하루 길</small><strong>${esc(walk.name)}</strong>
-   <span>도보 1시간 반 · 7곳</span></span>${icon('down',21)}</a>`;
- function forRegion(id,mode){
-  if(id!==walk.r||!['all','kid'].includes(mode))return '';
-  return cue();
- }
  function related(id){
   return id===walk.id?`<a class="walk-related" href="${href}">${routeIcon} 하루 길 · ${esc(walk.name)} ${icon('down',17)}</a>`:'';
- }
- function search(words){
-  if(!words.length)return '';
-  const text=['하루길','서울',walk.name,'정동길 코스','탐방','산책',...stops.map(s=>s.map+' '+s.n)].join(' ').replace(/\s/g,'');
-  return words.every(w=>text.includes(w))?`<section class="walk-hit">${cue()}</section>`:'';
  }
  // Schematic stop order, not a navigation map. Each pin has a full text label.
  const points=[[59,40],[73,14],[26,14],[20,40],[55,65],[26,88],[76,88]];
@@ -223,6 +210,9 @@ const DayWalk=(()=>{
  }
  async function copy(el){
   const text=['['+walk.name+']',walk.meta,'','날짜와 시간　　월　　일　　시','만나는 곳　국립정동극장 앞','',...stops.map((s,i)=>(i+1)+'. '+s.n),'',walk.best+' '+walk.why,...walk.tips,'','걷는 순서와 길찾기',new URL(href,location.href).href].join('\n');
+  return copyText(el,text);
+ }
+ async function copyText(el,text){
   try{await navigator.clipboard.writeText(text);toast('탐방 안내문을 복사했어요.')}
   catch{
    const box=el.nextElementSibling;
@@ -246,5 +236,5 @@ const DayWalk=(()=>{
   if(need>0&&room>0)scrollBy({top:Math.min(need,room),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
   try{history.replaceState({...history.state,walkStop:i},'')}catch{}
  });
- return {view,forRegion,related,search};
+ return {view,related,walk,notes,copyText};
 })();
