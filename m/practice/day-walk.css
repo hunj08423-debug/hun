@@ -1,0 +1,73 @@
+/* The walk takes the existing lead photo slot in Seoul. */
+.walk-cue{display:grid;grid-template-columns:43% 1fr auto;grid-column:1/-1;align-items:center;gap:10px;padding:0 12px 0 0;background:#173f35;color:var(--paper);border-radius:13px;overflow:hidden;line-height:1.45;margin-bottom:6px}
+.walk-cue img{width:100%;height:auto;aspect-ratio:640/427;object-fit:contain}
+.walk-cue>span{display:grid;gap:4px;padding-block:12px}
+.walk-cue small{display:flex;align-items:center;gap:6px;color:#f0d194;font-weight:660;font-size:.9rem}
+.walk-cue strong{font:700 1.19rem/1.38 var(--serif);letter-spacing:-.045em}
+.walk-cue span span{color:#e2ece7;font-size:.91rem}
+.walk-cue>.ico,.walk-related>.ico{transform:rotate(-90deg)}
+.walk-related{display:flex;align-items:center;gap:8px;color:var(--green);padding:12px 0;font-weight:670;min-height:50px}
+.walk-related>.ico{margin-left:auto}
+.walk-hit{max-width:650px}
+.day-walk{padding-bottom:44px;color:var(--ink)}
+.day-walk .detail-bar{border-bottom:1px solid var(--line);padding-block:4px;margin-bottom:18px}
+.day-walk header h1{font:700 1.75rem/1.35 var(--serif);letter-spacing:-.045em;color:var(--green)}
+.day-walk header p{margin-top:5px;color:#536459;font-size:1rem}
+.walk-body{margin-top:18px}
+.walk-map{background:#f0ecdf;border-radius:15px;position:relative;height:clamp(16rem,75vw,21rem);isolation:isolate}
+.walk-map>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;border-radius:inherit}
+.walk-node{display:flex;width:max-content;align-items:center;justify-content:center;gap:4px;position:absolute;transform:translate(-50%,-50%);min-height:44px;border:1px solid #c9bd9e;border-radius:22px;background:#fffdf6;color:#244639;font-size:.9rem;line-height:1.23;font-weight:640;padding:4px 9px 4px 6px;box-shadow:0 2px 3px #4e371812;white-space:nowrap}
+.walk-node[data-walk-stop="5"],.walk-node[data-walk-stop="6"],.walk-node[data-walk-stop="2"]{max-width:45%;white-space:normal;text-wrap:balance}
+.walk-node[data-walk-stop="2"]{max-width:50%}
+.walk-node:active{transform:translate(-50%,-50%) scale(.98)}
+.walk-node b{background:#eee4c9;width:1.38rem;height:1.38rem;border-radius:50%;color:#764c19;display:grid;place-items:center;font-size:.86rem;flex:none}
+.walk-node[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 3px 9px #183e3528}
+.walk-node[aria-pressed=true] b{background:#f6d394;color:#2d3117}
+.walk-park{position:absolute;white-space:nowrap;top:46%;left:89%;transform:translateX(-50%);font:700 .83rem var(--serif);color:#496344}
+.walk-hint{color:#616b64;font-size:.88rem;line-height:1.5;margin:8px 0 0}
+#walk-stop-info{padding:18px 0 14px}
+.walk-progress,.walk-links,.walk-reading{display:flex;align-items:center;gap:12px}
+.walk-progress{justify-content:space-between}
+.walk-progress h2{font:700 1.33rem/1.45 var(--serif);color:var(--green)}
+.walk-progress span{font-size:.94rem;color:#7d581d;font-weight:650;flex:none}
+.walk-story{margin:10px 0 4px;line-height:1.78;display:flow-root}
+.walk-story img{width:34%;height:auto;float:right;margin:4px 0 4px 13px}
+.walk-links,.walk-reading{color:var(--green);font-size:.96rem;font-weight:650;flex-wrap:wrap;row-gap:0}
+.walk-links a,.walk-reading a{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-color:#adbbaf;text-underline-offset:5px}
+.walk-reading{border-top:1px solid var(--line);justify-content:space-between}
+.walk-best{background:#eeefe5;color:#364e43;border-radius:10px;padding:13px 16px;margin:0 0 12px;line-height:1.68;font-size:.98rem}
+.walk-best b{color:var(--green)}
+.walk-notes{border-bottom:1px solid var(--line);line-height:1.8}
+.walk-notes summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;min-height:58px;cursor:pointer;font-weight:680}
+.walk-notes summary::-webkit-details-marker{display:none}
+.walk-notes[open] summary svg{transform:rotate(180deg)}
+.walk-notes>div{padding-bottom:20px}
+.walk-notes p,.walk-notes ul{margin:0 0 10px}
+.walk-notes li{margin-bottom:5px}
+.walk-notes ul{padding-left:1.2rem}
+.walk-notes h3,.walk-notes dt{margin:16px 0 3px;font-size:1rem;font-weight:680}
+.walk-notes dd{margin:0}
+.walk-notes a{color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.walk-notes a[href^="tel"]{white-space:nowrap}
+.walk-notes>div>a{display:inline-block;min-height:44px}
+.walk-copy,.walk-plan textarea{width:100%;margin-top:20px}
+.walk-plan textarea{font:inherit;background:#fff;border:1px solid #809787;border-radius:9px;padding:10px}
+@media(max-width:360px){
+ .walk-park{writing-mode:vertical-rl;letter-spacing:.1em}
+ .walk-cue{gap:7px;padding-right:7px;grid-template-columns:39% 1fr auto}
+ .walk-cue strong{font-size:1.06rem}
+ .walk-node{font-size:.85rem;padding-inline:5px;gap:3px}
+}
+@media(min-width:590px){
+ .walk-cue{gap:20px;grid-template-columns:45% 1fr auto;padding-right:20px}
+ .walk-cue strong{font-size:1.44rem}
+ .walk-cue span span{font-size:1rem}
+ .walk-cue>span{gap:8px}
+ .walk-node{font-size:1rem;padding-inline:10px}
+}
+@media(min-width:940px){
+ .day-walk{max-width:1060px}
+ .day-walk .detail-bar{margin-bottom:26px}
+ .walk-body{display:grid;grid-template-columns:1.2fr 1fr;gap:52px}
+ .walk-map{height:22rem}
+}

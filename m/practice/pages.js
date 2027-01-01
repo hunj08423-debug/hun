@@ -176,7 +176,7 @@ function browse(t='all'){
 function results(t='all'){
  const search=searchState.text.trim().toLowerCase().split(/\s+/).filter(Boolean), sel=t==='place'?'':searchState.filters[t]||'';
  if(t==='place'&&!search.length)return PlaceGuide.list(searchState.filters);
- let out='';
+ let out=t==='place'||t==='all'?DayWalk.search(search):'';
  for(let [k,items] of Object.entries(groups)){
   if(t!=='all'&&t!==k)continue;
   const list=items.filter(x=>{

@@ -358,7 +358,7 @@
       ${p.care?`<div class="v-care">${icon('leaf',20)}<p>${h(p.care)}</p></div>`:''}
       ${fold('위치와 방문 안내',details)}
       ${fold(p.line,paragraphs(p.kind)+paragraphs(p.feel)+note('아이와 함께',p.kids))}
-      ${fold('나들이 준비하기',checklist(p,false))}
+      ${fold('나들이 준비하기',DayWalk.related(p.id)+checklist(p,false))}
       ${fold('돌아오는 길에',`<blockquote>“${h(p.ask)}”</blockquote>`+paragraphs(p.near))}
       ${fold('먼저 만나 볼 그림 카드',cards)}`;
   }
