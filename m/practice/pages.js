@@ -23,7 +23,7 @@ function home(){
  <section class="sunday-prep">${hx('다음 주일 준비하기')}${linkList([
  ['pen','다음 주에 건넬 말',orig+'next-week.html?start=1','약 5분'],
  ['book','공과책 사진이나 장절로 찾기',orig+'lesson.html?from=home','공과 자료'],
- ['compass','상황별 자료 길잡이',orig+'library.html#sit','책 · 영상 · 강의']
+ ['compass','상황별 자료 길잡이','#guide','책 · 영상 · 강의']
  ])}</section>${footer()}</div>`
 }
 function rangeText(d){return d?.start?md(d.start)+(d.start!==d.end?' – '+md(d.end):''):''}
@@ -269,4 +269,3 @@ function stamps(){
  <div class="stamps">${S.stamps.map((s,i)=>`<div><button data-stamp="${s.id}" aria-pressed="${local.stamps.includes(s.id)}" aria-label="${s.name} 도장">${icon(['leaf','sun','star','book','heart','stamp','sun','star','chat','heart','leaf','calendar','pin','pin','pin','pin'][i],34)}</button><a href="#${s.type==='make'?'event':'place'}/${s.target}">${s.name}</a></div>`).join('')}</div>
  <button class="btn line" data-print>수첩 인쇄하기</button></div>`;
 }
-

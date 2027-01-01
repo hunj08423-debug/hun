@@ -93,8 +93,9 @@ function render(back=false){
    return;
  }
  if(t!=='film'||id!=='pet'||!history.state?.fromFirstWord)FirstWord.clear();
- const content=t==='training'?Journey.view():t==='steps'?Steps.view(id):t==='mentor'?Mentor.view(id):t==='films'?Film.library(id):t==='film'?Film.view(id):t==='talk'?Talk.view(id):t==='pair'?Pair.view(id):t==='compare'?Reactions.explore(id):t==='seasons'?seasonal(id):t==='browse'?browse(id):t==='walk'?Walks.view(id):t==='notes'?notes(id):t==='art'?artwork(id):t==='place'||t==='event'?visitDetail(t,id):t==='stamps'?stamps():t==='course'?coursePage(id):t==='today'?home():'';
+ const content=t==='guide'?MobileGuide.view(id):t==='training'?Journey.view():t==='steps'?Steps.view(id):t==='mentor'?Mentor.view(id):t==='films'?Film.library(id):t==='film'?Film.view(id):t==='talk'?Talk.view(id):t==='pair'?Pair.view(id):t==='compare'?Reactions.explore(id):t==='seasons'?seasonal(id):t==='browse'?browse(id):t==='walk'?Walks.view(id):t==='notes'?notes(id):t==='art'?artwork(id):t==='place'||t==='event'?visitDetail(t,id):t==='stamps'?stamps():t==='course'?coursePage(id):t==='today'?home():'';
  $('#main').innerHTML=content||`<div class="container">${empty('compass','이 항목을 찾을 수 없어요.','목록에서 다시 골라 보세요.','둘러보기','#browse')}</div>`;
+ if(t==='guide')MobileGuide.mount(id);
  if(t==='today')Film.bindShelf();
  if(t==='training')Journey.mount();
  if(t==='mentor')Mentor.mount(id);
@@ -388,7 +389,10 @@ document.addEventListener('click',e=>{
   if(startFilm)$('#film .fl-toggle')?.click();
   return
  }
- if('back' in d){if(history.state?.inner)history.back();else if(route()[0]==='walk')go('#browse/walk',true);else go(route()[0]==='art'?'#browse/art':route()[0]==='stamps'?'#notes':'#seasons');return}
+ if('back' in d){if(history.state?.inner)history.back();else if(route()[0]==='guide'){
+    const next=route()[1]?'#guide':'#today';
+    history.replaceState({},'',next);go(next);
+   }else if(route()[0]==='walk')go('#browse/walk',true);else go(route()[0]==='art'?'#browse/art':route()[0]==='stamps'?'#notes':'#seasons');return}
  if('search' in d){go('#browse/all',true);$('#query').focus();return}
  if('first' in d){if(sheet.open)sheet.close();startSeoa(true);return}
  if(DayStory.supported(d.dayOpen)){
