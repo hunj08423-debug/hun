@@ -62,8 +62,8 @@ const SparrowMap=(()=>{
    }else if(find('#sheet,.simple-menu,.story-index,.season-select')){
      menu();
    }else if(find('#viewer,.zoom-tools')){
-     add('[data-scale="1"]','더 크게 보기','더 자세히 보고 싶은 곳이 있으면 더하기를 누른 뒤 그림을 움직여 보세요.');
-     add('[data-scale="-1"]','크기 줄이기','빼기를 누르면 한 단계 작아져요.');
+     add('[data-scale="1"]','더 크게 보기','보고 싶은 곳에 두 손가락을 대고 벌려 보세요. 더하기를 눌러도 커져요. 커진 그림은 한 손가락으로 움직여 보세요.');
+     add('[data-scale="-1"]','크기 줄이기','두 손가락을 오므리면 작아져요. 빼기를 누르면 한 단계씩 줄어들어요.');
      add('[data-dismiss]','그림 닫기','닫으면 보던 화면으로 돌아가요.');
    }else if(find('#journey')||page==='training'){
      journey();
@@ -90,6 +90,21 @@ const SparrowMap=(()=>{
      add('[data-variant][aria-pressed="false"]','대답 바꿔 보기','다른 번호를 눌러 같은 아이가 어떻게 말을 잇는지 비교해 보세요. 실제 반응은 다를 수 있어요.');
      add('.react-coach summary','해설 펼치기','내가 들었던 말과 해설이 어떻게 다른지 살펴보세요.');
      add('.direct-practice','직접 해 보기','같은 질문에 내 말로 답할 수 있어요.');
+   }else if(root.matches?.('.sunday-prep')){
+     // Match the destination, so a reordered list still gets the right example.
+     function prepare(path,title,text,more){
+       const el=first('.link-list a[href*="/'+path+'.html"]');
+       if(el)stops.push({el,title,text,more});
+     }
+     prepare('next-week','못다 한 말이 있나요?',
+       '아이의 질문을 이름 없이 적어 보세요. 다음 주일에 다시 말을 꺼낼 첫마디를 함께 준비해요.',
+       '“지난주에 네가 콩이 이야기를 해 줬잖아. 오늘도 그 얘기 조금 더 해 볼까?” 아이가 고개를 저으면 다음에 이야기해도 괜찮다고 해 주세요.');
+     prepare('lesson','공과에 쓸 그림 찾기',
+       '공과책에서 성경 장절만 찍거나 직접 입력해 보세요. 본문에 어울리는 그림과 이야기를 찾아드려요.',
+       '‘요한복음 1:1~14’를 입력하고 ‘자료 찾기’를 눌러 보세요. 그림 한 점을 고른 뒤 “어디가 제일 먼저 눈에 들어오니?” 하고 물어보세요.');
+     prepare('library','어떤 자료가 좋을까?',
+       '‘내 상황에서 찾기’를 눌러 비슷한 고민을 골라 보세요. 도움이 될 책과 영상, 강의를 소개해요.',
+       '믿지 않는 가족과 대화할 일이 있다면 그 상황을 골라 보세요. 자료를 추천한 이유를 읽고, 우리 가족에게 맞는 한 편부터 시작해 보세요.');
    }else if(find('.hero.home')){
      add('.story-cover [data-day-open]','오늘은 여기서 시작해요','여기를 누르면 아이의 질문이 나와요. 잠깐 생각한 뒤 평소에 할 것 같은 대답을 골라 보세요.');
      add('.jr-entry','실전을 반복하려면','같은 원칙을 다른 상황에서 다시 연습할 수 있어요.');

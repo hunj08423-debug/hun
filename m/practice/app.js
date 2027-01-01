@@ -254,6 +254,117 @@ function zoom(src,alt){
    toast('그림을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.');
  };
  viewer.setAttribute('aria-label','크게 보기');viewer.dataset.level=1;viewer.showModal();
+ bindPictureZoom(image);
+}
+function bindPictureZoom(image){
+ const pane=image.parentElement, fingers=new Map();
+ const events=new AbortController(), opts={signal:events.signal};
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+ let box,fitW=0,fitH=0,level=1,x=0,y=0,base,frame=0,step=null;
+
+ // All coordinates are relative to the centre of the viewer. Only the fitted
+ // picture can be moved, not the letterboxing around a landscape or portrait.
+ function setView(scale,dx,dy){
+   level=clamp(scale,1,5);
+   const mx=Math.max(0,(fitW*level-box.width)/2),my=Math.max(0,(fitH*level-box.height)/2);
+   x=clamp(dx,-mx,mx);
+   y=clamp(dy,-my,my);
+ }
+ function paint(time){
+   frame=0;
+   if(!viewer.open||!pane.isConnected)return;
+   if(step){
+     const t=clamp((time-step.start)/170,0,1);
+     const z=step.from+(step.to-step.from)*(1-(1-t)**3);
+     setView(z,step.x*z/step.from,step.y*z/step.from);
+     if(t===1)step=null;
+     else draw();
+   }
+   image.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+level+')';
+   viewer.dataset.level=String(+level.toFixed(4));
+ }
+ function draw(){if(!frame)frame=requestAnimationFrame(paint)}
+ function position(){
+   const [a,b]=fingers.values();
+   if(!a)return null;
+   return {
+     cx:(a.x+(b||a).x)/2-box.left-box.width/2,
+     cy:(a.y+(b||a).y)/2-box.top-box.height/2,
+     distance:b?Math.hypot(a.x-b.x,a.y-b.y):0
+   };
+ }
+ function rebase(){
+   base=fingers.size?{...position(),level,x,y}:null;
+ }
+ function measure(){
+   if(!viewer.open||!pane.isConnected)return;
+   const rect=pane.getBoundingClientRect();
+   if(!rect.width||!rect.height||!image.naturalWidth||!image.naturalHeight)return;
+   if(box&&box.width===rect.width&&box.height===rect.height&&box.left===rect.left&&box.top===rect.top)return;
+   box=rect;
+   const ratio=Math.min(box.width/image.naturalWidth,box.height/image.naturalHeight);
+   const w=image.naturalWidth*ratio,h=image.naturalHeight*ratio;
+   step=null;
+   const dx=fitW?x*w/fitW:0,dy=fitH?y*h/fitH:0;
+   fitW=w;fitH=h;
+   setView(level,dx,dy);
+   rebase();draw();
+ }
+ function move(e){
+   if(!fingers.has(e.pointerId))return;
+   fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   const pt=position();
+   if(fingers.size>1&&base.distance<1){rebase();return}
+   const z=base.distance?clamp(base.level*pt.distance/base.distance,1,5):base.level;
+   // Keep the point originally under the two fingers under their moving midpoint.
+   const ratio=z/base.level;
+   setView(z,pt.cx+(base.x-base.cx)*ratio,pt.cy+(base.y-base.cy)*ratio);
+   if(fingers.size===1)rebase();
+   draw();
+ }
+ pane.addEventListener('pointerdown',e=>{
+   if(e.button!==0||!fitW)return;
+   if(!fingers.size)measure();
+   step=null;
+   pane.setPointerCapture(e.pointerId);
+   fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   rebase();
+ },opts);
+ pane.addEventListener('pointermove',move,opts);
+ for(const type of ['pointerup','pointercancel','lostpointercapture']){
+   pane.addEventListener(type,e=>{
+     if(fingers.delete(e.pointerId))rebase();
+   },opts);
+ }
+ viewer.querySelector('.zoom-tools').addEventListener('click',e=>{
+   const button=e.target.closest('[data-scale]');
+   if(!button||fingers.size||!fitW)return;
+   const to=clamp((step?.to??level)+Number(button.dataset.scale),1,5);
+   if(reduced.matches){step=null;setView(to,x*to/level,y*to/level)}
+   else step={from:level,to,x,y,start:performance.now()};
+   draw();
+ },opts);
+ function pan(dx,dy){
+   if(fingers.size||level===1)return;
+   step=null;setView(level,x-dx,y-dy);draw();
+ }
+ pane.addEventListener('wheel',e=>{
+   if(e.ctrlKey||e.metaKey||level===1)return;
+   e.preventDefault();pan(e.deltaX,e.deltaY);
+ },{...opts,passive:false});
+ viewer.addEventListener('keydown',e=>{
+   if(e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented||level===1)return;
+   const delta={ArrowLeft:[-48,0],ArrowRight:[48,0],ArrowUp:[0,-48],ArrowDown:[0,48]}[e.key];
+   if(delta){e.preventDefault();pan(...delta)}
+ },opts);
+ image.addEventListener('load',measure,opts);
+ const observer=new ResizeObserver(measure);
+ observer.observe(pane);
+ measure();
+ viewer.addEventListener('close',()=>{
+   observer.disconnect();events.abort();fingers.clear();cancelAnimationFrame(frame);
+ },{once:true});
 }
 function toggle(list,key){let i=list.indexOf(key);if(i<0)list.unshift(key);else list.splice(i,1);return i<0}
 function syncSaved(){
@@ -291,11 +402,6 @@ document.addEventListener('click',e=>{
  if('wipeSteps'in d){delete local.steps;delete local.currentStep;delete local.training;delete local.after;delete local.pairCheck;persist();sheet.close();render();return}
  if('clear'in d){delete local.steps;delete local.currentStep;delete local.training;delete local.after;delete local.pairCheck;local.done=[];delete local.lastStory;persist();sheet.close();render();return}
  if(d.zoom){zoom(d.zoom,b.querySelector('img')?.alt);return}
- if(d.scale){
-   const pane=viewer.querySelector('.zoom-scroll'),im=pane.querySelector('img'),l=+viewer.dataset.level,n=Math.max(1,Math.min(5,l+Number(d.scale)));
-   const x=(pane.scrollLeft+pane.clientWidth/2)/pane.scrollWidth,y=(pane.scrollTop+pane.clientHeight/2)/pane.scrollHeight;
-   viewer.dataset.level=n;im.style.width=n*100+'%';im.style.height=n*100+'%';pane.scrollLeft=pane.scrollWidth*x-pane.clientWidth/2;pane.scrollTop=pane.scrollHeight*y-pane.clientHeight/2;return
- }
  if(d.save){const added=toggle(local.saved,d.save);syncSaved();const ok=persist();
   if(route()[0]==='notes')render();
   if(!b.closest('dialog'))toast(!ok?'이 브라우저에서만 임시로 표시해요.':added?'내 노트에 저장했어요.':'저장을 취소했어요.');return

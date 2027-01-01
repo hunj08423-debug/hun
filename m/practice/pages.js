@@ -20,7 +20,7 @@ function home(){
   ${linkList([['chat','둘이 연습하기','#pair/'+id,'휴대폰 한 대 · 4분'],['pen','내 말로 대화하기','#talk/'+id,'혼자 · 직접 입력']])}</section>
  <section>${hx('그림이 여는 질문','전체 보기','#browse/art')}${strip(artList)}</section>
  <section>${hx('상황별 대화 연습','전체 보기','#browse/q')}<div class="row-grid">${Q.dialogues.filter(x=>x.id!==id).slice(0,4).map(x=>row('q',find('q',x.id))).join('')}</div></section>
- <section>${hx('다음 주일 준비하기')}${linkList([
+ <section class="sunday-prep">${hx('다음 주일 준비하기')}${linkList([
  ['pen','다음 주에 건넬 말',orig+'next-week.html?start=1','약 5분'],
  ['book','공과책 사진이나 장절로 찾기',orig+'lesson.html?from=home','공과 자료'],
  ['compass','상황별 자료 길잡이',orig+'library.html#sit','책 · 영상 · 강의']

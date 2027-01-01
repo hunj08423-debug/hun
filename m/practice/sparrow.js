@@ -43,6 +43,12 @@ const SparrowCoach=(()=>{
     <dialog aria-labelledby="sp-title"></dialog>`;
    const get=sel=>root.querySelector(sel);
    const launch=seat.querySelector('.launch'),panel=get('.bubble'),fly=get('.fly'),ring=get('.over'),chat=get('dialog');
+   const sunday=document.createElement('button');
+   sunday.type='button';sunday.className='sunday-coach';
+   sunday.setAttribute('aria-label','참새 코치 · 다음 주일 준비 안내');
+   sunday.setAttribute('aria-expanded','false');
+   sunday.innerHTML=img+'참새 코치';
+   let opener=launch;
    const evt=new AbortController(),opt={signal:evt.signal};
    const doc=surface?.getRootNode()||document;
    const visual=window.visualViewport;
@@ -302,6 +308,10 @@ const SparrowCoach=(()=>{
      }
      if(!bar){perch.remove();return}
      if(perch.parentNode!==bar)bar.insertBefore(perch,before||null);
+     if(zone.id==='main'){
+       const heading=zone.querySelector('.sunday-prep .heading');
+       if(heading&&sunday.parentNode!==heading)heading.append(sunday);
+     }
      launch.hidden=!!(active()||chat.open||privacyBox||manage.open);
    }
    function getInfo(){
@@ -319,12 +329,13 @@ const SparrowCoach=(()=>{
      dismiss();if(manage.open)leaveMemory();seq++;pending?.abort();pending=null;
      if(chat.open)chat.close();
      chat.replaceChildren();activeCtx=null;log=[];askAgain=false;
-     launch.setAttribute('aria-expanded','false');
+     const from=opener;
+     from.setAttribute('aria-expanded','false');opener=launch;
      flight?.cancel();flight=null;
      panel.hidden=true;ring.hidden=true;fly.hidden=true;panel.replaceChildren();
      index=-1;list=[];selected=null;
      mountLauncher();
-     if(restore&&launch.isConnected)launch.focus({preventScroll:true});
+     if(restore&&from.isConnected)from.focus({preventScroll:true});
    }
    function refresh(){
      if(stopWatching)return;
@@ -353,9 +364,19 @@ const SparrowCoach=(()=>{
      for(const v of zone.querySelectorAll('video'))if(!v.paused)v.pause();
      if(zone.matches('.practice:not(.pr-paused)'))zone.querySelector('[data-pr="pause"]')?.click();
    }
-   function start(){
+   function start(from=launch){
+     if(active())close();
      pause();if(checkField(answerField(),true))return;
-     list=SparrowMap.get(zone,parts);
+     // The sticky coach also starts here when the teacher is already at the preparation links.
+     const prep=zone.querySelector('.sunday-prep');
+     let scope=zone;
+     if(prep){
+       const r=prep.getBoundingClientRect(),b=limits();
+       if(from===sunday||(r.top<b.bottom&&r.bottom>b.top&&
+          (r.top<b.top+(b.bottom-b.top)*.6||r.bottom<=b.bottom)))scope=prep;
+     }
+     opener=from;
+     list=SparrowMap.get(scope,parts);
      if(!list.length){
        const first=zone.querySelector('h1,h2,summary,button,a,p');
        if(!first)return;
@@ -371,13 +392,13 @@ const SparrowCoach=(()=>{
    }
    function select(i){
      if(!list[i]?.el.isConnected){close();return}
-     const old=(active()?get('.intro img'):launch.querySelector('img'))?.getBoundingClientRect()||launch.getBoundingClientRect();
+     const old=(active()?get('.intro img'):opener.querySelector('img'))?.getBoundingClientRect()||opener.getBoundingClientRect();
      flight?.cancel();const turn=++seq;
      index=i;selected=list[i];const d=context();
      if(activeCtx&&(activeCtx.key!==d.key||activeCtx.answer!==d.answer))log=[];
      activeCtx=d;
      const {el,title,text,hint}=selected;
-     launch.hidden=true;launch.setAttribute('aria-expanded','true');
+     launch.hidden=true;opener.setAttribute('aria-expanded','true');
      const step=list.length>1?' · '+(i+1)+' / '+list.length:'';
      const hasAI=onlineEnabled&&SparrowAI.available();
      panel.className='bubble';
@@ -388,9 +409,9 @@ const SparrowCoach=(()=>{
       ${hint?`<details class="tip"><summary>힌트 한 줄</summary><p>${html(hint)}</p></details>`:''}
       <div class="controls">
       ${i?`<button class="prev" data-do="prev" aria-label="이전 안내">${left}</button>`:''}
-      <button class="ask sub" data-do="ask">${hasAI?(d.answer?'내 말 코칭받기':'AI에 질문하기'):(d.answer?'내 말 살펴보기':'더 알아보기')}</button>
-      ${i+1<list.length?`<button class="primary forward" data-do="next">다음 안내 ${right}</button>`:`<button class="primary forward" data-do="done">직접 해 볼게요</button>`}
-      </div>${memoryLink}</div>`;
+      <button class="ask sub" data-do="ask">${hasAI?(d.answer?'내 말 코칭받기':'AI에 질문하기'):(d.answer?'내 말 살펴보기':selected.more?'예시 보기':'더 알아보기')}</button>
+      ${i+1<list.length?`<button class="primary forward" data-do="next">다음 안내 ${right}</button>`:`<button class="primary forward" data-do="done">${selected.more?'안내 마치기':'직접 해 볼게요'}</button>`}
+      </div>${selected.more?'':memoryLink}</div>`;
      panel.hidden=false;panel.style.visibility='hidden';
      get('.tip')?.addEventListener('toggle',()=>arrange(true));
      const b=limits(),r=el.getBoundingClientRect();
@@ -457,7 +478,7 @@ const SparrowCoach=(()=>{
 
    // The offline path gives a small observation or a guided re-read, never a made-up AI turn.
    function localNote(d){
-     const a=d.answer.trim(),hint=selected?.hint||selected?.text||'마지막에 들은 말에 먼저 답해 보세요.';
+     const a=d.answer.trim(),hint=selected?.more||selected?.hint||selected?.text||'마지막에 들은 말에 먼저 답해 보세요.';
      if(!a)return hint;
      const invalid=SparrowAI.check(a);
      if(invalid)return invalid;
@@ -610,7 +631,7 @@ const SparrowCoach=(()=>{
        <label><input type="checkbox" ${askAgain?'checked':''}><span>이 장면과 대답, 질문 내역을 외부 AI에 보내는 데 동의해요. 실제 사연과 개인정보는 빼 주세요.${window.__SPARROW_LOCAL__?' API 사용료가 발생할 수 있어요.':''}</span></label>
        <div class="foot"><button type="button" data-do="back">돌아가기</button><button type="button" data-do="send" class="primary">${log.length?'다시 질문하기':a?'AI 코칭 받기':'AI에게 묻기'}</button></div>
        <button data-do="cancel" class="stop" hidden>답변을 기다리는 중 · 멈추기</button>
-       <details class="backup"><summary>기기 도움말 보기</summary><p>${html(localText)}</p></details>`:`<div class="foot"><button data-do="back">안내로</button><button class="primary" data-do="done">연습으로 돌아가기</button></div>`}
+       <details class="backup"><summary>기기 도움말 보기</summary><p>${html(localText)}</p></details>`:`<div class="foot"><button data-do="back">안내로</button>${selected.more?'<button class="primary" data-do="visit">이 항목 열기 ↗</button>':'<button class="primary" data-do="done">연습으로 돌아가기</button>'}</div>`}
        </div>`;
      if(!chat.open)chat.showModal();
      positionChat();
@@ -676,6 +697,11 @@ const SparrowCoach=(()=>{
        case 'next':select(index+1);break;
        case 'close':close(true);break;
        case 'done':resetFocus();break;
+      case 'visit':{
+        const link=selected?.el;
+        if(link?.isConnected&&link.matches('.sunday-prep .link-list a')){resetFocus();link.click()}
+        break
+      }
        case 'ask':openChat();break;
        case 'send':sendQuestion();break;
        case 'cancel':pending?.abort();break;
@@ -716,6 +742,7 @@ const SparrowCoach=(()=>{
    let loaded=!!css;
    if(!loaded)get('link').addEventListener('load',()=>{loaded=true;watch()},{once:true});
    launch.addEventListener('click',e=>{e.stopPropagation();start()},opt);
+   sunday.addEventListener('click',e=>{e.stopPropagation();start(sunday)},opt);
    window.addEventListener('resize',relocate,opt);
    window.addEventListener('scroll',relocate,{...opt,capture:true,passive:true});
    surface?.addEventListener('scroll',relocate,{...opt,capture:true,passive:true});
