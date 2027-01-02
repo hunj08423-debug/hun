@@ -2,9 +2,24 @@
 (() => {
 'use strict';
 const mobileShelf=!!document.querySelector('meta[name="qp-mobile"]');
-const shelfTitle=mobileShelf?'상황별 대화 연습':'열한 아이의 질문';
-const library=window.QPDialogues;
-if(!Array.isArray(library))return;
+const shelfTitle='상황별 대화 연습';
+if(!Array.isArray(window.QPDialogues))return;
+const catalog=mobileShelf?null:window.QPShelf;
+const library=window.QPDialogues.concat(catalog?.added||[]);
+// Preserve the short versions of the original questions on both shelves.
+const excerpts={
+  "pet": "“우리 콩이가 죽었어요. 콩이도 천국에 갔어요?”",
+  "hypo": "“교회 다니는 사람들이 더 나쁜 것 같아요. 저 교회 계속 다녀야 돼요?”",
+  "creation": "“과학 시간에 지구가 46억 살이래요. 그럼 성경이 틀린 거예요?”",
+  "war": "“여자랑 아기까지 다 죽이라고 하셨다는데, 그게 사랑의 하나님이 맞아요?”",
+  "inerrancy": "“사무엘하랑 역대상에 숫자가 달라요. 하나라도 틀리면 다 거짓말인 거예요?”",
+  "loaves": "“빵 다섯 개로 오천 명 먹였다는 걸, 선생님은 진짜 믿어요?”",
+  "suffer": "“하나님이 사랑이 많으시다면서 왜 전쟁이나 지진으로 아이들까지 죽어요?”",
+  "jesa": "“이번 추석에 큰집 가면 할아버지 제사 지내는데, 절해도 돼요?”",
+  "tongues": "“친구네 교회 수련회에서 다들 방언을 받았대요. 저는 성령을 못 받은 거예요?”",
+  "catholic": "“엄마는 성모님께 기도하시는데, 그럼 엄마는 구원 못 받아요?”",
+  "interfaith": "“제일 친한 친구가 무슬림이에요. 그 친구는 지옥 가요?”"
+};
 const template=document.createElement('template');
 template.innerHTML=`<style>
 :host{--ink:#173e33;--body:#2e3b35;--muted:#53665e;--line:#dadcd2;--gold:#8a5619;--paper:#fbfaf5;--serif:Gowun,"Gowun Batang","Batang",serif}
@@ -175,7 +190,9 @@ header{min-height:4.1rem;padding:.55rem 0}
 .intro{padding:3rem 0 2.25rem}
 .intro h1{font-size:clamp(1.9rem,3.4vw,2.4rem)}
 .intro p{margin-top:.5rem;color:var(--muted);text-wrap:pretty}
-#children{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3.6rem;padding:0;margin:0}
+#children section+section{margin-top:2.1rem}
+#children h2{font:700 1.2rem/1.5 "Pretendard","Malgun Gothic",sans-serif;letter-spacing:-.035em;margin-bottom:.82rem}
+#children ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3.6rem;padding:0;margin:0}
 #children li{border-top:1px solid var(--line);min-width:0}
 #children a{display:grid;grid-template-columns:7.7rem minmax(0,1fr) .7rem;align-items:center;gap:1.28rem;text-decoration:none;height:100%;padding:1.32rem 0}
 #children img{display:block;width:100%;aspect-ratio:1.23;object-fit:cover;border-radius:.54rem}
@@ -207,13 +224,13 @@ header{min-height:4.1rem;padding:.55rem 0}
  #children a:is(:hover,:focus-visible) img{transform:translateY(-3px)}
 }
 @media(max-width:990px){
- #children{column-gap:2rem}
+ #children ul{column-gap:2rem}
  #children a{grid-template-columns:6.4rem minmax(0,1fr) .64rem;gap:1rem}
  #children img{aspect-ratio:1.04}
  #children .excerpt{font-size:1.09rem}
 }
 @media(max-width:800px){
- #children{grid-template-columns:minmax(0,1fr)}
+ #children ul{grid-template-columns:minmax(0,1fr)}
  #children a{grid-template-columns:5.6rem minmax(0,1fr) .64rem;padding:1.05rem 0;gap:.9rem}
  #children small{margin-left:.4rem;font-size:.8rem}
  #children .excerpt{margin-top:.26rem;line-height:1.52;font-size:1.06rem}
@@ -265,23 +282,13 @@ a.book{text-decoration:none}
 <main class="page">
  <header>
   <a class="book" href="./"><svg aria-hidden="true" width="28" height="22" viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 24C12 20 6 20 1 20V2Q10 2 17 7Q22 2 33 2V20Q24 20 17 24V7M5 7Q10 7 13 10M5 11Q10 11 13 14M25 7V16M22 10H28"/></svg>그림과 질문 노트</a>
-  <a href="#all" id="home" hidden><span aria-hidden="true">←</span> ${mobileShelf?"질문 목록":"아이들의 질문"}</a>
+  <a href="#all" id="home" hidden><span aria-hidden="true">←</span> 질문 목록</a>
   <span id="place">대화 연습</span>
  </header>
  <section id="shelf" aria-labelledby="shelfTitle" hidden>
   <div class="intro"><h1 id="shelfTitle" tabindex="-1">${shelfTitle}</h1>
-  <p>${mobileShelf?"연습할 질문을 고르세요.":"마음에 남는 질문을 골라 보세요. 선생님은 어떤 말부터 건네시겠어요?"}</p></div>
-  <ul id="children"><li><a href="#pet" id="open-pet"><img id="thumb-pet" alt=""><span><b>서아 <small>초등학교 3학년</small></b><span class="excerpt">“우리 콩이가 죽었어요. 콩이도 천국에 갔어요?”</span></span></a></li>
-<li><a href="#hypo" id="open-hypo"><img id="thumb-hypo" alt=""><span><b>현우 <small>고등학교 1학년</small></b><span class="excerpt">“교회 다니는 사람들이 더 나쁜 것 같아요. 저 교회 계속 다녀야 돼요?”</span></span></a></li>
-<li><a href="#creation" id="open-creation"><img id="thumb-creation" alt=""><span><b>채원 <small>고등학교 1학년</small></b><span class="excerpt">“과학 시간에 지구가 46억 살이래요. 그럼 성경이 틀린 거예요?”</span></span></a></li>
-<li><a href="#war" id="open-war"><img id="thumb-war" alt=""><span><b>서연 <small>고등학교 1학년</small></b><span class="excerpt">“여자랑 아기까지 다 죽이라고 하셨다는데, 그게 사랑의 하나님이 맞아요?”</span></span></a></li>
-<li><a href="#inerrancy" id="open-inerrancy"><img id="thumb-inerrancy" alt=""><span><b>지훈 <small>고등학교 2학년</small></b><span class="excerpt">“사무엘하랑 역대상에 숫자가 달라요. 하나라도 틀리면 다 거짓말인 거예요?”</span></span></a></li>
-<li><a href="#loaves" id="open-loaves"><img id="thumb-loaves" alt=""><span><b>도윤 <small>중학교 1학년</small></b><span class="excerpt">“빵 다섯 개로 오천 명 먹였다는 걸, 선생님은 진짜 믿어요?”</span></span></a></li>
-<li><a href="#suffer" id="open-suffer"><img id="thumb-suffer" alt=""><span><b>태윤 <small>고등학교 2학년</small></b><span class="excerpt">“하나님이 사랑이 많으시다면서 왜 전쟁이나 지진으로 아이들까지 죽어요?”</span></span></a></li>
-<li><a href="#jesa" id="open-jesa"><img id="thumb-jesa" alt=""><span><b>지아 <small>중학교 1학년</small></b><span class="excerpt">“이번 추석에 큰집 가면 할아버지 제사 지내는데, 절해도 돼요?”</span></span></a></li>
-<li><a href="#tongues" id="open-tongues"><img id="thumb-tongues" alt=""><span><b>은서 <small>고등학교 1학년</small></b><span class="excerpt">“친구네 교회 수련회에서 다들 방언을 받았대요. 저는 성령을 못 받은 거예요?”</span></span></a></li>
-<li><a href="#catholic" id="open-catholic"><img id="thumb-catholic" alt=""><span><b>예린 <small>고등학교 1학년</small></b><span class="excerpt">“엄마는 성모님께 기도하시는데, 그럼 엄마는 구원 못 받아요?”</span></span></a></li>
-<li><a href="#interfaith" id="open-interfaith"><img id="thumb-interfaith" alt=""><span><b>수아 <small>중학교 3학년</small></b><span class="excerpt">“제일 친한 친구가 무슬림이에요. 그 친구는 지옥 가요?”</span></span></a></li></ul>
+  <p>${mobileShelf?"연습할 질문을 고르세요.":"질문을 선택하면 대화 예시와 관련 자료를 볼 수 있습니다."}</p></div>
+  <div id="children"></div>
   <footer>그림은 AI로 만들었어요. 대화 연습 기록은 남지 않아요.</footer>
  </section>
  <div id="practice" hidden>
@@ -297,7 +304,7 @@ a.book{text-decoration:none}
   <section class="scene" id="first" tabindex="-1" aria-labelledby="one">
    <div class="speaker">
     <h1 class="kicker" id="one" data-copy="who"></h1>
-    <label class="tone"><span>말투</span><select id="mood" aria-label="아이의 말투"></select></label>
+    <label class="tone"><span>말투</span><select id="mood" aria-label="질문하는 사람의 말투"></select></label>
    </div>
    <p class="quiet" data-copy="question"></p>
    <p class="kicker">선생님이 먼저 건넬 한마디</p>
@@ -315,7 +322,8 @@ a.book{text-decoration:none}
    <div class="answer"><p class="kicker" data-copy="name"></p><h1 id="two"></h1></div>
    <div class="reply-note"><details><summary data-copy="needLabel"></summary><div class="note">
     <p class="phrase" data-copy="need"></p><p id="coach"></p>
-    <p id="guide"></p></div></details></div>
+    <p id="guide"></p></div></details>
+   <details id="safety" hidden><summary>보호와 상담</summary><p class="note" id="safetyText"></p></details></div>
    <div class="nav"><button class="back" data-to="first">이전</button><button class="main" data-to="faith">믿음 이야기 이어 가기 <span aria-hidden="true">→</span></button></div>
   </section>
   <section class="scene" id="faith" tabindex="-1" aria-labelledby="three" hidden>
@@ -327,7 +335,7 @@ a.book{text-decoration:none}
     </button>
    </div>
    <div id="examples">
-    <div class="tabs" role="tablist" aria-label="아이가 자주 쓰는 말"></div>
+    <div class="tabs" role="tablist" aria-label="대화를 이어 가는 방법"></div>
     <div id="panels"></div>
     <div class="nav"><button class="back" data-to="reply">이전</button><button class="main" data-to="end">연습 마치기 <span aria-hidden="true">✓</span></button></div>
    </div>
@@ -423,7 +431,7 @@ function selectTone(){
  put('thoughtText','‘'+m.thought+'’');
  put('greeting',quote(m.teacher));put('hint',m.hint);put('another',quote(m.alt));
  put('pause',m.pause||'');get('pause').hidden=!m.pause;
- put('heard','선생님　'+quote(m.teacher));put('two',quote(m.kid));put('coach',m.coach);put('guide',m.guide);
+ put('heard','선생님　'+quote(m.teacher));put('two',quote(m.kid));put('coach',m.coach);put('guide',m.guide);get('guide').hidden=!m.guide;
  get('first').querySelector('details').open=false;
 }
 get('mood').addEventListener('change',()=>{
@@ -436,6 +444,8 @@ function loadQuestion(d){
  current=d;lastID=d.id;
  get('practice').hidden=false;get('shelf').hidden=true;get('home').hidden=false;root.querySelector('.book').hidden=true;
  if(!single)document.title=d.who+' · '+d.topic+' | 그림과 질문 노트';
+ get('safety').hidden=!d.protect;
+ put('safetyText',d.protect||'');
  get('picture').src=d.photo;get('picture').alt=d.alt;
  get('portrait').style.setProperty('--crop',d.crop);
  root.querySelectorAll('[data-copy]').forEach(el=>{el.textContent=d[el.dataset.copy]});
@@ -548,14 +558,36 @@ if(single){
  again.innerHTML='<button data-session="again">다시 3초 연습하기</button><button data-session="toneAgain">다른 말투로 연습하기</button><button data-session="other">다른 질문 받기</button>';
  get('practice').querySelector('footer span').innerHTML='<button data-session="more">연습과 관련 자료 더 보기 →</button>';
 }else{
- for(const d of library){
-  const thumb=get('thumb-'+d.id);
-  if(mobileShelf){
-   thumb.loading='lazy';
-   thumb.addEventListener('error',()=>{thumb.src=d.photo},{once:true});
-   thumb.src=d.photo.replace(/\.jpg$/, '-s.jpg');
-  }else thumb.src=d.photo;
+ const remaining=new Map(library.map(d=>[d.id,d]));
+ function renderGroup(heading,ids){
+  const ul=document.createElement('ul');
+  for(const id of ids){
+   const d=remaining.get(id);
+   if(!d)continue;
+   remaining.delete(id);
+   const li=document.createElement('li'),link=document.createElement('a');
+   link.id='open-'+id;link.href='#'+id;
+   const thumb=document.createElement('img');
+   thumb.alt='';thumb.id='thumb-'+id;thumb.loading='lazy';
+   const image=d.thumb||(mobileShelf?d.photo.replace(/\.jpg$/, '-s.jpg'):d.photo);
+   if(image!==d.photo)thumb.addEventListener('error',()=>{thumb.src=d.photo},{once:true});
+   thumb.src=image;
+   const text=document.createElement('span'),name=document.createElement('b'),grade=document.createElement('small');
+   grade.textContent=d.who.slice(d.name.length).replace(/^\s*·\s*/,'');
+   name.append(d.name,' ',grade);
+   const question=document.createElement('span');
+   question.className='excerpt';question.textContent=d.excerpt||excerpts[id]||d.question;
+   text.append(name,question);link.append(thumb,text);li.append(link);ul.append(li);
+  }
+  if(!ul.childElementCount)return;
+  const container=get('children');
+  if(!heading){container.append(ul);return}
+  const group=document.createElement('section'),title=document.createElement('h2');
+  title.textContent=heading;title.id='group-'+ids[0];group.setAttribute('aria-labelledby',title.id);
+  group.append(title,ul);container.append(group);
  }
+ for(const [heading,ids] of catalog?.groups||[])renderGroup(heading,ids);
+ if(remaining.size)renderGroup('',[...remaining.keys()]);
  window.addEventListener('hashchange',()=>route());
 }
 route(true);
