@@ -95,6 +95,7 @@ function render(back=false){
  if(t!=='film'||id!=='pet'||!history.state?.fromFirstWord)FirstWord.clear();
  const content=t==='guide'?MobileGuide.view(id):t==='training'?Journey.view():t==='steps'?Steps.view(id):t==='mentor'?Mentor.view(id):t==='films'?Film.library(id):t==='film'?Film.view(id):t==='talk'?Talk.view(id):t==='pair'?Pair.view(id):t==='compare'?Reactions.explore(id):t==='seasons'?seasonal(id):t==='browse'?browse(id):t==='walk'?Walks.view(id):t==='notes'?notes(id):t==='art'?artwork(id):t==='place'||t==='event'?visitDetail(t,id):t==='stamps'?stamps():t==='course'?coursePage(id):t==='today'?home():'';
  $('#main').innerHTML=content||`<div class="container">${empty('compass','이 항목을 찾을 수 없어요.','목록에서 다시 골라 보세요.','둘러보기','#browse')}</div>`;
+ if(t==='stamps')Pilgrim.mount();
  if(t==='guide')MobileGuide.mount(id);
  if(t==='today')Film.bindShelf();
  if(t==='training')Journey.mount();
@@ -226,6 +227,7 @@ function openSheet(kind,back=false){
   <h3>탐방 기록</h3><p>‘기록 저장’을 누른 경우에만 장소와 날짜, 한 줄 메모를 이 기기 브라우저에 저장합니다. 함께 쓰는 기기에서는 다른 사람이 볼 수 있어요. ‘내 노트 → 탐방 기록’에서 수정하거나 지울 수 있습니다.</p>
   <h3>개인정보와 연습 기록</h3><p>기본 연습은 기기 안에서 미리 쓴 대사를 골라요. 말뜻을 잘못 짚을 수 있어요. 서아의 첫 대화에서 외부 AI 사용에 동의하면 그 장면과 주고받은 글을 보내 답변과 돌아보기를 받아요. 대화 중에 AI를 끌 수 있어요. 음성은 녹음하지 않고, 연습을 닫으면 적은 답은 이 화면에서 사라져요. 실제 사연이나 개인정보는 적지 마세요.</p>
   <p>책갈피, 완료한 질문 번호와 오늘의 질문을 마지막으로 마친 날짜, 계획표, 도장, 첫 장면 표시 설정과 글자 크기는 이 브라우저에 저장합니다. 이전 화면의 기록은 따로 유지하며, 외부 링크에서는 해당 서비스의 정책이 적용됩니다.</p>
+  <p>순례 수첩의 반 이름, 날짜, 사진과 글은 이 브라우저 안에만 남습니다. 도장을 취소해도 사진과 글은 보관되므로 다시 찍고 ‘추억 수정’에서 지울 수 있어요. 브라우저 데이터를 지우거나 기기를 바꾸기 전에 추억책 PDF를 내려받으세요.</p>
   <h3>글과 그림</h3><p>지훈의 ${external(orig+'index.html','그림과 질문 노트')} 중 질문과 대화, ${external(orig+'feel.html','절기와 그림')}의 글과 장면을 모바일용으로 재구성했습니다. 원문과 각색한 글은 ${external(Q.credits.licenseUrl,Q.credits.license)}로 이용할 수 있습니다. 연결한 자료와 사진의 권리는 각각의 권리자에게 있습니다.</p>
   <p>첫 화면과 이야기 속 사물 삽화는 모바일판을 위해 AI로 제작했습니다. 오늘의 질문에서는 고른 대답에 따라 미리 쓴 이야기가 이어집니다. 실제 아이의 기록은 아닙니다. 아이의 표정은 기존 장면을 바탕으로 AI로 재구성한 예시입니다. 해설 자료에서만 원하는 경우 그림을 펼칠 수 있습니다. 실제 아이의 감정이나 대화 실력을 판정하지 않습니다. ${Q.credits.images} 명화의 작품 정보는 그림을 열어 확인하세요. 장면과 활동 사진은 예시이며 실제 교회 행사 기록이 아닙니다.</p>
   <p>글꼴은 <a href="fonts/MaruBuri-OFL.txt">마루 부리</a>와 <a href="fonts/NoteSansKR-OFL.txt">Pretendard 기반 Note Sans KR</a>을 사용했습니다.</p></div>`

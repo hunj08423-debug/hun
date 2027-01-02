@@ -59,25 +59,151 @@ const Pilgrim=(()=>{
  function hint(){
   return count()===total()?'모든 도장을 모았어요. 수첩을 그림으로 저장해 보세요.':'마친 활동이나 다녀온 곳의 그림을 눌러 보세요.';
  }
+ const order=()=>local.stamps.map(id=>ids.indexOf(id)).filter(i=>i>=0).reverse();
+ const panes=()=>ids.map(entry);
+ const title=()=>local.pilgrimClass||'우리 반';
+ const recorded=new Set();
+ let selected='';
+ function goal(){
+  const n=count(),stars=Math.floor(n/4);
+  return n===total()?'모든 별이 빛나요':n===0?'도장 4개를 모으면 첫 별이 켜져요':stars===0?'도장 '+(4-n)+'개 더 모으면 첫 별이 켜져요':'다음 별까지 도장 '+(4-n%4)+'개';
+ }
+ function progress(){
+  return `<div class="pw-head"><h1>우리 반 순례 수첩</h1><span id="tally"><b>${count()}</b> / ${total()}</span></div>
+  <div class="pw-ranks" aria-label="별 ${Math.floor(count()/4)}개">${Array.from({length:4},(_,i)=>`<span class="${count()>=4*i+4?'won':''}">${[0,1,2,3].map(j=>'<i class="'+(i*4+j<count()?'lit':'')+'"></i>').join('')}${icon('star',17)}</span>`).join('')}</div>`;
+ }
+ function highlight(){
+  const s=entry(selected);
+  if(count()===total())return `<div class="pw-win"><span>열여섯 개의 도장을 다 모았어요</span><button class="btn" data-rose>${icon('star',21)}완주 장미창 보기</button></div>`;
+  if(!s||has(s))return '';
+  const visit=s.type==='place';
+  return `<a href="#${visit?'place':'event'}/${esc(s.target)}"><small>${visit?'탐방':'활동'} 안내 ${icon('down',16)}</small><b>${esc(s.name)}</b></a>
+   <button type="button" data-stamp="${esc(s.id)}" class="btn" aria-label="${esc(s.name)} 도장 찍기">${icon('stamp',19)}도장 찍기</button>`;
+ }
  function view(){
-  return `<article class="container narrow passport">
+  const list=history.state?.stampList===true;
+  selected=history.state?.stampPick;
+  if(!entry(selected)||has(entry(selected)))selected=S.stamps.find(x=>!has(x))?.id||'';
+  return `<article class="container narrow passport${list?' is-list':''}">
    <div class="pp-nav"><a href="#notes" class="note-home">${icon('down',18)}내 노트</a>
+    <button data-pw-switch>${list?icon('star',18)+'장미창':icon('menu',18)+'목록'}</button>
     <button data-album-save>${icon('save',18)}수첩 저장</button></div>
    <div class="pp-cover">
     <div class="pp-scene"><img alt="" src="${landscape}">
      <h1><span>우리 반</span> 순례 수첩</h1>
     </div>
-    <div class="pp-meter" aria-live="polite" aria-atomic="true">${status()}</div>
+    <div class="pp-meter">${status().replace('id="tally"','class="pp-tally"')}</div>
    </div>
-   <p class="pp-hint">${hint()}</p>
-   ${groups().map(g=>`<section class="pp-part">
+   <div class="pw-game">
+    <div class="pw-sky">
+     <div class="pw-progress" aria-live="polite">${progress()}</div>
+     <div class="pw-wheel"><canvas width="960" height="960" aria-hidden="true"></canvas>
+      ${panes().map((s,i)=>`<button style="${PilgrimWindow.position(i)}" class="pw-pane" data-pane="${s.id}" type="button">
+        ${art(s)}<span class="pw-dot">${icon('check',13)}</span></button>`).join('')}
+      <span class="pw-center" aria-hidden="true"></span>
+     </div>
+     <div class="pw-goal">${goal()}</div>
+    </div>
+    <div class="pw-task" aria-live="polite">${highlight()}</div>
+   </div>
+   <p class="pp-hint">${list?hint():'그림을 골라 도장을 찍고, 빛나는 도장을 눌러 추억을 남겨 보세요.'}</p>
+   <div class="pp-list">${groups().map(g=>`<section class="pp-part">
     <header><h2>${esc(g.name)}</h2><div>${subtotal(g)}</div></header>
     <div class="stamps">${g.list.map(tile).join('')}</div>
-   </section>`).join('')}
-   <div class="pp-bottom"><p>도장은 이 브라우저에만 남아요.<br>찍은 도장을 누르면 기념 카드를 저장하거나 도장을 취소할 수 있어요.</p>
+   </section>`).join('')}</div>
+   <div class="pp-bottom"><p>사진과 글은 이 브라우저에만 남아요.<br>수첩 저장에서 사진이 담긴 추억책을 내려받으세요.</p>
     <button class="btn line" data-print>수첩 인쇄하기</button></div>
   </article>`;
  }
+ function remember(){
+  try{history.replaceState({...history.state,stampList:$('.passport').classList.contains('is-list'),stampPick:selected},'')}catch{}
+ }
+ function mark(root){
+  for(const b of root.querySelectorAll('[data-pane]')){
+   const s=entry(b.dataset.pane),done=has(s),attached=done&&recorded.has(s.id);
+   b.classList.toggle('lit',done);b.classList.toggle('picked',s.id===selected&&!done);
+   b.setAttribute('aria-pressed',String(s.id===selected&&!done));
+   b.setAttribute('aria-label',s.name+(done?(attached?' · 추억 보기':' · 도장 보기'):' · 선택'));
+   b.querySelector('.pw-dot').innerHTML=icon(attached?'camera':'check',13);
+  }
+ }
+ function refresh(root){
+  mark(root);
+  root.querySelector('.pw-task').innerHTML=highlight();
+  root.querySelector('.pw-progress').innerHTML=progress();
+  root.querySelector('.pw-goal').textContent=goal();
+  root.querySelector('.pp-hint').textContent=root.classList.contains('is-list')?hint():count()===total()?'빛나는 도장을 누르면 그날의 추억이 열려요.':count()?'빛나는 도장을 눌러 사진과 한 줄을 남겨 보세요.':'마친 활동이나 다녀온 곳의 그림을 고른 뒤 도장을 찍어 보세요.';
+  PilgrimWindow.paintBoard(root.querySelector('canvas'),count());
+ }
+ function mount(){
+  const root=$('.passport');
+  refresh(root);
+  PilgrimBook.keys().then(keys=>{
+   if(!root.isConnected)return;
+   recorded.clear();keys.forEach(k=>recorded.add(k));mark(root)
+  }).catch(()=>{});
+  root.querySelector('[data-pw-switch]').onclick=e=>{
+   const list=root.classList.toggle('is-list');
+   e.currentTarget.innerHTML=list?icon('star',18)+'장미창':icon('menu',18)+'목록';
+   remember();refresh(root);
+  };
+  root.querySelector('.pw-wheel').onclick=e=>{
+   const b=e.target.closest('[data-pane]');if(!b)return;
+   const s=entry(b.dataset.pane);
+   if(has(s)){card(s,false,true);return}
+   selected=s.id;remember();mark(root);
+   const task=$('.pw-task');task.innerHTML=highlight();
+   const edge=innerHeight-$('#dock').getBoundingClientRect().height;
+   if(task.getBoundingClientRect().bottom>edge)task.scrollIntoView({block:'end',behavior:'instant'});
+  };
+ }
+ function win(last){
+  PilgrimWindow.play(panes(),order(),s=>card(s,false,true),last);
+ }
+ // Carry a spark from the chosen pane to its segment, or into a new star.
+ function spark(root,pane){
+  if(root.classList.contains('is-list')||!pane.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const sky=root.querySelector('.pw-sky'),origin=sky.getBoundingClientRect(),from=pane.getBoundingClientRect();
+  const n=count(),star=n%4===0;
+  const end=root.querySelectorAll('.pw-ranks i')[n-1].getBoundingClientRect();
+  const wheel=root.querySelector('.pw-wheel').getBoundingClientRect();
+  const a=(n/4-1)*Math.PI/2;
+  const dx=(star?wheel.x+wheel.width*(.5+Math.sin(a)*178/960):end.x+end.width/2)-from.x-from.width/2;
+  const dy=(star?wheel.y+wheel.width*(.5-Math.cos(a)*178/960):end.y)-from.y-from.height/2;
+  for(let i=0;i<7;i++){
+   const el=document.createElement('i');el.className='pw-spark';
+   el.style.left=from.x-origin.x+from.width/2+'px';el.style.top=from.y-origin.y+from.height/2+'px';
+   sky.append(el);
+   const frames=Array.from({length:17},(_,j)=>{
+    const f=j/16,arc=Math.sin(f*Math.PI),size=(i===0?1:.48-i*.048)*(star?1.35:1);
+    return {transform:'translate('+(dx*f+(dx>0?-36:36)*arc)+'px,'+(dy*f-27*arc)+'px) scale('+size*(.5+arc)+')',opacity:Math.min(1,arc*5)};
+   });
+   el.animate(frames,{duration:star?580:350,delay:65+i*13,easing:'ease-in-out'}).onfinish=()=>el.remove();
+  }
+ }
+ function refreshChanged(s,done){
+  const root=$('.passport');
+  if(!root)return;
+  const b=root.querySelector('.pp-tile [data-stamp="'+s.id+'"]');
+  const box=b.closest('.pp-part'),g=groups().find(group=>group.list.includes(s));
+  b.closest('.pp-tile').outerHTML=tile(s);
+  box.querySelector('header div').innerHTML=subtotal(g);
+  $('.pp-meter').innerHTML=status().replace('id="tally"','class="pp-tally"');
+  selected=done?S.stamps.find(x=>!has(x))?.id||'':s.id;
+  remember();refresh(root);
+  const pane=root.querySelector('[data-pane="'+s.id+'"]');
+  (root.classList.contains('is-list')?root.querySelector('.pp-tile [data-stamp="'+s.id+'"]'):pane).focus({preventScroll:true});
+  if(done){
+   spark(root,pane);
+   pane.classList.add('new-light');
+   setTimeout(()=>pane.classList.remove('new-light'),1000);
+   if(count()%4===0){
+    root.querySelector('.pw-center').classList.add('burst');
+    setTimeout(()=>root.querySelector('.pw-center').classList.remove('burst'),1300);
+   }
+  }
+ }
+
  function update(s,done){
   if(done){
    local.stamps.unshift(s.id);
@@ -87,15 +213,11 @@ const Pilgrim=(()=>{
    if(local.stampDates)delete local.stampDates[s.id];
   }
   const ok=persist();
-  const button=document.querySelector('[data-stamp="'+s.id+'"]');
-  if(button?.closest('.pp-tile')){
-   const box=button.closest('.pp-part'),g=groups().find(group=>group.list.includes(s));
-   button.closest('.pp-tile').outerHTML=tile(s);
-   box.querySelector('header div').innerHTML=subtotal(g);
-   $('.pp-meter').innerHTML=status();
-   $('.pp-hint').textContent=hint();
-  }else if(button)button.outerHTML=stampButton(s.id);
-  document.querySelector('[data-stamp="'+s.id+'"]')?.focus({preventScroll:true});
+  if($('.passport'))refreshChanged(s,done);
+  else {
+   const selector='[data-stamp="'+s.id+'"]',b=document.querySelector(selector);
+   if(b){b.outerHTML=stampButton(s.id);document.querySelector(selector)?.focus({preventScroll:true})}
+  }
   return ok;
  }
  function press(button){
@@ -103,10 +225,18 @@ const Pilgrim=(()=>{
   if(!s)return;
   const fresh=!has(s);
   if(!fresh&&!button.closest('.passport')){
-   toast(update(s,false)?'도장을 취소했어요.':'저장 공간이 부족해 변경을 저장하지 못했어요.');return;
+   toast(update(s,false)?(recorded.has(s.id)?'도장만 취소했어요. 다시 찍으면 사진과 글이 열려요.':'도장을 취소했어요.'):'저장 공간이 부족해 변경을 저장하지 못했어요.');return;
   }
   const ok=!fresh||update(s,true);
-  card(s,fresh,ok);
+  function reveal(){
+   if(fresh&&count()===total()&&ok){win(s);return}
+   card(s,fresh,ok);
+  }
+  const board=$('.passport:not(.is-list)');
+  if(fresh&&board&&matchMedia('(prefers-reduced-motion:no-preference)').matches){
+   board.inert=true;
+   setTimeout(()=>{board.inert=false;if(board.isConnected){board.querySelector('[data-pane="'+s.id+'"]')?.focus({preventScroll:true});reveal()}},count()%4===0?910:540);
+  }else reveal();
  }
  function card(s,fresh,ok){
   const part=groups().find(g=>g.list.includes(s));
@@ -117,12 +247,14 @@ const Pilgrim=(()=>{
   dlg.setAttribute('aria-labelledby','pp-award');dlg.setAttribute('aria-describedby','pp-name');
   dlg.innerHTML=`<div class="pp-paper">
    <button class="icon-btn pp-x" aria-label="닫기" autofocus>${icon('close',24)}</button>
-   <div class="pp-card-top">우리 반 순례 수첩</div>
+   <div class="pp-card-top">${fresh&&count()%4===0?'★ '+['첫','두 번째','세 번째','네 번째'][count()/4-1]+' 별이 켜졌어요':'우리 반 순례 수첩'}</div>
    <h2 id="pp-award">${esc(award)}</h2>
    <div class="pp-medal">${art(s)}<i></i><i></i><i></i><i></i></div>
    <h3 id="pp-name">${esc(s.name)}</h3>
    <p>${esc(memories[s.id])}</p>
-   <div class="pp-when">${esc(achieved?heading(s):part.name)}${date(s)?' <span>'+esc(date(s))+'</span>':''}</div>
+   <div class="pp-when">${esc(achieved?heading(s):part.name)}<span>${esc(date(s))}</span></div>
+   <div class="pp-recall" data-private hidden><div class="pp-photos"></div><p class="pp-note"></p></div>
+   <button type="button" class="pp-add" disabled>사진과 한 줄 남기기</button>
    <div class="pp-error" role="status">${ok?'':'이 기기에 저장하지 못했어요. 카드를 따로 저장해 주세요.'}</div>
    <button class="btn pp-keep">${icon('save',20)}기념 카드 저장</button>
    <button class="pp-undo">도장 취소</button>
@@ -133,23 +265,60 @@ const Pilgrim=(()=>{
   dlg.onclick=e=>{if(e.target===dlg)close()};
   dlg.querySelector('.pp-undo').onclick=()=>{
    close();
-   toast(update(s,false)?'도장을 취소했어요.':'저장 공간이 부족해 변경을 저장하지 못했어요.');
+   toast(update(s,false)?(recorded.has(s.id)?'도장만 취소했어요. 다시 찍으면 사진과 글이 열려요.':'도장을 취소했어요.'):'저장 공간이 부족해 변경을 저장하지 못했어요.');
   };
   dlg.querySelector('.pp-keep').onclick=e=>save(e.currentTarget,s);
   window.addEventListener('popstate',close,{once:true});
   dlg.addEventListener('close',()=>{window.removeEventListener('popstate',close);dlg.remove()},{once:true});
   dlg.showModal();
+  PilgrimBook.bind(dlg,s,(item,attached)=>{
+   if(attached)recorded.add(item.id);else recorded.delete(item.id);
+   if($('.passport'))mark($('.passport'));
+  });
+ }
+ function exportDialog(){
+  const d=document.createElement('dialog');
+  d.className='pp-export';d.setAttribute('aria-label','수첩 저장');
+  d.innerHTML=`<button class="icon-btn pp-x" aria-label="닫기" autofocus>${icon('close',22)}</button>
+   <h2>수첩 저장</h2>
+   <button class="pe-book">${icon('book',25)}<span><b>추억책 PDF</b>도장과 그날의 사진, 한 줄 기록</span>${icon('save',21)}</button>
+   <button class="pe-sheet">${icon('stamp',25)}<span><b>도장 모음 PNG</b>모은 도장만 한 장의 그림으로</span>${icon('save',21)}</button>
+   <p>추억책에는 도장을 찍은 항목만 담겨요. 다른 사람과 나누기 전에 사진과 글을 확인해 주세요.</p>
+   <p class="pp-error" role="status"></p>`;
+  document.body.append(d);
+  const q=t=>d.querySelector(t),feedback=q('.pp-error'),close=()=>d.close();
+  q('.pp-x').onclick=close;
+  d.onclick=e=>{if(e.target===d)close()};
+  window.addEventListener('popstate',close,{once:true});
+  d.onclose=()=>{window.removeEventListener('popstate',close);d.remove()};
+  q('.pe-sheet').onclick=e=>save(e.currentTarget);
+  q('.pe-book').onclick=async()=>{
+   q('.pe-book').disabled=q('.pe-sheet').disabled=true;
+   try{
+    const pages=[];
+    if(count()===total())pages.push(()=>PilgrimWindow.complete(panes(),order(),title));
+    pages.push(()=>keepsake());
+    for(const s of [...local.stamps].reverse().map(entry).filter(Boolean))pages.push(()=>keepsake(s));
+    const pdf=await PilgrimBook.pdf(pages,msg=>{if(!d.open)throw Error('closed');feedback.textContent=msg});
+    if(!d.open)return;
+    PilgrimBook.download(pdf,title()+' 순례 추억책.pdf');
+    feedback.textContent='추억책 '+pages.length+'쪽을 만들었어요.';
+   }catch{feedback.textContent='추억책을 만들지 못했어요. 연결 상태와 기기 저장 공간을 확인해 주세요.'}
+   finally{q('.pe-book').disabled=q('.pe-sheet').disabled=false}
+  };
+  d.showModal();
  }
  document.addEventListener('click',e=>{
-  const button=e.target.closest('[data-album-save]');
-  if(button)save(button);
+  if(e.target.closest('[data-album-save]'))exportDialog();
+  if(e.target.closest('[data-rose]')&&count()===total())win();
  });
 
- // A self-contained keepsake. Only the two same-origin illustrations are drawn.
  async function image(src){
   const img=new Image();img.src=src;await img.decode();return img;
  }
  async function keepsake(s){
+  const record=s?await PilgrimBook.fetchPage(s.id):null;
+  const day=s?(record?.day?.replaceAll('-','. ')||date(s)):'';
   const [crest,scene]=await Promise.all([image(sheet),image(landscape),document.fonts.ready]);
   const parts=groups(),w=1200,h=s?1590:685+parts.length*422;
   const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
@@ -169,22 +338,34 @@ const Pilgrim=(()=>{
    c.restore();
   }
   rect(0,0,w,h,ivory);
-  if(s){
-   c.drawImage(scene,0,h-480,w,480);
-   const wash=c.createLinearGradient(0,h-480,0,h-332);
+  function caption(mid){
+   c.font='700 39px "Note Sans KR",sans-serif';
+   const lines=PilgrimBook.lines(c,record?.text||memories[s.id]||'',1000);
+   lines.forEach((t,i)=>label(t,600,mid+(i-(lines.length-1)/2)*52,39,1010));
+  }
+  if(s&&record?.photos?.length){
+   label(title()+' 순례 수첩',600,108,40,1000,gold,true);
+   badge(s,166,224,164);
+   label(s.name,681,215,55,817,green,true);
+   label([heading(s),day].filter(Boolean).join('   ·   '),681,279,35,822,gold);
+   await PilgrimBook.illustrate(c,record.photos,342,1240);
+   caption(1398);
+  }else if(s){
+   c.drawImage(scene,0,h-360,w,480);
+   const wash=c.createLinearGradient(0,h-360,0,h-212);
    wash.addColorStop(0,ivory);wash.addColorStop(1,'#fff9e900');
-   rect(0,h-480,w,148,wash);
-   label('우리 반 순례 수첩',600,132,41,1000,gold,true);
+   rect(0,h-360,w,148,wash);
+   label(title()+' 순례 수첩',600,132,41,1000,gold,true);
    rect(494,168,212,3,'#cfac69');
    const done=ordinal(s)===total();
    label(done?'우리 반 순례 완주':heading(s),600,286,86,990,green,true);
    badge(s,600,582,494);
    label(s.name,600,933,64,1040,green,true);
-   label(memories[s.id]||'',600,1023,43,1030);
-   label([chapters[chapter(s)],date(s)].filter(Boolean).join('   ·   '),600,1104,35,980,gold);
+   caption(1072);
+   label([chapters[chapter(s)],day].filter(Boolean).join('   ·   '),600,1214,35,980,gold);
   }else{
    c.drawImage(scene,0,0,w,480);
-   label('우리 반',110,155,49,400,green,true,'left');
+   label(title(),110,155,49,400,green,true,'left');
    label('순례 수첩',102,270,102,508,green,true,'left');
    rect(0,480,w,85,green);
    label(count()===total()?'우리 반 순례 완주':'우리 반이 모은 도장',78,537,35,700,ivory,false,'left');
@@ -211,22 +392,21 @@ const Pilgrim=(()=>{
   for(const [margin,thick,color] of [[9,18,green],[29,3,'#bd923e'],[36,2,'#bd923e']]){
    c.strokeStyle=color;c.lineWidth=thick;c.strokeRect(margin,margin,w-margin*2,h-margin*2);
   }
-  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('PNG')),'image/png'));
+  return canvas;
  }
  async function save(button,s){
   if(button.disabled)return;
   button.disabled=true;
-  const feedback=button.closest('.pp-dialog')?.querySelector('.pp-error');
+  const feedback=button.closest('dialog')?.querySelector('.pp-error');
   try{
-   const file=await keepsake(s);
-   const url=URL.createObjectURL(file),a=document.createElement('a');
-   a.download='우리 반 순례 수첩'+(s?' - '+s.name:'')+'.png';a.href=url;
-   document.body.append(a);a.click();a.remove();
-   setTimeout(()=>URL.revokeObjectURL(url),60000);
+   const canvas=await keepsake(s);
+   PilgrimBook.download(await PilgrimBook.encode(canvas,'image/png'),title()+' 순례 수첩'+(s?' - '+s.name:'')+'.png');
+   canvas.width=0;
+   if(feedback)feedback.textContent='';
   }catch{
-   const msg='그림을 불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요.';
+   const msg='카드를 만들지 못했어요. 연결과 저장 공간을 확인해 주세요.';
    if(feedback)feedback.textContent=msg;else toast(msg);
   }finally{button.disabled=false}
  }
- return {view,count,press};
+ return {view,count,press,mount};
 })();
