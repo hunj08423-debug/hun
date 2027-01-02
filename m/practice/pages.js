@@ -167,11 +167,10 @@ const questionTopics=[
  ["교회 생활과 믿음",["women","tongues","hypo","parent","fade","canaan"]]
 ];
 function questionPicker(selected){
- const option=value=>`<option value="${esc(value)}" ${selected===value?'selected':''}>${esc(value||'전체 주제')}</option>`;
+ const option=value=>`<option value="${esc(value)}" ${selected===value?'selected':''}>${esc(value||'모든 분류')}</option>`;
  return `<div class="q-picker">
-  <label for="q-topic">주제별로 보기</label>
-  <div><select id="q-topic">${option('')}
-    <optgroup label="주제">${questionTopics.map(([title])=>option(title)).join('')}</optgroup>
+  <span>주제별 질문</span>
+  <div><select id="q-topic" aria-label="세부 분류">${option('')}
     <optgroup label="세부 분류">${getGroups('q').map(option).join('')}</optgroup>
   </select>${icon('down',18)}</div>
  </div>`;
@@ -181,12 +180,44 @@ document.addEventListener('change',e=>{
  searchState.filters.q=e.target.value;
  $('#results').innerHTML=results('q');
 });
-function questionSections(items){
+// Keep the open topic on this browse entry, including the return from practice.
+document.addEventListener('click',e=>{
+ const button=e.target.closest('.q-toggle');
+ if(!button)return;
+ const opened=$('#results .q-toggle[aria-expanded="true"]');
+ const setOpen=(el,open)=>{
+  el.setAttribute('aria-expanded',String(open));
+  document.getElementById(el.getAttribute('aria-controls')).hidden=!open;
+ };
+ if(opened)setOpen(opened,false);
+ const expand=opened!==button;
+ if(expand)setOpen(button,true);
+ searchState.filters.openTopic=expand?button.dataset.topic:'';
+ if(!expand)return;
+ // Closing a long topic above can move the new heading out of view.
+ const top=button.getBoundingClientRect().top;
+ const bottom=$('#dock').getBoundingClientRect().height;
+ if(top<$('#top').getBoundingClientRect().bottom||top+button.offsetHeight+160>innerHeight-bottom){
+  button.scrollIntoView({block:'start',behavior:'instant'});
+ }
+});
+function questionSections(items,filtered){
  const pending=new Map(items.map(item=>[item.id,item]));
- const section=(title,rows)=>rows.length?`<section class="q-section">
-  ${hx(esc(title)+' <em>'+rows.length+'</em>')}
-  <div class="row-grid">${rows.map(x=>row('q',x)).join('')}</div>
- </section>`:'';
+ const section=(title,rows)=>{
+  if(!rows.length)return '';
+  const content=rows.map(x=>row('q',x)).join('');
+  const label=esc(title)+' <em>'+rows.length+'개</em>';
+  if(filtered)return `<section class="q-section">${hx(label)}<div class="row-grid">${content}</div></section>`;
+  const id=rows[0].id,photo=questionPicture(id,scene(id));
+  const cover=photo?imageFor({img:photo.thumb||photo.photo}):icon('chat',23);
+  const open=searchState.filters.openTopic===id;
+  return `<section class="q-section q-fold">
+   <h2><button class="q-toggle" type="button" data-topic="${esc(id)}" aria-expanded="${open}" aria-controls="questions-${esc(id)}">
+    <span class="q-cover">${cover}</span>${label}${icon('down',22)}
+   </button></h2>
+   <div id="questions-${esc(id)}" class="row-grid" ${open?'':'hidden'}>${content}</div>
+  </section>`;
+ };
  const sections=questionTopics.map(([title,ids])=>{
   const rows=ids.map(id=>pending.get(id)).filter(Boolean);
   rows.forEach(x=>pending.delete(x.id));
@@ -224,7 +255,7 @@ function results(t='all'){
   });
   if(k==='event')list.sort((a,b)=>firstDate(a).localeCompare(firstDate(b)));
   if(!list.length)continue;
-  if(t==='q'){out+=questionSections(list);continue}
+  if(t==='q'){out+=questionSections(list,!!(sel||search.length));continue}
   let subset=t==='all'?list.slice(0,4):list;
   out+=`<section>${hx(names[k]+` <em>${list.length}</em>`,list.length!==subset.length?'전체 보기':'','#browse/'+k)}
    <div class="${['q','place'].includes(k)?'row-grid':'gallery-grid'}">${subset.map(x=>['q','place'].includes(k)?row(k,x):card(k,x)).join('')}</div></section>`;
