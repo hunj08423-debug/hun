@@ -198,6 +198,7 @@ const Pilgrim=(()=>{
   if(!root)return;
   if(s.type==='place'){
    remember();root.outerHTML=view();mount();root=$('.passport');
+   StampAtlas.sync(s.id,done);
    const pane=root.querySelector('[data-pane="'+s.id+'"]');
    if(!done||!pane||root.classList.contains('is-list')){root.querySelector('[data-trail]').focus({preventScroll:true});return}
   }
@@ -248,16 +249,23 @@ const Pilgrim=(()=>{
   if(proof?.plan){
    button.closest('.nt-map')?.close();
    if($('.passport')){remember();$('.passport').outerHTML=view();mount();$('.nt-launch')?.focus({preventScroll:true})}
+   StampAtlas.sync(s.id,false);
    toast(proof.plan);
    return;
   }
   if(fresh&&(!proof||!button.isConnected||has(s)))return;
   const before=count();
+  const oldAtlas=fresh&&s.type==='place'?StampGold.state():null;
   button.closest('.nt-map')?.close();
   const ok=!fresh||update(s,true,proof);
   function reveal(){
    if(fresh&&before<total()&&count()===total()&&ok){win(s);return}
    card(s,fresh,ok);
+   if(oldAtlas&&ok){
+    const now=StampGold.state();
+    if(!oldAtlas.full&&now.full)StampGold.show(true);
+    else if(!oldAtlas.won&&now.won)StampGold.show();
+   }
   }
   const board=$('.passport:not(.is-list)');
   if(fresh&&board&&count()>before&&matchMedia('(prefers-reduced-motion:no-preference)').matches){

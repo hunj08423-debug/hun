@@ -139,8 +139,7 @@ const Trail=(()=>{
   return '<span class="pp-cut" aria-hidden="true" style="background:center/contain no-repeat url('+cache.get(s.id)+')"></span>';
  }
  function launch(){
-  const n=historyItems().length;
-  return '<button class="nt-launch" type="button" data-trail>'+icon('compass',27)+'<span><b>전국 순례 지도</b><small>'+(n>=4?'다녀온 곳을 계속 모아 보세요':'원하는 네 곳을 다녀오세요')+'</small></span><strong>탐방 '+n+'곳</strong>'+icon('down',18)+'</button>';
+  return StampAtlas.launch();
  }
  function open(){
   if($('.nt-map'))return;
