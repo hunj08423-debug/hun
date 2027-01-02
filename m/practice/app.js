@@ -214,7 +214,7 @@ function openSheet(kind,back=false){
    html=head(menuTitles[kind])+sheetRows(kind);
    if(kind==='menu'){
     html+=`<div class="size-pick"><span>글자 크기</span><div role="group" aria-label="글자 크기">${['기본','크게','더 크게'].map((label,i)=>`<button data-size="${i}" aria-pressed="${local.size===i}">${label}</button>`).join('')}</div></div>
-     <div class="sheet-links"><a href="../?classic=1">이전 화면</a><a href="../../index.html" data-desktop>PC 화면으로 보기</a><button data-sheet="info">이용 안내와 출처</button>${external(orig+(route()[0]==='seasons'?'feel.html#en':'index.html?lang=en'),'English')}</div>`;
+     <div class="sheet-links"><a href="../../index.html" data-desktop>PC 화면으로 보기</a><button data-sheet="info">이용 안내와 출처</button>${external(orig+(route()[0]==='seasons'?'feel.html#en':'index.html?lang=en'),'English')}</div>`;
    }
  }else if(kind==='stories'){
    html=head('질문 고르기')+DayStory.shelf()+`<div class="story-pages"><button data-turn="-1">${icon('down',19)}이전</button><output aria-live="polite"></output><button data-turn="1">다음${icon('down',19)}</button></div>`;
