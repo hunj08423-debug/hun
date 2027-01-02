@@ -226,7 +226,7 @@ function position(i){const t=tiles[i];return 'left:'+(50+(t.x-C)/9.6)+'%;top:'+(
 function paintBoard(canvas,n){painter(canvas).board(n)}
 async function poster(canvas,scale,items,order,getName){
  const img=new Image();img.src='pilgrim-seals.webp';
- await Promise.all([img.decode(),document.fonts.load('700 44px MaruBuri')]);
+ await Promise.all([img.decode(),document.fonts.load('700 44px MaruBuri'),Trail.prepare(items)]);
  canvas.width=1000*scale;canvas.height=1420*scale;
  const scene=painter(canvas,scale,img,items,order,getName);scene.render();
  return scene;

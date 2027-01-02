@@ -20,7 +20,7 @@ const Trail=(()=>{
   const key='p-'+p.id;
   if(!valid(p.id)||!clean(p.name)||places.has(key)||p.abroad||p.r==='abroad'||(!archive&&!regions.some(r=>r.id===p.r)))return;
   const item=old.find(x=>x.id===key)||{id:key,type:'place',target:p.id,name:p.name,title:p.name,about:p.line||''};
-  Object.assign(item,{area:p.area||regions.find(r=>r.id===p.r)?.name||'',region:p.r,custom,archive,choices:missions(p)});
+  Object.assign(item,{title:p.name,area:p.area||regions.find(r=>r.id===p.r)?.name||'',region:p.r,custom,archive,choices:missions(p)});
   places.set(key,item);return item;
  }
  for(const p of S.places)register(p);
@@ -47,7 +47,45 @@ const Trail=(()=>{
  };
  const memory=s=>local.pilgrimHistory?.[s.id]?.mission||'';
  const cache=new Map();
+ // Place IDs, independent of display order. Each row of a sheet holds four seals.
+ const sheets=[
+  ['trail-seals-1.webp','jeongdong stnicholas myeongdong history anglican seosomun jeoldusan soongsil bskorea underwood salvation saemunan'],
+  ['trail-seals-2.webp','songam ganghwamuseum onsuri naeri namgung pungsuwon hwajinpo yongsomak'],
+  ['trail-seals-3.webp','icheon choiyongshin jeamri martyrs pearlbuck mirinae gyesan daegujeil'],
+  ['trail-seals-4.webp','gongseri solmoe haemi yugwansun gongju tapdong baeron waegwan'],
+  ['trail-seals-5.webp','geumsan jeondong chimyeong dudong nabawi guam ojeong bugang'],
+  ['trail-seals-6.webp','yangnim sorokdo aeyang gongsaeng suncheon munjunkyung haman munsan'],
+  ['trail-seals-7.webp','isidore bangju yongsu busanmuseum eonyang'],
+ ];
+ const artwork=new Map(),sources=new Map();
+ function registerSheet(src,list,start=0,rows=Math.ceil(list.length/4)){
+  list.forEach((id,i)=>artwork.set('p-'+id,{src,col:(i+start)%4,row:Math.floor((i+start)/4),rows}));
+ }
+ registerSheet('pilgrim-seals.webp',['ganghwa','yanghwajin','cheongna','kwon'],12,4);
+ for(const [src,ids] of sheets)registerSheet(src,ids.split(' '));
+ // Canvas output must wait for its exact seals, including visits beyond the first four.
+ function prepare(items){
+  const urls=new Set(items.map(s=>artwork.get(s.id)?.src).filter(Boolean));
+  return Promise.all(Array.from(urls,src=>{
+   if(!sources.has(src)){
+    const img=new Image();img.src=src;
+    const ready=img.decode().catch(()=>{sources.delete(src)});
+    sources.set(src,{img,ready});
+   }
+   return sources.get(src).ready;
+  }));
+ }
  function draw(c,s,x,y,size){
+  const t=artwork.get(s.id),img=sources.get(t?.src)?.img;
+  if(img?.complete&&img.naturalWidth){
+   const unit=img.naturalWidth/4;
+   c.save();c.beginPath();c.arc(x,y,size*.498,0,Math.PI*2);c.clip();
+   c.drawImage(img,t.col*unit,t.row*unit,unit,unit,x-size/2,y-size/2,size,size);
+   c.restore();return;
+  }
+  fallback(c,s,x,y,size);
+ }
+ function fallback(c,s,x,y,size){
   const seed=[...s.id].reduce((v,t)=>(31*v+t.charCodeAt(0))>>>0,0);
   const paper='#fff1c9',gold='#f5c468',dark=s.slot?'#214644':['#09483b','#1a4660','#893932','#503866','#1b5964','#6f472d'][seed%6];
   c.save();c.translate(x,y);c.scale(size/200,size/200);
@@ -85,8 +123,17 @@ const Trail=(()=>{
   c.restore();
  }
  function art(s){
+  const t=artwork.get(s.id);
+  if(!t)return fallbackArt(s);
+  return '<span class="pp-cut" aria-hidden="true"><img alt="" data-nt-seal="'+s.id+'" src="'+t.src+'" style="width:400%;height:'+t.rows*100+'%;left:-'+t.col*100+'%;top:-'+t.row*100+'%"></span>';
+ }
+ document.addEventListener('error',e=>{
+  const id=e.target?.dataset?.ntSeal,s=places.get(id);
+  if(s&&e.target.closest('.pp-cut'))e.target.closest('.pp-cut').outerHTML=fallbackArt(s);
+ },true);
+ function fallbackArt(s){
   if(!cache.has(s.id)){
-   const can=document.createElement('canvas');can.width=can.height=240;draw(can.getContext('2d'),s,120,120,240);
+   const can=document.createElement('canvas');can.width=can.height=240;fallback(can.getContext('2d'),s,120,120,240);
    cache.set(s.id,can.toDataURL());
   }
   return '<span class="pp-cut" aria-hidden="true" style="background:center/contain no-repeat url('+cache.get(s.id)+')"></span>';
@@ -159,5 +206,5 @@ const Trail=(()=>{
   map();
  }
  document.addEventListener('click',e=>{if(e.target.closest('[data-trail]'))open()});
- return {entry,historyItems,record,slots,launch,open,art,draw,memory,official,planned,plan};
+ return {entry,historyItems,record,slots,launch,open,art,draw,prepare,memory,official,planned,plan};
 })();

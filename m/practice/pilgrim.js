@@ -347,9 +347,10 @@ const Pilgrim=(()=>{
  async function keepsake(s){
   const record=s?await PilgrimBook.fetchPage(s.id):null;
   const day=s?(record?.day?.replaceAll('-','. ')||date(s)):'';
-  const [crest,scene]=await Promise.all([image(sheet),image(landscape),document.fonts.ready]);
   const parts=groups(),more=Trail.historyItems().slice(4);
   for(let i=0;i<more.length;i+=4)parts.push({name:'더 다녀온 곳',list:more.slice(i,i+4)});
+  const [crest,scene]=await Promise.all([image(sheet),image(landscape),document.fonts.ready,
+   Trail.prepare(s?[s]:parts.flatMap(g=>g.list))]);
   const w=1200,h=s?1590:685+parts.length*422;
   const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
   const c=canvas.getContext('2d'),green='#163f32',gold='#9a5d20',ivory='#fff9e9';
@@ -361,7 +362,10 @@ const Pilgrim=(()=>{
   }
   function badge(item,x,y,size){
    const i=ids.indexOf(item.id),a=crest.naturalWidth/4;
-   if(i<0){if(!item.slot)Trail.draw(c,item,x,y,size);return}
+   if(i<0){
+    if(!item.slot){c.save();c.globalAlpha=has(item)?1:.17;Trail.draw(c,item,x,y,size);c.restore()}
+    return;
+   }
    c.save();c.beginPath();c.arc(x,y,size*.482,0,2*Math.PI);c.clip();
    c.globalAlpha=has(item)?1:.17;
    c.drawImage(crest,a*(i%4),a*Math.floor(i/4),a,a,x-size/2,y-size/2,size,size);
