@@ -371,7 +371,7 @@
     if (!event && kind!=='place') return '';
     const a = (event?S.activities:S.places).find(x=>x.id===id);
     if (!a) return '';
-    const stamp = S.stamps?.find(s=>s.type===(event?'make':'place') && s.target===id);
+    const stamp = event ? S.stamps?.find(s=>s.type==='make' && s.target===id) : Trail.entry('p-'+id);
     const label = event ? a.tags.join(' · ') : '';
     const sources = [...(a.src||[]),['그림과 질문 노트 원문',a.url]];
     const practice = a.q && a.scene && Q.scenes.some(scene=>scene.id===a.scene) ?

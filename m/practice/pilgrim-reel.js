@@ -3,12 +3,13 @@
 // have object URLs. The reel never fetches a remote photo or transmits a note.
 const PilgrimReel=(()=>{
  const pretty=d=>String(d||'').replace(/^(\d{4})-0?(\d+)-0?(\d+)$/,'$1년 $2월 $3일');
- const stamp=i=>`<span class="pp-cut" aria-hidden="true"><img alt="" src="pilgrim-seals.webp" style="left:-${100*(i%4)}%;top:-${100*Math.floor(i/4)}%"></span>`;
+
  const ornament='<span class="pr-orn" aria-hidden="true">✦</span>';
  const view=(html,kind)=>{
   const el=document.createElement('section');el.className='pr-scene pr-'+kind;el.innerHTML=html;return el;
  };
  async function open(items,finish){
+  const stamp=i=>Pilgrim.art(items[i]);
   if(document.querySelector('.pr-film[open]'))return;
   const seq=[...new Set(local.stamps)].reverse().map(id=>items.findIndex(s=>s.id===id)).filter(i=>i>=0);
   if(!seq.length)return;

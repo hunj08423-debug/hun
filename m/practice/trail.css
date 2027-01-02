@@ -1,0 +1,60 @@
+html:has(.nt-map[open]){overflow:hidden}
+.nt-launch,.nt-summary,.nt-map header,.nt-where,.nt-bottom label,.nt-summary button,.nt-where strong,.nt-map header button,.nt-option{display:flex;align-items:center}
+.nt-launch{width:100%;gap:12px;text-align:left;padding:16px 10px;color:#194736;border-block:1px solid #dccdb2;margin-top:16px}
+.nt-launch b,.nt-where b,.nt-where small,.nt-launch small{display:block}
+.nt-launch b{font:700 1.2rem/1.6 var(--serif)}
+.nt-launch small,.nt-where small{font-size:.94rem;color:#516357;line-height:1.48}
+.nt-launch>span,.nt-where span:nth-child(2){flex:1}
+.nt-launch strong,.nt-where strong,.nt-summary button{color:#85531b;gap:3px}
+.nt-launch>svg:last-child,.nt-summary svg,.nt-where>svg,.nt-option>svg{transform:rotate(-90deg)}
+.nt-map{margin:auto;width:min(470px,100%);max-width:none;max-height:min(100dvh,875px);padding:0;border:none;border-radius:20px;background:linear-gradient(#fffaf0,#faf7ed);color:#133e31;overscroll-behavior:contain}
+.nt-map::backdrop{background:#051e1dcc;backdrop-filter:blur(4px)}
+.nt-map header{position:sticky;top:0;z-index:2;background:#fffaf2;border-bottom:1px solid #e1d7c5;padding:6px 10px;gap:2px}
+.nt-map h2{font:700 1.35rem/1.5 var(--serif);flex:1;outline:0;margin:0 0 0 8px}
+.nt-map header button{width:46px;height:46px;justify-content:center}
+.nt-map [data-home] svg{transform:rotate(90deg)}
+.nt-summary{justify-content:space-between;gap:5px;padding:6px 19px}
+.nt-summary b{font-size:1.25rem}
+.nt-summary button{min-height:46px;font-weight:650}
+.nt-summary button[data-qr-info]{gap:6px;color:#164b3d}
+.nt-summary [data-qr-info] svg{transform:none}
+.nt-summary{flex-wrap:wrap}
+.nt-preview{padding:28px 24px;text-align:center;line-height:1.65;word-break:keep-all}
+.nt-preview span{display:inline-flex;align-items:center;justify-content:center;width:84px;height:84px;border:1px solid #cbb27b;box-shadow:0 0 0 4px #fff9e9,0 0 0 5px #cab081;color:#ffd781;background:#184336;border-radius:50%}
+.nt-preview h3{font:700 1.45rem/1.5 var(--serif);margin:22px 0 10px}
+.nt-preview p{font-size:1.04rem;margin:12px 0;color:#374f47}
+.nt-preview .btn{width:100%;margin-top:10px}
+.pp-tile button+button{font-size:1rem;line-height:1.45;min-height:44px;border-radius:6px;overflow-wrap:anywhere;word-break:keep-all}
+@media print{.nt-launch,.nt-map,.vp-dialog{display:none!important}}
+.nt-geo{position:relative;width:96%;max-width:380px;margin:auto;aspect-ratio:410/520;background:radial-gradient(ellipse,#d6e8d8 10%,transparent 72%)}
+.nt-geo>svg{position:absolute;inset:0;width:100%;height:100%;stroke:#fffcf5;stroke-width:1.8;fill:#bbd2be}
+.nt-geo path.lit{fill:#307460}
+.nt-geo button{position:absolute;transform:translate(-50%,-50%);color:#174232;min-width:46px;min-height:46px;padding:3px 6px;border-radius:26px;background:#fffdf6;border:1px solid #789a84;box-shadow:0 2px 5px #0f2f2821;line-height:1.1;font-size:1rem;font-weight:700}
+.nt-geo button.lit{background:#17483e;color:#fff4ca;border-color:#faf2db;box-shadow:0 0 0 2px #a06520,0 0 15px #e0ba67}
+.nt-geo button i{position:absolute;top:-7px;right:-6px;border-radius:50%;background:#fdcf70;color:#173f34;padding:2px;font:700 14px/1 sans-serif}
+.nt-bottom,.nt-list{padding:10px 19px 22px}
+.nt-bottom label{justify-content:space-between;font-weight:650;gap:8px;flex-wrap:wrap}
+.nt-bottom select,.nt-list input{font:inherit;color:#163e32;padding:10px;border:1px solid #95a79a;border-radius:8px;background:#fffef9;min-height:46px;max-width:100%}
+.nt-bottom p,.nt-list p{font-size:1rem;color:#475e52;line-height:1.58;margin:10px 0}
+.nt-where,.nt-option{width:100%;text-align:left;gap:13px;border-bottom:1px solid #e3d8c7;padding:14px 0;font-size:1.06rem;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.nt-where strong{font-size:.92rem}
+.nt-mini{position:relative;width:54px;height:54px;flex:none}
+.nt-list summary{cursor:pointer;font-weight:700;padding:19px 0;color:#734916}
+.nt-list input{display:block;width:100%;margin:6px 0 15px}
+.nt-list .btn{width:100%}
+.nt-list [role=alert]{color:#9b3b23}
+.nt-option{padding:16px 0;color:#183c32}
+.vp-content .nt-option{text-align:left;gap:12px;line-height:1.58;letter-spacing:-.025em}
+.nt-option>b{flex:1;font-weight:600}
+.nt-option span{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#ecf0e4;width:43px;height:43px;color:#1e5946}
+.nt-option:nth-of-type(2) span{background:#f6ead3;color:#8d5514}
+.nt-option:nth-of-type(3) span{background:#e4edf0;color:#27516a}
+.nt-option small{display:block;font-size:.94rem;font-weight:550;color:#785023;margin-top:4px}
+.vp-content .nt-tip{color:#745336;font-size:.95rem;margin:15px 0 4px}
+.nt-map button:focus-visible,.nt-option:focus-visible,.nt-launch:focus-visible{outline:3px solid #af791f;outline-offset:1px}
+@media(max-width:360px){.nt-map{border-radius:10px}.nt-geo{width:100%}.nt-geo button{padding:3px}.nt-list{padding:8px 14px}.nt-launch{gap:7px}.nt-where{gap:9px}.nt-mini{width:45px;height:45px}}
+.nt-geo button[data-area=daejeon],.nt-geo button[data-area=jeonnam]{white-space:normal;min-height:51px;line-height:1.15}
+.nt-geo button[data-area=daejeon] span,.nt-geo button[data-area=jeonnam] span{display:block}
+.nt-geo button[data-area=daejeon]{left:36%!important}
+.nt-geo button[data-area=jeonnam]{left:24%!important}
+@media(prefers-reduced-motion:no-preference){.nt-geo button.lit{animation:nt-land .4s ease-out}@keyframes nt-land{from{scale:.82;opacity:.55}}}

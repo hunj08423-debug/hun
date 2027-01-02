@@ -82,7 +82,7 @@ function saveButton(kind,id){
 function planButton(id){let has=local.plans.includes(id);return `<button class="btn plan ${has?'line':''}" data-plan="${esc(id)}" aria-pressed="${has}">${icon(has?'check':'calendar',20)}${has?'계획표에서 빼기':'계획표에 담기'}</button>`}
 function stampButton(id){
  let has=local.stamps.includes(id);
- return `<button class="btn line" data-stamp="${esc(id)}" aria-pressed="${has}">${icon(has?'check':'stamp')}${has?'도장 취소하기':'순례 도장 찍기'}</button>`;
+ return `<button class="btn line" data-stamp="${esc(id)}" aria-pressed="${has}">${icon(has?'check':'stamp')}${has?'순례 도장 보기':id.startsWith('p-')?'보물찾기와 탐방 도장':'활동 담당자 확인'}</button>`;
 }
 function detailHeader(title) {return `<div class="detail-bar"><button data-back>닫기</button><b>${esc(title)}</b><span></span></div>`}
 function external(url,label,s=''){return /^https:\/\//i.test(url)?`<a target="_blank" rel="noopener noreferrer" class="${s}" href="${esc(url)}">${esc(label)}</a>`:esc(label)}

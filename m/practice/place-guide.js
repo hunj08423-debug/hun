@@ -194,5 +194,5 @@ const PlaceGuide=(()=>{
   view(filters,small?'#region-title':'[data-region="'+id+'"]');
   if(!small&&$('#area-places').getBoundingClientRect().top<$('#top').getBoundingClientRect().bottom)$('#results').scrollIntoView({block:'start',behavior:motion()});
  });
- return {list};
+ return {list,land,pins};
 })();

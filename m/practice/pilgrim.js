@@ -22,33 +22,35 @@ const Pilgrim=(()=>{
   'p-kwon':'권정생 선생님이 살던 마을을 찾아갔어요.'
  };
  const ids=Object.keys(memories);
- const entry=id=>S.stamps.find(s=>s.id===id);
+ const entry=id=>Trail.entry(id)||S.stamps.find(s=>s.id===id);
+ const panes=()=>[...S.stamps.filter(x=>x.type==='make'),...Trail.slots()];
  const has=s=>local.stamps.includes(s.id);
- const count=()=>S.stamps.filter(has).length;
- const chapter=s=>{const i=ids.indexOf(s.id);return i<0?chapters.length:Math.floor(i/4)};
- const groups=()=>[...chapters,'다른 발걸음'].map((name,i)=>({name,list:S.stamps.filter(s=>chapter(s)===i)})).filter(g=>g.list.length);
- const ordinal=s=>local.stamps.filter(id=>entry(id)).reverse().indexOf(s.id)+1;
+ const count=()=>panes().filter(has).length;
+ const chapter=s=>{if(s.type==='place')return 3;const i=ids.indexOf(s.id);return i<0?chapters.length:Math.floor(i/4)};
+ const groups=()=>[...chapters,'다른 발걸음'].map((name,i)=>({name,list:panes().filter(s=>chapter(s)===i)})).filter(g=>g.list.length);
+ const ordinal=s=>[...new Set(local.stamps)].filter(id=>entry(id)).reverse().indexOf(s.id)+1;
  const stamped=s=>local.stampDates?.[s.id]||'';
  const date=s=>stamped(s).replaceAll('-','. ');
  const heading=s=>ordinal(s)===1?'첫 도장':ordinal(s)+'번째 도장';
  const total=()=>S.stamps.length;
  function art(s){
   const n=ids.indexOf(s.id);
-  return n<0?icon('stamp',42):`<span class="pp-cut" aria-hidden="true"><img alt="" src="${sheet}" style="left:-${(n%4)*100}%;top:-${Math.floor(n/4)*100}%"></span>`;
+  return n<0?Trail.art(s):`<span class="pp-cut" aria-hidden="true"><img alt="" src="${sheet}" style="left:-${(n%4)*100}%;top:-${Math.floor(n/4)*100}%"></span>`;
  }
  function status(){
-  const n=count(),visits=S.stamps.filter(s=>s.type==='place'&&has(s)).length;
+  const n=count(),visits=panes().filter(s=>s.type==='place'&&has(s)).length;
   const line=n===total()?'우리 반 순례 완주':n?'활동 '+(n-visits)+'개 · 탐방 '+visits+'곳':'첫 도장을 찍어 보세요';
   return `<div class="pp-stats"><strong>${line}</strong><span id="tally"><b>${n}</b> / ${total()}</span></div>
   <div class="pp-route" aria-hidden="true">${S.stamps.map((_,i)=>'<i'+(i<n?' class="lit"':'')+'></i>').join('')}</div>`;
  }
  function tile(s){
   const done=has(s),note=done?date(s)||heading(s):'';
+  if(s.slot)return '<div class="pp-tile"><button type="button" data-trail aria-haspopup="dialog" aria-label="'+s.name+' 장소 고르기"><span class="pp-seal">'+art(s)+'<span class="pp-sign">'+icon('plus',16)+'</span></span></button><button data-trail>'+s.name+'</button></div>';
   return `<div class="pp-tile">
-   <button type="button" data-stamp="${esc(s.id)}" aria-pressed="${done}" aria-haspopup="dialog" aria-label="${esc(s.name)} · ${done?esc(note)+' 기념 카드 보기':'도장 찍기'}">
+   <button type="button" data-stamp="${esc(s.id)}" aria-pressed="${done}" aria-haspopup="dialog" aria-label="${esc(s.name)} · ${done?esc(note)+' 기념 카드 보기':(s.type==='place'?'탐방 확인':'담당자 확인')}">
     <span class="pp-seal">${art(s)}<span class="pp-sign">${icon(done?'check':'plus',16)}</span></span>
    </button>
-   <a href="#${s.type==='make'?'event':'place'}/${esc(s.target)}">${esc(s.name)}${icon('down',15)}</a>
+   ${s.type==='place'?'<button data-stamp="'+s.id+'">'+esc(s.name)+'</button>':'<a href="#event/'+esc(s.target)+'">'+esc(s.name)+icon('down',15)+'</a>'}
    ${note?`<small>${esc(note)}</small>`:''}
   </div>`;
  }
@@ -59,8 +61,7 @@ const Pilgrim=(()=>{
  function hint(){
   return count()===total()?'모든 도장을 모았어요. 수첩을 그림으로 저장해 보세요.':'마친 활동이나 다녀온 곳의 그림을 눌러 보세요.';
  }
- const order=()=>local.stamps.map(id=>ids.indexOf(id)).filter(i=>i>=0).reverse();
- const panes=()=>ids.map(entry);
+ const order=()=>{const visible=panes().map(s=>s.id);return [...new Set(local.stamps)].map(id=>visible.indexOf(id)).filter(i=>i>=0).reverse()};
  const title=()=>local.pilgrimClass||'우리 반';
  const recorded=new Set();
  let selected='';
@@ -76,14 +77,16 @@ const Pilgrim=(()=>{
   const s=entry(selected);
   if(count()===total())return `<div class="pw-win"><button class="btn line" data-rose>${icon('star',20)}장미창 보기</button><button class="btn" data-reel>${icon('play',18)}엔딩 보기</button></div>`;
   if(!s||has(s))return '';
+  if(s.custom&&!s.slot)return '<b>'+esc(s.name)+'</b><button data-stamp="'+s.id+'" class="btn">보물찾기</button>';
+  if(s.slot)return '<strong>'+s.name+'</strong><button data-trail class="btn">지역 고르기</button>';
   const visit=s.type==='place';
   return `<a href="#${visit?'place':'event'}/${esc(s.target)}"><small>${visit?'탐방':'활동'} 안내 ${icon('down',16)}</small><b>${esc(s.name)}</b></a>
-   <button type="button" data-stamp="${esc(s.id)}" class="btn" aria-label="${esc(s.name)} 도장 찍기">${icon('stamp',19)}도장 찍기</button>`;
+   <button type="button" data-stamp="${esc(s.id)}" class="btn" aria-label="${esc(s.name)} 확인하기">${icon('stamp',19)}${visit?'탐방 확인':'담당자 확인'}</button>`;
  }
  function view(){
   const list=history.state?.stampList===true;
   selected=history.state?.stampPick;
-  if(!entry(selected)||has(entry(selected)))selected=S.stamps.find(x=>!has(x))?.id||'';
+  if(!panes().includes(entry(selected))||has(entry(selected)))selected=panes().find(x=>!has(x))?.id||'';
   return `<article class="container narrow passport${list?' is-list':''}">
    <div class="pp-nav"><a href="#notes" class="note-home">${icon('down',18)}내 노트</a>
     <button data-pw-switch>${list?icon('star',18)+'장미창':icon('menu',18)+'목록'}</button>
@@ -106,6 +109,7 @@ const Pilgrim=(()=>{
     </div>
     <div class="pw-task" aria-live="polite">${highlight()}</div>
    </div>
+   ${Trail.launch()}
    <button type="button" class="pr-ticket" hidden data-reel>
     <span class="pr-ticket-art">${icon('play',20)}</span>
     <span><b></b><small>이 기기의 사진과 글을 함께 봐요</small></span>${icon('down',19)}
@@ -138,7 +142,7 @@ const Pilgrim=(()=>{
   root.querySelector('.pw-goal').textContent=goal();
   root.querySelector('.pr-ticket').hidden=!count()||(!root.classList.contains('is-list')&&count()===total());
   root.querySelector('.pr-ticket b').textContent=count()===total()?'우리 반 엔딩 보기':'지금까지의 추억 보기';
-  root.querySelector('.pp-hint').textContent=root.classList.contains('is-list')?hint():count()===total()?'빛나는 도장을 누르면 그날의 추억이 열려요.':count()?'빛나는 도장을 눌러 사진과 한 줄을 남겨 보세요.':'마친 활동이나 다녀온 곳의 그림을 고른 뒤 도장을 찍어 보세요.';
+  root.querySelector('.pp-hint').textContent=root.classList.contains('is-list')?hint():count()===total()?'빛나는 도장을 누르면 그날의 추억이 열려요.':count()?'빛나는 도장을 눌러 사진과 한 줄을 남겨 보세요.':'마친 활동이나 다녀온 곳을 고른 뒤 확인해 주세요.';
   PilgrimWindow.paintBoard(root.querySelector('canvas'),count());
  }
  function mount(){
@@ -156,6 +160,8 @@ const Pilgrim=(()=>{
   root.querySelector('.pw-wheel').onclick=e=>{
    const b=e.target.closest('[data-pane]');if(!b)return;
    const s=entry(b.dataset.pane);
+   if(s.slot){Trail.open();return}
+   if(s.type==='place'&&!has(s)){press(root.querySelector('.pp-tile [data-stamp="'+s.id+'"]'));return}
    if(has(s)){card(s,false,true);return}
    selected=s.id;remember();mark(root);
    const task=$('.pw-task');task.innerHTML=highlight();
@@ -188,14 +194,19 @@ const Pilgrim=(()=>{
   }
  }
  function refreshChanged(s,done){
-  const root=$('.passport');
+  let root=$('.passport');
   if(!root)return;
+  if(s.type==='place'){
+   remember();root.outerHTML=view();mount();root=$('.passport');
+   const pane=root.querySelector('[data-pane="'+s.id+'"]');
+   if(!done||!pane||root.classList.contains('is-list')){root.querySelector('[data-trail]').focus({preventScroll:true});return}
+  }
   const b=root.querySelector('.pp-tile [data-stamp="'+s.id+'"]');
   const box=b.closest('.pp-part'),g=groups().find(group=>group.list.includes(s));
   b.closest('.pp-tile').outerHTML=tile(s);
   box.querySelector('header div').innerHTML=subtotal(g);
   $('.pp-meter').innerHTML=status().replace('id="tally"','class="pp-tally"');
-  selected=done?S.stamps.find(x=>!has(x))?.id||'':s.id;
+  selected=done?panes().find(x=>!has(x))?.id||'':s.id;
   remember();refresh(root);
   const pane=root.querySelector('[data-pane="'+s.id+'"]');
   (root.classList.contains('is-list')?root.querySelector('.pp-tile [data-stamp="'+s.id+'"]'):pane).focus({preventScroll:true});
@@ -210,13 +221,16 @@ const Pilgrim=(()=>{
   }
  }
 
- function update(s,done){
+ function update(s,done,proof){
   if(done){
    local.stamps.unshift(s.id);
-   (local.stampDates??={})[s.id]=dateKey();
+   (local.stampDates??={})[s.id]=proof.day;
+   (local.stampChecks??={})[s.id]=proof.method;
+   if(s.type==='place')Trail.record(s,proof);
   }else{
    local.stamps=local.stamps.filter(id=>id!==s.id);
    if(local.stampDates)delete local.stampDates[s.id];
+   if(local.stampChecks)delete local.stampChecks[s.id];
   }
   const ok=persist();
   if($('.passport'))refreshChanged(s,done);
@@ -226,39 +240,46 @@ const Pilgrim=(()=>{
   }
   return ok;
  }
- function press(button){
+ async function press(button){
   const s=entry(button.dataset.stamp);
-  if(!s)return;
+  if(!s||s.slot)return;
   const fresh=!has(s);
-  if(!fresh&&!button.closest('.passport')){
-   toast(update(s,false)?(recorded.has(s.id)?'도장만 취소했어요. 다시 찍으면 사진과 글이 열려요.':'도장을 취소했어요.'):'저장 공간이 부족해 변경을 저장하지 못했어요.');return;
+  const proof=fresh?await VisitProof.ask(s):null;
+  if(proof?.plan){
+   button.closest('.nt-map')?.close();
+   if($('.passport')){remember();$('.passport').outerHTML=view();mount();$('.nt-launch')?.focus({preventScroll:true})}
+   toast(proof.plan);
+   return;
   }
-  const ok=!fresh||update(s,true);
+  if(fresh&&(!proof||!button.isConnected||has(s)))return;
+  const before=count();
+  button.closest('.nt-map')?.close();
+  const ok=!fresh||update(s,true,proof);
   function reveal(){
-   if(fresh&&count()===total()&&ok){win(s);return}
+   if(fresh&&before<total()&&count()===total()&&ok){win(s);return}
    card(s,fresh,ok);
   }
   const board=$('.passport:not(.is-list)');
-  if(fresh&&board&&matchMedia('(prefers-reduced-motion:no-preference)').matches){
+  if(fresh&&board&&count()>before&&matchMedia('(prefers-reduced-motion:no-preference)').matches){
    board.inert=true;
    setTimeout(()=>{board.inert=false;if(board.isConnected){board.querySelector('[data-pane="'+s.id+'"]')?.focus({preventScroll:true});reveal()}},count()%4===0?910:540);
   }else reveal();
  }
  function card(s,fresh,ok){
-  const part=groups().find(g=>g.list.includes(s));
-  const full=total()===count(),achieved=part.list.every(has);
-  const award=full?'우리 반 순례 완주':achieved?part.name+' 완성':'우리 반의 '+heading(s);
+  const group=groups().find(g=>g.list.includes(s)),part=group||{name:'전국 순례 지도'};
+  const full=total()===count(),achieved=!!group&&part.list.every(has);
+  const award=!group?'우리 반의 '+(Trail.historyItems().findIndex(x=>x.id===s.id)+1)+'번째 탐방':full?'우리 반 순례 완주':achieved?part.name+' 완성':'우리 반의 '+heading(s);
   const dlg=document.createElement('dialog');
   dlg.className='pp-dialog'+(fresh?' pp-fresh':'');
   dlg.setAttribute('aria-labelledby','pp-award');dlg.setAttribute('aria-describedby','pp-name');
   dlg.innerHTML=`<div class="pp-paper">
    <button class="icon-btn pp-x" aria-label="닫기" autofocus>${icon('close',24)}</button>
-   <div class="pp-card-top">${fresh&&count()%4===0?'★ '+['첫','두 번째','세 번째','네 번째'][count()/4-1]+' 별이 켜졌어요':'우리 반 순례 수첩'}</div>
+   <div class="pp-card-top">${fresh&&group&&count()%4===0?'★ '+['첫','두 번째','세 번째','네 번째'][count()/4-1]+' 별이 켜졌어요':'우리 반 순례 수첩'}</div>
    <h2 id="pp-award">${esc(award)}</h2>
    <div class="pp-medal">${art(s)}<i></i><i></i><i></i><i></i></div>
    <h3 id="pp-name">${esc(s.name)}</h3>
-   <p>${esc(memories[s.id])}</p>
-   <div class="pp-when">${esc(achieved?heading(s):part.name)}<span>${esc(date(s))}</span></div>
+   <p>${esc(s.type==='place'?(Trail.memory(s)||memories[s.id]||'우리 반이 함께 다녀왔어요.'):memories[s.id])}</p>
+   <div class="pp-when">${VisitProof.label(s)}${esc(achieved?heading(s):part.name)}<span>${esc(date(s))}</span></div>
    <div class="pp-recall" data-private hidden><div class="pp-photos"></div><p class="pp-note"></p></div>
    <button type="button" class="pp-add" disabled>사진과 한 줄 남기기</button>
    <div class="pp-error" role="status">${ok?'':'이 기기에 저장하지 못했어요. 카드를 따로 저장해 주세요.'}</div>
@@ -304,7 +325,7 @@ const Pilgrim=(()=>{
     const pages=[];
     if(count()===total())pages.push(()=>PilgrimWindow.complete(panes(),order(),title));
     pages.push(()=>keepsake());
-    for(const s of [...local.stamps].reverse().map(entry).filter(Boolean))pages.push(()=>keepsake(s));
+    for(const s of [...new Set(local.stamps)].reverse().map(entry).filter(Boolean))pages.push(()=>keepsake(s));
     const pdf=await PilgrimBook.pdf(pages,msg=>{if(!d.open)throw Error('closed');feedback.textContent=msg});
     if(!d.open)return;
     PilgrimBook.download(pdf,title()+' 순례 추억책.pdf');
@@ -316,7 +337,7 @@ const Pilgrim=(()=>{
  }
  document.addEventListener('click',e=>{
   if(e.target.closest('[data-album-save]'))exportDialog();
-  if(e.target.closest('[data-reel]')&&count())PilgrimReel.open(panes(),count()===total()?()=>win():null);
+  if(e.target.closest('[data-reel]')&&count())PilgrimReel.open([...panes(),...Trail.historyItems().slice(4)],count()===total()?()=>win():null);
   if(e.target.closest('[data-rose]')&&count()===total())win();
  });
 
@@ -327,7 +348,9 @@ const Pilgrim=(()=>{
   const record=s?await PilgrimBook.fetchPage(s.id):null;
   const day=s?(record?.day?.replaceAll('-','. ')||date(s)):'';
   const [crest,scene]=await Promise.all([image(sheet),image(landscape),document.fonts.ready]);
-  const parts=groups(),w=1200,h=s?1590:685+parts.length*422;
+  const parts=groups(),more=Trail.historyItems().slice(4);
+  for(let i=0;i<more.length;i+=4)parts.push({name:'더 다녀온 곳',list:more.slice(i,i+4)});
+  const w=1200,h=s?1590:685+parts.length*422;
   const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
   const c=canvas.getContext('2d'),green='#163f32',gold='#9a5d20',ivory='#fff9e9';
   function rect(x,y,width,height,color){c.fillStyle=color;c.fillRect(x,y,width,height)}
@@ -338,7 +361,7 @@ const Pilgrim=(()=>{
   }
   function badge(item,x,y,size){
    const i=ids.indexOf(item.id),a=crest.naturalWidth/4;
-   if(i<0)return;
+   if(i<0){if(!item.slot)Trail.draw(c,item,x,y,size);return}
    c.save();c.beginPath();c.arc(x,y,size*.482,0,2*Math.PI);c.clip();
    c.globalAlpha=has(item)?1:.17;
    c.drawImage(crest,a*(i%4),a*Math.floor(i/4),a,a,x-size/2,y-size/2,size,size);
@@ -347,7 +370,7 @@ const Pilgrim=(()=>{
   rect(0,0,w,h,ivory);
   function caption(mid){
    c.font='700 39px "Note Sans KR",sans-serif';
-   const lines=PilgrimBook.lines(c,record?.text||memories[s.id]||'',1000);
+   const lines=PilgrimBook.lines(c,record?.text||(s.type==='place'?(Trail.memory(s)||memories[s.id]||'우리 반이 함께 다녀왔어요.'):memories[s.id])||'',1000);
    lines.forEach((t,i)=>label(t,600,mid+(i-(lines.length-1)/2)*52,39,1010));
   }
   if(s&&record?.photos?.length){
@@ -364,7 +387,7 @@ const Pilgrim=(()=>{
    rect(0,h-360,w,148,wash);
    label(title()+' 순례 수첩',600,132,41,1000,gold,true);
    rect(494,168,212,3,'#cfac69');
-   const done=ordinal(s)===total();
+   const done=count()===total()&&order().at(-1)===panes().indexOf(s);
    label(done?'우리 반 순례 완주':heading(s),600,286,86,990,green,true);
    badge(s,600,582,494);
    label(s.name,600,933,64,1040,green,true);
@@ -415,5 +438,5 @@ const Pilgrim=(()=>{
    if(feedback)feedback.textContent=msg;else toast(msg);
   }finally{button.disabled=false}
  }
- return {view,count,press,mount};
+ return {view,count,press,mount,art};
 })();

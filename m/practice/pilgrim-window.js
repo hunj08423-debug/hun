@@ -166,7 +166,9 @@ function render(){
  seal=tiles.map(({i,r})=>{
   const b=layer(2*r,2*r),w=atlas.naturalWidth/4;
   b.beginPath();b.arc(r,r,r,0,TAU);b.clip();
-  b.drawImage(atlas,i%4*w+4,Math.floor(i/4)*w+4,w-8,w-8,0,0,2*r,2*r);
+  const tile=i<12?i:S.stamps.findIndex(s=>s.id===items[i].id);
+  if(tile<0){Trail.draw(b,items[i],r,r,2*r);return b.canvas}
+  b.drawImage(atlas,tile%4*w+4,Math.floor(tile/4)*w+4,w-8,w-8,0,0,2*r,2*r);
   return b.canvas
  });
  c=ctx;ctx.scale(scale,scale)
