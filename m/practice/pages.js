@@ -298,7 +298,7 @@ function notes(t){
  const events=local.plans.map(id=>find('event',id)).filter(Boolean).sort((a,b)=>planDate(a).localeCompare(planDate(b)));
  const titles={saved:'책갈피',practice:'연습 기록',plan:'활동 계획표',visits:'탐방 기록'};
  if(!Object.hasOwn(titles,t)){
-   const visits=VisitNotes.count(),stamped=local.stamps.length;
+   const visits=VisitNotes.count(),stamped=Pilgrim.count();
    const entry=(ic,title,copy,action,href)=>`<a class="note-entry" href="${href}">
     ${icon(ic,23)}<span><b>${title}</b><small>${copy}</small></span>
     <span class="note-action">${action}${icon('down',18)}</span></a>`;
@@ -310,7 +310,7 @@ function notes(t){
    <section><h2>우리 반 활동</h2>
     ${entry('calendar',titles.plan,'함께 할 활동을 고르고 날짜를 정해요.',events.length?events.length+'개':'활동 찾기',events.length?'#notes/plan':'#browse/event')}
     ${entry('pin',titles.visits,'다녀온 곳에 한 줄 기록을 남겨요.',visits?visits+'개':'장소 찾기',visits?'#notes/visits':'#browse/place')}
-    ${entry('stamp','순례 수첩','활동이나 탐방을 마치면 도장을 찍어요.',stamped?stamped+' / '+S.stamps.length:'도장 찍기','#stamps')}
+    ${entry('stamp','순례 수첩',stamped===S.stamps.length?'도장을 모두 모았어요. 완성한 수첩을 열어 보세요.':stamped?'모은 도장과 기념 카드를 다시 봐요.':'활동이나 탐방을 마치면 도장을 찍어요.',stamped?stamped+' / '+S.stamps.length:'도장 찍기','#stamps')}
    </section>
    <p class="note-copy">기록은 이 기기의 브라우저에만 남아요. 연습할 때 직접 쓴 답변은 저장하지 않아요.</p></div>`;
  }
@@ -333,9 +333,5 @@ function notes(t){
   ${t==='practice'&&(trained||local.done.length)?'<button class="plain" data-sheet="clear">지난 연습 지우기</button>':''}</div>`
 }
 function stamps(){
- return `<div class="container narrow shelf">${detailHeader('내 노트')}<h1 class="page-h">우리 반 순례 수첩</h1>
- <p class="lede">활동을 마쳤거나 다녀온 곳을 눌러 도장을 찍어 보세요. 한 번 더 누르면 취소돼요.</p>
- <p id="tally">${local.stamps.length} / ${S.stamps.length}</p>
- <div class="stamps">${S.stamps.map((s,i)=>`<div><button data-stamp="${s.id}" aria-pressed="${local.stamps.includes(s.id)}" aria-label="${s.name} 도장">${icon(['leaf','sun','star','book','heart','stamp','sun','star','chat','heart','leaf','calendar','pin','pin','pin','pin'][i],34)}</button><a href="#${s.type==='make'?'event':'place'}/${s.target}">${s.name}</a></div>`).join('')}</div>
- <button class="btn line" data-print>수첩 인쇄하기</button></div>`;
+ return Pilgrim.view();
 }

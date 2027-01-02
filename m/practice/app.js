@@ -416,10 +416,7 @@ document.addEventListener('click',e=>{
   const ok=persist();if(route()[0]==='notes')render();else b.outerHTML=planButton(d.plan);
   toast(!ok?'저장 공간이 부족해요.':has?'내 노트의 계획표에 담았어요.':'계획표에서 뺐어요.');return
  }
- if(d.stamp){
-  const has=toggle(local.stamps,d.stamp);persist();if($('#tally')){b.setAttribute('aria-pressed',has);$('#tally').textContent=local.stamps.length+' / '+S.stamps.length}else b.outerHTML=stampButton(d.stamp);
-  toast(has?'순례 수첩에 도장을 찍었어요.':'도장을 취소했어요.');return
- }
+ if(d.stamp){Pilgrim.press(b);return}
  if('filter'in d){const t=route()[1];searchState.filters[t]=d.filter;document.querySelectorAll('[data-filter]').forEach(el=>el.setAttribute('aria-pressed',el===b));$('#results').innerHTML=results(t);return}
  if('print'in d)window.print();
 });
