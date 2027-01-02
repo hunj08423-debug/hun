@@ -208,7 +208,17 @@ function board(n){
  });
  ctx.globalAlpha=n===16?1:.48;light();ctx.globalAlpha=1;
 }
-return {board,render,draw,highlight:i=>{active=i;draw(5000)}};
+function night(){
+ ctx.scale(canvas.width/1000,canvas.height/780);
+ ctx.translate(0,-640);
+ ctx.fillStyle=grad(0,640,0,1420,['#0b292b','#0b3032','#17484a','#28605a']);ctx.fillRect(0,640,1000,780);
+ halo(761,1260,305,['#fbc56170','#ffc25523','#ffc15500']);
+ for(let i=0;i<470;i++){
+  ctx.globalAlpha=.14+.55*rand();circle(rand()*1000,640+720*rand(),.65+rand()*1.35,ivory);
+ }
+ ctx.globalAlpha=1;woods();
+}
+return {board,night,render,draw,highlight:i=>{active=i;draw(5000)}};
 }
 function position(i){const t=tiles[i];return 'left:'+(50+(t.x-C)/9.6)+'%;top:'+(50+(t.y-H)/9.6)+'%'}
 function paintBoard(canvas,n){painter(canvas).board(n)}
@@ -229,9 +239,10 @@ function play(items,order,openMemory,last){
  dialog.setAttribute('aria-label','순례 완주 기념 장미창');
  dialog.innerHTML=`<div class="rose-pad">
   <button aria-label="닫기" class="rose-x icon-btn" autofocus>${icon('close',23)}</button>
+  <button aria-label="장미창 불빛 다시 보기" class="rose-replay icon-btn" disabled>${icon('refresh',21)}</button>
   <canvas role="img" aria-label="모든 도장에 불이 들어온 장미창" width="1000" height="1420"></canvas>
   <div class="rose-control"><label>반 이름<input maxlength="14" autocomplete="off" placeholder="우리 반"></label>
-  <div><button class="rose-again" disabled>다시 보기</button><button class="rose-save" disabled>${icon('save',18)} 그림 저장</button></div>
+  <div><button class="rose-again" aria-label="엔딩 보기 · 이 기기의 사진과 글을 함께 봐요" disabled>${icon('play',17)} 엔딩 보기</button><button class="rose-save" disabled>${icon('save',18)} 그림 저장</button></div>
   <button class="rose-last">${icon('camera',20)} ${last?'마지막 도장에 추억 남기기':'도장과 추억 보기'}</button>
   <p role="status"></p></div></div>`;
  const q=sel=>dialog.querySelector(sel),field=q('input'),canvas=q('canvas'),status=q('p'),again=q('.rose-again'),save=q('.rose-save');
@@ -262,7 +273,9 @@ function play(items,order,openMemory,last){
    const tile=tiles.find(t=>Math.hypot(t.x-x,t.y-y)<t.r+8);if(!tile)return;
    stop();p.highlight(tile.i);timer=setTimeout(finish,2600);
   };
-  again.disabled=save.disabled=false;again.onclick=replay;field.oninput=finish;
+  const loop=q('.rose-replay');
+  loop.disabled=again.disabled=save.disabled=false;loop.onclick=replay;field.oninput=finish;
+  again.onclick=()=>{finish();PilgrimReel.open(items,()=>{if(dialog.open)replay()})};
   save.onclick=async()=>{
    finish();save.disabled=true;
    try{
@@ -276,5 +289,5 @@ function play(items,order,openMemory,last){
   replay();
  }).catch(()=>{status.textContent='장미창을 불러오지 못했어요. 연결을 확인해 주세요.'});
 }
-return {position,paintBoard,complete,play};
+return {position,paintBoard,complete,play,night:canvas=>painter(canvas).night()};
 })();

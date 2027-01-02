@@ -74,7 +74,7 @@ const Pilgrim=(()=>{
  }
  function highlight(){
   const s=entry(selected);
-  if(count()===total())return `<div class="pw-win"><span>열여섯 개의 도장을 다 모았어요</span><button class="btn" data-rose>${icon('star',21)}완주 장미창 보기</button></div>`;
+  if(count()===total())return `<div class="pw-win"><button class="btn line" data-rose>${icon('star',20)}장미창 보기</button><button class="btn" data-reel>${icon('play',18)}엔딩 보기</button></div>`;
   if(!s||has(s))return '';
   const visit=s.type==='place';
   return `<a href="#${visit?'place':'event'}/${esc(s.target)}"><small>${visit?'탐방':'활동'} 안내 ${icon('down',16)}</small><b>${esc(s.name)}</b></a>
@@ -106,6 +106,10 @@ const Pilgrim=(()=>{
     </div>
     <div class="pw-task" aria-live="polite">${highlight()}</div>
    </div>
+   <button type="button" class="pr-ticket" hidden data-reel>
+    <span class="pr-ticket-art">${icon('play',20)}</span>
+    <span><b></b><small>이 기기의 사진과 글을 함께 봐요</small></span>${icon('down',19)}
+   </button>
    <p class="pp-hint">${list?hint():'그림을 골라 도장을 찍고, 빛나는 도장을 눌러 추억을 남겨 보세요.'}</p>
    <div class="pp-list">${groups().map(g=>`<section class="pp-part">
     <header><h2>${esc(g.name)}</h2><div>${subtotal(g)}</div></header>
@@ -132,6 +136,8 @@ const Pilgrim=(()=>{
   root.querySelector('.pw-task').innerHTML=highlight();
   root.querySelector('.pw-progress').innerHTML=progress();
   root.querySelector('.pw-goal').textContent=goal();
+  root.querySelector('.pr-ticket').hidden=!count()||(!root.classList.contains('is-list')&&count()===total());
+  root.querySelector('.pr-ticket b').textContent=count()===total()?'우리 반 엔딩 보기':'지금까지의 추억 보기';
   root.querySelector('.pp-hint').textContent=root.classList.contains('is-list')?hint():count()===total()?'빛나는 도장을 누르면 그날의 추억이 열려요.':count()?'빛나는 도장을 눌러 사진과 한 줄을 남겨 보세요.':'마친 활동이나 다녀온 곳의 그림을 고른 뒤 도장을 찍어 보세요.';
   PilgrimWindow.paintBoard(root.querySelector('canvas'),count());
  }
@@ -310,6 +316,7 @@ const Pilgrim=(()=>{
  }
  document.addEventListener('click',e=>{
   if(e.target.closest('[data-album-save]'))exportDialog();
+  if(e.target.closest('[data-reel]')&&count())PilgrimReel.open(panes(),count()===total()?()=>win():null);
   if(e.target.closest('[data-rose]')&&count()===total())win();
  });
 
