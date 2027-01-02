@@ -158,8 +158,45 @@ function getGroups(t){
  if(t==='event')return [...new Set(S.activities.flatMap(s=>s.tags))];
  return [];
 }
+// Same four groups and reading order as the PC shelf. Keep the original scene
+// classifications for more specific searches without changing the practice data.
+const questionTopics=[
+ ["슬픔과 기도",["pet","prayer","hell","depress"]],
+ ["성경을 읽다가",["creation","loaves","war","suffer","inerrancy","cult"]],
+ ["가족과 친구",["jesa","catholic","identity","interfaith"]],
+ ["교회 생활과 믿음",["women","tongues","hypo","parent","fade","canaan"]]
+];
+function questionPicker(selected){
+ const option=value=>`<option value="${esc(value)}" ${selected===value?'selected':''}>${esc(value||'전체 주제')}</option>`;
+ return `<div class="q-picker">
+  <label for="q-topic">주제별로 보기</label>
+  <div><select id="q-topic">${option('')}
+    <optgroup label="주제">${questionTopics.map(([title])=>option(title)).join('')}</optgroup>
+    <optgroup label="세부 분류">${getGroups('q').map(option).join('')}</optgroup>
+  </select>${icon('down',18)}</div>
+ </div>`;
+}
+document.addEventListener('change',e=>{
+ if(e.target.id!=='q-topic')return;
+ searchState.filters.q=e.target.value;
+ $('#results').innerHTML=results('q');
+});
+function questionSections(items){
+ const pending=new Map(items.map(item=>[item.id,item]));
+ const section=(title,rows)=>rows.length?`<section class="q-section">
+  ${hx(esc(title)+' <em>'+rows.length+'</em>')}
+  <div class="row-grid">${rows.map(x=>row('q',x)).join('')}</div>
+ </section>`:'';
+ const sections=questionTopics.map(([title,ids])=>{
+  const rows=ids.map(id=>pending.get(id)).filter(Boolean);
+  rows.forEach(x=>pending.delete(x.id));
+  return section(title,rows);
+ });
+ if(pending.size)sections.push(section('다른 질문',[...pending.values()]));
+ return sections.join('');
+}
 function textOf(t,x) {
- return [x.name,x.topic,x.grade,x.group,x.title,x.opening,x.line,x.addr,x.region,x.area,x.q,x.ask,x.bible,x.when,x.artist,x.kind,x.short,x.tags,x.origin,
+ return [x.name,x.topic,x.grade,x.group,t==='q'?questionTopics.find(([,ids])=>ids.includes(x.id))?.[0]:'',x.title,x.opening,x.line,x.addr,x.region,x.area,x.q,x.ask,x.bible,x.when,x.artist,x.kind,x.short,x.tags,x.origin,
  ...(x.seasons||[]).map(k=>S.seasons[k]?.name),t==='art'?S.courses[x.season]?.title||Object.values(S.seasons).find(s=>s.art===x.id)?.name:'',t==='q'?scene(x.id)?.who:''].filter(Boolean).join(' ').toLowerCase();
 }
 function browse(t='all'){
@@ -169,23 +206,25 @@ function browse(t='all'){
  return `<div class="container shelf${t==='place'||t==='walk'?' place-shelf':''}"><h1 class="page-h">둘러보기</h1>
  <label class="inputbox">${icon('search',21)}<input id="query" type="search" autocomplete="off" value="${esc(searchState.text)}" placeholder="${t==='place'?'국내·해외 장소나 지역 검색':t==='walk'?'코스·지역·장소 검색':'질문부터 코스까지 검색'}" aria-label="검색어"></label>
  <div class="selector browse-tabs">${Object.entries(names).map(([k,v])=>`<a href="#browse/${k}" ${t===k?'aria-current="page"':''}>${v}</a>`).join('')}</div>
- ${filter.length?`<div class="scroll-x filters">${['',...filter].map(v=>`<button data-filter="${esc(v)}" aria-pressed="${active===v}">${esc(v||'전체')}</button>`).join('')}</div>`:''}
+ ${t==='q'?questionPicker(active):filter.length?`<div class="scroll-x filters">${['',...filter].map(v=>`<button data-filter="${esc(v)}" aria-pressed="${active===v}">${esc(v||'전체')}</button>`).join('')}</div>`:''}
  <div id="results">${results(t)}</div>
  <section>${hx('더 찾아보기')}${linkList([['book','자료 길잡이',orig+'library.html#all','책 · 영상 · 강의'],['camera','공과책 사진이나 장절로 찾기',orig+'lesson.html']])}</section>${footer()}</div>`;
 }
 function results(t='all'){
  const search=searchState.text.trim().toLowerCase().split(/\s+/).filter(Boolean), sel=t==='place'?'':searchState.filters[t]||'';
+ const selectedIds=t==='q'&&sel?questionTopics.find(([title])=>title===sel)?.[1]:null;
  if(t==='place'&&!search.length)return PlaceGuide.list(searchState.filters);
  if(t==='walk')return Walks.collection(search);
  let out=t==='all'&&search.length?Walks.collection(search,true):'';
  for(let [k,items] of Object.entries(groups)){
   if(t!=='all'&&t!==k)continue;
   const list=items.filter(x=>{
-   if(sel&&!(k==='art'?(S.courses[x.season]?.title||'절기 대표작')===sel:k==='q'?x.group===sel:k==='event'?x.tags.includes(sel):x.region===sel))return false;
+   if(sel&&!(k==='art'?(S.courses[x.season]?.title||'절기 대표작')===sel:k==='q'?(selectedIds?selectedIds.includes(x.id):x.group===sel):k==='event'?x.tags.includes(sel):x.region===sel))return false;
    return !search.length||search.every(w=>textOf(k,x).includes(w))
   });
   if(k==='event')list.sort((a,b)=>firstDate(a).localeCompare(firstDate(b)));
   if(!list.length)continue;
+  if(t==='q'){out+=questionSections(list);continue}
   let subset=t==='all'?list.slice(0,4):list;
   out+=`<section>${hx(names[k]+` <em>${list.length}</em>`,list.length!==subset.length?'전체 보기':'','#browse/'+k)}
    <div class="${['q','place'].includes(k)?'row-grid':'gallery-grid'}">${subset.map(x=>['q','place'].includes(k)?row(k,x):card(k,x)).join('')}</div></section>`;

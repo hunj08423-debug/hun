@@ -49,7 +49,7 @@ window.QPShelf = {
       "who": "하은 · 중학교 3학년",
       "topic": "슬픔과 지옥",
       "where": "예배를 마치고 교회 앞 벤치에서",
-      "alt": "목련이 핀 교회 앞 벤치에서 꽃 장식이 달린 가방을 쥔 하은과 선생님",
+      "alt": "목련이 핀 교회 앞 벤치에서 꽃 장식이 달린 작은 가방을 쥔 하은과 선생님",
       "question": "“선생님… 저희 할머니가 교회 안 다니시다가 지난달에 돌아가셨어요. 할머니 지금 지옥에 계신 거예요?”",
       "excerpt": "“저희 할머니가 교회 안 다니시다가 지난달에 돌아가셨어요. 할머니 지금 지옥에 계신 거예요?”",
       "caption": "“할머니 지금 지옥에 계신 거예요?”",
@@ -160,8 +160,8 @@ window.QPShelf = {
         }
       ],
       "protect": "슬픔이 길게 이어지거나 잠을 못 자고 일상이 무너지는 모습이 보이면 부모님과 상의하세요. 청소년상담 1388에서도 도움을 받을 수 있습니다. 아이가 위험한 생각을 내비치면 혼자 판단하지 말고 보호자와 전문가에게 바로 알리세요(자살예방상담전화 109).",
-      "photo": "m/practice/q-art/hell.webp",
-      "thumb": "m/practice/q-art/hell-sm.webp"
+      "photo": "m/practice/q-art/hell.webp?v=2",
+      "thumb": "m/practice/q-art/hell-sm.webp?v=2"
     },
     {
       "id": "prayer",
@@ -169,7 +169,7 @@ window.QPShelf = {
       "who": "시우 · 초등학교 5학년",
       "topic": "기도 응답",
       "where": "주일학교 수업이 끝난 교실에서",
-      "alt": "교실에서 파란 종이별을 손에 올린 시우와 몸을 기울여 듣는 선생님",
+      "alt": "교실에서 손바닥에 파란 종이별을 올린 시우와 몸을 기울여 듣는 선생님",
       "question": "“선생님, 엄마 아빠 안 싸우게 해 달라고 매일 기도했는데 어제 또 싸웠어요. 하나님은 제 기도 안 들으세요?”",
       "excerpt": "“엄마 아빠 안 싸우게 해 달라고 매일 기도했는데 어제 또 싸웠어요. 하나님은 제 기도 안 들으세요?”",
       "caption": "“하나님은 제 기도 안 들으세요?”",
@@ -281,8 +281,8 @@ window.QPShelf = {
         }
       ],
       "protect": "아이가 폭력을 겪거나 목격하는 등 아동학대가 의심되면 즉시 112에 신고하세요. 아이에게 상황을 해결할 책임을 지우지 마세요.",
-      "photo": "m/practice/q-art/prayer.webp",
-      "thumb": "m/practice/q-art/prayer-sm.webp"
+      "photo": "m/practice/q-art/prayer.webp?v=2",
+      "thumb": "m/practice/q-art/prayer-sm.webp?v=2"
     },
     {
       "id": "depress",
@@ -290,7 +290,7 @@ window.QPShelf = {
       "who": "예준 · 고등학교 1학년",
       "topic": "마음의 병과 믿음",
       "where": "예배를 마치고 창가에 앉아서",
-      "alt": "겨울 햇살이 비치는 창가에서 배낭을 멘 예준과 찻잔을 든 선생님",
+      "alt": "교실 창가에서 배낭을 멘 채 고개를 숙인 예준과 이야기를 듣는 선생님",
       "question": "“선생님, 저 요즘 계속 우울해요. 기도해도 안 나아지는데… 제가 믿음이 부족해서 그런 거예요?”",
       "excerpt": "“저 요즘 계속 우울해요. 기도해도 안 나아지는데… 제가 믿음이 부족해서 그런 거예요?”",
       "caption": "“제가 믿음이 부족해서 그런 거예요?”",
@@ -401,8 +401,8 @@ window.QPShelf = {
         }
       ],
       "protect": "아이가 죽고 싶다는 생각이나 자해를 이야기하면 혼자 판단하지 말고 즉시 보호자와 전문가에게 알리세요(자살예방상담전화 109, 청소년상담 1388). 비밀을 지키겠다고 약속하지 마세요.",
-      "photo": "m/practice/q-art/depress.webp",
-      "thumb": "m/practice/q-art/depress-sm.webp"
+      "photo": "m/practice/q-art/depress.webp?v=2",
+      "thumb": "m/practice/q-art/depress-sm.webp?v=2"
     },
     {
       "id": "women",
@@ -410,7 +410,7 @@ window.QPShelf = {
       "who": "하린 · 중학교 2학년",
       "topic": "여성과 교회 직분",
       "where": "주일 예배가 끝난 예배당에서",
-      "alt": "스테인드글라스 아래 예배당 의자에 나란히 앉은 하린과 선생님",
+      "alt": "나무 의자가 놓인 예배당에서 하린이 선생님에게 질문하는 모습",
       "question": "“선생님, 왜 우리 교회는 여자 목사님이 없어요? 저도 나중에 목사님 되고 싶은데, 여자는 안 돼요?”",
       "excerpt": "“왜 우리 교회는 여자 목사님이 없어요? 저도 나중에 목사님 되고 싶은데, 여자는 안 돼요?”",
       "caption": "“저도 나중에 목사님 되고 싶은데, 여자는 안 돼요?”",
@@ -520,8 +520,8 @@ window.QPShelf = {
           "check": "하린이가 이번 주에 직접 해 볼 일을 찾았나요?"
         }
       ],
-      "photo": "m/practice/q-art/women.webp",
-      "thumb": "m/practice/q-art/women-sm.webp"
+      "photo": "m/practice/q-art/women.webp?v=2",
+      "thumb": "m/practice/q-art/women-sm.webp?v=2"
     },
     {
       "id": "identity",
@@ -529,7 +529,7 @@ window.QPShelf = {
       "who": "서진 · 고등학교 2학년",
       "topic": "성과 정체성",
       "where": "학교 앞 벤치에서",
-      "alt": "벚꽃이 핀 학교 벤치에서 팔찌를 찬 서진과 이야기를 나누는 선생님",
+      "alt": "벚꽃이 핀 학교 운동장 앞 벤치에서 서진과 이야기를 나누는 선생님",
       "question": "“선생님, 제 친구가 자기는 동성애자래요. 교회에서는 그게 죄라는데… 그 친구랑 계속 친하게 지내도 돼요?”",
       "excerpt": "“제 친구가 자기는 동성애자래요. 교회에서는 그게 죄라는데… 그 친구랑 계속 친하게 지내도 돼요?”",
       "caption": "“그 친구랑 계속 친하게 지내도 돼요?”",
@@ -642,8 +642,8 @@ window.QPShelf = {
         }
       ],
       "protect": "성 정체성 때문에 괴롭힘을 당하거나 자해 같은 위험 신호가 보이면 혼자 판단하지 말고 청소년상담 1388, 자살예방상담전화 109의 도움을 받으세요. 아이가 자기 이야기를 털어놓았다면 그 이야기를 함부로 다른 사람에게 옮기지 마세요. 위험해 보일 때는 보호가 먼저입니다.",
-      "photo": "m/practice/q-art/identity.webp",
-      "thumb": "m/practice/q-art/identity-sm.webp"
+      "photo": "m/practice/q-art/identity.webp?v=2",
+      "thumb": "m/practice/q-art/identity-sm.webp?v=2"
     },
     {
       "id": "cult",
@@ -763,8 +763,8 @@ window.QPShelf = {
         }
       ],
       "protect": "이 상황에서는 교사 혼자 해결하려 하지 마세요. 아이를 혼내거나 수치심을 주지 말고, 부모님과 함께 대응하세요. 필요하면 한국기독교이단상담소협회의 지역 상담소나 소속 교단 이단대책위원회의 도움을 받으세요.",
-      "photo": "m/practice/q-art/cult.webp",
-      "thumb": "m/practice/q-art/cult-sm.webp"
+      "photo": "m/practice/q-art/cult.webp?v=2",
+      "thumb": "m/practice/q-art/cult-sm.webp?v=2"
     },
     {
       "id": "parent",
@@ -772,7 +772,7 @@ window.QPShelf = {
       "who": "도윤 어머니 · 중학교 2학년 학부모",
       "topic": "교회를 안 가겠다는 자녀",
       "where": "주일학교 교실 옆 상담 자리에서",
-      "alt": "찻잔과 차 열쇠가 놓인 탁자에서 도윤 어머니와 선생님이 나누는 대화",
+      "alt": "주일학교 교실 옆 탁자에서 도윤 어머니와 선생님이 나누는 대화",
       "question": "“선생님, 저희 도윤이가 이제 교회 안 가겠대요. 억지로라도 데려와야 할까요, 그냥 둬야 할까요?”",
       "excerpt": "“저희 도윤이가 이제 교회 안 가겠대요. 억지로라도 데려와야 할까요, 그냥 둬야 할까요?”",
       "caption": "“억지로라도 데려와야 할까요, 그냥 둬야 할까요?”",
@@ -884,8 +884,8 @@ window.QPShelf = {
           "check": "교사가 할 일과 가정에서 할 일을 함께 정했나요?"
         }
       ],
-      "photo": "m/practice/q-art/parent.webp",
-      "thumb": "m/practice/q-art/parent-sm.webp"
+      "photo": "m/practice/q-art/parent.webp?v=2",
+      "thumb": "m/practice/q-art/parent-sm.webp?v=2"
     },
     {
       "id": "fade",
@@ -1005,8 +1005,8 @@ window.QPShelf = {
           "check": "출석과 상관없이 다시 만날 약속을 잡았나요?"
         }
       ],
-      "photo": "m/practice/q-art/fade.webp",
-      "thumb": "m/practice/q-art/fade-sm.webp"
+      "photo": "m/practice/q-art/fade.webp?v=2",
+      "thumb": "m/practice/q-art/fade-sm.webp?v=2"
     },
     {
       "id": "canaan",
@@ -1014,7 +1014,7 @@ window.QPShelf = {
       "who": "서준 · 청년 · 직장인 2년 차",
       "topic": "교회 안 가도 믿을 수 있잖아요",
       "where": "퇴근 후, 교회가 보이는 테라스에서",
-      "alt": "저녁 무렵 교회가 보이는 테라스에서 사원증을 내려놓고 선생님과 이야기하는 서준",
+      "alt": "교회가 보이는 길가 카페에서 퇴근 후 선생님과 이야기하는 서준",
       "question": "“선생님, 저 요즘 교회는 안 나가요. 매주 가는 게 너무 버겁더라고요. 근데 교회 안 가도 하나님 믿을 수 있잖아요?”",
       "excerpt": "“매주 가는 게 너무 버겁더라고요. 근데 교회 안 가도 하나님 믿을 수 있잖아요?”",
       "caption": "“근데 교회 안 가도 하나님 믿을 수 있잖아요?”",
@@ -1126,8 +1126,8 @@ window.QPShelf = {
           "check": "당장 내려놓을 수 있는 역할을 함께 찾았나요?"
         }
       ],
-      "photo": "m/practice/q-art/canaan.webp",
-      "thumb": "m/practice/q-art/canaan-sm.webp"
+      "photo": "m/practice/q-art/canaan.webp?v=2",
+      "thumb": "m/practice/q-art/canaan-sm.webp?v=2"
     }
   ]
 };
