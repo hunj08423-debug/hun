@@ -325,6 +325,8 @@ dialog.show::backdrop{background:#000}
 @media (prefers-reduced-motion: reduce){.lb::after{animation:none}*{scroll-behavior:auto!important}.reel figure img{transition:none}.reel figure.on img{transform:none}.reel figure.on video{transform:translateY(-50%)}}
 </style>
 <link rel="stylesheet" href="editorial-theme.css">
+<link rel="stylesheet" href="feel-pilgrim.css?v=1">
+<script defer src="feel-pilgrim.js?v=1"></script>
 <style id="pc-layout">
 /* PC 넓은 화면 — 「처음 만나는 기독교 문화」 첫 화면처럼 (2026-12-01)
    휴대폰에서는 지금처럼 한 줄로 보여 주고, 가로가 넓은 화면(1100px 이상)에서만 바뀌어요.
@@ -1420,6 +1422,7 @@ function renderStamps(){
   $("#bookCount").textContent = `${done} / ${STAMPS.length}`;
   const bar = $("#bookBarFill"); if (bar) bar.style.width = `${Math.round((done / total) * 100)}%`;
   $("#stamps").innerHTML = STAMPS.map((s,idx)=>`<button class="stamp" type="button" data-stamp="${s.id}" aria-pressed="${!!stamps[s.id]}"><span class="rg">${String(idx+1).padStart(2,"0")}</span><span class="stamp-nm">${esc(s.name)}</span></button>`).join("");
+  window.FeelPilgrim?.sync();
 }
 
 /* ---------- 자세히 보기 ---------- */

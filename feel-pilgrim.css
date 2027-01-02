@@ -1,0 +1,117 @@
+/* Only the inked circles and the space previously occupied by the instructions. */
+#book .stamp .rg.fp-ink{position:relative;isolation:isolate;overflow:hidden;transform:none!important;box-shadow:0 0 0 1px #e7d4a1,0 0 0 2px #b08b4f,0 3px 8px #3822062b}
+#book .stamp .fp-mark{position:absolute;display:block;pointer-events:none;width:400%!important;height:400%!important;max-width:none!important;max-height:none!important;border:0;border-radius:0}
+#book .fp-award>div{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
+#book .fp-award button{display:inline-flex;align-items:center;gap:6px;padding:0 1px;min-height:44px;cursor:pointer;border:0;border-bottom:1px solid #bfa474;background:none;color:inherit;font:700 17px/1.45 var(--font-head,serif)}
+#book .fp-award button:hover{border-color:currentColor}
+#book .fp-award small{display:block;font-size:14px;margin-top:7px;line-height:1.6;color:inherit}
+html:has(dialog.fp-stage[open]){overflow:hidden}
+html body dialog.fp-stage{
+ --brass:#f0d195;--fp-font:var(--font-head,"Noto Serif KR",serif);--fp-base:16px;
+ font-size:var(--fp-base);line-height:1.6;color:#fff7de;zoom:1;
+ border:1px solid #ceb27885;border-radius:22px;padding:0;overflow:auto;overscroll-behavior:contain;
+ width:min(1110px,94vw);max-width:100%;max-height:96dvh;margin:auto;
+ background:radial-gradient(ellipse at 22% 30%,#20504a,#0c3432 51%,#082524 89%);
+ box-shadow:0 18px 110px #020b0b72;
+}
+html.big body dialog.fp-stage{--fp-base:18px;zoom:1!important}
+dialog.fp-stage::backdrop{background:rgba(5,18,16,.81);backdrop-filter:blur(6px)}
+.fp-stage :is(button,input){font:inherit;letter-spacing:inherit}
+.fp-stage button{border:0;display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:46px;color:inherit;background:none;cursor:pointer;font-weight:600;padding:4px 10px}
+.fp-stage button:hover{background-color:#ffffff12}
+.fp-stage :focus-visible{outline:3px solid #ffda80;outline-offset:3px}
+.fp-stage button:disabled{opacity:.45;cursor:default}
+.fp-stage .fp-icon{width:46px;height:46px;border-radius:50%;padding:0}
+.fp-stage .fp-close{position:absolute;z-index:5;right:13px;top:13px;color:#ffefc7;background:#0b292799;border:1px solid #efdfb652}
+.fp-stage .fp-close:hover{background:#225246}
+.fp-stage h2,.fp-stage h3,.fp-stage p,.fp-stage blockquote{margin:0;color:inherit;line-height:1.55}
+.fp-stage h2,.fp-stage h3{font:700 2.05em/1.42 var(--fp-font);letter-spacing:-.05em;text-wrap:balance}
+.fp-frame{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);align-items:center;gap:4%;padding:clamp(20px,3.5vh,38px) 6% clamp(20px,3.5vh,38px) 4%}
+.fp-poster{position:relative;margin:auto;width:min(100%,57dvh);min-width:0}
+.fp-poster canvas{display:block;width:100%;height:auto;box-shadow:0 14px 46px #021d1c8f,0 0 0 1px #eec37266}
+.fp-side{width:100%;max-width:360px;justify-self:center;text-align:center;padding:26px 0 12px}
+.fp-star{display:flex;gap:14px;align-items:center;justify-content:center;color:var(--brass);font-size:24px;margin:0 auto 14px}
+.fp-star:before,.fp-star:after{content:'';height:1px;width:94px;background:linear-gradient(90deg,transparent,#dcb973)}
+.fp-star:after{rotate:180deg}
+.fp-side .fp-eyebrow,.fp-stage .fp-story p,.fp-movie .fp-row small,.fp-movie .fp-scene>div>p{color:var(--brass);font-size:1.02em;letter-spacing:.035em}
+.fp-side h2{margin:.28em auto .4em}
+.fp-side .fp-score{font-size:1.05em;color:#fcf3dc}
+.fp-side label{display:flex;align-items:center;gap:16px;font-weight:600;text-align:left;margin:1.8em auto 14px}
+.fp-stage .fp-side input{min-height:48px;min-width:0;width:0;flex:1;background:#082422!important;border:1px solid #abc2ad94!important;color:#fff9de!important;border-radius:9px!important;padding:8px 14px}
+.fp-side input::placeholder{color:#cfdbd4;opacity:1}
+.fp-side .fp-start{width:100%;background:#f4d695;color:#132f29;min-height:54px;border-radius:10px;font-size:1.16em;font-weight:700}
+.fp-side .fp-start:hover,.fp-nav .fp-play:hover{background:#ffecbe}
+.fp-side .fp-disclosure,.fp-message{margin:.7em auto 1em;color:#d1ded4;font-size:.95em;text-wrap:balance}
+.fp-side :is(.fp-replay,.fp-save){border-radius:8px;font-size:.98em}
+.fp-side .fp-replay{color:#e8d3a2}
+.fp-side .fp-message:empty{display:none}
+html body dialog.fp-stage:has(.fp-movie:not([hidden])){width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0}
+.fp-movie{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:radial-gradient(ellipse at 50% 44%,#194e46,#0b302e 55%,#041b1b 100%);isolation:isolate}
+.fp-movie:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(1.5px 1.5px at 25% 17%,#e7c57299,transparent) 0 0/113px 149px,radial-gradient(1px 1px at 60% 71%,#d6bd91,transparent) 0 0/73px 109px}
+.fp-movie header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 79px 13px 4vw;color:var(--brass);font-weight:600}
+.fp-movie header span{font:700 1.16em/1.4 var(--fp-font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fp-movie .fp-skip{border-radius:10px;color:#fff3d0;flex:none}
+.fp-screen{position:relative;overflow:hidden}
+.fp-scene{position:absolute;inset:0;overflow:auto;isolation:isolate;display:flex;align-items:center;justify-content:center;text-align:center}
+.fp-out{opacity:0;pointer-events:none}
+.fp-scene h2{margin:.25em 0;font-size:clamp(1.9em,3.4vw,3.5em);overflow-wrap:anywhere}
+.fp-intro .fp-horizon{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#062423de 0%,#0726249c 38%,transparent 76%),url('m/practice/pilgrim-cover.webp') 81% center/cover;mask-image:linear-gradient(transparent,#000 15%,#000 83%,transparent)}
+.fp-intro>div:last-child{width:47%;margin-right:47%;text-shadow:0 2px 7px #091d19}
+.fp-photo,.fp-stamp{gap:clamp(28px,6vw,120px);padding:18px 6%}
+.fp-picture{width:min(54vw,925px);height:95%;display:grid;place-items:center;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.fp-picture img{width:auto;height:auto;max-height:100%;max-width:100%;box-shadow:0 16px 45px #041c1a88,0 0 0 4px #ffedbf,0 0 0 6px #96783c;border-radius:2px}
+.fp-disc{display:block;flex:none;aspect-ratio:1;border-radius:50%;background-image:url('m/practice/pilgrim-seals.webp');background-size:400% 400%;box-shadow:0 0 0 1px #ffe1a2,0 4px 14px #0115157a}
+.fp-picture .fp-disc{width:min(33vw,52dvh,420px);box-shadow:0 0 0 4px #ffe5a6,0 0 0 11px #103833,0 0 0 13px #c69f53,0 0 96px #ffcb5440}
+.fp-stamp .fp-picture{width:min(40vw,60dvh,520px)}
+.fp-story{width:min(34vw,510px);max-height:100%;overflow:auto;padding-block:4px;text-wrap:balance}
+.fp-story h2{font-size:clamp(1.65em,2.75vw,2.76em);margin:.45em auto}
+.fp-story blockquote{font:500 1.27em/1.78 var(--fp-font);white-space:pre-line;overflow-wrap:anywhere}
+.fp-story .fp-star{margin:1em auto .2em}
+.fp-roll{position:absolute;inset:0;overflow:hidden;mask-image:linear-gradient(transparent,#000 11%,#000 89%,transparent)}
+.fp-inner{width:min(94%,680px);margin:auto;padding:22dvh 0 28dvh;will-change:transform}
+.fp-inner h2{margin-bottom:1em;font-size:2.14em}
+.fp-row{max-width:540px;margin:auto;display:flex;text-align:left;gap:28px;align-items:center;padding:16px 8px}
+.fp-row .fp-disc{width:clamp(60px,6.5vw,89px)}
+.fp-row strong{display:block;font:700 1.36em/1.6 var(--fp-font)}
+.fp-row+.fp-star{margin-top:3.5em}
+.fp-inner h3{font-size:1.6em;margin-top:.4em}
+.fp-night .fp-sky{width:min(100%,92vh);position:absolute;left:50%;bottom:0;transform:translateX(-50%);mask-image:linear-gradient(transparent 3%,#000 34%,#000 96%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect;z-index:-1}
+.fp-sky canvas{display:block;width:100%}
+.fp-sky i{position:absolute;translate:-50% -50%;color:#ffe59b;text-shadow:0 0 17px #ffbb44;font:normal clamp(17px,2.15dvh,24px)/1 serif}
+.fp-sky i:nth-child(4n+1){font-size:clamp(25px,3.2dvh,38px);color:#fff5ca}
+.fp-night>div:last-child{margin-bottom:35dvh;text-shadow:0 2px 6px #041e1d}
+.fp-bottom{padding:12px 5% 20px}
+.fp-track{height:3px;background:#ffffff36;border-radius:4px;overflow:hidden}
+.fp-track i{display:block;height:100%;background:#ffdc93;transform-origin:left}
+.fp-nav{display:flex;justify-content:center;align-items:center;gap:18px;position:relative;margin-top:12px}
+.fp-nav .fp-play{background:#ffe7b6;color:#173830;width:52px;height:52px}
+.fp-numbers{position:absolute;right:0;color:var(--brass);font-variant-numeric:tabular-nums}
+@media(max-width:780px),(max-aspect-ratio:4/5){
+ .fp-frame{display:flex;flex-direction:column;padding:16px}
+ .fp-poster{width:min(94%,38dvh)}.fp-side{padding:10px 0 0}.fp-side .fp-star,.fp-side .fp-eyebrow{display:none}
+ .fp-side h2{font-size:1.4em}.fp-side label{margin:.6em auto}
+ .fp-intro .fp-horizon{inset:0 0 36%;background: url('m/practice/pilgrim-cover.webp') 82% center/cover;mask-image:linear-gradient(transparent,#000 22%,#000 65%,transparent)}
+ .fp-intro>div:last-child{width:100%;margin:35dvh 0 0}
+ .fp-scene:is(.fp-photo,.fp-stamp){flex-direction:column;padding:6px 5%;gap:15px}
+ .fp-picture,.fp-stamp .fp-picture{height:52%;width:100%;min-height:120px}
+ .fp-story{width:100%;max-height:52%;flex:none}.fp-story h2{font-size:1.35em}.fp-story blockquote{font-size:1.04em}.fp-story .fp-star{display:none}
+ .fp-row{gap:18px}.fp-row strong{font-size:1.12em}.fp-nav{gap:6px}.fp-numbers{font-size:.88em}
+ .fp-intro h2,.fp-night h2{font-size:1.7em}
+}
+@media(max-height:620px){
+ .fp-side{padding:6px 0}.fp-side .fp-star,.fp-side .fp-eyebrow{display:none}
+ .fp-side label{margin-top:12px}.fp-side h2{font-size:1.4em}
+ .fp-movie header,.fp-bottom{padding-block:5px}.fp-nav{margin-top:5px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #book .fp-fresh{animation:fp-strike .48s ease-out}
+ .fp-stage[open],.fp-scene{animation:fp-fade .64s ease-out}
+ .fp-scene.fp-out{animation:fp-fade .62s ease-in reverse}
+ .fp-sky i{animation:fp-light .72s ease-out both}
+ .fp-paused .fp-sky i{animation:none}
+ @keyframes fp-strike{0%{scale:1.35;opacity:.3}55%{scale:.94}100%{scale:1;opacity:1}}
+ @keyframes fp-fade{from{opacity:0}to{opacity:1}}
+ @keyframes fp-light{0%{opacity:0;scale:.1}65%{scale:1.55}100%{opacity:1;scale:1}}
+}
+@media(prefers-reduced-motion:reduce){.fp-roll{overflow:auto;mask-image:none}.fp-inner{padding:16px 0}}
+@media print{.fp-stage{display:none!important}}
